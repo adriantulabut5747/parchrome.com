@@ -1,0 +1,76 @@
+// The site search: every page, tool and live article, found by the start of
+// any of its words ("lay" finds Layouts, "ai" doesn't find Repair).
+// Same index and ranking as 11layout.js today.
+
+import searchJson from '~/data/search.json';
+import articlesJson from '~/data/articles.json';
+import { gameNav } from './nav';
+
+export interface SearchItem {
+  name: string;
+  tags: string;
+  link: string;
+  icon: string;
+  article: boolean;
+  hay: string[];
+}
+
+interface SearchGroup {
+  name: string;
+  icon: string;
+  game?: string;
+  gameNav?: string;
+  pages: Array<{ name: string; tags?: string; link: string; k?: string }>;
+}
+
+const searchData = searchJson as unknown as { suggest?: string[]; groups: SearchGroup[] };
+const articleData = articlesJson as unknown as {
+  articles?: Array<{ id: string; game: string; title: string; status: string; category?: string; dek?: string }>;
+};
+
+export const searchWords = (t: string) => t.toLowerCase().split(/[^a-z0-9★+]+/).filter(Boolean);
+
+export const searchSuggest: string[] = searchData.suggest || [];
+
+let index: SearchItem[] | null = null;
+
+/** Built on first use, not at page load. */
+export function searchIndex(): SearchItem[] {
+  if (index) return index;
+  const items: SearchItem[] = [];
+  const add = (p: { name: string; tags?: string; link: string; k?: string }, g: { name: string; icon: string }, article = false) =>
+    items.push({
+      name: p.name, tags: p.tags || '', link: p.link, icon: g.icon, article,
+      hay: searchWords([p.name, p.tags, g.name, p.k].join(' ')),
+    });
+  for (const g of searchData.groups) {
+    g.pages.forEach(p => add(p, g));
+    if (!g.gameNav) continue;
+    const listed = new Set(g.pages.map(p => p.link));
+    for (const x of gameNav[g.gameNav]?.groups || []) {
+      for (const p of x.pages || []) {
+        if (!p.soon && p.link && !listed.has(p.link)) add({ name: p.name, tags: p.desc || '', link: p.link }, g);
+      }
+    }
+  }
+  for (const a of (articleData.articles || []).filter(a => a.status === 'live')) {
+    const g = searchData.groups.find(x => x.game === a.game) || { name: 'Articles', icon: '/icons/articles.svg' };
+    add({
+      name: a.title,
+      tags: [a.category, (a.dek || '').replace(/\.$/, '')].filter(Boolean).join(' · '),
+      link: '/articles/' + a.game + '/' + a.id,
+      k: 'article guide',
+    }, g, true);
+  }
+  return (index = items);
+}
+
+/** Every word must start some word of the item; items whose name holds the whole query come first. */
+export function runSearch(query: string): SearchItem[] {
+  const q = query.toLowerCase().trim();
+  if (!q) return [];
+  const words = searchWords(q);
+  const hits = searchIndex().filter(it => words.every(w => it.hay.some(h => h.startsWith(w))));
+  // Array.sort is stable, so ties keep index order, as today.
+  return hits.sort((a, b) => Number(b.name.toLowerCase().includes(q)) - Number(a.name.toLowerCase().includes(q)));
+}
