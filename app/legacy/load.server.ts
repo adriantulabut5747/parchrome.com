@@ -16,11 +16,14 @@ export function findPage(pathname: string): LegacyPage | undefined {
 export function loadPage(page: LegacyPage): LegacyPageData {
   const inlineCss: Record<string, string> = {};
   for (const s of page.styles) if ('inline' in s) inlineCss[s.inline] = read('css', s.inline);
+  const inlineJs: Record<string, string> = {};
+  for (const s of page.scripts) if ('inline' in s) inlineJs[s.inline] = read('js', s.inline);
   return {
     page,
     parts: JSON.parse(read('content', page.partsFile) || '{}'),
     content: read('content', page.contentFile),
     extras: read('content', page.extrasFile),
     inlineCss,
+    inlineJs,
   };
 }

@@ -261,6 +261,62 @@ async function gestures() {
     check('pc: Escape closes search', await page.evaluate(() => getComputedStyle(document.querySelector('#search-overlay')).display === 'none'));
     await ctx.close();
   }
+  // Clash of Clans: its own bar and sheet, filled by its old scripts.
+  {
+    const ctx = await browser.newContext(VIEWPORTS.phone);
+    const { page } = await open(ctx, NEW + '/coc/town-hall-18/layouts');
+    await page.waitForTimeout(800);
+    check('coc phone: layout grid filled in', await page.evaluate(() => document.querySelectorAll('.coc-main img').length > 10));
+    await page.click('#bnMoreBtn');
+    await page.waitForTimeout(350);
+    check('coc phone: More opens sheet', await page.evaluate(() => document.querySelector('#moreOverlay').classList.contains('open')));
+    const tabs = await page.$$('#mxTabArmies');
+    if (tabs.length) {
+      await page.click('#mxTabArmies');
+      check('coc phone: Layouts / Armies switch in the sheet', await page.evaluate(() => document.querySelector('#mxTabArmies').getAttribute('aria-selected') === 'true'));
+    }
+    await page.goBack({ waitUntil: 'commit' }).catch(() => {});
+    await page.waitForTimeout(300);
+    check('coc phone: Back closes More sheet', await page.evaluate(() => !document.querySelector('#moreOverlay').classList.contains('open') && location.pathname === '/coc/town-hall-18/layouts'));
+    await page.evaluate(() => window.scrollTo(0, 400));
+    await page.waitForTimeout(200);
+    await page.evaluate(() => window.scrollTo(0, 420));
+    await page.waitForTimeout(200);
+    check('coc phone: bottom bar hides after a small scroll down', await page.evaluate(() => document.querySelector('#bottomNav').classList.contains('bn-hidden')));
+    await ctx.close();
+  }
+  {
+    const ctx = await browser.newContext(VIEWPORTS.pc);
+    const { page } = await open(ctx, NEW + '/coc/town-hall-18/layouts');
+    await page.waitForTimeout(800);
+    const link = await page.$('#stbHubNavScroll .stb-hub-link[aria-haspopup], #stbHubNavScroll .stb-hub-link .hub-chev');
+    check('coc pc: top-bar menus attached', !!link);
+    if (link) {
+      await page.hover('#stbHubNavScroll .stb-hub-link:has(.hub-chev)');
+      await page.waitForTimeout(400);
+      check('coc pc: hovering Layouts opens its menu', await page.evaluate(() => [...document.querySelectorAll('.stb-dd')].some(d => !d.hidden && getComputedStyle(d).display !== 'none')));
+    }
+    const info = await page.$('#stbInfoBtn');
+    check('coc pc: help button there', !!info);
+    await ctx.close();
+  }
+
+  // A page with views (CODM loadouts): a view link switches in place.
+  {
+    const ctx = await browser.newContext(VIEWPORTS.pc);
+    const { page } = await open(ctx, NEW + '/call-of-duty-mobile/loadouts');
+    await page.waitForTimeout(800);
+    await page.evaluate(() => { window.__marker = 1; });
+    const has = await page.evaluate(() => typeof window.pcView === 'function');
+    check('codm pc: page defines its view switch', has);
+    const href = await page.evaluate(() => document.querySelector('.stb-dd a[href*="?"]')?.getAttribute('href') || '');
+    if (has && href) {
+      await page.evaluate(h => document.querySelector(`.stb-dd a[href="${h}"]`).click(), href);
+      await page.waitForTimeout(300);
+      check('codm pc: view link switches without reloading', await page.evaluate(h => window.__marker === 1 && (location.pathname + location.search) === h, href), href);
+    }
+    await ctx.close();
+  }
   return checks;
 }
 

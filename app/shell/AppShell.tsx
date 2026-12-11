@@ -25,6 +25,9 @@ declare global {
     toggleSearch?: () => void;
     toggleTripleA?: () => void;
     toggleHelp?: (e?: Event) => void;
+    pcJSON?: (url: string) => Promise<unknown>;
+    pcView?: () => void;
+    pcMarkViews?: () => void;
   }
 }
 
@@ -49,6 +52,7 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
   };
 
   useLegacyHooks(shell);
+  useViewLinks(setSearch, setMoreOpen);
   useLoadedFlag();
   useDesktopScrollRestore(page.path);
 
@@ -118,6 +122,63 @@ function useLegacyHooks(s: ShellState) {
     document.addEventListener('click', close);
     return () => document.removeEventListener('click', close);
   }, []);
+}
+
+// One download per JSON file per page, shared by every old page script that
+// asks (window.pcJSON in 11layout.js). Callers share the parsed object.
+const jsonCache: Record<string, Promise<unknown>> = {};
+if (typeof window !== 'undefined') {
+  window.pcJSON = url => (jsonCache[url] ||= fetch(url).then(r => {
+    if (!r.ok) throw new Error(url + ' ' + r.status);
+    return r.json();
+  }));
+}
+
+/**
+ * Views of one page (CODM loadouts "?type=smg"): a page that defines
+ * window.pcView switches in place when a view link in the hub menus or the
+ * More sheet points at itself, instead of reloading (11layout.js "VIEW
+ * LINKS"). The nav lights the view that matches the address.
+ */
+function useViewLinks(setSearch: (s: string) => void, setMoreOpen: (o: boolean) => void) {
+  useEffect(() => {
+    window.pcMarkViews = () => setSearch(location.search);
+    const onClick = (e: MouseEvent) => {
+      if (typeof window.pcView !== 'function' || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.('.stb-dd a[href*="?"], #moreOverlay a[href*="?"]');
+      if (!a) return;
+      const u = new URL(a.getAttribute('href')!, location.href);
+      if (u.origin !== location.origin || normalizePage(u.pathname) !== normalizePage(location.pathname)) return;
+      e.preventDefault();
+      (a as HTMLElement).blur();
+      const dd = a.closest<HTMLElement>('.stb-dd');
+      if (dd) dd.hidden = true;
+      const go = () => {
+        history.pushState(null, '', u.pathname + u.search);
+        window.pcView?.();
+        setSearch(location.search);
+      };
+      // Closing the More sheet takes its own Back step first; switch after it.
+      if (document.getElementById('moreOverlay')?.classList.contains('open')) {
+        setMoreOpen(false);
+        let done = false;
+        const once = () => { if (done) return; done = true; window.removeEventListener('popstate', once); go(); };
+        window.addEventListener('popstate', once);
+        setTimeout(once, 400);
+      } else go();
+    };
+    const onPop = () => {
+      if (typeof window.pcView !== 'function') return;
+      window.pcView();
+      setSearch(location.search);
+    };
+    document.addEventListener('click', onClick, true); // capture: the More sheet stops clicks bubbling
+    window.addEventListener('popstate', onPop);
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      window.removeEventListener('popstate', onPop);
+    };
+  }, [setSearch, setMoreOpen]);
 }
 
 /** The page is hidden until it has fully loaded, as today (html.loaded shows it). */

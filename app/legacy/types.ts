@@ -2,6 +2,8 @@
 // Used while a section still shows its old page body inside the new layout.
 
 export type LegacyStyle = { href: string } | { inline: string };
+/** One of the page's old scripts, in run order. `inline` names a file in .legacy/js. */
+export type LegacyScript = ({ src: string } | { inline: string }) & { module?: boolean };
 
 export interface LegacyPage {
   key: string; // file path without .html, e.g. "valorant/agents"
@@ -14,6 +16,8 @@ export interface LegacyPage {
   bodyClass: string;
   gameNav: string | null; // section key in game-nav.json
   styles: LegacyStyle[];
+  scripts: LegacyScript[];
+  jsonLd: string[]; // structured data from the old <head>
   loader: boolean;
   topBar: boolean;
   secondary: null | {
@@ -48,4 +52,5 @@ export interface LegacyPageData {
   content: string;
   extras: string;
   inlineCss: Record<string, string>;
+  inlineJs: Record<string, string>;
 }

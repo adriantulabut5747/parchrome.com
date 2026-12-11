@@ -1,8 +1,11 @@
 // Every address of today's site, for now: the page shows inside the new
-// shared layout while its body is still the old markup (without its
-// scripts). Each section moves to its own routes when it's rebuilt.
+// shared layout while its body is still the old markup, and its old scripts
+// run once it has shown. Each section moves to its own routes when it's
+// rebuilt.
 
+import { useEffect } from 'react';
 import { data } from 'react-router';
+import { runLegacyScripts } from '~/legacy/runScripts';
 import { AppShell } from '~/shell/AppShell';
 import { withBase } from '~/shell/paths';
 import { Raw } from '~/shell/Raw';
@@ -47,9 +50,11 @@ function LegacyStyles({ d }: { d: LegacyPageData }) {
 }
 
 export default function Page({ loaderData: d }: Route.ComponentProps) {
+  useEffect(() => { runLegacyScripts(d.page.scripts, d.inlineJs); }, [d]);
   return (
     <>
       <LegacyStyles d={d} />
+      {d.page.jsonLd.map((j, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: j }} />)}
       <AppShell page={d.page} parts={d.parts}>
         <Raw style={{ display: 'contents' }} html={d.content} />
       </AppShell>

@@ -33,6 +33,12 @@
     "href": "/about.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/about.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -98,6 +104,12 @@
     "href": "/about.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/about.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -163,6 +175,12 @@
     "href": "/about.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/about.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -228,6 +246,12 @@
     "href": "/about.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/about.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -293,6 +317,12 @@
     "href": "/about.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/about.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -358,6 +388,12 @@
     "href": "/about.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/about.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -418,6 +454,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__base-building.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -466,6 +511,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__best-layouts.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -514,6 +568,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__best-pets.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -562,6 +625,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__clan-games.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -615,6 +687,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__crafted-defenses-season-4.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -663,6 +744,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__equipment-tier-list.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -719,6 +809,21 @@
     "href": "/army-sheet.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__farming.0.js"
+   },
+   {
+    "inline": "articles__coc__farming.1.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -767,6 +872,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__hammer-jam.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -815,6 +929,12 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -863,6 +983,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__meteorite-builder-skin.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -916,6 +1045,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__rushing-meta.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -964,6 +1102,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__sixth-builder.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1012,6 +1159,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__troop-tier-list.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1065,6 +1221,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__coc__upgrade-order.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1113,6 +1278,12 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1169,6 +1340,19 @@
     "href": "/mc-build.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__minecraft__3x3-piston-door.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   },
+   {
+    "src": "/mc-build.js?v=20261015c",
+    "module": true
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1222,6 +1406,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__minecraft__first-hardcore-world.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1275,6 +1468,15 @@
     "href": "/articles.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "articles__minecraft__returning-player.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1338,6 +1540,18 @@
     "inline": "call-of-duty-mobile__attachments.3.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "call-of-duty-mobile__attachments.0.js"
+   },
+   {
+    "inline": "call-of-duty-mobile__attachments.1.js"
+   },
+   {
+    "src": "/codm-banner.js?v=20261029g"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1405,6 +1619,15 @@
     "inline": "call-of-duty-mobile__bot-checker.1.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/codm-bots.js?v=20261029a"
+   },
+   {
+    "src": "/codm-banner.js?v=20261029g"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1472,6 +1695,18 @@
     "inline": "call-of-duty-mobile__color-codes.1.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "call-of-duty-mobile__color-codes.0.js"
+   },
+   {
+    "src": "/codm-colors.js?v=20261029a"
+   },
+   {
+    "src": "/codm-banner.js?v=20261029g"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1539,6 +1774,15 @@
     "inline": "call-of-duty-mobile__gun-stats.1.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/codm-banner.js?v=20261029h"
+   },
+   {
+    "src": "/codm-gunstats.js?v=20261029a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1612,6 +1856,18 @@
     "inline": "call-of-duty-mobile__index.2.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "call-of-duty-mobile__index.0.js"
+   },
+   {
+    "inline": "call-of-duty-mobile__index.1.js"
+   },
+   {
+    "src": "/codm-lobby.js?v=20261114cl"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1682,6 +1938,18 @@
     "inline": "call-of-duty-mobile__loadouts.3.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "call-of-duty-mobile__loadouts.0.js"
+   },
+   {
+    "inline": "call-of-duty-mobile__loadouts.1.js"
+   },
+   {
+    "src": "/codm-banner.js?v=20261029g"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1749,6 +2017,15 @@
     "inline": "call-of-duty-mobile__season.1.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/codm-banner.js?v=20261029h"
+   },
+   {
+    "src": "/codm-season.js?v=20261029a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1816,6 +2093,15 @@
     "inline": "call-of-duty-mobile__tools.1.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "call-of-duty-mobile__tools.0.js"
+   },
+   {
+    "src": "/codm-banner.js?v=20261029g"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1892,6 +2178,15 @@
     "inline": "clash-royale__cards.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/cr-core.js?v=20261113cr"
+   },
+   {
+    "src": "/cr-cards.js?v=20261113r3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -1968,6 +2263,15 @@
     "inline": "clash-royale__deck-builder.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/cr-core.js?v=20261031a"
+   },
+   {
+    "src": "/cr-builder.js?v=20261113bn"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -2041,6 +2345,15 @@
     "inline": "clash-royale__decks.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/cr-core.js?v=20261031b"
+   },
+   {
+    "src": "/cr-decks.js?v=20261113r3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -2117,6 +2430,15 @@
     "inline": "clash-royale__index.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/cr-core.js?v=20261113cr"
+   },
+   {
+    "src": "/cr-lobby.js?v=20261113wc"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -2193,6 +2515,15 @@
     "inline": "clash-royale__leaderboard.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/cr-core.js?v=20261113cr"
+   },
+   {
+    "src": "/cr-board.js?v=20261114lb"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -2316,6 +2647,33 @@
     "href": "/coc-tracker.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-guides.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/coc-tracker.js?v=20261025v7"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -2487,6 +2845,78 @@
     "inline": "coc__index.15.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "https://www.googletagmanager.com/gtag/js?id=G-42H8C1VQYR"
+   },
+   {
+    "inline": "coc__index.0.js"
+   },
+   {
+    "src": "https://cdn.counter.dev/script.js"
+   },
+   {
+    "inline": "coc__index.1.js"
+   },
+   {
+    "inline": "coc__index.2.js"
+   },
+   {
+    "inline": "coc__index.3.js"
+   },
+   {
+    "inline": "coc__index.4.js"
+   },
+   {
+    "inline": "coc__index.5.js"
+   },
+   {
+    "inline": "coc__index.6.js"
+   },
+   {
+    "inline": "coc__index.7.js"
+   },
+   {
+    "inline": "coc__index.8.js"
+   },
+   {
+    "inline": "coc__index.9.js"
+   },
+   {
+    "inline": "coc__index.10.js"
+   },
+   {
+    "inline": "coc__index.11.js"
+   },
+   {
+    "inline": "coc__index.12.js"
+   },
+   {
+    "src": "/coc-lobby.js?v=20261024fb"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/tool-cards.js?v=cfb3ef8d"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -2613,6 +3043,36 @@
     "href": "/coc-tracker.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-guides.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/coc-tracker.js?v=20261025v7"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -2743,6 +3203,36 @@
     "href": "/coc-tools.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/coc-armymaker.js?v=20261101ed"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -2866,6 +3356,33 @@
     "href": "/coc-tools.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-damage-calc.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -2996,6 +3513,33 @@
     "href": "/coc-tools.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-guides.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -3128,6 +3672,36 @@
     "href": "/tool-cards.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-guides.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/tool-cards.js?v=cfb3ef8d"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -3241,6 +3815,33 @@
     "href": "/coc-stats.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-stats.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -3357,6 +3958,36 @@
     "href": "/coc-legends.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/coc-legends.js?v=20261027vm"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -3486,6 +4117,36 @@
     "href": "/coc-tracker.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-guides.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/coc-tracker.js?v=20261025v7"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -3612,6 +4273,33 @@
     "href": "/coc-tools.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-guides.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -3747,6 +4435,36 @@
     "href": "/coc-tierlist.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-tierlist.js?v=20261112or"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -3873,6 +4591,33 @@
     "href": "/coc-tools.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-guides.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -3986,6 +4731,33 @@
     "href": "/coc-warplan.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-warplan.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -4106,6 +4878,42 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -4223,6 +5031,39 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -4343,6 +5184,42 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -4460,6 +5337,39 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -4580,6 +5490,42 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -4697,6 +5643,39 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -4817,6 +5796,42 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -4934,6 +5949,39 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -5054,6 +6102,42 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -5171,6 +6255,39 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -5291,6 +6408,42 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -5408,6 +6561,39 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -5528,6 +6714,42 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -5645,6 +6867,39 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -5765,6 +7020,42 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -5882,6 +7173,39 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -6002,6 +7326,42 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -6119,6 +7479,39 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -6239,6 +7632,36 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -6356,6 +7779,33 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -6476,6 +7926,42 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/army-sheet.js?v=20261025c"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -6593,6 +8079,39 @@
     "href": "/coc-hub-menus.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/legacy-js/thz-script.page-only.js"
+   },
+   {
+    "src": "/coc-events.js?v=20261027perf"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+   },
+   {
+    "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+   },
+   {
+    "src": "/th-layouts.js?v=20261101ed"
+   },
+   {
+    "src": "/coc-help.js"
+   },
+   {
+    "src": "/coc-more.js?v=20261028my"
+   },
+   {
+    "src": "/legacy-js/stb-hub-menus.js"
+   },
+   {
+    "src": "/coc-hub-menus.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -6666,6 +8185,18 @@
     "href": "/genshin-abyss.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-abyss.js?v=20261027ab"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -6736,6 +8267,18 @@
     "href": "/genshin-achievements.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-achievements.js?v=20261029a"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -6809,6 +8352,21 @@
     "href": "/genshin-endgame.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-events.js?v=20261027m"
+   },
+   {
+    "src": "/genshin-endgame.js?v=20261104cr"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -6879,6 +8437,18 @@
     "href": "/genshin-scorer.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-scorer.js?v=20261029a"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -6949,6 +8519,18 @@
     "href": "/genshin-artifacts.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-artifacts.js?v=20261104cr"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -7019,6 +8601,18 @@
     "href": "/genshin-banners.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-banners.js?v=20261104cr"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -7089,6 +8683,18 @@
     "href": "/genshin-birthdays.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-birthdays.js?v=20261104cr"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -7175,6 +8781,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Aino\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/aino\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -7263,6 +8883,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Albedo\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/albedo\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -7349,6 +8983,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Alhaitham\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/alhaitham\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -7437,6 +9085,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Aloy\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/aloy\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -7523,6 +9185,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Alyosha\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/alyosha\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -7611,6 +9287,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Amber\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/amber\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -7697,6 +9387,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Arataki Itto\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/arataki-itto\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -7785,6 +9489,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Arlecchino\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/arlecchino\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -7871,6 +9589,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Baizhu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/baizhu\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -7959,6 +9691,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Barbara\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/barbara\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -8045,6 +9791,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Beidou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/beidou\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -8133,6 +9893,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Bennett\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/bennett\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -8219,6 +9993,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Candace\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/candace\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -8307,6 +10095,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Charlotte\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/charlotte\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -8393,6 +10195,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chasca\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chasca\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -8481,6 +10297,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chevreuse\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chevreuse\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -8567,6 +10397,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chiori\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chiori\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -8655,6 +10499,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chongyun\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chongyun\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -8741,6 +10599,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Citlali\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/citlali\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -8829,6 +10701,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Clorinde\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/clorinde\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -8915,6 +10801,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Collei\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/collei\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9003,6 +10903,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Columbina\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/columbina\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -9089,6 +11003,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Cyno\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/cyno\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9177,6 +11105,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Dahlia\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/dahlia\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -9263,6 +11205,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Dehya\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/dehya\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9351,6 +11307,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Diluc\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/diluc\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -9437,6 +11407,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Diona\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/diona\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9525,6 +11509,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Dori\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/dori\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -9611,6 +11609,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Durin\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/durin\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9699,6 +11711,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Emilie\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/emilie\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -9785,6 +11811,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Escoffier\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/escoffier\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9873,6 +11913,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Eula\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/eula\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -9959,6 +12013,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Faruzan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/faruzan\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10047,6 +12115,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Fischl\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/fischl\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -10133,6 +12215,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Flins\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/flins\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10221,6 +12317,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Freminet\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/freminet\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -10307,6 +12417,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Furina\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/furina\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10395,6 +12519,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Gaming\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/gaming\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -10481,6 +12619,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ganyu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ganyu\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10569,6 +12721,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Gorou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/gorou\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -10655,6 +12821,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Hu Tao\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/hu-tao\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10743,6 +12923,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Iansan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/iansan\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -10829,6 +13023,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ifa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ifa\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10917,6 +13125,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Illuga\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/illuga\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -10987,6 +13209,18 @@
     "href": "/genshin-characters.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-characters.js?v=20261104cr"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -11073,6 +13307,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ineffa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ineffa\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11161,6 +13409,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Jahoda\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/jahoda\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -11247,6 +13509,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Jean\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/jean\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11335,6 +13611,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kachina\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kachina\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -11421,6 +13711,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kaedehara Kazuha\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kaedehara-kazuha\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11509,6 +13813,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kaeya\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kaeya\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -11595,6 +13913,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kamisato Ayaka\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kamisato-ayaka\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11683,6 +14015,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kamisato Ayato\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kamisato-ayato\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -11769,6 +14115,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kaveh\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kaveh\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11857,6 +14217,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Keqing\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/keqing\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -11943,6 +14317,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kinich\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kinich\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12031,6 +14419,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kirara\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kirara\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -12117,6 +14519,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Klee\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/klee\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12205,6 +14621,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kujou Sara\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kujou-sara\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -12291,6 +14721,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kuki Shinobu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kuki-shinobu\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12379,6 +14823,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lan Yan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lan-yan\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -12465,6 +14923,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lauma\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lauma\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12553,6 +15025,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Layla\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/layla\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -12639,6 +15125,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Linnea\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/linnea\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12727,6 +15227,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lisa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lisa\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -12813,6 +15327,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lohen\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lohen\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12901,6 +15429,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lynette\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lynette\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -12987,6 +15529,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lyney\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lyney\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13075,6 +15631,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mavuika\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mavuika\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -13161,6 +15731,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mika\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mika\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13249,6 +15833,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mona\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mona\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -13335,6 +15933,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mualani\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mualani\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13423,6 +16035,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nahida\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nahida\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -13509,6 +16135,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Navia\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/navia\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13597,6 +16237,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nefer\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nefer\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -13683,6 +16337,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Neuvillette\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/neuvillette\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13771,6 +16439,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nicole\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nicole\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -13857,6 +16539,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nilou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nilou\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13945,6 +16641,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ningguang\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ningguang\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -14031,6 +16741,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Noelle\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/noelle\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14119,6 +16843,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Odette\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/odette\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -14205,6 +16943,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ororon\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ororon\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14293,6 +17045,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Prune\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/prune\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -14379,6 +17145,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Qiqi\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/qiqi\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14467,6 +17247,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Raiden Shogun\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/raiden-shogun\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -14553,6 +17347,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Razor\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/razor\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14641,6 +17449,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Rosaria\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/rosaria\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -14727,6 +17549,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sandrone\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sandrone\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14815,6 +17651,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sangonomiya Kokomi\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sangonomiya-kokomi\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -14901,6 +17751,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sayu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sayu\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14989,6 +17853,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sethos\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sethos\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -15075,6 +17953,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Shenhe\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/shenhe\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15163,6 +18055,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Shikanoin Heizou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/shikanoin-heizou\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -15249,6 +18155,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sigewinne\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sigewinne\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15337,6 +18257,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Skirk\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/skirk\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -15423,6 +18357,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sucrose\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sucrose\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15511,6 +18459,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Tartaglia\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/tartaglia\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -15597,6 +18559,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Thoma\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/thoma\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15685,6 +18661,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Tighnari\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/tighnari\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -15771,6 +18761,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Varesa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/varesa\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15859,6 +18863,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Varka\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/varka\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -15945,6 +18963,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Venti\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/venti\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16033,6 +19065,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Vesna\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/vesna\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -16119,6 +19165,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Vodyanitsa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/vodyanitsa\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16207,6 +19267,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Wanderer\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/wanderer\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -16293,6 +19367,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Wriothesley\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/wriothesley\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16381,6 +19469,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xiangling\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xiangling\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -16467,6 +19569,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xianyun\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xianyun\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16555,6 +19671,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xiao\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xiao\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -16641,6 +19771,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xilonen\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xilonen\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16729,6 +19873,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xingqiu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xingqiu\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -16815,6 +19973,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xinyan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xinyan\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16903,6 +20075,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yae Miko\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yae-miko\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -16989,6 +20175,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yanfei\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yanfei\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17077,6 +20277,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yaoyao\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yaoyao\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -17163,6 +20377,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yelan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yelan\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17251,6 +20479,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yoimiya\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yoimiya\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -17337,6 +20579,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yumemizuki Mizuki\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yumemizuki-mizuki\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17425,6 +20681,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yun Jin\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yun-jin\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -17511,6 +20781,20 @@
    {
     "href": "/genshin-character.css"
    }
+  ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Zhongli\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/zhongli\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17599,6 +20883,20 @@
     "href": "/genshin-character.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-character.js?v=20261104ts"
+   }
+  ],
+  "jsonLd": [
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Zibai\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/zibai\"}]}"
+  ],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -17669,6 +20967,18 @@
     "href": "/genshin-codes.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-codes.js?v=20261027p"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -17739,6 +21049,18 @@
     "href": "/genshin-discover.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-discover.js?v=20261024b"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -17809,6 +21131,18 @@
     "href": "/genshin-enemies.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-enemies.js?v=20261104cr"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -17879,6 +21213,18 @@
     "href": "/genshin-discover.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-discover.js?v=20261024b"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -17949,6 +21295,18 @@
     "href": "/genshin-farm.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-farm.js?v=20261029a"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -18019,6 +21377,18 @@
     "href": "/genshin-glossary.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-glossary.js?v=20261029a"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -18089,6 +21459,18 @@
     "href": "/genshin-lobby.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-lobby.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-reactions.js?v=20261029a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -18165,6 +21547,18 @@
     "href": "/genshin-nations.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-nations.js?v=20261104cr"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -18235,6 +21629,18 @@
     "href": "/genshin-player.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-player.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -18305,6 +21711,18 @@
     "href": "/genshin-reactions.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-reactions.js?v=20261029a"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -18375,6 +21793,18 @@
     "href": "/genshin-reruns.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-reruns.js?v=20261104rr"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -18445,6 +21875,18 @@
     "href": "/genshin-tierlist.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-tierlist.js?v=20261101ed"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -18515,6 +21957,18 @@
     "href": "/genshin-timers.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-timers.js?v=20261029a"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -18585,6 +22039,18 @@
     "href": "/genshin-discover.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-discover.js?v=20261024b"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -18658,6 +22124,18 @@
     "href": "/genshin-weapons.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-weapons.js?v=20261029a"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -18728,6 +22206,18 @@
     "href": "/genshin-wishsim.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/genshin-skeleton.js?v=20261114sk"
+   },
+   {
+    "src": "/genshin-core.js?v=20261104cr"
+   },
+   {
+    "src": "/genshin-wishsim.js?v=20261029a"
+   }
+  ],
+  "jsonLd": [],
   "loader": false,
   "topBar": true,
   "secondary": {
@@ -18827,6 +22317,15 @@
     "inline": "index.1.css"
    }
   ],
+  "scripts": [
+   {
+    "inline": "index.0.js"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": null,
@@ -18932,6 +22431,33 @@
     "href": "/mc-lobby.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-commands.js?v=20261013c1"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   },
+   {
+    "src": "/article-cards.js?v=20261031logo"
+   },
+   {
+    "src": "/mc-font.js"
+   },
+   {
+    "src": "/mc-lobby-hero.js?v=20261028fast"
+   },
+   {
+    "src": "/mc-lobby.js?v=20261029res"
+   },
+   {
+    "src": "/mc-lobby-frames.js?v=20261028fast"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -19051,6 +22577,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-commands.js?v=20261013c1"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -19170,6 +22708,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-modpacks.js?v=20261029cards"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -19289,6 +22839,12 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -19411,6 +22967,15 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -19530,6 +23095,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-modpacks.js?v=20261029cards"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -19649,6 +23226,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-packs.js?v=20261029cards"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -19768,6 +23357,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-seeds.js?v=20261022sm"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -19887,6 +23488,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-shaders.js?v=20261029cards"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -20012,6 +23625,24 @@
     "href": "/mc-worlds.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-font.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-lobby.js?v=20261029res"
+   },
+   {
+    "src": "/mc-worlds.js?v=20261029sbar2"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -20134,6 +23765,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-anvil.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -20256,6 +23899,21 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-dyes.js?v=20261013t5"
+   },
+   {
+    "src": "/mc-armor.js?v=20261013t5"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -20378,6 +24036,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-banner.js?v=20261013b3"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -20500,6 +24170,21 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-dyes.js?v=20261013t5"
+   },
+   {
+    "src": "/mc-beacon.js?v=20261013t5"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -20622,6 +24307,24 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-font.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-text.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-book.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -20744,6 +24447,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-circle.js?v=20261013t5"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -20866,6 +24581,21 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-font.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-colors.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -20988,6 +24718,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-coords.js?v=20261013t5"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -21110,6 +24852,21 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-items.js?v=20261018a"
+   },
+   {
+    "src": "/mc-enchant.js?v=20261018a"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -21232,6 +24989,21 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-dyes.js?v=20261013t5"
+   },
+   {
+    "src": "/mc-firework.js?v=20261019a"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -21354,6 +25126,15 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -21476,6 +25257,33 @@
     "href": "/mc-tool.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-items.js?v=20261018a"
+   },
+   {
+    "src": "/mc-mob3d.js?v=20261019v16"
+   },
+   {
+    "src": "/mc-font.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-dyes.js?v=20261013t5"
+   },
+   {
+    "src": "/mc-firework.js?v=20261019a"
+   },
+   {
+    "src": "/mc-mob.js?v=20261019v20"
+   },
+   {
+    "src": "/mc-home.js?v=20261018tr"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -21598,6 +25406,24 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-font.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-text.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-motd.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -21720,6 +25546,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-potion.js?v=20261019c1"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -21842,6 +25680,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-repair.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -21970,6 +25820,21 @@
     "href": "/mc-seedmap.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/leaflet/leaflet.js?v=1.9.4"
+   },
+   {
+    "src": "/mc-seedmap.js?v=1"
+   },
+   {
+    "src": "/mc-home.js?v=20261018tr"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -22092,6 +25957,24 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-font.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-text.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-sign.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -22214,6 +26097,18 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-skin-editor.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -22336,6 +26231,15 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -22458,6 +26362,24 @@
     "href": "/mc-hero.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/mc-java.js?v=20261029res"
+   },
+   {
+    "src": "/mc-font.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-text.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-tellraw.js?v=20261013n9"
+   },
+   {
+    "src": "/mc-home.js?v=20261014nd"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -22519,6 +26441,8 @@
     "inline": "tekken__index.2.css"
    }
   ],
+  "scripts": [],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -22592,6 +26516,12 @@
     "inline": "valorant__agents__astra.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -22665,6 +26595,12 @@
     "inline": "valorant__agents__breach.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -22738,6 +26674,12 @@
     "inline": "valorant__agents__brimstone.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -22811,6 +26753,12 @@
     "inline": "valorant__agents__chamber.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -22884,6 +26832,12 @@
     "inline": "valorant__agents__clove.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -22957,6 +26911,12 @@
     "inline": "valorant__agents__cypher.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23030,6 +26990,12 @@
     "inline": "valorant__agents__deadlock.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23103,6 +27069,12 @@
     "inline": "valorant__agents__fade.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23176,6 +27148,12 @@
     "inline": "valorant__agents__gekko.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23249,6 +27227,12 @@
     "inline": "valorant__agents__harbor.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23322,6 +27306,12 @@
     "inline": "valorant__agents__hush.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23395,6 +27385,12 @@
     "inline": "valorant__agents__index.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23468,6 +27464,12 @@
     "inline": "valorant__agents__iso.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23541,6 +27543,12 @@
     "inline": "valorant__agents__jett.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23614,6 +27622,12 @@
     "inline": "valorant__agents__kay-o.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23687,6 +27701,12 @@
     "inline": "valorant__agents__killjoy.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23760,6 +27780,12 @@
     "inline": "valorant__agents__miks.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23833,6 +27859,12 @@
     "inline": "valorant__agents__neon.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23906,6 +27938,12 @@
     "inline": "valorant__agents__omen.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -23979,6 +28017,12 @@
     "inline": "valorant__agents__phoenix.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24052,6 +28096,12 @@
     "inline": "valorant__agents__raze.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24125,6 +28175,12 @@
     "inline": "valorant__agents__reyna.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24198,6 +28254,12 @@
     "inline": "valorant__agents__sage.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24271,6 +28333,12 @@
     "inline": "valorant__agents__skye.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24344,6 +28412,12 @@
     "inline": "valorant__agents__sova.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24417,6 +28491,12 @@
     "inline": "valorant__agents__tejo.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24490,6 +28570,12 @@
     "inline": "valorant__agents__veto.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24563,6 +28649,12 @@
     "inline": "valorant__agents__viper.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24636,6 +28728,12 @@
     "inline": "valorant__agents__vyse.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24709,6 +28807,12 @@
     "inline": "valorant__agents__waylay.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24782,6 +28886,12 @@
     "inline": "valorant__agents__yoru.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-agents.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24855,6 +28965,12 @@
     "inline": "valorant__chat-art-gallery.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-chatart.js?v=20261101pixelgun"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -24928,6 +29044,12 @@
     "inline": "valorant__chat-art.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-chatart.js?v=20261101pixelgun"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25001,6 +29123,12 @@
     "inline": "valorant__crosshair-gallery.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-crosshairs.js?v=20261102hot"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25074,6 +29202,12 @@
     "inline": "valorant__crosshairs.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-crosshairs.js?v=20261102hot"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25147,6 +29281,12 @@
     "inline": "valorant__index.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-lobby.js?v=20261102rl"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25220,6 +29360,12 @@
     "inline": "valorant__instalock-roulette.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-roulette.js?v=20261102b"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25293,6 +29439,15 @@
     "inline": "valorant__leaderboard.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-line.js?v=20261101a"
+   },
+   {
+    "src": "/valorant-leaderboard.js?v=20261101q"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25366,6 +29521,12 @@
     "inline": "valorant__maps__abyss.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25439,6 +29600,12 @@
     "inline": "valorant__maps__ascent.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25512,6 +29679,12 @@
     "inline": "valorant__maps__basic-training.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25585,6 +29758,12 @@
     "inline": "valorant__maps__bind.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25658,6 +29837,12 @@
     "inline": "valorant__maps__breeze.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25731,6 +29916,12 @@
     "inline": "valorant__maps__corrode.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25804,6 +29995,12 @@
     "inline": "valorant__maps__district.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25877,6 +30074,12 @@
     "inline": "valorant__maps__drift.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -25950,6 +30153,12 @@
     "inline": "valorant__maps__fracture.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26023,6 +30232,12 @@
     "inline": "valorant__maps__gauntlet.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26096,6 +30311,12 @@
     "inline": "valorant__maps__glitch.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26169,6 +30390,12 @@
     "inline": "valorant__maps__haven.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26242,6 +30469,12 @@
     "inline": "valorant__maps__icebox.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26315,6 +30548,12 @@
     "inline": "valorant__maps__index.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26388,6 +30627,12 @@
     "inline": "valorant__maps__kasbah.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26461,6 +30706,12 @@
     "inline": "valorant__maps__lotus.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26534,6 +30785,12 @@
     "inline": "valorant__maps__pearl.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26607,6 +30864,12 @@
     "inline": "valorant__maps__piazza.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26680,6 +30943,12 @@
     "inline": "valorant__maps__skirmish.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26753,6 +31022,12 @@
     "inline": "valorant__maps__split.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26826,6 +31101,12 @@
     "inline": "valorant__maps__summit.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26899,6 +31180,12 @@
     "inline": "valorant__maps__sunset.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -26972,6 +31259,12 @@
     "inline": "valorant__maps__the-range.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-maps.js?v=20261101x3"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -27045,6 +31338,15 @@
     "inline": "valorant__player__index.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-line.js?v=20261101a"
+   },
+   {
+    "src": "/valorant-player.js?v=20261101q"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -27118,6 +31420,12 @@
     "inline": "valorant__ranks.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-ranks.js?v=20261030a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -27191,6 +31499,12 @@
     "inline": "valorant__sensitivity.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-sensitivity.js?v=20261030a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
@@ -27264,6 +31578,12 @@
     "inline": "valorant__weapons.0.css"
    }
   ],
+  "scripts": [
+   {
+    "src": "/valorant-weapons.js?v=20261102a"
+   }
+  ],
+  "jsonLd": [],
   "loader": true,
   "topBar": true,
   "secondary": {
