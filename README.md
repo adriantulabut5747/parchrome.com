@@ -7,7 +7,12 @@ still looks and behaves the same.
 
 The full plan is in the Claude Doc "Parchrome: how it works and the React plan".
 
-## Where it stands (phase 1)
+## Where it stands
+
+Phase 2 (branch `phase-2-valorant`): every Valorant page is rebuilt in React
+(see "Phase 2" below). Other games still come from phase 1.
+
+Phase 1:
 
 - The shared layout is React: top bar, desktop bar (breadcrumb, section
   links, hover menus, search box), sidebar, phone bottom bar, More sheet,
@@ -91,20 +96,49 @@ the same markup and class names as today, so today's CSS still styles it.
   game switches the page in place (`app/shell/clientLinks.ts`); the bars,
   sidebar and styles stay. Any other link loads a page, as today.
 - The game's stylesheets load once, in its layout route
-  (`sectionStyles()` in `app/legacy/load.server.ts`).
+  (`sectionStyles()` in `app/legacy/load.server.ts`), and only the page on
+  screen has its own sheets switched on (`switchSheets()` in
+  `app/legacy/LegacyStyles.tsx`), so one page's styles can't leak into another.
+- A click on a link to the page you're already on (another `?c=` code on the
+  crosshair maker, say) is left to the page or the browser.
 - Anything that reads the address's query string (the agents' `?role=`)
   waits until React has taken over the built HTML (`useHydrated`).
 
-Rebuilt so far: Valorant agents (the roster and all 30 agent pages), maps (the
-list and all 22 maps), the sensitivity converter and the ranks page. The
-tester checks them against today's site like every other page, and for every
-page it now also compares the whole page body element by element (the look
-check only sees the first screen). For the rebuilt pages it also clicks and
-types through each control on both sites and compares the results.
+Rebuilt: all of Valorant (65 pages). The lobby, the agents (the roster and all
+30 agent pages), the maps (the list and all 22 maps), the player page, and the
+tools: sensitivity converter, ranks, weapons, leaderboard, instalock roulette,
+crosshair maker and gallery, chat art maker and gallery. The tester checks
+them against today's site like every other page, and for every page it also
+compares the whole page body element by element (the look check only sees the
+first screen). For the rebuilt pages it also clicks and types through each
+control on both sites and compares the results (`--runs=lobby,player,...` runs
+some of them; `PARITY_DUMP=1` saves what each site showed).
+
+The live parts come from hosts the tester may not reach (our Worker, HenrikDev,
+VLR), so its gesture runs answer those calls with the same made-up data on both
+sites, freeze the clock where a countdown or "2h ago" shows, give both sites
+the same random numbers (reset each time a JSON file is read), and give a
+fixed number to random draws made inside an animation frame (the roulette's
+click sounds draw one per frame, and frames don't line up between two runs).
+
+The player page reads the Riot ID from `?id=` or from `/valorant/player/<id>`.
+The second form needs the host to send every `/valorant/player/*` address to
+the player page (today's `_redirects` does that on Netlify); GitHub Pages
+can't, so links there use `?id=`, as today.
+
+The old player page logged each search to a Firestore project. Its config isn't
+kept in this repo: build with `VITE_SEARCH_LOG='<that config as JSON>'` to turn
+the log back on.
 
 `scripts/html-to-jsx.mjs` turns an old page body into JSX, as a starting point
 for rebuilding a hand-written page.
 
-One deliberate difference: a map page's tray of maps now centres the current
-map once the web fonts are in; today's page measured before that and stopped
-short of the middle.
+Deliberate differences from today's site:
+
+- A map page's tray of maps centres the current map once the web fonts are in;
+  today's page measured before that and stopped short of the middle.
+- Each page's own styles are on only while it shows (above). Today the
+  sensitivity page's sheet made the roulette page 638 px taller on a computer.
+- The leaderboard always centres the row you jumped to.
+- The player page's Maps tab says how many recent games the sides come from;
+  today it printed the code for the number instead of the number.
