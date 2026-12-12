@@ -2652,13 +2652,13 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/coc-guides.js?v=20261101ed"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -2794,18 +2794,6 @@
     "inline": "coc__index.2.css"
    },
    {
-    "inline": "coc__index.3.css"
-   },
-   {
-    "inline": "coc__index.4.css"
-   },
-   {
-    "inline": "coc__index.5.css"
-   },
-   {
-    "inline": "coc__index.6.css"
-   },
-   {
     "href": "/coc-cards.css"
    },
    {
@@ -2816,6 +2804,18 @@
    },
    {
     "href": "/coc-villager.css"
+   },
+   {
+    "inline": "coc__index.3.css"
+   },
+   {
+    "inline": "coc__index.4.css"
+   },
+   {
+    "inline": "coc__index.5.css"
+   },
+   {
+    "inline": "coc__index.6.css"
    },
    {
     "inline": "coc__index.7.css"
@@ -2831,18 +2831,6 @@
    },
    {
     "inline": "coc__index.11.css"
-   },
-   {
-    "inline": "coc__index.12.css"
-   },
-   {
-    "inline": "coc__index.13.css"
-   },
-   {
-    "inline": "coc__index.14.css"
-   },
-   {
-    "inline": "coc__index.15.css"
    }
   ],
   "scripts": [
@@ -2889,19 +2877,16 @@
     "inline": "coc__index.11.js"
    },
    {
-    "inline": "coc__index.12.js"
-   },
-   {
     "src": "/coc-lobby.js?v=20261024fb"
    },
    {
     "src": "/article-cards.js?v=20261031logo"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -3048,13 +3033,13 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/coc-guides.js?v=20261101ed"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -3208,7 +3193,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "/coc-armymaker.js?v=20261101ed"
@@ -3217,10 +3202,10 @@
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -3361,16 +3346,16 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/coc-damage-calc.js?v=20261101ed"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -3518,16 +3503,16 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/coc-guides.js?v=20261101ed"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -3677,16 +3662,16 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/coc-guides.js?v=20261101ed"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -3820,16 +3805,16 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/coc-stats.js?v=20261101ed"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -3963,10 +3948,10 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/army-sheet.js?v=20261025c"
@@ -3975,7 +3960,7 @@
     "src": "/coc-legends.js?v=20261027vm"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -4122,16 +4107,16 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/coc-guides.js?v=20261101ed"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -4278,16 +4263,16 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/coc-guides.js?v=20261101ed"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -4440,10 +4425,10 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/coc-tierlist.js?v=20261112or"
@@ -4452,7 +4437,7 @@
     "src": "/article-cards.js?v=20261031logo"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -4596,16 +4581,16 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/coc-guides.js?v=20261101ed"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -4736,16 +4721,16 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
     "src": "/coc-warplan.js?v=20261101ed"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -4883,7 +4868,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -4895,10 +4880,10 @@
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -5036,7 +5021,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -5045,10 +5030,10 @@
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -5189,7 +5174,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -5201,10 +5186,10 @@
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -5342,7 +5327,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -5351,10 +5336,10 @@
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -5495,7 +5480,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -5507,10 +5492,10 @@
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -5648,7 +5633,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -5657,10 +5642,10 @@
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -5801,7 +5786,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -5813,10 +5798,10 @@
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -5954,7 +5939,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -5963,10 +5948,10 @@
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -6107,7 +6092,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -6119,10 +6104,10 @@
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -6260,7 +6245,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -6269,10 +6254,10 @@
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -6413,7 +6398,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -6425,10 +6410,10 @@
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -6566,7 +6551,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -6575,10 +6560,10 @@
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -6719,7 +6704,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -6731,10 +6716,10 @@
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -6872,7 +6857,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -6881,10 +6866,10 @@
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -7025,7 +7010,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -7037,10 +7022,10 @@
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -7178,7 +7163,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -7187,10 +7172,10 @@
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -7331,7 +7316,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -7343,10 +7328,10 @@
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -7484,7 +7469,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -7493,10 +7478,10 @@
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -7637,16 +7622,16 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -7784,13 +7769,13 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -7931,7 +7916,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -7943,10 +7928,10 @@
     "src": "/army-sheet.js?v=20261025c"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -8084,7 +8069,7 @@
     "src": "/legacy-js/thz-script.page-only.js"
    },
    {
-    "src": "/coc-events.js?v=20261027perf"
+    "src": "/coc-events.js?v=20261211cl"
    },
    {
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
@@ -8093,10 +8078,10 @@
     "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
    },
    {
-    "src": "/th-layouts.js?v=20261101ed"
+    "src": "/th-layouts.js?v=20261211cl"
    },
    {
-    "src": "/coc-help.js"
+    "src": "/coc-help.js?v=20261211cl"
    },
    {
     "src": "/coc-more.js?v=20261028my"
@@ -22433,13 +22418,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
-    "src": "/mc-commands.js?v=20261013c1"
+    "src": "/mc-commands.js?v=20261211cl"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    },
    {
     "src": "/article-cards.js?v=20261031logo"
@@ -22579,13 +22564,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
-    "src": "/mc-commands.js?v=20261013c1"
+    "src": "/mc-commands.js?v=20261211cl"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -22710,13 +22695,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
-    "src": "/mc-modpacks.js?v=20261029cards"
+    "src": "/mc-modpacks.js?v=20261211cl"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -22841,7 +22826,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -22969,10 +22954,10 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -23097,13 +23082,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
-    "src": "/mc-modpacks.js?v=20261029cards"
+    "src": "/mc-modpacks.js?v=20261211cl"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -23228,13 +23213,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
-    "src": "/mc-packs.js?v=20261029cards"
+    "src": "/mc-packs.js?v=20261211cl"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -23359,13 +23344,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
-    "src": "/mc-seeds.js?v=20261022sm"
+    "src": "/mc-seeds.js?v=20261211cl"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -23490,13 +23475,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
-    "src": "/mc-shaders.js?v=20261029cards"
+    "src": "/mc-shaders.js?v=20261211cl"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -23627,7 +23612,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-font.js?v=20261013n9"
@@ -23639,7 +23624,7 @@
     "src": "/mc-worlds.js?v=20261029sbar2"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -23767,13 +23752,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-anvil.js?v=20261013n9"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -23901,7 +23886,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-dyes.js?v=20261013t5"
@@ -23910,7 +23895,7 @@
     "src": "/mc-armor.js?v=20261013t5"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -24038,13 +24023,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-banner.js?v=20261013b3"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -24172,7 +24157,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-dyes.js?v=20261013t5"
@@ -24181,7 +24166,7 @@
     "src": "/mc-beacon.js?v=20261013t5"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -24309,7 +24294,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-font.js?v=20261013n9"
@@ -24321,7 +24306,7 @@
     "src": "/mc-book.js?v=20261013n9"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -24449,13 +24434,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-circle.js?v=20261013t5"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -24583,7 +24568,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-font.js?v=20261013n9"
@@ -24592,7 +24577,7 @@
     "src": "/mc-colors.js?v=20261013n9"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -24720,13 +24705,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-coords.js?v=20261013t5"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -24854,7 +24839,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-items.js?v=20261018a"
@@ -24863,7 +24848,7 @@
     "src": "/mc-enchant.js?v=20261018a"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -24991,7 +24976,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-dyes.js?v=20261013t5"
@@ -25000,7 +24985,7 @@
     "src": "/mc-firework.js?v=20261019a"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -25128,10 +25113,10 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -25259,7 +25244,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-items.js?v=20261018a"
@@ -25280,7 +25265,7 @@
     "src": "/mc-mob.js?v=20261019v20"
    },
    {
-    "src": "/mc-home.js?v=20261018tr"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -25408,7 +25393,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-font.js?v=20261013n9"
@@ -25420,7 +25405,7 @@
     "src": "/mc-motd.js?v=20261013n9"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -25548,13 +25533,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-potion.js?v=20261019c1"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -25682,13 +25667,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-repair.js?v=20261013n9"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -25822,7 +25807,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/leaflet/leaflet.js?v=1.9.4"
@@ -25831,7 +25816,7 @@
     "src": "/mc-seedmap.js?v=1"
    },
    {
-    "src": "/mc-home.js?v=20261018tr"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -25959,7 +25944,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-font.js?v=20261013n9"
@@ -25971,7 +25956,7 @@
     "src": "/mc-sign.js?v=20261013n9"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -26099,13 +26084,13 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-skin-editor.js?v=20261013n9"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -26233,10 +26218,10 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -26364,7 +26349,7 @@
   ],
   "scripts": [
    {
-    "src": "/mc-java.js?v=20261029res"
+    "src": "/mc-java.js?v=20261211cl"
    },
    {
     "src": "/mc-font.js?v=20261013n9"
@@ -26376,7 +26361,7 @@
     "src": "/mc-tellraw.js?v=20261013n9"
    },
    {
-    "src": "/mc-home.js?v=20261014nd"
+    "src": "/mc-home.js?v=20261211cl"
    }
   ],
   "jsonLd": [],
@@ -31343,7 +31328,7 @@
     "src": "/valorant-line.js?v=20261101a"
    },
    {
-    "src": "/valorant-player.js?v=20261101q"
+    "src": "/valorant-player.js?v=20261211cl"
    }
   ],
   "jsonLd": [],

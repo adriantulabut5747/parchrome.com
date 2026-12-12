@@ -86,7 +86,11 @@ const THZ_TRIMMED = '/legacy-js/thz-script.page-only.js';
     return text.slice(0, a) + '// [removed for the new app: ' + start.split('\n')[0].replace(/^\/\/ ?/, '') + ']\n' + text.slice(b);
   };
   let t = cut(src, '// PAGE LOADER', '\nfunction toggleCC');
-  t = t && cut(t, '// BOTTOM NAV / DESKTOP SUB NAV / MORE MENU', '// Highlight the active');
+  // Before the clean-up (Dec 2026) the More sheet code sat here too; after
+  // it, only the bottom bar auto-hide. Cut from whichever comes first.
+  const second = ['// BOTTOM NAV / DESKTOP SUB NAV / MORE MENU', '// BOTTOM NAV AUTO-HIDE ON SCROLL']
+    .filter(m => t && t.includes(m)).sort((x, y) => t.indexOf(x) - t.indexOf(y))[0];
+  t = t && second ? cut(t, second, '// Highlight the active') : null;
   if (t) {
     // The removed part opened with a "// ====" rule line; drop its orphan.
     fs.mkdirSync(path.join(out.public, 'legacy-js'), { recursive: true });
