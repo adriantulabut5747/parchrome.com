@@ -2652,11 +2652,11 @@ controls there. */
 .sidebar .top-box-item span,
 .sidebar .triple-a-game span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* 10. GAME GLYPHS (Nov 12 2026). Featured games show our own one-colour SVGs
-      (site/icons/sidebar/, sidebar.json "glyph"), not the games' app icons: the
-      publishers' terms don't allow their logos here. Grey at rest, white on
-      hover, red when it's the page you're on. Triple A rows keep their pictures,
-      desaturated so they sit quietly under the glyphs. */
+/* 10. GAME ICONS. From Nov 12 2026 the featured games showed our own one-colour
+      SVGs (icons/sidebar/, sidebar.json "glyph") in place of the games' app icons.
+      Dec 12 2026 (Adrian): the games' own icons are back; a glyph only shows for a
+      game with no icon. Glyphs: grey at rest, white on hover, red on the page
+      you're on. Triple A rows stay desaturated so they sit under the featured games. */
 .sidebar .sidebar-glyph {
   width: var(--sidebar-icon-lg);
   height: var(--sidebar-icon-lg);

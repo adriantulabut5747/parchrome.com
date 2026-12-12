@@ -71,9 +71,10 @@ export function Sidebar() {
       <div className="games-container" id="games-container">
         {sidebar.games.concat(sidebar.upcoming || []).map(game => (
           <a key={game.name} href={game.link ? withBase(game.link) : undefined} className={'game' + (isActive(game, current) ? ' active' : '')}>
-            {game.glyph
-              ? <i className="sidebar-glyph" style={{ '--glyph': `url('${withBase(game.glyph)}')` } as React.CSSProperties} aria-hidden="true" />
-              : <img src={withBase(game.icon)} className="sidebar-icon" alt="" />}
+            {/* the games' own icons (Adrian, Dec 12 2026); the one-colour glyph is only a fallback now */}
+            {game.icon || !game.glyph
+              ? <img src={withBase(game.icon)} className="sidebar-icon" alt="" />
+              : <i className="sidebar-glyph" style={{ '--glyph': `url('${withBase(game.glyph)}')` } as React.CSSProperties} aria-hidden="true" />}
             <span>{game.name}</span>
           </a>
         ))}
