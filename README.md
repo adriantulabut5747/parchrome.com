@@ -9,8 +9,8 @@ The full plan is in the Claude Doc "Parchrome: how it works and the React plan".
 
 ## Where it stands
 
-Phase 2 (branch `phase-2-valorant`): every Valorant and Call of Duty: Mobile
-page is rebuilt in React (see "Phase 2" below). Other games still come from
+Phase 2 (branch `phase-2-valorant`): every Valorant, Call of Duty: Mobile and
+Clash Royale page is rebuilt in React (see "Phase 2" below). Other games still come from
 phase 1.
 
 Phase 1:
@@ -63,7 +63,8 @@ then pushed as is to the `gh-pages` branch.
 The feedback form (`app/shell/feedback.ts`) sends to the same Firestore as today's
 site. Its settings stay out of the repo: build with `VITE_FEEDBACK_FIREBASE` set to
 that config as JSON (the `FIREBASE_CONFIG` in today's `11layout.js`). Without it
-the form shows but can't send.
+the form shows but can't send. Clash Royale's likes use the same project
+(`feedbackFirestore()`), so they need that setting too.
 
 ## Parity tester
 
@@ -99,6 +100,9 @@ app/
   routes/codm/        phase 2: the rebuilt Call of Duty: Mobile pages (layout + one page file)
   sections/valorant/  the React pieces those pages are drawn from
   sections/codm/      the same for Call of Duty: Mobile
+  routes/cr/          phase 2: the rebuilt Clash Royale pages (layout + one page file)
+  sections/cr/        their pieces: core.ts (cards, deck names, copy links), parts,
+                      social (likes and share), one file per page
   shell/              the shared layout, one file per part
   data/               nav data: sidebar, game nav, search, footer, articles;
                       data/valorant/ holds the agents (and later maps...) data
@@ -155,6 +159,15 @@ season comes from ggseason.com once per visit (`sections/codm/season.ts`) and
 the time-to-kill maths is one file (`sections/codm/ttk.ts`) for the lobby and
 Gun Stats. Their tester runs are named `codm...` (`--runs=codmLobby,...`).
 
+Rebuilt: all of Clash Royale (5 pages). The lobby (Steal the crown, every page,
+crown decks, win conditions, the card wall), Decks (the finder, likes, share,
+the numbers under each deck), Cards (filters, grid and table, the win rate
+chart, the card panel with its deep link), the Deck Builder and the
+Leaderboard (search, filters, a drawer per player, pages, clans and the climb
+once the file has 100+ players). Data comes from `cr-cards.json`,
+`cr-decks.json` and `cr-top.json`, as today. Their tester runs are named
+`cr...` (`--runs=crLobby,crDecks,crCards,crBuilder,crBoard`).
+
 The live parts come from hosts the tester may not reach (our Worker, HenrikDev,
 VLR, ggseason), so its gesture runs answer those calls with the same made-up data on both
 sites, freeze the clock where a countdown or "2h ago" shows, give both sites
@@ -183,3 +196,5 @@ Deliberate differences from today's site:
 - The leaderboard always centres the row you jumped to.
 - The player page's Maps tab says how many recent games the sides come from;
   today it printed the code for the number instead of the number.
+- Clash Royale's card panel keeps its arrow keys after the first step; today
+  the panel lost its focus when it redrew, so only the first press worked.

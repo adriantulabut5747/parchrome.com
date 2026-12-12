@@ -54,6 +54,18 @@ function firebaseReady() {
   return fbLoad;
 }
 
+/**
+ * The feedback project's Firestore, for other parts of the site that keep a little shared data there
+ * (Clash Royale deck likes go in layoutLikes). Loads Firebase on first use; fails without the settings.
+ */
+export function feedbackFirestore(): Promise<any> { // eslint-disable-line @typescript-eslint/no-explicit-any
+  return firebaseReady().then(() => {
+    const f = fb()!;
+    if (!f.apps.length) f.initializeApp(CONFIG!);
+    return f.firestore();
+  });
+}
+
 let modal: HTMLDialogElement | null = null;
 function showModal(text: string, type?: 'success') {
   if (!modal) {
