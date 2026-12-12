@@ -1,0 +1,10 @@
+/* Fixes on top of today's home page (.legacy/css/index.*.css), loaded after its own styles.
+   They live here because .legacy/ is re-imported from parcore.com and not committed.
+   When the home page is rebuilt as React, these move into its own styles. */
+
+/* Section titles: one size and one spacing (Dec 12 2026, Adrian). "Recently Added" was the
+   only title not in a .hm-head box, and phones shrank it to 16px against 24px for the rest. */
+.hm-pt-head { font-size: var(--fs-title-orb); padding: 12px 0; margin-bottom: 24px; }
+@media (max-width: 970px) {
+  .hm-pt-head { font-size: var(--fs-title-orb); margin-bottom: 18px; }
+}

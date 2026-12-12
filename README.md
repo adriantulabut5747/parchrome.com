@@ -95,6 +95,8 @@ app/
   data/               nav data: sidebar, game nav, search, footer, articles;
                       data/valorant/ holds the agents (and later maps...) data
   legacy/             the page list and the build-time reader for old page bodies
+  legacy/fixes/       our own CSS fixes to an old page (<key>.css, e.g. index.css for home),
+                      loaded after its styles; the parity tester will show these as differences
   styles/shell.css    the shared stylesheet (today's 11layout.css, unchanged)
 scripts/
   import-old-site.mjs reads today's site

@@ -18,9 +18,21 @@ export function findPage(pathname: string): LegacyPage | undefined {
   return byPath.get(pathname) || byPath.get(pathname.endsWith('/') ? pathname.slice(0, -1) : pathname + '/');
 }
 
+// Our own fixes to an old page, kept in app/legacy/fixes/<key>.css and loaded after its styles.
+const fixesDir = path.resolve('app/legacy/fixes');
+const fixesFor = (page: LegacyPage) => {
+  const file = path.join(fixesDir, page.key.replace(/\//g, '__') + '.css');
+  return fs.existsSync(file) ? rebase(fs.readFileSync(file, 'utf8')) : null;
+};
+
 export function loadPage(page: LegacyPage): LegacyPageData {
   const inlineCss: Record<string, string> = {};
   for (const s of page.styles) if ('inline' in s) inlineCss[s.inline] = read('css', s.inline);
+  const fixes = fixesFor(page);
+  if (fixes) {
+    page = { ...page, styles: [...page.styles, { inline: 'fixes.' + page.key + '.css' }] };
+    inlineCss['fixes.' + page.key + '.css'] = fixes;
+  }
   const inlineJs: Record<string, string> = {};
   for (const s of page.scripts) if ('inline' in s) inlineJs[s.inline] = read('js', s.inline);
   return {
