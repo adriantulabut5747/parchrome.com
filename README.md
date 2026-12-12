@@ -95,6 +95,16 @@ the same markup and class names as today, so today's CSS still styles it.
 - Anything that reads the address's query string (the agents' `?role=`)
   waits until React has taken over the built HTML (`useHydrated`).
 
-Rebuilt so far: Valorant agents (the roster and all 30 agent pages). The tester
-checks them against today's site like every other page, plus the roster's
-filters and sorting (same results as today) and the in-place switching.
+Rebuilt so far: Valorant agents (the roster and all 30 agent pages), maps (the
+list and all 22 maps), the sensitivity converter and the ranks page. The
+tester checks them against today's site like every other page, and for every
+page it now also compares the whole page body element by element (the look
+check only sees the first screen). For the rebuilt pages it also clicks and
+types through each control on both sites and compares the results.
+
+`scripts/html-to-jsx.mjs` turns an old page body into JSX, as a starting point
+for rebuilding a hand-written page.
+
+One deliberate difference: a map page's tray of maps now centres the current
+map once the web fonts are in; today's page measured before that and stopped
+short of the middle.

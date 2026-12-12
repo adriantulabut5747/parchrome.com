@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { data } from 'react-router';
 import { LegacyStyles } from '~/legacy/LegacyStyles';
 import { pageMeta } from '~/legacy/meta';
+import { requestPath } from '~/legacy/requestPath';
 import { runLegacyScripts } from '~/legacy/runScripts';
 import { AppShell } from '~/shell/AppShell';
 import { Raw } from '~/shell/Raw';
@@ -15,11 +16,7 @@ import type { Route } from './+types/page';
 
 export async function loader({ request }: Route.LoaderArgs) {
   const { findPage, loadPage } = await import('~/legacy/load.server');
-  const base = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
-  let pathname = decodeURIComponent(new URL(request.url).pathname);
-  if (base && pathname.startsWith(base)) pathname = pathname.slice(base.length) || '/';
-  // Client navigations ask for "<address>.data" ("/_root.data" for the home page).
-  if (pathname.endsWith('.data')) pathname = pathname.slice(0, -5).replace(/\/(_root|_)$/, '/');
+  const pathname = requestPath(request);
   const page = findPage(pathname);
   if (!page) { console.warn('[page] not found:', request.url); throw data('Not found', { status: 404 }); }
   return loadPage(page);

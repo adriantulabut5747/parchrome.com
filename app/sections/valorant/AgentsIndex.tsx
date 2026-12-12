@@ -35,6 +35,9 @@ const COLUMNS: Array<{ label: string; value: (a: Agent) => string | number }> = 
   { label: 'Patch', value: a => a.i },
 ];
 
+/** A cell's sort value, as the page's data-v had it. */
+const v = (col: number, a: Agent) => String(COLUMNS[col].value(a));
+
 export function AgentsIndex() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -149,13 +152,13 @@ export function AgentsIndex() {
             <tbody>
               {rows.map(a => (
                 <tr key={a.slug} data-role={a.role.toLowerCase()} data-name={a.name.toLowerCase()} hidden={!shows(a)}>
-                  <td>{a.i}</td>
-                  <td><a className="va-t-agent" href={u(`/valorant/agents/${a.slug}`)}><AgentIcon a={a} size={32} /><b>{a.name}</b></a></td>
-                  <td><span className="va-t-role"><RoleImg role={a.role} size={16} />{a.role}</span></td>
-                  <td>{a.realName || <small>Not revealed</small>}</td>
-                  <td>{a.origin || <small>Not revealed</small>}</td>
-                  <td>{day(a.released)}</td>
-                  <td>{a.patch}</td>
+                  <td data-v={v(0, a)}>{a.i}</td>
+                  <td data-v={v(1, a)}><a className="va-t-agent" href={u(`/valorant/agents/${a.slug}`)}><AgentIcon a={a} size={32} /><b>{a.name}</b></a></td>
+                  <td data-v={v(2, a)}><span className="va-t-role"><RoleImg role={a.role} size={16} />{a.role}</span></td>
+                  <td data-v={v(3, a)}>{a.realName || <small>Not revealed</small>}</td>
+                  <td data-v={v(4, a)}>{a.origin || <small>Not revealed</small>}</td>
+                  <td data-v={v(5, a)}>{day(a.released)}</td>
+                  <td data-v={v(6, a)}>{a.patch}</td>
                 </tr>
               ))}
             </tbody>

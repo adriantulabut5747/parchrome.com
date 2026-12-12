@@ -3,21 +3,17 @@
 // styles of every rebuilt page load once, here. Pages not rebuilt yet still
 // come from routes/page.tsx and load as pages.
 
-import { useCallback } from 'react';
 import { Outlet, useMatches } from 'react-router';
 import { LegacyStyles } from '~/legacy/LegacyStyles';
 import type { LegacyPage, LegacyParts } from '~/legacy/types';
 import { AppShell } from '~/shell/AppShell';
 import { useClientLinks } from '~/shell/clientLinks';
 import type { Route } from './+types/layout';
-
-/** The Valorant addresses React draws itself, so far. */
-export const REBUILT = ['/valorant/agents'];
-const rebuilt = (p: string) => /^\/valorant\/agents(\/[a-z0-9-]*)?\/?$/.test(p);
+import { isRebuiltValorant, VALORANT_STYLES } from './rebuilt';
 
 export async function loader() {
   const { sectionStyles } = await import('~/legacy/load.server');
-  return sectionStyles(...REBUILT);
+  return sectionStyles(...VALORANT_STYLES);
 }
 
 export const shouldRevalidate = () => false;
@@ -28,7 +24,7 @@ export default function ValorantLayout({ loaderData: d }: Route.ComponentProps) 
     .map(m => m.loaderData as { page?: LegacyPage; parts?: LegacyParts } | undefined)
     .reverse()
     .find(x => x?.page)!;
-  useClientLinks(useCallback(rebuilt, []));
+  useClientLinks(isRebuiltValorant);
   return (
     <>
       <LegacyStyles styles={d.styles} inlineCss={d.inlineCss} />

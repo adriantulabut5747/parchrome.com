@@ -44,20 +44,19 @@ export function sectionStyles(...prefixes: string[]): { styles: LegacyPage['styl
   const seen = new Set<string>();
   const styles: LegacyPage['styles'] = [];
   const inlineCss: Record<string, string> = {};
+  const keyOf = (s: LegacyPage['styles'][number]) => ('href' in s ? s.href : 'inline:' + read('css', s.inline));
   for (const p of pages as LegacyPage[]) {
     if (!prefixes.some(x => p.path.startsWith(x))) continue;
+    // A sheet new to the list goes right after the sheet before it on its own
+    // page, so every page keeps its own order (later sheets win in CSS).
+    let after = -1;
     for (const s of p.styles) {
-      if ('href' in s) {
-        if (seen.has(s.href)) continue;
-        seen.add(s.href);
-        styles.push(s);
-      } else {
-        const css = read('css', s.inline);
-        if (seen.has('inline:' + css)) continue; // the same inline block on every page
-        seen.add('inline:' + css);
-        inlineCss[s.inline] = css;
-        styles.push(s);
-      }
+      const key = keyOf(s);
+      if (seen.has(key)) { after = styles.findIndex(x => keyOf(x) === key); continue; }
+      seen.add(key);
+      if ('inline' in s) inlineCss[s.inline] = read('css', s.inline);
+      styles.splice(after + 1, 0, s);
+      after += 1;
     }
   }
   return { styles, inlineCss };

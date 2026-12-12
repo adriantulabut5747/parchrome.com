@@ -87,3 +87,55 @@ const text = n => (n ? n.textContent.trim() : '');
   }, null, 1) + '\n');
   console.log(`agents: ${agents.length} agents, ${Object.keys(roles).length} roles`);
 }
+
+// ---------- Maps ----------
+// The hand-written facts come from scripts/valorant-maps.json; what the Python
+// script worked out from valorant-api and the minimap pictures (the site list,
+// coordinates, codename and where each callout sits) comes from its pages.
+{
+  const hand = JSON.parse(read(path.join(repo, 'scripts/valorant-maps.json')));
+  const index = doc(path.join(site, 'valorant/maps/index.html'));
+  // The page order: newest first inside each mode, as the index shows them.
+  const order = [...index.querySelectorAll('.vm-card')].map(a => a.getAttribute('href').split('/').pop());
+  const keep = (o, keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined).map(k => [k, o[k]]));
+  const maps = order.map(slug => {
+    const row = hand.maps.find(m => m.slug === slug);
+    if (!row) throw new Error('maps: ' + slug + ' is on the site but not in valorant-maps.json');
+    const d = doc(path.join(site, 'valorant/maps', slug + '.html'));
+    const fact = label => {
+      const dt = [...d.querySelectorAll('.vm-facts dt')].find(x => text(x) === label);
+      return dt ? text(dt.nextElementSibling) : '';
+    };
+    const pins = [...d.querySelectorAll('.vm-map .vm-pin')].map(p => {
+      const st = p.getAttribute('style');
+      const g = re => (re.exec(st) || [])[1];
+      return { key: p.dataset.c, spot: [g(/left:([\d.]+)%/), g(/top:([\d.]+)%/), g(/--u:([\d.]+)/), g(/--v:([\d.]+)/)].filter(Boolean) };
+    });
+    let at = 0;
+    const groups = [...d.querySelectorAll('.vm-cg')].map(cg => ({
+      title: text(cg.querySelector('h3')),
+      items: [...cg.querySelectorAll('li')].map(li => {
+        const b = li.querySelector('button');
+        const item = { label: text(li), key: b ? b.dataset.c : '', spots: [] };
+        while (b && pins[at] && pins[at].key === item.key) item.spots.push(pins[at++].spot);
+        return item;
+      }),
+    }));
+    if (at !== pins.length) throw new Error(`maps: ${slug}: ${pins.length - at} callout spots not matched to the list`);
+    return {
+      ...keep(row, ['slug', 'name', 'mode', 'kind', 'place', 'real', 'released', 'year', 'patch', 'blurb', 'feature', 'guide']),
+      sites: fact('Sites'),
+      coordinates: fact('In-game coordinates'),
+      codename: fact('Codename'),
+      minimap: !!d.querySelector('.vm-map img'),
+      callouts: groups,
+    };
+  });
+  fs.writeFileSync(path.join(outDir, 'maps.json'), JSON.stringify({
+    _about: 'Written by scripts/import-valorant.mjs from parcore.com (scripts/valorant-maps.json and the map pages). Do not edit by hand. A callout spot is [left %, top %] as the page placed it, plus [u, v] for sites and spawns.',
+    modes: hand.modes,
+    modeInfo: hand.mode_info,
+    maps,
+  }, null, 1) + '\n');
+  console.log(`maps: ${maps.length} maps, ${maps.reduce((n, m) => n + m.callouts.reduce((k, g) => k + g.items.length, 0), 0)} callouts`);
+}
