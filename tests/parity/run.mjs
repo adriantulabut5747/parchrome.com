@@ -301,6 +301,84 @@ async function gestures() {
     await ctx.close();
   }
 
+  // Valorant agents, rebuilt in React: the roster's controls give the same
+  // results as today's page, and moving between agents is a tab switch.
+  {
+    const probe = async base => {
+      const ctx = await browser.newContext(VIEWPORTS.phone);
+      const { page } = await open(ctx, base + '/valorant/agents/?role=sentinel');
+      await page.waitForTimeout(400);
+      const shown = () => page.$$eval('#vaGrid .va-card', c => c.filter(x => !x.hidden).map(x => x.dataset.name).join(','));
+      const rows = () => page.$$eval('#vaTable tbody tr', r => r.filter(x => !x.hidden).map(x => x.cells[0].textContent.trim()).join(','));
+      const out = { start: await shown() };
+      await page.click('#vaTabs [data-role="duelist"]');
+      out.duelist = [await shown(), await rows(), await page.evaluate(() => location.search)];
+      await page.fill('#vaQ', 'e');
+      out.search = [await shown(), await rows(), await page.$eval('#vaNone', n => n.hidden)];
+      await page.fill('#vaQ', 'zzz');
+      out.none = await page.$eval('#vaNone', n => n.hidden);
+      await page.fill('#vaQ', '');
+      await page.click('#vaTabs [data-role=""]');
+      await page.click('#vaSort [data-sort="az"]');
+      out.az = [await shown(), await page.$$eval('#vaSort [data-sort]', b => b.map(x => x.getAttribute('aria-pressed')).join())];
+      await page.click('#vaTable thead button[data-col="3"]');
+      out.col3 = await rows();
+      await page.click('#vaTable thead button[data-col="3"]');
+      out.col3down = [await rows(), await page.$$eval('#vaTable thead th', t => t.map(x => x.getAttribute('aria-sort')).join())];
+      await ctx.close();
+      return out;
+    };
+    const [o, n] = [await probe(OLD), await probe(NEW)];
+    for (const k of Object.keys(o)) check(`valorant agents: ${k} same as today`, JSON.stringify(o[k]) === JSON.stringify(n[k]), JSON.stringify(n[k]).slice(0, 80));
+
+    const ctx = await browser.newContext(VIEWPORTS.pc);
+    const { page } = await open(ctx, NEW + '/valorant/agents/');
+    await page.evaluate(() => { window.__marker = 1; document.querySelector('.coc-main').scrollTop = 900; });
+    await page.click('#vaGrid .va-card[data-name="jett"]');
+    await page.waitForFunction(() => location.pathname === '/valorant/agents/jett', null, { timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    check('valorant pc: agent card opens without a page load', await page.evaluate(() => window.__marker === 1 && location.pathname === '/valorant/agents/jett' && document.querySelector('.cb-title')?.textContent === 'Jett'));
+    check('valorant pc: title, body class and nav follow', await page.evaluate(() => document.title.startsWith('Jett') && document.body.classList.contains('va-agent')), await page.title());
+    check('valorant pc: new tab starts at the top', await page.evaluate(() => document.querySelector('.coc-main').scrollTop === 0));
+    check('valorant pc: release rail centred on the agent', await page.evaluate(() => {
+      const r = document.getElementById('vaRail'); const c = r.querySelector('[aria-current="page"]');
+      return Math.abs(r.scrollLeft - Math.max(0, Math.min(r.scrollWidth - r.clientWidth, c.offsetLeft - r.clientWidth / 2 + c.offsetWidth / 2))) < 2;
+    }));
+    await page.click('.va-step--next');
+    await page.waitForTimeout(400);
+    const nextName = await page.$eval('.cb-title', n => n.textContent);
+    check('valorant pc: next agent opens in place', await page.evaluate(() => window.__marker === 1), nextName);
+    await page.goBack();
+    await page.waitForTimeout(400);
+    check('valorant pc: Back returns to the last agent in place', await page.evaluate(() => window.__marker === 1 && location.pathname === '/valorant/agents/jett'));
+    await page.click('.va-tray a[href$="/valorant/agents/"]');
+    await page.waitForTimeout(400);
+    check('valorant pc: All agents opens the roster in place', await page.evaluate(() => window.__marker === 1 && !!document.getElementById('vaGrid')));
+    await page.evaluate(() => document.querySelector('a[href="/valorant/maps/"]')?.click());
+    await page.waitForLoadState('load').catch(() => {});
+    await page.waitForTimeout(400);
+    check('valorant pc: a page not rebuilt yet still loads as a page', await page.evaluate(() => window.__marker !== 1 && location.pathname.startsWith('/valorant/maps')).catch(() => false));
+    await ctx.close();
+  }
+  {
+    const ctx = await browser.newContext(VIEWPORTS.phone);
+    const { page } = await open(ctx, NEW + '/valorant/agents/jett');
+    const h0 = await page.evaluate(() => { window.__marker = 1; return history.length; });
+    await page.click('#bnMoreBtn');
+    await page.waitForTimeout(350);
+    const link = await page.$('#moreOverlay a[href="/valorant/agents/"]');
+    if (link) {
+      await link.click();
+      await page.waitForTimeout(800);
+      check('valorant phone: a More sheet link closes the sheet and switches in place', await page.evaluate(() => window.__marker === 1 && location.pathname === '/valorant/agents/' && !document.querySelector('#moreOverlay').classList.contains('open')));
+      check('valorant phone: no overlay step left in history', await page.evaluate(n => history.length === n + 1 && !history.state?.pcOverlay, h0));
+      await page.goBack();
+      await page.waitForTimeout(400);
+      check('valorant phone: Back goes to the agent, not the sheet', await page.evaluate(() => location.pathname === '/valorant/agents/jett' && !document.querySelector('#moreOverlay').classList.contains('open')));
+    } else check('valorant phone: More sheet links to the roster', false);
+    await ctx.close();
+  }
+
   // A page with views (CODM loadouts): a view link switches in place.
   {
     const ctx = await browser.newContext(VIEWPORTS.pc);

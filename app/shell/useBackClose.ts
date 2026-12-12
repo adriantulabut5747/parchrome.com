@@ -44,3 +44,26 @@ export function useBackClose(open: boolean, close: () => void) {
     };
   }, [open]);
 }
+
+/** True while any overlay is open. */
+export const overlayOpen = () => stack.length > 0;
+
+/**
+ * Close every open overlay and take their Back steps away, then resolve.
+ * Used before an in-app link moves to another page, so the overlay's step
+ * isn't left behind in the history (Back would land on it).
+ */
+export function closeAllOverlays(): Promise<void> {
+  if (!stack.length) return Promise.resolve();
+  const n = stack.length;
+  const all = stack.splice(0, n);
+  return new Promise(resolve => {
+    // history.go(-n) is one jump, so one popstate.
+    const done = () => { window.removeEventListener('popstate', done); clearTimeout(t); resolve(); };
+    window.addEventListener('popstate', done);
+    const t = window.setTimeout(done, 500);
+    skipPops += 1;
+    all.reverse().forEach(e => e.close());
+    history.go(-n);
+  });
+}

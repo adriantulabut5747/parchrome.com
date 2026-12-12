@@ -4,6 +4,7 @@
   "description": "Parchrome rebuilt in React (Android app and website)",
   "scripts": {
     "import-old": "node scripts/import-old-site.mjs ../adriantulabut5747/parcore.com/site",
+    "import:valorant": "node scripts/import-valorant.mjs ../adriantulabut5747/parcore.com",
     "dev": "react-router dev",
     "build": "react-router build && node scripts/after-build.mjs",
     "preview": "node scripts/serve.mjs 4173",

@@ -70,7 +70,7 @@ export function Sidebar() {
       </div>
       <div className="games-container" id="games-container">
         {sidebar.games.concat(sidebar.upcoming || []).map(game => (
-          <a key={game.name} href={game.link ? withBase(game.link) : '#'} className={'game' + (isActive(game, current) ? ' active' : '')}>
+          <a key={game.name} href={game.link ? withBase(game.link) : undefined} className={'game' + (isActive(game, current) ? ' active' : '')}>
             {game.glyph
               ? <i className="sidebar-glyph" style={{ '--glyph': `url('${withBase(game.glyph)}')` } as React.CSSProperties} aria-hidden="true" />
               : <img src={withBase(game.icon)} className="sidebar-icon" alt="" />}
@@ -97,7 +97,7 @@ export function Sidebar() {
         )}
         <div className="triple-a-list" id="triple-a-list" style={{ display: tripleOpen ? 'flex' : 'none' }}>
           {sidebar.tripleA.map(game => (
-            <a key={game.name} href={game.link ? withBase(game.link) : '#'} className="triple-a-game">
+            <a key={game.name} href={game.link ? withBase(game.link) : undefined} className="triple-a-game">
               <img src={withBase(game.icon)} className="sidebar-icon" alt="" />
               <span>{game.name}</span>
             </a>

@@ -5,9 +5,10 @@
 
 import { useEffect } from 'react';
 import { data } from 'react-router';
+import { LegacyStyles } from '~/legacy/LegacyStyles';
+import { pageMeta } from '~/legacy/meta';
 import { runLegacyScripts } from '~/legacy/runScripts';
 import { AppShell } from '~/shell/AppShell';
-import { withBase } from '~/shell/paths';
 import { Raw } from '~/shell/Raw';
 import type { LegacyPageData } from '~/legacy/types';
 import type { Route } from './+types/page';
@@ -28,32 +29,14 @@ export async function loader({ request }: Route.LoaderArgs) {
 export const shouldRevalidate = () => false;
 
 export function meta({ loaderData }: Route.MetaArgs) {
-  if (!loaderData) return [{ title: 'Page not found | Parchrome' }];
-  const p = loaderData.page;
-  return [
-    { title: p.title },
-    { name: 'description', content: p.description },
-    ...(p.themeColor ? [{ name: 'theme-color', content: p.themeColor }] : []),
-    ...p.meta,
-    ...(p.canonical ? [{ tagName: 'link', rel: 'canonical', href: p.canonical }] : []),
-  ];
-}
-
-/** The old page's stylesheets and inline styles, in its own order, after the shared one. */
-function LegacyStyles({ d }: { d: LegacyPageData }) {
-  return <>
-    {d.page.styles.map((s, i) => 'href' in s
-      ? (s.href.endsWith('/11layout.css') ? null
-        : <link key={i} rel="stylesheet" href={s.href.startsWith('/') ? withBase(s.href) : s.href} precedence="page" />)
-      : <style key={i} href={'inline-' + s.inline} precedence="page">{d.inlineCss[s.inline]}</style>)}
-  </>;
+  return pageMeta(loaderData?.page);
 }
 
 export default function Page({ loaderData: d }: Route.ComponentProps) {
   useEffect(() => { runLegacyScripts(d.page.scripts, d.inlineJs); }, [d]);
   return (
     <>
-      <LegacyStyles d={d} />
+      <LegacyStyles styles={d.page.styles} inlineCss={d.inlineCss} />
       {d.page.jsonLd.map((j, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: j }} />)}
       <AppShell page={d.page} parts={d.parts}>
         <Raw style={{ display: 'contents' }} html={d.content} />

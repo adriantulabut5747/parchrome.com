@@ -3,6 +3,7 @@
 // refresh. Which parts a page shows comes from its entry in the page list.
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useLocation } from 'react-router';
 import type { LegacyPage, LegacyParts } from '~/legacy/types';
 import { BottomBar } from './BottomBar';
 import { DesktopBar } from './DesktopBar';
@@ -36,8 +37,10 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
   const [moreOpen, setMoreOpenState] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   // The query string only counts after the first paint, so the built HTML and the browser agree.
+  // Inside a rebuilt game the address changes without a page load, so follow the router.
   const [search, setSearch] = useState('');
-  useEffect(() => setSearch(location.search), []);
+  const routerSearch = useLocation().search;
+  useEffect(() => setSearch(location.search), [routerSearch]);
 
   const current = normalizePage(page.path);
   const nav = useMemo(() => (page.gameNav ? buildSectionNav(page.gameNav, current, search) : null), [page.gameNav, current, search]);
@@ -202,6 +205,8 @@ function useDesktopScrollRestore(path: string) {
     main.addEventListener('scroll', save, { passive: true });
     let saved: string | null = null;
     try { saved = sessionStorage.getItem(key); } catch { /* private mode */ }
+    // A tab switch keeps the same page area, so a page never seen starts at the top.
+    main.scrollTop = saved ? parseInt(saved, 10) : 0;
     const t = saved ? window.setTimeout(() => { main.scrollTop = parseInt(saved!, 10); }, 100) : 0;
     return () => { main.removeEventListener('scroll', save); clearTimeout(t); };
   }, [path]);

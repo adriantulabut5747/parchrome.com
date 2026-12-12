@@ -66,13 +66,35 @@ app/
   root.tsx            the HTML page around everything
   routes.ts           which file draws which address
   routes/page.tsx     phase 1: every old page inside the new layout
+  routes/valorant/    phase 2: the rebuilt Valorant pages (layout + one file per kind)
+  sections/valorant/  the React pieces those pages are drawn from
   shell/              the shared layout, one file per part
-  data/               nav data: sidebar, game nav, search, footer, articles
+  data/               nav data: sidebar, game nav, search, footer, articles;
+                      data/valorant/ holds the agents (and later maps...) data
   legacy/             the page list and the build-time reader for old page bodies
   styles/shell.css    the shared stylesheet (today's 11layout.css, unchanged)
 scripts/
   import-old-site.mjs reads today's site
+  import-valorant.mjs turns today's Valorant data into app/data/valorant/*.json
   after-build.mjs     writes /page as page.html so addresses keep no trailing slash
   serve.mjs           local server that behaves like GitHub Pages / Netlify
 tests/parity/run.mjs  the tester
 ```
+
+## Phase 2: games rebuilt as React tabs
+
+One game at a time, starting with Valorant. A rebuilt page is drawn by React
+from a JSON file (made by `npm run import:valorant` from today's data), with
+the same markup and class names as today, so today's CSS still styles it.
+
+- Inside a rebuilt game, a click on a link to another rebuilt page of the same
+  game switches the page in place (`app/shell/clientLinks.ts`); the bars,
+  sidebar and styles stay. Any other link loads a page, as today.
+- The game's stylesheets load once, in its layout route
+  (`sectionStyles()` in `app/legacy/load.server.ts`).
+- Anything that reads the address's query string (the agents' `?role=`)
+  waits until React has taken over the built HTML (`useHydrated`).
+
+Rebuilt so far: Valorant agents (the roster and all 30 agent pages). The tester
+checks them against today's site like every other page, plus the roster's
+filters and sorting (same results as today) and the in-place switching.
