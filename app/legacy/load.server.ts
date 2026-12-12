@@ -20,21 +20,34 @@ export function findPage(pathname: string): LegacyPage | undefined {
 
 // Our own fixes to an old page, kept in app/legacy/fixes/<key>.css and loaded after its styles.
 const fixesDir = path.resolve('app/legacy/fixes');
-const fixesFor = (page: LegacyPage) => {
-  const file = path.join(fixesDir, page.key.replace(/\//g, '__') + '.css');
-  return fs.existsSync(file) ? rebase(fs.readFileSync(file, 'utf8')) : null;
+const fixesFor = (page: LegacyPage, ext: 'css' | 'patch.json') => {
+  const file = path.join(fixesDir, page.key.replace(/\//g, '__') + '.' + ext);
+  if (!fs.existsSync(file)) return null;
+  const text = fs.readFileSync(file, 'utf8');
+  return ext === 'css' ? rebase(text) : text;
 };
 
 export function loadPage(page: LegacyPage): LegacyPageData {
   const inlineCss: Record<string, string> = {};
   for (const s of page.styles) if ('inline' in s) inlineCss[s.inline] = read('css', s.inline);
-  const fixes = fixesFor(page);
-  if (fixes) {
-    page = { ...page, styles: [...page.styles, { inline: 'fixes.' + page.key + '.css' }] };
-    inlineCss['fixes.' + page.key + '.css'] = fixes;
-  }
   const inlineJs: Record<string, string> = {};
   for (const s of page.scripts) if ('inline' in s) inlineJs[s.inline] = read('js', s.inline);
+  // <key>.patch.json: exact text swaps in the page's own inline files, { "index.0.js": [[from, to], ...] }.
+  // A swap whose text is no longer there stops the build, so a re-import can't drop a fix quietly.
+  const patch = fixesFor(page, 'patch.json');
+  if (patch) {
+    for (const [file, swaps] of Object.entries(JSON.parse(patch) as Record<string, [string, string][]>)) {
+      const into = file.endsWith('.css') ? inlineCss : inlineJs;
+      if (into[file] == null) throw new Error(`fixes: ${page.key} has no inline file ${file}`);
+      for (const [from, to] of swaps) {
+        if (!into[file].includes(from)) throw new Error(`fixes: ${file} no longer has: ${from.slice(0, 80)}`);
+        into[file] = into[file].replace(from, to);
+      }
+    }
+  }
+  const css = fixesFor(page, 'css');
+  const name = 'fixes.' + page.key.replace(/\//g, '__') + '.css';
+  if (css) { page = { ...page, styles: [...page.styles, { inline: name }] }; inlineCss[name] = css; }
   return {
     page,
     parts: JSON.parse(read('content', page.partsFile) || '{}'),

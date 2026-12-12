@@ -3,6 +3,7 @@
 // refresh. Which parts a page shows comes from its entry in the page list.
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { mountFeedback } from './feedback';
 import { useLocation } from 'react-router';
 import type { LegacyPage, LegacyParts } from '~/legacy/types';
 import { BottomBar } from './BottomBar';
@@ -58,6 +59,7 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
   useViewLinks(setSearch, setMoreOpen);
   useLoadedFlag();
   useDesktopScrollRestore(page.path);
+  useEffect(() => mountFeedback(), [page.path]);
 
   const hasShell = page.topBar;
   return (

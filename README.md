@@ -59,6 +59,11 @@ in `root.tsx` adds the folder to their `fetch` calls and to `src` / `href`
 attributes they set. None of this runs in a normal build. `build/client` is
 then pushed as is to the `gh-pages` branch.
 
+The feedback form (`app/shell/feedback.ts`) sends to the same Firestore as today's
+site. Its settings stay out of the repo: build with `VITE_FEEDBACK_FIREBASE` set to
+that config as JSON (the `FIREBASE_CONFIG` in today's `11layout.js`). Without it
+the form shows but can't send.
+
 ## Parity tester
 
 ```bash
@@ -95,8 +100,9 @@ app/
   data/               nav data: sidebar, game nav, search, footer, articles;
                       data/valorant/ holds the agents (and later maps...) data
   legacy/             the page list and the build-time reader for old page bodies
-  legacy/fixes/       our own CSS fixes to an old page (<key>.css, e.g. index.css for home),
-                      loaded after its styles; the parity tester will show these as differences
+  legacy/fixes/       our own fixes to an old page: <key>.css loads after its styles, and
+                      <key>.patch.json swaps exact text in its inline files (the build stops if
+                      the text is gone); the parity tester shows these as differences
   styles/shell.css    the shared stylesheet (today's 11layout.css, unchanged)
 scripts/
   import-old-site.mjs reads today's site

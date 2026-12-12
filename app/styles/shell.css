@@ -1748,6 +1748,22 @@ body {
   }
 }
 
+/* Footer fixes (Dec 12 2026, Adrian's home page review; every page shares this footer).
+   The dim notes and "Soon" reach 4.5:1 on the footer, and phone tap targets reach 44px. */
+.pf-soon,
+.pf-notices p { color: #858991; }
+.pf-legal { color: #858991; }
+.pf-footer-social a.pf-social-disabled svg { fill: #5d626a; }
+.pf-footer-social { gap: 4px; }
+.pf-footer-social a { width: 44px; height: 44px; }
+.pf-footer-social { margin-right: -13px; }
+@media (max-width: 970px) {
+  .pf-footer-social { margin: 0 0 0 -13px; }
+  .pf-col a,
+  .pf-soon,
+  .pf-legal a { min-height: 44px; }
+}
+
 /* ============================================================
    NAV CHIPS — SHARED
    ============================================================

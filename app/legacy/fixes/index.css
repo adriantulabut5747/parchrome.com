@@ -1,10 +1,121 @@
 /* Fixes on top of today's home page (.legacy/css/index.*.css), loaded after its own styles.
+   Every selector starts with "html " so it outranks the old rules wherever React puts them.
    They live here because .legacy/ is re-imported from parcore.com and not committed.
-   When the home page is rebuilt as React, these move into its own styles. */
+   When the home page is rebuilt as React, these move into its own styles.
+   Dec 12 2026 (Adrian): one title style, one text scale, one section gap, readable text,
+   phone-sized tap targets, no cut-off text. */
 
-/* Section titles: one size and one spacing (Dec 12 2026, Adrian). "Recently Added" was the
-   only title not in a .hm-head box, and phones shrank it to 16px against 24px for the rest. */
-.hm-pt-head { font-size: var(--fs-title-orb); padding: 12px 0; margin-bottom: 24px; }
-@media (max-width: 970px) {
-  .hm-pt-head { font-size: var(--fs-title-orb); margin-bottom: 18px; }
+/* ---- Text scale: six steps, phone value second.
+   label 11 | small 13 / 12.5 | body 15 / 14 | heading 17 / 16 | title (--fs-title-orb) | hero */
+:root { --hm-t-label: 11px; --hm-t-small: 13px; --hm-t-body: 15px; --hm-t-head: 17px; }
+@media (max-width: 970px) { :root { --hm-t-small: 12.5px; --hm-t-body: 14px; --hm-t-head: 16px; } }
+
+html .hero-title-beta,
+html .gg-pill,
+html .hm-pt-tag,
+html .art-cat,
+html .gg-later-label,
+html .ft-count,
+html .asp-wm span { font-size: var(--hm-t-label); }
+html .hm-head-sub,
+html .gg-sub,
+html .gg-later-names,
+html .art-slide-foot,
+html .hm-pt-sub,
+html .ft-more,
+html .ft-sub,
+html .art-all,
+html .hm-note,
+html .hm-stat span,
+html .hm-btn-sm { font-size: var(--hm-t-small); }
+html .hero-tagline-main,
+html .hm-lede,
+html .hm-about-copy p,
+html .hm-about-points li,
+html .hm-perks-head p,
+html .hm-perks-list p,
+html .hm-a p,
+html .hm-q summary,
+html .hm-pt-title,
+html .art-title,
+html .ft-name { font-size: var(--hm-t-body); }
+html .gg-name,
+html .ft-group h3,
+html .hm-perks-list h4 { font-size: var(--hm-t-head); }
+html .hm-stat b,
+html .gg-later-count { font-size: var(--fs-title-orb); }
+
+/* ---- Titles: every section title is the same Orbitron title, with the same box around it. */
+html .hm-pt-head,
+html .hm-about-title {
+  font: 900 var(--fs-title-orb)/1.15 'Orbitron Title', sans-serif;
+  letter-spacing: 0.01em; text-transform: uppercase; color: var(--hm-text);
 }
+html .hm-pt-head { padding: 12px 0; margin-bottom: 24px; }
+html .hm-pt-head svg { display: none; } /* the red arrow only this title had */
+html .hm-about-title { text-wrap: balance; }
+@media (max-width: 970px) { html .hm-pt-head { margin-bottom: 18px; } }
+
+/* "Why players use Parchrome": the title on one line above the promises, not squeezed into a column. */
+html .hm-perks { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+html .hm-perks-head { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+html .hm-perks-head h3 { flex: 1 1 100%; }
+html .hm-perks-head p { max-width: none; }
+
+/* ---- One gap between sections: 64px on PCs, 44px on phones. The first band stays tucked
+   under the hero, which shares its screen. */
+html .gg-section,
+html .hm-latest,
+html .hm-ft,
+html .hm-about,
+html .hm-help { padding-top: 64px; padding-bottom: 64px; }
+html .hm-jump { padding-bottom: 64px; }
+@media (max-width: 970px) {
+  html .gg-section,
+  html .hm-latest,
+  html .hm-ft,
+  html .hm-about,
+  html .hm-help { padding-top: 44px; padding-bottom: 44px; }
+  html .hm-jump { padding-bottom: 44px; }
+}
+
+/* ---- Readable text: the grey under titles and the dimmest notes reach 4.5:1 on the page. */
+html .hm-head-sub { color: var(--hm-dim); }
+
+/* ---- No cut-off text. */
+html .gg-sub { white-space: normal; overflow: visible; text-overflow: clip; }
+html .art-title,
+html .art-slide .art-title { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; white-space: normal; overflow: hidden; }
+html .ft-sub { -webkit-line-clamp: unset; display: block; overflow: visible; }
+
+/* ---- Featured Topics: one row per game (the rest behind Show more). Phones list the
+   tiles one per row so every name and description fits. */
+@media (max-width: 970px) {
+  html .ft-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- Tap targets on phones: 44px or more. */
+@media (max-width: 970px) {
+  html .hm-pt-dots { gap: 0; }
+  html .hm-pt-dot { position: relative; width: 28px; height: 44px; background: none !important; }
+  html .hm-pt-dot::after {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; transform: translate(-50%, -50%);
+    border-radius: var(--lb-r); background: rgba(255, 255, 255, 0.25); transition: width 0.2s ease, background 0.2s ease;
+  }
+  html .hm-pt-dot.is-on { width: 28px; }
+  html .hm-pt-dot.is-on::after { width: 20px; background: var(--hm-accent); }
+  html .ft-more { min-height: 44px; }
+  html .ft-group h3 a,
+  html .art-all { display: inline-flex; align-items: center; min-height: 44px; }
+  html .hm-stat a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+}
+
+/* Text scale stragglers: the article cards' own date line and phone title size. */
+html .art-slide-foot span,
+html .art-slide-foot time { font-size: var(--hm-t-small); }
+html .art-slide .art-title { font-size: var(--hm-t-body); }
+
+/* The About mockup's screens load as you scroll to them: until then each device shows a dim
+   screen instead of a black hole. */
+html .hm-phone,
+html .hm-laptop-screen { background: linear-gradient(180deg, #1c1c20 0%, #131316 100%); }
