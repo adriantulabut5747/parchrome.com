@@ -4,6 +4,17 @@ import { withBase } from '~/shell/paths';
 import shellCss from '~/styles/shell.css?url';
 import type { Route } from './+types/root';
 
+const BASE = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+// Only for a sub-path build (GitHub Pages test site): today's scripts still write root addresses
+// ("/icons/x.png", fetch("/articles.json")), so put the base in front of them as they appear.
+const FETCH_SHIM = `(function(){var b=${JSON.stringify(BASE)},f=window.fetch;
+function fix(u){return typeof u==='string'&&u.charAt(0)==='/'&&u.charAt(1)!=='/'&&u!==b&&u.indexOf(b+'/')!==0?b+u:u}
+window.fetch=function(u,o){return f.call(this,fix(u),o)};
+var A=['src','href','srcset','poster'];
+function el(n){if(n.nodeType!==1)return;for(var i=0;i<A.length;i++){var v=n.getAttribute(A[i]);if(v){var w=A[i]==='srcset'?v.split(',').map(function(p){p=p.trim();return fix(p)}).join(', '):fix(v);if(w!==v)n.setAttribute(A[i],w)}}}
+function tree(n){if(n.nodeType!==1)return;el(n);var q=n.querySelectorAll('[src],[href],[srcset],[poster]');for(var i=0;i<q.length;i++)el(q[i])}
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes')el(m.target);else for(var j=0;j<m.addedNodes.length;j++)tree(m.addedNodes[j])}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:A})})()`;
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const d = useMatches().map(m => m.loaderData as LegacyPageData | undefined).find(x => x && x.page);
   return (
@@ -16,6 +27,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <link rel="apple-touch-icon" href={withBase('/icons/parchrome-touch-180.png')} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* a sub-path build (the GitHub Pages test site): today's scripts fetch root addresses like
+            /articles.json, so they get the base path put in front */}
+        {BASE && <script dangerouslySetInnerHTML={{ __html: FETCH_SHIM }} />}
         <Meta />
         <link rel="stylesheet" href={shellCss} precedence="shell" />
         <Links />

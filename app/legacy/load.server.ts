@@ -3,11 +3,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import pages from './pages.json';
+import { rebase } from './rebase';
 import type { LegacyPage, LegacyPageData } from './types';
 
 const dir = path.resolve('.legacy');
 const byPath = new Map((pages as LegacyPage[]).map(p => [p.path, p]));
-const read = (folder: string, file: string | null) => (file ? fs.readFileSync(path.join(dir, folder, file), 'utf8') : '');
+// js is left as it is (old scripts fetch through the shim in root.tsx); markup and styles get the base path
+const read = (folder: string, file: string | null) => {
+  const text = file ? fs.readFileSync(path.join(dir, folder, file), 'utf8') : '';
+  return folder === 'js' ? text : rebase(text);
+};
 
 export function findPage(pathname: string): LegacyPage | undefined {
   return byPath.get(pathname) || byPath.get(pathname.endsWith('/') ? pathname.slice(0, -1) : pathname + '/');

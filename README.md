@@ -41,6 +41,24 @@ npm run typecheck
 committed). The nav data (`app/data/*.json`) and the page list
 (`app/legacy/pages.json`) are committed.
 
+### GitHub Pages test site
+
+The test site lives at https://adriantulabut5747.github.io/parchrome.com/, under
+the repo's own folder, so it is built with that folder as its base:
+
+```bash
+BASE_PATH=/parchrome.com/ npm run build
+BASE_PATH=/parchrome.com/ node scripts/serve.mjs 4174   # check it at http://127.0.0.1:4174/parchrome.com/
+```
+
+With `BASE_PATH` set, the build puts the folder in front of every root address:
+our own links (`withBase`), today's markup and styles (`app/legacy/rebase.ts`,
+also run on every `Raw` string), and the public stylesheets (`scripts/after-build.mjs`).
+Today's page scripts still write root addresses as they run, so a small script
+in `root.tsx` adds the folder to their `fetch` calls and to `src` / `href`
+attributes they set. None of this runs in a normal build. `build/client` is
+then pushed as is to the `gh-pages` branch.
+
 ## Parity tester
 
 ```bash

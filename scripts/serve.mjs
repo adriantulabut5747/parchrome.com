@@ -7,6 +7,7 @@ import path from 'node:path';
 
 const root = path.resolve('build/client');
 const port = Number(process.argv[2] || 4173);
+const base = (process.env.BASE_PATH || '/').replace(/\/?$/, '/') === '/' ? '' : (process.env.BASE_PATH || '').replace(/\/?$/, '/');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
@@ -23,12 +24,18 @@ http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   let rel;
   try { rel = decodeURIComponent(url.pathname); } catch { rel = url.pathname; }
+  // a build made with BASE_PATH=/parchrome.com/ is served under that path, as on GitHub Pages
+  if (base) {
+    if (rel === base.slice(0, -1)) { res.writeHead(301, { Location: base + url.search }); return res.end(); }
+    if (!rel.startsWith(base)) { res.writeHead(404); return res.end(); }
+    rel = rel.slice(base.length - 1);
+  }
   const file = path.join(root, rel);
   if (!file.startsWith(root)) { res.writeHead(400); return res.end(); }
   const isFile = f => fs.existsSync(f) && fs.statSync(f).isFile();
   if (isFile(file)) return send(res, file);
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
-    if (!rel.endsWith('/')) { res.writeHead(301, { Location: rel + '/' + url.search }); return res.end(); }
+    if (!rel.endsWith('/')) { res.writeHead(301, { Location: (base ? base.slice(0, -1) : '') + rel + '/' + url.search }); return res.end(); }
     if (isFile(path.join(file, 'index.html'))) return send(res, path.join(file, 'index.html'));
   }
   if (isFile(file + '.html')) return send(res, file + '.html');

@@ -8,6 +8,36 @@ import path from 'node:path';
 
 const client = path.resolve('build/client');
 const pages = JSON.parse(fs.readFileSync('app/legacy/pages.json', 'utf8'));
+
+// A build for a sub-path (BASE_PATH=/parchrome.com/ for GitHub Pages) writes its pages under
+// build/client/parchrome.com/ and the app shell for unknown addresses as build/client/index.html.
+// The host serves build/client at that sub-path, so the pages move up beside the static files.
+const sub = (process.env.BASE_PATH || '/').replace(/^\/+|\/+$/g, '');
+const nested = sub && path.join(client, sub);
+if (nested && fs.existsSync(nested)) {
+  const shell = path.join(client, 'index.html');
+  if (fs.existsSync(shell)) fs.renameSync(shell, path.join(client, '__spa-fallback.html'));
+  const merge = (from, to) => {
+    for (const name of fs.readdirSync(from)) {
+      const a = path.join(from, name), b = path.join(to, name);
+      if (fs.statSync(a).isDirectory() && fs.existsSync(b) && fs.statSync(b).isDirectory()) merge(a, b);
+      else fs.renameSync(a, b); // a built page wins over a static file of the same name
+    }
+    fs.rmSync(from, { recursive: true, force: true });
+  };
+  merge(nested, client);
+  // today's stylesheets (copied from public/, not Vite's own assets/) point at root addresses: url(/images/...)
+  const base = '/' + sub;
+  const rootUrl = new RegExp(`(url\\(\\s*["']?)/(?!/|${sub.replace(/[.]/g, '\\.')}/)`, 'g');
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
+    const f = path.join(d, e.name);
+    if (e.isDirectory()) return e.name === 'assets' && d === client ? null : walk(f);
+    if (e.name.endsWith('.css')) fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(rootUrl, `$1${base}/`));
+  });
+  walk(client);
+  // GitHub Pages skips files and folders that start with "_" unless Jekyll is off
+  fs.writeFileSync(path.join(client, '.nojekyll'), '');
+}
 let n = 0;
 for (const p of pages) {
   if (p.path.endsWith('/')) continue;

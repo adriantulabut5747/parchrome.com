@@ -135,6 +135,48 @@ if (typeof window !== 'undefined') {
     if (!r.ok) throw new Error(url + ' ' + r.status);
     return r.json();
   }));
+  // The home page script still calls these two from 11layout.js by name.
+  const w = window as unknown as Record<string, unknown>;
+  const get = (u: string) => window.pcJSON!(u) as Promise<any>;
+  w.loadSidebarData = () => get('/sidebar.json').catch(err => console.error('Sidebar load error:', err));
+  w.loadFeaturedGroups = () => get('/home.json').then((d: any) => Promise.all((d.featured || []).map((g: any) =>
+    featuredTilesOf(g, get).catch(() => []).then(tiles => Object.assign({}, g, { tiles })))));
+}
+
+type Tile = { name: string; sub: string; link?: string; icon?: string; soon: boolean };
+/** Ported from 11layout.js featuredTilesOf: a home page group's tiles, from the menus themselves. */
+function featuredTilesOf(g: any, get: (u: string) => Promise<any>): Promise<Tile[]> {
+  const out: Tile[] = [], seen = new Set<string>();
+  const add = (name: string, sub?: string, link?: string, icon?: string, soon?: boolean) => {
+    if (link ? link.indexOf('?') > -1 || seen.has(link) : !soon) return;
+    if (link) seen.add(link);
+    out.push({ name, sub: sub || g.title, link, icon, soon: !!soon });
+  };
+  let pages: Promise<void> = Promise.resolve();
+  if (g.cocNav) {
+    pages = get('/coc-nav-data.json').then(d => {
+      const prim = d.primaryNav || {};
+      add('Lobby', '', '/coc/', (prim.home || {}).icon);
+      add('All tools', '', '/coc/tools/', (prim.guides || {}).icon);
+      (d.guides || []).forEach((t: any) => add(t.name, t.desc, t.href, t.icon, t.soon));
+      (d.townhalls || []).forEach((t: any) => add(t.label + ' Layouts', 'Town Hall ' + t.label.slice(2) + ' bases', t.layoutHref, t.navIcon));
+      (d.townhalls || []).forEach((t: any) => add(t.label + ' Armies', 'Town Hall ' + t.label.slice(2) + ' attacks', t.armyHref, t.navArmyIcon));
+    });
+  } else if (g.gameNav) {
+    pages = get('/game-nav.json').then(n => {
+      const nav = n[g.gameNav] || {};
+      (nav.groups || []).forEach((gr: any) => {
+        const pp = gr.pages || [];
+        if (gr.link && !pp.some((p: any) => p.link === gr.link)) add(gr.name, '', gr.link, gr.img || gr.icon);
+        pp.forEach((p: any) => add(p.name, p.sub || p.desc, p.link, p.img || p.icon, p.soon));
+      });
+      (nav.pages || []).forEach((p: any) => add(p.name, p.sub || p.desc, p.link, p.img || p.icon, p.soon));
+    });
+  }
+  return pages.then(() => {
+    (g.tiles || []).forEach((t: any) => add(t.name, t.sub, t.link, t.icon, t.soon));
+    return out;
+  });
 }
 
 /**
