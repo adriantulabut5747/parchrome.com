@@ -9,8 +9,9 @@ The full plan is in the Claude Doc "Parchrome: how it works and the React plan".
 
 ## Where it stands
 
-Phase 2 (branch `phase-2-valorant`): every Valorant page is rebuilt in React
-(see "Phase 2" below). Other games still come from phase 1.
+Phase 2 (branch `phase-2-valorant`): every Valorant and Call of Duty: Mobile
+page is rebuilt in React (see "Phase 2" below). Other games still come from
+phase 1.
 
 Phase 1:
 
@@ -95,7 +96,9 @@ app/
   routes.ts           which file draws which address
   routes/page.tsx     phase 1: every old page inside the new layout
   routes/valorant/    phase 2: the rebuilt Valorant pages (layout + one file per kind)
+  routes/codm/        phase 2: the rebuilt Call of Duty: Mobile pages (layout + one page file)
   sections/valorant/  the React pieces those pages are drawn from
+  sections/codm/      the same for Call of Duty: Mobile
   shell/              the shared layout, one file per part
   data/               nav data: sidebar, game nav, search, footer, articles;
                       data/valorant/ holds the agents (and later maps...) data
@@ -121,10 +124,14 @@ the same markup and class names as today, so today's CSS still styles it.
 - Inside a rebuilt game, a click on a link to another rebuilt page of the same
   game switches the page in place (`app/shell/clientLinks.ts`); the bars,
   sidebar and styles stay. Any other link loads a page, as today.
+- Every rebuilt game shares one layout, `app/shell/GameLayout.tsx`; a game's
+  layout route only names its pages and loads their styles.
 - The game's stylesheets load once, in its layout route
   (`sectionStyles()` in `app/legacy/load.server.ts`), and only the page on
   screen has its own sheets switched on (`switchSheets()` in
   `app/legacy/LegacyStyles.tsx`), so one page's styles can't leak into another.
+  A page's inline styles are drawn in place, only while that page is on screen
+  (React would merge them into one block that can't be switched).
 - A click on a link to the page you're already on (another `?c=` code on the
   crosshair maker, say) is left to the page or the browser.
 - Anything that reads the address's query string (the agents' `?role=`)
@@ -140,8 +147,16 @@ first screen). For the rebuilt pages it also clicks and types through each
 control on both sites and compares the results (`--runs=lobby,player,...` runs
 some of them; `PARITY_DUMP=1` saves what each site showed).
 
+Rebuilt: all of Call of Duty: Mobile (8 pages). The lobby (battle pass clock,
+store buttons, The Armory, meta builds, time to kill, this season, Field Kit,
+World Championship, official videos), Loadouts, Attachments, and the tools:
+bot checker, colour codes, gun stats and the season countdown. The live
+season comes from ggseason.com once per visit (`sections/codm/season.ts`) and
+the time-to-kill maths is one file (`sections/codm/ttk.ts`) for the lobby and
+Gun Stats. Their tester runs are named `codm...` (`--runs=codmLobby,...`).
+
 The live parts come from hosts the tester may not reach (our Worker, HenrikDev,
-VLR), so its gesture runs answer those calls with the same made-up data on both
+VLR, ggseason), so its gesture runs answer those calls with the same made-up data on both
 sites, freeze the clock where a countdown or "2h ago" shows, give both sites
 the same random numbers (reset each time a JSON file is read), and give a
 fixed number to random draws made inside an animation frame (the roulette's

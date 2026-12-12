@@ -490,6 +490,15 @@ async function gestures() {
       for (let i = 0; i < u.length; i++) h = (Math.imul(h, 31) + u.charCodeAt(i)) | 0;
       return c.width + 'x' + c.height + ':' + h;
     }).join(' '), sel);
+    // CODM: a frozen clock and a made-up ggseason page (season `num`, from Dec 10 to an estimated Jan 7).
+    const codmSetup = async (page, num, again) => {
+      if (!again) await page.clock.setFixedTime(new Date('2026-12-12T04:00:00Z'));
+      const ev = { '@type': 'Event', name: `CoD Mobile Season ${num}: Test Season`, startDate: '2026-12-10T00:00:00Z',
+        description: `Season ${num} Ends Est. Jan 7. A new map, two guns and a winter mode.`,
+        additionalProperty: [{ name: 'estimatedEndDate', value: '2027-01-07T00:00:00Z' }], location: { url: 'https://www.callofduty.com/blog/test-season' } };
+      await page.route(/ggseason\.com/, r => r.fulfill({ status: 200, contentType: 'text/html', headers: { 'access-control-allow-origin': '*' },
+        body: `<html><head><script type="application/ld+json">${JSON.stringify(ev)}</script></head><body></body></html>` }));
+    };
     const runs = {
       sensitivity: async (page, base) => {
         const out = {};
@@ -977,6 +986,173 @@ async function gestures() {
         out.none = await full();
         return out;
       },
+      // ---- Call of Duty: Mobile ----
+      // ggseason (the live season) can't be reached from here: both sites get the same made-up season page.
+      codmLobby: async (page, base) => {
+        await codmSetup(page, 10);
+        const full = () => fullSig(page);
+        const tap = sel => page.$eval(sel, el => el.click());
+        const out = {};
+        await page.goto(base + '/call-of-duty-mobile/', { waitUntil: 'load' });
+        await page.waitForTimeout(2000);
+        out.start = await full();
+        await tap('#clClassTabs [data-cls="smg"]'); await page.waitForTimeout(150);
+        out.smg = await full();
+        await tap('#clRack .cl-gun:nth-child(3)'); await page.waitForTimeout(150);
+        out.thirdGun = await full();
+        if (await page.$('#clSpot [data-mode="br"]')) { await tap('#clSpot [data-mode="br"]'); await page.waitForTimeout(150); }
+        out.brDamage = await full();
+        await page.focus('#clClassTabs [data-cls="smg"]'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(150);
+        out.arrowKey = await full();
+        await tap('#clRange [data-m="35"]'); await tap('#clHit [data-hit="head"]'); await page.waitForTimeout(150);
+        out.ladder = await full();
+        await tap('#clClasses [data-go="sg"]'); await page.waitForTimeout(600);
+        out.arsenalTile = await full();
+        await tap('#clWhatTabs [data-g="2"]'); await page.waitForTimeout(150);
+        out.seasonTab = await full();
+        return out;
+      },
+      codmLobbyNewSeason: async (page, base) => {
+        // the game is on a newer season than codm-season.json: the box points at the official post instead
+        await codmSetup(page, 11);
+        await page.goto(base + '/call-of-duty-mobile/', { waitUntil: 'load' });
+        await page.waitForTimeout(2000);
+        return { start: await fullSig(page) };
+      },
+      codmLoadouts: async (page, base) => {
+        await codmSetup(page, 10);
+        const full = () => fullSig(page);
+        const at = () => page.evaluate(() => location.search);
+        const out = {};
+        await page.goto(base + '/call-of-duty-mobile/loadouts?mode=br', { waitUntil: 'load' });
+        await page.waitForTimeout(800);
+        out.fromAddress = [await full(), await at()];
+        await page.click('#codmEmpty button'); await page.waitForTimeout(150);
+        out.mp = [await full(), await at()];
+        await page.click('#codmPills [data-type="snd"]'); await page.waitForTimeout(150);
+        out.chip = await full();
+        await page.click('#codmPills [data-type="all"]');
+        await page.fill('#codmSearch', 'r'); await page.waitForTimeout(150);
+        out.search = await full();
+        await page.click('#codmSortBtn'); await page.waitForTimeout(100);
+        out.sortOpen = await full();
+        await page.click('#codmSortMenu [data-value="type"]'); await page.waitForTimeout(150);
+        out.sortType = await full();
+        await page.fill('#codmSearch', 'zzz'); await page.waitForTimeout(150);
+        out.none = await full();
+        await page.click('#codmSearchClear'); await page.waitForTimeout(150);
+        out.cleared = await full();
+        await page.click('#codmViews [data-view="br"]'); await page.waitForTimeout(150);
+        out.br = [await full(), await at()];
+        return out;
+      },
+      codmAttachments: async (page, base) => {
+        await codmSetup(page, 10);
+        const full = () => fullSig(page);
+        const at = () => page.evaluate(() => location.search);
+        const box = () => page.evaluate(() => [document.getElementById('pal-lightbox')?.className, (document.getElementById('pal-lb-img')?.getAttribute('src') || '').replace(/^https?:\/\/[^/]+/, '')]);
+        const out = {};
+        await page.goto(base + '/call-of-duty-mobile/attachments?type=smg&mode=battleroyale', { waitUntil: 'load' });
+        await page.waitForTimeout(800);
+        out.fromAddress = [await full(), await at()];
+        await page.click('#codmPills [data-type="all"]'); await page.waitForTimeout(150);
+        out.all = [await full(), await at()];
+        await page.click('#codmModePills [data-mode="multiplayer"]'); await page.waitForTimeout(150);
+        out.mp = [await full(), await at()];
+        await page.click('#codmViewMoreBtn'); await page.waitForTimeout(150);
+        out.more = await full();
+        await page.click('#codmPills [data-type="favorites"]'); await page.waitForTimeout(150);
+        out.favorites = [await full(), await at()];
+        await page.click('#codmPills [data-type="all"]');
+        await page.fill('#codmSearch', 'ak'); await page.waitForTimeout(150);
+        out.search = await full();
+        await page.fill('#codmSearch', '');
+        await page.click('#codmSortBtn'); await page.click('#codmSortMenu [data-value="alpha"]'); await page.waitForTimeout(150);
+        out.alpha = await full();
+        await page.click('#codmGrid img.zoomable'); await page.waitForTimeout(200);
+        out.zoom = await box();
+        await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+        out.unzoom = [await box(), await at()];
+        await page.goto(base + '/call-of-duty-mobile/attachments?q=Tundra', { waitUntil: 'load' });
+        await page.waitForTimeout(800);
+        out.searchLink = await full();
+        return out;
+      },
+      codmBots: async (page, base) => {
+        await codmSetup(page, 10);
+        const full = () => fullSig(page);
+        const out = {};
+        await page.goto(base + '/call-of-duty-mobile/bot-checker?name=ExampleBot_01', { waitUntil: 'load' });
+        await page.waitForTimeout(800);
+        out.fromAddress = [await full(), await page.evaluate(() => location.search)];
+        await page.fill('#bcName', 'sample bot 2'); await page.waitForTimeout(400);
+        out.typed = [await full(), await page.evaluate(() => location.search)];
+        await page.fill('#bcName', 'Nobody Here'); await page.press('#bcName', 'Enter'); await page.waitForTimeout(400);
+        out.miss = [await full(), await page.evaluate(() => location.search)];
+        await page.fill('#bcName', ''); await page.waitForTimeout(400);
+        out.empty = [await full(), await page.evaluate(() => location.search)];
+        return out;
+      },
+      codmColors: async (page, base) => {
+        await codmSetup(page, 10);
+        const full = () => fullSig(page);
+        const out = {};
+        await page.goto(base + '/call-of-duty-mobile/color-codes?format=caret', { waitUntil: 'load' });
+        await page.waitForTimeout(800);
+        out.fromAddress = [await full(), await page.evaluate(() => location.search)];
+        await page.click('#ccFormats [data-format="tag"]'); await page.waitForTimeout(150);
+        out.tag = [await full(), await page.evaluate(() => location.search)];
+        await page.click('#ccSwatches .cc-sw:nth-child(4)'); await page.waitForTimeout(150);
+        out.swatch = await full();
+        await page.fill('#ccName', 'Ghost 141'); await page.waitForTimeout(150);
+        out.name = await full();
+        await page.$eval('#ccPick', el => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '#12ab34'); el.dispatchEvent(new Event('input', { bubbles: true })); }); await page.waitForTimeout(150);
+        out.picker = await full();
+        await page.click('#ccFormats [data-format="hex"]'); await page.waitForTimeout(150);
+        out.hex = [await full(), await page.evaluate(() => location.search)];
+        return out;
+      },
+      codmGunStats: async (page, base) => {
+        await codmSetup(page, 10);
+        const full = () => fullSig(page);
+        const at = () => page.evaluate(() => location.search);
+        const out = {};
+        await page.goto(base + '/call-of-duty-mobile/gun-stats?type=sm&m=20&hit=head&vs=ak117,qq9', { waitUntil: 'load' });
+        await page.waitForTimeout(1000);
+        out.fromAddress = [await full(), await at()];
+        await page.click('#gsTypes [data-type="ar"]'); await page.waitForTimeout(150);
+        out.type = [await full(), await at()];
+        await page.click('[data-sort="rpm"]'); await page.click('[data-sort="rpm"]'); await page.waitForTimeout(150);
+        out.sort = await full();
+        await page.fill('#gsQ', 'm'); await page.waitForTimeout(150);
+        out.search = await full();
+        await page.fill('#gsQ', '');
+        await page.$eval('#gsM', el => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '33'); el.dispatchEvent(new Event('input', { bubbles: true })); });
+        await page.waitForTimeout(150);
+        out.range = [await full(), await at()];
+        await page.click('[data-hit="chest"]'); await page.waitForTimeout(150);
+        await page.click('#gsRows tr[data-id]:nth-child(5) input'); await page.waitForTimeout(150);
+        out.pick = [await full(), await at()];
+        await page.click('#gsLegend [data-drop]'); await page.waitForTimeout(150);
+        out.drop = [await full(), await at()];
+        const chart = await page.$('#gsChart svg').then(el => el && el.boundingBox());
+        if (chart) { await page.mouse.move(chart.x + chart.width * 0.5, chart.y + chart.height / 2); await page.waitForTimeout(150); }
+        out.hover = await full();
+        return out;
+      },
+      codmSeason: async (page, base) => {
+        await codmSetup(page, 10);
+        const out = {};
+        await page.goto(base + '/call-of-duty-mobile/season', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        out.season10 = await fullSig(page);
+        await page.unroute(/ggseason\.com/);
+        await codmSetup(page, 11, true);
+        await page.goto(base + '/call-of-duty-mobile/season', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        out.season11 = await fullSig(page);
+        return out;
+      },
     };
     // --runs=weapons,ranks runs only those (and none of the other gestures)
     for (const [name, run] of Object.entries(runs).filter(([n]) => !args.runs || args.runs.split(',').includes(n))) {
@@ -992,7 +1168,7 @@ async function gestures() {
       for (const k of Object.keys(res.old)) {
         const a = JSON.stringify(res.old[k]), b = JSON.stringify(res.new[k]);
         let at = 0; while (at < a.length && a[at] === b[at]) at++;
-        check(`valorant ${name}: ${k} same as today`, a === b, a === b ? '' : `old …${a.slice(Math.max(0, at - 30), at + 50)}  new …${b.slice(Math.max(0, at - 30), at + 50)}`);
+        check(`${name.startsWith('codm') ? 'codm' : 'valorant'} ${name}: ${k} same as today`, a === b, a === b ? '' : `old …${a.slice(Math.max(0, at - 30), at + 50)}  new …${b.slice(Math.max(0, at - 30), at + 50)}`);
       }
     }
   }

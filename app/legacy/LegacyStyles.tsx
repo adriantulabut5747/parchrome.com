@@ -8,7 +8,7 @@ export const sheetId = (s: LegacyStyle) => ('href' in s ? s.href : 'inline-' + s
  * Old stylesheets and inline styles, in their own order, after the shared one
  * (React hoists them into <head>). In a rebuilt section every page's sheets
  * load once, and `active` names the ones the page on screen uses: the rest stay
- * loaded but switched off (media="not all"), because a page's sheet can carry
+ * loaded but switched off (media="not all"; inline styles are simply left out), because a page's sheet can carry
  * rules for shared class names (the banner icon, the keys) that would leak into
  * its neighbours. useSectionSheets switches them as the tabs change.
  */
@@ -18,8 +18,11 @@ export function LegacyStyles({ styles, inlineCss, active }: { styles: LegacyStyl
     {styles.map((s, i) => 'href' in s
       ? (s.href.endsWith('/11layout.css') ? null
         : <link key={i} rel="stylesheet" href={s.href.startsWith('/') ? withBase(s.href) : s.href} precedence="page" media={media(s)} data-pc-sheet={active ? sheetId(s) : undefined} />)
-      : (inlineCss[s.inline] == null ? null
-        : <style key={i} href={'inline-' + s.inline} precedence="page" media={media(s)} data-pc-sheet={active ? sheetId(s) : undefined}>{inlineCss[s.inline]}</style>))}
+      : inlineCss[s.inline] == null ? null
+        // In a section, a page's inline styles are rendered in place and only while it is on screen:
+        // React merges hoisted <style> tags of one precedence into a single block, which can't be switched.
+        : active ? (active.has(sheetId(s)) ? <style key={i} data-pc-inline={sheetId(s)}>{inlineCss[s.inline]}</style> : null)
+          : <style key={i} href={'inline-' + s.inline} precedence="page">{inlineCss[s.inline]}</style>)}
   </>;
 }
 

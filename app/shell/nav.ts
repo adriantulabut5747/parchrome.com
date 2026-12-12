@@ -153,14 +153,24 @@ function buildPages(game: NavSection, current: string): SectionNav {
   return { hub, bottom, menus: [], sheet, crumbs };
 }
 
+/**
+ * A view a page shows when its address doesn't name one (today each page set
+ * window.pcViewDefaults): CODM's Loadouts opens on Multiplayer, so its
+ * "?mode=mp" row is lit on the plain address too.
+ */
+const VIEW_DEFAULTS: Record<string, Record<string, string>> = {
+  '/call-of-duty-mobile/loadouts': { mode: 'mp' },
+};
+
 function buildGroups(game: NavSection, current: string, search: string): SectionNav {
   const groups = game.groups || [];
   const query = new URLSearchParams(search);
+  const defaults = VIEW_DEFAULTS[current] || {};
   const isView = (p: NavPage) => !!p.link && p.link.includes('?');
   const viewMatches = (href: string) => {
     const u = new URL(href, 'http://parchrome.local/');
     if (normalizePage(u.pathname) !== current) return false;
-    for (const [k, v] of u.searchParams) if ((query.get(k) || '').toLowerCase() !== v.toLowerCase()) return false;
+    for (const [k, v] of u.searchParams) if ((query.get(k) || defaults[k] || '').toLowerCase() !== v.toLowerCase()) return false;
     return true;
   };
   const here = (p: NavPage) =>
