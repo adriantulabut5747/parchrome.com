@@ -18,21 +18,25 @@ export async function runLegacyScripts(scripts: LegacyScript[], inlineJs: Record
   ran = true;
   const restore = patchLateListeners();
   try {
+    // Files download together and still run in order (async = false keeps
+    // the order); an inline script waits for the files before it.
+    let pending: Promise<void>[] = [];
     for (const s of scripts) {
       const el = document.createElement('script');
       if (s.module) el.type = 'module';
       if ('src' in s) {
         el.src = s.src.startsWith('/') ? withBase(s.src) : s.src;
         el.async = false;
-        await new Promise<void>(done => {
-          el.onload = el.onerror = () => done();
-          document.body.appendChild(el);
-        });
+        pending.push(new Promise<void>(done => { el.onload = el.onerror = () => done(); }));
+        document.body.appendChild(el);
       } else {
+        await Promise.all(pending);
+        pending = [];
         el.textContent = inlineJs[s.inline] || '';
         document.body.appendChild(el); // runs now (a module runs a moment later)
       }
     }
+    await Promise.all(pending);
   } finally {
     // Give modules and the last listeners a moment, then stop patching.
     setTimeout(restore, 0);

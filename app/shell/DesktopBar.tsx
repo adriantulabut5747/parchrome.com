@@ -134,7 +134,11 @@ function useFitBar(ref: React.RefObject<HTMLDivElement | null>) {
     };
     const ro = new ResizeObserver(fit);
     [bar, hub, left, ...rightItems()].forEach(el => el && ro.observe(el));
+    // Old page scripts add buttons to the bar after it first fits (the
+    // Genshin and CoC help buttons): watch those too and fit again.
+    const mo = new MutationObserver(() => { rightItems().forEach(el => ro.observe(el)); fit(); });
+    mo.observe(bar, { childList: true });
     fit();
-    return () => ro.disconnect();
+    return () => { ro.disconnect(); mo.disconnect(); };
   }, [ref]);
 }
