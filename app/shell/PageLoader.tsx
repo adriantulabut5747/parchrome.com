@@ -51,7 +51,10 @@ export function PageLoader({ path }: { path: string }) {
     return () => window.removeEventListener('load', done);
   }, []);
 
-  if (gone) return null;
+  // Once gone it stays in place, empty and hidden, rather than unmounting:
+  // some old page scripts remove #page-loader themselves (Minecraft), and
+  // React would then fail removing it a second time.
+  if (gone) return <div id="page-loader" className="hidden" style={{ display: 'none' }} />;
   return (
     <div id="page-loader" className={hidden ? 'hidden' : undefined}>
       <div className="parchrome-fade">
