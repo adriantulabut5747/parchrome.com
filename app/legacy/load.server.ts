@@ -40,24 +40,34 @@ export function loadShell(pathname: string): Pick<LegacyPageData, 'page' | 'part
  * order they first appear, with their inline styles. A rebuilt game loads
  * these once for all its tabs.
  */
-export function sectionStyles(...prefixes: string[]): { styles: LegacyPage['styles']; inlineCss: Record<string, string> } {
+import { sheetId } from './LegacyStyles';
+
+export function sectionStyles(...prefixes: string[]): { styles: LegacyPage['styles']; inlineCss: Record<string, string>; byPage: Record<string, string[]> } {
   const seen = new Set<string>();
   const styles: LegacyPage['styles'] = [];
   const inlineCss: Record<string, string> = {};
+  const byPage: Record<string, string[]> = {}; // page address -> the ids (sheetId) of the sheets it uses
   const keyOf = (s: LegacyPage['styles'][number]) => ('href' in s ? s.href : 'inline:' + read('css', s.inline));
   for (const p of pages as LegacyPage[]) {
-    if (!prefixes.some(x => p.path.startsWith(x))) continue;
+    // a prefix ending in / is that one page (the lobby), any other also takes the pages under it
+    if (!prefixes.some(x => (x.endsWith('/') ? p.path === x : p.path.startsWith(x)))) continue;
+    const mine: string[] = (byPage[p.path] = []);
     // A sheet new to the list goes right after the sheet before it on its own
     // page, so every page keeps its own order (later sheets win in CSS).
     let after = -1;
     for (const s of p.styles) {
       const key = keyOf(s);
-      if (seen.has(key)) { after = styles.findIndex(x => keyOf(x) === key); continue; }
+      if (seen.has(key)) {
+        after = styles.findIndex(x => keyOf(x) === key);
+        mine.push(sheetId(styles[after]));
+        continue;
+      }
       seen.add(key);
       if ('inline' in s) inlineCss[s.inline] = read('css', s.inline);
       styles.splice(after + 1, 0, s);
       after += 1;
+      mine.push(sheetId(s));
     }
   }
-  return { styles, inlineCss };
+  return { styles, inlineCss, byPage };
 }

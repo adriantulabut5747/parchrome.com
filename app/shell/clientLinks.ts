@@ -21,8 +21,9 @@ export function useClientLinks(isClientPath: (pathname: string) => boolean) {
       if (url.origin !== location.origin) return;
       const to = stripBase(url.pathname);
       if (!isClientPath(to) || !isClientPath(stripBase(location.pathname))) return;
-      // Same page, only a #section: let the browser scroll.
-      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      // Same page, only the query or a #section changes: the page's own click
+      // handler (a roulette history row, say) or the browser deals with it.
+      if (url.pathname === location.pathname) return;
       e.preventDefault();
       const go = () => navigate(to + url.search + url.hash);
       if (overlayOpen()) closeAllOverlays().then(go);

@@ -4,6 +4,7 @@ import { VALORANT_TOOLS } from './routes/valorant/rebuilt';
 export default [
   // Rebuilt sections: React draws these pages from their data.
   layout('routes/valorant/layout.tsx', [
+    route('valorant', 'routes/valorant/tool.tsx', { id: 'valorant-lobby' }),
     route('valorant/agents', 'routes/valorant/agents.tsx'),
     route('valorant/agents/:slug', 'routes/valorant/agent.tsx'),
     route('valorant/maps', 'routes/valorant/maps.tsx'),

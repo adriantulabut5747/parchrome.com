@@ -10,7 +10,7 @@
 //
 // Usage:
 //   OLD=http://127.0.0.1:8765 NEW=http://127.0.0.1:4173 node tests/parity/run.mjs [look|markup|gestures|all]
-//     [--only=valorant] [--limit=20] [--out=test-results/parity]
+//     [--only=valorant] [--limit=20] [--out=test-results/parity] [--runs=weapons,ranks]
 // Start the servers first: today's site with parcore.com's _tools/serve.py,
 // the new one with `npm run build && npm run preview`.
 // CHROMIUM_PATH picks the browser (otherwise Playwright's own).
@@ -53,6 +53,17 @@ async function open(ctx, url) {
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
+  // Pages that pick something at random (the crosshair gallery's banner, the chat art teaser)
+  // get the same made-up numbers on both sites: the numbers start over each time a data file
+  // is read, so the shared bars' own random calls don't shift the page's.
+  await page.addInitScript(() => {
+    let seed = 42;
+    Math.random = () => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 4294967296;
+    const json = Response.prototype.json;
+    Response.prototype.json = function () {
+      return json.call(this).then(d => { seed = 42; return d; });
+    };
+  });
   // The game data proxies and analytics aren't reachable from here; don't wait on them.
   await page.route(/workers\.dev|googletagmanager|google-analytics|firestore|gstatic\.com\/firebasejs/, r => r.abort());
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
@@ -189,7 +200,7 @@ async function gestures() {
   };
 
   // Phone
-  {
+  if (!args.runs) {
     const ctx = await browser.newContext(VIEWPORTS.phone);
     const { page } = await open(ctx, NEW + '/valorant/agents/');
     const historyLen0 = await page.evaluate(() => history.length);
@@ -264,7 +275,7 @@ async function gestures() {
   }
 
   // PC
-  {
+  if (!args.runs) {
     const ctx = await browser.newContext(VIEWPORTS.pc);
     const { page } = await open(ctx, NEW + '/valorant/agents/');
     check('pc: sidebar open on load', await page.evaluate(() => document.querySelector('#sidebar').classList.contains('active') && !document.body.classList.contains('sidebar-open')));
@@ -284,7 +295,7 @@ async function gestures() {
     await ctx.close();
   }
   // Clash of Clans: its own bar and sheet, filled by its old scripts.
-  {
+  if (!args.runs) {
     const ctx = await browser.newContext(VIEWPORTS.phone);
     const { page } = await open(ctx, NEW + '/coc/town-hall-18/layouts');
     await page.waitForTimeout(800);
@@ -307,7 +318,7 @@ async function gestures() {
     check('coc phone: bottom bar hides after a small scroll down', await page.evaluate(() => document.querySelector('#bottomNav').classList.contains('bn-hidden')));
     await ctx.close();
   }
-  {
+  if (!args.runs) {
     const ctx = await browser.newContext(VIEWPORTS.pc);
     const { page } = await open(ctx, NEW + '/coc/town-hall-18/layouts');
     await page.waitForTimeout(800);
@@ -325,7 +336,7 @@ async function gestures() {
 
   // Valorant agents, rebuilt in React: the roster's controls give the same
   // results as today's page, and moving between agents is a tab switch.
-  {
+  if (!args.runs) {
     const probe = async base => {
       const ctx = await browser.newContext(VIEWPORTS.phone);
       const { page } = await open(ctx, base + '/valorant/agents/?role=sentinel');
@@ -376,13 +387,13 @@ async function gestures() {
     await page.click('.va-tray a[href$="/valorant/agents/"]');
     await page.waitForTimeout(400);
     check('valorant pc: All agents opens the roster in place', await page.evaluate(() => window.__marker === 1 && !!document.getElementById('vaGrid')));
-    await page.evaluate(() => document.querySelector('a[href="/valorant/weapons"]')?.click());
+    await page.evaluate(() => document.querySelector('a[href="/clash-royale/"]')?.click());
     await page.waitForLoadState('load').catch(() => {});
     await page.waitForTimeout(400);
-    check('valorant pc: a page not rebuilt yet still loads as a page', await page.evaluate(() => window.__marker !== 1 && location.pathname.startsWith('/valorant/weapons')).catch(() => false));
+    check("valorant pc: another game's page loads as a page", await page.evaluate(() => window.__marker !== 1 && location.pathname.startsWith('/clash-royale')).catch(() => false));
     await ctx.close();
   }
-  {
+  if (!args.runs) {
     const ctx = await browser.newContext(VIEWPORTS.phone);
     const { page } = await open(ctx, NEW + '/valorant/agents/jett');
     const h0 = await page.evaluate(() => { window.__marker = 1; return history.length; });
@@ -403,7 +414,7 @@ async function gestures() {
 
   // Valorant maps, rebuilt in React: the mode tray and the callout lighting
   // behave as today, and maps open in place.
-  {
+  if (!args.runs) {
     const probe = async base => {
       const ctx = await browser.newContext(VIEWPORTS.pc);
       const { page } = await open(ctx, base + '/valorant/maps/?mode=tdm');
@@ -467,6 +478,18 @@ async function gestures() {
     const sig = page => page.evaluate(() => [...document.querySelectorAll('.coc-main *')].filter(e => !e.closest('.pf-footer') && !['SCRIPT', 'STYLE'].includes(e.tagName))
       .map(e => (['INPUT'].includes(e.tagName) ? e.value + '/' + (e.max || '') : '') + (e.getAttribute('aria-pressed') || '') + (e.getAttribute('d') || '') +
         [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim()).join('\n'));
+    // classes, styles and states count here too (a picked gun carries its colour, a marked row its class)
+    const fullSig = page => page.evaluate(() => [...document.querySelectorAll('.coc-main *')].filter(e => !e.closest('.pf-footer') && !['SCRIPT', 'STYLE'].includes(e.tagName))
+      .map(e => [e.tagName, e.getAttribute('class') || '', e.style?.cssText || '', e.hasAttribute('hidden') ? 'h' : '', e.disabled ? 'd' : '', e.checked ? 'c' : '', e.open ? 'o' : '',
+        e.tagName === 'INPUT' ? e.value : '', e.getAttribute('aria-pressed') || '', e.getAttribute('aria-sort') || '', ['x1', 'd', 'stroke', 'width', 'transform', 'aria-checked', 'aria-selected', 'data-show'].map(a => e.getAttribute(a) || '').join(','),
+        [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim()].join('|')).join('\n'));
+    // what a canvas shows, as a short fingerprint of its picture
+    const pix = (page, sel) => page.evaluate(s => [...document.querySelectorAll(s)].map(c => {
+      const u = c.toDataURL();
+      let h = 0;
+      for (let i = 0; i < u.length; i++) h = (Math.imul(h, 31) + u.charCodeAt(i)) | 0;
+      return c.width + 'x' + c.height + ':' + h;
+    }).join(' '), sel);
     const runs = {
       sensitivity: async (page, base) => {
         const out = {};
@@ -503,8 +526,460 @@ async function gestures() {
         out.euRadiant = await sig(page);
         return out;
       },
+      weapons: async (page, base) => {
+        const full = () => fullSig(page);
+        const out = {};
+        const at = () => page.evaluate(() => location.search);
+        await page.goto(base + '/valorant/weapons?m=30&hit=head&arm=25&vs=vandal,guardian,classic', { waitUntil: 'load' });
+        await page.waitForTimeout(800);
+        out.fromAddress = [await full(), await at()];
+        await page.fill('#vwQ', 'sh'); await page.waitForTimeout(150);
+        out.search = await full();
+        await page.fill('#vwQ', 'zzz'); await page.waitForTimeout(150);
+        out.none = await full();
+        await page.fill('#vwQ', ''); await page.waitForTimeout(150);
+        await page.click('[data-sort="cost"]'); await page.waitForTimeout(100);
+        await page.click('[data-sort="cost"]'); await page.waitForTimeout(100);
+        out.sortCost = await full();
+        await page.click('[data-sort="ttk"]'); await page.waitForTimeout(100);
+        await page.$eval('#vwM', el => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '42'); el.dispatchEvent(new Event('input', { bubbles: true })); });
+        await page.waitForTimeout(150);
+        out.range = [await full(), await at()];
+        await page.click('#vwArm [data-arm="0"]'); await page.click('#vwHit [data-hit="leg"]'); await page.waitForTimeout(150);
+        out.segs = [await full(), await at()];
+        await page.click('#vwRows tr[data-id="vandal"] input'); await page.waitForTimeout(100);
+        await page.click('#vwRows tr[data-id="sheriff"] input'); await page.waitForTimeout(100);
+        out.picks = [await full(), await at()];
+        await page.click('#vwLegend [data-drop="guardian"]'); await page.waitForTimeout(150);
+        out.drop = [await full(), await at()];
+        const box = await page.$('#vwChart svg').then(el => el.boundingBox());
+        await page.mouse.move(box.x + box.width * 0.6, box.y + box.height / 2); await page.waitForTimeout(150);
+        out.hover = await full();
+        await page.mouse.move(box.x + box.width / 2, box.y - 60); await page.waitForTimeout(150);
+        out.leave = await full();
+        await page.click('#vwShop [data-open="operator"]'); await page.waitForTimeout(400);
+        out.panel = [await full(), await at()];
+        await page.click('#vwBands [data-band="1"]').catch(() => {}); await page.click('#vwZones [data-zone="head"]'); await page.waitForTimeout(100);
+        out.panelZone = await full();
+        await page.click('#vwVs'); await page.waitForTimeout(150);
+        out.panelVs = [await full(), await at()];
+        await page.click('.vw-x'); await page.waitForTimeout(300);
+        out.closed = [await full(), await at()];
+        await page.goto(base + '/valorant/weapons?w=spectre&type=rifle', { waitUntil: 'load' });
+        await page.waitForTimeout(800);
+        out.panelFromAddress = [await full(), await at()];
+        await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+        out.escape = [await full(), await at()];
+        return out;
+      },
+      leaderboard: async (page, base) => {
+        // The Worker can't be reached from here, so both sites get the same made-up board:
+        // 1,234 players, Radiant from 600 RR, a hidden player at #2, a wait in line on Korea.
+        const TIER = r => (r <= 50 ? 27 : r <= 300 ? 26 : r <= 700 ? 25 : 24);
+        const player = r => ({ rank: r, name: r === 2 ? '' : 'P' + r, tag: r === 2 ? '' : 'TAG', card: r % 3 ? '9fb348bc-41a0-91ad-8a3e-818035c4e561' : '', tier: TIER(r), rr: Math.max(0, 1300 - r), wins: 400 - (r % 97) });
+        const board = (from, to) => ({
+          total: 1234, updated_at: '2026-12-12T03:04:00Z',
+          thresholds: [[27, 1, 600], [26, 51, 300], [25, 301, 150], [24, 701, 0]].map(([id, start_index, threshold]) => ({ tier: { id }, start_index, threshold })),
+          players: Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => player(from + i)),
+        });
+        let krWaits = 0;
+        await page.route(/parchrome-valorant\..*workers\.dev/, route => {
+          const q = new URL(route.request().url()).searchParams;
+          const json = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+          if (q.get('type') === 'ticket') {
+            if (q.get('done')) return json({ ok: true });
+            if (q.get('cost') && page.url().includes('region=kr') && krWaits++ === 0) return json({ state: 'wait', id: 't1', place: 3, line: 5, wait: 40 });
+            return json({ state: 'go', id: 't' + Date.now() });
+          }
+          if (q.get('name')) return q.get('name') === 'P142' ? json({ players: [player(142)] }) : json({ errors: [{ message: 'notFound' }] }, 404);
+          const n = +q.get('page');
+          return json(board((n - 1) * 100 + 1, Math.min(n * 100, 1234)));
+        });
+        const full = () => fullSig(page);
+        const scroll = () => page.evaluate(() => Math.round(document.querySelector('.coc-main').scrollTop));
+        // card art: a tiny picture for both, so how far ahead the browser loads lazy pictures doesn't matter
+        const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+        await page.route(/media\.valorant-api\.com\/playercards\//, route => route.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
+        const out = {};
+        const at = () => page.evaluate(() => location.search);
+        await page.goto(base + '/valorant/leaderboard?rank=250', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        // (where it scrolls to here isn't compared: today's page sometimes loses the scroll to the marked row
+        // while it is still loading, and lands near the top; the new one always centres it)
+        out.marked = [await full(), await at()];
+        await page.click('#lbdRegions [data-region="eu"]'); await page.waitForTimeout(600);
+        out.europe = [await full(), await at()];
+        await page.click('#lbdPager [aria-label="Next page"]'); await page.waitForTimeout(1200);
+        out.next = [await full(), await at(), await scroll()];
+        await page.click('#lbdTiers .lbd-tier[data-place="301"]'); await page.waitForTimeout(1200);
+        out.tier = [await full(), await at(), await scroll()];
+        await page.fill('#lbdPlace', '9999'); await page.click('#lbdJump button'); await page.waitForTimeout(200);
+        out.badPlace = await full();
+        await page.fill('#lbdPlace', '1234'); await page.click('#lbdJump button'); await page.waitForTimeout(1200);
+        out.lastPlace = [await full(), await at()];
+        await page.fill('#lbdName', 'ab'); await page.click('#lbdFind button'); await page.waitForTimeout(200);
+        out.badName = await full();
+        await page.fill('#lbdName', 'P142'); await page.fill('#lbdTag', '#TAG'); await page.click('#lbdFind button'); await page.waitForTimeout(1200);
+        out.found = [await full(), await at()];
+        await page.fill('#lbdName', 'Nobody'); await page.click('#lbdFind button'); await page.waitForTimeout(600);
+        out.notFound = await full();
+        await page.goto(base + '/valorant/leaderboard?region=kr&page=2', { waitUntil: 'load' });
+        await page.waitForTimeout(900);
+        out.inLine = [await scroll(), await full()];
+        await page.waitForTimeout(4500);
+        out.afterLine = [await full(), await at()];
+        await page.unroute(/parchrome-valorant\..*workers\.dev/);
+        await page.unroute(/media\.valorant-api\.com\/playercards\//);
+        return out;
+      },
+      roulette: async (page, base) => {
+        // The wheel draws with crypto.getRandomValues: both sites get the same made-up numbers
+        // (only the wheel's own one-number draws), and reduced motion keeps each spin short.
+        await page.addInitScript(() => {
+          let seed = 12345;
+          // The spin's click sounds also draw a number, as many times as the frames allow, so a draw made
+          // inside an animation frame gets a fixed number and leaves the sequence alone.
+          let inFrame = false;
+          const raf = window.requestAnimationFrame.bind(window);
+          window.requestAnimationFrame = cb => raf(t => { inFrame = true; try { cb(t); } finally { inFrame = false; } });
+          const real = crypto.getRandomValues.bind(crypto);
+          crypto.getRandomValues = a => {
+            if (!(a instanceof Uint32Array) || a.length !== 1) return real(a);
+            if (inFrame) { a[0] = 7; return a; }
+            seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+            a[0] = seed;
+            return a;
+          };
+        });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        const full = () => fullSig(page);
+        const out = {};
+        const at = () => page.evaluate(() => location.search);
+        await page.goto(base + '/valorant/instalock-roulette', { waitUntil: 'load' });
+        await page.waitForTimeout(800);
+        out.start = [await full(), await at()];
+        await page.click('#rlHub'); await page.waitForTimeout(1500);
+        out.oneSpin = [await full(), await at()];
+        await page.click('#rlChal'); await page.click('#rlRoll [data-team="1"]'); await page.waitForTimeout(100);
+        out.teamOn = await full();
+        await page.click('#rlHub'); await page.waitForTimeout(7500);
+        out.teamSpin = [await full(), await at()];
+        await page.click('#rlReChal'); await page.waitForTimeout(1200);
+        out.newChal = [await full(), await at()];
+        await page.click('#rlModes [data-mode="w"]'); await page.waitForTimeout(200);
+        out.weapons = [await full(), await at()];
+        await page.$eval('#rlCost', el => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '2000'); el.dispatchEvent(new Event('input', { bubbles: true })); });
+        await page.waitForTimeout(150);
+        out.cost = await full();
+        await page.click('#rlPool .rl-item[data-id="ghost"]'); await page.click('#rlPool .rl-gname[data-g="SMGs"]').catch(() => {}); await page.waitForTimeout(150);
+        out.poolPicks = await full();
+        await page.click('#rlPool .rl-only'); await page.waitForTimeout(150);
+        out.onlyThese = await full();
+        await page.click('#rlAll'); await page.waitForTimeout(150);
+        out.allBack = await full();
+        await page.click('#rlRoll [data-team="0"]'); await page.click('#rlHub'); await page.waitForTimeout(2000);
+        out.gunSpin = [await full(), await at()];
+        await page.click('#rlHist li:nth-child(2) a'); await page.waitForTimeout(800);
+        out.fromHistory = [await full(), await at()];
+        await page.goto(base + '/valorant/instalock-roulette?mode=w&r=vandal&c=tap', { waitUntil: 'load' });
+        await page.waitForTimeout(800);
+        out.fromLink = [await full(), await at()];
+        await page.click('#rlHistClear'); await page.waitForTimeout(150);
+        out.cleared = await full();
+        return out;
+      },
+      lobby: async (page, base) => {
+        // The lobby's live parts come from hosts this sandbox can't reach, so both sites get the same
+        // made-up answers, and the same frozen clock for the act countdown.
+        await page.clock.setFixedTime(new Date('2026-12-12T04:00:00Z'));
+        const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+        const RSS = '<?xml version="1.0"?><rss><channel>' + [1, 2, 3, 4, 5].map(i => `<item><title>Story ${i}</title><link>https://www.vlr.gg/${400000 + i}/story-${i}</link><pubDate>Thu, 1${i} Dec 2026 0${i}:00:00 GMT</pubDate>${i % 2 ? `<enclosure url="https://owcdn.net/img/${i}.png"/>` : ''}</item>`).join('') + '</channel></rss>';
+        await page.route(/parchrome-valorant\..*workers\.dev/, route => {
+          const q = new URL(route.request().url()).searchParams;
+          const json = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+          const t = q.get('type');
+          if (t === 'queue') return json({ data: [{ mode_id: 'competitive', maps: ['Ascent', 'Bind', 'Haven', 'Lotus', 'Sunset', 'Pearl', 'Split', 'Icebox'].map((name, i) => ({ enabled: i < 7, map: { name } })) }, { mode_id: 'unrated', maps: [] }] });
+          if (t === 'leaderboard') return json({ total: 1234, thresholds: [[27, 1, 600], [26, 51, 300], [25, 301, 150], [24, 701, 0]].map(([id, start_index, threshold]) => ({ tier: { id }, start_index, threshold })), players: [1, 2, 3, 4].map(r => ({ rank: r, name: r === 2 ? '' : 'P' + r, tag: r === 2 ? '' : 'TAG', card: r === 1 ? '9fb348bc-41a0-91ad-8a3e-818035c4e561' : '', tier: 27, rr: 1300 - r, wins: 400 - r })) });
+          if (t === 'news') return route.fulfill({ status: 200, contentType: 'application/rss+xml', body: RSS });
+          if (t === 'og') return json({ img: 'https://owcdn.net/img/og.png' });
+          return route.abort();
+        });
+        await page.route(/vlr\.orlandomm\.net/, route => {
+          const on = route.request().url().includes('ongoing');
+          route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ data: (on ? [1, 2] : [3, 4, 5, 6]).map(i => ({ id: String(2000 + i), name: 'Event ' + i, status: on ? 'ongoing' : 'upcoming', dates: 'Dec 1' + i + ' Dec 2' + i, prizepool: i % 2 ? '$' + i * 100000 : 'TBD', img: 'https://owcdn.net/img/e' + i + '.png' })) }) });
+        });
+        await page.route(/media\.valorant-api\.com|owcdn\.net/, route => route.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
+        const full = () => fullSig(page);
+        const out = {};
+        await page.goto(base + '/valorant/', { waitUntil: 'load' });
+        await page.waitForTimeout(2000);
+        out.start = await full();
+        await page.click('#vlNext'); await page.waitForTimeout(300);
+        out.next = await full();
+        await page.click('#vlNext'); await page.click('#vlPrev'); await page.click('#vlPrev'); await page.waitForTimeout(300);
+        out.prevWrap = await full();
+        await page.focus('#vlNext'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300);
+        out.arrowKey = await full();
+        // the role, shop and scene tabs only show on phones; this run is on a computer, so click them in code
+        const tap = sel => page.$eval(sel, el => el.click());
+        await tap('#vlRoleTabs [data-role="Sentinel"]'); await page.waitForTimeout(150);
+        out.role = await full();
+        await tap('#vlShopTabs .vl-tab:nth-child(3)'); await page.waitForTimeout(150);
+        out.shop = await full();
+        await tap('#vlSceneTabs [data-p="news"]'); await page.waitForTimeout(150);
+        out.news = await full();
+        await page.fill('#vlName', 'ab'); await page.click('#vlFind .lb-search-btn'); await page.waitForTimeout(150);
+        out.badId = await full();
+        await page.fill('#vlName', 'Some Player'); await page.fill('#vlTag', '#NA1');
+        await Promise.all([page.waitForURL(/player/, { timeout: 8000 }).catch(() => {}), page.click('#vlFind .lb-search-btn')]);
+        out.search = await page.evaluate(() => location.pathname + location.search);
+        return out;
+      },
+      player: async (page, base) => {
+        // HenrikDev through the Worker can't be reached from here, so both sites get the same made-up player:
+        // 50 recent games (rounds + kills), RR history, acts and older one-line games, on a frozen clock.
+        const NOW = Date.parse('2026-12-12T04:00:00Z');
+        await page.clock.setFixedTime(new Date(NOW));
+        const AG = ['9f0d8ba9-4140-b941-57d3-a7ad57c6b417', '707eab51-4836-f488-046a-cda6bf494859', '8e253930-4c05-31dd-1b6c-968525494517', 'eb93336a-449b-9c1b-0a54-a891f7921d69', '117ed9e3-49f3-6512-3ccf-0cada7e3823b', '320b2a48-4d9b-a075-30f1-1f93a9b638fa', '00000000-unknown-agent'];
+        const MAPS = ['Ascent', 'Bind', 'Haven', 'Lotus', 'Sunset', 'Atlantis'];
+        const GUN = [['9c82e19d-4575-0200-1a81-3eacf00cf872', 'Vandal'], ['ee8e8d15-496b-07ac-e5f6-8fae5d4c7b1a', 'Phantom'], ['a03b24d3-4319-996d-0f8c-94bbfba1dfc7', 'Operator'], ['29a0cfab-485b-f5d5-779a-b59f85e204a8', 'Classic']];
+        const QUEUE = i => (i % 7 === 3 ? 'Deathmatch' : i % 3 ? 'Competitive' : 'Unrated');
+        const match = i => {
+          const dm = QUEUE(i) === 'Deathmatch';
+          const players = Array.from({ length: 10 }, (_, p) => ({
+            puuid: p ? 'p' + p : 'me', name: p ? (p === 3 ? 'x' : 'Mate' + p) : 'Some Player', tag: p ? 'TAG' + p : 'NA1', team_id: p < 5 ? 'Red' : 'Blue',
+            party_id: p === 0 || (p === 1 && i % 2) || (p === 2 && i % 5 === 0) ? 'pA' : 'solo' + p, agent: { id: AG[(i + p) % AG.length], name: 'Agent' + ((i + p) % AG.length) }, tier: { id: 12 + ((i + p) % 10) },
+            stats: { score: 3000 + i * 37 + p * 113, kills: 10 + ((i * 3 + p) % 15), deaths: 8 + ((i + p * 2) % 12), assists: (i + p) % 9, headshots: 5 + (i % 7), bodyshots: 20 + (p % 5), legshots: 2 + (i % 3), damage: { dealt: 2500 + i * 11 + p * 50, received: 2300 + i * 7 } },
+            ability_casts: { grenade: 10 + (i % 4), ability1: 12, ability2: 8 + (p % 3), ultimate: 2 },
+          }));
+          const rounds = dm ? [] : Array.from({ length: 19 + (i % 6) }, (_, r) => ({
+            id: r, winning_team: (r + i) % 3 ? 'Red' : 'Blue', winning_team_role: r < 12 ? 'Attacker' : 'Defender', result: ['Elimination', 'Defuse', 'Detonate', 'Eliminated'][(r + i) % 4],
+            plant: (r + i) % 4 === 2 ? { site: 'B', round_time_in_ms: 61000 + r * 1000 } : null, defuse: (r + i) % 4 === 1 ? { round_time_in_ms: 90000 } : null,
+            stats: [{ player: { puuid: 'me' }, economy: { weapon: r % 12 < 2 ? { id: GUN[3][0], name: GUN[3][1], type: 'Weapon' } : { id: GUN[r % 3][0], name: GUN[r % 3][1], type: 'Weapon' }, armor: { name: r % 12 < 2 ? '' : r % 5 ? 'Heavy Shields' : 'Light Shields' }, loadout_value: r % 12 < 2 ? 800 : 3900 + (r % 3) * 100 } }],
+          }));
+          const kills = rounds.flatMap((r, ri) => Array.from({ length: 3 + ((ri + i) % 4) }, (_, k) => {
+            const killer = (ri + k + i) % 10, victim = (killer + 5 + k) % 10;
+            return { round: ri, time_in_round_in_ms: 5000 + k * 7000 + ri * 13, killer: { puuid: killer ? 'p' + killer : 'me', team: killer < 5 ? 'Red' : 'Blue' }, victim: { puuid: victim ? 'p' + victim : 'me' },
+              assistants: k % 2 ? [{ puuid: 'me' }] : [], weapon: k === 3 ? { type: 'Ability' } : { id: GUN[(k + ri) % 4][0], name: GUN[(k + ri) % 4][1], type: 'Weapon' }, distance: 3 + ((k * 7 + ri * 3 + i) % 45) };
+          }));
+          const teams = dm ? players.map((p, n) => ({ team_id: p.puuid, won: n === (i % 10), placement: ((n + 10 - (i % 10)) % 10) + 1 }))
+            : [{ team_id: 'Red', won: i % 4 !== 1 && i % 9 !== 4, rounds: { won: 13, lost: 6 + (i % 6) } }, { team_id: 'Blue', won: i % 4 === 1, rounds: { won: 6 + (i % 6), lost: 13 } }];
+          if (dm) players.forEach(p => (p.team_id = p.puuid));
+          return { metadata: { match_id: 'm' + i, started_at: new Date(NOW - (i + 1) * 3 * 3600e3).toISOString(), map: { name: MAPS[i % MAPS.length] }, queue: { id: QUEUE(i).toLowerCase(), name: QUEUE(i) }, game_length_in_ms: 2000000 + i * 9000 }, players, teams, rounds, kills };
+        };
+        const ALL = Array.from({ length: 50 }, (_, i) => match(i));
+        const stored = Array.from({ length: 16 }, (_, j) => {
+          const i = 45 + j; // the first five are also recent games
+          return { meta: { id: 'm' + i, started_at: new Date(NOW - (i + 1) * 3 * 3600e3).toISOString(), map: { name: MAPS[(i + 1) % MAPS.length] }, mode: j % 4 ? 'Competitive' : 'Team Deathmatch' },
+            stats: { team: 'Red', character: { id: AG[(j * 3) % AG.length] }, kills: 15 + j, deaths: 12, assists: 4, score: 4500, shots: { head: 9, body: 30, leg: 3 }, damage: { made: 3100, received: 2900 }, tier: 14 + (j % 5) },
+            teams: { red: j % 3 ? 13 : 9, blue: j % 3 ? 8 : 13 } };
+        });
+        const rr = Array.from({ length: 24 }, (_, j) => ({ match_id: 'm' + (j * 2), date: new Date(NOW - (j * 2 + 1) * 3 * 3600e3).toISOString(), elo: 1300 + ((j * 37) % 260), last_change: j % 3 ? 18 - j : -15, rr: (j * 37) % 100, tier: { id: 15 + (j % 4), name: 'Tier ' + (15 + (j % 4)) }, map: { name: MAPS[j % MAPS.length] }, was_derank_protected: j === 5 }));
+        let mode = 'ok';
+        await page.route(/parchrome-valorant\..*workers\.dev/, route => {
+          const q = new URL(route.request().url()).searchParams;
+          const json = (body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+          switch (q.get('type')) {
+            case 'ticket': return json(q.get('done') ? { ok: true } : { state: 'go', id: 't1' });
+            case 'account': return mode === 'missing' ? json({ errors: [{ message: 'nope' }] }, 404) : json({ data: { name: 'Some Player', tag: 'NA1', puuid: 'me', region: 'na', account_level: 120, last_update_raw: NOW / 1000 - 5400, card: { id: '9fb348bc-41a0-91ad-8a3e-818035c4e561', small: 'https://media.valorant-api.com/playercards/9fb348bc-41a0-91ad-8a3e-818035c4e561/smallart.png', wide: 'https://media.valorant-api.com/playercards/9fb348bc-41a0-91ad-8a3e-818035c4e561/wideart.png' } } });
+            case 'mmr3': return json({ data: { current: { tier: { id: 17 }, rr: 45, last_change: 18, elo: 1445, leaderboard_placement: null }, peak: { tier: { id: 19 }, season: { short: 'e9a3' } }, seasonal: [{ season: { short: 'e11a6' }, games: 30, wins: 17, end_tier: { id: 17 }, act_wins: [{ id: 17 }, { id: 16 }] }, { season: { short: 'e11a5' }, games: 40, wins: 22, end_tier: { id: 16 }, act_wins: [{ id: 16 }], leaderboard_placement: { rank: 4321 } }, { season: { short: 'e8a1' }, games: 0, wins: 0, end_tier: { id: 0 }, act_wins: [] }] } });
+            case 'rr': return json({ data: { history: rr.slice(0, 20) } });
+            case 'rrstored': return json({ data: rr.slice(15) });
+            case 'matches': { const st = +q.get('start'); return json({ data: ALL.slice(st, st + 10) }); }
+            case 'stored': return json({ data: stored });
+            default: return route.abort();
+          }
+        });
+        const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+        await page.route(/media\.valorant-api\.com/, route => route.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
+        const full = () => fullSig(page);
+        const at = () => page.evaluate(() => location.pathname + location.search);
+        const out = {};
+        await page.evaluate(() => localStorage.setItem('vl-recent', JSON.stringify([{ n: 'Old Friend', t: 'EUW', card: '' }, { n: 'x', t: 'bad!' }])));
+        await page.goto(base + '/valorant/player/?id=some%20player-na1', { waitUntil: 'load' });
+        await page.waitForSelector('#vpRoot[data-state="ok"]', { timeout: 15000 }).catch(() => {});
+        await page.waitForTimeout(800);
+        out.start = [await full(), await at(), await page.title()];
+        await page.focus('.vp-chart'); await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(150);
+        out.chartKeys = await full();
+        await page.click('#vpTabs [data-tab="matches"]'); await page.waitForTimeout(150);
+        out.matches = [await full(), await at()];
+        await page.click('#vpModes [data-mode="unrated"]'); await page.waitForTimeout(150);
+        out.unrated = [await full(), await at()];
+        await page.click('#vpMatchList .vp-row'); await page.waitForTimeout(300);
+        out.opened = [await full(), await at()];
+        await page.click('#vpDlg .vp-rd[data-i="4"]'); await page.waitForTimeout(150);
+        out.round5 = await full();
+        await page.click('#vpDlg [data-close]'); await page.waitForTimeout(200);
+        out.closed = [await full(), await at()];
+        for (const t of ['acts', 'agents', 'maps', 'weapons']) {
+          await page.click(`#vpTabs [data-tab="${t}"]`); await page.waitForTimeout(150);
+          out[t] = [await full(), await at()];
+        }
+        await page.goto(base + '/valorant/player/?id=Some%20Player-NA1&tab=overview&m=m7', { waitUntil: 'load' });
+        await page.waitForSelector('#vpRoot[data-state="ok"]', { timeout: 15000 }).catch(() => {});
+        await page.waitForTimeout(800);
+        out.fromAddress = [await full(), await at()];
+        await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+        out.escape = [await full(), await at()];
+        await page.fill('#vpName', 'a'); await page.click('.vp-form .lb-search-btn'); await page.waitForTimeout(150);
+        out.badFind = await full();
+        mode = 'missing';
+        await page.goto(base + '/valorant/player/?id=Nobody-XYZ', { waitUntil: 'load' });
+        await page.waitForTimeout(2500);
+        out.missing = [await full(), await page.title()];
+        await page.goto(base + '/valorant/player/', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        out.empty = [await full(), await page.title()];
+        return out;
+      },
+      crosshairs: async (page, base) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        const full = () => fullSig(page);
+        const at = () => page.evaluate(() => location.search);
+        const look = () => pix(page, '#xhCanvas,#cbIco');
+        const out = {};
+        await page.goto(base + '/valorant/crosshairs', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        out.start = [await full(), await at(), await look()];
+        await page.goto(base + '/valorant/crosshairs?c=0;s;1;P;c;5;h;0;0l;4;0o;2;0a;1;0f;0;1b;0;A;c;1;S;s;0.6;t;FF00AAFF', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        out.fromAddress = [await full(), await at(), await look()];
+        await page.click('#xhTabs [data-tab="1"]'); await page.waitForTimeout(100);
+        out.inner = await full();
+        await page.fill('#xr-0l', '9'); await page.waitForTimeout(400);
+        out.range = [await full(), await at(), await look()];
+        await page.fill('.xh-num[data-k="0o"]', '7'); await page.waitForTimeout(400);
+        out.number = [await full(), await at()];
+        await page.click('.xh-tog[data-k="0g"]'); await page.waitForTimeout(400);
+        out.split = [await full(), await at()];
+        await page.click('#xhTabs [data-tab="0"]'); await page.click('[data-color="4"]'); await page.waitForTimeout(400);
+        out.swatch = [await full(), await at(), await look()];
+        await page.fill('#xhHex', 'ff8800'); await page.waitForTimeout(400);
+        out.hex = [await full(), await at(), await look()];
+        await page.click('.xh-tog[data-k="d"]'); await page.waitForTimeout(400);
+        out.dot = [await full(), await at()];
+        await page.click('[data-zoom="8"]'); await page.click('[data-test="spray"]'); await page.waitForTimeout(200);
+        out.spray = [await full(), await look()];
+        await page.click('[data-zoom="1"]'); await page.click('[data-test="still"]'); await page.waitForTimeout(200);
+        out.still = [await full(), await look()];
+        await page.click('#xhBgTabs [data-group="map"]'); await page.waitForTimeout(100);
+        out.maps = await full();
+        await page.click('[data-bg="ascent"]'); await page.waitForTimeout(1200);
+        out.bg = [await full(), await look(), await page.evaluate(() => localStorage.getItem('vl-xh-bg'))];
+        await page.click('#xhBgTabs [data-group="tex"]'); await page.click('[data-bg="flat-light"]'); await page.waitForTimeout(300);
+        out.light = [await full(), await look()];
+        await page.fill('#xhPaste', 'hello'); await page.click('#xhImport button'); await page.waitForTimeout(200);
+        out.badPaste = await full();
+        await page.fill('#xhPaste', '0;P;c;7;d;1;0b;0;1b;0'); await page.click('#xhImport button'); await page.waitForTimeout(400);
+        out.goodPaste = [await full(), await at(), await look()];
+        await page.fill('#xhName', 'Mine'); await page.click('#xhSaveForm button'); await page.waitForTimeout(300);
+        await page.click('[data-test="walk"]'); await page.click('[data-test="still"]');
+        await page.fill('#xhName', ''); await page.click('#xhSaveForm button'); await page.waitForTimeout(300);
+        out.saved = [await full(), await page.evaluate(() => localStorage.getItem('vl-xh-saved')), await pix(page, '#xhSaved canvas')];
+        await page.click('#xhStarters .xh-key[data-load="6"]'); await page.waitForTimeout(400);
+        out.starter = [await full(), await at(), await look()];
+        await page.click('#xhSaved .xh-key--x[data-del="0"]'); await page.waitForTimeout(200);
+        out.deleted = [await full(), await page.evaluate(() => localStorage.getItem('vl-xh-saved'))];
+        await page.click('#xhReset'); await page.waitForTimeout(400);
+        out.reset = [await full(), await at(), await look()];
+        await page.goto(base + '/valorant/crosshairs', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        out.again = [await full(), await at(), await look()];
+        return out;
+      },
+      crosshairGallery: async (page, base) => {
+        const full = () => fullSig(page);
+        const out = {};
+        await page.goto(base + '/valorant/crosshair-gallery', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        out.start = [await full(), await pix(page, '#cbIco')];
+        await page.click('#xgCats [data-cat="Dot"]'); await page.waitForTimeout(200);
+        out.cat = await full();
+        await page.fill('#xgQ', 'hot'); await page.waitForTimeout(200);
+        out.find = await full();
+        await page.fill('#xgQ', 'zzzz'); await page.waitForTimeout(200);
+        out.none = await full();
+        return out;
+      },
+      chatArt: async (page, base) => {
+        const full = () => fullSig(page);
+        const at = () => page.evaluate(() => location.search);
+        const look = () => pix(page, '#caCanvas,#caPreview,#cbIco');
+        const cell = async (x, y) => {
+          const b = await page.locator('#caCanvas').boundingBox();
+          const w = await page.evaluate(() => +document.getElementById('cbW').textContent);
+          const rows = await page.evaluate(() => +document.getElementById('caRows').textContent);
+          return [b.x + ((x + 0.5) / w) * b.width, b.y + ((y + 0.5) / rows) * b.height];
+        };
+        const out = {};
+        await page.goto(base + '/valorant/chat-art', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        out.start = [await full(), await at(), await look()];
+        await page.click('[data-brush="1"]');
+        let [x, y] = await cell(1, 1);
+        await page.mouse.move(x, y); await page.mouse.down();
+        [x, y] = await cell(9, 4);
+        await page.mouse.move(x, y, { steps: 4 }); await page.mouse.up(); await page.waitForTimeout(400);
+        out.drawn = [await full(), await at(), await look()];
+        await page.click('[data-tool="fill"]'); await page.click('[data-brush="2"]');
+        [x, y] = await cell(20, 0);
+        await page.mouse.click(x, y); await page.waitForTimeout(400);
+        out.filled = [await full(), await at(), await look()];
+        await page.click('[data-tool="erase"]'); await page.click('[data-brush="4"]'); await page.waitForTimeout(100);
+        out.brushAfterErase = await full();
+        await page.click('#caBg [data-bg="1"]'); await page.waitForTimeout(400);
+        out.bg = [await full(), await at(), await look()];
+        await page.fill('#caW', '31'); await page.press('#caW', 'Tab'); await page.waitForTimeout(400);
+        out.width = [await full(), await at(), await look()];
+        await page.click('#caRowsMore'); await page.click('#caRowsMore'); await page.click('#caRowsLess'); await page.waitForTimeout(400);
+        out.rows = [await full(), await at()];
+        await page.click('#caUndo'); await page.waitForTimeout(400);
+        out.undo = [await full(), await at(), await look()];
+        await page.click('#caCanvas', { position: { x: 2, y: 2 }, trial: true });
+        await page.keyboard.press('Control+z'); await page.waitForTimeout(400);
+        out.ctrlZ = [await full(), await at()];
+        await page.click('#caClear'); await page.waitForTimeout(400);
+        out.cleared = [await full(), await at(), await look()];
+        await page.click('#caTabs [data-tab="text"]');
+        await page.click('#caSize [data-size="1"]');
+        await page.fill('#caTextIn', 'hello world test parchrome'); await page.click('#caText button'); await page.waitForTimeout(400);
+        out.banner = [await full(), await at(), await look()];
+        await page.fill('#caTextIn', '***'); await page.click('#caText button'); await page.waitForTimeout(200);
+        out.badBanner = await full();
+        await page.click('#caTabs [data-tab="pic"]'); await page.click('#caShades [data-shades="2"]'); await page.click('#caInvert'); await page.waitForTimeout(100);
+        out.picTab = await full();
+        await page.fill('#caName', 'Mine'); await page.click('#caSaveForm button'); await page.waitForTimeout(300);
+        await page.click('#caSaveForm button'); await page.waitForTimeout(300);
+        out.saved = [await full(), await page.evaluate(() => localStorage.getItem('vl-chatart-saved')), await pix(page, '#caSaved canvas')];
+        await page.click('#caSaved [data-load="1"]'); await page.waitForTimeout(400);
+        out.loaded = [await full(), await at(), await look()];
+        await page.click('#caSaved [data-del="0"]'); await page.waitForTimeout(200);
+        out.deleted = [await full(), await page.evaluate(() => localStorage.getItem('vl-chatart-saved'))];
+        await page.click('#caTeaser [data-edit="2"]'); await page.waitForTimeout(400);
+        out.teaserEdit = [await full(), await at(), await look(), await pix(page, '#caTeaser canvas')];
+        await page.goto(base + '/valorant/chat-art?a=20d.a40d20b40', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        out.fromAddress = [await full(), await at(), await look()];
+        return out;
+      },
+      chatArtGallery: async (page, base) => {
+        const full = () => fullSig(page);
+        const out = {};
+        await page.goto(base + '/valorant/chat-art-gallery', { waitUntil: 'load' });
+        await page.waitForTimeout(1200);
+        out.start = [await full(), await pix(page, '#cbIco,#cgGrid canvas')];
+        await page.click('#cgCats [data-cat="Faces"]'); await page.waitForTimeout(200);
+        out.cat = [await full(), await pix(page, '#cgGrid canvas')];
+        await page.fill('#cgQ', 'gg'); await page.waitForTimeout(200);
+        out.find = await full();
+        await page.fill('#cgQ', 'zzzz'); await page.waitForTimeout(200);
+        out.none = await full();
+        return out;
+      },
     };
-    for (const [name, run] of Object.entries(runs)) {
+    // --runs=weapons,ranks runs only those (and none of the other gestures)
+    for (const [name, run] of Object.entries(runs).filter(([n]) => !args.runs || args.runs.split(',').includes(n))) {
       const res = {};
       for (const [site, base] of [['old', OLD], ['new', NEW]]) {
         const ctx = await browser.newContext(VIEWPORTS.pc);
@@ -512,6 +987,8 @@ async function gestures() {
         res[site] = await run(page, base);
         await ctx.close();
       }
+      // PARITY_DUMP=1 keeps what each site showed, to read when a check needs a closer look
+      if (process.env.PARITY_DUMP) fs.writeFileSync(path.join(OUT, `gesture-${name}.json`), JSON.stringify(res, null, 1));
       for (const k of Object.keys(res.old)) {
         const a = JSON.stringify(res.old[k]), b = JSON.stringify(res.new[k]);
         let at = 0; while (at < a.length && a[at] === b[at]) at++;
@@ -521,7 +998,7 @@ async function gestures() {
   }
 
   // A page with views (CODM loadouts): a view link switches in place.
-  {
+  if (!args.runs) {
     const ctx = await browser.newContext(VIEWPORTS.pc);
     const { page } = await open(ctx, NEW + '/call-of-duty-mobile/loadouts');
     await page.waitForTimeout(800);
