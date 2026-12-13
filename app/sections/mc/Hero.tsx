@@ -105,9 +105,9 @@ export function HeroTabs({ label }: { label: string }) {
   );
 }
 
-/** The banner and its tabs. `bg` is the background picture; `back` adds the "All tools" key (tool pages and the tools hub). */
+/** The banner and its tabs (`tabs` is their label; none on the tools hub). `bg` is the background picture; `back` adds the "All tools" key (tool pages and the tools hub). */
 export function Hero({ title, sub, bg, sora, tabs, back, className = 'mch-hero mch-hero--page mch-hero--tool', aside }: {
-  title: ReactNode; sub: ReactNode; bg: [string, number, number]; sora?: boolean; tabs: string; back?: boolean; className?: string; aside?: ReactNode;
+  title: ReactNode; sub: ReactNode; bg: [string, number, number]; sora?: boolean; tabs?: string; back?: boolean; className?: string; aside?: ReactNode;
 }) {
   return (
     <>
@@ -128,7 +128,7 @@ export function Hero({ title, sub, bg, sora, tabs, back, className = 'mch-hero m
           {aside}
         </div>
       </header>
-      <HeroTabs label={tabs} />
+      {tabs && <HeroTabs label={tabs} />}
     </>
   );
 }

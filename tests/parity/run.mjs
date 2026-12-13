@@ -78,6 +78,24 @@ const playerdb = r => {
     properties: [{ name: 'textures', value: Buffer.from(JSON.stringify(tex)).toString('base64') }] } } }) });
 };
 
+// Modrinth (the packs, shaders, mods and data packs pages) isn't reachable from here: made-up top lists.
+// Every third resource pack is a language pack, which the page leaves out; shaders carry a PC tier.
+const MR_CATS = { resourcepack: i => (i % 3 === 2 ? ['locale'] : ['16x', 'vanilla-like', 'decoration']), shader: i => [['potato', 'low', 'medium', 'high', 'screenshot'][i % 5], 'iris', 'realistic'],
+  mod: i => ['fabric', i % 2 ? 'forge' : 'quilt', 'optimization'], modpack: i => ['fabric', 'adventure'], datapack: i => [['worldgen', 'mobs', 'magic', 'utility'][i % 4]] };
+const modrinth = r => {
+  const url = new URL(r.request().url());
+  if (url.pathname.endsWith('/projects')) {
+    const ids = JSON.parse(url.searchParams.get('ids') || '[]');
+    return r.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify(ids.map((slug, i) => ({
+      slug, downloads: 4321000 - i * 98765, categories: [['potato', 'low', 'medium', 'high'][i % 4]], additional_categories: ['screenshot'] }))) });
+  }
+  const type = /project_type:(\w+)/.exec(url.searchParams.get('facets') || '')[1], index = url.searchParams.get('index');
+  const hits = Array.from({ length: +url.searchParams.get('limit') }, (_, i) => ({ slug: type + '-' + index + '-' + i, title: type + ' ' + index + ' ' + (i + 1),
+    description: 'About ' + type + ' ' + (i + 1), author: 'maker' + i, icon_url: '', downloads: Math.round(9e7 / (i + 1)), follows: Math.round(4e5 / (i + 2)),
+    date_modified: ago(i * 37 + 0.5), categories: MR_CATS[type](i), display_categories: MR_CATS[type](i + 1) }));
+  return r.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify({ hits }) });
+};
+
 async function open(ctx, url) {
   const page = await ctx.newPage();
   const errors = [];
@@ -103,6 +121,7 @@ async function open(ctx, url) {
   await page.route(/launchercontent\.mojang\.com/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify(MC_NEWS) }));
   await page.route(/mc-heads\.net|textures\.minecraft\.net/, r => r.abort()); // blocked here; both sites fall back to their own pictures
   await page.route(/playerdb\.co/, playerdb);
+  await page.route(/api\.modrinth\.com/, modrinth);
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
   await page.addStyleTag({ content: STILL_CSS });
   await page.evaluate(() => document.fonts && document.fonts.ready);

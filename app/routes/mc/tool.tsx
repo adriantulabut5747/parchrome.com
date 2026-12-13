@@ -22,6 +22,10 @@ import { SkinEditor } from '~/sections/mc/tools/SkinEditor';
 import { SkinLookup } from '~/sections/mc/tools/SkinLookup';
 import { SeedMap } from '~/sections/mc/tools/SeedMap';
 import { Mob } from '~/sections/mc/mob/Mob';
+import { ToolsHub, JavaHub } from '~/sections/mc/hub/Hubs';
+import { Commands } from '~/sections/mc/java/Commands';
+import { ResourcePacks } from '~/sections/mc/java/ResourcePacks';
+import { Shaders } from '~/sections/mc/java/Shaders';
 import type { Route } from './+types/tool';
 import { MC } from './rebuilt';
 
@@ -45,6 +49,11 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [MC + '/tools/skin-lookup']: SkinLookup,
   [MC + '/tools/seed-map']: SeedMap,
   [MC + '/tools/mob']: Mob,
+  [MC + '/tools']: ToolsHub,
+  [MC + '/java']: JavaHub,
+  [MC + '/java/commands']: Commands,
+  [MC + '/java/resource-packs']: ResourcePacks,
+  [MC + '/java/shaders']: Shaders,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {
