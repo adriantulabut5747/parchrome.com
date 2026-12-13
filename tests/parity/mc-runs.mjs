@@ -654,5 +654,25 @@ export function mcRuns({ fullSig, pix }) {
         ['keyE', key('e')],
       ], sheet);
     },
+    mcSkinLookup: async (page, base) => {
+      await go(page, base, '/minecraft/tools/skin-lookup', 1500);
+      const t = sel => () => tap(page, sel);
+      const look = n => async () => { await page.fill('#skinInput', n); await page.$eval('#skinForm', f => f.requestSubmit()); await page.waitForTimeout(300); };
+      return steps(page, [
+        ['start', async () => {}],
+        ['ver1', t('#skinVer [data-ver="1"]')],
+        ['ver0', t('#skinVer [data-ver="0"]')],
+        ['jeb', t('.mch-skin-picks [data-player="jeb_"]')],
+        ['dream', t('.mch-skin-picks [data-player="Dream"]')],
+        ['ver2', t('#skinVer [data-ver="2"]')],
+        ['typed', look('dinnerbone')],
+        ['bad', look('a')],
+        ['nobody', look('nobody_here')],
+        ['offline', look('Offline')],
+        ['notch', look('Notch')],
+        ['copy', t('#skinCmd')],
+        ['copyId', t('#skinUuids li:nth-child(3) .mch-copy')],
+      ]);
+    },
   };
 }

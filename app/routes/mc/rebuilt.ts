@@ -21,6 +21,7 @@ export const MC_PAGES = [
   'tools/firework',
   'tools/banner',
   'tools/skin-editor',
+  'tools/skin-lookup',
 ].map(p => `${MC}/${p}`);
 
 /** The old pages whose stylesheets the Minecraft layout loads (once, for all its tabs). */

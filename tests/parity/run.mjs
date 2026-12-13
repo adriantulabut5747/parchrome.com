@@ -62,6 +62,22 @@ const MC_NEWS = { entries: [1, 2, 3, 4, 5, 6].map(i => ({ id: 'n' + i, title: 'M
   newsPageImage: { url: '/minecrafticons/mc-java-banner.jpg', title: '' }, playPageImage: { url: '/minecrafticons/mc-java-banner.jpg', title: '' },
   newsType: ['Java'], cardBorder: false })) };
 
+// playerdb.co (Skin Lookup) isn't reachable from here either: a few made-up accounts. A cape for jeb_
+// and Dinnerbone, slim arms for Dream, no account for anything else, and no answer for "Offline".
+const MC_PLAYERS = { notch: ['Notch', '069a79f4-44e9-4726-a5be-fca90e38aaf5', 0, 0], jeb_: ['jeb_', '853c80ef-3c37-49fd-aa49-938b674adae6', 1, 0],
+  dinnerbone: ['Dinnerbone', '61699b2e-d327-4a01-9f1e-0ea8c3f06bc6', 1, 0], technoblade: ['Technoblade', 'b876ec32-e396-476b-a115-8438d83c67d4', 0, 0],
+  dream: ['Dream', 'ec70bcaf-702f-4bb8-b48d-276fa52a780c', 0, 1] };
+const playerdb = r => {
+  const n = decodeURIComponent(r.request().url().split('/').pop()).toLowerCase(), p = MC_PLAYERS[n];
+  if (n === 'offline') return r.abort();
+  if (!p) return r.fulfill({ status: 400, contentType: 'application/json', headers: CORS, body: JSON.stringify({ success: false, code: 'minecraft.invalid_username', data: {} }) });
+  const tex = { textures: { SKIN: { url: 'http://textures.minecraft.net/texture/s' + n, ...(p[3] ? { metadata: { model: 'slim' } } : {}) } } };
+  return r.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify({ success: true, data: { player: {
+    username: p[0], id: p[1], raw_id: p[1].replace(/-/g, ''), skin_texture: 'http://textures.minecraft.net/texture/s' + n,
+    cape_texture: p[2] ? 'http://textures.minecraft.net/texture/c' + n : null,
+    properties: [{ name: 'textures', value: Buffer.from(JSON.stringify(tex)).toString('base64') }] } } }) });
+};
+
 async function open(ctx, url) {
   const page = await ctx.newPage();
   const errors = [];
@@ -82,7 +98,8 @@ async function open(ctx, url) {
   // Mojang's version list and news aren't reachable from here: both sites get the same made-up ones.
   await page.route(/piston-meta\.mojang\.com/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify(MC_MANIFEST) }));
   await page.route(/launchercontent\.mojang\.com/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify(MC_NEWS) }));
-  await page.route(/mc-heads\.net/, r => r.abort()); // blocked here; both sites fall back to their own pictures
+  await page.route(/mc-heads\.net|textures\.minecraft\.net/, r => r.abort()); // blocked here; both sites fall back to their own pictures
+  await page.route(/playerdb\.co/, playerdb);
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
   await page.addStyleTag({ content: STILL_CSS });
   await page.evaluate(() => document.fonts && document.fonts.ready);
