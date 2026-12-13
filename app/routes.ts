@@ -1,6 +1,7 @@
 import { type RouteConfig, index, layout, route } from '@react-router/dev/routes';
 import { CODM_PAGES } from './routes/codm/rebuilt';
 import { CR_PAGES } from './routes/cr/rebuilt';
+import { MC_PAGES } from './routes/mc/rebuilt';
 import { VALORANT_TOOLS } from './routes/valorant/rebuilt';
 
 export default [
@@ -20,6 +21,9 @@ export default [
   layout('routes/cr/layout.tsx', [
     route('clash-royale', 'routes/cr/tool.tsx', { id: 'cr-lobby' }),
     ...CR_PAGES.map(p => route(p.slice(1), 'routes/cr/tool.tsx', { id: 'cr' + p.slice('/clash-royale'.length).replace(/\//g, '-') })),
+  ]),
+  layout('routes/mc/layout.tsx', [
+    ...MC_PAGES.map(p => route(p.slice(1), 'routes/mc/tool.tsx', { id: 'mc' + p.slice('/minecraft'.length).replace(/\//g, '-') })),
   ]),
   // Every other page of today's site (see app/legacy/pages.json): the old
   // markup inside the new shared layout, until its section is rebuilt.

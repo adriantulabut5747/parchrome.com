@@ -1,0 +1,17 @@
+// Which Minecraft addresses React draws itself. Pages join this list as they're rebuilt;
+// the rest still come from phase 1 (the old page inside the new layout).
+
+export const MC = '/minecraft';
+
+/** The rebuilt pages, drawn by routes/mc/tool.tsx. */
+export const MC_PAGES = [
+  'tools/anvil',
+].map(p => `${MC}/${p}`);
+
+/** The old pages whose stylesheets the Minecraft layout loads (once, for all its tabs). */
+export const MC_STYLES = [...MC_PAGES];
+
+export function isRebuiltMc(pathname: string): boolean {
+  const p = pathname.toLowerCase().replace(/\.html$/, '').replace(/\/index$/, '').replace(/(.)\/$/, '$1');
+  return MC_PAGES.includes(p);
+}

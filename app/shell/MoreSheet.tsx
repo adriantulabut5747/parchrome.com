@@ -40,7 +40,7 @@ export function MoreSheet() {
   const more = page.more;
   // The header is still page markup; the count after the title comes from the nav.
   const count = nav?.sheet.kind === 'groups' ? nav.sheet.count : '';
-  const headerHtml = more.headerHtml.replace('<span class="mx-hdr-count"></span>', `<span class="mx-hdr-count">${count}</span>`);
+  const headerHtml = more.headerHtml.replace(/(<span class="mx-hdr-count"[^>]*>)<\/span>/, `$1${count}</span>`);
 
   return (
     <div ref={overlayRef} className={'more-overlay' + (moreOpen ? ' open' : '')} id="moreOverlay" onClick={close}>

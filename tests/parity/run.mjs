@@ -20,6 +20,7 @@ import path from 'node:path';
 import { chromium } from 'playwright-core';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
+import { mcRuns } from './mc-runs.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).filter(a => a.startsWith('--')).map(a => {
   const [k, v] = a.slice(2).split('=');
@@ -49,6 +50,18 @@ const browser = await chromium.launch({
 // no smooth scrolling, and the loader is gone.
 const STILL_CSS = `*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}#page-loader{display:none!important}`;
 
+const CORS = { 'access-control-allow-origin': '*' };
+const DAY = 864e5, ago = d => new Date(Date.now() - d * DAY).toISOString();
+const MC_MANIFEST = { latest: { release: '26.3', snapshot: '26w49a' }, versions: [
+  { id: '26w49a', type: 'snapshot', releaseTime: ago(2.5) }, { id: '26.3', type: 'release', releaseTime: ago(40.5) },
+  { id: '26.2', type: 'release', releaseTime: ago(130.5) }, { id: '26.1', type: 'release', releaseTime: ago(220.5) },
+  { id: '1.21.11', type: 'release', releaseTime: ago(330.5) }, { id: '1.21.10', type: 'release', releaseTime: ago(400.5) },
+  { id: '1.20', type: 'release', releaseTime: ago(900.5) }, { id: '1.19', type: 'release', releaseTime: ago(1260.5) }] };
+const MC_NEWS = { entries: [1, 2, 3, 4, 5, 6].map(i => ({ id: 'n' + i, title: 'Minecraft Java Edition 26.' + i, tag: 'Java', category: 'Minecraft: Java Edition',
+  date: ago(i * 9).slice(0, 10), text: 'Patch notes ' + i, readMoreLink: 'https://www.minecraft.net/en-us/article/n' + i,
+  newsPageImage: { url: '/minecrafticons/mc-java-banner.jpg', title: '' }, playPageImage: { url: '/minecrafticons/mc-java-banner.jpg', title: '' },
+  newsType: ['Java'], cardBorder: false })) };
+
 async function open(ctx, url) {
   const page = await ctx.newPage();
   const errors = [];
@@ -66,6 +79,9 @@ async function open(ctx, url) {
   });
   // The game data proxies and analytics aren't reachable from here; don't wait on them.
   await page.route(/workers\.dev|googletagmanager|google-analytics|firestore|gstatic\.com\/firebasejs/, r => r.abort());
+  // Mojang's version list and news aren't reachable from here: both sites get the same made-up ones.
+  await page.route(/piston-meta\.mojang\.com/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify(MC_MANIFEST) }));
+  await page.route(/launchercontent\.mojang\.com/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify(MC_NEWS) }));
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
   await page.addStyleTag({ content: STILL_CSS });
   await page.evaluate(() => document.fonts && document.fonts.ready);
@@ -1336,6 +1352,7 @@ async function gestures() {
         out.season11 = await fullSig(page);
         return out;
       },
+      ...mcRuns({ fullSig, pix }),
     };
     // --runs=weapons,ranks runs only those (and none of the other gestures)
     for (const [name, run] of Object.entries(runs).filter(([n]) => !args.runs || args.runs.split(',').includes(n))) {
@@ -1351,7 +1368,7 @@ async function gestures() {
       for (const k of Object.keys(res.old)) {
         const a = JSON.stringify(res.old[k]), b = JSON.stringify(res.new[k]);
         let at = 0; while (at < a.length && a[at] === b[at]) at++;
-        check(`${name.startsWith('codm') ? 'codm' : name.startsWith('cr') ? 'cr' : 'valorant'} ${name}: ${k} same as today`, a === b, a === b ? '' : `old …${a.slice(Math.max(0, at - 30), at + 50)}  new …${b.slice(Math.max(0, at - 30), at + 50)}`);
+        check(`${name.startsWith('codm') ? 'codm' : name.startsWith('cr') ? 'cr' : name.startsWith('mc') ? 'mc' : 'valorant'} ${name}: ${k} same as today`, a === b, a === b ? '' : `old …${a.slice(Math.max(0, at - 30), at + 50)}  new …${b.slice(Math.max(0, at - 30), at + 50)}`);
       }
     }
   }
