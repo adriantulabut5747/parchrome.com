@@ -9,8 +9,8 @@ The full plan is in the Claude Doc "Parchrome: how it works and the React plan".
 
 ## Where it stands
 
-Phase 2 (branch `phase-2-valorant`): every Valorant, Call of Duty: Mobile and
-Clash Royale page is rebuilt in React (see "Phase 2" below). Other games still come from
+Phase 2 (branch `phase-2-valorant`): every Valorant, Call of Duty: Mobile,
+Clash Royale and Minecraft page is rebuilt in React (see "Phase 2" below). Other games still come from
 phase 1.
 
 Phase 1:
@@ -103,6 +103,25 @@ app/
   routes/cr/          phase 2: the rebuilt Clash Royale pages (layout + one page file)
   sections/cr/        their pieces: core.ts (cards, deck names, copy links), parts,
                       social (likes and share), one file per page
+  routes/mc/          phase 2: the rebuilt Minecraft pages (layout, one page file, rebuilt.ts
+                      lists them)
+  sections/mc/        their pieces:
+    core.ts, parts.tsx  shared helpers (u() for sub-path builds, Mojang's version list,
+                        copy, number boxes, copy buttons, useTabs)
+    font.ts, text.ts    the game font drawn in a canvas, and & colour codes
+    items.ts, firework.ts  item data and the firework maths shared by several tools
+    tools/              one file per tool (anvil ... seed map), TextEditor shared by
+                        book, sign and MOTD; seedmap.worker.ts draws the seed map off the page
+    mob/                the mob generator; mob3d.ts keeps today's tested three.js engine
+    hub/                the tools and Java indexes and what the Java pages share:
+                        parts (search, chips, cards, command rows and their window,
+                        reveals), Gallery (picture viewer), News (Mojang's news and
+                        patch notes), versions.ts, Mcf (lines in the game font) and
+                        useSwirl (the portal)
+    java/               one file per Java page; Modpacks.tsx holds the lists that share
+                        one JSON file, worldInstall.ts the install walkthrough engine
+    lobby/              the lobby: Lobby.tsx, data.ts, heroFx.ts (the Nether particles),
+                        frames.ts (the 3D item frames)
   shell/              the shared layout, one file per part
   data/               nav data: sidebar, game nav, search, footer, articles;
                       data/valorant/ holds the agents (and later maps...) data
@@ -168,6 +187,24 @@ once the file has 100+ players). Data comes from `cr-cards.json`,
 `cr-decks.json` and `cr-top.json`, as today. Their tester runs are named
 `cr...` (`--runs=crLobby,crDecks,crCards,crBuilder,crBoard`).
 
+Rebuilt: all of Minecraft (30 pages). The lobby (the Piglin's lines and gold
+barter, live versions, the Piglin's map of every page, the item frame wall, the
+top 10 worlds portal, articles, pack rows, commands, the Java release history),
+the tools index and 19 tools (anvil, repair, circle, coordinates, beacon,
+armor, potion, colour codes, tellraw, book, sign, MOTD, enchanted item,
+fireworks, banner, skin editor, skin lookup, seed map, mob generator), and the
+Java pages (index, commands, resource packs, shaders, mods, data packs, seeds,
+worlds, the Hardcore world). A few engines keep today's tested code inside the
+React pages rather than being rewritten: the mob generator's 3D view, the
+worlds install walkthrough, the lobby's Nether particles and 3D item frames,
+and the seed map's world generation (in a worker). Their tester runs are named
+`mc...` (`--runs=mcLobby,mcCommands,mcSeeds,...`); they answer Mojang, the
+launcher news, mc-heads, PlayerDB, the skin textures and Modrinth with the same
+made-up data on both sites. The lobby run turns motion down and gives both
+sites the same random numbers, so the Piglin picks the same page.
+The lobby's articles come in a new order every visit, as today, so the markup
+check of `/minecraft/` can list them as different.
+
 The live parts come from hosts the tester may not reach (our Worker, HenrikDev,
 VLR, ggseason), so its gesture runs answer those calls with the same made-up data on both
 sites, freeze the clock where a countdown or "2h ago" shows, give both sites
@@ -198,3 +235,15 @@ Deliberate differences from today's site:
   today it printed the code for the number instead of the number.
 - Clash Royale's card panel keeps its arrow keys after the first step; today
   the panel lost its focus when it redrew, so only the first press worked.
+- Minecraft: "Clear filters" on worlds, mods and the other lists always clears.
+  Today it clicked the All chip, which a search with no results had switched
+  off, so with another chip on it left "0 of 40 worlds" showing.
+- Minecraft: the copy handler that today's page put on every `.mch-copy` also
+  caught "Clear filters"; it isn't carried over.
+- Minecraft: the Sign tool's colour switch shows as pressed when on, and the
+  menu key on the Seed Map and Mob pages is marked up as on every other page.
+- Minecraft: the command window and the picture viewer close with Back (as the
+  search and sidebar do) rather than adding an entry of their own.
+- Animations (the portal's particles, the Nether particles, the Hardcore world's
+  live dot) run on their own clocks, so a screenshot can catch them at another
+  moment than today's page; the tester shows these as small pixel differences.
