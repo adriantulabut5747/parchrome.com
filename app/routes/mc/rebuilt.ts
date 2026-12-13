@@ -9,6 +9,7 @@ export const MC_PAGES = [
   'tools/repair',
   'tools/circle',
   'tools/coordinates',
+  'tools/beacon',
 ].map(p => `${MC}/${p}`);
 
 /** The old pages whose stylesheets the Minecraft layout loads (once, for all its tabs). */

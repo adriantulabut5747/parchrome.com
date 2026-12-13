@@ -7,6 +7,7 @@ import { Anvil } from '~/sections/mc/tools/Anvil';
 import { Repair } from '~/sections/mc/tools/Repair';
 import { Circle } from '~/sections/mc/tools/Circle';
 import { Coordinates } from '~/sections/mc/tools/Coordinates';
+import { Beacon } from '~/sections/mc/tools/Beacon';
 import type { Route } from './+types/tool';
 import { MC } from './rebuilt';
 
@@ -15,6 +16,7 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [MC + '/tools/repair']: Repair,
   [MC + '/tools/circle']: Circle,
   [MC + '/tools/coordinates']: Coordinates,
+  [MC + '/tools/beacon']: Beacon,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {

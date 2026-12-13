@@ -130,5 +130,28 @@ export function mcRuns({ fullSig, pix }) {
       out.map = await pix(page, '#crdMap');
       return out;
     },
+    mcBeacon: async (page, base) => {
+      await go(page, base, '/minecraft/tools/beacon', 6000);
+      const t = sel => () => tap(page, sel);
+      const fill = (sel, v) => () => page.fill(sel, v);
+      const settle = () => page.waitForFunction(() => !document.querySelector('#bcnResults[aria-busy]'), null, { timeout: 30000 });
+      return steps(page, [
+        ['start', async () => {}],
+        ['second', t('[data-res="0"]')],
+        ['give', t('[data-cmd="give"]')],
+        ['place', t('[data-cmd="place"]')],
+        ['pos', async () => { await page.fill('#bcnX', '10'); await page.fill('#bcnY', '64'); }],
+        ['hex', async () => { await page.fill('#bcnHex', '#3c8'); await settle(); }],
+        ['badHex', fill('#bcnHex', '#zz')],
+        ['quick', async () => { await tap(page, '[data-quick="cyan"]'); await settle(); }],
+        ['max3', async () => { await tap(page, '[data-max="3"]'); await settle(); }],
+        ['add', t('[data-add="yellow"]')],
+        ['remove', t('[data-own="0"]')],
+        ['showOwn', t('#bcnShowOwn')],
+        ['clear', t('#bcnClearOwn')],
+        ['addAgain', t('[data-add="lime"]')],
+        ['use', async () => { await tap(page, '#bcnUse'); await settle(); }],
+      ]);
+    },
   };
 }
