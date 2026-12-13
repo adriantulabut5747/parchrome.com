@@ -1,5 +1,5 @@
 // Small pieces the Minecraft tools share.
-import { useEffect, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from 'react';
 import { copyText } from './core';
 
 /** A number box that, like the old pages', only takes what was typed once it's done (Enter or leaving
@@ -15,6 +15,12 @@ export function NumBox({ value, onCommit, ...rest }: { value: number | string; o
     el.addEventListener('change', done);
     return () => el.removeEventListener('change', done);
   }, []);
+  // When what was typed changes nothing (say "abc"), the value React last wrote is the same, so React
+  // leaves the box alone; put the settled value back by hand.
+  useLayoutEffect(() => {
+    const el = ref.current!;
+    if (text === null && el.value !== String(value)) el.value = String(value);
+  });
   return <input ref={ref} type="number" {...rest} value={text ?? String(value)} onChange={e => setText(e.target.value)} />;
 }
 

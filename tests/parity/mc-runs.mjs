@@ -184,5 +184,59 @@ export function mcRuns({ fullSig, pix }) {
       out.icons = await icons();
       return out;
     },
+    mcPotion: async (page, base) => {
+      await go(page, base, '/minecraft/tools/potion');
+      const t = sel => () => tap(page, sel);
+      const fill = (sel, v) => () => page.fill(sel, v);
+      // typed, then Tab out of the box: the browser's change event, as when a person moves on
+      const commit = (sel, v) => async () => { await page.fill(sel, v); await page.press(sel, 'Tab'); };
+      const color = (sel, v) => () => slide(page, sel, v);
+      return steps(page, [
+        ['start', async () => {}],
+        ['speed', t('[data-add="speed"]')],
+        ['regen', t('[data-add="regeneration"]')],
+        ['instant', t('[data-add="instant_health"]')],
+        ['up', t('[data-fx="speed"] [data-step="1"]')],
+        ['lvl', commit('[data-fx="regeneration"] [data-k="lvl"]', '7')],
+        ['time', commit('[data-fx="speed"] [data-k="sec"]', '1:15.5')],
+        ['badTime', commit('[data-fx="speed"] [data-k="sec"]', 'abc')],
+        ['quick', t('[data-fx="regeneration"] [data-q="480"]')],
+        ['inf', t('[data-fx="speed"] [data-q="inf"]')],
+        ['splash', t('[data-type="splash_potion"]')],
+        ['lingering', t('[data-type="lingering_potion"]')],
+        ['arrow', t('[data-type="tipped_arrow"]')],
+        ['name', fill('#ptName', 'Potion of "Power"')],
+        ['aqua', t('[data-ncolor="aqua"]')],
+        ['lore', fill('#ptLore', 'Brewed\nin the Nether')],
+        ['count', fill('#ptCount', '3')],
+        ['ver1', t('[data-ver="1"]')],
+        ['ver0', t('[data-ver="0"]')],
+        ['faint', t('[data-parts="faint"]')],
+        ['noIcon', t('#ptIcon')],
+        ['java', t('[data-out="java"]')],
+        ['glowing', t('[data-add="glowing"]')],
+        ['bedrock', t('[data-out="bedrock"]')],
+        ['target', () => page.selectOption('#ptTarget', '@s')],
+        ['cloud', t('[data-out="cloud"]')],
+        ['radius', fill('#ptRadius', '7.5')],
+        ['secs', fill('#ptCloudSec', '90')],
+        ['pcolor', color('#ptPColor', '#ff0088')],
+        ['cloudVer2', t('[data-ver="2"]')],
+        ['trial', t('[data-add="trial_omen"]')],
+        ['pauto', t('#ptPAuto')],
+        ['give', t('[data-out="give"]')],
+        ['color', color('#ptColor', '#12ab34')],
+        ['auto', t('#ptAuto')],
+        ['none', t('[data-parts="none"]')],
+        ['noAuto', t('#ptAuto')],
+        ['bad', t('[data-cat="H"]')],
+        ['find', fill('#ptFind', 'po')],
+        ['nofind', fill('#ptFind', 'zzz')],
+        ['all', async () => { await page.fill('#ptFind', ''); await tap(page, '[data-cat=""]'); }],
+        ['remove', t('[data-fx="speed"] [data-remove]')],
+        ['down', t('[data-fx="regeneration"] [data-step="-1"]')],
+        ['clear', t('#ptClear')],
+      ]);
+    },
   };
 }
