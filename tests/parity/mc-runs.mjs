@@ -505,5 +505,52 @@ export function mcRuns({ fullSig, pix }) {
       ]);
       return out;
     },
+    mcFirework: async (page, base) => {
+      await go(page, base, '/minecraft/tools/firework', 1000);
+      const t = sel => () => tap(page, sel);
+      const fill = (sel, v) => () => page.fill(sel, v);
+      const commit = (sel, v) => async () => { await page.fill(sel, v); await page.press(sel, 'Tab'); };
+      const pick = (sel, v) => () => page.selectOption(sel, v);
+      const icons = async () => page.$$eval('canvas[data-star], canvas[data-creeper]', cs => cs.map(c => { try { return c.width + 'x' + c.height + ':' + c.toDataURL().length; } catch (e) { return 'x'; } }).join(','));
+      const out = await steps(page, [
+        ['start', async () => {}],
+        ['shape', t('[data-shape="creeper"]')],
+        ['dye', t('#fwkColors [data-dye="blue"]')],
+        ['undye', t('#fwkColors [data-dye="red"]')],
+        ['custom', () => slide(page, '#fwkCustom', '#123456')],
+        ['uncustom', t('#fwkColors [data-custom]')],
+        ['custom2', () => slide(page, '#fwkCustom', '#654321')],
+        ['fade', t('#fwkFade [data-dye="lime"]')],
+        ['fadeCustom', () => slide(page, '#fwkFadeCustom', '#ff00ff')],
+        ['trail', t('#fwkTrail')],
+        ['twinkle', t('#fwkTwinkle')],
+        ['add', t('[data-tab="add"]')],
+        ['star', t('[data-shape="star"]')],
+        ['many', async () => { for (const d of ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray']) await tap(page, '#fwkColors [data-dye="' + d + '"]'); }],
+        ['add3', t('[data-tab="add"]')],
+        ['tab0', t('[data-tab="0"]')],
+        ['tab2', t('[data-tab="2"]')],
+        ['remove', t('#fwkRemove')],
+        ['flight3', t('[data-flight="3"]')],
+        ['flightNum', commit('#fwkFlightNum', '200')],
+        ['flightBad', commit('#fwkFlightNum', '')],
+        ['name', fill('#fwkName', 'Big One')],
+        ['ncolor', t('[data-ncolor="gold"]')],
+        ['lore', fill('#fwkLore', 'Boom\n  twice ')],
+        ['count', fill('#fwkCount', '5')],
+        ['target', pick('#fwkTarget', '@r')],
+        ['starOut', t('[data-out="star"]')],
+        ['v1', t('[data-ver="1"]')],
+        ['v0', t('[data-ver="0"]')],
+        ['summon', t('[data-out="summon"]')],
+        ['pos', fill('#fwkPos', '0 100 0')],
+        ['now', t('[data-burst="now"]')],
+        ['v2', t('[data-ver="2"]')],
+        ['rocket', t('[data-out="rocket"]')],
+        ['replay', t('#fwkReplay')],
+      ]);
+      out.icons = await icons();
+      return out;
+    },
   };
 }
