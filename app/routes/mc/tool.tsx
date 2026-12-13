@@ -28,6 +28,7 @@ import { ResourcePacks } from '~/sections/mc/java/ResourcePacks';
 import { Shaders } from '~/sections/mc/java/Shaders';
 import { Mods } from '~/sections/mc/java/Mods';
 import { DataPacks } from '~/sections/mc/java/DataPacks';
+import { Seeds } from '~/sections/mc/java/Seeds';
 import type { Route } from './+types/tool';
 import { MC } from './rebuilt';
 
@@ -58,6 +59,7 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [MC + '/java/shaders']: Shaders,
   [MC + '/java/mods']: Mods,
   [MC + '/java/data-packs']: DataPacks,
+  [MC + '/java/seeds']: Seeds,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {

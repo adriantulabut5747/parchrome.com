@@ -13,7 +13,7 @@ interface Data {
   launchers: Launcher[]; essentials: Item[]; links: { name: string; site: string; href: string }[];
 }
 
-// Every section of a page reads the same file, so it is fetched once and shared.
+// Every section of a page reads the same file, so it is fetched once and shared (useShared).
 const files = new Map<string, Promise<unknown>>();
 const ready = new Map<string, unknown>(); // answers already in, shown at once (a tab picked again)
 function shared<T>(url: string): Promise<T> {
@@ -25,7 +25,7 @@ function shared<T>(url: string): Promise<T> {
   }
   return files.get(url) as Promise<T>;
 }
-function useShared<T>(url: string): T | null | false {
+export function useShared<T>(url: string): T | null | false {
   const [d, setD] = useState<T | null | false>(() => (ready.get(url) as T) ?? null);
   useEffect(() => {
     let on = true;
