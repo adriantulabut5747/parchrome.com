@@ -30,6 +30,7 @@ import { Mods } from '~/sections/mc/java/Mods';
 import { DataPacks } from '~/sections/mc/java/DataPacks';
 import { Seeds } from '~/sections/mc/java/Seeds';
 import { Worlds } from '~/sections/mc/java/Worlds';
+import { Hcpc } from '~/sections/mc/java/Hcpc';
 import type { Route } from './+types/tool';
 import { MC } from './rebuilt';
 
@@ -62,6 +63,7 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [MC + '/java/data-packs']: DataPacks,
   [MC + '/java/seeds']: Seeds,
   [MC + '/java/worlds']: Worlds,
+  [MC + '/java/hcpc']: Hcpc,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {

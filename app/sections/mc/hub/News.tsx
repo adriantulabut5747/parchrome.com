@@ -49,7 +49,7 @@ function loadNews() {
 }
 
 /** null while loading, false when the feed failed. */
-function useNews() {
+export function useNews() {
   const [list, setList] = useState<Entry[] | null | false>(null);
   useEffect(() => {
     let on = true;
@@ -87,7 +87,7 @@ function Row({ e, short }: { e: Entry; short?: boolean }) {
   );
 }
 
-function List({ list, count, short }: { list: Entry[] | null | false; count?: number; short?: boolean }) {
+export function List({ list, count, short }: { list: Entry[] | null | false; count?: number; short?: boolean }) {
   if (list === null) return <><div className="vt-feed-skel" /><div className="vt-feed-skel" /><div className="vt-feed-skel" /></>;
   if (list === false) return (
     <a className="vt-log-row" href="https://www.minecraft.net/en-us/news" target="_blank" rel="noopener noreferrer">
@@ -101,7 +101,7 @@ function List({ list, count, short }: { list: Entry[] | null | false; count?: nu
 }
 
 /** The whole feed, over the page. Escape, the X, a tap outside or Back closes it. */
-function NewsModal({ open, onClose, list }: { open: boolean; onClose: () => void; list: Entry[] | null | false }) {
+export function NewsModal({ open, onClose, list }: { open: boolean; onClose: () => void; list: Entry[] | null | false }) {
   useBackClose(open, onClose);
   useEffect(() => {
     if (!open) return;

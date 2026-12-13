@@ -33,6 +33,7 @@ export const MC_PAGES = [
   'java/data-packs',
   'java/seeds',
   'java/worlds',
+  'java/hcpc',
 ].map(p => `${MC}/${p}`);
 
 /** The old pages whose stylesheets the Minecraft layout loads (once, for all its tabs). */
