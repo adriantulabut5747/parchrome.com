@@ -261,19 +261,21 @@ function MapBand() {
   }, []);
 
   const [hot, setHot] = useState<string | null>(null);
-  const [tip, setTip] = useState<{ m: Mark; pin: boolean } | null>(null);
+  // the tip keeps its last words while hidden, as the old page's did
+  const [tip, setTip] = useState<{ m: Mark; pin: boolean; go: boolean; open: boolean } | null>(null);
+  const showTip = (m: Mark | undefined, pin = false) => setTip(t => (m ? { m, pin, go: pin, open: true } : t && { ...t, pin: false, open: false }));
   const tipRef = useRef<HTMLDivElement>(null), faceRef = useRef<HTMLDivElement>(null);
   const markEls = useRef(new Map<string, HTMLAnchorElement>());
   const tap = () => matchMedia('(hover: none)').matches;
   const marks = data ? data.marks : [];
   const markOf = (n: string) => marks.find(m => m.name === n);
-  const over = (n: string) => { if (tap()) return; setHot(n); const m = markOf(n); setTip(m ? { m, pin: false } : null); };
-  const out = () => { if (tap()) return; setHot(null); setTip(null); };
+  const over = (n: string) => { if (tap()) return; setHot(n); showTip(markOf(n)); };
+  const out = () => { if (tap()) return; setHot(null); showTip(undefined); };
 
   // the tip sits over its banner (below it near the top edge); it re-measures once the game font draws
   useLayoutEffect(() => {
     const t = tipRef.current, f = faceRef.current;
-    if (!t || !f || !tip) return;
+    if (!t || !f || !tip?.open) return;
     const place = () => {
       const el = markEls.current.get(tip.m.name);
       if (!el) return;
@@ -294,7 +296,7 @@ function MapBand() {
   // a tap pins a tip open (with a Go link); a tap anywhere else lets go
   useEffect(() => {
     if (!tip?.pin) return;
-    const away = (e: MouseEvent) => { if (!(e.target as Element).closest('.mk, .ml-tip')) { setHot(null); setTip(null); } };
+    const away = (e: MouseEvent) => { if (!(e.target as Element).closest('.mk, .ml-tip')) { setHot(null); showTip(undefined); } };
     document.addEventListener('click', away);
     return () => document.removeEventListener('click', away);
   }, [tip]);
@@ -336,7 +338,7 @@ function MapBand() {
                         e.preventDefault();
                         const again = tip?.pin && tip.m === m;
                         setHot(again ? null : m.name);
-                        setTip(again ? null : { m, pin: true });
+                        showTip(again ? undefined : m, true);
                       }}
                     >
                       <img src={m.banner} alt="" />
@@ -345,7 +347,7 @@ function MapBand() {
                     </a>
                   ))}
                 </div>
-                <div className={'ml-tip' + (tip?.pin ? ' is-pinned' : '')} id="mlTip" hidden={!tip} ref={tipRef}>
+                <div className={'ml-tip' + (tip?.pin ? ' is-pinned' : '')} id="mlTip" hidden={!tip?.open} ref={tipRef}>
                   {tip && <>
                     {tip.m.ico && <img className="ml-tip-ico" src={tip.m.ico} alt="" />}
                     <span className="ml-tip-txt">
@@ -353,7 +355,7 @@ function MapBand() {
                       {tip.m.sub && <Mcf data-mc={tip.m.sub} data-c="a8a8a8" data-w="380" />}
                       <Mcf data-mc={tip.m.grp} data-c={tip.m.gc} />
                     </span>
-                    {tip.pin && tip.m.link && <a className="ml-tip-go" href={tip.m.link}>Go{ARROW}</a>}
+                    {tip.go && tip.m.link && <a className="ml-tip-go" href={tip.m.link}>Go{ARROW}</a>}
                   </>}
                 </div>
               </div>

@@ -81,6 +81,9 @@ export function Mcf({ className, children, ...attrs }: McfProps) {
     if (!el) return;
     return whenNear(el.closest('.mch-ch') || el, () => setClose(true));
   }, []);
+  // new words for a line already there (the portal's rank and name) draw at once, as the old page's did
+  const first = useRef(text);
+  useLayoutEffect(() => { if (text !== first.current) setClose(true); }, [text]);
   const drawn = font && close;
   useEffect(() => {
     if (!drawn) return;
