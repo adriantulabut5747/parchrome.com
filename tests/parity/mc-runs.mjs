@@ -32,6 +32,42 @@ export function mcRuns({ fullSig, pix }) {
     return out;
   };
 
+  // what the windows outside the page body show (command, patch notes, pictures)
+  const outside = page => () => page.evaluate(() => ['#cmdModal', '#vtModal', '#pal-lightbox'].map(sel => {
+    const m = document.querySelector(sel);
+    // the old pages keep empty windows in every page; only an open one counts
+    if (!m || !m.classList.contains('open')) return '';
+    if (sel === '#pal-lightbox') {
+      // where the close and arrow keys sit in the markup differs from page to page; what shows is what counts
+      const vis = id => { const b = document.getElementById(id); return b ? getComputedStyle(b).display !== 'none' && getComputedStyle(b).visibility !== 'hidden' : false; };
+      const img = document.getElementById('pal-lb-img');
+      return sel + ':' + ['pal-lb-fixed-close', 'pal-lb-prev', 'pal-lb-next'].map(vis).join(',') + ':' + (img ? new URL(img.src, location.href).pathname : '') + ':' +
+        ['pal-lb-title', 'pal-lb-count'].map(id => document.getElementById(id)?.textContent.trim() || '').join('|');
+    }
+    return sel + ':' + m.className + ':' + (m.style.display || '') + ':' + m.textContent.replace(/\s+/g, '').slice(0, 300) + ':' + [...m.querySelectorAll('img')].map(i => i.getAttribute('src')).join(',');
+  }).join('\n'));
+  // a list page: chips, a search, the empty state and its reset; `more` adds the page's own steps
+  const listRun = (path, find, chips, empty, more = () => []) => async (page, base) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await go(page, base, path, 2000);
+    const t = sel => async () => { if (await page.$(sel)) await tap(page, sel); };
+    const type = v => async () => { await page.fill('#' + find, v); await page.waitForTimeout(200); };
+    return steps(page, [
+      ['start', async () => {}],
+      ['chip2', t(`#${chips} button:nth-child(2)`)],
+      ['chip3', t(`#${chips} button:nth-child(3)`)],
+      ['chipLast', t(`#${chips} button:last-child`)],
+      ['chipAll', t(`#${chips} button:first-child`)],
+      ['word', type('the')],
+      ['wordChip', t(`#${chips} button:nth-child(2)`)],
+      // back to All first: today's reset clicks the All chip, which a search with no results has switched off
+      ['wordAll', t(`#${chips} button:first-child`)],
+      ['nothing', type('zzqqxx')],
+      ['reset', t(`#${empty}Reset`)],
+      ...more(page, t),
+    ], outside(page));
+  };
+
   return {
     mcAnvil: async (page, base) => {
       await go(page, base, '/minecraft/tools/anvil');
@@ -778,6 +814,87 @@ export function mcRuns({ fullSig, pix }) {
         ['faq2', t('.qa-item:nth-child(3) summary')],
         ['notes', async () => { await tap(page, '.ml-ver-notes'); await page.waitForTimeout(500); }],
       ]);
+    },
+    mcCommands: listRun('/minecraft/java/commands', 'cmdFind', 'cmdChips', 'cmd', (page, t) => [
+      ['open', t('#cmdGroups .mch-term-name')],
+      ['close', async () => { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }],
+      ['open2', t('#cmdGroups section:nth-of-type(2) .mch-term-name')],
+      ['tapOut', async () => { await page.mouse.click(5, 5); await page.waitForTimeout(300); }],
+    ]),
+    mcResourcePacks: listRun('/minecraft/java/resource-packs', 'packFind', 'packChips', 'pack'),
+    mcShaders: listRun('/minecraft/java/shaders', 'shFind', 'shChips', 'sh'),
+    mcMods: listRun('/minecraft/java/mods', 'mpFind', 'mpChips', 'mp', (page, t) => [
+      ['tab2', t('.mch-tabs .mch-tab:nth-child(2)')],
+      ['tab4', t('.mch-tabs .mch-tab:nth-child(4)')],
+      ['keyTab', async () => { await page.focus('.mch-tabs .mch-tab[aria-selected="true"]'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(800); }],
+    ]),
+    mcDataPacks: async (page, base) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await go(page, base, '/minecraft/java/data-packs', 2000);
+      const t = sel => async () => { if (await page.$(sel)) await tap(page, sel); };
+      return steps(page, [
+        ['start', async () => {}],
+        ['old', t('#tab-in-old')],
+        ['srv', t('#tab-in-srv')],
+        ['keys', async () => { await page.focus('#tab-in-srv'); await page.keyboard.press('ArrowLeft'); }],
+        ['new', t('#tab-in-new')],
+        ['tab2', t('.mch-tabs .mch-tab:nth-child(2)')],
+        ['cmd', t('.mch-term-row .mch-term-name')],
+        ['close', t('#cmdModal .cmd-modal-close')],
+        ['faq', t('details summary')],
+      ], outside(page));
+    },
+    mcSeeds: listRun('/minecraft/java/seeds', 'seedFind', 'seedChips', 'seed', (page, t) => [
+      ['list', t('#seedView [data-view="list"]')],
+      ['grid', t('#seedView [data-view="grid"]')],
+      ['next', t('.mch-sfeat-arrow[data-step="1"]')],
+      ['prev', t('.mch-sfeat-arrow[data-step="-1"]')],
+      ['thumb3', t('.mch-sfeat-thumb:nth-child(3)')],
+      ['big', async () => { await tap(page, '#sfeatStage'); await page.waitForTimeout(400); }],
+      ['bigNext', async () => { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300); }],
+      ['bigShut', async () => { await page.keyboard.press('Escape'); await page.waitForTimeout(400); }],
+      ['shots', async () => { await tap(page, '.mch-scard-shot'); await page.waitForTimeout(400); }],
+      ['shotsShut', async () => { await page.keyboard.press('Escape'); await page.waitForTimeout(400); }],
+      ['random', async () => { await page.evaluate(() => { Math.random = () => 0.37; }); await tap(page, '#seedRandom'); await page.waitForTimeout(600); }],
+    ]),
+    mcWorlds: listRun('/minecraft/java/worlds', 'worldFind', 'worldChips', 'world', (page, t) => [
+      ['mac', t('#worldInstall [data-os="mac"]')],
+      ['linux', t('#worldInstall [data-os="linux"]')],
+      ['win', t('#worldInstall [data-os="win"]')],
+      ['shots', async () => { if (await page.$('.mch-scard-shot')) { await tap(page, '.mch-scard-shot'); await page.waitForTimeout(400); } }],
+      ['shotsShut', async () => { await page.keyboard.press('Escape'); await page.waitForTimeout(400); }],
+    ]),
+    mcHcpc: async (page, base) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await go(page, base, '/minecraft/java/hcpc', 2000);
+      const t = sel => async () => { if (await page.$(sel)) await tap(page, sel); };
+      return steps(page, [
+        ['start', async () => {}],
+        ['right', t('.hcpc-arrow.right')],
+        ['right2', t('.hcpc-arrow.right')],
+        ['left', t('.hcpc-arrow.left')],
+        ['dot5', t('.hcpc-dot:nth-of-type(5)')],
+        ['wrap', t('.hcpc-arrow.right')],
+        ['split', t('.hcpc-dl-split')],
+        ['pick', t('.hcpc-dropdown a:nth-child(2)')],
+        ['split2', t('.hcpc-dl-split')],
+        ['away', async () => { await page.mouse.click(5, 5); await page.waitForTimeout(200); }],
+        ['copy', t('.hcpc-copy-btn')],
+        ['slide', async () => { await tap(page, '.hcpc-slide'); await page.waitForTimeout(400); }],
+        ['slideNext', async () => { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300); }],
+        ['slideShut', async () => { await page.keyboard.press('Escape'); await page.waitForTimeout(400); }],
+      ], outside(page));
+    },
+    mcHubs: async (page, base) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      const out = {};
+      for (const path of ['/minecraft/tools/', '/minecraft/java/']) {
+        await go(page, base, path, 2000);
+        out[path] = await page.evaluate(() => document.querySelector('.coc-main')?.innerText.slice(0, 4000));
+        const news = await page.$('.vt-log-row, .mch-news-more, [data-news-more]');
+        out[path + ':news'] = !!news;
+      }
+      return out;
     },
   };
 }
