@@ -1,0 +1,4404 @@
+{
+ "_about": "Written by scripts/import-valorant.mjs from parcore.com (scripts/valorant-maps.json and the map pages). Do not edit by hand. A callout spot is [left %, top %] as the page placed it, plus [u, v] for sites and spawns.",
+ "modes": {
+  "competitive": {
+   "name": "Competitive",
+   "title": "Competitive maps",
+   "jett": "Maps in today's ranked pool come first, then every other map, newest first. Me? I practise all of them."
+  },
+  "tdm": {
+   "name": "Team Deathmatch",
+   "title": "Team Deathmatch",
+   "jett": "Small arenas, fast respawns, first team to 100 kills wins. Perfect warm-up before ranked, I do it every day!"
+  },
+  "other": {
+   "name": "Other modes",
+   "title": "Other modes",
+   "jett": "Skirmish, the new Gauntlet arena and the practice maps. No rank on the line, so go wild."
+  }
+ },
+ "modeInfo": {
+  "tdm": "Team Deathmatch is 5v5: first team to 100 kills, or the most kills after 9.5 minutes. The match runs in four stages that unlock better guns, weapon spawners hand out more, and you respawn 1.5 seconds after dying.",
+  "skirmish": "Skirmish is an elimination mode on one small arena with different cover layouts. Its matchmade 2v2 (from patch 12.03) is first to 10 rounds with random agents and no abilities; in custom games it runs up to 5v5."
+ },
+ "maps": [
+  {
+   "slug": "summit",
+   "name": "Summit",
+   "mode": "competitive",
+   "place": "Mountains of China",
+   "released": "2026-06-23",
+   "patch": "13.00",
+   "blurb": "A Radiant training academy hidden in the mountains of China, with training halls and meditation gardens. Two sites, three lanes, and three walls that drop for the rest of the round.",
+   "feature": "Droppable walls",
+   "guide": {
+    "intro": "A is the smaller site and B the bigger one. Mid's Fountain links both, and each of A, mid and B has a wall that either team can drop.",
+    "tricks": [
+     "Three droppable walls: one on A, one in mid and one on B.",
+     "Shoot a wall's switch to drop it. Once it falls it stays down until the round ends.",
+     "A dropped wall closes that route for both teams: it can stop a rotation, a flank, or your own retake."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "Clear Garden and the boxes before you plant, and smoke the defender side the retake comes from.",
+       "Send part of the team through A Link from mid while the rest walks A Main: a split beats one crowded choke."
+      ],
+      "defend": [
+       "Don't sit deep on A alone. It's the small site and a full hit takes it fast.",
+       "Drop the A wall to slow a hit, or to cut off attackers who are already inside."
+      ]
+     },
+     {
+      "name": "B",
+      "attack": [
+       "Clear Close Box and the deep corners before planting. B is the big site with the most angles.",
+       "Plant first, then drop the B wall so the retake has fewer ways in."
+      ],
+      "defend": [
+       "Drop the B wall to slow a B rush or block a split from mid.",
+       "Tower, Trophy and Gym are the deeper defender spots on B."
+      ]
+     },
+     {
+      "name": "Mid",
+      "attack": [
+       "Take Fountain with smokes, flashes or recon, never a dry peek: it opens both sites.",
+       "Drop the mid wall once you've picked your site, so defenders can't rotate through mid."
+      ],
+      "defend": [
+       "Keep one player on mid every round.",
+       "Wait for information before you drop a wall: an early drop can lock your own rotators out."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B sites",
+   "coordinates": "29° 18' FC\" N, 110° 25' ZQ\" E",
+   "codename": "Plummet",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Art",
+       "key": "a-art",
+       "spots": [
+        [
+         "79.18",
+         "26.45"
+        ]
+       ]
+      },
+      {
+       "label": "A Cave",
+       "key": "a-cave",
+       "spots": [
+        [
+         "95.68",
+         "26.45"
+        ]
+       ]
+      },
+      {
+       "label": "A Garden",
+       "key": "a-garden",
+       "spots": [
+        [
+         "79.18",
+         "40.33"
+        ]
+       ]
+      },
+      {
+       "label": "A Hall",
+       "key": "a-hall",
+       "spots": [
+        [
+         "69.24",
+         "26.45"
+        ]
+       ]
+      },
+      {
+       "label": "A Link",
+       "key": "a-link",
+       "spots": [
+        [
+         "65.12",
+         "36.01"
+        ]
+       ]
+      },
+      {
+       "label": "A Lobby",
+       "key": "a-lobby",
+       "spots": [
+        [
+         "69.43",
+         "74.08"
+        ]
+       ]
+      },
+      {
+       "label": "A Main",
+       "key": "a-main",
+       "spots": [
+        [
+         "69.43",
+         "56.64"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "91.80",
+         "44.14",
+         "0.918",
+         "0.441"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Drop",
+       "key": "b-drop",
+       "spots": [
+        [
+         "5.30",
+         "24.01"
+        ]
+       ]
+      },
+      {
+       "label": "B Gym",
+       "key": "b-gym",
+       "spots": [
+        [
+         "27.99",
+         "18.95"
+        ]
+       ]
+      },
+      {
+       "label": "B Link",
+       "key": "b-link",
+       "spots": [
+        [
+         "33.05",
+         "41.64"
+        ]
+       ]
+      },
+      {
+       "label": "B Lobby",
+       "key": "b-lobby",
+       "spots": [
+        [
+         "28.93",
+         "59.45"
+        ]
+       ]
+      },
+      {
+       "label": "B Main",
+       "key": "b-main",
+       "spots": [
+        [
+         "18.62",
+         "49.14"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "13.28",
+         "30.08",
+         "0.133",
+         "0.301"
+        ]
+       ]
+      },
+      {
+       "label": "B Tower",
+       "key": "b-tower",
+       "spots": [
+        [
+         "15.62",
+         "21.58"
+        ]
+       ]
+      },
+      {
+       "label": "B Trophy",
+       "key": "b-trophy",
+       "spots": [
+        [
+         "32.30",
+         "29.83"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Bend",
+       "key": "mid-bend",
+       "spots": [
+        [
+         "63.62",
+         "49.33"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Bottom",
+       "key": "mid-bottom",
+       "spots": [
+        [
+         "48.43",
+         "41.64"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Fountain",
+       "key": "mid-fountain",
+       "spots": [
+        [
+         "51.05",
+         "55.33"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Tiles",
+       "key": "mid-tiles",
+       "spots": [
+        [
+         "36.49",
+         "60.68"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Top",
+       "key": "mid-top",
+       "spots": [
+        [
+         "53.68",
+         "67.70"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Window",
+       "key": "mid-window",
+       "spots": [
+        [
+         "48.43",
+         "32.64"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Spawn",
+       "key": "",
+       "spots": []
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "51.05",
+         "7.33",
+         "0.511",
+         "0.073"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "corrode",
+   "name": "Corrode",
+   "mode": "competitive",
+   "place": "Mont-Saint-Michel, France",
+   "real": "48°38'57\" N, 1°33'14\" W",
+   "released": "2025-06-25",
+   "patch": "11.00",
+   "blurb": "A French castle town turned radianite salt mine. Two sites, three lanes and no gadgets at all: just medieval streets, mining machinery and a lot of angles.",
+   "feature": "No mechanics",
+   "guide": {
+    "intro": "Corrode is a classic two-site, three-lane map. Mid is narrow and packed with cover, and it's the lane for lurks and quick rotations.",
+    "tricks": [
+     "No doors, ropes or teleporters: Corrode is the second standard map with no mechanics (Pearl was the first).",
+     "Both sites sit low, so defenders often get to shoot down at you from above."
+    ],
+    "sites": [
+     {
+      "name": "All sites",
+      "attack": [
+       "Pressure mid first, then split into a site from two sides instead of all five through one choke.",
+       "On a B hit, smoke B Tower and B Link before you walk in."
+      ],
+      "defend": [
+       "Call contact and how many you see before anyone rotates.",
+       "Watch mid for lurkers: it's the short way to a flank."
+      ]
+     },
+     {
+      "name": "Mid",
+      "attack": [
+       "Mid control is the key fight here: win it and you can hit either site."
+      ],
+      "defend": []
+     }
+    ]
+   },
+   "sites": "A/B sites",
+   "coordinates": "48° 38' FH\" N8, 1° 33' YV\" W8",
+   "codename": "Rook",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Crane",
+       "key": "a-crane",
+       "spots": [
+        [
+         "24.30",
+         "20.35"
+        ]
+       ]
+      },
+      {
+       "label": "A Elbow",
+       "key": "a-elbow",
+       "spots": [
+        [
+         "38.09",
+         "10.92"
+        ]
+       ]
+      },
+      {
+       "label": "A Link",
+       "key": "a-link",
+       "spots": [
+        [
+         "45.27",
+         "37.52"
+        ]
+       ]
+      },
+      {
+       "label": "A Lobby",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "A Main",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "A Pocket",
+       "key": "a-pocket",
+       "spots": [
+        [
+         "47.02",
+         "10.92"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "39.84",
+         "19.14",
+         "0.398",
+         "0.191"
+        ]
+       ]
+      },
+      {
+       "label": "A Yard",
+       "key": "a-yard",
+       "spots": [
+        [
+         "47.02",
+         "19.67"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Arch",
+       "key": "b-arch",
+       "spots": [
+        [
+         "21.82",
+         "71.69"
+        ]
+       ]
+      },
+      {
+       "label": "B Elbow",
+       "key": "b-elbow",
+       "spots": [
+        [
+         "32.14",
+         "89.14"
+        ]
+       ]
+      },
+      {
+       "label": "B Link",
+       "key": "b-link",
+       "spots": [
+        [
+         "39.84",
+         "59.04"
+        ]
+       ]
+      },
+      {
+       "label": "B Lobby",
+       "key": "b-lobby",
+       "spots": [
+        [
+         "72.04",
+         "61.67"
+        ]
+       ]
+      },
+      {
+       "label": "B Main",
+       "key": "b-main",
+       "spots": [
+        [
+         "57.87",
+         "69.02"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "39.84",
+         "76.56",
+         "0.398",
+         "0.766"
+        ]
+       ]
+      },
+      {
+       "label": "B Tower",
+       "key": "b-tower",
+       "spots": [
+        [
+         "32.14",
+         "74.62"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Bottom",
+       "key": "mid-bottom",
+       "spots": [
+        [
+         "53.84",
+         "49.07"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Stairs",
+       "key": "mid-stairs",
+       "spots": [
+        [
+         "42.29",
+         "49.07"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Top",
+       "key": "mid-top",
+       "spots": [
+        [
+         "39.84",
+         "49.07"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Window",
+       "key": "mid-window",
+       "spots": [
+        [
+         "30.92",
+         "49.07"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "92.34",
+         "50.18",
+         "0.923",
+         "0.502"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "12.37",
+         "49.94",
+         "0.124",
+         "0.499"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "abyss",
+   "name": "Abyss",
+   "mode": "competitive",
+   "place": "Jan Mayen, Norway",
+   "real": "70°50'09\" N, 9°00'42\" W",
+   "released": "2024-06-11",
+   "patch": "8.11",
+   "blurb": "A secret base at the bottom of an endless chasm. No outer walls: step off an edge and you fall to your death.",
+   "feature": "Death drops",
+   "guide": {
+    "intro": "The first map with no outer walls. Edges, a drop in mid and narrow ledges change how every fight near the rim plays out.",
+    "tricks": [
+     "No outer walls, and a drop in mid: fall off and you die.",
+     "Danger (B) and Secret (A) are narrow ledges on the rim, used as jump shortcuts.",
+     "Catwalk is reached only by jumping the mid drop to an ascender, from Top or Library.",
+     "Ropes: A Site up to A Tower, B Main up to Mid Bend, and one in attacker spawn.",
+     "Both Vent entrances have doors with 120 HP. Break one and it stays open for the round."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "Break a Vent door before you need it: it's a second way in that stays open all round.",
+       "Secret's ledge reaches A from an angle defenders forget, but one bad jump is a death."
+      ],
+      "defend": [
+       "A Tower looks down over A Site, and the rope from the site takes you straight up.",
+       "A Vent door breaking is a warning: someone is coming through Vent."
+      ]
+     },
+     {
+      "name": "B",
+      "attack": [
+       "Danger's ledge is a shortcut onto B, but miss the jump and you're dead."
+      ],
+      "defend": [
+       "Fight away from the edges: a knockback or a bad step there ends your round."
+      ]
+     },
+     {
+      "name": "Mid",
+      "attack": [
+       "The rope from B Main up to Mid Bend links B to mid: use it to join a mid push."
+      ],
+      "defend": [
+       "Catwalk is reached from both Top and Library: watch both ways up."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B sites",
+   "coordinates": "70° 50' AJ\" N, 9° 00' VX\" W",
+   "codename": "Infinity",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Bridge",
+       "key": "a-bridge",
+       "spots": [
+        [
+         "46.96",
+         "3.83"
+        ]
+       ]
+      },
+      {
+       "label": "A Link",
+       "key": "a-link",
+       "spots": [
+        [
+         "30.15",
+         "27.32"
+        ]
+       ]
+      },
+      {
+       "label": "A Lobby",
+       "key": "a-lobby",
+       "spots": [
+        [
+         "77.54",
+         "23.67"
+        ]
+       ]
+      },
+      {
+       "label": "A Main",
+       "key": "a-main",
+       "spots": [
+        [
+         "63.37",
+         "19.22"
+        ]
+       ]
+      },
+      {
+       "label": "A Secret",
+       "key": "a-secret",
+       "spots": [
+        [
+         "18.81",
+         "19.42"
+        ]
+       ]
+      },
+      {
+       "label": "A Security",
+       "key": "a-security",
+       "spots": [
+        [
+         "25.90",
+         "10.31"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "39.84",
+         "9.77",
+         "0.398",
+         "0.098"
+        ]
+       ]
+      },
+      {
+       "label": "A Tower",
+       "key": "a-tower",
+       "spots": [
+        [
+         "48.99",
+         "25.50"
+        ]
+       ]
+      },
+      {
+       "label": "A Vent",
+       "key": "a-vent",
+       "spots": [
+        [
+         "47.37",
+         "36.23"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Danger",
+       "key": "b-danger",
+       "spots": [
+        [
+         "55.67",
+         "97.39"
+        ]
+       ]
+      },
+      {
+       "label": "B Link",
+       "key": "b-link",
+       "spots": [
+        [
+         "30.96",
+         "66.20"
+        ]
+       ]
+      },
+      {
+       "label": "B Lobby",
+       "key": "b-lobby",
+       "spots": [
+        [
+         "82.60",
+         "79.56"
+        ]
+       ]
+      },
+      {
+       "label": "B Main",
+       "key": "b-main",
+       "spots": [
+        [
+         "62.35",
+         "86.04"
+        ]
+       ]
+      },
+      {
+       "label": "B Nest",
+       "key": "b-nest",
+       "spots": [
+        [
+         "67.42",
+         "90.30"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "36.33",
+         "90.23",
+         "0.363",
+         "0.902"
+        ]
+       ]
+      },
+      {
+       "label": "B Tower",
+       "key": "b-tower",
+       "spots": [
+        [
+         "29.75",
+         "81.79"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Bend",
+       "key": "mid-bend",
+       "spots": [
+        [
+         "58.71",
+         "63.77"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Bottom",
+       "key": "mid-bottom",
+       "spots": [
+        [
+         "54.66",
+         "53.24"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Catwalk",
+       "key": "mid-catwalk",
+       "spots": [
+        [
+         "54.25",
+         "45.14"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Library",
+       "key": "mid-library",
+       "spots": [
+        [
+         "45.14",
+         "52.63"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Top",
+       "key": "mid-top",
+       "spots": [
+        [
+         "30.76",
+         "43.72"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "90.09",
+         "42.30",
+         "0.901",
+         "0.423"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "7.27",
+         "42.30",
+         "0.073",
+         "0.423"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "sunset",
+   "name": "Sunset",
+   "mode": "competitive",
+   "place": "Los Angeles, USA",
+   "real": "34°2'2\" N, 118°12'16\" W",
+   "released": "2023-08-29",
+   "patch": "7.04",
+   "blurb": "A disaster at a Kingdom facility threatens a whole Los Angeles neighbourhood. Grab a bite at the food truck, then fight across three lanes.",
+   "feature": "B Market door",
+   "guide": {
+    "intro": "A traditional two-site, three-lane map. Its one gadget is the door between B Market and Mid Courtyard.",
+    "tricks": [
+     "The door between B Market and Mid Courtyard opens and closes with a switch on the Market side.",
+     "Closed, the door stops bullets, but it has 500 HP. Break it and it stays open for the round.",
+     "With the door gone, there's a long sightline from B Site into mid."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "A is tight corridors and close fights: flash the near corners before you swing."
+      ],
+      "defend": []
+     },
+     {
+      "name": "B",
+      "attack": [
+       "Break the Market door from mid to open a second way onto B."
+      ],
+      "defend": [
+       "Close the Market door to cut mid's route into B: attackers need 500 damage to get through."
+      ]
+     },
+     {
+      "name": "Mid",
+      "attack": [
+       "Mid is a horseshoe with lots of ways in: take it as a group with utility, not alone."
+      ],
+      "defend": [
+       "Watch Courtyard: it's mid's shortcut into B Market through the door."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B sites",
+   "coordinates": "34° 2′ C″ N, 118° 12′ YT″ W",
+   "codename": "Juliett",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Alley",
+       "key": "a-alley",
+       "spots": [
+        [
+         "78.08",
+         "25.04"
+        ]
+       ]
+      },
+      {
+       "label": "A Elbow",
+       "key": "a-elbow",
+       "spots": [
+        [
+         "82.76",
+         "50.00"
+        ]
+       ]
+      },
+      {
+       "label": "A Link",
+       "key": "a-link",
+       "spots": [
+        [
+         "73.40",
+         "34.40"
+        ]
+       ]
+      },
+      {
+       "label": "A Lobby",
+       "key": "a-lobby",
+       "spots": [
+        [
+         "65.60",
+         "65.60"
+        ]
+       ]
+      },
+      {
+       "label": "A Main",
+       "key": "a-main",
+       "spots": [
+        [
+         "67.16",
+         "54.68"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "82.03",
+         "37.50",
+         "0.820",
+         "0.375"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Boba",
+       "key": "b-boba",
+       "spots": [
+        [
+         "12.56",
+         "34.40"
+        ]
+       ]
+      },
+      {
+       "label": "B Lobby",
+       "key": "b-lobby",
+       "spots": [
+        [
+         "29.72",
+         "78.08"
+        ]
+       ]
+      },
+      {
+       "label": "B Main",
+       "key": "b-main",
+       "spots": [
+        [
+         "5.93",
+         "67.16"
+        ]
+       ]
+      },
+      {
+       "label": "B Market",
+       "key": "b-market",
+       "spots": [
+        [
+         "23.48",
+         "53.12"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "12.89",
+         "40.23",
+         "0.129",
+         "0.402"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Bottom",
+       "key": "mid-bottom",
+       "spots": [
+        [
+         "34.20",
+         "65.60"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Courtyard",
+       "key": "mid-courtyard",
+       "spots": [
+        [
+         "40.64",
+         "56.24"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Tiles",
+       "key": "mid-tiles",
+       "spots": [
+        [
+         "53.12",
+         "65.60"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Top",
+       "key": "",
+       "spots": []
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "46.88",
+         "98.56",
+         "0.469",
+         "0.986"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "34.38",
+         "20.41",
+         "0.344",
+         "0.204"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "lotus",
+   "name": "Lotus",
+   "mode": "competitive",
+   "place": "Western Ghats, India",
+   "real": "14°07'03\" N, 74°53'21\" E",
+   "released": "2023-01-10",
+   "patch": "6.0",
+   "blurb": "A mysterious structure built around an astral conduit, deep in the Indian jungle. Three sites, rotating stone doors and a wall you can break.",
+   "feature": "Rotating doors",
+   "guide": {
+    "intro": "Three sites, so defenders are spread thin. Two rotating doors and a breakable wall decide how fast anyone gets from one site to another.",
+    "tricks": [
+     "Two rotating doors: one between A Main and A Tree, one between C Mound and B Main. A button on either side spins them.",
+     "A turning door is loud and shows on the map for everyone.",
+     "The wall between A Main and A Link has 400 HP. Break it to open a new path for the round.",
+     "A rope at the back of A Site goes up to A Top, and walking off A Top down to A Drop makes no sound."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "Split A from A Main and A Tree at once, so defenders can't hold both.",
+       "Smoke A Top, Drop and Stairs: that's where the A defenders play."
+      ],
+      "defend": [
+       "Choke A Main and A Tree, and leave a trap or turret for flanks.",
+       "Walk, don't run, off A Top: land close to the edge and nobody hears it."
+      ]
+     },
+     {
+      "name": "B",
+      "attack": [
+       "B is all angles: go in only with strong smokes and clear calls."
+      ],
+      "defend": [
+       "Smoke B Main to stall the push, then retake with your team."
+      ]
+     },
+     {
+      "name": "C",
+      "attack": [
+       "Flash C Main or Mound before you peek: an Operator often waits there.",
+       "Plant near Waterfall or Hall so you can guard the spike without peeking."
+      ],
+      "defend": [
+       "Make C Main your choke point."
+      ]
+     },
+     {
+      "name": "Retakes",
+      "attack": [
+       "A door that stays silent tells you nobody is rotating through it."
+      ],
+      "defend": [
+       "Don't stack all five on a retake: send one player around the back."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B/C sites",
+   "coordinates": "14°07'AD.4\"N8 74°53'XY\"E8",
+   "codename": "Jam",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Door",
+       "key": "a-door",
+       "spots": [
+        [
+         "82.95",
+         "51.39"
+        ]
+       ]
+      },
+      {
+       "label": "A Drop",
+       "key": "a-drop",
+       "spots": [
+        [
+         "89.35",
+         "23.26"
+        ]
+       ]
+      },
+      {
+       "label": "A Hut",
+       "key": "a-hut",
+       "spots": [
+        [
+         "85.49",
+         "34.77"
+        ]
+       ]
+      },
+      {
+       "label": "A Link",
+       "key": "a-link",
+       "spots": [
+        [
+         "60.51",
+         "48.50"
+        ]
+       ]
+      },
+      {
+       "label": "A Lobby",
+       "key": "a-lobby",
+       "spots": [
+        [
+         "66.55",
+         "72.44"
+        ]
+       ]
+      },
+      {
+       "label": "A Main",
+       "key": "a-main",
+       "spots": [
+        [
+         "75.43",
+         "53.70"
+        ]
+       ]
+      },
+      {
+       "label": "A Root",
+       "key": "a-root",
+       "spots": [
+        [
+         "69.20",
+         "60.09"
+        ]
+       ]
+      },
+      {
+       "label": "A Rubble",
+       "key": "a-rubble",
+       "spots": [
+        [
+         "80.89",
+         "60.09"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "88.67",
+         "31.64",
+         "0.887",
+         "0.316"
+        ]
+       ]
+      },
+      {
+       "label": "A Stairs",
+       "key": "a-stairs",
+       "spots": [
+        [
+         "73.28",
+         "32.32"
+        ]
+       ]
+      },
+      {
+       "label": "A Top",
+       "key": "a-top",
+       "spots": [
+        [
+         "81.81",
+         "25.10"
+        ]
+       ]
+      },
+      {
+       "label": "A Tree",
+       "key": "a-tree",
+       "spots": [
+        [
+         "85.49",
+         "47.50"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Main",
+       "key": "b-main",
+       "spots": [
+        [
+         "45.13",
+         "56.66"
+        ]
+       ]
+      },
+      {
+       "label": "B Pillars",
+       "key": "b-pillars",
+       "spots": [
+        [
+         "50.29",
+         "66.10"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "46.88",
+         "42.97",
+         "0.469",
+         "0.430"
+        ]
+       ]
+      },
+      {
+       "label": "B Upper",
+       "key": "b-upper",
+       "spots": [
+        [
+         "56.40",
+         "36.46"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "C site",
+     "items": [
+      {
+       "label": "C Bend",
+       "key": "c-bend",
+       "spots": [
+        [
+         "7.45",
+         "51.04"
+        ]
+       ]
+      },
+      {
+       "label": "C Door",
+       "key": "c-door",
+       "spots": [
+        [
+         "32.86",
+         "57.08"
+        ]
+       ]
+      },
+      {
+       "label": "C Gravel",
+       "key": "c-gravel",
+       "spots": [
+        [
+         "32.86",
+         "27.43"
+        ]
+       ]
+      },
+      {
+       "label": "C Hall",
+       "key": "c-hall",
+       "spots": [
+        [
+         "14.76",
+         "34.88"
+        ]
+       ]
+      },
+      {
+       "label": "C Link",
+       "key": "c-link",
+       "spots": [
+        [
+         "35.56",
+         "37.75"
+        ]
+       ]
+      },
+      {
+       "label": "C Lobby",
+       "key": "c-lobby",
+       "spots": [
+        [
+         "34.13",
+         "81.67"
+        ]
+       ]
+      },
+      {
+       "label": "C Main",
+       "key": "c-main",
+       "spots": [
+        [
+         "22.81",
+         "53.53"
+        ]
+       ]
+      },
+      {
+       "label": "C Mound",
+       "key": "c-mound",
+       "spots": [
+        [
+         "34.13",
+         "63.96"
+        ]
+       ]
+      },
+      {
+       "label": "C Site",
+       "key": "c-site",
+       "spots": [
+        [
+         "11.72",
+         "46.09",
+         "0.117",
+         "0.461"
+        ]
+       ]
+      },
+      {
+       "label": "C Waterfall",
+       "key": "c-waterfall",
+       "spots": [
+        [
+         "31.12",
+         "43.39"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "51.08",
+         "81.69",
+         "0.511",
+         "0.817"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "57.70",
+         "22.03",
+         "0.577",
+         "0.220"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pearl",
+   "name": "Pearl",
+   "mode": "competitive",
+   "place": "Lisbon, Portugal",
+   "real": "38°42'43\" N, 9°08'27\" W",
+   "released": "2022-06-22",
+   "patch": "5.0",
+   "blurb": "A two-site map in a vibrant underwater city in Lisbon. No gadgets: the streets, plazas and long sightlines are the whole fight.",
+   "feature": "No mechanics",
+   "guide": {
+    "intro": "Riot's first map with no mechanics at all. Long lanes favour rifles and the Operator, and mid control decides the round.",
+    "tricks": [
+     "No doors, ropes or teleporters.",
+     "Long sightlines everywhere: rifles and the Operator do well here."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "Clear Secret and A Link as you come in: that's where A defenders hide."
+      ],
+      "defend": [
+       "Hold A from Secret or A Link."
+      ]
+     },
+     {
+      "name": "B",
+      "attack": [
+       "Check B Tower before you commit to the site."
+      ],
+      "defend": [
+       "Hold B Tower against a B Main push: attackers clear the low angles first."
+      ]
+     },
+     {
+      "name": "Mid",
+      "attack": [
+       "Win mid and you can hit either site, or cut behind the defenders."
+      ],
+      "defend": [
+       "A trap or turret near your spawn warns you of a flank."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B sites",
+   "coordinates": "38°42'ED\"N8 9°08'XS\"W8",
+   "codename": "Pitt",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Art",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "A Dugout",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "A Flowers",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "A Link",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "A Main",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "A Restaurant",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "A Secret",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "84.77",
+         "32.03",
+         "0.848",
+         "0.320"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Club",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "B Hall",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "B Link",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "B Main",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "B Ramp",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "B Screen",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "18.36",
+         "39.84",
+         "0.184",
+         "0.398"
+        ]
+       ]
+      },
+      {
+       "label": "B Tower",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "B Tunnel",
+       "key": "",
+       "spots": []
+      }
+     ]
+    },
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Connector",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Mid Doors",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Mid Plaza",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Mid Shops",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Mid Top",
+       "key": "",
+       "spots": []
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "43.37",
+         "95.89",
+         "0.434",
+         "0.959"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Records",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "51.00",
+         "5.08",
+         "0.510",
+         "0.051"
+        ]
+       ]
+      },
+      {
+       "label": "Defender Water",
+       "key": "",
+       "spots": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "fracture",
+   "name": "Fracture",
+   "mode": "competitive",
+   "place": "New Mexico, USA",
+   "real": "35°48'18\" N, 106°08'19\" W",
+   "released": "2021-09-08",
+   "patch": "3.05",
+   "blurb": "A top-secret research facility split in two by a failed radianite experiment. Defenders spawn in the middle, attackers can hit a site from both sides.",
+   "feature": "Ziplines",
+   "guide": {
+    "intro": "An H-shaped map: the sites are on opposite sides, defenders spawn between them, and attackers use ziplines to reach the far side and pinch.",
+    "tricks": [
+     "Attackers spawn in one place but reach the far side on two one-way ziplines that pass under defender spawn.",
+     "During the buy phase, defenders can't hear attackers on the ziplines.",
+     "On a zipline you can't stop, turn back, use abilities or let go.",
+     "If the spike carrier dies on a zipline, the spike lands on the nearer side.",
+     "A Hall's door opens by itself, loudly, when anyone gets close, from either side.",
+     "Four ult orbs, one in each quarter of the map."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "Hit A from both sides at once: A Main, and A Dish across the zipline."
+      ],
+      "defend": [
+       "A Hall's door opens loudly when someone nears it. That's a free warning."
+      ]
+     },
+     {
+      "name": "B",
+      "attack": [
+       "Pinch B from B Main and B Arcade together."
+      ],
+      "defend": [
+       "Hold from B Tower, and use smokes or walls to slow a fast rotation through the site."
+      ]
+     },
+     {
+      "name": "Rotations",
+      "attack": [
+       "Use the ziplines to fake one site and arrive at the other."
+      ],
+      "defend": [
+       "You spawn between the sites, so your rotations are short: give up space and retake together."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B sites",
+   "coordinates": "35°48'BI\"N 106°08'YQ\"W",
+   "codename": "Canyon",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Dish",
+       "key": "a-dish",
+       "spots": [
+        [
+         "66.55",
+         "27.47"
+        ]
+       ]
+      },
+      {
+       "label": "A Door",
+       "key": "a-door",
+       "spots": [
+        [
+         "70.83",
+         "70.29"
+        ]
+       ]
+      },
+      {
+       "label": "A Drop",
+       "key": "a-drop",
+       "spots": [
+        [
+         "77.74",
+         "43.00"
+        ]
+       ]
+      },
+      {
+       "label": "A Gate",
+       "key": "a-gate",
+       "spots": [
+        [
+         "67.90",
+         "14.48"
+        ]
+       ]
+      },
+      {
+       "label": "A Hall",
+       "key": "a-hall",
+       "spots": [
+        [
+         "71.74",
+         "76.09"
+        ]
+       ]
+      },
+      {
+       "label": "A Link",
+       "key": "a-link",
+       "spots": [
+        [
+         "65.85",
+         "48.68"
+        ]
+       ]
+      },
+      {
+       "label": "A Main",
+       "key": "a-main",
+       "spots": [
+        [
+         "82.61",
+         "69.73"
+        ]
+       ]
+      },
+      {
+       "label": "A Rope",
+       "key": "a-rope",
+       "spots": [
+        [
+         "63.91",
+         "63.81"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "87.11",
+         "50.39",
+         "0.871",
+         "0.504"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Arcade",
+       "key": "b-arcade",
+       "spots": [
+        [
+         "23.10",
+         "36.18"
+        ]
+       ]
+      },
+      {
+       "label": "B Bench",
+       "key": "b-bench",
+       "spots": [
+        [
+         "33.10",
+         "26.10"
+        ]
+       ]
+      },
+      {
+       "label": "B Canteen",
+       "key": "b-canteen",
+       "spots": [
+        [
+         "31.22",
+         "60.12"
+        ]
+       ]
+      },
+      {
+       "label": "B Generator",
+       "key": "b-generator",
+       "spots": [
+        [
+         "29.33",
+         "50.36"
+        ]
+       ]
+      },
+      {
+       "label": "B Link",
+       "key": "b-link",
+       "spots": [
+        [
+         "34.32",
+         "43.84"
+        ]
+       ]
+      },
+      {
+       "label": "B Main",
+       "key": "b-main",
+       "spots": [
+        [
+         "14.02",
+         "69.05"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "9.77",
+         "52.34",
+         "0.098",
+         "0.523"
+        ]
+       ]
+      },
+      {
+       "label": "B Tower",
+       "key": "b-tower",
+       "spots": [
+        [
+         "12.01",
+         "44.18"
+        ]
+       ]
+      },
+      {
+       "label": "B Tree",
+       "key": "b-tree",
+       "spots": [
+        [
+         "23.64",
+         "76.86"
+        ]
+       ]
+      },
+      {
+       "label": "B Tunnel",
+       "key": "b-tunnel",
+       "spots": [
+        [
+         "24.04",
+         "57.85"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Bridge",
+       "key": "attacker-bridge",
+       "spots": [
+        [
+         "49.80",
+         "12.60"
+        ]
+       ]
+      },
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "48.30",
+         "81.69",
+         "0.483",
+         "0.817"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "50.41",
+         "44.17",
+         "0.504",
+         "0.442"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "breeze",
+   "name": "Breeze",
+   "mode": "competitive",
+   "place": "Bermuda Triangle",
+   "real": "26°11'06\" N, 71°10'31\" W",
+   "released": "2021-04-27",
+   "patch": "2.08",
+   "blurb": "Ruins and tropical beaches on an island in the Bermuda Triangle. The biggest, most open map in the game: wide spaces and long fights.",
+   "feature": "Open spaces",
+   "guide": {
+    "intro": "Breeze is wide open, so long-range fights decide it. The rope on A and the automatic door in mid are its only gadgets.",
+    "tricks": [
+     "The largest and most open map: bring rifles and the Operator.",
+     "A rope at the back of A Site lifts defenders up to Bridge and Hall.",
+     "Mid Hall's door opens by itself, loudly, from either side, and for anything thrown at it."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "Push A from two sides: part of the team on the main path, the rest through Mid Hall."
+      ],
+      "defend": [
+       "Keep someone near Hall so A doesn't get flanked.",
+       "The rope up to Bridge is your fast rotation off A."
+      ]
+     },
+     {
+      "name": "B",
+      "attack": [
+       "Hit B from B Main and Mid Top together, so the defenders have to split."
+      ],
+      "defend": [
+       "One player on site, one in Mid Nest watching mid."
+      ]
+     },
+     {
+      "name": "Mid",
+      "attack": [
+       "When nobody holds Mid Nest, push through Wood Doors."
+      ],
+      "defend": [
+       "Always keep someone in Mid Nest to call mid pushes."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B sites",
+   "coordinates": "26°11'AG\"N 71°10'WY\"W",
+   "codename": "Foxtrot",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Bridge",
+       "key": "a-bridge",
+       "spots": [
+        [
+         "71.19",
+         "24.51"
+        ]
+       ]
+      },
+      {
+       "label": "A Lobby",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "A Pyramids",
+       "key": "a-pyramids",
+       "spots": [
+        [
+         "84.66",
+         "46.91"
+        ]
+       ]
+      },
+      {
+       "label": "A Ramp",
+       "key": "a-ramp",
+       "spots": [
+        [
+         "65.59",
+         "32.21"
+        ]
+       ]
+      },
+      {
+       "label": "A Shop",
+       "key": "a-shop",
+       "spots": [
+        [
+         "76.26",
+         "68.26"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "91.02",
+         "44.53",
+         "0.910",
+         "0.445"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Back",
+       "key": "b-back",
+       "spots": [
+        [
+         "6.79",
+         "30.46"
+        ]
+       ]
+      },
+      {
+       "label": "B Elbow",
+       "key": "b-elbow",
+       "spots": [
+        [
+         "26.21",
+         "50.58"
+        ]
+       ]
+      },
+      {
+       "label": "B Main",
+       "key": "b-main",
+       "spots": [
+        [
+         "15.36",
+         "58.46"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "13.67",
+         "27.34",
+         "0.137",
+         "0.273"
+        ]
+       ]
+      },
+      {
+       "label": "B Tunnel",
+       "key": "b-tunnel",
+       "spots": [
+        [
+         "36.36",
+         "38.16"
+        ]
+       ]
+      },
+      {
+       "label": "B Wall",
+       "key": "b-wall",
+       "spots": [
+        [
+         "25.51",
+         "23.46"
+        ]
+       ]
+      },
+      {
+       "label": "B Window",
+       "key": "b-window",
+       "spots": [
+        [
+         "17.29",
+         "67.73"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Bottom",
+       "key": "mid-bottom",
+       "spots": [
+        [
+         "49.84",
+         "72.28"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Cannon",
+       "key": "mid-cannon",
+       "spots": [
+        [
+         "33.56",
+         "63.01"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Hall",
+       "key": "mid-hall",
+       "spots": [
+        [
+         "63.95",
+         "53.51"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Nest",
+       "key": "mid-nest",
+       "spots": [
+        [
+         "48.44",
+         "22.76"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Pillar",
+       "key": "mid-pillar",
+       "spots": [
+        [
+         "49.84",
+         "54.08"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Top",
+       "key": "mid-top",
+       "spots": [
+        [
+         "50.19",
+         "40.08"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Wood Doors",
+       "key": "mid-wood-doors",
+       "spots": [
+        [
+         "64.36",
+         "49.53"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "43.36",
+         "87.33",
+         "0.434",
+         "0.873"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Arches",
+       "key": "defender-arches",
+       "spots": [
+        [
+         "37.41",
+         "17.51"
+        ]
+       ]
+      },
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "71.19",
+         "21.01",
+         "0.712",
+         "0.210"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "icebox",
+   "name": "Icebox",
+   "mode": "competitive",
+   "place": "Bennett Island, Russia",
+   "real": "76°44'0\" N, 149°30'0\" E",
+   "released": "2020-10-13",
+   "patch": "1.10",
+   "blurb": "A secret Kingdom dig site swallowed by the Arctic. Ziplines, ropes and stacked containers make every fight a fight for height.",
+   "feature": "Ziplines",
+   "guide": {
+    "intro": "Icebox is all about height. Both sites have raised spots, and ropes and ziplines get you up to them.",
+    "tricks": [
+     "The A zipline was the first horizontal zipline in the game.",
+     "Both sites have raised spots you climb by rope, and the spike can be planted up there.",
+     "High ground matters here: most fights are about height."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "Clear the high spots first: Rafters, Nest and Pipes, before you plant."
+      ],
+      "defend": [
+       "Play the high ground: it's the strongest angle on A."
+      ]
+     },
+     {
+      "name": "B",
+      "attack": [
+       "Recon B before you walk in: the containers hide a lot of corners."
+      ],
+      "defend": [
+       "Tube is a sneaky way to get a second angle on the B push."
+      ]
+     },
+     {
+      "name": "Mid",
+      "attack": [
+       "Taking mid needs the player there alive: if they die early, the team is split."
+      ],
+      "defend": [
+       "One player holds mid, and Kitchen is the fast way to back them up."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B sites",
+   "coordinates": "76°44' A\"N 149°30' Z\"E",
+   "codename": "Port",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Belt",
+       "key": "a-belt",
+       "spots": [
+        [
+         "39.90",
+         "82.31"
+        ]
+       ]
+      },
+      {
+       "label": "A Nest",
+       "key": "a-nest",
+       "spots": [
+        [
+         "52.50",
+         "78.35"
+        ]
+       ]
+      },
+      {
+       "label": "A Pipes",
+       "key": "a-pipes",
+       "spots": [
+        [
+         "49.26",
+         "74.75"
+        ]
+       ]
+      },
+      {
+       "label": "A Rafters",
+       "key": "a-rafters",
+       "spots": [
+        [
+         "76.62",
+         "76.91"
+        ]
+       ]
+      },
+      {
+       "label": "A Screen",
+       "key": "a-screen",
+       "spots": [
+        [
+         "69.96",
+         "67.19"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "72.27",
+         "81.25",
+         "0.723",
+         "0.812"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Back",
+       "key": "b-back",
+       "spots": [
+        [
+         "76.76",
+         "28.66"
+        ]
+       ]
+      },
+      {
+       "label": "B Cubby",
+       "key": "b-cubby",
+       "spots": [
+        [
+         "39.00",
+         "22.91"
+        ]
+       ]
+      },
+      {
+       "label": "B Fence",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "B Garage",
+       "key": "b-garage",
+       "spots": [
+        [
+         "35.76",
+         "39.47"
+        ]
+       ]
+      },
+      {
+       "label": "B Green",
+       "key": "b-green",
+       "spots": [
+        [
+         "40.98",
+         "33.71"
+        ]
+       ]
+      },
+      {
+       "label": "B Hall",
+       "key": "b-hall",
+       "spots": [
+        [
+         "67.98",
+         "28.31"
+        ]
+       ]
+      },
+      {
+       "label": "B Hut",
+       "key": "b-hut",
+       "spots": [
+        [
+         "77.70",
+         "40.73"
+        ]
+       ]
+      },
+      {
+       "label": "B Kitchen",
+       "key": "b-kitchen",
+       "spots": [
+        [
+         "70.53",
+         "46.46"
+        ]
+       ]
+      },
+      {
+       "label": "B Orange",
+       "key": "b-orange",
+       "spots": [
+        [
+         "58.26",
+         "35.02"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "62.11",
+         "21.48",
+         "0.621",
+         "0.215"
+        ]
+       ]
+      },
+      {
+       "label": "B Snow Pile",
+       "key": "b-snow-pile",
+       "spots": [
+        [
+         "64.02",
+         "43.25"
+        ]
+       ]
+      },
+      {
+       "label": "B Snowman",
+       "key": "b-snowman",
+       "spots": [
+        [
+         "74.54",
+         "14.27"
+        ]
+       ]
+      },
+      {
+       "label": "B Tube",
+       "key": "b-tube",
+       "spots": [
+        [
+         "55.20",
+         "47.03"
+        ]
+       ]
+      },
+      {
+       "label": "B Yellow",
+       "key": "b-yellow",
+       "spots": [
+        [
+         "45.84",
+         "15.71"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Blue",
+       "key": "mid-blue",
+       "spots": [
+        [
+         "53.04",
+         "50.81"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Boiler",
+       "key": "mid-boiler",
+       "spots": [
+        [
+         "67.08",
+         "54.77"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Pallet",
+       "key": "mid-pallet",
+       "spots": [
+        [
+         "58.80",
+         "62.51"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "13.98",
+         "58.73",
+         "0.140",
+         "0.587"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "96.96",
+         "57.47",
+         "0.970",
+         "0.575"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ascent",
+   "name": "Ascent",
+   "mode": "competitive",
+   "place": "Venice, Italy",
+   "real": "45°26'15\" N, 12°20'9\" E",
+   "released": "2020-06-02",
+   "patch": "1.0",
+   "blurb": "A Venetian square where a huge open mid splits two sites, and each site has a door that can shut it off.",
+   "feature": "Site doors",
+   "guide": {
+    "intro": "The open mid decides the round, and each site's door can shut off one way in, for either team.",
+    "tricks": [
+     "Each site has a door (A Link on A, Market on B) that starts open. Its switch is on the site side: next to the door on A, on a table in Toolshed on B.",
+     "Closed, a door stops bullets, but it has 500 HP. Break it and it stays open for the round.",
+     "The two walls between Courtyard and Link have 400 HP panels. Break one and you can shoot through it for the round.",
+     "A Window's glass breaks on the first bullet or thrown ability."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "After you plant, close the A Link door: the retake from mid has one way less."
+      ],
+      "defend": [
+       "Close the A Link door to stop a push from mid into A."
+      ]
+     },
+     {
+      "name": "B",
+      "attack": [
+       "Plant, then close the Market door from Toolshed so the retake can't come through Market."
+      ],
+      "defend": [
+       "Boat House gives a cross angle on B Main."
+      ]
+     },
+     {
+      "name": "Mid",
+      "attack": [
+       "Smoke Catwalk and Top, then send recon: mid control opens both sites."
+      ],
+      "defend": [
+       "Break the Courtyard panels early if you want to spray through the walls into Link."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B sites",
+   "coordinates": "45°26'BF'N,12°20'Q'E",
+   "codename": "Ascent",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Garden",
+       "key": "a-garden",
+       "spots": [
+        [
+         "28.53",
+         "30.91"
+        ]
+       ]
+      },
+      {
+       "label": "A Lobby",
+       "key": "a-lobby",
+       "spots": [
+        [
+         "60.29",
+         "25.90"
+        ]
+       ]
+      },
+      {
+       "label": "A Main",
+       "key": "a-main",
+       "spots": [
+        [
+         "48.42",
+         "20.07"
+        ]
+       ]
+      },
+      {
+       "label": "A Rafters",
+       "key": "a-rafters",
+       "spots": [
+        [
+         "23.92",
+         "14.41"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "31.25",
+         "14.84",
+         "0.312",
+         "0.148"
+        ]
+       ]
+      },
+      {
+       "label": "A Tree",
+       "key": "a-tree",
+       "spots": [
+        [
+         "39.82",
+         "29.46"
+        ]
+       ]
+      },
+      {
+       "label": "A Window",
+       "key": "a-window",
+       "spots": [
+        [
+         "24.12",
+         "29.16"
+        ]
+       ]
+      },
+      {
+       "label": "A Wine",
+       "key": "a-wine",
+       "spots": [
+        [
+         "48.56",
+         "5.81"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Boat House",
+       "key": "b-boat-house",
+       "spots": [
+        [
+         "27.05",
+         "88.72"
+        ]
+       ]
+      },
+      {
+       "label": "B Lobby",
+       "key": "b-lobby",
+       "spots": [
+        [
+         "71.66",
+         "67.76"
+        ]
+       ]
+      },
+      {
+       "label": "B Main",
+       "key": "b-main",
+       "spots": [
+        [
+         "40.50",
+         "71.21"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "26.56",
+         "79.30",
+         "0.266",
+         "0.793"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Bottom",
+       "key": "mid-bottom",
+       "spots": [
+        [
+         "39.73",
+         "49.47"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Catwalk",
+       "key": "mid-catwalk",
+       "spots": [
+        [
+         "52.50",
+         "41.11"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Courtyard",
+       "key": "mid-courtyard",
+       "spots": [
+        [
+         "49.28",
+         "48.77"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Cubby",
+       "key": "mid-cubby",
+       "spots": [
+        [
+         "45.48",
+         "33.61"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Link",
+       "key": "mid-link",
+       "spots": [
+        [
+         "51.43",
+         "61.75"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Market",
+       "key": "mid-market",
+       "spots": [
+        [
+         "29.85",
+         "49.70"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Pizza",
+       "key": "mid-pizza",
+       "spots": [
+        [
+         "30.55",
+         "44.71"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Top",
+       "key": "mid-top",
+       "spots": [
+        [
+         "66.48",
+         "38.05"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "81.74",
+         "56.90",
+         "0.817",
+         "0.569"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "13.18",
+         "43.36",
+         "0.132",
+         "0.434"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "split",
+   "name": "Split",
+   "mode": "competitive",
+   "place": "Tokyo, Japan",
+   "real": "35°41'23\" N, 139°41'32\" E",
+   "released": "2020-04-07",
+   "patch": "Closed beta",
+   "blurb": "Two sites split by a tall centre in the heart of Tokyo. Ropes and vents take you up, and a tower looms over each site.",
+   "feature": "Ropes",
+   "guide": {
+    "intro": "Split is vertical: a raised mid and a tower on each site. It was the first map with ropes.",
+    "tricks": [
+     "Ropes: two from Sewer up to A Lobby, one from B Hell up to B Tower, and four that run through Vent.",
+     "Each site has a tower looming over it."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "Expect defenders up high: clear Rafters, Screens and the site boxes, and scout before you walk on."
+      ],
+      "defend": [
+       "Slow the A push with a wall, a trap or a turret, then fight what gets through."
+      ]
+     },
+     {
+      "name": "B",
+      "attack": [
+       "Clear B Back, Stairs and Garage before you plant: that's where B defenders hide."
+      ],
+      "defend": [
+       "Delay B with smokes and retake as a group."
+      ]
+     },
+     {
+      "name": "Mid",
+      "attack": [
+       "Clear Vent, Mail and the ropes: that's where mid defenders sit."
+      ],
+      "defend": [
+       "Listen for audio cues before you rotate."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B sites",
+   "coordinates": "35°41'CD'N,139°41'WX'E",
+   "codename": "Bonsai",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Back",
+       "key": "a-back",
+       "spots": [
+        [
+         "22.93",
+         "12.47"
+        ]
+       ]
+      },
+      {
+       "label": "A Lobby",
+       "key": "a-lobby",
+       "spots": [
+        [
+         "65.05",
+         "16.61"
+        ]
+       ]
+      },
+      {
+       "label": "A Main",
+       "key": "a-main",
+       "spots": [
+        [
+         "49.17",
+         "20.77"
+        ]
+       ]
+      },
+      {
+       "label": "A Rafters",
+       "key": "a-rafters",
+       "spots": [
+        [
+         "35.40",
+         "27.37"
+        ]
+       ]
+      },
+      {
+       "label": "A Ramps",
+       "key": "a-ramps",
+       "spots": [
+        [
+         "47.17",
+         "35.98"
+        ]
+       ]
+      },
+      {
+       "label": "A Screens",
+       "key": "a-screens",
+       "spots": [
+        [
+         "15.04",
+         "25.70"
+        ]
+       ]
+      },
+      {
+       "label": "A Sewer",
+       "key": "a-sewer",
+       "spots": [
+        [
+         "65.75",
+         "31.83"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "32.81",
+         "8.98",
+         "0.328",
+         "0.090"
+        ]
+       ]
+      },
+      {
+       "label": "A Tower",
+       "key": "a-tower",
+       "spots": [
+        [
+         "31.58",
+         "33.59"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Alley",
+       "key": "b-alley",
+       "spots": [
+        [
+         "21.30",
+         "78.79"
+        ]
+       ]
+      },
+      {
+       "label": "B Back",
+       "key": "b-back",
+       "spots": [
+        [
+         "26.36",
+         "93.99"
+        ]
+       ]
+      },
+      {
+       "label": "B Garage",
+       "key": "b-garage",
+       "spots": [
+        [
+         "54.20",
+         "86.85"
+        ]
+       ]
+      },
+      {
+       "label": "B Link",
+       "key": "b-link",
+       "spots": [
+        [
+         "65.73",
+         "69.97"
+        ]
+       ]
+      },
+      {
+       "label": "B Lobby",
+       "key": "b-lobby",
+       "spots": [
+        [
+         "68.75",
+         "79.68"
+        ]
+       ]
+      },
+      {
+       "label": "B Rafters",
+       "key": "b-rafters",
+       "spots": [
+        [
+         "36.87",
+         "74.73"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "32.03",
+         "82.03",
+         "0.320",
+         "0.820"
+        ]
+       ]
+      },
+      {
+       "label": "B Stairs",
+       "key": "b-stairs",
+       "spots": [
+        [
+         "31.48",
+         "61.48"
+        ]
+       ]
+      },
+      {
+       "label": "B Tower",
+       "key": "b-tower",
+       "spots": [
+        [
+         "42.96",
+         "68.44"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Bottom",
+       "key": "mid-bottom",
+       "spots": [
+        [
+         "61.60",
+         "54.76"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Mail",
+       "key": "mid-mail",
+       "spots": [
+        [
+         "46.71",
+         "60.75"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Top",
+       "key": "mid-top",
+       "spots": [
+        [
+         "48.36",
+         "53.99"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Vent",
+       "key": "mid-vent",
+       "spots": [
+        [
+         "42.58",
+         "45.15"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "84.68",
+         "54.92",
+         "0.847",
+         "0.549"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "14.29",
+         "53.05",
+         "0.143",
+         "0.530"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "haven",
+   "name": "Haven",
+   "mode": "competitive",
+   "place": "Thimphu, Bhutan",
+   "real": "27°28'0\" N, 89°38'30\" E",
+   "released": "2020-04-07",
+   "patch": "Closed beta",
+   "blurb": "A forgotten monastery in Bhutan, and the first map with three sites to fight over.",
+   "feature": "Three sites",
+   "guide": {
+    "intro": "Three sites means defenders are thin everywhere. Attackers win by finding the weak one fast, and defenders by rotating faster.",
+    "tricks": [
+     "The first map with three sites.",
+     "In mid, the Garage doors and part of the Window wall have 400 HP panels. Break them and you can shoot through for the round.",
+     "Two ult orbs: one in A Long, one in C Long."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "Hit A from A Long and Sewer at once, with smokes on A Tower and the defender side."
+      ],
+      "defend": [
+       "Smoke A Long or Sewer to slow the push."
+      ]
+     },
+     {
+      "name": "B",
+      "attack": [
+       "B is reached through mid: take mid control first, then the site."
+      ],
+      "defend": [
+       "B is the hardest site to hold: a wall or a slow at the mid entrance stops a rush."
+      ]
+     },
+     {
+      "name": "C",
+      "attack": [
+       "Enter C from C Long or Garage, and flash before you swing."
+      ],
+      "defend": [
+       "Leave a Sentinel on C with traps and a turret, and let them come."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B/C sites",
+   "coordinates": "27°28'A'N,89°38'WZ'E",
+   "codename": "Triad",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Garden",
+       "key": "a-garden",
+       "spots": [
+        [
+         "74.22",
+         "41.02"
+        ]
+       ]
+      },
+      {
+       "label": "A Link",
+       "key": "a-link",
+       "spots": [
+        [
+         "28.98",
+         "32.44"
+        ]
+       ]
+      },
+      {
+       "label": "A Lobby",
+       "key": "a-lobby",
+       "spots": [
+        [
+         "62.39",
+         "38.48"
+        ]
+       ]
+      },
+      {
+       "label": "A Long",
+       "key": "a-long",
+       "spots": [
+        [
+         "57.59",
+         "17.70"
+        ]
+       ]
+      },
+      {
+       "label": "A Sewer",
+       "key": "a-sewer",
+       "spots": [
+        [
+         "49.98",
+         "38.38"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "37.50",
+         "14.06",
+         "0.375",
+         "0.141"
+        ]
+       ]
+      },
+      {
+       "label": "A Tower",
+       "key": "a-tower",
+       "spots": [
+        [
+         "30.80",
+         "13.86"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Back",
+       "key": "b-back",
+       "spots": [
+        [
+         "29.36",
+         "49.53"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "41.02",
+         "51.56",
+         "0.410",
+         "0.516"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "C site",
+     "items": [
+      {
+       "label": "C Cubby",
+       "key": "c-cubby",
+       "spots": [
+        [
+         "60.13",
+         "80.17"
+        ]
+       ]
+      },
+      {
+       "label": "C Garage",
+       "key": "c-garage",
+       "spots": [
+        [
+         "49.35",
+         "62.92"
+        ]
+       ]
+      },
+      {
+       "label": "C Link",
+       "key": "c-link",
+       "spots": [
+        [
+         "34.31",
+         "64.93"
+        ]
+       ]
+      },
+      {
+       "label": "C Lobby",
+       "key": "c-lobby",
+       "spots": [
+        [
+         "66.44",
+         "76.59"
+        ]
+       ]
+      },
+      {
+       "label": "C Long",
+       "key": "c-long",
+       "spots": [
+        [
+         "64.41",
+         "89.45"
+        ]
+       ]
+      },
+      {
+       "label": "C Site",
+       "key": "c-site",
+       "spots": [
+        [
+         "35.55",
+         "83.98",
+         "0.355",
+         "0.840"
+        ]
+       ]
+      },
+      {
+       "label": "C Window",
+       "key": "c-window",
+       "spots": [
+        [
+         "41.90",
+         "64.35"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Courtyard",
+       "key": "mid-courtyard",
+       "spots": [
+        [
+         "59.00",
+         "50.61"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Doors",
+       "key": "mid-doors",
+       "spots": [
+        [
+         "62.37",
+         "63.14"
+        ]
+       ]
+      },
+      {
+       "label": "Mid Window",
+       "key": "mid-window",
+       "spots": [
+        [
+         "67.59",
+         "49.65"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "89.52",
+         "51.21",
+         "0.895",
+         "0.512"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "13.98",
+         "42.18",
+         "0.140",
+         "0.422"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bind",
+   "name": "Bind",
+   "mode": "competitive",
+   "place": "Rabat, Morocco",
+   "real": "34°2'0\" N, 6°51'0\" W",
+   "released": "2020-04-07",
+   "patch": "Closed beta",
+   "blurb": "Two sites, no middle. A Moroccan desert town where two one-way teleporters are the fastest way across.",
+   "feature": "Teleporters",
+   "guide": {
+    "intro": "Bind has no mid. Two one-way teleporters link the sites instead, and every teleport is heard across the map.",
+    "tricks": [
+     "Two one-way teleporters: A Short to B Short, and B Long to A Lobby.",
+     "Every teleport makes a sound the whole map hears.",
+     "The exit door opens only from inside, but bullets go through it.",
+     "Abilities, the spike and dropped guns can go through a teleporter too."
+    ],
+    "sites": [
+     {
+      "name": "A",
+      "attack": [
+       "Hit A from Bath and A Short together.",
+       "Teleport from B Long to fake B, then arrive in A Lobby."
+      ],
+      "defend": [
+       "Hear a teleport? Someone is on the move: call it and adjust."
+      ]
+     },
+     {
+      "name": "B",
+      "attack": [
+       "Enter B from Long and Window at once, so defenders can't hold both."
+      ],
+      "defend": [
+       "Slow the jump down from B Window with a slow or a wall."
+      ]
+     }
+    ]
+   },
+   "sites": "A/B sites",
+   "coordinates": "34°2'A'N,6°51'Z'W",
+   "codename": "Duality",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "A site",
+     "items": [
+      {
+       "label": "A Bath",
+       "key": "a-bath",
+       "spots": [
+        [
+         "83.95",
+         "43.03"
+        ]
+       ]
+      },
+      {
+       "label": "A Cubby",
+       "key": "a-cubby",
+       "spots": [
+        [
+         "58.73",
+         "45.99"
+        ]
+       ]
+      },
+      {
+       "label": "A Exit",
+       "key": "a-exit",
+       "spots": [
+        [
+         "92.35",
+         "52.21"
+        ]
+       ]
+      },
+      {
+       "label": "A Lamps",
+       "key": "a-lamps",
+       "spots": [
+        [
+         "58.17",
+         "33.92"
+        ]
+       ]
+      },
+      {
+       "label": "A Link",
+       "key": "a-link",
+       "spots": [
+        [
+         "51.75",
+         "59.20"
+        ]
+       ]
+      },
+      {
+       "label": "A Lobby",
+       "key": "a-lobby",
+       "spots": [
+        [
+         "76.33",
+         "60.69"
+        ]
+       ]
+      },
+      {
+       "label": "A Short",
+       "key": "a-short",
+       "spots": [
+        [
+         "62.44",
+         "49.65"
+        ]
+       ]
+      },
+      {
+       "label": "A Site",
+       "key": "a-site",
+       "spots": [
+        [
+         "72.27",
+         "32.42",
+         "0.723",
+         "0.324"
+        ]
+       ]
+      },
+      {
+       "label": "A Teleporter",
+       "key": "a-teleporter",
+       "spots": [
+        [
+         "60.58",
+         "41.11"
+        ]
+       ]
+      },
+      {
+       "label": "A Tower",
+       "key": "a-tower",
+       "spots": [
+        [
+         "72.78",
+         "20.81"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "B site",
+     "items": [
+      {
+       "label": "B Elbow",
+       "key": "b-elbow",
+       "spots": [
+        [
+         "15.83",
+         "30.60"
+        ]
+       ]
+      },
+      {
+       "label": "B Exit",
+       "key": "b-exit",
+       "spots": [
+        [
+         "47.29",
+         "44.12"
+        ]
+       ]
+      },
+      {
+       "label": "B Fountain",
+       "key": "b-fountain",
+       "spots": [
+        [
+         "25.89",
+         "62.91"
+        ]
+       ]
+      },
+      {
+       "label": "B Garden",
+       "key": "b-garden",
+       "spots": [
+        [
+         "24.67",
+         "42.81"
+        ]
+       ]
+      },
+      {
+       "label": "B Hall",
+       "key": "b-hall",
+       "spots": [
+        [
+         "28.54",
+         "20.16"
+        ]
+       ]
+      },
+      {
+       "label": "B Link",
+       "key": "b-link",
+       "spots": [
+        [
+         "42.23",
+         "59.22"
+        ]
+       ]
+      },
+      {
+       "label": "B Long",
+       "key": "b-long",
+       "spots": [
+        [
+         "19.27",
+         "51.52"
+        ]
+       ]
+      },
+      {
+       "label": "B Short",
+       "key": "b-short",
+       "spots": [
+        [
+         "39.66",
+         "52.95"
+        ]
+       ]
+      },
+      {
+       "label": "B Site",
+       "key": "b-site",
+       "spots": [
+        [
+         "29.30",
+         "26.95",
+         "0.293",
+         "0.270"
+        ]
+       ]
+      },
+      {
+       "label": "B Teleporter",
+       "key": "b-teleporter",
+       "spots": [
+        [
+         "15.07",
+         "43.49"
+        ]
+       ]
+      },
+      {
+       "label": "B Window",
+       "key": "b-window",
+       "spots": [
+        [
+         "32.27",
+         "44.68"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Cave",
+       "key": "attacker-cave",
+       "spots": [
+        [
+         "59.21",
+         "73.63"
+        ]
+       ]
+      },
+      {
+       "label": "Attacker Spawn",
+       "key": "attacker-spawn",
+       "spots": [
+        [
+         "58.15",
+         "95.80",
+         "0.582",
+         "0.958"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Spawn",
+       "key": "defender-spawn",
+       "spots": [
+        [
+         "51.69",
+         "10.37",
+         "0.517",
+         "0.104"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "glitch",
+   "name": "Glitch",
+   "mode": "tdm",
+   "place": "Tianmen Mountains, China",
+   "year": 2024,
+   "patch": "9.08",
+   "blurb": "A Team Deathmatch arena modelled on China's Tianmen Mountains. Like every TDM map, it's a simulation Max Bot built to hunt the agents.",
+   "sites": "",
+   "coordinates": "",
+   "codename": "",
+   "minimap": true,
+   "callouts": []
+  },
+  {
+   "slug": "drift",
+   "name": "Drift",
+   "mode": "tdm",
+   "place": "Thailand",
+   "released": "2023-12-05",
+   "patch": "7.12",
+   "blurb": "A Team Deathmatch arena modelled on Thailand. Like every TDM map, it's a simulation Max Bot built to hunt the agents.",
+   "sites": "",
+   "coordinates": "",
+   "codename": "",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Water",
+       "key": "",
+       "spots": []
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Alley",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Nest",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Spawn",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Tower",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Yard",
+       "key": "",
+       "spots": []
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Alley",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Nest",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Spawn",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Tower",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Yard",
+       "key": "",
+       "spots": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "district",
+   "name": "District",
+   "mode": "tdm",
+   "place": "Based on Split",
+   "released": "2023-06-27",
+   "patch": "7.0",
+   "blurb": "One of the first three Team Deathmatch arenas, dressed like Split. A simulation built by Max Bot, so it's set in no real place.",
+   "sites": "",
+   "coordinates": "",
+   "codename": "",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Generator",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Mid Horseshoe",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Mid Sewer",
+       "key": "",
+       "spots": []
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Box",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Nest",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Spawn",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Stairs",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Wall",
+       "key": "",
+       "spots": []
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Box",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Nest",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Spawn",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Stairs",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Wall",
+       "key": "",
+       "spots": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "kasbah",
+   "name": "Kasbah",
+   "mode": "tdm",
+   "place": "Based on Bind",
+   "released": "2023-06-27",
+   "patch": "7.0",
+   "blurb": "One of the first three Team Deathmatch arenas, dressed like Bind. A simulation built by Max Bot, so it's set in no real place.",
+   "sites": "",
+   "coordinates": "",
+   "codename": "",
+   "minimap": true,
+   "callouts": [
+    {
+     "title": "Mid",
+     "items": [
+      {
+       "label": "Mid Pit",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Mid Tower",
+       "key": "",
+       "spots": []
+      }
+     ]
+    },
+    {
+     "title": "Attacker Side",
+     "items": [
+      {
+       "label": "Attacker Angle Box",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Flat Box",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Link",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Nest",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Ramp",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Spawn",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Tunnel",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Attacker Window",
+       "key": "",
+       "spots": []
+      }
+     ]
+    },
+    {
+     "title": "Defender Side",
+     "items": [
+      {
+       "label": "Defender Angle Box",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Flat Box",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Link",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Nest",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Ramp",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Spawn",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Tunnel",
+       "key": "",
+       "spots": []
+      },
+      {
+       "label": "Defender Window",
+       "key": "",
+       "spots": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "piazza",
+   "name": "Piazza",
+   "mode": "tdm",
+   "place": "Based on Ascent",
+   "released": "2023-06-27",
+   "patch": "7.0",
+   "blurb": "One of the first three Team Deathmatch arenas, dressed like Ascent. A simulation built by Max Bot, so it's set in no real place.",
+   "sites": "",
+   "coordinates": "",
+   "codename": "",
+   "minimap": true,
+   "callouts": []
+  },
+  {
+   "slug": "gauntlet",
+   "name": "Gauntlet",
+   "mode": "other",
+   "kind": "Gauntlet: Glitched",
+   "released": "2026-09-22",
+   "patch": "13.06",
+   "blurb": "The arena of Gauntlet: Glitched, the 16-player mode where eight duos draft and upgrade abilities between short 2v2 rounds.",
+   "sites": "",
+   "coordinates": "",
+   "codename": "",
+   "minimap": false,
+   "callouts": []
+  },
+  {
+   "slug": "skirmish",
+   "name": "Skirmish",
+   "mode": "other",
+   "kind": "Skirmish",
+   "year": 2025,
+   "patch": "11.07",
+   "blurb": "One small arena with five cover layouts (A to E), made for Skirmish's quick elimination rounds.",
+   "sites": "",
+   "coordinates": "",
+   "codename": "",
+   "minimap": false,
+   "callouts": []
+  },
+  {
+   "slug": "the-range",
+   "name": "The Range",
+   "mode": "other",
+   "kind": "Practice",
+   "place": "Venice, Italy",
+   "real": "45°26'55\" N, 12°20'9\" E",
+   "year": 2020,
+   "patch": "Closed beta",
+   "blurb": "The practice ground on floating Venetian islands: every agent unlocked, a shooting range with bots, and target boards from 5 to 50 metres.",
+   "sites": "",
+   "coordinates": "45°26'FF'N,12°20'Q'E",
+   "codename": "",
+   "minimap": false,
+   "callouts": []
+  },
+  {
+   "slug": "basic-training",
+   "name": "Basic Training",
+   "mode": "other",
+   "kind": "Tutorial",
+   "blurb": "The tutorial every new account starts with: Brimstone, Jett, Sova and Sage teach the basics in the Range, then planting and defusing in a simulated Haven.",
+   "sites": "",
+   "coordinates": "",
+   "codename": "",
+   "minimap": false,
+   "callouts": []
+  }
+ ]
+}

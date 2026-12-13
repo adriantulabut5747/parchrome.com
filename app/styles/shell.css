@@ -1,0 +1,4555 @@
+/* TITLE FONT (Nov 12 2026, Adrian): Tourney is gone, titles are Orbitron again, upright (it has no italic). Self-hosted so
+   size-adjust can shrink it: Orbitron runs ~25% wider than Tourney did, and 80% puts every title back at its Tourney width
+   (measured on 179 caps titles across 14 pages). Plain 'Orbitron' (eyebrows, numbers) stays full size from Google Fonts. */
+@font-face {
+  font-family: 'Orbitron Title';
+  src: url('/fonts/orbitron.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+  size-adjust: 80%;
+}
+/* same file as the italic: Orbitron has none, so <em> / italic spans inside titles stay upright instead of a fake slant */
+@font-face {
+  font-family: 'Orbitron Title';
+  src: url('/fonts/orbitron.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 80%;
+}
+/* PARCHROME LOADER */
+body { visibility: hidden; }
+#page-loader { position: fixed; inset: 0; background: radial-gradient(circle at center, #1a1a1c 0%, #0f0f10 70%); display: flex; flex-direction: column; align-items: center;
+    justify-content: center; z-index: 999999; gap: 16px; visibility: visible; opacity: 1; transition: opacity 0.4s ease;}
+#page-loader.hidden { opacity: 0; pointer-events: none; }
+.parchrome-fade { opacity: 0; animation: parchrome-fadein 0.5s ease 0.1s forwards; }
+.parchrome-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #555; font-family: sans-serif;
+  opacity: 0; animation: parchrome-fadein 0.5s ease 0.1s forwards; }
+  @keyframes parchrome-fadein { to { opacity: 1; } }
+
+/* Label word swap (11layout.js cycleLoaderLabel): both words sit in the same
+   grid cell; the old one slides up and out while the new one slides up from
+   below. overflow: hidden clips them to one line. */
+.parchrome-label { display: inline-grid; justify-items: center; overflow: hidden; }
+.parchrome-label > span { grid-area: 1 / 1; white-space: nowrap; }
+.parchrome-word-in { animation: parchrome-word-in 0.35s ease both; }
+.parchrome-word-out { animation: parchrome-word-out 0.35s ease both; }
+@keyframes parchrome-word-in { from { transform: translateY(100%); opacity: 0; } }
+@keyframes parchrome-word-out { to { transform: translateY(-100%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .parchrome-word-in { animation: none; }
+  .parchrome-word-out { display: none; }
+}
+
+/* PARCHROME LOADER — box shuffle (from Uiverse.io by Nawsome, adapted) */
+
+/* Force-hides any leftover .parchrome-ring markup still sitting in
+   individual HTML files' inline <style> blocks, so it never paints
+   before 11layout.js swaps it for .parchrome-loader below. */
+#page-loader .parchrome-ring { display: none !important; }
+
+.parchrome-loader {
+  position: relative;
+  width: 72px;
+  height: 72px;
+}
+
+@media (min-width: 971px) {
+  .parchrome-loader {
+    transform: scale(1.4);
+  }
+  #page-loader {
+    gap: 32px;
+  }
+  .parchrome-label {
+    font-size: 14px;
+  }
+}
+
+.parchrome-loader__box {
+  float: left;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+}
+
+.parchrome-loader__box:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.45);
+  /* One continuous gradient across the full 72x72 cluster: every box
+     samples the slice of the same 72x72 image that corresponds to its
+     resting grid cell (background-position is relative to the box's
+     own coordinate system, so this stays put even while the box's
+     `transform` animates it around during the shuffle). */
+  background-image: linear-gradient(135deg, #3a1414 0%, #c23b3b 100%);
+  background-size: 72px 72px;
+}
+
+/* Row 0 (top): boxes 1,2,3 */
+.parchrome-loader__box:nth-child(1):before { background-position: 0px 0px; }
+.parchrome-loader__box:nth-child(2):before { background-position: -26px 0px; }
+.parchrome-loader__box:nth-child(3):before { background-position: -52px 0px; }
+/* Row 1 (middle): boxes 4,5,6 */
+.parchrome-loader__box:nth-child(4):before { background-position: 0px -26px; }
+.parchrome-loader__box:nth-child(5):before { background-position: -26px -26px; }
+.parchrome-loader__box:nth-child(6):before { background-position: -52px -26px; }
+/* Row 2 (bottom): boxes 7,8,9 */
+.parchrome-loader__box:nth-child(7):before { background-position: 0px -52px; }
+.parchrome-loader__box:nth-child(8):before { background-position: -26px -52px; }
+.parchrome-loader__box:nth-child(9):before { background-position: -52px -52px; }
+
+.parchrome-loader__box:nth-child(3n) {
+  margin-right: 0;
+  margin-bottom: 6px;
+}
+
+.parchrome-loader__box:nth-child(1):before, .parchrome-loader__box:nth-child(4):before {
+  margin-left: 26px;
+}
+
+.parchrome-loader__box:nth-child(3):before {
+  margin-top: 52px;
+}
+
+.parchrome-loader__box:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes parchromeMoveBox-1 {
+  9.0909090909% { transform: translate(-26px, 0); }
+  18.1818181818% { transform: translate(0px, 0); }
+  27.2727272727% { transform: translate(0px, 0); }
+  36.3636363636% { transform: translate(26px, 0); }
+  45.4545454545% { transform: translate(26px, 26px); }
+  54.5454545455% { transform: translate(26px, 26px); }
+  63.6363636364% { transform: translate(26px, 26px); }
+  72.7272727273% { transform: translate(26px, 0px); }
+  81.8181818182% { transform: translate(0px, 0px); }
+  90.9090909091% { transform: translate(-26px, 0px); }
+  100% { transform: translate(0px, 0px); }
+}
+.parchrome-loader__box:nth-child(1) { animation: parchromeMoveBox-1 4s infinite; }
+
+@keyframes parchromeMoveBox-2 {
+  9.0909090909% { transform: translate(0, 0); }
+  18.1818181818% { transform: translate(26px, 0); }
+  27.2727272727% { transform: translate(0px, 0); }
+  36.3636363636% { transform: translate(26px, 0); }
+  45.4545454545% { transform: translate(26px, 26px); }
+  54.5454545455% { transform: translate(26px, 26px); }
+  63.6363636364% { transform: translate(26px, 26px); }
+  72.7272727273% { transform: translate(26px, 26px); }
+  81.8181818182% { transform: translate(0px, 26px); }
+  90.9090909091% { transform: translate(0px, 26px); }
+  100% { transform: translate(0px, 0px); }
+}
+.parchrome-loader__box:nth-child(2) { animation: parchromeMoveBox-2 4s infinite; }
+
+@keyframes parchromeMoveBox-3 {
+  9.0909090909% { transform: translate(-26px, 0); }
+  18.1818181818% { transform: translate(-26px, 0); }
+  27.2727272727% { transform: translate(0px, 0); }
+  36.3636363636% { transform: translate(-26px, 0); }
+  45.4545454545% { transform: translate(-26px, 0); }
+  54.5454545455% { transform: translate(-26px, 0); }
+  63.6363636364% { transform: translate(-26px, 0); }
+  72.7272727273% { transform: translate(-26px, 0); }
+  81.8181818182% { transform: translate(-26px, -26px); }
+  90.9090909091% { transform: translate(0px, -26px); }
+  100% { transform: translate(0px, 0px); }
+}
+.parchrome-loader__box:nth-child(3) { animation: parchromeMoveBox-3 4s infinite; }
+
+@keyframes parchromeMoveBox-4 {
+  9.0909090909% { transform: translate(-26px, 0); }
+  18.1818181818% { transform: translate(-26px, 0); }
+  27.2727272727% { transform: translate(-26px, -26px); }
+  36.3636363636% { transform: translate(0px, -26px); }
+  45.4545454545% { transform: translate(0px, 0px); }
+  54.5454545455% { transform: translate(0px, -26px); }
+  63.6363636364% { transform: translate(0px, -26px); }
+  72.7272727273% { transform: translate(0px, -26px); }
+  81.8181818182% { transform: translate(-26px, -26px); }
+  90.9090909091% { transform: translate(-26px, 0px); }
+  100% { transform: translate(0px, 0px); }
+}
+.parchrome-loader__box:nth-child(4) { animation: parchromeMoveBox-4 4s infinite; }
+
+@keyframes parchromeMoveBox-5 {
+  9.0909090909% { transform: translate(0, 0); }
+  18.1818181818% { transform: translate(0, 0); }
+  27.2727272727% { transform: translate(0, 0); }
+  36.3636363636% { transform: translate(26px, 0); }
+  45.4545454545% { transform: translate(26px, 0); }
+  54.5454545455% { transform: translate(26px, 0); }
+  63.6363636364% { transform: translate(26px, 0); }
+  72.7272727273% { transform: translate(26px, 0); }
+  81.8181818182% { transform: translate(26px, -26px); }
+  90.9090909091% { transform: translate(0px, -26px); }
+  100% { transform: translate(0px, 0px); }
+}
+.parchrome-loader__box:nth-child(5) { animation: parchromeMoveBox-5 4s infinite; }
+
+@keyframes parchromeMoveBox-6 {
+  9.0909090909% { transform: translate(0, 0); }
+  18.1818181818% { transform: translate(-26px, 0); }
+  27.2727272727% { transform: translate(-26px, 0); }
+  36.3636363636% { transform: translate(0px, 0); }
+  45.4545454545% { transform: translate(0px, 0); }
+  54.5454545455% { transform: translate(0px, 0); }
+  63.6363636364% { transform: translate(0px, 0); }
+  72.7272727273% { transform: translate(0px, 26px); }
+  81.8181818182% { transform: translate(-26px, 26px); }
+  90.9090909091% { transform: translate(-26px, 0px); }
+  100% { transform: translate(0px, 0px); }
+}
+.parchrome-loader__box:nth-child(6) { animation: parchromeMoveBox-6 4s infinite; }
+
+@keyframes parchromeMoveBox-7 {
+  9.0909090909% { transform: translate(26px, 0); }
+  18.1818181818% { transform: translate(26px, 0); }
+  27.2727272727% { transform: translate(26px, 0); }
+  36.3636363636% { transform: translate(0px, 0); }
+  45.4545454545% { transform: translate(0px, -26px); }
+  54.5454545455% { transform: translate(26px, -26px); }
+  63.6363636364% { transform: translate(0px, -26px); }
+  72.7272727273% { transform: translate(0px, -26px); }
+  81.8181818182% { transform: translate(0px, 0px); }
+  90.9090909091% { transform: translate(26px, 0px); }
+  100% { transform: translate(0px, 0px); }
+}
+.parchrome-loader__box:nth-child(7) { animation: parchromeMoveBox-7 4s infinite; }
+
+@keyframes parchromeMoveBox-8 {
+  9.0909090909% { transform: translate(0, 0); }
+  18.1818181818% { transform: translate(-26px, 0); }
+  27.2727272727% { transform: translate(-26px, -26px); }
+  36.3636363636% { transform: translate(0px, -26px); }
+  45.4545454545% { transform: translate(0px, -26px); }
+  54.5454545455% { transform: translate(0px, -26px); }
+  63.6363636364% { transform: translate(0px, -26px); }
+  72.7272727273% { transform: translate(0px, -26px); }
+  81.8181818182% { transform: translate(26px, -26px); }
+  90.9090909091% { transform: translate(26px, 0px); }
+  100% { transform: translate(0px, 0px); }
+}
+.parchrome-loader__box:nth-child(8) { animation: parchromeMoveBox-8 4s infinite; }
+
+@keyframes parchromeMoveBox-9 {
+  9.0909090909% { transform: translate(-26px, 0); }
+  18.1818181818% { transform: translate(-26px, 0); }
+  27.2727272727% { transform: translate(0px, 0); }
+  36.3636363636% { transform: translate(-26px, 0); }
+  45.4545454545% { transform: translate(0px, 0); }
+  54.5454545455% { transform: translate(0px, 0); }
+  63.6363636364% { transform: translate(-26px, 0); }
+  72.7272727273% { transform: translate(-26px, 0); }
+  81.8181818182% { transform: translate(-52px, 0); }
+  90.9090909091% { transform: translate(-26px, 0); }
+  100% { transform: translate(0px, 0); }
+}
+.parchrome-loader__box:nth-child(9) { animation: parchromeMoveBox-9 4s infinite; }
+ html.loaded body { visibility: visible; }
+
+ 
+/* ============================================================
+   11layout.css — SHARED SIDEBAR STYLES
+   Used by every page that includes the sidebar (hamburger, top-box,
+   games list, triple-a list). Edit here once, applies everywhere.
+   ============================================================ */
+
+:root {
+  --bg-main: #202225;
+  --bg-tertiary: #0f0f10;
+  --bg-sidebar: #0f0f10;
+  --bg-hover: #202122;
+  --bg-box: #161616;
+  --bg-box-active: #303135;
+  --accent:#c23b3b;
+  --text-main: #eff2f5;
+  --text-secondary: #c8cbcd;
+  --text-muted: #949ba4;
+
+  /* Chrome surface tokens. Declared on :root rather than .sidebar because
+     the secondary top bar uses them too and is not a descendant of the
+     sidebar, so it could never have inherited them from there. */
+  /* Cool dark since the RAISED UI pass (Oct 2026; was #0f0f10 / #16161a). */
+  --sb-base:    #121317;
+  --sb-raised:  #141417;
+  --sb-line:    rgba(255,255,255,0.07);
+  --sb-hover:   rgba(255,255,255,0.05);
+  /* 0.48, not the 0.32 this started at. Section labels are 10px, and at
+     0.32 they measured 2.92:1 against both surfaces -- WCAG AA wants 4.5:1
+     for small text. 0.45 is the threshold; 0.48 gives ~4.98:1 on both. */
+  --sb-label:   rgba(255,255,255,0.48);
+  --sb-accent:  rgb(194,59,59);
+  --sb-inset:   16px;
+  --sb-radius:  6px;
+
+  /* RAISED UI tokens (Oct 2026, the laby.net look). Every box, button and field
+       on the site is built from three recipes:
+         box  - solid fill, 2px --lb-edge, faint light ring + brighter top line, soft drop
+         key  - a button: same edge + a darker 3px ledge at the bottom; grey, or --lb-red
+                for a page's main action
+         well - sunken (inputs, search, regions inside a box): darker fill, shadow inside the top
+       "You are here" in navigation (bars, sidebar, bottom bar, tile strips) is a lifted
+       grey key; a picked tab / chip / page number in content is --lb-pick: an
+       off-white key with dark text (--lb-pick-ink). Red is kept for main actions.
+       Clash of Clans pages don't use --lb-pick: their tabs and chips are a well at
+       rest and the grey key when picked (th-layouts.css "TABS + CARD ACTIONS"). */
+  --lb-box: #141518;
+  --lb-box2: #1c1d21;
+  --lb-box-hover: #202128;
+  --lb-well: #121317;
+  --lb-raise: #2a2c35;
+  --lb-raise-hover: #32343e;
+  --lb-edge: #060708;
+  --lb-r: 6px;
+  /* Well depth: the sunken look of CoC's resting surfaces and the More sheet
+     tiles (11layout.css "MORE SHEET"). Pair with a 2px --lb-edge border
+     and --lb-well. Was in coc-hub-menus.css, which Minecraft doesn't load. */
+  --card-well: inset 0 3px 0 rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.05);
+  --lb-red: #c23b3b;
+  --lb-red-hover: #d04545;
+  --lb-red-edge: #320b0d;
+  --lb-red-text: #e86a6a;
+  --lb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lb-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 10px 24px -12px rgba(0, 0, 0, 0.85);
+  --lb-shadow-hover: inset 0 0 0 1px rgba(255, 255, 255, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 30px -14px rgba(0, 0, 0, 0.9);
+  --lb-btn: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 0 rgba(0, 0, 0, 0.32), 0 2px 6px -2px rgba(0, 0, 0, 0.6);
+  --lb-btn-down: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.32);
+  --lb-btn-red: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -3px 0 rgba(0, 0, 0, 0.28), 0 2px 8px -2px rgba(0, 0, 0, 0.6);
+  --lb-ring-btn: inset 0 0 0 2px var(--lb-edge), inset 0 3px 0 rgba(255, 255, 255, 0.1), inset 0 -5px 0 rgba(0, 0, 0, 0.3);
+  --lb-ring-red: inset 0 0 0 2px var(--lb-red-edge), inset 0 3px 0 rgba(255, 255, 255, 0.26), inset 0 -5px 0 rgba(0, 0, 0, 0.26);
+  --lb-ring-well: inset 0 0 0 2px var(--lb-edge), inset 0 4px 0 rgba(0, 0, 0, 0.35);
+  --lb-pick: #e6e8ec;
+  --lb-pick-hover: #f3f4f6;
+  --lb-pick-edge: var(--lb-edge);
+  --lb-pick-ink: #14151a;
+  --lb-pick-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 2px 6px -2px rgba(0, 0, 0, 0.6);
+  --lb-row: rgba(255, 255, 255, 0.03);
+  --lb-row-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  /* Width of .coc-main's scrollbar. The fixed bars are inset by this so
+     they stop at the scroll container's content edge instead of running
+     over its scrollbar -- see the .top-bar/.secondary-top-bar rule. Keep in
+     step with the ::-webkit-scrollbar width set further down this file.
+     11layout.js (syncScrollbarWidth) overwrites it with the measured width,
+     which is 0 for overlay scrollbars. */
+  --scrollbar-w: 10px;
+
+  --sidebar-width: max(260px, 18%);
+  --sidebar-min-width: 260px;
+
+  /* Height of .top-bar — kept in sync with the desktop override below
+     so .secondary-top-bar.stb-raised (11layout.css) can translate up
+     by exactly this much instead of animating "top", which is what
+     caused the gap between the two bars mid-scroll. */
+  --topbar-height: 52px;
+
+  /* Responsive type/icon scale used inside the sidebar. */
+  --sidebar-font-lg: clamp(16px, 1.1vw, 21px);   /* top-box items, games, triple-a header */
+  --sidebar-font-sm: clamp(14px, 0.85vw, 17px);  /* triple-a game rows */
+  --sidebar-icon-lg: clamp(26px, 2vw, 35px);     /* topbox / game / triple-a icons */
+
+  /* TYPE SCALE (Oct 21 2026). Page text reads these instead of its own px
+     sizes, so one change here resizes every page that uses them. rem, not em:
+     1rem is always the root's 16px, while em is the parent's size and
+     compounds when text nests (.lob-sub > span). Phone values are below. */
+  --fs-title: clamp(1.75rem, 2.45vw, 2.25rem); /* section titles: 28-36px */
+  /* TITLE SIZES: every section reads these (see "ORBITRON TITLES" below). Nov 1 2026, Adrian: +2px on desktop. */
+  --fs-title-orb: calc(var(--fs-title) + 4px);                  /* section titles: 32-40px */
+  --fs-banner-orb: calc(clamp(26px, 2.5vw, 38px) + 4px);        /* page banners (CoC .tb, Minecraft tool, Genshin .gi-tb) */
+  --fs-banner-orb-lg: clamp(42px, calc(3.8vw + 2px), 58px);     /* CODM / Valorant / Clash Royale .cb banner */
+  --fs-sub: 0.9375rem;                         /* text under a section title: 15px */
+  --fs-card: 1.125rem;                         /* card titles: 18px */
+  --fs-body: 0.875rem;                         /* card / body text: 14px */
+  --fs-label: 0.6875rem;                       /* chips, kickers, small labels: 11px */
+}
+/* Phones: the title stays ~1.4x the 13px text under it (it was 15px over
+   13px, so the subtitle outweighed it). 10px is the floor for any label. */
+@media (max-width: 970px) {
+  :root {
+    --fs-title: 1.125rem;  /* 18px */
+    --fs-title-orb: 1.5rem; /* 24px (Nov 1 2026, Adrian: phone titles bigger) */
+    --fs-banner-orb: 28px;
+    --fs-sub: 0.8125rem;   /* 13px */
+    --fs-card: 1.0625rem;  /* 17px */
+    --fs-body: 0.8125rem;  /* 13px */
+    --fs-label: 0.625rem;  /* 10px */
+  }
+}
+
+/* Global scrollbar (Chrome, Edge, Safari) */
+::-webkit-scrollbar { width: 10px;}
+::-webkit-scrollbar-track { background: #121318; /* dark background */}
+::-webkit-scrollbar-thumb { background: #2f3136;   border-radius: 0; border: 2px solid #121318; }
+::-webkit-scrollbar-thumb:hover { background: #3a3d43;}
+* { scrollbar-width: thin; scrollbar-color: #2f3136 #121318;/* Firefox */}
+
+/* Main */
+.main {
+  flex: 1 1 auto;
+  display: flex;
+  overflow: hidden;
+  margin-top: 52px; /* push below top-bar */}
+
+/* Hamburger */
+.hamburger {
+  width: 26px;
+  height: 20px;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  margin-left: 8px;}
+.hamburger span {
+  height: 2px;
+  width: 100%;
+  background: var(--text-main);
+  border-radius: 2px;
+  transition: all 0.25s ease;}
+.hamburger.active span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+
+/* Divider after GAMES list */
+.sidebar .games-container::after {
+  content: "";
+  display: block;
+  height: 1px;
+  width: calc(100% - 32px);
+  margin: 12px auto;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0)
+  );
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-min-width);
+  background: var(--bg-sidebar);
+  padding: 1px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  transition: transform 0.3s ease;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.08) transparent;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 52px); /* full height minus topbar */
+
+  border-right: 2px solid var(--lb-edge);}
+.sidebar > * { flex-shrink: 0; } /* Global scrollbar (Chrome, Edge, Safari) */
+/* Thin, near-invisible at rest — the track matches the sidebar bg so
+   there's no boxed-in look, and the thumb only brightens on hover so
+   it reads as a scroll affordance instead of a permanent UI stripe.
+   The 1px border-right above (not the scrollbar) is what marks the
+   sidebar/content boundary now, so this can stay this quiet. */
+.sidebar,
+.sidebar * {
+    font-family: 'Sora', sans-serif !important; /* TRY: sidebar font. Back to 'Oxanium' (no !important) to undo. */
+  }
+.sidebar::-webkit-scrollbar {width: 5px;}
+.sidebar::-webkit-scrollbar-track {background: transparent;}
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 0; border: none; }
+.sidebar::-webkit-scrollbar-thumb:hover{ background: rgba(255,255,255,0.22);}
+/* Active background + accent bar now live in one place: the "== SIDEBAR ==" block
+   further down (search --sb-inset). Kept here only as the anchor comment so a
+   future search for ".active" on this file still lands near the real rule instead
+   of finding nothing. */
+.sidebar a {text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px;}
+.sidebar-icon,.tripleimg {
+    width: var(--sidebar-icon-lg);
+    height: var(--sidebar-icon-lg);
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 2px #1e1f22;}
+.game:hover .sidebar-icon,
+.triple-a-game:hover .sidebar-icon ,.tripleimg:hover{
+    box-shadow: 0 0 0 2px var(--accent);}
+
+/* Top box */
+.top-box {display:flex; flex-direction:column; gap:12px; padding:16px 12px; background-color:#7a7a74ee; margin-bottom:14px;
+   transition:background 0.25s ease; color:var(--text-secondary);}
+.top-box-item {display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:6px; cursor:pointer;
+   font-size:var(--sidebar-font-lg); color:var(--text-secondary); margin-left: 5px; font-family: 'oxanium'; font-weight: 500;}
+.top-box-item:hover {background:var(--bg-hover); color:var(--text-main);}
+.topbox-icon {width: var(--sidebar-icon-lg); height: var(--sidebar-icon-lg); object-fit: cover; border-radius: 8px; margin-right: 0px;}
+
+/* Games list */
+.games-container .game {
+    padding: 10px 10px;
+    font-size: var(--sidebar-font-lg);
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: calc(100% - 32px);
+    box-sizing: border-box;
+    margin-left: 18px;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 500;}
+.games-container .game:last-child {margin-bottom:0; }
+.games-container .game:hover { background: var(--bg-hover); color: var(--text-main);  }
+
+/* Triple A Games */
+.triple-a-container {margin-top:20px; padding:0; color:var(--text-secondary);}
+
+.triple-a-header {
+    transition: background 0.2s;
+    padding: 10px 10px;
+    font-size: var(--sidebar-font-lg);
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: calc(100% - 32px);
+    box-sizing: border-box;
+    margin-left: 18px;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 500;}
+.triple-a-header:hover {background:var(--bg-hover); color:var(--text-main);}
+.triple-a-header .arrow {display: inline-flex; align-items: center; justify-content: center; margin-left: 2px; transition: transform 0.25s ease;}
+.triple-a-header .arrow svg {width: 16px; height: 16px; stroke: currentColor; flex-shrink: 0;}
+.triple-a-header.open .arrow {transform: rotate(90deg);}
+.triple-a-header.closed .arrow {transform: rotate(0deg);}
+.triple-a-list {display: flex;   /* open by default */flex-direction: column; flex-direction:column; margin-top:1px; gap:4px; padding:0;}
+.triple-a-list .triple-a-game {
+    padding: 10px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: var(--sidebar-font-sm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: calc(92% - 20px);
+    box-sizing: border-box;
+    margin: 0 10px 8px 25px;
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 500;}
+.triple-a-list .triple-a-game:hover {background:var(--bg-hover); color:var(--text-main);}
+
+/* Mobile responsive */
+@media (max-width: 970px){
+  .hamburger { display: flex; }
+  .sidebar {
+      position: fixed;
+      top: 52px;      /* start below top bar */
+      left: 0;
+      bottom: 0;      /* full height */
+      width: 300px;
+      transform: translateX(-100%);
+      z-index: 15;
+      display: flex;
+      flex-direction: column;}
+  .sidebar.active { transform: translateX(0); }
+  .games-container{font-size: 16px;}
+  .top-box{ font-size: 16px;}
+  .top-box-item{font-size: 16px;}
+  .triple-a-header { font-size: 18px;}
+  .triple-a-list { font-size: 14px;}
+  .games-container .game { font-size: 16px;}
+
+  /* Dimmed backdrop behind the mobile sidebar (created dynamically
+     by getSidebarOverlay() in 11layout.js). Sits above page content
+     but below the sidebar (z-index 15) and top bar (z-index 20), so
+     the hamburger stays usable to close it. */
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 14;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Locks the page from scrolling behind the sidebar while it's open
+     on mobile. Same two-context pattern as body.search-modal-open:
+     .coc-main is the real scroll container on desktop, while mobile
+     can scroll `body` directly. */
+  body.sidebar-open {
+    overflow: hidden !important;
+  }
+  body.sidebar-open .coc-main {
+    overflow: hidden !important;
+  }
+}
+
+@media (min-width:969px) {
+  .hamburger {display:none;}
+  /* Extra safety net alongside the JS cleanup in handleDesktopSidebar():
+     never show the backdrop on desktop widths. */
+  .sidebar-overlay { display: none !important; }
+}
+
+/* Desktop sidebar sizing — width + font/icon scale only. */
+@media (min-width: 971px) {
+  :root {
+    --sidebar-width: max(245px, 16%);
+    --sidebar-min-width: 245px;
+    /* Nov 13 2026: row type + icons trimmed (was 14-18px / 12-14px / 24-30px). */
+    --sidebar-font-lg: clamp(12.5px, 0.78vw, 14.5px);
+    --sidebar-font-sm: clamp(11px, 0.69vw, 12.5px);
+    --sidebar-icon-lg: clamp(18px, 1.25vw, 22px);
+  }
+}
+
+/* ============================================================
+   TOP BAR (primary) — SHARED
+   ============================================================ */
+.top-bar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  position: fixed;        
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;              
+  padding: 5px;
+  transform: translateY(0);
+  transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  background: var(--lb-box);
+  border-bottom: 2px solid var(--lb-edge);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.05);}
+/* top-bar-title is an <a> here (links back to /) — reset
+   link defaults so it keeps looking exactly like the plain div it
+   used to be. */
+    .top-bar-title {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+/* Auto-hide on scroll (mobile/app-style) — same pattern as .bn-bar's
+   .bn-hidden on the bottom nav (see 11layout.js "TOP BAR AUTO-HIDE ON
+   SCROLL"): slides the bar up out of view on scroll-down, and a
+   quicker transition back in on scroll-up. */
+.top-bar.tb-hidden {
+  transform: translateY(-100%);
+  transition: transform .32s cubic-bezier(0.4, 0, 1, 1);
+}
+.top-bar-left-avatar {width:30px; height:30px; border-radius:50%; background:var(--accent); margin-right:10px; display:none;}
+.top-bar-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;}
+
+.top-bar-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;}
+
+.top-bar-title {font-family: 'Sora', sans-serif; position:absolute; left:50%; transform:translateX(-50%); font-size:15.5px; /* Sora = 17px Oxanium x 0.92 (Nov 1 2026) */ font-weight:600; display:flex; align-items:center; gap:8px; ;}
+.top-bar-title a {text-decoration: none; color: white;}
+/* pages' own `* { font-family }` resets beat inheritance */
+html body .top-bar-title, html body .top-bar-title * {font-family: 'Sora', sans-serif;}
+.topbar-logo {width:24px; height:24px;}
+.topbar-logo img {width:100%; height:100%; object-fit:cover;}
+.top-bar-avatar {margin-left:auto; width:30px; height:30px; border-radius:50%; background:var(--accent); margin-right: 5px;}
+
+/* Desktop top bar — shortened to 40px, contents scaled to fit.
+   Mobile keeps the original 52px bar untouched. Placed after the
+   base rules above so it wins the cascade without needing !important. */
+@media (min-width: 971px) {
+  :root { --topbar-height: 40px; }
+  .top-bar { height: 40px; }
+  .main { margin-top: 40px; }
+  .sidebar { height: calc(100vh - 40px); }
+
+  .top-bar-title { font-size: 14px; gap: 7px; }
+  .topbar-logo { width: 21px; height: 21px; }
+  .top-bar-avatar { width: 26px; height: 26px; }
+}
+
+/* Keep the (always-visible, desktop/tablet) left sidebar sharp while
+   .stb-dd-overlay is open, same as .top-bar/.secondary-top-bar already
+   are (see hwr-css.css, ~z-index:99990 boost). On desktop the sidebar
+   is just a plain static flex child of .main with no position of its
+   own, so it never gets a stacking context and always paints BELOW any
+   position:fixed element — z-index alone can't fix that, it needs
+   `position` first. Scoped to ≥971px only: below that the sidebar is
+   its own off-canvas drawer (position:fixed, z-index:15) with separate
+   overlay handling it shouldn't inherit this from. */
+@media (min-width: 971px) {
+  .sidebar {
+    position: relative;
+  }
+
+  body:has(.stb-dd-overlay.open) .sidebar {
+    z-index: 99990;
+  }
+}
+
+/* ============================================================
+   SECONDARY TOP BAR — SHARED
+   ============================================================ */
+
+.secondary-top-bar {
+  position: fixed;
+  top: 52px;
+  left: var(--sidebar-width);
+  right: 0;
+  width: calc(100% - var(--sidebar-width));
+  height: 48px;
+  /* Was linear-gradient(90deg, #1b1c18ee, #25262182): olive-tinted (green
+     minus blue measured a consistent +4/+5 on every page) and only 51%
+     opaque at its right end, so the bar's colour was really whatever hero
+     image sat behind it -- the same element measured 54 mid-bar on
+     hwr-manga against 32 on coc-home, a 70% swing between pages.
+
+     Flat, opaque and neutral now, reusing the sidebar's raised surface so
+     the bar and the sidebar's top group read as one continuous chrome layer
+     around the content, rather than two near-but-not-equal surfaces (27 vs
+     22) at different temperatures. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  z-index: 15;
+  color: #b3b3b3;
+  font-weight: 500;
+  font-size: 14px;
+  transform: translateY(0);
+  transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  background: var(--lb-box2);
+  border-bottom: 2px solid var(--lb-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 18px -10px rgba(0, 0, 0, 0.8);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Takes over the primary .top-bar's spot at the very top of the screen
+   once that bar has scrolled out of view — toggled alongside
+   .top-bar.tb-hidden by the same "TOP BAR AUTO-HIDE ON SCROLL" block
+   in 11layout.js. Translating by -100% of --topbar-height (rather than
+   animating "top" down to 0) keeps this on the same transform-based,
+   compositor-only animation as .top-bar.tb-hidden, so the two bars
+   move in exact lockstep with no gap opening up between them
+   mid-scroll — animating "top" instead forces a layout recalculation
+   every frame, which is what caused that gap. */
+.secondary-top-bar.stb-raised {
+  transform: translateY(calc(-1 * var(--topbar-height)));
+  transition: transform .32s cubic-bezier(0.4, 0, 1, 1);
+}
+  
+.secondary-top-bar .secondary-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Was a plain flex item with no min-width — its default min-width:auto
+     let long "Movies / Discovery & Recommendations"-style content push
+     past the row instead of shrinking to leave room for the info/menu
+     icons on the right. flex:1 1 auto + min-width:0 let it actually
+     shrink; the ellipsis on .secondary-content below (and its own
+     min-width:0) is what turns that shrinkage into a clean truncation
+     instead of the text just getting clipped by the row edge. */
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The icon never shrinks — only the text next to it should give up
+   space when the row runs out of room. */
+.secondary-top-bar .secondary-left .th-icon {
+  flex-shrink: 0;
+}
+
+/* Same "long title truncates with an ellipsis instead of overflowing"
+   treatment used on the on-page TOC rows — this is the actual text
+   link ("Movies / Discovery & Recommendations") that was running past
+   the row and getting cut off mid-word under the info/menu icons. */
+.secondary-top-bar .secondary-content {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 971px){
+  .secondary-top-bar {
+    top: 40px;
+    /* This is the declaration that actually governs desktop -- it overrides
+       the base rule above, so changing that one alone does nothing here.
+       Same reasoning as there: the old #1b1c18 -> #252621 was olive (green
+       minus blue = +4 on both stops) against a neutral sidebar and a red
+       accent, and its left-to-right ramp answered to nothing in the layout. */
+  }
+  /* 14px was competing with the nav chips beside it; the page title should
+     sit under them in the hierarchy, not level with them. */
+  .secondary-top-bar .secondary-content {
+    font-size: 12.5px;
+  }
+}
+
+.th-icon {
+  width: 32px; /* adjust size */
+  height: 32px;
+  object-fit: contain;
+  margin-left: 10px;
+  margin-right: 0px;border-radius: 30%;}
+
+.help-button2 {
+  width: 28px;
+  height: 28px;
+  background: #1f1f1f;
+  color: var(--text-main);
+  font-weight: bold;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 5px;
+  user-select: none;
+  position: relative; /* add this */
+  right: 0px;
+}
+
+.help-button2:hover,.help-button:hover{
+    background: #434343;
+    border: 1px solid rgb(92, 91, 91)
+}
+
+.help-popup {
+  position: absolute;
+  top: 20px; /* below the button */
+  right: 0;
+  width: 220px;
+  background: #1e1f22;
+  border: 1px solid #2f3136;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #dcddde;
+  display: none;
+  z-index: 100;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+  margin-right: 15px;
+  margin-top: 0px;}
+.help-popup ul {padding-left: 16px;margin: 0;top: 36px;  /* below the button */}
+.help-popup li {margin-bottom: 4px;}
+.help-container {position: relative; display: flex;}
+
+/* Mobile responsive — top bar / secondary top bar */
+@media (max-width: 970px){
+  .secondary-top-bar {
+      left: 0;
+      width: 100%;                /* full width on mobile */
+      padding: 0 10px;
+      height: 32px;
+      justify-content: space-between;  /* keeps left and right separated */
+      font-size: 12px;}
+
+  .secondary-left {gap: 6px;}
+  .th-icon { width: 20px; height: 20px; margin-left: 0px;}
+  .secondary-content { font-size: 13px; font-family: 'Oxanium';}
+  .help-button { width: 28px; height: 28px;}
+}
+
+/* ============================================================
+   TOP-BAR HELP BUTTON + PANEL SHELL -- SHARED (Oct 28 2026)
+   ============================================================
+   The bar's "i" key (.stb-icon-btn in .stb-mobile-actions), the dimmed
+   backdrop behind its panel (.stb-dd-overlay) and the panel's frame
+   (.stb-info-dropdown, detached to <body> and placed under the key by
+   script). One copy for CoC + Genshin (coc-help.js) and Web Resources
+   (hwr-js.js); it was in coc-help.css and hwr-css.css. The panels'
+   CONTENT stays with each section: coc-help.css (.cch-*), genshin.css
+   (.gh), hwr-css.css (.stb-info-dd-*, width + padding, and its own
+   settings menu). The key's raised look is in ONE DESKTOP BAR below. */
+.stb-mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.stb-help-divider {
+  display: none; /* coc-help.js still builds it; hidden at every width since the one desktop bar */
+}
+
+.stb-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: #161616;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+  color: #9a9a9a;
+  cursor: pointer;
+  text-decoration: none;
+  flex-shrink: 0;
+  padding: 0;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.stb-icon-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: #9a9a9a;
+  flex-shrink: 0;
+}
+.stb-icon-btn.is-active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.stb-icon-btn.is-active svg {
+  stroke: #fff;
+}
+.stb-icon-btn:active {
+  background: #2c2c2c;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.stb-icon-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+}
+@media (min-width: 971px) {
+  .stb-icon-btn {
+    width: 24px;
+    height: 24px;
+  }
+  .stb-icon-btn svg {
+    width: 13px;
+    height: 13px;
+    stroke-width: 2.2;
+  }
+}
+
+/* Backdrop: dims and softly blurs the page (and the bottom nav) while the
+   panel is open; the two top bars are lifted above it so they stay sharp,
+   except while the phone sidebar drawer is open (it must stay on top). */
+.stb-dd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99985;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.22s ease,
+    visibility 0s linear 0.22s;
+}
+.stb-dd-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 0.22s ease,
+    visibility 0s linear 0s;
+}
+body:has(.stb-dd-overlay.open) .top-bar {
+  z-index: 99990;
+}
+body:not(.sidebar-open):has(.stb-dd-overlay.open) .secondary-top-bar {
+  z-index: 99990;
+}
+
+.stb-info-dropdown-wrap {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 61;
+}
+.stb-info-dropdown-wrap .stb-icon-btn[aria-expanded='true'] {
+  color: #d4d4d4;
+  background: #2c2c2c;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.stb-info-dropdown-wrap .stb-icon-btn[aria-expanded='true'] svg {
+  stroke: #d4d4d4;
+}
+
+/* Panel shell: hwr's .stb-info-dropdown (detached to <body> and placed
+   under the button by the script), on the CoC card surface. */
+.stb-info-dropdown {
+  position: fixed;
+  top: calc(100% + 10px);
+  right: -4px;
+  z-index: 99990;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  background: #121316;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+  box-sizing: border-box;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease,
+    visibility 0.18s;
+}
+.stb-info-dropdown.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   TOP-BAR SEARCH MODAL — SHARED
+   Icon morph (magnifying glass <-> ✖), the dropdown (desktop) / panel
+   (phones) with result rows fed by search.json, clear key, scroll lock, and
+   mobile back-button support (handled in 11layout.js).
+   ============================================================ */
+@media (min-width:969px) {
+  .search-input{top: 0px;}
+  .search-overlay {top: 0px;}
+}
+
+.search-close-btn { position: absolute; top: 20px; right: 20px; background: none; border: none;
+  font-size: 1.8rem; color: #fff; cursor: pointer; z-index: 10000; transition: transform 0.2s;}
+.search-close-btn:hover {transform: rotate(90deg);}
+
+/* Locks the page from scrolling behind the search modal while it's
+   open. Covers both scroll contexts this site can use: .coc-main is
+   the real scroll container on desktop, while a separate mobile rule
+   switches scrolling to `body` directly. */
+body.search-modal-open {
+  overflow: hidden !important;
+}
+body.search-modal-open .coc-main {
+  overflow: hidden !important;
+}
+
+/* Search button (#search-btn). 11layout.js rebuilds its contents on load
+   (pages ship two older icon versions plus inline styles), so this is the
+   one place it's styled.
+   Phones: a line icon drawn like the hamburger on the left -- same 2px
+   stroke, rounded ends, --text-main -- that morphs into a matching X while
+   the search is open. Desktop: a search bar in the search panel's style
+   ("Search Parchrome" + a "/" key hint); clicking it opens the panel. */
+#search-btn {
+  position: absolute; top: 50%; right: 12px; transform: translateY(-50%);
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; padding: 0; margin: 0;
+  border: 0; background: none; color: var(--text-main); cursor: pointer;
+}
+#search-btn:not(.sb-ready) > * { visibility: hidden; } /* hides the old icon until it's rebuilt */
+#search-btn .sb-icon {
+  position: absolute; top: 50%; left: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+#search-btn #close-icon { opacity: 0; transform: rotate(-45deg) scale(0.6); }
+#search-btn.active #search-icon { opacity: 0; transform: rotate(45deg) scale(0.6); }
+#search-btn.active #close-icon { opacity: 1; transform: none; }
+#search-btn .sb-label, #search-btn .sb-key { display: none; }
+#search-btn:focus-visible { outline: 2px solid #e0302f; outline-offset: 2px; border-radius: 6px; }
+@media (min-width: 971px) {
+  #search-btn {
+    justify-content: flex-start; gap: 8px; width: 260px; height: 28px; padding: 0 5px 0 10px;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 7px;
+    color: #8a8d93; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  #search-btn:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.14); color: #b9bcc2; }
+  #search-btn.active { border-color: rgba(224, 48, 47, 0.55); }
+  #search-btn .sb-icon { position: static; width: 15px; height: 15px; margin: 0; flex: none; }
+  /* desktop keeps the magnifier; the panel has its own Esc hint */
+  #search-btn #close-icon { display: none; }
+  #search-btn.active #search-icon { opacity: 1; transform: none; }
+  #search-btn .sb-label { display: block; flex: 1; text-align: left; font: 400 12.5px/1 'Sora', sans-serif; white-space: nowrap; }
+  #search-btn .sb-key {
+    display: block; min-width: 18px; padding: 3px 5px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 4px;
+    font: 600 10.5px/1 'Sora', sans-serif; color: #8a8d93; text-align: center; background: none;
+  }
+}
+
+/* Phones: a full panel under the top bar. Desktop: a dim layer under the
+   64px bar holding the dropdown, which hangs from the bar's search box
+   (11layout.js openSearch sets --sp-right / --sp-w from that box); a click
+   on the dim closes. The panel (#search-panel, added by 11layout.js around
+   the input and results) is a column: the input stays put, the results scroll. */
+#search-overlay { position: fixed; top: var(--topbar-height); left: 0; width: 100%;
+  height: calc(100% - var(--topbar-height));
+  background: var(--lb-well); display: none; z-index: 9999;
+  overflow: hidden; padding: 0; box-sizing: border-box; }
+#search-panel {
+  display: flex; flex-direction: column; height: 100%; padding: 12px 16px 0; box-sizing: border-box;
+}
+@media (min-width: 971px) {
+  #search-overlay { top: 64px; height: calc(100% - 64px); background: rgba(0, 0, 0, 0.5); }
+  #search-panel {
+    position: absolute; top: 8px; right: var(--sp-right, 24px);
+    width: min(var(--sp-w, 560px), calc(100% - 32px)); height: auto; max-height: min(640px, calc(100% - 32px));
+    padding: 10px;
+    border: 2px solid var(--lb-edge); border-radius: var(--lb-r);
+    background: var(--lb-box);
+    box-shadow: var(--lb-shadow), 0 28px 60px -16px rgba(0, 0, 0, 0.95);
+    animation: sp-drop 0.18s var(--lb-ease);
+  }
+}
+@keyframes sp-drop { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { #search-panel { animation: none; } }
+
+/* The search box is type="search" rather than type="text" so Android's
+   autofill service treats it as a search field and stops offering its
+   password/card/address bar above the keyboard (verified on device). The
+   trade-off is that a search input draws its own native clear button, which
+   would sit beside the custom #search-input-clear and show two X's — so it
+   is suppressed here. */
+#search-input::-webkit-search-cancel-button,
+#search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* The input: a sunken well (the .lb-search recipe) with the magnifier, a
+   clear key once you type, and an Esc hint on desktop. */
+#search-input-wrap {
+  position: relative; flex: none; margin-bottom: 10px;
+  border: 2px solid var(--lb-edge); border-radius: var(--lb-r);
+  background: var(--lb-well); box-shadow: var(--card-well);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+}
+#search-input-wrap:focus-within { border-color: #000; }
+#search-input-wrap::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 14px;
+  width: 18px; height: 18px;
+  transform: translateY(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a8d93' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cline x1='15' y1='15' x2='20.5' y2='20.5'/%3E%3C/svg%3E") no-repeat center / contain;
+  pointer-events: none;
+}
+#search-input {
+  display: block; width: 100%; max-width: 100%; height: 48px; margin: 0;
+  padding: 0 46px 0 42px; box-sizing: border-box;
+  border: 0; border-radius: 0; outline: none; background: transparent; box-shadow: none;
+  font: 600 16px 'Sora', sans-serif; /* 16px: phones don't zoom in on focus */
+  color: #fff; caret-color: var(--lb-red);
+}
+#search-input::placeholder { color: rgba(255, 255, 255, 0.45); font-weight: 500; }
+/* clear (X) and the Esc hint: small grey keys */
+#search-input-clear, #search-input-wrap::after {
+  position: absolute; top: 50%; right: 10px; transform: translateY(-50%);
+  border-radius: 4px; background: var(--lb-raise);
+  box-shadow: inset 0 0 0 1px var(--lb-edge), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+  color: #c9ccd2;
+}
+#search-input-clear {
+  width: 26px; height: 26px; border: 0; padding: 0;
+  font-size: 11px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+#search-input-clear:hover { background: var(--lb-raise-hover); color: #fff; }
+@media (min-width: 971px) {
+  #search-input-wrap::after { content: 'Esc'; padding: 5px 7px; font: 600 11px/1 'Sora', sans-serif; pointer-events: none; }
+  #search-input-wrap:has(#search-input:not(:placeholder-shown))::after { display: none; }
+}
+
+/* ---- Tile (.ft-tile): the home page's Featured Topics card (index.html adds its groups and
+   "Show N more"). A dark key: the page's menu icon on a sunken plate, then name + a subtitle of up
+   to two lines. Nov 2 2026, Adrian: the grey-at-rest wall was too bright. */
+.ft-tile {
+  display: flex; align-items: center; gap: 10px; height: 100%; min-height: 64px; padding: 10px 12px 10px 10px; text-decoration: none;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box2);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+/* icon = a picture path or SVG markup from the menus (coc-nav-data.json / game-nav.json), sat in a well */
+.ft-ico {
+  flex: none; box-sizing: border-box; width: 40px; height: 40px; padding: 5px; object-fit: contain;
+  border: 2px solid var(--lb-edge); border-radius: var(--lb-r);
+  background: #0d0e11; box-shadow: var(--card-well);
+}
+img.ft-ico[src^="/minecrafticons/"] { image-rendering: pixelated; }
+span.ft-ico { display: grid; place-items: center; color: #c9ccd2; }
+span.ft-ico svg { width: 22px; height: 22px; }
+.ft-text { display: flex; flex-direction: column; min-width: 0; }
+/* names and subs wrap to two lines instead of being cut off */
+.ft-name { font: 700 14.5px/1.25 'Sora', sans-serif; letter-spacing: -0.01em; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.ft-sub {
+  margin-top: 3px; font: 500 11.5px/1.35 'Sora', sans-serif; color: #8b8e96;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.ft-tile:focus-visible {
+  outline: 2px solid var(--lb-red-text);
+  outline-offset: 2px;
+}
+.ft-tile:active {
+  transform: translateY(1px);
+  box-shadow: var(--lb-btn-down);
+}
+/* Nov 2 2026, Adrian: hover = a touch brighter + the icon tilts a little; no coloured ring */
+.ft-tile:hover {
+  background: var(--lb-box-hover);
+  color: #fff;
+}
+.ft-tile:hover .ft-sub { color: #9ea1a9; }
+.ft-ico { transition: transform 0.2s ease; }
+.ft-tile:hover .ft-ico { transform: rotate(-4deg); }
+@media (prefers-reduced-motion: reduce) { .ft-tile:hover .ft-ico { transform: none; } }
+.ft-soon { background: var(--lb-box); }
+/* coming soon: not a link, greyed out */
+.ft-soon .ft-ico { filter: grayscale(1); opacity: 0.4; }
+.ft-soon .ft-name { color: rgba(255, 255, 255, 0.6); }
+.ft-soon .ft-sub { color: rgba(255, 255, 255, 0.4); }
+/* small laptops: sidebar + 4 columns leave narrow tiles, so the plate and type shrink */
+@media (min-width: 971px) and (max-width: 1320px) {
+  .ft-tile { gap: 8px; padding: 8px 10px 8px 8px; }
+  .ft-ico { width: 34px; height: 34px; padding: 4px; }
+  .ft-name { font-size: 13px; }
+  .ft-sub { font-size: 11px; }
+}
+@media (max-width: 970px) {
+  .ft-tile { min-height: 56px; padding: 8px 10px 8px 8px; gap: 10px; }
+  .ft-ico { width: 34px; height: 34px; padding: 4px; }
+  span.ft-ico svg { width: 19px; height: 19px; }
+  .ft-name { font-size: 13px; }
+  .ft-sub { font-size: 10.5px; margin-top: 2px; }
+}
+
+/* Results: one row per page -- game icon, name, tags. Rows are flat until
+   pointed at (or picked with the arrow keys), then they rise as a grey key. */
+#search-results {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 2px;
+}
+@media (max-width: 970px) { #search-results { padding-bottom: 100px; } }
+.sr-row {
+  display: flex; align-items: center; gap: 12px; flex: none;
+  padding: 8px 10px; border: 2px solid transparent; border-radius: var(--lb-r);
+  color: #e6e8ec; text-decoration: none;
+}
+.sr-row:hover, .sr-row.is-sel { border-color: var(--lb-edge); background: var(--lb-raise); box-shadow: var(--lb-btn); }
+/* the mouse wins over the keyboard pick: only one row looks raised */
+#search-results:hover .sr-row.is-sel:not(:hover) { border-color: transparent; background: none; box-shadow: none; }
+.sr-row:active { transform: translateY(1px); box-shadow: var(--lb-btn-down); }
+.sr-row:focus-visible, .sr-chip:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.sr-icon {
+  flex: none; width: 34px; height: 34px; box-sizing: border-box;
+  border: 2px solid var(--lb-edge); border-radius: 7px; object-fit: cover; background: #18191d;
+}
+.sr-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sr-name, .sr-tags { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sr-name { font: 700 14px/1.2 'Sora', sans-serif; color: #fff; }
+.sr-tags { font: 500 12px/1.2 'Sora', sans-serif; color: #8f939b; }
+.sr-row:hover .sr-tags, .sr-row.is-sel .sr-tags { color: #b9bdc5; }
+/* the Articles icon on article rows: top-right, in the row's flow so long titles stop short of it */
+.sr-badge { flex: none; align-self: flex-start; width: 20px; height: 20px; margin-left: auto; box-sizing: border-box; border: 2px solid var(--lb-edge); border-radius: 5px; }
+/* empty box: suggestion chips (grey keys) */
+.sr-suggest { padding: 6px 2px 4px; }
+.sr-label { margin: 0 0 10px; font: 700 10.5px/1 'Sora', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #7d8189; }
+.sr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sr-chip {
+  padding: 9px 12px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r);
+  background: var(--lb-raise); box-shadow: var(--lb-btn);
+  font: 600 12.5px/1 'Sora', sans-serif; color: #d4d6da; cursor: pointer;
+}
+.sr-chip:hover { background: var(--lb-raise-hover); color: #fff; }
+.sr-chip:active { transform: translateY(1px); box-shadow: var(--lb-btn-down); }
+.sr-empty { margin: 0; padding: 28px 0; text-align: center; font: 500 13px 'Sora', sans-serif; color: #8a8d93; }
+
+.result-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+  vertical-align: middle;
+  object-fit: contain;
+  
+}
+
+.view-more {
+  padding: 8px 12px;
+  color: #ccc;
+  cursor: pointer;
+  font-weight: 500;
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.skeleton-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px;
+  margin-bottom: 12px;
+  width: calc(100% - 32px);
+  margin-left: 18px;
+  border-radius: 6px;
+  background: #1a1a1a;
+  animation: shimmer 1.2s infinite linear;
+  background: linear-gradient(
+    90deg,
+    #1a1a1a 25%,
+    #252525 50%,
+    #1a1a1a 75%
+  );
+  background-size: 200% 100%;
+}
+
+.skeleton-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #2a2a2a;
+  flex-shrink: 0;
+}
+
+.skeleton-text {
+  height: 14px;
+  border-radius: 4px;
+  background: #2a2a2a;
+  flex: 1;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (max-width: 970px) {
+body {
+  overflow: auto; /*removes top bar */
+  height: auto;   
+}}
+
+@keyframes slideUpBar {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+/* ============================================================
+   PULL TO REFRESH (mobile) — gray circle badge with a red arrow
+   icon inside that appears when you pull down past the very top
+   of the page. The arrow rotates as you pull (the rotation is
+   applied inline by 11layout.js, straight to #ptr-indicator, so
+   the whole badge — circle + arrow — turns together), flips to
+   point the other way once you've pulled far enough to trigger a
+   reload, then spins continuously while the refresh is in
+   flight. Touch/gesture logic lives in 11layout.js — this only
+   handles how it looks. Hidden entirely on desktop.
+   ============================================================ */
+#ptr-indicator{
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  /* Octagon (Oct 12): the site went square, a square badge read as a
+     stray box. clip-path cuts a CSS border off at the diagonals, so the
+     ring is this element's background and the fill is ::before, inset 1px
+     with the same shape. (clip-path also clips box-shadow -- none here.) */
+  --ptr-oct: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
+  clip-path: var(--ptr-oct);
+  background: rgba(255,255,255,0.14); /* the ring */
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-60px) rotate(0deg);
+  pointer-events: none;
+  z-index: 100000;
+  transition: opacity .15s ease, background-color .15s ease, border-color .15s ease;
+}
+#ptr-indicator::before{
+  content: "";
+  position: absolute;
+  inset: 1px;
+  clip-path: var(--ptr-oct);
+  background: #1c1c1c;
+  transition: background-color .15s ease;
+}
+#ptr-indicator svg{
+  position: relative;
+  width: 16px;
+  height: 16px;
+  color: var(--accent); /* red arrow (brand accent) instead of white */
+  transition: transform .15s ease;
+}
+#ptr-indicator.ptr-visible{ opacity: 1; }
+#ptr-indicator.ptr-ready{ background: rgba(255,255,255,0.24); }
+#ptr-indicator.ptr-ready::before{ background: #262626; }
+#ptr-indicator.ptr-loading svg{
+  animation: ptr-spin 0.7s linear infinite;
+}
+@keyframes ptr-spin{ to { transform: rotate(360deg); } }
+@media (min-width: 971px){
+  #ptr-indicator{ display: none; }
+}
+
+/* ============================================================
+   SITE FOOTER (.pf-footer) — SHARED (rebuilt Nov 2 2026, 2nd pass)
+   ============================================================
+   One pure-black section, no plates (Adrian: "make it look professional,
+   black black"): logo + name + tagline | WEBSITE | GAMES, a hairline, then
+   copyright + legal links | plain social icons, then the fan-site notices in
+   small print. Phones: the columns fold into tap-to-open rows (<details>,
+   forced open on desktop by 11layout.js "SITE FOOTER", which builds the markup).
+   Side padding follows the content (12% / 15% / 5%).
+   3rd pass (Nov 2): columns sit right beside the brand and GAMES spreads
+   over 4 columns to the right edge, so there is no dead gap in the middle. */
+.pf-footer {
+  --pf-pad: 12%;
+  background: #000;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 56px 0 36px;
+}
+/* The footer ends the page: drop the bottom padding section files put on the
+   boxes around it (cr.css 60px, mc-java 76px on .coc-main, which wraps the footer
+   one level deep on Minecraft). The footer clears the phone bar itself. */
+:has(.pf-footer) {
+  padding-bottom: 0 !important;
+}
+/* pinned on every child: some section files set * { font-family } */
+.pf-footer * {
+  font-family: 'Sora', 'Inter', sans-serif;
+}
+.pf-in {
+  padding-inline: var(--pf-pad);
+}
+
+.pf-top {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 40px 96px;
+  padding-bottom: 44px;
+}
+.pf-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pf-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+}
+.pf-logo img {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.pf-logo span {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.pf-tagline {
+  max-width: 300px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #7d828a;
+}
+
+/* Columns */
+.pf-cols {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 32px 96px;
+}
+.pf-col summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  cursor: default;
+}
+.pf-col summary::-webkit-details-marker {
+  display: none;
+}
+.pf-col-chev {
+  display: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+.pf-col ul,
+.pf-legal ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-col ul {
+  display: grid;
+  gap: 11px 32px;
+}
+/* Desktop tiers go by the footer's own width (the sidebar and box-two eat a
+   different share at every viewport): side by side from 1080px, brand on
+   top below that. WEBSITE 2 columns, GAMES 3 from 700px, else 2. */
+@media (min-width: 971px) {
+  .pf-in {
+    container-type: inline-size;
+  }
+  #pfColWebsite,
+  #pfColGames {
+    grid-template-columns: repeat(2, max-content);
+  }
+  @container (min-width: 700px) {
+    #pfColGames {
+      grid-template-columns: repeat(3, minmax(max-content, 1fr));
+    }
+  }
+  @container (max-width: 1079.98px) {
+    .pf-top {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+.pf-col a,
+.pf-legal a {
+  color: #8b9099;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.pf-col a,
+.pf-soon {
+  font-size: 13.5px;
+}
+.pf-soon {
+  color: #50545b;
+  white-space: nowrap;
+}
+.pf-soon em {
+  margin-left: 4px;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pf-col a:hover,
+.pf-legal a:hover,
+.pf-col a[aria-current='page'],
+.pf-legal a[aria-current='page'] {
+  color: #fff;
+}
+
+/* Bottom row: copyright + legal | socials */
+.pf-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pf-legal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 12.5px;
+  color: #6b7079;
+}
+.pf-legal ul {
+  display: flex;
+  gap: 22px;
+}
+.pf-footer-social {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.pf-footer-social a {
+  display: grid;
+  place-items: center;
+}
+.pf-footer-social svg {
+  width: 17px;
+  height: 17px;
+  fill: #8b9099;
+  transition: fill 0.15s ease;
+}
+.pf-footer-social a[href]:hover svg {
+  fill: #fff;
+}
+.pf-footer-social a.pf-social-disabled {
+  cursor: default;
+}
+.pf-footer-social a.pf-social-disabled svg {
+  fill: #4b4f56;
+}
+
+.pf-notices {
+  margin-top: 20px;
+}
+.pf-notices p {
+  max-width: 900px;
+  margin: 0 0 6px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #50545b;
+}
+
+/* Back to top: phones only, beside the logo. */
+.pf-to-top {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8b9099;
+  font-size: 12.5px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pf-to-top svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pf-to-top:active {
+  color: #fff;
+}
+
+.pf-footer a:focus-visible,
+.pf-to-top:focus-visible,
+.pf-col summary:focus-visible {
+  outline: 2px solid #8b9099;
+  outline-offset: 3px;
+}
+
+/* Tablet tier: once box-two stacks under box-one (the 1400px sidebar
+   breakpoint) the stacked content uses 15% side margins; match them. */
+@media (min-width: 971px) and (max-width: 1400px) {
+  .pf-footer {
+    --pf-pad: 15%;
+  }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 970px) {
+  .pf-footer {
+    --pf-pad: 5%;
+    padding: 30px 0 calc(28px + var(--bn-bar-h, 0px) + env(safe-area-inset-bottom, 0px));
+  }
+  .pf-top {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding-bottom: 8px;
+  }
+  .pf-to-top {
+    display: inline-flex;
+  }
+  .pf-tagline {
+    max-width: 420px;
+    margin-top: 6px;
+  }
+  .pf-cols {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .pf-col {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .pf-col summary {
+    min-height: 52px;
+    margin: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pf-col-chev {
+    display: block;
+    color: #8b9099;
+  }
+  .pf-col[open] .pf-col-chev {
+    transform: rotate(180deg);
+  }
+  .pf-col ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+    padding-bottom: 12px;
+  }
+  .pf-col a,
+  .pf-soon {
+    display: flex;
+    align-items: center;
+    min-height: 40px; /* tap target */
+    font-size: 14px;
+  }
+  .pf-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .pf-legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+  .pf-notices p {
+    font-size: 10.5px;
+  }
+}
+
+/* Footer fixes (Dec 12 2026, Adrian's home page review; every page shares this footer).
+   The dim notes and "Soon" reach 4.5:1 on the footer, and phone tap targets reach 44px. */
+.pf-soon,
+.pf-notices p { color: #858991; }
+.pf-legal { color: #858991; }
+.pf-footer-social a.pf-social-disabled svg { fill: #5d626a; }
+.pf-footer-social { gap: 4px; }
+.pf-footer-social a { width: 44px; height: 44px; }
+.pf-footer-social { margin-right: -13px; }
+@media (max-width: 970px) {
+  .pf-footer-social { margin: 0 0 0 -13px; }
+  .pf-col a,
+  .pf-soon,
+  .pf-legal a { min-height: 44px; }
+}
+
+/* ============================================================
+   NAV CHIPS — SHARED
+   ============================================================
+   Moved here from hwr-css.css. Used by hwr's category strip and by the
+   secondary top bar on every section, so a chip looks the same everywhere.
+   Active state is the brand red on purpose: these are content tabs (they
+   change what is on the page), not nav links that leave it. */
+     .dsn-chip {
+       flex-shrink: 0;
+       display: inline-flex;
+       align-items: center;
+       gap: 7px;
+       padding: 6px 14px;
+       border-radius: 1px;
+       background: rgba(255, 255, 255, 0.03);
+       border: 1px solid rgba(255, 255, 255, 0.07);
+       text-decoration: none;
+       color: var(--text-muted);
+       font-family: 'Sora', sans-serif;
+       font-size: 12px;
+       font-weight: 600;
+       letter-spacing: 0.2px;
+       white-space: nowrap;
+       transition: background .15s, color .15s, border-color .15s;
+     }
+
+     .dsn-chip:hover {
+       background: rgba(255, 255, 255, 0.08);
+       color: var(--text-secondary);
+       border-color: rgba(255, 255, 255, 0.14);
+     }
+
+     /* Active chip uses the same neutral white treatment .stb-hub-link uses, so
+everything active in the bar reads the same way. It was a brand-red accent
+to mark content tabs as distinct from nav links, but with two strips in one
+bar that put two different reds side by side — these are content tabs
+(switch what's on the page), not nav links (leave the page), so
+the active one should read as "you are here" with its own
+visual language rather than looking like a clone of the nav
+buttons beside it. */
+     .dsn-chip.active {
+       background: rgba(255, 255, 255, 0.1);
+       color: #fff;
+       border-color: rgba(255, 255, 255, 0.18);
+     }
+
+     .dsn-chip-icon {
+       width: 16px;
+       height: 16px;
+       border-radius: 4px;
+       object-fit: contain;
+       opacity: 0.45;
+       transition: filter .25s ease, opacity .25s ease;
+     }
+
+     .dsn-chip:hover .dsn-chip-icon,
+     .dsn-chip.active .dsn-chip-icon {
+       filter: grayscale(0);
+       opacity: 1;
+     }
+
+/* Same tightening hwr applies inside .stb-dsn-wrap — a chip sitting in the
+   secondary top bar has less height to work with than one in a bar of its
+   own, so it loses a little padding and type size. */
+
+/* ============================================================
+   MORE SHEET — ROWS + DROPDOWNS (shared)
+   ============================================================
+   Moved here from hwr-css.css. Each row is a destination with its own
+   sub-sections folded underneath: .th-mini-wrap holds a .th-mini-toggle
+   (the link plus a chevron button) and a .th-mini-dropdown of
+   .stb-toc-card items. The row for the page you are on starts open.
+   Toggled by toggleThMiniDropdown() in 11layout.js. */
+       .th-mini-grid {
+         display: flex;
+         flex-direction: column;
+         margin-bottom: 6px;
+         border-radius: 12px;
+         border: 1px solid rgba(255, 255, 255, 0.06);
+         background: rgba(255, 255, 255, 0.015);
+         overflow: hidden;
+       }
+
+       .th-mini {
+         display: flex;
+         align-items: center;
+         gap: 12px;
+         padding: 11px 12px;
+         background: transparent;
+         text-decoration: none;
+         transition: background .15s;
+       }
+
+       .th-mini:not(:first-child),
+       .th-mini-wrap:not(:first-child) {
+         border-top: 1px solid rgba(255, 255, 255, 0.055);
+       }
+
+       .th-mini:hover {
+         background: rgba(255, 255, 255, 0.035);
+       }
+
+       .th-mini:active {
+         background: rgba(255, 255, 255, 0.055);
+       }
+
+       .th-mini img {
+         width: 34px;
+         height: 34px;
+         padding: 7px;
+         box-sizing: border-box;
+         object-fit: contain;
+         border-radius: 9px;
+         background: rgba(255, 255, 255, 0.04);
+         border: 1px solid rgba(255, 255, 255, 0.07);
+         flex-shrink: 0;
+       }
+
+       .th-mini span {
+         font-family: 'Sora', sans-serif;
+         font-size: 13.5px;
+         font-weight: 600;
+         letter-spacing: 0.1px;
+         line-height: 1.2;
+         color: #c8cbcd;
+         flex: 1;
+         min-width: 0;
+         white-space: nowrap;
+         overflow: hidden;
+         text-overflow: ellipsis;
+       }
+
+       .th-mini-chevron {
+         width: 14px;
+         height: 14px;
+         flex-shrink: 0;
+         color: #54565b;
+         transition: transform .15s, color .15s;
+       }
+
+       .th-mini:hover .th-mini-chevron {
+         color: #8d9096;
+         transform: translateX(2px);
+       }
+
+       /* active state — a clean neutral highlight (no color), so it reads
+as "selected" without introducing another color into the sheet. */
+       .th-mini.active {
+         background: rgba(255, 255, 255, 0.05);
+       }
+
+       .th-mini.active span {
+         color: #fff;
+         font-weight: 700;
+       }
+
+       .th-mini.active img {
+         background: rgba(255, 255, 255, 0.07);
+         border-color: rgba(255, 255, 255, 0.18);
+       }
+
+       .th-mini.active .th-mini-chevron {
+         color: #c8cbcd;
+       }
+
+       /* Categories WITH a dropdown (has on-page sections defined) get
+split into two independent tap targets instead of one row that only
+toggles: .th-mini-link (icon + label) is a real <a> that navigates
+straight to that category's page, and .th-mini-chevron-btn is a
+separate <button> that opens/closes the dropdown — tapping the left
+side of the row no longer requires going through the dropdown to
+get there. .th-mini-link reuses .th-mini's own row styling (icon,
+label, hover/active) via the shared "th-mini" class, so nothing
+above needed to change for it. .th-mini-toggle (the row wrapping
+both) is just their flex container now, not a <button> itself —
+width:100% is all it needs. */
+       .th-mini-toggle {
+         display: flex;
+         align-items: stretch;
+         width: 100%;
+       }
+
+       .th-mini-link {
+         flex: 1 1 auto;
+         min-width: 0;
+       }
+
+       .th-mini-chevron-btn {
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         flex-shrink: 0;
+         width: 44px;
+         border: none;
+         background: transparent;
+         padding: 0;
+         margin: 0;
+         cursor: pointer;
+         -webkit-appearance: none;
+         appearance: none;
+         transition: background .15s;
+       }
+
+       .th-mini-chevron-btn:hover {
+         background: rgba(255, 255, 255, 0.035);
+       }
+
+       .th-mini-chevron-btn:active {
+         background: rgba(255, 255, 255, 0.055);
+       }
+
+       .th-mini-chevron-btn:hover .th-mini-chevron {
+         color: #8d9096;
+       }
+
+       /* Current-page row — reuses .th-mini.active's existing look for
+  the label side; this covers just the chevron, which now lives in
+  its own sibling button instead of being a descendant of
+  .th-mini(.active) like it is on plain link rows. */
+       .th-mini-toggle.active .th-mini-chevron {
+         color: #c8cbcd;
+       }
+
+       /* Chevron button had its own transparent background, so on the
+  active (current-page) row it sat as a visibly darker patch next
+  to .th-mini-link's lighter rgba(255,255,255,0.05) fill. Match it
+  here so the whole row reads as one continuous bar. */
+       .th-mini-toggle.active .th-mini-chevron-btn {
+         background: rgba(255, 255, 255, 0.05);
+       }
+
+       .th-mini-toggle.active .th-mini-chevron-btn:hover {
+         background: rgba(255, 255, 255, 0.07);
+       }
+
+       .th-mini-toggle.active .th-mini-chevron-btn:active {
+         background: rgba(255, 255, 255, 0.09);
+       }
+
+       /* Open by default for the current page; rotates the chevron down
+  instead of the sideways "navigate away" slide plain link rows get,
+  since .th-mini-chevron is no longer a descendant of .th-mini here
+  (that slide rule can't reach it either way). */
+       .th-mini-wrap.open .th-mini-toggle .th-mini-chevron {
+         transform: rotate(90deg);
+       }
+
+       .th-mini-wrap.open .th-mini-chevron-btn:hover .th-mini-chevron {
+         transform: rotate(90deg) translateX(2px);
+       }
+
+       /* Dropdown panel — this page's own "On this page" sections, nested
+directly under its category row. Pure-CSS accordion (grid-template-
+rows 0fr → 1fr) so it animates open/closed without measuring
+heights in JS. */
+       .th-mini-dropdown {
+         display: grid;
+         grid-template-rows: 0fr;
+         transition: grid-template-rows .25s ease;
+       }
+
+       .th-mini-wrap.open .th-mini-dropdown {
+         grid-template-rows: 1fr;
+       }
+
+       .th-mini-dropdown-inner {
+         overflow: hidden;
+       }
+
+   .stb-toc-grid {
+     display: flex;
+     flex-direction: column;
+     padding-bottom: 6px;
+   }
+
+   .stb-toc-card {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     padding: 9px 10px;
+     margin: 0;
+     background: transparent;
+     border: none;
+     border-left: 2px solid transparent;
+     border-radius: 7px;
+     text-decoration: none;
+     min-width: 0;
+     transition: background .15s ease, border-color .15s ease;
+   }
+
+   .stb-toc-card:hover {
+     background: rgba(255, 255, 255, 0.04);
+   }
+
+   .stb-toc-card:active {
+     background: rgba(255, 255, 255, 0.06);
+   }
+
+   .stb-toc-icon {
+     flex-shrink: 0;
+     width: 26px;
+     height: 26px;
+     padding: 6px;
+     box-sizing: border-box;
+     border-radius: 7px;
+     background: rgba(255, 255, 255, 0.035);
+     color: #8a8d92;
+     transition: background .15s ease, color .15s ease;
+   }
+
+   .stb-toc-name {
+     flex: 1 1 auto;
+     min-width: 0;
+     font-family: 'Sora', sans-serif;
+     font-size: 12.5px;
+     font-weight: 600;
+     line-height: 1.3;
+     color: #c9cacd;
+     white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
+     transition: color .2s ease;
+   }
+
+   .stb-toc-count {
+     flex-shrink: 0;
+     font-size: 11px;
+     font-weight: 700;
+     color: #6a6c70;
+     font-variant-numeric: tabular-nums;
+     background: rgba(255, 255, 255, 0.04);
+     padding: 3px 8px;
+     border-radius: 20px;
+   }
+
+   .stb-toc-card:hover .stb-toc-name {
+     color: #fff;
+   }
+
+   .stb-toc-card:hover .stb-toc-icon {
+     background: rgba(255, 255, 255, 0.06);
+     color: #c9cacd;
+   }
+
+   /* "you are here" marker — soft background only now (the red left
+accent bar was removed site-wide; see .dsn-hover-item.is-current
+for the matching change). border-left stays reserved at 2px
+transparent (inherited from the base .stb-toc-card rule above) so
+removing the color doesn't shift the row's padding/alignment. */
+   .stb-toc-card.is-current {
+     background: rgba(255, 255, 255, 0.06);
+   }
+
+   .stb-toc-card.is-current .stb-toc-name {
+     color: #fff;
+     font-weight: 700;
+   }
+
+   .stb-toc-card.is-current .stb-toc-icon {
+     background: rgba(194, 59, 59, 0.14);
+     color: #e8a3a3;
+   }
+
+/* The inset panel the sub-items sit in — darker than the sheet so the open
+   row reads as a drawer inside it rather than more of the same list. */
+.th-mini-dropdown .stb-toc-grid {
+  margin: 0 10px 10px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+/* Two-up variant. hwr's own sections have long names ("General Video
+   Platforms") and stay one per row; sections like Minecraft's are short
+   enough that one per row wastes most of the width. */
+.th-mini-dropdown .stb-toc-grid.stb-toc-grid-2col{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 4px;
+}
+
+/* ============================================================
+   SECONDARY TOP BAR — STRIP SYSTEM (moved verbatim from hwr-css.css)
+   ============================================================
+   .stb-dsn-wrap holds the page's own sections; .stb-hub-nav the fixed
+   destinations on the right. Each is a plain scroll strip (no arrows).
+   The min-width:1401px rule is the important one: above that width the hub
+   strip stops splitting the bar evenly and takes only what it needs, giving
+   all the slack (and any scrolling) to the sections strip. Below it, the
+   two share. */
+
+       .dsn-categories-scroll {
+         display: flex;
+         align-items: center;
+         gap: 8px;
+         height: 100%;
+         overflow-x: auto;
+         scroll-behavior: smooth;
+         scrollbar-width: none;
+       }
+
+       .dsn-categories-scroll::-webkit-scrollbar {
+         display: none;
+       }
+
+   @media (min-width:971px) {
+
+     .stb-divider {
+       width: 1px;
+       height: 24px;
+       margin: 0 16px;
+       flex-shrink: 0;
+       background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.2) 20%, rgba(255, 255, 255, 0.2) 80%, transparent 100%);
+     }
+
+     .stb-dsn-wrap {
+       position: relative;
+       display: flex;
+       align-items: center;
+       align-self: stretch;
+       flex: 1 1 0;
+       min-width: 0;
+       overflow: hidden;
+     }
+
+
+     .stb-dsn-wrap .dsn-chip {
+       padding: 5px 13px;
+       font-size: 11.5px;
+       border-radius: 16px;
+     }
+
+     .stb-dsn-wrap .dsn-chip-icon {
+       width: 14px;
+       height: 14px;
+     }
+
+     /* HOT on a CoC tool chip (coc-nav-data.json "hot", th-layouts.js). */
+     .dsn-hot {
+       margin-left: -2px;
+       padding: 2px 4px 1px;
+       border: 1px solid var(--lb-red-edge, #5c1515);
+       border-radius: 3px;
+       background: var(--lb-red, #c73a3a);
+       font: 800 8px/1 'Oxanium', sans-serif;
+       letter-spacing: 0.8px;
+       text-transform: uppercase;
+       color: #fff;
+     }
+
+     /* .stb-hub-link sits inside .stb-hub-nav's own scroll strip
+  (id="stbHubNavScroll", class="dsn-categories-scroll") now — same
+  "don't squish, just scroll" treatment .dsn-chip already gets. */
+     .stb-hub-link {
+       flex-shrink: 0;
+     }
+
+     .stb-hub-nav {
+       position: relative;
+       display: flex;
+       align-items: center;
+       align-self: stretch;
+       gap: 6px;
+       flex: 1 1 0;
+       min-width: 0;
+       overflow: hidden;
+     }
+
+     .stb-hub-link {
+       display: inline-flex;
+       align-items: center;
+       gap: 6px;
+       padding: 6px 12px;
+       border-radius: 6px;
+       background: rgba(255, 255, 255, 0.03);
+       border: 1px solid rgba(255, 255, 255, 0.07);
+       text-decoration: none;
+       color: var(--text-muted);
+       font-family: 'Sora', sans-serif;
+       font-size: 11.5px;
+       font-weight: 600;
+       letter-spacing: 0.2px;
+       white-space: nowrap;
+       transition: background .15s, color .15s, border-color .15s;
+     }
+
+     .stb-hub-link:hover {
+       background: rgba(255, 255, 255, 0.08);
+       color: var(--text-secondary);
+       border-color: rgba(255, 255, 255, 0.14);
+     }
+
+     .stb-hub-link.active {
+       background: rgba(255, 255, 255, 0.1);
+       color: #fff;
+       border-color: rgba(255, 255, 255, 0.18);
+     }
+
+     .stb-hub-link svg {
+       width: 14px;
+       height: 14px;
+       stroke: currentColor;
+       fill: none;
+       flex-shrink: 0;
+       transition: fill .15s;
+     }
+
+/* hwr's own hub links carry inline SVG icons; sections whose nav data points
+   at image files (Minecraft's editions) need the same box, or the raster
+   renders at its natural size and the strip swells to fit it. */
+.stb-hub-link img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+     /* Same fix as the mobile bn-item version of this icon: the "+"
+  is two straight strokes with no fillable area, so it would
+  otherwise vanish into the filled document body on .active. */
+     .stb-hub-link.active svg .fp-plus {
+       fill: none;
+     }
+
+     .stb-hub-link.active svg {
+       fill: currentColor;
+     }}
+
+   @media (max-width:970px) {
+
+     .stb-divider,
+     .stb-dsn-wrap,
+     .stb-hub-nav {
+       display: none !important;
+     }}
+
+   /* Above 1400px, box-two becomes the tall right sidebar column and
+gets its own static copy of this whole panel (.box-three, further
+down) — so the top-bar dropdown button hides itself there instead
+of duplicating the same controls in two places. Below 1400px
+box-two is hidden entirely (see its own max-width:1400px rule)
+and box-one is followed by the full-width "Discover more" section
+instead, so the dropdown stays the only way to reach these
+controls there. */
+   @media (min-width: 1401px) {
+
+     /* Box-three (the sticky sidebar) only ever shows up here, and at
+  this width there's room for .stb-hub-nav's 4 links to sit at their
+  natural size without splitting space evenly with .stb-dsn-wrap —
+  so hub-nav stops growing/shrinking and just takes what it needs,
+  leaving all the flexible space (and the scrolling, if any) to
+  .stb-dsn-wrap's category chips instead. */
+     .stb-hub-nav {
+       flex: 0 1 auto;
+     }}
+
+/* The bar's title does not grow: it takes its own width and the two strips
+   share everything left over. 11layout.css's base rule gives .secondary-left
+   `flex: 1 1 auto` so a long title can grow then truncate, which is right
+   when the title is alone in the bar -- but with strips beside it the title
+   ate the slack and left them scrolling for no reason. Moved from
+   hwr-css.css; it lives in the same min-width:971px tier as the strips. */
+@media (min-width:971px){
+.secondary-top-bar .secondary-left {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+}
+
+/* PINNED SHEET HEADER -- copied from hwr-css.css (.more-sheet-scroll /
+   .more-sheet-top). The handle + header used to scroll away with the list
+   because .more-sheet was itself the scroll container and they were just
+   its first children. hwr splits the two jobs: the outer sheet only clips
+   and animates, an inner element does the scrolling, and the handle/header
+   sit in a sticky wrapper that stays put while the list moves underneath.
+
+   hwr's note on why the scroll moved inward rather than just making the
+   header sticky: mobile Safari doesn't reliably clip border-radius on an
+   element that is also its own overflow-y:auto scroll container -- during
+   momentum scrolling a sliver of scrolled-past content paints outside the
+   rounded corner, on top of the dimmed overlay. Keeping the scroll in an
+   inner element and leaving only clipping on the rounded outer element is
+   what stops it.
+
+   Scoped with :has() so this only takes effect on pages that carry the new
+   markup. th9-th17 still have the old sheet (handle/header as direct
+   children, no .more-sheet-scroll) and share this stylesheet -- without the
+   guard they would lose their padding and their ability to scroll at all.
+   They keep the plain rules above untouched. */
+.more-sheet:has(> .more-sheet-scroll){
+  padding:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+
+.more-sheet-scroll{
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  flex:1 1 auto;
+  min-height:0;
+  /* the padding that used to live on .more-sheet */
+  padding:8px 16px 20px;
+}
+
+/* Negative margins cancel .more-sheet-scroll's padding so the pinned bar
+   reaches the sheet's true edges -- otherwise rows would scroll past in the
+   16px gutters beside it -- then it re-applies that same padding itself.
+
+   top:-8px matches the -8px margin, so at rest the bar sits exactly where
+   it always did (8px padding + the handle's own 6px) and the sheet looks
+   unchanged; once you scroll, it pins with those 8px consumed, so it
+   tightens slightly instead of jumping. Same trick as hwr, whose larger
+   28px/-20px pair produces a more pronounced version of it. */
+.more-sheet-top{
+  position:sticky;
+  top:-8px;
+  z-index:5;
+  margin:-8px -16px 0;
+  padding:8px 16px 4px;
+  border-radius:20px 20px 0 0;
+  background: var(--lb-box);
+}
+
+/* Moved onto the wrapper's padding-bottom above. Left on the header it
+   would collapse out through the wrapper's zero bottom padding, leaving a
+   4px band the pinned background doesn't cover and scrolling rows show
+   through. */
+.more-sheet-top .more-sheet-header{ margin-bottom:0; }
+
+/* == SIDEBAR =============================================================
+   Shared by every page that loads this stylesheet. Trialled on the Minecraft
+   pages first, then promoted here.
+
+   One system rather than a stack of patches. Everything below reads off the
+   tokens in the next rule, so the sidebar retunes from a handful of values
+   instead of a hunt through selectors.
+
+   The tuning problem it solves: the sidebar has TWO surfaces (the raised
+   top group and the plain list), so every separator has to clear both.
+   Earlier passes kept colliding with one or the other -- a light divider
+   vanished against the tinted group (1 level apart) and a dark grey one
+   vanished against the content (3 levels). These values clear everything
+   they touch:
+
+       base    #0f0f10  = 15
+       raised  #16161a  = 22
+       line    9% white = 37   -> +15 on raised, +22 on base
+       content          ~ 14   -> +23 across the seam
+
+   Nothing here sits within 10 levels of a surface it has to read against. */
+.sidebar {
+
+  /* padding:0 on the sides -- 11layout.css sets padding:1px all round, and
+     a child can only paint inside its parent's content box, so the raised
+     group stopped 1px short of the border and that sliver of untinted
+     sidebar read as a black hairline. Bottom padding gives the list
+     somewhere to end instead of colliding with the viewport edge. */
+  padding: 0 0 72px;
+
+  /* No scrollbar. A native one always reserves its lane whether or not the
+     thumb is visible, and that empty 11px lane is what made every row look
+     cut short of the divider. Wheel, trackpad and touch scrolling are
+     unaffected. NB .sidebar sets scrollbar-color, and once that is set
+     Chrome ignores ::-webkit-scrollbar entirely -- which is why the careful
+     5px webkit styling at 11layout.css:335 never took effect at all. */
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+  -ms-overflow-style: none;
+}
+.sidebar::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* 1. ONE GRID.
+      The sidebar used to run three grids at once -- top-box rows L18/R231
+      h42, game rows L19/R229 h46, triple-A a third variant -- each 1-2px
+      from the others. Individually invisible; together it reads as "off".
+      The cause was pairing margin-left with width:calc(100% - Npx): two
+      independent numbers that must agree and didn't. Margin on both sides
+      with width:auto cannot drift. */
+.sidebar .top-box-item,
+.sidebar .games-container .game {
+  margin: 0 var(--sb-inset) 4px;
+  width: auto;
+  padding: 9px 10px;
+  border-radius: var(--sb-radius);
+  gap: 10px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+/* 2. THE RAISED GROUP.
+      Was a full-bleed #171716ee slab: a warm tint on a neutral sidebar,
+      ending in a hard edge with no divider and no label. Now a neutral
+      raised surface closed by the same hairline the games list already
+      uses, so the two group breaks match instead of one being a slab edge
+      and the other a rule. */
+.sidebar .top-box {
+  background: var(--sb-raised);
+  gap: 0;
+  /* Top padding gives the label air instead of it hugging the bar above.
+     No bottom margin: the gap between the two groups is owned entirely by
+     .games-container below, which is what lets the divider centre in it. */
+  padding: 14px 0 10px;
+  margin-bottom: 0;
+  box-shadow: inset 0 -2px 0 var(--lb-edge), inset 0 -3px 0 rgba(255, 255, 255, 0.05);
+}
+/* The divider used to live here, which was the bug: as a child of .top-box it
+   was drawn ON the tint, 5px above its bottom edge (measured: hairline at
+   y174, tint ending at y179). It read as a line inside the top box rather
+   than a separator between the two groups. It is drawn by .games-container
+   now, out in the neutral gap. */
+.sidebar .top-box::after { display: none; }
+
+/* 3. SECTION LABELS.
+      Added as ::before so the shared 11layout.js that populates these
+      containers stays untouched. Indented to 22px = a row's 12px margin +
+      10px padding, so each label starts exactly where its rows do. */
+.sidebar .top-box::before,
+.sidebar .games-container::before,
+.sidebar .triple-a-header {
+  font-family: 'Oxanium', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--sb-label);
+}
+.sidebar .top-box::before,
+.sidebar .games-container::before {
+  display: block;
+  margin: 0 0 8px 22px;
+}
+/* No divider between the tinted group and this one -- the tint's own edge
+   already reads as the boundary, so a hairline just below it was a second
+   separator doing the same job. The 18+18 spacing stays exactly as it was:
+   it is what keeps the title off the group above, and it was never the
+   divider doing that work. */
+.sidebar .games-container {
+  margin-top: 18px;
+  padding-top: 18px;
+}
+/* No label on the top group -- the tinted surface already sets it apart from
+   the list below, so it does not need naming as well. content:none stops the
+   pseudo-element being generated at all, so it takes its 8px bottom margin
+   with it rather than leaving a gap where the text used to be. */
+.sidebar .top-box::before { content: none; }
+.sidebar .games-container::before { content: "Featured"; }
+
+/* 4. HOVER AND ACTIVE.
+      11layout.css:340 fills the active row with #2b2d31 -- a cool blue-grey
+      on a warm red site, and the one colour in the sidebar belonging to no
+      palette. Replaced with a wash of the same red the accent bar already
+      uses, so the marker and the fill are one idea rather than two.
+
+      That accent also sat at left:-10px on a row starting at x=19, leaving
+      a 10px gap: a red tick floating clear of the row it marked. Flush now,
+      rounded on the outer side only. */
+.sidebar .top-box-item:hover,
+.sidebar .games-container .game:hover,
+.sidebar .triple-a-list .triple-a-game:hover {
+  background: var(--sb-hover);
+  color: var(--text-main);
+}
+/* One active style for every row type -- top-box-item, game, triple-a-game --
+   instead of top-box-item keeping the older neutral fill while games got a red
+   wash of their own. Games used to read as a different, more "alert" kind of
+   selected state than the rest of the sidebar for no real reason; this is the
+   same flat neutral fill top-box-item already had, so "selected" means one
+   thing everywhere in the sidebar. The red accent bar (::before, below) is
+   still the thing that actually signals "this one's active" -- the fill is
+   just a quiet lift behind it. */
+.sidebar a.active,
+.sidebar .game.active,
+.sidebar .triple-a-game.active {
+  font-weight: 600;
+  position: relative;
+  background: var(--lb-raise);
+  box-shadow: var(--lb-ring-btn);
+  color: #fff;
+}
+/* The accent bar sits centred in the gutter between the sidebar's edge and
+   the row -- not jammed against the window edge, and not cramped inside the
+   pill where it was a red stripe on a red fill.
+
+   (inset + width) / -2 centres it in that gutter by construction: with a
+   12px inset and a 3px bar it resolves to -7.5px, putting the bar's midline
+   on x=6, exactly half of 12. Retune --sb-inset and it re-centres itself,
+   which a hard-coded offset like the original -10px could never do. */
+.sidebar a.active::before,
+.sidebar .game.active::before {
+  /* Geometry and colour are the original's, untouched: 4px wide, 60% tall,
+     border-radius 4px on every corner so it reads as a rounded brick rather
+     than a stripe, and the original two-stop red. I had slimmed it to 3px,
+     stretched it to 72% and flattened its left edge -- that is what stopped
+     it looking like the one on the other pages. */
+  width: 4px;
+  height: 60%;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgb(194,59,59) 36%, rgb(143,31,31) 100%);
+  /* Only the position differs: centred in the gutter by construction,
+     (inset + width) / -2, instead of the original's fixed -10px. */
+  left: calc((var(--sb-inset) + 4px) / -2);
+  display: none;
+}
+
+
+/* 5. ICONS.
+      Game icons carried box-shadow: 0 0 0 2px #1e1f22 -- a hard ring in a
+      colour matching no surface in the sidebar, so it read as a halo rather
+      than an edge. A hairline in the shared line colour sits on the icon
+      instead of glowing around it. */
+.sidebar .sidebar-icon,
+.sidebar .tripleimg {
+  box-shadow: none;
+  border: 1px solid var(--sb-line);
+  border-radius: 4px;
+}
+
+/* 6. TRIPLE A.
+      The header is a section label like its siblings -- rule 3 gives it the
+      type -- so it drops the controller icon, the pill hover and the 16-21px
+      text, keeping a small chevron to show it still discloses. Note
+      11layout.css:411 gives it a pill hover and :450 bumps it to 18px under
+      970px; a .sidebar-prefixed selector outranks both, media query or not.
+
+      Sub-items keep a deeper left inset, because that indent is what shows
+      they are nested; only the right edge joins the grid. Their old
+      width:calc(92% - 20px) with margins on both sides put the right edge
+      wherever the arithmetic landed, and it drifted with sidebar width. */
+.sidebar .triple-a-container { margin-top: 16px; }
+.sidebar .triple-a-header {
+  display: flex;
+  align-items: center;
+  /* 12px margin + 10px padding puts the text on 22px -- the same line
+     BROWSE and GAMES start on. The vertical padding is the point: styled as
+     a bare label this was a 14px-tall tap target, well under the 44px touch
+     minimum, and with no hover it read as a caption rather than a control
+     you can click. Now 44px tall with a hover state, while keeping the
+     label's type. */
+  margin: 0 var(--sb-inset) 4px;
+  padding: 16px 10px;
+  width: auto;
+  background: none;
+  border-radius: var(--sb-radius);
+  gap: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.sidebar .triple-a-header:hover {
+  background: var(--sb-hover);
+  color: rgba(255,255,255,0.78);
+}
+.sidebar .triple-a-header .tripleimg { display: none; }
+.sidebar .triple-a-header .arrow {
+  margin-left: 6px;
+  opacity: 0.45;
+  font-size: 10px;
+  transition: opacity 0.16s ease;
+}
+.sidebar .triple-a-header .arrow svg { width: 10px; height: 10px; }
+.sidebar .triple-a-header:hover .arrow { opacity: 0.85; }
+.sidebar .triple-a-list .triple-a-game {
+  margin: 0 var(--sb-inset) 4px 24px;
+  width: auto;
+  padding: 8px 10px;
+  border-radius: var(--sb-radius);
+  gap: 10px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+/* 7. KEYBOARD FOCUS.
+      There was no focus style at all, so tabbing through the sidebar gave
+      no indication of position. :focus-visible shows only for keyboard
+      users, so nothing changes for pointer users. */
+.sidebar a:focus-visible,
+.sidebar .game:focus-visible,
+.sidebar .top-box-item:focus-visible,
+.sidebar .triple-a-header:focus-visible,
+.sidebar .triple-a-game:focus-visible {
+  outline: 2px solid var(--sb-accent);
+  outline-offset: -2px;
+  border-radius: var(--sb-radius);
+}
+
+/* SPACING, one system (Oct 2026 tidy-up). Every row, icon and section label
+   starts on the same line, and the gutter is equal on both sides so the
+   active pill sits centred. Numbers measured in headless Chrome.
+   - Labels (FEATURED, TRIPLE A GAMES) start at inset + the row's 10px
+     padding, i.e. exactly over the icons. The old fixed 22px put FEATURED
+     4px left of everything else.
+   - Triple-A rows join the same grid as the games: their extra 8px indent
+     made two sibling sections look unrelated and wrapped long names.
+   - Each label sits 17px above its first icon and ~36px below the group
+     edge or divider above it. TRIPLE A GAMES had 28px / 41px. */
+.sidebar .games-container::before { margin-left: calc(var(--sb-inset) + 10px); }
+.sidebar .triple-a-container { margin-top: 8px; }
+.sidebar .triple-a-header { padding: 16px 10px 9px; margin-bottom: 0; }
+.sidebar .triple-a-list .triple-a-game { margin: 0 var(--sb-inset) 4px; padding: 9px 10px; }
+/* A name too long for the row ends in "..." instead of wrapping to two lines. */
+.sidebar .game span,
+.sidebar .top-box-item span,
+.sidebar .triple-a-game span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 10. GAME ICONS. From Nov 12 2026 the featured games showed our own one-colour
+      SVGs (icons/sidebar/, sidebar.json "glyph") in place of the games' app icons.
+      Dec 12 2026 (Adrian): the games' own icons are back; a glyph only shows for a
+      game with no icon. Glyphs: grey at rest, white on hover, red on the page
+      you're on. Triple A rows stay desaturated so they sit under the featured games. */
+.sidebar .sidebar-glyph {
+  width: var(--sidebar-icon-lg);
+  height: var(--sidebar-icon-lg);
+  flex-shrink: 0;
+  background: #7d828b;
+  -webkit-mask: var(--glyph) center / contain no-repeat;
+  mask: var(--glyph) center / contain no-repeat;
+  transition: background-color 0.16s ease;
+}
+.sidebar .games-container .game { gap: 14px; padding-top: 10px; padding-bottom: 10px; }
+.sidebar .game:hover .sidebar-glyph { background: var(--text-main); }
+.sidebar .game.active .sidebar-glyph { background: var(--lb-red-text); }
+.sidebar .triple-a-game .sidebar-icon { filter: saturate(0.2) brightness(0.85); }
+
+/* Desktop: 10px more room on both sides (phones: none). Inset drops 16 -> 14
+   so rows stay wide enough for the longest names: 24px gutters either side. The
+   raised top group still reaches both edges, and the accent bar re-centres in
+   the gutter by itself. */
+@media (min-width: 971px) {
+  .sidebar { --sb-pad: 10px; --sb-inset: 14px; padding-left: var(--sb-pad); padding-right: var(--sb-pad); }
+  .sidebar .top-box { margin-left: calc(-1 * var(--sb-pad)); margin-right: calc(-1 * var(--sb-pad)); padding-left: var(--sb-pad); padding-right: var(--sb-pad); }
+  .sidebar a.active::before,
+  .sidebar .game.active::before { left: calc((var(--sb-inset) + var(--sb-pad) + 4px) / -2); }
+}
+
+/* 8. MOBILE.
+      .bn-bar is fixed at bottom:0 with z-index 9999, and the drawer is
+      fixed top:52px/bottom:0 -- so its last rows sat underneath the bar
+      with nothing to scroll into. env(safe-area-inset-bottom) covers the
+      iPhone home indicator and resolves to 0 everywhere else. */
+@media (max-width: 970px) {
+  .sidebar {
+    padding-bottom: calc(var(--bn-bar-h, 0px) + 56px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* 9. SECONDARY TOP BAR SHADOW.
+      The sidebar's right edge and the bar's fixed left edge already meet
+      exactly -- both 245.0 at every width tested. What looked like an
+      overlap was 11layout.css:596's box-shadow: 0 2px 6px -- no offset and
+      no spread, so a 6px blur radiated equally in every direction including
+      left, across the seam onto the sidebar. The spread must cover the
+      blur's real reach, which in Chrome is about 0.75x the radius rather
+      than half: -6px against a 6px blur leaves nothing to spill sideways,
+      while the 5px offset keeps the drop underneath. */
+
+/* Subtle glass on the secondary bar.
+
+   backdrop-filter does nothing behind an opaque background, so the fill has
+   to give up some alpha for there to be anything to blur. 0.88 keeps the
+   tint firmly in charge -- only 12% of the page reads through -- and the
+   blur turns that 12% into a soft wash rather than a legible slice of the
+   hero image. That is the difference between deliberate glass and the
+   see-through gradient this bar had before.
+
+   Wrapped in @supports so browsers without backdrop-filter keep the fully
+   opaque colour instead of a plainly translucent bar with nothing blurring
+   behind it. It sits at the end of the file deliberately: the desktop rule
+   inside @media (min-width: 971px) sets its own background, and only a later
+   declaration of equal specificity overrides that.
+
+   blur(14px)/saturate(118%) is a touch gentler than .bn-bar's
+   blur(16px)/saturate(140%), so the two read as the same material with the
+   bottom bar slightly more present. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+}
+
+/* ── BOTTOM BAR vs THE SIDEBAR DRAWER ───────────────────────────────
+   While the mobile drawer is open the bottom bar must get out of the way:
+   .bn-bar is z-index 9999 against the drawer's 15, so it wins and floats on
+   top of the sidebar's own rows.
+
+   This reuses the bar's existing hidden state rather than inventing one --
+   it already animates to translateY(115%) under .bn-hidden -- so it slides
+   away with the same easing the scroll-hide uses instead of blinking out.
+
+   Two separate rules, deliberately NOT one comma-joined selector list: if a
+   browser does not support :has(), an invalid selector in a list kills the
+   ENTIRE rule, which would take the working .sidebar-open case down with it.
+   Split, each stands or falls on its own.
+
+     body.sidebar-open          set by 11layout.js (30 pages)
+     body:has(.sidebar.active)  covers pages whose drawer is toggled by their
+                                own inline script, which only sets .active on
+                                the sidebar and never touches <body>. */
+@media (max-width: 970px) {
+  body.sidebar-open .bn-bar {
+    transform: translateY(115%);
+    pointer-events: none;
+  }
+  body:has(.sidebar.active) .bn-bar {
+    transform: translateY(115%);
+    pointer-events: none;
+  }
+}
+
+/* ── FIXED BARS vs THE SCROLLBAR ────────────────────────────────────
+   .coc-main is the scroll container and it starts at y=0 -- it clears the
+   top bar with padding-top, and padding sits INSIDE the scroll box, so its
+   scrollbar runs the full viewport height while both fixed bars span to
+   right:0. The top ~88px of the scrollbar therefore sits underneath them,
+   and at the top of a page the thumb is simply invisible.
+
+   Insetting the bars by the scrollbar's width lets them stop at the content
+   edge instead, with scrollbar-gutter:stable keeping that column reserved
+   even on a page too short to scroll, so the bars do not shift about by
+   10px depending on content length.
+
+   Desktop only, deliberately: 11layout.css:495 notes that .coc-main is the
+   real scroll container on desktop while mobile scrolls <body>, and mobile
+   browsers use overlay scrollbars that reserve no width at all. Applying
+   this there would inset the bars by 10px with nothing in the gap. */
+@media (min-width: 971px) {
+  .top-bar,
+  .secondary-top-bar {
+    right: var(--scrollbar-w, 0px);
+    /* width:auto is the part that does the work. Both bars declare a width
+       as well as left/right (.top-bar width:100%, .secondary-top-bar
+       calc(100% - var(--sidebar-width))), and with left, right AND width all
+       set the box is over-constrained -- CSS keeps width and discards
+       `right`. Setting right alone changed nothing: it computed to 10px
+       while the element still measured out to the viewport edge. */
+    width: auto;
+  }
+  .coc-main {
+    scrollbar-gutter: stable;
+  }
+}
+
+/* ---- KEYCAP BUTTONS: secondary top bar + active sidebar row -------------
+   Site-wide since Sep 2026 (tried on th18-layouts first). The top bar's
+   chips (.dsn-chip: TH chips, hwr categories, Minecraft sections...) and
+   its hub links (.stb-hub-link: Home / Layouts / Armies / Guides...) wear
+   the Clash pages' Layouts / Army / Guides tab styling: flat near-black at
+   rest, a step lighter on hover, and the ACTIVE one a raised keycap (--key-
+   face + a hard 3px --key-edge) that lightens on hover. Oxanium caps at
+   10.5px / 700 / 1px tracking -- the tabs' own compact size -- because the bar
+   is only 40px tall. The active sidebar row takes the same keycap; the
+   other rows, its font and the red accent bar stay as they were.
+   Tokens: same values as th-layouts.css's (which the TH pages' tabs and
+   card buttons use) -- change both together. Selectors are prefixed with
+   .secondary-top-bar / .sidebar so they outrank the plain chip rules above
+   and any page stylesheet loaded after this file. */
+:root {
+  --key-face: linear-gradient(180deg, #26282e, #1b1c21);
+  --key-face-hover: linear-gradient(180deg, #31343b, #24262b);
+  --key-edge: 0 3px 0 #08090a, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --flat-hover: #1e1f23;
+}
+.secondary-top-bar .stb-dsn-wrap .dsn-chip,
+.secondary-top-bar .stb-hub-nav .stb-hub-link {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #16171a;
+  box-shadow: none;
+  font-family: 'Sora', sans-serif; /* Nov 1 2026, Adrian: every top-bar button + menu is Sora */
+  font-size: 10.5px;
+  font-weight: 700; /* 700, not the tabs' 800: at this size 800 read too wide */
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #8f949c;
+  transition: background 0.2s, color 0.2s;
+}
+.secondary-top-bar .stb-dsn-wrap .dsn-chip:hover,
+.secondary-top-bar .stb-hub-nav .stb-hub-link:hover,
+.secondary-top-bar .stb-hub-nav .stb-hub-link.is-open {
+  background: #1e2024;
+  color: var(--text-main);
+}
+/* Oct 2026 (picked on the Clash bar, then made site-wide): every inactive
+   chip and hub link is a FLAT tile -- #16171a, no highlight, no edge -- and
+   the page you're on is the only RAISED key, a step brighter than the
+   sidebar's. Flat vs raised is what says where you are; when every chip
+   was a key nothing stood out. Rejected along the way: near-black pills
+   (too dark), bare text, a grey wash, all-keycaps ("confusing"). */
+.secondary-top-bar .stb-dsn-wrap .dsn-chip.active,
+.secondary-top-bar .stb-hub-nav .stb-hub-link.active {
+  border-radius: 8px;
+  background: linear-gradient(180deg, #30333a, #24262b);
+  color: #fff;
+  box-shadow:
+    0 3px 0 #08090a,
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.secondary-top-bar .stb-dsn-wrap .dsn-chip.active:hover,
+.secondary-top-bar .stb-hub-nav .stb-hub-link.active:hover {
+  background: linear-gradient(180deg, #373a42, #2a2c32);
+}
+/* Chip icons: dimmed on the flat chips, full colour on hover and on the
+   raised one, so the colourful category logos don't outshout the key. */
+.secondary-top-bar .stb-dsn-wrap .dsn-chip .dsn-chip-icon {
+  opacity: 0.5;
+  filter: saturate(0.6);
+  transition: opacity 0.2s, filter 0.2s;
+}
+.secondary-top-bar .stb-dsn-wrap .dsn-chip:hover .dsn-chip-icon,
+.secondary-top-bar .stb-dsn-wrap .dsn-chip.active .dsn-chip-icon {
+  opacity: 1;
+  filter: none;
+}
+.secondary-top-bar .stb-dsn-wrap .dsn-chip:focus-visible,
+.secondary-top-bar .stb-hub-nav .stb-hub-link:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.35);
+  outline-offset: 2px;
+}
+.sidebar a.active,
+.sidebar .games-container .game.active,
+.sidebar .triple-a-list .triple-a-game.active {
+  border-radius: 8px;
+  background: var(--key-face);
+  box-shadow: var(--key-edge);
+  color: var(--text-main);
+}
+.sidebar a.active:hover,
+.sidebar .games-container .game.active:hover,
+.sidebar .triple-a-list .triple-a-game.active:hover {
+  background: var(--key-face-hover);
+}
+/* Top box (Parchrome / Web Resources): the same keycap, a touch darker
+   (about 3 shades, same edge), so it sits a little clearer on that
+   panel's lighter --sb-raised (#16161a). Deliberately subtle. */
+.sidebar .top-box a.active {
+  background: linear-gradient(180deg, #232429, #18191c);
+}
+.sidebar .top-box a.active:hover {
+  background: linear-gradient(180deg, #2c2e34, #202226);
+}
+
+/* ── BOTTOM BAR = THE SECONDARY TOP BAR'S MATERIAL (Oct 2026) ─────────
+   The phone bottom nav (.bn-bar) used its own darker, more see-through
+   glass (rgba(15,15,16,0.72), blur 16px / saturate 140%), set separately
+   in 1coclayouts.css, hwr-css.css and mc-java.css. It now wears exactly
+   what .secondary-top-bar wears above (see "Subtle glass on the secondary
+   bar"): --sb-raised at 88% + blur(14px) saturate(118%), with that bar's
+   shadow flipped to fall upward. One rule here for every page: those
+   files load after this one, so ":root .bn-bar" (two parts) is what lets
+   it win over their single-class ".bn-bar". The hairline top border they
+   set is kept. valorant-*.html don't load this file; their inline copy
+   carries the same values. */
+:root .bn-bar {
+  background: var(--lb-box);
+  border-top: 2px solid var(--lb-edge);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 -8px 18px -10px rgba(0, 0, 0, 0.8);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+}
+
+/* BREADCRUMB -- one trail on every CoC page except Clash home
+   (thz-script.js buildCrumbs): "Clash of Clans > TH18 Layouts > Page 1 of 3",
+   "Clash of Clans > Army Maker". Phones and desktop since Oct 2026
+   (was phones only); it replaces the page title in the secondary top bar.
+   The first step reads "Clash of Clans" on desktop, "COC" on phones. Grey
+   steps, arrows a step darker. The last step (aria-current) is the same
+   flat grey, no white highlight (Adrian, Oct 23 2026). */
+.secondary-content.has-crumbs > :not(.stb-crumbs) {
+  display: none;
+}
+.stb-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--text-muted, #949ba4);
+}
+.stb-crumbs a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+/* BREADCRUMB FONT (Nov 1 2026, Adrian): every breadcrumb on every page is
+   Sora (Oxanium Oct 24 - Nov 1) -- set HERE only, page stylesheets don't set a crumb font.
+   Covers the shared trail (.stb-crumbs: CoC, Minecraft, Genshin, game sections,
+   Web Resources + article desktops), the articles' phone trail (.secondary-content
+   with .sc-sep) and the Web Resources / Minecraft phone trail (.secondary-content-
+   mobile + TH pages' .stb-page). html body .secondary-top-bar outranks the
+   pages' own "* { font-family }" resets. A plain page title stays Sora. */
+html body .secondary-top-bar .stb-crumbs,
+html body .secondary-top-bar .stb-crumbs *,
+html body .secondary-top-bar .secondary-content:has(> .sc-sep),
+html body .secondary-top-bar .secondary-content:has(> .sc-sep) * {
+  font-family: 'Sora', sans-serif;
+}
+@media (max-width: 970px) {
+  html body .secondary-top-bar .secondary-content:has(.secondary-content-mobile),
+  html body .secondary-top-bar .secondary-content:has(.secondary-content-mobile) *,
+  html body .secondary-top-bar .stb-page {
+    font-family: 'Sora', sans-serif;
+  }
+}
+/* PLAIN PAGE TITLE (phones; desktop's is in ONE DESKTOP BAR): a bar title with no trail is
+   Sora 500 in the title white. One rule since Oct 28 2026 (was th-layouts.css, /coc/'s inline
+   copy and genshin.css). Not Web Resources' phone title (page + scroll-spy section = a trail,
+   above) nor the sections still waiting for their redesign (Valorant, CODM, Tekken). */
+:is(body:not([data-game-nav]), [data-game-nav="genshin-impact"]) .secondary-top-bar .secondary-content:not(.has-crumbs):not(:has(.secondary-content-mobile)) {
+  font-family: 'Sora', sans-serif;
+  font-weight: 500;
+  color: #eef0f3;
+}
+/* /coc/ (Nov 1 2026, Adrian): the section name alone = a breadcrumb root, so the trail's grey, not white */
+html body.coc-home .secondary-top-bar .secondary-left .secondary-content:not(.has-crumbs),
+html body.coc-home .secondary-top-bar .secondary-left .secondary-content:not(.has-crumbs) * {
+  color: var(--text-muted, #949ba4);
+}
+/* Every step keeps its width except a page's own name (a player or clan,
+   set by window.setCrumbName in thz-script.js), which gives way first and
+   ends in "..." -- long names never push the bar's info button off. */
+.stb-crumbs > * {
+  flex: none;
+}
+.stb-crumbs > .stb-crumb-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stb-crumb-sep {
+  color: #6d7178;
+}
+.stb-crumb-page {
+  display: contents;
+}
+.stb-crumb-page[hidden] {
+  display: none;
+}
+.stb-crumb-short {
+  display: none;
+}
+@media (max-width: 970px) {
+  .stb-crumb-long {
+    display: none;
+  }
+  .stb-crumb-short {
+    display: inline;
+  }
+}
+
+/* Hover = underline plus a slight lift in grey (#949ba4 -> #c3c7ce) --
+   not white, so the trail stays quiet. */
+.stb-crumbs a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.stb-crumbs a[href]:hover,
+.stb-crumbs a[href]:focus-visible {
+  color: #c3c7ce;
+  text-decoration: underline;
+}
+/* Web Resources (11layout.js buildHwrCrumbs): the trail sits BESIDE the
+   title link, not inside it, so it swaps at the .secondary-left level.
+   Desktop only -- phones keep "Web Resources / <section>" from the
+   scroll-spy. */
+.secondary-left > .stb-crumbs {
+  font-size: 13px;
+}
+@media (min-width: 971px) {
+  .secondary-left.has-crumbs > .secondary-content {
+    display: none;
+  }
+}
+@media (max-width: 970px) {
+  .secondary-left > .stb-crumbs {
+    display: none;
+  }
+}
+/* Genshin + Minecraft + Valorant (Nov 2 2026) phones show the trail too ("Genshin › Events › Banners"), like CoC's
+   in-title one: it replaces the title, every step the same flat grey (current page included,
+   Adrian), and the middle steps give way first. One rule since Oct 28 2026 (was genshin.css +
+   mc-hero.css). Web Resources keeps its title + scroll-spy section on phones. */
+@media (max-width: 970px) {
+  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"]) .secondary-left.has-crumbs > .secondary-content { display: none; }
+  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"]) .secondary-left > .stb-crumbs { display: flex; font-size: 13px; font-weight: 500; line-height: 1; color: var(--text-muted, #949ba4); }
+  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"]) .secondary-left > .stb-crumbs a { color: inherit; }
+  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"]) .secondary-left > .stb-crumbs a:not([aria-current]) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* ============================================================
+   BOTTOM NAV + MORE SHEET (every page with a phone bar)
+   ============================================================
+   The ONE copy (Oct 28 2026, Adrian: "all located in 11layout.css"). CoC
+   (1coclayouts.css + /coc/'s inline copy) and Web Resources (hwr-css.css)
+   had their own; those are gone. Minecraft's mc-java.css still overrides
+   bits until its layout is redone. ":root " keeps the old
+   "[data-game-nav] " weight (0,2,0), so page files that out-ranked it still
+   do. Items: game-nav.json / hwr-categories.json (initHubNav), CoC's own
+   markup; open/close: initGameMoreSheet, thz-script.js, hwr-js.js. */
+:root:has(.bn-bar) { --bn-bar-h: 60px; } /* the sidebar drawer pads clear of the bar */
+:root .bn-bar{
+  position:fixed;
+  left:0; right:0; bottom:0;
+  height:60px;
+  display:none;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6px;
+  z-index:9999;
+  transform:translateY(0);
+  transition:transform .45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change:transform;
+}
+:root .bn-bar.bn-hidden{
+  transform:translateY(115%);
+  transition:transform .32s cubic-bezier(0.4, 0, 1, 1);
+}
+:root .bn-item{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  text-decoration:none;
+  color:#7d7f85;
+  font-family:'Sora',sans-serif;
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  transition:color .15s;
+  padding:6px 0;
+}
+:root .bn-item svg{ width:22px; height:22px; stroke:currentColor; transition:stroke .15s; }
+/* Labels: always one line, "…" when too long ("CLASH OF CLANS"). */
+:root .bn-item{ min-width:0; }
+:root .bn-item span{ max-width:100%; padding:0 3px; box-sizing:border-box; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+:root .bn-item.active,
+:root .bn-item:hover{ color:#ffffff; }
+.bn-item.active {
+  background: var(--lb-raise);
+  box-shadow: var(--lb-ring-btn);
+  color: #fff;
+}
+.bn-item {
+  margin: 6px 2px;
+  border-radius: 8px;
+}
+
+:root .bn-more-wrap{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  position:relative;
+  padding:6px 0;
+}
+:root .bn-more-spacer{ width:22px; height:22px; }
+:root .bn-more{
+  position:absolute;
+  top:-22px;
+  left:50%;
+  transform:translateX(-50%);
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+:root .bn-more:active{ transform:translateX(-50%) scale(0.92); }
+:root .bn-more svg{ width:20px; height:20px; stroke:#7d7f85; transition:transform .25s ease, stroke .2s ease; }
+:root .bn-more-wrap.open .bn-more svg{ transform:rotate(90deg); stroke:#c8cbcd; }
+.bn-more:hover,
+.bn-more-wrap.open .bn-more {
+  border: 0;
+  background: var(--lb-raise-hover);
+}
+.bn-more {
+  border: 0;
+  background: var(--lb-raise);
+  box-shadow: inset 0 0 0 2px var(--lb-edge), inset 0 3px 0 rgba(255, 255, 255, 0.12), inset 0 -5px 0 rgba(0, 0, 0, 0.32), 0 0 0 4px var(--lb-box), 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+:root .bn-more-label{
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:0;
+  text-transform:none;
+  color:#7d7f85;
+  font-family:'Sora',sans-serif;
+  transition:color .15s;
+}
+:root .bn-more-wrap.open .bn-more-label{ color:#e9e9ec; }
+
+:root .more-overlay{
+  position:fixed;
+  inset:0;
+  bottom:60px;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+  z-index:9997;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .28s ease, visibility 0s linear .28s;
+}
+:root .more-overlay.open{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transition:opacity .28s ease, visibility 0s linear 0s;
+}
+:root .more-sheet{
+  width:100%;
+  max-width:600px;
+  border-radius:20px 20px 0 0;
+  transform:translateY(100%);
+  transition:transform .32s cubic-bezier(0.32, 0.72, 0, 1);
+  max-height:80vh;
+}
+:root .more-overlay.open .more-sheet{ transform:translateY(0); }
+:root .more-sheet.dragging{ transition:none; }
+.more-sheet {
+  border: 2px solid var(--lb-edge);
+  border-bottom: 0;
+  background: var(--lb-box);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 -16px 40px -12px rgba(0, 0, 0, 0.9);
+}
+:root .more-sheet-handle{
+  width:36px; height:4px; border-radius:4px;
+  background:#3a3a3e;
+  margin:6px auto 10px;
+  position:relative;
+  touch-action:none;
+  cursor:grab;
+}
+:root .more-sheet-handle::before{
+  content:'';
+  position:absolute;
+  top:-14px; left:-30px; right:-30px; bottom:-14px;
+}
+:root .more-sheet-handle:active{ cursor:grabbing; }
+:root .more-sheet-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:8px;
+  border-bottom:1px solid #232326;
+}
+:root .more-sheet-title{
+  font-family:'Sora',sans-serif;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:#fff;
+  position:relative;
+  padding-left:12px;
+}
+:root .more-sheet-title::before{
+  content:"";
+  position:absolute;
+  left:0; top:50%;
+  transform:translateY(-50%);
+  width:4px; height:14px;
+  background:linear-gradient(180deg,#ff4655,#a3121f);
+  border-radius:2px;
+}
+:root .more-sheet-close{
+  width:30px; height:30px;
+  display:flex; align-items:center; justify-content:center;
+  color:#9a9ba1;
+  cursor:pointer;
+  transition:color .15s, border-color .15s, background .15s;
+}
+:root .more-sheet-close svg{ width:14px; height:14px; }
+:root .more-sheet-close:hover{ color:#fff; border-color:#4a4a4e; background:#232326; }
+.more-sheet-close {
+  border: 0;
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-ring-btn);
+}
+:root .more-list{ display:flex; flex-direction:column; padding-top:12px; }
+
+/* Sheet rows carry the page's line icon (an SVG, not an image), in the same
+   34px tile .th-mini gives an <img>. */
+[data-game-nav] .th-mini > svg:first-child{
+  width:34px;
+  height:34px;
+  padding:8px;
+  box-sizing:border-box;
+  border-radius:9px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  color:#c8cbcd;
+  flex-shrink:0;
+}
+
+/* Pages that aren't built yet ("soon": true in game-nav.json): shown so the
+   section's plan is visible, greyed out and not clickable. */
+[data-game-nav] .is-soon{ opacity:0.4; cursor:default; pointer-events:none; }
+
+/* Game-nav entries with "img" (11layout.js iconSvg): game icons in the
+   bottom nav and More sheet. Grey at rest, colour when active. */
+.gn-pic { object-fit: cover; border-radius: 0; flex-shrink: 0; filter: grayscale(1) brightness(0.8); opacity: 0.6; transition: filter 0.2s ease, opacity 0.2s ease; }
+.active > .gn-pic { filter: none; opacity: 1; }
+.bn-item img.gn-pic { width: 22px; height: 22px; }
+.th-mini img.gn-pic { width: 34px; height: 34px; padding: 0; object-fit: cover; border-radius: 9px; } /* game icons fill the tile (.th-mini img pads line icons) */
+/* NAV PICTURES (CoC, was coc-hub-menus.css) ----------------------------------
+   Lobby tower, this TH's Town Hall / barracks, Tools anvil -- in the top
+   bar (.hub-pic, th-layouts.js), and the bottom nav (each page's #bottomNav). Paths: coc-nav-data.json. A picture can't
+   swap outline->filled like the old SVGs, so the page you're on is told
+   by colour: the rest greyed and dimmed. */
+.coc-nav-pic {
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: grayscale(1) brightness(0.8);
+  opacity: 0.6;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+.active > .coc-nav-pic {
+  filter: none;
+  opacity: 1;
+}
+html body .secondary-top-bar .stb-hub-nav .stb-hub-link img.hub-pic,
+.bn-item img.coc-nav-pic {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---- Title icon (Oct 2026) ---------------------------------------------
+   Desktop shows the Clash of Clans logo at the left of the bar on every
+   CoC page; phones keep the page's own icon (TH, barracks, tool). Each
+   page wraps .th-icon in <picture> with a min-width:971px source. The
+   wrapper must not become its own flex box in .secondary-left. */
+.secondary-left > picture {
+  display: contents;
+}
+[data-game-nav] .gn-soon{
+  font-style:normal;
+  font-family:'Oxanium',sans-serif;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:0.6px;
+  text-transform:uppercase;
+  color:#949ba4;
+  flex-shrink:0;
+}
+
+html.no-scroll, html.no-scroll body{ overflow:hidden !important; height:100%; }
+body.search-modal-open .bn-bar{ display:none !important; }
+
+@media (max-width:970px){
+  :root .bn-bar{ display:flex; }
+  /* Bottom bar steps aside while the sidebar drawer is open (it is z-index
+     9999 against the drawer's 15). Two rules, not one list: an unsupported
+     :has() would invalidate the whole list. */
+  body.sidebar-open .bn-bar{ transform:translateY(115%); pointer-events:none; }
+  body:has(.sidebar.active) .bn-bar{ transform:translateY(115%); pointer-events:none; }
+}
+@media (min-width:971px){
+  :root .bn-bar,
+  :root .more-overlay{ display:none !important; }
+}
+
+/* =======================================================================
+   MORE SHEET -- SECTIONS + TILES (.mx), every section's phone sheet
+   (was coc-more.css until Oct 28 2026; one copy here now). Header row
+   (.mx-hdr: picture well, title, page count, close key), then labelled
+   sections (.mx-sec / .mx-head / .mx-label) of tiles (.mx-tool; CoC's
+   Town Halls = .mx-th + the Layouts / Armies switch .mx-seg). Built by
+   11layout.js buildGroups (Genshin, Minecraft), coc-more.js (CoC) and
+   hwr-js.js renderCategoryNav (Web Resources). Tiles = wells at rest, the
+   page you're on = the raised grey key (th-layouts.css's TH chips recipe).
+   ======================================================================= */
+
+/* SHEET HEADER (Oct 21 2026, CoC + Minecraft): the game's nav picture in a
+   sunken well, the title with the real page count under it, the close as a
+   grey key, and a sunken line (edge + light) under the row instead of the
+   old red bar + hairline. Markup: .more-sheet-header.mx-hdr in every page;
+   the count is filled by coc-more.js / mc-java.js renderMoreSheet. The
+   .more-sheet .mx-hdr prefix outranks 1coclayouts.css, mc-java.css and
+   /coc/'s inline copy of the old header. */
+.more-sheet .mx-hdr {
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 0 0 6px;
+  padding: 2px 0 14px;
+  border-bottom: 0;
+  box-shadow:
+    0 1px 0 var(--lb-edge),
+    0 2px 0 rgba(255, 255, 255, 0.04);
+}
+.mx-hdr-ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+}
+.mx-hdr-ico img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.mx-hdr-text {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.more-sheet .mx-hdr .more-sheet-title {
+  padding-left: 0;
+  overflow: hidden;
+  font: 800 14px/1 'Sora', sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #fff;
+}
+.more-sheet .mx-hdr .more-sheet-title::before {
+  display: none;
+}
+.mx-hdr-count {
+  font: 600 11px/1 'Sora', sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #8b9099;
+}
+.mx-hdr-count:empty {
+  display: none;
+}
+.more-sheet .mx-hdr .more-sheet-close {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #c9ccd2;
+}
+.more-sheet .mx-hdr .more-sheet-close:hover {
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+
+.more-list.mx {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 6px 2px 4px;
+}
+
+.mx-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.mx-label {
+  margin: 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8b9099;
+}
+/* A group's icon before its label (game-nav.json "groups", 11layout.js). */
+.mx-label--ico {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mx-label--ico svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* Segmented switch: a recessed track; the selected side is a raised key
+   (the Copy Layout key face), the other is plain text. */
+.mx-seg {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #0e0e10;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.mx-tab {
+  min-width: 78px;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #8b9099;
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+.mx-tab[aria-selected='true'] {
+  background: linear-gradient(180deg, #2a2c32, #1d1e23);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.45);
+  color: #fff;
+}
+.mx-tab:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 1px;
+}
+
+/* Tiles = the Town Hall chips under the hero (.second-layer buttons,
+   th-layouts.css "TABS + CARD ACTIONS"), same recipe (Oct 2026): at rest a
+   well sunk into the sheet (black edge, --card-well from coc-hub-menus.css),
+   a step lighter on hover; the page you're on is the raised grey key
+   (--lb-raise + --lb-btn), a step lighter again on hover. Change one,
+   change both. The row gap leaves room for the active key's ledge. */
+.mx-grid,
+.mx-tools {
+  display: grid;
+  gap: 10px 8px;
+}
+.mx-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.mx-tools {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mx-grid[hidden] {
+  display: none;
+}
+.mx-th,
+.mx-tool {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 42px;
+  padding: 0 10px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+  color: #8b9099;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.1s ease;
+}
+.mx-th {
+  justify-content: center;
+}
+.mx-th:hover,
+.mx-tool:hover {
+  background: #17181d;
+  color: #c9ccd2;
+}
+.mx-th.active,
+.mx-tool.active {
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #fff;
+}
+.mx-th.active:hover,
+.mx-tool.active:hover {
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+/* Not built yet (Minecraft's Story Mode / Dungeons): a dead, dimmed well. */
+.mx-tool.is-soon {
+  opacity: 0.4;
+  cursor: default;
+}
+.mx-tool.is-soon:hover {
+  background: var(--lb-well);
+  color: #8b9099;
+}
+.mx-th:focus-visible,
+.mx-tool:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+}
+.mx-th img,
+.mx-tool-ico img {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+/* SVG page icons (CODM's game-nav.json entries are markup, not pictures) */
+.mx-tool-ico svg {
+  width: 22px;
+  height: 22px;
+  margin: 2px;
+  flex-shrink: 0;
+}
+.mx-th span {
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.mx-th.active span {
+  font-weight: 800;
+}
+/* Tools: icon + name, left-aligned (names are longer than "TH18"). */
+.mx-tool-ico {
+  display: contents;
+}
+.mx-tool-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+.mx-tool.active .mx-tool-name {
+  font-weight: 800;
+}
+/* HOT (coc-nav-data.json "hot", Oct 26 2026): a tiny red tag straddling the
+   tile's top edge, so it costs the name no width on 2-a-row phones. */
+.mx-tool {
+  position: relative;
+}
+.mx-hot {
+  position: absolute;
+  top: -7px;
+  right: 6px;
+  padding: 2px 4px 1px;
+  border: 1px solid var(--lb-red-edge, #5c1515);
+  border-radius: 3px;
+  background: var(--lb-red, #c73a3a);
+  font: 800 8px/1 'Sora', sans-serif;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #fff;
+  pointer-events: none;
+}
+
+/* Very narrow phones: 3 TH tiles across. */
+@media (max-width: 340px) {
+  .mx-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ACTIVE SECTION LABEL (Oct 28 2026, Adrian). A group's own page (Genshin's Events hub,
+   CoC's Tools, Web Resources' lobby...) has no tile: on that page its label lights up
+   instead. It's a title, not a card, so no box: the text goes white, its picture comes
+   out of grey, and a red hairline runs from it to the sheet's edge, fading out. Built
+   with aria-current="page" by the same three scripts. Pictures (.mx-label-pic) rest
+   greyed like the bar's nav pictures; the SVG icons (Genshin) follow the text colour. */
+.mx-label-pic {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0.9);
+  opacity: 0.7;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+.mx-label.active {
+  flex: 1;
+  min-width: 0;
+  color: #fff;
+}
+.mx-label.active .mx-label-pic {
+  filter: none;
+  opacity: 1;
+}
+.mx-label.active::after {
+  content: '';
+  flex: 1;
+  min-width: 24px;
+  height: 1px;
+  margin-left: 4px;
+  background: linear-gradient(90deg, var(--lb-red, #c73a3a), rgba(194, 59, 59, 0.25) 45%, transparent);
+}
+
+/* =====================================================================
+   ONE DESKTOP BAR (Oct 2026, tried on /coc/ first, then site-wide)
+   Desktop has no primary top bar: its only content was a centered logo
+   repeating the sidebar's "Parchrome" row. The secondary bar sits at the
+   top edge and is the page's only bar:
+     page title ........ menus | search | page buttons (i) etc.
+   The section chip strips (Town Halls, categories, Minecraft sections) are
+   gone from the bar; their pages are in the menus' hover lists instead.
+
+   Offsets: every page clears the bars with var(--topbar-height) + 48px
+   (the old secondary bar). The new bar is 64px at y=0, so the variable
+   becomes 16px (64 - 48) and every page's content lands under it with its
+   own gap unchanged. The sidebar is pinned to y=0 separately.
+   Phones keep their top bar and are untouched (all rules are desktop-only
+   except the two display defaults right below).
+   ===================================================================== */
+html body .stb-right { display: contents; }        /* /coc/ wraps menus + help; a no-op wrapper */
+html body .stb-search-wrap { display: none; }      /* desktop-only search button (11layout.js adds it) */
+
+/* PAGE COLUMN: the desktop side inset every page lines up on (CoC, CODM,
+   Minecraft, articles' .ah). Read as var(--coc-side) by page CSS and by the
+   bar below. vw on purpose: the bar is position:fixed, so its % would
+   resolve against the viewport anyway -- vw keeps both sides identical. A
+   section whose content sits on a different inset sets --bar-side (Web
+   Resources, CODM attachments/loadouts). Pages that inset by a % of the
+   content column use --col-w: the column's width rebuilt from the viewport
+   (the fixed bar can't see the column itself). Phones leave both unset and
+   keep their own 5% / 10px. */
+@media (min-width: 971px) {
+  :root {
+    --coc-side: clamp(24px, 8.5vw, 168px);
+    --col-w: calc(100vw - max(245px, 16vw) - var(--scrollbar-w, 0px));
+  }
+}
+@media (min-width: 971px) and (max-width: 1500px) {
+  :root { --coc-side: clamp(24px, 6.5vw, 96px); }
+}
+
+@media (min-width: 971px) {
+  :root { --topbar-height: 16px; }
+  html body .top-bar { display: none; }
+  html body .main { margin-top: 0; }
+  html body .main > .sidebar { margin-top: 0; height: 100vh; }
+
+  html body .secondary-top-bar,
+  html body .secondary-top-bar.stb-raised {
+    top: 0; height: 64px; transform: none;
+    display: flex; align-items: center; justify-content: flex-start; gap: 12px;
+    box-sizing: border-box;
+    /* Same inset as the page column (PAGE COLUMN above), so the bar's
+       title and last button sit on the content's left and right edges. */
+    padding: 0 var(--bar-side, var(--coc-side));
+
+    background: var(--lb-box);
+    border-bottom: 2px solid var(--lb-edge);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.05), 0 8px 18px -10px rgba(0, 0, 0, 0.8);
+  }
+  html body .secondary-top-bar .stb-dsn-wrap,
+  html body .secondary-top-bar .stb-divider,
+  html body .secondary-top-bar .stb-divider-end,
+  html body .secondary-top-bar .stb-help-divider { display: none !important; }
+
+  /* left: the page title */
+  /* Pinned to the left edge (margin-right:auto pushes the rest right) and
+     never wider than its half of the bar beside the centred menus: --hub-w
+     is the menus' width, set by 11layout.js fitBar. */
+  html body .secondary-top-bar .secondary-left {
+    order: 0; flex: 0 1 auto; min-width: 0; gap: 10px; margin-right: auto;
+    max-width: calc((100% - var(--hub-w, 0px)) / 2 - 12px);
+  }
+  html body .secondary-top-bar .th-icon { margin-left: 0; width: 24px; height: 24px; border-radius: 4px; box-shadow: 0 0 0 2px var(--lb-edge); }
+  /* .stb-crumbs named too: game sections + Web Resources put their trail
+     beside .secondary-content, not in it, and it came out Oxanium 13px. */
+  html body .secondary-top-bar .secondary-content,
+  html body .secondary-top-bar .secondary-content *,
+  html body .secondary-top-bar .stb-crumbs,
+  html body .secondary-top-bar .stb-crumbs * {
+    font-family: 'Sora', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: #eef0f3;
+  }
+  /* Breadcrumbs: Sora runs ~8% wider than the Oxanium they had, so 13px keeps the old 14px width. */
+  html body .secondary-top-bar .stb-crumbs,
+  html body .secondary-top-bar .stb-crumbs * { font-size: 13px; letter-spacing: 0; }
+  /* ...but a breadcrumb stays flat grey, current page included
+     (BREADCRUMB above); the white "*" above would otherwise win. */
+  html body .secondary-top-bar .stb-crumbs * { color: var(--text-muted, #949ba4); }
+  html body .secondary-top-bar .stb-crumbs .stb-crumb-sep { color: #6d7178; }
+  html body .secondary-top-bar .stb-crumbs a[href]:hover,
+  html body .secondary-top-bar .stb-crumbs a[href]:hover * { color: #c3c7ce; }
+
+  /* centre: the menus sit in the exact middle of the bar, out of the row
+     (left/right 0 + auto margins; not a transform, which would break the
+     position:fixed hover menus inside). They never shrink or scroll. */
+  html body .secondary-top-bar .stb-hub-nav {
+    position: absolute; top: 0; bottom: 0; left: 0; right: 0;
+    width: max-content; margin-inline: auto;
+  }
+  /* right edge: search, then the page's own buttons. The search narrows
+     (to the width that still shows "Search Parchrome") to fit its half --
+     --act-w is the buttons beside it, set by fitBar -- then TIGHT below */
+  html body .stb-search-wrap {
+    order: 2; display: flex; flex: 0 1 232px; min-width: 210px; /* was 280px (Adrian, Oct 24 2026: too wide) */
+    max-width: calc((100% - var(--hub-w, 0px)) / 2 - 12px - var(--act-w, 0px));
+  }
+  html body .secondary-top-bar > .stb-mobile-actions,
+  html body .secondary-top-bar > .help-container { order: 3; flex: none; }
+
+  /* Left half: when the breadcrumb is wider than its half, the earlier
+     steps shrink to a few letters + "..." while the page you're on stays
+     whole: "Mine... > Tool... > Mob Summon". A plain title never shrinks.
+     (Each step's floor is set inline by fitBar: 48px or its own width.) */
+  html body .secondary-top-bar .secondary-left > .secondary-content.has-crumbs { flex: 0 1 auto; min-width: 0; }
+  /* a plain title ends in "..." rather than run under the menus (fitBar
+     treats a cut title as overflow, so this is the last resort) */
+  html body .secondary-top-bar .secondary-left > .secondary-content:not(.has-crumbs) {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  html body .secondary-top-bar .stb-crumbs a:not([aria-current]) {
+    flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* Right half, TIGHT: fitBar adds .stb-tight when the search + buttons
+     don't fit beside the menus -- the search becomes its icon (same
+     panel, "/" still works). */
+  html body .secondary-top-bar.stb-tight .stb-search-wrap { flex: 0 0 40px; min-width: 40px; max-width: none; }
+  html body .secondary-top-bar.stb-tight .stb-search { justify-content: center; padding: 0; }
+  html body .secondary-top-bar.stb-tight .stb-search span,
+  html body .secondary-top-bar.stb-tight .stb-search kbd { display: none; }
+  /* FLOW: centring doesn't fit even with the search collapsed -- the menus
+     drop back into the row (title | menus | search), so the title and the
+     right side are no longer capped at half the bar each. */
+  html body .secondary-top-bar.stb-flow .stb-hub-nav { position: static; order: 1; width: auto; margin-inline: 0; flex: none; }
+  html body .secondary-top-bar.stb-flow .secondary-left,
+  html body .secondary-top-bar.stb-flow .stb-search-wrap { max-width: none; }
+  /* Still too wide (.stb-icons): menu links other than the current one
+     show only their icon. font-size 0 hides the label (Minecraft's is a
+     bare text node, no span) but keeps it as the link's accessible name;
+     fitBar copies it into a title tooltip. */
+  html body .secondary-top-bar.stb-icons .stb-hub-nav .stb-hub-link:not(.active) { font-size: 0; gap: 0; padding: 0 10px; }
+  html body .secondary-top-bar.stb-icons .stb-hub-nav .stb-hub-link:not(.active) .hub-chev { display: none; }
+  /* ...and only then may the page you're on end in "..." too, rather than
+     be cut mid-letter (narrowest desktops, widest-margin pages) */
+  html body .secondary-top-bar.stb-icons .stb-crumbs [aria-current] {
+    flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* ---- Menus: grey outline icon + sentence-case label; faint wash on
+     hover; the page you're on in white with its icon filled (pages that
+     ship an outline/fill pair: .hub-ico / .hub-ico-fill). Icons 20px,
+     TikTok-weight 2.25 round strokes. */
+  html body .secondary-top-bar .stb-hub-nav .dsn-categories-scroll { gap: 4px; }
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link {
+    position: relative; height: 40px; padding: 0 12px; gap: 8px; border: 0;
+    background: transparent; box-shadow: none;
+    font: 500 13.5px/1 'Sora', sans-serif; letter-spacing: -0.005em; text-transform: none;
+
+    border-radius: var(--lb-r);
+    color: #a9adb5;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+  }
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link span { font-family: inherit; }
+  /* Flat (Adrian, Oct 2026: no raised key, no red, no underline): hover is
+     a faint wash, and the page you're on is just white and a step bolder,
+     its picture in colour. */
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link:hover,
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link.is-open { background: rgba(255, 255, 255, 0.05); box-shadow: none; color: #fff; }
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link.active { background: transparent; box-shadow: none; color: #fff; font-weight: 600; }
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link.active:hover,
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link.active.is-open { background: rgba(255, 255, 255, 0.05); }
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link svg {
+    width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round;
+  }
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link img { width: 20px; height: 20px; }
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link .hub-ico-fill { display: none; }
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link.active .hub-ico:not(:only-of-type) { display: none; }
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link.active .hub-ico-fill { display: block; }
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link .hub-chev { width: 10px; height: 10px; margin-left: -3px; stroke-width: 2.6; opacity: .5; }
+  html body .secondary-top-bar .stb-hub-nav .stb-hub-link:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.55); outline-offset: 2px; }
+  .secondary-top-bar .stb-hub-nav .stb-hub-link:active {
+    transform: translateY(1px);
+  }
+
+  /* ---- Search: opens the same panel as "/" */
+  html body .stb-search {
+    display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; padding: 0 8px 0 14px;
+
+cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease;
+    border: 0;
+    border-radius: var(--lb-r);
+    background: var(--lb-well);
+    box-shadow: var(--lb-ring-well);
+    color: #9ea2aa;
+  }
+  html body .stb-search:hover { border: 0; background: #0d0e11; box-shadow: inset 0 0 0 2px #000, inset 0 4px 0 rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08); color: #d4d6da; }
+  html body .stb-search:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+  html body.search-modal-open .stb-search { color: #d4d6da; }
+  html body .stb-search svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; }
+  html body .stb-search span { flex: 1; min-width: 0; text-align: left; font: 400 13.5px/1 'Sora', sans-serif; color: inherit; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .stb-search kbd {
+    flex: none; min-width: 20px; padding: 4px 6px;
+    font: 600 11px/1 'Sora', sans-serif;text-align: center;
+    border: 0;
+    border-radius: 4px;
+    background: var(--lb-raise);
+    box-shadow: inset 0 0 0 1px var(--lb-edge), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+    color: #c9ccd2;
+  }
+
+  /* ---- Page buttons on the right (CoC (i), Web Resources info/settings):
+     plain icon buttons in the menus' weight */
+  html body .secondary-top-bar .stb-mobile-actions { gap: 4px; }
+  html body .secondary-top-bar .stb-icon-btn {
+    width: 40px; height: 40px; border: 0;
+    border-radius: var(--lb-r);
+    background: var(--lb-raise);
+    box-shadow: var(--lb-ring-btn);
+    color: #d7dae0;
+    transition: filter 0.15s ease, transform 0.1s ease, color 0.15s ease;
+  }
+  html body .secondary-top-bar .stb-icon-btn:hover,
+  html body .secondary-top-bar .stb-icon-btn[aria-expanded="true"],
+  html body .secondary-top-bar .stb-icon-btn.is-active {
+    filter: brightness(1.045);
+    color: #fff;
+  }
+  html body .secondary-top-bar .stb-icon-btn:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+  html body .secondary-top-bar .stb-icon-btn svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2.25; }
+  .secondary-top-bar .stb-icon-btn:active {
+    transform: translateY(1px);
+  }
+
+  @media (max-width: 1199px) {
+    html body .secondary-top-bar { gap: 8px; }
+  }
+}
+/* Phones: the page buttons (CoC (i), Web Resources info/settings) are a
+   bare icon, no box -- a dim glyph like the top bar's search, one step
+   quieter. 36px tap area; a soft tint only while pressed or open. Overrides
+   the boxed copies in coc-help.css and hwr-css.css. */
+@media (max-width: 970px) {
+  html body .secondary-top-bar .stb-icon-btn {
+    width: 36px; height: 36px; margin-right: -6px;
+    border: 0; border-radius: 50%;
+    background: transparent; box-shadow: none;
+    color: #7d828b;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  /* fill: none -- /coc/ swaps in an (i) with no fill attribute, which
+     otherwise paints the circle solid. The dot is a filled circle in the
+     other copies, so it keeps its own fill. */
+  html body .secondary-top-bar .stb-icon-btn svg {
+    width: 19px; height: 19px; fill: none;
+    stroke: currentColor; stroke-width: 1.9; stroke-linecap: round;
+  }
+  html body .secondary-top-bar .stb-icon-btn svg [fill="currentColor"] { fill: currentColor; }
+  html body .secondary-top-bar .stb-icon-btn:active,
+  html body .secondary-top-bar .stb-icon-btn.is-active,
+  html body .secondary-top-bar .stb-icon-btn[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.07);
+    border: 0;
+    color: #e4e6ea;
+  }
+  html body .secondary-top-bar .stb-icon-btn[aria-expanded="true"] svg,
+  html body .secondary-top-bar .stb-icon-btn.is-active svg { stroke: currentColor; }
+}
+/* The bar 11layout.js builds for pages that have none (the site home):
+   desktop only, and the page's content starts below it (64px). */
+@media (max-width: 970px) { .stb-generated { display: none !important; } }
+@media (min-width: 971px) { body:has(.stb-generated) .coc-main { padding-top: 64px; } }
+
+/* =======================================================================
+   HUB MENUS -- the lists that open under the top bar's menu links
+   (window.stbHubMenus in 11layout.js; data from coc-hub-menus.js on CoC
+   pages, from buildHubNav for Web Resources, mc-java.js for Minecraft).
+   Desktop with a mouse only. One near-black card per menu, one row per
+   item: icon tile, name (+ description), detail or an arrow on the right.
+   ======================================================================= */
+/* The chevron after Layouts / Armies / Tools says "this opens". Flips
+   while its menu is open. Hidden on phones (no menus there). */
+.stb-hub-link .hub-chev {
+  width: 11px;
+  height: 11px;
+  margin-left: -2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.15s ease;
+}
+.stb-hub-link.is-open .hub-chev {
+  transform: rotate(180deg);
+  opacity: 0.9;
+}
+@media (max-width: 970px), (hover: none) {
+  .stb-hub-link .hub-chev {
+    display: none;
+  }
+}
+
+.stb-dd {
+  position: fixed;
+  z-index: 1200;
+  width: 272px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.16s ease,
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  scrollbar-width: thin;
+  padding: 8px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 8px;
+  background: var(--lb-box);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 20px 40px -12px rgba(0, 0, 0, 0.9), 0 4px 12px rgba(0, 0, 0, 0.4);
+  scrollbar-color: #34363f transparent;
+}
+.stb-dd[hidden] {
+  display: none;
+}
+.stb-dd.is-open {
+  opacity: 1;
+  transform: none;
+}
+.stb-dd--guides {
+  width: 300px;
+}
+/* A game-nav.json group with "cols": 3 (Minecraft Tools, 19 tools): three across, read left
+   to right, 7 rows instead of 19. place() in 11layout.js keeps it on screen. */
+.stb-dd--3col {
+  width: min(840px, calc(100vw - 24px));
+}
+.stb-dd--3col .stb-dd-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* A game-nav.json group with "cols": 2 (Genshin's Database, 12 pages): two across, half as tall. */
+.stb-dd--2col {
+  width: min(544px, calc(100vw - 24px));
+}
+.stb-dd--2col .stb-dd-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stb-dd-list {
+  display: grid;
+  gap: 4px;
+}
+
+.stb-dd-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 5px 10px 5px 5px;
+  line-height: 1.25;
+  text-decoration: none;
+  transition:
+    background-color 0.12s ease,
+    color 0.12s ease;
+  border-radius: var(--lb-r);
+  color: #c9ccd2;
+}
+.stb-dd-row:hover,
+.stb-dd-row:focus-visible {
+  outline: none;
+  background: var(--lb-raise);
+  box-shadow: var(--lb-ring-btn);
+  color: #fff;
+}
+.stb-dd-row:focus-visible {
+  outline: 2px solid var(--lb-red-text);
+  outline-offset: 1px;
+}
+/* The page you're on: white text on a soft highlight (same language as
+   the bar's active link, no keycap). */
+.stb-dd-row.is-on {
+  background: var(--lb-raise);
+  box-shadow: var(--lb-ring-btn);
+  color: #fff;
+}
+.stb-dd-row.is-on:hover {
+  background: var(--lb-raise-hover);
+}
+
+.stb-dd-ico {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--lb-well);
+  box-shadow: inset 0 0 0 1px var(--lb-edge), inset 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+.stb-dd-ico img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.stb-dd-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.stb-dd-name {
+  overflow: hidden;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stb-dd-sub {
+  overflow: hidden;
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  color: #8b9099;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.stb-dd-meta {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  color: #8b9099;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.stb-dd-row.is-on .stb-dd-meta,
+.stb-dd-row.is-on .stb-dd-sub {
+  color: #a7abb3;
+}
+/* Coming soon (Player Tracker): the red tag from the Clash home cards. */
+.stb-dd-tag {
+  padding: 3px 7px;
+  background: #c23b3b;
+  font-family: 'Sora', sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px var(--lb-red-edge), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+/* HOT (CoC tools, coc-nav-data.json "hot"): the same tag, compressed. */
+.stb-dd-tag--hot {
+  padding: 2px 5px;
+  font-size: 8px;
+  letter-spacing: 0.8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stb-dd,
+  .stb-hub-link .hub-chev {
+    transition: none;
+  }
+  .stb-dd {
+    transform: none;
+  }
+}
+
+
+/* Second level (Web Resources: a category's sections), beside the list. */
+.stb-dd--side {
+  width: 288px;
+  z-index: 1201;
+}
+.stb-dd-row.has-kids.is-hot {
+  background: var(--lb-raise);
+  box-shadow: var(--lb-ring-btn);
+  color: #fff;
+}
+.stb-dd-go {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.5;
+}
+.stb-dd-row.is-hot .stb-dd-go { opacity: 0.9; }
+/* line-icon rows (section icons drawn as SVG, not pictures) */
+.stb-dd-ico.is-svg svg {
+  width: 18px;
+  height: 18px;
+  color: #a4a7ae;
+}
+.stb-dd-row:hover .stb-dd-ico.is-svg svg,
+.stb-dd-row.is-hot .stb-dd-ico.is-svg svg { color: #eceef1; }
+.stb-dd-row.no-ico {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-left: 12px;
+}
+
+/* ============================================================
+   ARTICLE STRIP (Oct 21 2026) -- every page's articles section looks the
+   same: home "Latest Articles", /coc/ + every TH army/layouts page, and
+   /minecraft/java/. Markup (copy from any of those pages):
+     <div class="lob-head lob-head--row"> title + <a class="art-all">All articles</a>
+     <div class="art-track" data-game="coc" data-live data-variant="slide" data-order="random">
+     <div class="art-pager"> .art-progress + .art-nav arrows
+   article-cards.js fills the track from /articles.json (data-game = that
+   game only; data-order "random" on game pages, "json" on home) and drives
+   the arrows + progress line. Base card pieces the slides reuse
+   (.art-row-media, .art-chips, .art-cat, .asp-wm) are in article-cards.css.
+   ============================================================ */
+
+/* "All articles" -- and every Minecraft "View all" / "All ... on Modrinth"
+   section link (Oct 21 2026): one recipe. Desktop: the raised grey key
+   (Minecraft's old .mch-more box). Phones: quiet grey text + arrow,
+   underlined -- the strip is the focus, this is a way out. */
+.art-all {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 2px;
+  font: 500 12px/1 'Sora', sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #8a8c93;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+.art-all:focus-visible {
+  outline: 2px solid var(--lb-red-text);
+  outline-offset: 2px;
+}
+@media (min-width: 971px) {
+  .art-all {
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px 2px;
+    border: 2px solid var(--lb-edge);
+    border-radius: var(--lb-r);
+    background: var(--lb-raise);
+    box-shadow: var(--lb-btn);
+    font: 600 13px/1 'Sora', sans-serif;
+    color: #e6e8ec;
+    text-decoration: none;
+  }
+  .art-all:hover {
+    background: var(--lb-raise-hover);
+  }
+  .art-all:active {
+    transform: translateY(1px);
+    box-shadow: var(--lb-btn-down);
+  }
+}
+.art-all svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.15s ease;
+}
+.art-all:hover { color: #fff; }
+.art-all:hover svg { transform: translateX(3px); }
+@media (max-width: 970px) {
+  .art-all:hover svg { color: #e86a6a; }
+}
+
+/* Slides: the rounded picture is the card (tags on it), then a one-line
+   title and "Oct 2026 · Clash of Clans". 3 across on desktop, 84% wide on
+   phones so the next one peeks in. Fonts are set on every text element:
+   /coc/'s `* { oxanium }` reset beats inheritance. */
+.art-track[data-variant='slide'] {
+  --art-gap: 28px;
+}
+.art-slide {
+  flex: 0 0 calc((100% - 2 * var(--art-gap)) / 3);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.art-slide .art-row-media { margin-bottom: 12px; }
+a.art-slide:hover .art-row-media {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 36px -18px rgba(0, 0, 0, 0.95);
+}
+a.art-slide:hover .art-row-media img { transform: scale(1.04); }
+a.art-slide:hover .art-title {
+  text-decoration: underline;
+  text-decoration-color: rgba(224, 96, 95, 0.7);
+  text-underline-offset: 4px;
+}
+a.art-slide:focus-visible {
+  outline: 2px solid #c23b3b;
+  outline-offset: 6px;
+  border-radius: 0;
+}
+/* Title on one line (ellipsis), then "Oct 2026 · Clash of Clans" in grey. */
+.art-slide .art-title {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 600 15px/1.4 'Sora', sans-serif;
+  letter-spacing: -0.01em;
+  color: #eceef1;
+}
+.art-slide-foot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 6px 0 0;
+  font: 500 12px/1.3 'Sora', sans-serif;
+  color: #8b9097;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.art-slide-foot time,
+.art-slide-foot span { font: inherit; }
+.art-slide-foot span { color: #5b5f66; }
+
+/* Progress line + arrows under the strip. */
+.art-pager {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 24px var(--art-side, 5%) 0;
+}
+.art-progress {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.art-progress span {
+  position: absolute;
+  inset: 0;
+  background: #f2f3f5;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.art-pager .art-nav {
+  display: flex;
+  gap: 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.art-pager .art-nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  color: #e0605f;
+}
+.art-pager .art-nav button + button { border-left: 0; }
+.art-pager .art-nav svg { width: 24px; height: 24px; }
+.art-pager .art-nav button:hover:not(:disabled) { background: rgba(194, 59, 59, 0.16); color: #ff7a78; }
+.art-pager .art-nav button:focus-visible { outline: 2px solid #c23b3b; outline-offset: 2px; }
+.art-pager .art-nav button:disabled { color: rgba(255, 255, 255, 0.2); background: none; }
+
+/* The strip card's tags on the slide picture (Adrian, Oct 21 2026): the
+   Parcore chip (.asp-wm) replaces the CSS watermark, category top right. */
+.art-slide .art-row-media::before,
+.art-slide .art-row-media::after { display: none; }
+.art-slide .asp-wm {
+  top: 10px;
+  left: 10px;
+  gap: 6px;
+  padding: 2px 10px 2px 2px;
+  font-size: 11.5px;
+}
+.art-slide .asp-wm img {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 970px) {
+  /* One slide plus a sliver of the next (84%: a step up from the 78% strip
+     card, Adrian, Oct 21 2026). */
+  .art-track[data-variant='slide'] { --art-gap: 12px; }
+  .art-slide { flex-basis: 84%; }
+  .art-slide .art-row-media { margin-bottom: 10px; }
+  .art-slide .art-title { font-size: 14.5px; }
+  .art-pager { gap: 16px; margin-top: 18px; }
+  /* article-cards.css hides .art-nav on phones (strips swipe); the pager keeps its arrows. */
+  .art-pager .art-nav { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-progress span { transition: none; }
+}
+
+/* ============================================================
+   QUIET SUBTITLE (Oct 21 2026) -- the one look for the line under a section
+   title, and for tool-card blurbs: small Sora in a dim grey, so the title
+   carries the section. Used by /coc/ (Town Halls, tracker, equipment, top 10,
+   FAQ), every Minecraft page (.mch-sec-sub) and the tool cards (.tc-desc,
+   coc-cards.css). Restyle here, once; to opt a new subtitle in, add its
+   selector to both lists. `html body` beats the section files' own sizes.
+   ============================================================ */
+html body.coc-home .lob-sub,
+html body.coc-home .lob-sub span,
+html body.coc-home .lb-text,
+html body.coc-home .cl-feature-text,
+html body .mch-sec-sub,
+html body .tc-desc {
+  font: 400 12px/1.5 'Sora', sans-serif;
+  letter-spacing: 0.1px;
+  color: #6f737b;
+}
+html body.coc-home .lob-sub strong {
+  font-weight: 500;
+  color: #8e939b;
+}
+@media (max-width: 970px) {
+  html body.coc-home .lob-sub,
+  html body.coc-home .lob-sub span,
+  html body.coc-home .lb-text,
+  html body.coc-home .cl-feature-text,
+  html body .mch-sec-sub,
+  html body .tc-desc {
+    font-size: 11px;
+  }
+}
+
+/* ============================================================
+   SUNKEN SEARCH BAR (Oct 22 2026): the home hero's search bar, shared.
+   A well (.lb-search) holding the input (.lb-search-input) and a red key
+   (.lb-search-btn). In-page filters wrap it all in a <label for=…>, so the
+   key is a plain <span> and a click anywhere focuses the input -- no JS.
+   Pages only add layout (width, margins) on top, never the look.
+   ============================================================ */
+.lb-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 20px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+  cursor: text;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+}
+.lb-search:focus-within { border-color: #000; }
+.lb-search-input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  caret-color: var(--lb-red);
+  font: 600 15.5px 'Sora', sans-serif;
+  letter-spacing: 0.1px;
+  text-overflow: ellipsis;
+}
+.lb-search-input::placeholder { color: rgba(255, 255, 255, 0.5); }
+.lb-search-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--lb-red-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-red);
+  box-shadow: var(--lb-btn-red);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.lb-search-btn:hover { background: var(--lb-red-hover); }
+.lb-search-btn:active { transform: scale(0.94); }
+.lb-search-btn svg { width: 17px; height: 17px; }
+@media (max-width: 970px) {
+  .lb-search { padding: 5px 5px 5px 16px; }
+  .lb-search-input { font-size: 14.5px; }
+  .lb-search-btn { width: 36px; height: 36px; }
+}
+
+/* ============================================================
+   FEEDBACK BOX (Oct 24 2026; was the home page's own form)
+   Any page: put <div data-feedback></div> where it goes and 11layout.js
+   ("FEEDBACK BOX") builds the form inside it and sends it to Firestore
+   "feedback" (with the page's path). Firebase only loads once someone
+   touches the form. The page keeps its own title above it.
+   Box = raised box; type switch = a well with the picked type as the grey
+   key; stars red; fields = wells; Send = the red key.
+   ============================================================ */
+.fb .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.fb { display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.fb-seg { display: flex; gap: 4px; margin: 0; padding: 4px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-well); box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35); }
+.fb-seg label { flex: 1; position: relative; }
+.fb-seg input, .fb-stars input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+.fb-seg span { display: block; padding: 10px 6px; border: 2px solid transparent; border-radius: 5px; text-align: center; white-space: nowrap; font: 600 13px/1.2 'Sora', sans-serif; color: #8b9099; transition: background-color 0.2s ease, color 0.2s ease; }
+.fb-seg label:hover input:not(:checked) + span { color: #fff; }
+.fb-seg input:checked + span { border-color: var(--lb-edge); background: var(--lb-raise); color: #fff; box-shadow: var(--lb-btn); }
+.fb-seg input:focus-visible + span, .fb-stars input:focus-visible + svg { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.fb-stars { display: flex; gap: 4px; align-self: flex-start; margin: 0; padding: 6px 8px; border: 0; border-radius: var(--lb-r); background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.fb-stars[hidden] { display: none; }
+.fb-stars label { position: relative; width: 36px; height: 36px; display: grid; place-items: center; }
+.fb-stars svg { width: 28px; height: 28px; fill: #33343a; transition: fill 0.15s ease, transform 0.2s var(--lb-ease); }
+.fb-stars label.is-on svg { fill: var(--lb-red); }
+.fb-stars label:hover svg { transform: scale(1.1); }
+.fb-field {
+  width: 100%; box-sizing: border-box; padding: 12px 14px;
+  border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-well);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: #fff; caret-color: var(--lb-red); font: 400 14px/1.5 'Sora', sans-serif;
+}
+.fb-field::placeholder { color: #8a8c93; }
+.fb-field:focus { outline: none; border-color: #000; box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35), 0 0 0 2px var(--lb-red-text); }
+textarea.fb-field { min-height: 116px; resize: vertical; }
+.fb-row { display: flex; gap: 10px; }
+.fb-row .fb-field { flex: 1; min-width: 0; }
+.fb-send, .fb-ok {
+  display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; cursor: pointer;
+  border: 2px solid var(--lb-red-edge); border-radius: var(--lb-r); background: var(--lb-red); box-shadow: var(--lb-btn-red);
+  font: 600 14px/1 'Sora', sans-serif; color: #fff; white-space: nowrap;
+}
+.fb-send:hover, .fb-ok:hover { background: var(--lb-red-hover); }
+.fb-send[disabled] { opacity: 0.6; cursor: progress; }
+/* The send result: a native <dialog>, built on first use. */
+.fb-modal { margin: auto; width: min(360px, 88vw); padding: 26px 22px 20px; text-align: center; color: #fff; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-box); box-shadow: var(--lb-shadow), 0 30px 60px -20px rgba(0, 0, 0, 0.9); }
+.fb-modal::backdrop { background: rgba(0, 0, 0, 0.62); }
+.fb-modal-icon { width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: rgba(224, 48, 47, 0.15); color: var(--lb-red-text); }
+.fb-modal-icon.is-success { background: rgba(52, 168, 96, 0.16); color: #57d68d; }
+.fb-modal-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fb-modal p { margin: 0; font: 400 14.5px/1.55 'Sora', sans-serif; color: #d7d8db; }
+.fb-modal form { margin-top: 18px; }
+.fb-ok { width: 100%; }
+@media (max-width: 970px) {
+  .fb { padding: 14px; }
+  .fb-seg { gap: 2px; padding: 3px; }
+  .fb-seg span { padding: 9px 2px; font-size: clamp(11px, 3.2vw, 13px); }
+  .fb-row { flex-direction: column; }
+  .fb-send { width: 100%; }
+}
+
+/* PHONE BAR = SORA (Oct 31 2026, Adrian): on phones every word in the secondary top bar (title, breadcrumbs,
+   page count, section chips) is Sora, on every section; the Oxanium rules above stay for desktop. The "i" help
+   panel hanging from it keeps its own fonts. */
+@media (max-width: 970px) {
+  html body .secondary-top-bar,
+  html body .secondary-top-bar *:not(.stb-info-dropdown, .stb-info-dropdown *) {
+    font-family: 'Sora', sans-serif !important; /* the breadcrumb / :has() rules above are more specific */
+  }
+}
+
+/* MORE SHEET + PHONE BAR = SORA (Oct 31 2026, Adrian): every word in the More sheet and the bottom bar is Sora, on
+   every section (pages' own `* { font-family }` resets used to put Oxanium on the unstyled spans). */
+html body :is(.more-sheet, .bn-bar),
+html body :is(.more-sheet, .bn-bar) * {
+  font-family: 'Sora', sans-serif !important; /* section rules ([data-game-nav] .gn-soon, Minecraft's bar) are more specific */
+}
+
+/* ---- ORBITRON TITLES (Nov 1 2026, Adrian; Orbitron Title since Nov 12, was Tourney): one place for the title font + sizes on every section. Sizes = the
+   --fs-*-orb tokens in :root above (section files read them). The CODM / Valorant / Clash Royale titles share
+   codm-banner.css + codm-tools.css; their font lives here (was valorant.css / cr.css; CODM was a stencil). ---- */
+html body :is(.cb-title, .ct-title, .pg-title, .li-title, .li-row-title) {
+  font-family: 'Orbitron Title', 'Oxanium', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
