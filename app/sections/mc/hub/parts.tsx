@@ -142,9 +142,9 @@ export function StRow({ h, i, type, sub, mode, metric = 'downloads', max }: { h:
 }
 
 /** The board's body while it loads, when Modrinth fails, or its rows. */
-export function BoardBody({ hits, labelledBy, children }: { hits: Hit[] | null | false; labelledBy?: string; children: (hits: Hit[]) => ReactNode }) {
+export function BoardBody({ hits, labelledBy, role, children }: { hits: Hit[] | null | false; labelledBy?: string; role?: string; children: (hits: Hit[]) => ReactNode }) {
   return (
-    <div className="mch-st-body" id="mrBoard" aria-busy={hits === null ? 'true' : undefined} aria-labelledby={labelledBy}>
+    <div className="mch-st-body" id="mrBoard" role={role} aria-busy={hits === null ? 'true' : undefined} aria-labelledby={labelledBy}>
       {hits === null ? <div className="mch-st-loading">Loading the Modrinth top 10…</div>
         : hits === false ? <div className="mch-st-loading">Modrinth did not answer. The list will be back when it does.</div>
           : children(hits)}
@@ -186,19 +186,21 @@ const CHAT_LIMIT = 256; // longer than this and chat cuts it off: command block 
  *  `painted` colours the command, as the pages did where it was in the markup from the start. */
 export function TermRow({ c, onOpen, painted, ...rest }: { c: Cmd; onOpen: (c: { name: string; sub: string; cmd: string }) => void; painted?: boolean } & React.LiHTMLAttributes<HTMLLIElement>) {
   const long = c.cmd.length > CHAT_LIMIT;
+  const name = <button type="button" className="mch-term-name" data-name={c.name} data-sub={c.note} data-cmd={c.cmd} onClick={() => onOpen({ name: c.name, sub: c.note, cmd: c.cmd })}>{c.name}<span>{c.tag}</span></button>;
   return (
     <li className="mch-term-row" {...rest}>
       {c.icon ? <img className="mch-term-ico" src={u(c.icon)} alt="" loading="lazy" /> : <span className="mch-term-ico mch-term-slash" aria-hidden="true">/</span>}
       <div className="mch-term-main">
-        <div className="mch-term-top">
-          <button type="button" className="mch-term-name" data-name={c.name} data-sub={c.note} data-cmd={c.cmd} onClick={() => onOpen({ name: c.name, sub: c.note, cmd: c.cmd })}>{c.name}<span>{c.tag}</span></button>
+        {/* rows written into the page (painted) never had the top line with its flags */}
+        {painted ? name : <div className="mch-term-top">
+          {name}
           {(long || c.untested) && (
             <span className="mch-term-flags">
               {long && <em className="is-block" title={c.cmd.length + ' characters. Chat stops at 256.'}>Command block</em>}
               {c.untested && <em className="is-new" title="Written for this page, not tested in-game yet.">Untested</em>}
             </span>
           )}
-        </div>
+        </div>}
         <code className="mch-term-code">{painted ? paint(c.cmd) : c.cmd}</code>
       </div>
       <CopyBtn text={c.cmd} aria-label={'Copy the ' + c.name + ' command'} />

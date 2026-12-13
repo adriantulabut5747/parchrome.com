@@ -26,6 +26,8 @@ import { ToolsHub, JavaHub } from '~/sections/mc/hub/Hubs';
 import { Commands } from '~/sections/mc/java/Commands';
 import { ResourcePacks } from '~/sections/mc/java/ResourcePacks';
 import { Shaders } from '~/sections/mc/java/Shaders';
+import { Mods } from '~/sections/mc/java/Mods';
+import { DataPacks } from '~/sections/mc/java/DataPacks';
 import type { Route } from './+types/tool';
 import { MC } from './rebuilt';
 
@@ -54,6 +56,8 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [MC + '/java/commands']: Commands,
   [MC + '/java/resource-packs']: ResourcePacks,
   [MC + '/java/shaders']: Shaders,
+  [MC + '/java/mods']: Mods,
+  [MC + '/java/data-packs']: DataPacks,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {

@@ -29,6 +29,8 @@ export const MC_PAGES = [
   'java/commands',
   'java/resource-packs',
   'java/shaders',
+  'java/mods',
+  'java/data-packs',
 ].map(p => `${MC}/${p}`);
 
 /** The old pages whose stylesheets the Minecraft layout loads (once, for all its tabs). */
