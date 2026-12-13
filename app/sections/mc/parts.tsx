@@ -45,3 +45,30 @@ export function CopyBtn({ text, className = '', icon = COPY_ICON, label = 'Copy'
     </button>
   );
 }
+
+/** The pages' .mch-tabs: a tab list whose tabs show one panel each. Arrow keys move along, skipping
+ *  tabs a page has hidden. Until a tab is picked the first keeps no tabindex, as the old markup had. */
+export function useTabs<T extends string>(first: T) {
+  const [on, setOn] = useState<T>(first);
+  const [moved, setMoved] = useState(false);
+  const refs = useRef<HTMLButtonElement[]>([]);
+  const pick = (id: T) => { setOn(id); setMoved(true); };
+  const tab = (id: T, i: number) => ({
+    role: 'tab' as const,
+    className: 'mch-tab' + (on === id ? ' is-on' : ''),
+    'aria-selected': on === id,
+    tabIndex: on === id ? (moved ? 0 : undefined) : -1,
+    ref: (el: HTMLButtonElement | null) => { if (el) refs.current[i] = el; },
+    onClick: () => pick(id),
+    onKeyDown: (e: React.KeyboardEvent<HTMLButtonElement>) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const tabs = refs.current, n = tabs.length;
+      let j = i + d, next = tabs[(j + n) % n];
+      while (next.hidden && next !== tabs[i]) { j += d; next = tabs[(j + n) % n]; }
+      next.click();
+      next.focus();
+    },
+  });
+  return { on, tab };
+}

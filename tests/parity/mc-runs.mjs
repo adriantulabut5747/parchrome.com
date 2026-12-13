@@ -451,5 +451,59 @@ export function mcRuns({ fullSig, pix }) {
       out.row = await pix(page, '#motdCanvas');
       return out;
     },
+    mcEnchant: async (page, base) => {
+      await go(page, base, '/minecraft/tools/enchanted-item', 1000);
+      const t = sel => () => tap(page, sel);
+      const fill = (sel, v) => () => page.fill(sel, v);
+      const commit = (sel, v) => async () => { await page.fill(sel, v); await page.press(sel, 'Tab'); };
+      const pick = (sel, v) => () => page.selectOption(sel, v);
+      const out = await steps(page, [
+        ['start', async () => {}],
+        ['sharp', t('[data-ench="sharpness"] input[type=checkbox]')],
+        ['lvl', commit('[data-ench="looting"] input[type=number]', '7')],
+        ['lvlBad', commit('[data-ench="sharpness"] input[type=number]', '')],
+        ['unSharp', t('[data-ench="sharpness"] input[type=checkbox]')],
+        ['max', t('#enMax')],
+        ['255', t('#en255')],
+        ['mat', t('[data-mat="netherite"]')],
+        ['boots', t('[data-type="boots"]')],
+        ['leather', t('[data-mat="leather"]')],
+        ['helmet', t('[data-type="helmet"]')],
+        ['all', t('#enAll')],
+        ['addOdd', t('[data-ench="sharpness"] input[type=checkbox]')],
+        ['bow', t('[data-type="bow"]')],
+        ['unAll', t('#enAll')],
+        ['book', t('[data-type="enchanted_book"]')],
+        ['bookEnch', t('[data-ench="mending"] input[type=checkbox]')],
+        ['tabName', t('#enTabName')],
+        ['name', fill('#enName', 'God Book')],
+        ['color', t('[data-color="gold"]')],
+        ['bold', t('#enBold')],
+        ['lore', fill('#enLore', 'Line one\n\n  Line two ')],
+        ['tabAttr', t('#enTabAttr')],
+        ['attr', t('[data-attr="max_health"] input[type=checkbox]')],
+        ['attrAmt', fill('[data-attr="scale"] input[type=number]', '-0.5')],
+        ['slot', pick('#enSlot', 'feet')],
+        ['sword', t('[data-type="sword"]')],
+        ['keyTab', async () => { await page.focus('#enTabAttr'); await page.keyboard.press('ArrowRight'); }],
+        ['target', fill('#enTarget', ' Steve ')],
+        ['count', fill('#enCount', '99')],
+        ['unb', t('#enUnb')],
+        ['hideE', t('#enHideEnch')],
+        ['hideAll', t('#enHideAll')],
+        ['v1', t('[data-ver="1"]')],
+        ['v0', t('[data-ver="0"]')],
+        ['unHideAll', t('#enHideAll')],
+        ['v2', t('[data-ver="2"]')],
+        ['spear', t('[data-type="spear"]')],
+        ['copper', t('[data-mat="copper"]')],
+        ['v1b', t('[data-ver="1"]')],
+        ['head', t('[data-type="player_head"]')],
+        ['owner', async () => { await page.fill('#enOwner', 'No tch!'); await page.waitForTimeout(300); }],
+        ['attrClear', async () => { await tap(page, '#enTabAttr'); await tap(page, '#enAttrClear'); }],
+        ['clear', async () => { await tap(page, '#enTabEnch'); await tap(page, '#enClear'); }],
+      ]);
+      return out;
+    },
   };
 }

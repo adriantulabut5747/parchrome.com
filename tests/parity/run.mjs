@@ -82,6 +82,7 @@ async function open(ctx, url) {
   // Mojang's version list and news aren't reachable from here: both sites get the same made-up ones.
   await page.route(/piston-meta\.mojang\.com/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify(MC_MANIFEST) }));
   await page.route(/launchercontent\.mojang\.com/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify(MC_NEWS) }));
+  await page.route(/mc-heads\.net/, r => r.abort()); // blocked here; both sites fall back to their own pictures
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
   await page.addStyleTag({ content: STILL_CSS });
   await page.evaluate(() => document.fonts && document.fonts.ready);

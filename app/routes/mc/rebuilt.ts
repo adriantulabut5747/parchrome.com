@@ -17,6 +17,7 @@ export const MC_PAGES = [
   'tools/book',
   'tools/sign',
   'tools/motd',
+  'tools/enchanted-item',
 ].map(p => `${MC}/${p}`);
 
 /** The old pages whose stylesheets the Minecraft layout loads (once, for all its tabs). */
