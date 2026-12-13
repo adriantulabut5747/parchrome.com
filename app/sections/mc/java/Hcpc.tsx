@@ -2,42 +2,14 @@
 // banner, a strip of category slots, the world's slider card, and a side column with the live
 // versions, the other categories and Mojang's news).
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { copyText, manifest, u, type Manifest } from '../core';
+import { copyText, u } from '../core';
+import { useVersions, longAgo, shortAgo, type Vers } from '../hub/versions';
 import { useJson } from '../hub/parts';
 import { List, NewsModal, useNews } from '../hub/News';
 import { Gallery, openGallery } from '../hub/Gallery';
 import { normalizePage } from '~/shell/paths';
 
 const PATH = '/minecraft/java/hcpc';
-
-// ── versions (one manifest download feeds the banner and the side column) ──
-
-type Ver = { id: string; days: number | null };
-type Vers = { release: Ver; snapshot: Ver } | false | null;
-
-function useVersions(): Vers {
-  const [v, setV] = useState<Vers>(null);
-  useEffect(() => {
-    let on = true;
-    const days = (m: Manifest, id: string) => {
-      const e = m.versions.find(x => x.id === id);
-      const d = e ? new Date(e.releaseTime) : null;
-      return d && !isNaN(+d) ? Math.floor((Date.now() - d.getTime()) / 86400000) : null;
-    };
-    manifest().then(
-      m => on && setV({
-        release: { id: m.latest.release, days: days(m, m.latest.release) },
-        snapshot: { id: m.latest.snapshot, days: days(m, m.latest.snapshot) },
-      }),
-      () => on && setV(false),
-    );
-    return () => { on = false; };
-  }, []);
-  return v;
-}
-
-const longAgo = (d: number) => (d <= 0 ? 'today' : d === 1 ? '1 day ago' : d + ' days ago');
-const shortAgo = (d: number) => (d <= 0 ? 'today' : d === 1 ? '1d' : d + 'd');
 
 // ── banner ──
 

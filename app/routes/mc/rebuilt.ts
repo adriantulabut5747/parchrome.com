@@ -37,9 +37,9 @@ export const MC_PAGES = [
 ].map(p => `${MC}/${p}`);
 
 /** The old pages whose stylesheets the Minecraft layout loads (once, for all its tabs). */
-export const MC_STYLES = [...MC_PAGES];
+export const MC_STYLES = [MC + '/', ...MC_PAGES];
 
 export function isRebuiltMc(pathname: string): boolean {
   const p = pathname.toLowerCase().replace(/\.html$/, '').replace(/\/index$/, '').replace(/(.)\/$/, '$1');
-  return MC_PAGES.includes(p);
+  return p === MC || MC_PAGES.includes(p);
 }

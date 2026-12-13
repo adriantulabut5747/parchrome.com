@@ -23,6 +23,7 @@ export default [
     ...CR_PAGES.map(p => route(p.slice(1), 'routes/cr/tool.tsx', { id: 'cr' + p.slice('/clash-royale'.length).replace(/\//g, '-') })),
   ]),
   layout('routes/mc/layout.tsx', [
+    route('minecraft', 'routes/mc/tool.tsx', { id: 'mc-lobby' }),
     ...MC_PAGES.map(p => route(p.slice(1), 'routes/mc/tool.tsx', { id: 'mc' + p.slice('/minecraft'.length).replace(/\//g, '-') })),
   ]),
   // Every other page of today's site (see app/legacy/pages.json): the old

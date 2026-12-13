@@ -31,10 +31,12 @@ import { DataPacks } from '~/sections/mc/java/DataPacks';
 import { Seeds } from '~/sections/mc/java/Seeds';
 import { Worlds } from '~/sections/mc/java/Worlds';
 import { Hcpc } from '~/sections/mc/java/Hcpc';
+import { Lobby } from '~/sections/mc/lobby/Lobby';
 import type { Route } from './+types/tool';
 import { MC } from './rebuilt';
 
 export const PAGES: Record<string, () => React.ReactNode> = {
+  [MC]: Lobby,
   [MC + '/tools/anvil']: Anvil,
   [MC + '/tools/repair']: Repair,
   [MC + '/tools/circle']: Circle,

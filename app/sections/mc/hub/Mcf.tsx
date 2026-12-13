@@ -75,7 +75,8 @@ export function Mcf({ className, children, ...attrs }: McfProps) {
   const [close, setClose] = useState(false);
   const [, bump] = useState(0);
   const text = attrs['data-mc'];
-  useEffect(() => {
+  // a layout effect, so text added to a band already on screen (a tooltip) draws before it paints
+  useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
     return whenNear(el.closest('.mch-ch') || el, () => setClose(true));
