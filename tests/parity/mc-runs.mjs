@@ -325,5 +325,58 @@ export function mcRuns({ fullSig, pix }) {
       await page.mouse.move(0, 0);
       return out;
     },
+    mcBook: async (page, base) => {
+      await go(page, base, '/minecraft/tools/book', 1500);
+      const t = sel => () => tap(page, sel);
+      const fill = (sel, v) => () => page.fill(sel, v);
+      const pick = (sel, v) => () => page.selectOption(sel, v);
+      // a click on the book at book pixels (bx, by); g is the book's scale
+      const at = (bx, by) => async () => {
+        const b = await page.$eval('#bkCanvas', el => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width]; });
+        const g = b[2] / 192;
+        await page.mouse.click(b[0] + bx * g, b[1] + by * g);
+        await page.mouse.move(0, 0);
+      };
+      const box = await page.$eval('#bkCanvas', el => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width]; });
+      const hovers = [];
+      for (let i = 0; i < 12; i++) {
+        await page.mouse.move(box[0] + 50 * box[2] / 192, box[1] + (34 + i * 9) * box[2] / 192);
+        await page.waitForTimeout(60);
+        hovers.push(await pix(page, '#bkCanvas'));
+      }
+      await page.mouse.move(0, 0);
+      const out = await steps(page, [
+        ['start', async () => {}],
+        ['row6', at(40, 30 + 6 * 9 + 4)],
+        ['row5', at(40, 30 + 5 * 9 + 4)],
+        ['row7', at(40, 30 + 7 * 9 + 4)],
+        ['fwd', at(127, 165)],
+        ['back', at(54, 165)],
+        ['fwd2', at(127, 165)],
+        ['row6b', at(40, 30 + 6 * 9 + 4)],
+        ['row0', at(40, 34)],
+        ['tab2', t('#bkPages [data-page="1"]')],
+        ['text', fill('[data-f="text"]', 'Rules of the land\n\n')],
+        ['add', t('#bkPages [data-page="add"]')],
+        ['type', fill('[data-f="text"]', 'A third page that is long enough to wrap onto more lines in the book preview, and then some more words so it wraps again and again.')],
+        ['addPart', t('[data-add="text"]')],
+        ['link', pick('[data-f="clickAction"]', 'change_page')],
+        ['linkTo', fill('[data-f="clickValue"]', '9')],
+        ['tab1', t('#bkPages [data-page="0"]')],
+        ['del', t('#bkDel')],
+        ['title', fill('#bkTitle', 'A very long book title')],
+        ['author', fill('#bkAuthor', '')],
+        ['gen', pick('#bkGen', '2')],
+        ['target', pick('#bkTarget', '@a')],
+        ['v1', t('[data-ver="1"]')],
+        ['v0', t('[data-ver="0"]')],
+        ['bedrock', t('[data-ver="3"]')],
+        ['v2', t('[data-ver="2"]')],
+      ]);
+      out.book = await pix(page, '#bkCanvas');
+      out.hovers = hovers;
+      await page.mouse.move(0, 0);
+      return out;
+    },
   };
 }
