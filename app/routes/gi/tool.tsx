@@ -11,6 +11,7 @@ import { Abyss } from '~/sections/gi/Abyss';
 import { AllEvents } from '~/sections/gi/AllEvents';
 import { Timers } from '~/sections/gi/Timers';
 import { Reactions } from '~/sections/gi/Reactions';
+import { Artifacts } from '~/sections/gi/Artifacts';
 import type { Route } from './+types/tool';
 import { GI } from './rebuilt';
 
@@ -25,6 +26,7 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [GI + '/all-events']: AllEvents,
   [GI + '/timers']: Timers,
   [GI + '/reactions']: Reactions,
+  [GI + '/artifacts']: Artifacts,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {
