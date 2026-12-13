@@ -37,3 +37,7 @@ export function copyText(text: string): Promise<void> {
 }
 
 export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export const pen = (w: number) => 2 ** w - 1;
+/** "diamond_pickaxe" -> "Diamond Pickaxe" */
+export const nice = (t: string) => t.replace(/_standby$/, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());

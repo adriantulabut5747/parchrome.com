@@ -4,11 +4,17 @@ import { pageMeta } from '~/legacy/meta';
 import { requestPath } from '~/legacy/requestPath';
 import { normalizePage } from '~/shell/paths';
 import { Anvil } from '~/sections/mc/tools/Anvil';
+import { Repair } from '~/sections/mc/tools/Repair';
+import { Circle } from '~/sections/mc/tools/Circle';
+import { Coordinates } from '~/sections/mc/tools/Coordinates';
 import type { Route } from './+types/tool';
 import { MC } from './rebuilt';
 
 export const PAGES: Record<string, () => React.ReactNode> = {
   [MC + '/tools/anvil']: Anvil,
+  [MC + '/tools/repair']: Repair,
+  [MC + '/tools/circle']: Circle,
+  [MC + '/tools/coordinates']: Coordinates,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {

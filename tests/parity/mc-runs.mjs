@@ -55,5 +55,80 @@ export function mcRuns({ fullSig, pix }) {
         ['two', t('[data-ench="lure"]')],
       ]);
     },
+    mcRepair: async (page, base) => {
+      await go(page, base, '/minecraft/tools/repair');
+      const t = sel => () => tap(page, sel);
+      return steps(page, [
+        ['start', async () => {}],
+        ['quarter', t('#repQuick [data-q="0.25"]')],
+        ['slide', () => slide(page, '#repCur', 1200)],
+        ['typed', async () => { await page.fill('#repCurN', '99999'); await page.press('#repCurN', 'Enter'); }],
+        ['typedOther', async () => { await page.fill('#repOtherN', '12'); await page.locator('#repOtherN').blur(); }],
+        ['iron', t('[data-mat="iron"]')],
+        ['uses', () => slide(page, '#repUses', 5)],
+        ['plain', t('#repEnch')],
+        ['boots', t('[data-item="boots"]')],
+        ['leather', t('[data-mat="leather"]')],
+        ['trident', t('[data-item="trident"]')],
+        ['elytra', t('[data-item="elytra"]')],
+        ['full', () => slide(page, '#repCur', 432)],
+        ['sword', t('[data-item="sword"]')],
+      ]);
+    },
+    mcCircle: async (page, base) => {
+      await go(page, base, '/minecraft/tools/circle');
+      const t = sel => () => tap(page, sel);
+      const canvas = () => pix(page, 'canvas');
+      const out = await steps(page, [
+        ['start', async () => {}],
+        ['thick', t('[data-style="thick"]')],
+        ['size', () => slide(page, '#cirW', 40)],
+        ['typed', async () => { await page.fill('#cirWNum', '999'); await page.press('#cirWNum', 'Enter'); }],
+        ['ellipse', t('[data-shape="ellipse"]')],
+        ['length', async () => { await page.fill('#cirHNum', '2'); await page.press('#cirHNum', 'Enter'); }],
+        ['sphere', t('[data-shape="sphere"]')],
+        ['small', () => slide(page, '#cirW', 15)],
+        ['down', t('#cirPrev')],
+        ['bar', t('#cirProfile [data-layer="2"]')],
+        ['filled', t('[data-style="filled"]')],
+        ['dome', t('[data-shape="dome"]')],
+        ['top', () => slide(page, '#cirLayerRange', 7)],
+        ['noGhost', t('#cirGhost')],
+        ['noNums', t('#cirNums')],
+        ['zoom', t('#cirZoomIn')],
+        ['fit', t('#cirFit')],
+      ]);
+      out.pictures = await canvas();
+      const box = await page.$('#cirCanvas').then(e => e.boundingBox());
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await page.waitForTimeout(150);
+      out.hover = [await fullSig(page), await canvas()];
+      await page.mouse.move(box.x - 40, box.y - 40); await page.waitForTimeout(150);
+      out.left = await fullSig(page);
+      return out;
+    },
+    mcCoordinates: async (page, base) => {
+      await go(page, base, '/minecraft/tools/coordinates');
+      const t = sel => () => tap(page, sel);
+      const fill = (sel, v) => () => page.fill(sel, v);
+      const out = await steps(page, [
+        ['start', async () => {}],
+        ['owX', fill('#crdOw [data-axis="x"]', '-1234.7')],
+        ['owZ', fill('#crdOw [data-axis="z"]', '4100')],
+        ['neX', fill('#crdNe [data-axis="x"]', '77')],
+        ['swap', t('#crdSwap')],
+        ['b', fill('#crdB [data-axis="x"]', '900')],
+        ['bZ', fill('#crdB [data-axis="z"]', '-3000')],
+        ['seed', fill('#crdSeed', '-4172144997902289642')],
+        ['textSeed', fill('#crdSeed', 'parchrome')],
+        ['pasteF3', fill('#crdPaste', 'XYZ: 120.5 / 70 / -333.2')],
+        ['pasteNether', fill('#crdPaste', '/execute in minecraft:the_nether run tp @s 10.5 64.0 -20.3 0 0')],
+        ['pasteBad', fill('#crdPaste', 'hello')],
+        ['pasteEmpty', fill('#crdPaste', '')],
+        ['map', async () => { const b = await page.$('#crdMap').then(e => e.boundingBox()); await page.mouse.click(b.x + b.width * 0.2, b.y + b.height * 0.8); }],
+        ['bClear', async () => { await page.fill('#crdB [data-axis="x"]', ''); await page.fill('#crdB [data-axis="z"]', ''); }],
+      ]);
+      out.map = await pix(page, '#crdMap');
+      return out;
+    },
   };
 }

@@ -6,6 +6,9 @@ export const MC = '/minecraft';
 /** The rebuilt pages, drawn by routes/mc/tool.tsx. */
 export const MC_PAGES = [
   'tools/anvil',
+  'tools/repair',
+  'tools/circle',
+  'tools/coordinates',
 ].map(p => `${MC}/${p}`);
 
 /** The old pages whose stylesheets the Minecraft layout loads (once, for all its tabs). */
