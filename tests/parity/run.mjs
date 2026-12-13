@@ -96,8 +96,12 @@ const modrinth = r => {
   return r.fulfill({ status: 200, contentType: 'application/json', headers: CORS, body: JSON.stringify({ hits }) });
 };
 
+// Genshin pages count down to wish and reset times: both sites get the same frozen clock.
+const GI_TIME = Math.floor(Date.now() / 60000) * 60000 + 17000;
+
 async function open(ctx, url) {
   const page = await ctx.newPage();
+  if (url.includes('/genshin-impact')) await page.clock.setFixedTime(GI_TIME);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   // Pages that pick something at random (the crosshair gallery's banner, the chat art teaser)
@@ -125,6 +129,8 @@ async function open(ctx, url) {
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
   await page.addStyleTag({ content: STILL_CSS });
   await page.evaluate(() => document.fonts && document.fonts.ready);
+  // Genshin pages show a loading skeleton until their data is in.
+  await page.waitForFunction(() => !document.body.classList.contains('gk') && !document.body.classList.contains('gk-in'), null, { timeout: 10000 }).catch(() => {});
   await page.waitForTimeout(600);
   return { page, errors };
 }
