@@ -597,5 +597,62 @@ export function mcRuns({ fullSig, pix }) {
       out.hash = await page.evaluate(() => location.hash);
       return out;
     },
+    mcSkinEditor: async (page, base) => {
+      await go(page, base, '/minecraft/tools/skin-editor', 1500);
+      const t = sel => () => tap(page, sel);
+      const pick = (sel, v) => () => page.selectOption(sel, v);
+      const key = k => () => page.keyboard.press(k);
+      // a skin pixel on the sheet, in page coordinates
+      const xy = async (x, y) => { await page.$eval('#skeSheet', el => el.scrollIntoView({ block: 'center' })); const b = await page.$eval('#skeSheet', el => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width]; }); return [b[0] + (x + 0.5) * b[2] / 64, b[1] + (y + 0.5) * b[2] / 64]; };
+      const dot = (x, y) => async () => { const p = await xy(x, y); await page.mouse.move(p[0], p[1]); await page.mouse.down(); await page.mouse.up(); };
+      const hover = (x, y) => async () => { const p = await xy(x, y); await page.mouse.move(p[0], p[1]); };
+      const stroke = (a, b) => async () => { const p = await xy(a[0], a[1]), q = await xy(b[0], b[1]); await page.mouse.move(p[0], p[1]); await page.mouse.down(); await page.mouse.move(q[0], q[1], { steps: 2 }); await page.mouse.up(); };
+      const sheet = () => pix(page, '#skeSheet');
+      return steps(page, [
+        ['start', async () => {}],
+        ['hover', hover(12, 12)],
+        ['pencil', dot(10, 10)],
+        ['stroke', stroke([20, 20], [27, 20])],
+        ['undo', t('#skeUndo')],
+        ['redo', t('#skeRedo')],
+        ['mirror', t('#skeMirror')],
+        ['hoverArm', hover(45, 25)],
+        ['armDot', dot(45, 25)],
+        ['palTab', t('#skePalTabs [data-pal="Skin"]')],
+        ['swatch', t('#skePal [data-c="#c68642"]')],
+        ['fill', t('#skeTools [data-tool="fill"]')],
+        ['fillDot', dot(12, 12)],
+        ['eraser', t('#skeTools [data-tool="eraser"]')],
+        ['erase', dot(9, 9)],
+        ['swatch2', t('#skePal [data-c="#8d5524"]')],
+        ['darken', t('#skeTools [data-tool="darken"]')],
+        ['darkDot', dot(21, 25)],
+        ['lighten', t('#skeTools [data-tool="lighten"]')],
+        ['lightDot', dot(21, 26)],
+        ['picker', t('#skeTools [data-tool="picker"]')],
+        ['pickDot', dot(44, 10)],
+        ['color', () => slide(page, '#skeColor', '#aa2244')],
+        ['base', t('#skeLayer [data-layer="base"]')],
+        ['overDot', dot(40, 10)],
+        ['over', t('#skeLayer [data-layer="over"]')],
+        ['overDot2', dot(40, 10)],
+        ['both', t('#skeLayer [data-layer="both"]')],
+        ['part', pick('#skePart', 'rarm')],
+        ['partDot', dot(5, 25)],
+        ['part0', pick('#skePart', '')],
+        ['slim', t('#skeModel [data-model="slim"]')],
+        ['def', t('#skeDefaults [data-def="alex"]')],
+        ['grid', t('#skeGrid')],
+        ['bad', async () => { await page.fill('#skeName', 'ab'); await tap(page, '.mch-skin-go'); }],
+        ['player', async () => { await page.fill('#skeName', 'Notch'); await tap(page, '.mch-skin-go'); await page.waitForTimeout(500); }],
+        ['classic', t('#skeModel [data-model="classic"]')],
+        ['def2', t('#skeDefaults [data-def="zuri"]')],
+        ['blank', t('#skeClear')],
+        ['keys', async () => { await page.evaluate(() => document.activeElement && document.activeElement.blur()); await page.keyboard.press('g'); await page.keyboard.press('m'); }],
+        ['keyUndo', key('Control+z')],
+        ['keyRedo', key('Control+Shift+Z')],
+        ['keyE', key('e')],
+      ], sheet);
+    },
   };
 }
