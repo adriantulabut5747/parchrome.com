@@ -88,6 +88,9 @@ async function open(ctx, url) {
   await page.addInitScript(() => {
     let seed = 42;
     Math.random = () => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 4294967296;
+    // and the same "random" Minecraft seed (Seed Map draws a random world when the address has none)
+    const grv = crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues = a => (a instanceof BigInt64Array ? (a.fill(1234567890123n), a) : grv(a));
     const json = Response.prototype.json;
     Response.prototype.json = function () {
       return json.call(this).then(d => { seed = 42; return d; });

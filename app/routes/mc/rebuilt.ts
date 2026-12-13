@@ -22,6 +22,7 @@ export const MC_PAGES = [
   'tools/banner',
   'tools/skin-editor',
   'tools/skin-lookup',
+  'tools/seed-map',
 ].map(p => `${MC}/${p}`);
 
 /** The old pages whose stylesheets the Minecraft layout loads (once, for all its tabs). */

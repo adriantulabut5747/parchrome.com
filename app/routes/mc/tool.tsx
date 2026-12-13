@@ -20,6 +20,7 @@ import { Firework } from '~/sections/mc/tools/Firework';
 import { Banner } from '~/sections/mc/tools/Banner';
 import { SkinEditor } from '~/sections/mc/tools/SkinEditor';
 import { SkinLookup } from '~/sections/mc/tools/SkinLookup';
+import { SeedMap } from '~/sections/mc/tools/SeedMap';
 import type { Route } from './+types/tool';
 import { MC } from './rebuilt';
 
@@ -41,6 +42,7 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [MC + '/tools/banner']: Banner,
   [MC + '/tools/skin-editor']: SkinEditor,
   [MC + '/tools/skin-lookup']: SkinLookup,
+  [MC + '/tools/seed-map']: SeedMap,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {

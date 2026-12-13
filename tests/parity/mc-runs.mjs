@@ -674,5 +674,31 @@ export function mcRuns({ fullSig, pix }) {
         ['copyId', t('#skinUuids li:nth-child(3) .mch-copy')],
       ]);
     },
+    mcSeedMap: async (page, base) => {
+      await go(page, base, '/minecraft/tools/seed-map#seed=12345&v=1.21.4&dim=overworld&x=0&z=0&zoom=-1', 4000);
+      const settle = fn => async () => { await fn(); await page.waitForTimeout(2500); };
+      const t = sel => settle(() => tap(page, sel));
+      const tiles = () => page.evaluate(() => {
+        let h = 0;
+        for (const c of document.querySelectorAll('#smMap canvas')) { const u = c.toDataURL(); for (let i = 0; i < u.length; i += 7) h = (Math.imul(h, 31) + u.charCodeAt(i)) | 0; }
+        return document.querySelectorAll('#smMap canvas').length + ':' + h + ' ' + location.hash;
+      });
+      return steps(page, [
+        ['start', async () => {}],
+        ['seed', settle(async () => { await page.fill('#smSeed', 'hello'); await page.press('#smSeed', 'Enter'); })],
+        ['ver', settle(() => page.selectOption('#smVer', '1.19.2'))],
+        ['slime', t('#smShow [data-k="slime"]')],
+        ['village', t('#smShow [data-k="0:5"]')],
+        ['ruins', t('#smShow [data-k="0:6"]')],
+        ['go', settle(async () => { await page.fill('#smX', '1000'); await page.fill('#smZ', '-500'); await page.$eval('#smGo', f => f.requestSubmit()); })],
+        ['hover', settle(async () => { const b = await page.$eval('#smMap', el => { el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect(); return [r.left + r.width / 3, r.top + r.height / 3]; }); await page.mouse.move(b[0], b[1]); await page.mouse.move(b[0] + 3, b[1] + 2); })],
+        ['nether', t('#smDim [data-dim="nether"]')],
+        ['end', t('#smDim [data-dim="end"]')],
+        ['over', t('#smDim [data-dim="overworld"]')],
+        ['pin', settle(async () => { const n = await page.$$eval('.sm-pin', ps => ps.length); if (n) await page.$eval('.sm-pin', p => p.dispatchEvent(new MouseEvent('click', { bubbles: true }))); })],
+        ['random', t('#smRandom')],
+        ['seedNum', settle(async () => { await page.fill('#smSeed', '-42'); await page.$eval('#smSeed', e => e.blur()); })],
+      ], tiles);
+    },
   };
 }
