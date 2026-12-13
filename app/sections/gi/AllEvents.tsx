@@ -281,7 +281,7 @@ export function AllEvents() {
             <p className="ev-extra" id="evExtra" hidden={!wait && !extra.length} data-gk-show="">
               {wait ? GK3 : extra.length ? <><span className="gi-label">Also running</span>{extra.map((e: any, i: number) => <b key={i}>{e.name}</b>)}<small>no end date given</small></> : null}
             </p>
-            <div className="gi-box ev-chart" id="evChart" data-gk-style="--now: 50.079%" style={(wait ? { '--now': '50.079%' } : tl ? { '--now': tl.t > tl.T0 && tl.t < tl.T1 ? tl.pct(tl.t) : '-10%' } : undefined) as CSSProperties} onMouseOver={pickBar} onFocus={pickBar} onClick={pickBar}>
+            <div className="gi-box ev-chart" id="evChart" data-gk-style="--now: 50.079%" style={wait ? ({ '--now': '50.079%' } as CSSProperties) : tl ? ({ '--now': tl.t > tl.T0 && tl.t < tl.T1 ? tl.pct(tl.t) : '-10%' } as CSSProperties) : undefined} onMouseOver={pickBar} onFocus={pickBar} onClick={pickBar}>
               {wait ? GK4 : failed ? <p className="gi-empty">Couldn't load this version's events right now. Try again in a bit.</p> : tl ? <TimelineChart tl={tl} /> : null}
             </div>
             <div className="gi-box ev-detail" id="evDetail" aria-live="polite" hidden={!wait && !x} data-gk-show="">
