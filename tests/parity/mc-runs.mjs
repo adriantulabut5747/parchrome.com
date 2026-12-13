@@ -153,5 +153,36 @@ export function mcRuns({ fullSig, pix }) {
         ['use', async () => { await tap(page, '#bcnUse'); await settle(); }],
       ]);
     },
+    mcArmor: async (page, base) => {
+      await go(page, base, '/minecraft/tools/armor', 3000);
+      const t = sel => () => tap(page, sel);
+      const fill = (sel, v) => () => page.fill(sel, v);
+      const settle = () => page.waitForFunction(() => !document.querySelector('#armRecipes[aria-busy]'), null, { timeout: 30000 });
+      const icons = async () => ({ helmet: await pix(page, 'canvas[data-piece="helmet"]'), wolf: await pix(page, 'canvas[data-piece="wolf"]') });
+      const out = await steps(page, [
+        ['start', settle],
+        ['dye', async () => { await tap(page, '[data-dye="light_blue"]'); await settle(); }],
+        ['recipe', async () => { await tap(page, '[data-recipe="1"]'); await settle(); }],
+        ['hex', async () => { await page.fill('#armHex', '#a06540'); await settle(); }],
+        ['badHex', fill('#armHex', '#qq')],
+        ['noHelmet', t('[data-pick="helmet"]')],
+        ['horse', t('[data-pick="horse"]')],
+        ['v1', t('[data-ver="1"]')],
+        ['wolf', t('[data-pick="wolf"]')],
+        ['v0', t('[data-ver="0"]')],
+        ['name', fill('#armName', "Forest 'Ranger'")],
+        ['gold', t('[data-ncolor="gold"]')],
+        ['lore', fill('#armLore', 'Worn by\n  the wolves ')],
+        ['unb', t('#armUnb')],
+        ['hide', t('#armHide')],
+        ['v2', t('[data-ver="2"]')],
+        ['count', fill('#armCount', '16')],
+        ['target', () => page.selectOption('#armTarget', '@a')],
+        ['white', t('[data-ncolor=""]')],
+        ['none', async () => { for (const p of ['chestplate', 'leggings', 'boots', 'horse']) await tap(page, `[data-pick="${p}"]`); }],
+      ]);
+      out.icons = await icons();
+      return out;
+    },
   };
 }
