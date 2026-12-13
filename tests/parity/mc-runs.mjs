@@ -238,5 +238,39 @@ export function mcRuns({ fullSig, pix }) {
         ['clear', t('#ptClear')],
       ]);
     },
+    mcColorCodes: async (page, base) => {
+      await go(page, base, '/minecraft/tools/color-codes', 1500);
+      const t = sel => () => tap(page, sel);
+      const sel = (a, b) => page.$eval('#ccInput', (el, [a, b]) => el.setSelectionRange(a, b), [a, b]);
+      const out = await steps(page, [
+        ['start', async () => {}],
+        ['escaped', t('[data-out="escaped"]')],
+        ['amp', t('[data-out="amp"]')],
+        ['mini', t('[data-out="mini"]')],
+        ['json', t('[data-out="json"]')],
+        ['type', () => page.fill('#ccInput', '&cRed &lbold&r plain &#12ab34hex &&amp\n&9second <tag>')],
+        ['mini2', t('[data-out="mini"]')],
+        ['section', t('[data-out="section"]')],
+        ['wrapSel', async () => { await sel(0, 6); await tap(page, '#ccQuick [data-ins="&a"]'); }],
+        ['caret', async () => { await sel(3, 3); await tap(page, '#ccQuick [data-ins="&n"]'); }],
+        ['reset', async () => { await sel(2, 8); await tap(page, '#ccQuick [data-ins="&r"]'); }],
+        ['use', t('#ccColors [data-ins="&d"]')],
+        ['useStyle', t('#ccStyles [data-ins="&o"]')],
+        ['hex', () => page.$eval('#ccHex', el => {
+          Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '#00ffaa');
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        })],
+        ['item', t('[data-bg="item"]')],
+        ['light', t('[data-bg="light"]')],
+      ]);
+      // the pictures, without the &k tile and with no magic text in the preview (it is random)
+      await page.fill('#ccInput', '&6&lGold &r&7| &aGreen &o&nitalic&r &m&cstruck');
+      await tap(page, '[data-bg="chat"]');
+      await page.waitForTimeout(300);
+      out.preview = await pix(page, '#ccPreview');
+      out.tiles = await pix(page, 'canvas[data-tile]:not([data-tile="k"])');
+      return out;
+    },
   };
 }
