@@ -700,5 +700,45 @@ export function mcRuns({ fullSig, pix }) {
         ['seedNum', settle(async () => { await page.fill('#smSeed', '-42'); await page.$eval('#smSeed', e => e.blur()); })],
       ], tiles);
     },
+    mcMob: async (page, base) => {
+      await go(page, base, '/minecraft/tools/mob', 2500);
+      // tap only when it's there, so one missing control doesn't stop the run (both sites run the same steps)
+      const t = sel => async () => { if (await page.$(sel)) await tap(page, sel); };
+      const sel = (css, v) => async () => { if (await page.$(css)) await page.selectOption(css, v); };
+      const fill = (css, v) => async () => { if (await page.$(css)) { await page.fill(css, v); await page.$eval(css, e => e.dispatchEvent(new Event('change', { bubbles: true }))); } };
+      return steps(page, [
+        ['start', async () => {}],
+        ['open', t('#mtPickToggle')],
+        ['filter', t('#mobFilt [data-grp="hostile"]')],
+        ['find', async () => { await page.fill('#mobFind', 'cree'); }],
+        ['creeper', t('#mobList [data-mob="creeper"]')],
+        ['powered', t('#mobOpts [data-opt="powered"]')],
+        ['fuse', fill('#mobOpts [data-opt="Fuse"]', '60')],
+        ['name', async () => { await page.fill('#mobName', 'Boom'); }],
+        ['nameFmt', t('#mobNameFmt [data-fmt="bold"]')],
+        ['flag', t('[data-flag="NoAI"]')],
+        ['stats', t('#mtTabSt')],
+        ['attr', async () => { const b = await page.$('#mobAttrs input[type="checkbox"]'); if (b) await b.click(); }],
+        ['gear', t('#mtTabGr')],
+        ['slot', t('#mobDoll [data-slot="head"]')],
+        ['item', async () => { const b = await page.$$('#mobPick [data-item]'); if (b[2]) await b[2].click(); }],
+        ['ench', async () => { const b = await page.$('#mobEnList input[type="checkbox"]'); if (b) await b.click(); }],
+        ['fx', t('#mtTabFx')],
+        ['fxAdd', sel('#mobFxAdd', 'speed')],
+        ['ver2', sel('#mobVerSel', '2')],
+        ['ver0', sel('#mobVerSel', '0')],
+        ['egg', t('#mobOut [data-out="egg"]')],
+        ['spawner', t('#mobOut [data-out="spawner"]')],
+        ['bedrock', t('#mobOut [data-out="bedrock"]')],
+        ['summon', t('#mobOut [data-out="summon"]')],
+        ['ver3', sel('#mobVerSel', '3')],
+        ['rider', t('#mobRiderAdd')],
+        ['riderDone', t('#mtRiderDone')],
+        ['villager', async () => { await tap(page, '#mtPickToggle'); await page.fill('#mobFind', ''); await tap(page, '#mobFilt [data-grp=""]'); await tap(page, '#mobList [data-mob="villager"]'); }],
+        ['det', t('#mtTabDet')],
+        ['copy', t('#mobCopy')],
+        ['reset', async () => { await tap(page, '#mtReset'); await tap(page, '#mtReset'); }],
+      ]);
+    },
   };
 }
