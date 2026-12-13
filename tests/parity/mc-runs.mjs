@@ -21,12 +21,13 @@ export function mcRuns({ fullSig, pix }) {
     await page.goto(base + path, { waitUntil: 'load' });
     await page.waitForTimeout(wait);
   };
-  const steps = async (page, list) => {
+  const steps = async (page, list, extra) => {
     const out = {};
     for (const [name, act] of list) {
       await act();
       await page.waitForTimeout(STEP);
       out[name] = await fullSig(page);
+      if (extra) out[name + ':pix'] = await extra();
     }
     return out;
   };
@@ -550,6 +551,50 @@ export function mcRuns({ fullSig, pix }) {
         ['replay', t('#fwkReplay')],
       ]);
       out.icons = await icons();
+      return out;
+    },
+    mcBanner: async (page, base) => {
+      await go(page, base, '/minecraft/tools/banner', 1200);
+      const t = sel => () => tap(page, sel);
+      const fill = (sel, v) => () => page.fill(sel, v);
+      const pick = (sel, v) => () => page.selectOption(sel, v);
+      const thumbs = async () => page.$$eval('#bnLayers canvas, #bnSteps canvas, #bnStarters canvas, #bnGrid canvas', cs => cs.map(c => { try { return c.width + 'x' + c.height + ':' + c.toDataURL().length; } catch (e) { return 'x'; } }).join(','));
+      const big = async () => { const out = {}; for (const s of ['#bnCanvas', '#bnMini']) out[s] = await pix(page, s); return out; };
+      const out = await steps(page, [
+        ['start', async () => {}],
+        ['starter', t('[data-starter="7"]')],
+        ['ocean', t('[data-starter="6"]')],
+        ['v0', t('#bnVer [data-ver="0"]')],
+        ['v2', t('#bnVer [data-ver="2"]')],
+        ['shield', t('#bnKind [data-kind="shield"]')],
+        ['base', t('#bnBase [data-color="black"]')],
+        ['color', t('#bnColor [data-color="red"]')],
+        ['add', t('#bnGrid [data-p="cross"]')],
+        ['add2', t('#bnGridItem [data-p="flow"]')],
+        ['sel', t('#bnLayers [data-i="1"] .bn-layer-pick')],
+        ['editColor', t('#bnColor [data-color="lime"]')],
+        ['editPat', t('#bnGrid [data-p="border"]')],
+        ['up', t('#bnLayers [data-i="1"] [data-act="up"]')],
+        ['down', t('#bnLayers [data-i="0"] [data-act="down"]')],
+        // The old page's shared copy handler also caught Done (a .mch-copy button) and relabelled it
+        // "Press Ctrl+C" / "Copy". The rebuild leaves Done alone; put the label back so the rest compares.
+        ['done', async () => { await tap(page, '#bnDone'); await page.waitForTimeout(100); await page.$eval('#bnDone span', e => { e.textContent = 'Done'; }); }],
+        ['many', async () => { for (const p of ['circle', 'rhombus', 'bricks', 'skull', 'gradient', 'stripe_top', 'cross', 'border', 'flower', 'globe', 'piglin', 'mojang']) await tap(page, '[data-p="' + p + '"]'); }],
+        ['full', t('#bnGrid [data-p="cross"]')],
+        ['del', t('#bnLayers [data-i="3"] [data-act="del"]')],
+        ['v1', t('#bnVer [data-ver="1"]')],
+        ['banner', t('#bnKind [data-kind="banner"]')],
+        ['name', fill('#bnName', 'Clan \'Flag\'')],
+        ['lore', fill('#bnLore', 'Hoist\n  it high ')],
+        ['target', pick('#bnTarget', '@a')],
+        ['sel2', t('#bnLayers [data-i="2"] .bn-layer-pick')],
+        ['delSel', t('#bnLayers [data-i="2"] [data-act="del"]')],
+        ['clear', t('#bnClear')],
+        ['white', t('#bnBase [data-color="white"]')],
+        ['add3', t('#bnGrid [data-p="circle"]')],
+      ], big);
+      out.thumbs = await thumbs();
+      out.hash = await page.evaluate(() => location.hash);
       return out;
     },
   };

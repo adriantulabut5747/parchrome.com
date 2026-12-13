@@ -17,6 +17,7 @@ import { Sign } from '~/sections/mc/tools/Sign';
 import { Motd } from '~/sections/mc/tools/Motd';
 import { Enchant } from '~/sections/mc/tools/Enchant';
 import { Firework } from '~/sections/mc/tools/Firework';
+import { Banner } from '~/sections/mc/tools/Banner';
 import type { Route } from './+types/tool';
 import { MC } from './rebuilt';
 
@@ -35,6 +36,7 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [MC + '/tools/motd']: Motd,
   [MC + '/tools/enchanted-item']: Enchant,
   [MC + '/tools/firework']: Firework,
+  [MC + '/tools/banner']: Banner,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {
