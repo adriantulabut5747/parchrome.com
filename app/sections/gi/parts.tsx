@@ -114,9 +114,9 @@ function Half({ label, waves, icons, spawn }: { label: string; waves: Foe[][]; i
   );
 }
 export interface Floor { floor: number; disorders: string[]; chambers: { level: number; target: string; halves: Foe[][][]; spawns?: string[] }[] }
-export function AbyssFloor({ f, icons, hidden }: { f: Floor; icons: Record<string, string>; hidden?: boolean }) {
+export function AbyssFloor({ f, icons, on }: { f: Floor; icons: Record<string, string>; on?: boolean }) {
   return (
-    <div className="eg-floor" data-floor={f.floor} role="tabpanel" aria-label={'Floor ' + f.floor} hidden={hidden}>
+    <div className={'eg-floor' + (on ? ' is-on' : '')} data-floor={f.floor} role="tabpanel" aria-label={'Floor ' + f.floor}>
       <div className="gi-box eg-dis"><span className="gi-label">Ley line disorder</span><ul>{f.disorders.map((d, i) => <li key={i}>{d}</li>)}</ul></div>
       <div className="eg-chambers">{f.chambers.map((c, i) => (
         <article key={i} className="gi-box eg-ch" data-n={['I', 'II', 'III'][i] || ''}>
