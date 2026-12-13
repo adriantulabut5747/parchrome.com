@@ -272,5 +272,58 @@ export function mcRuns({ fullSig, pix }) {
       out.tiles = await pix(page, 'canvas[data-tile]:not([data-tile="k"])');
       return out;
     },
+    mcTellraw: async (page, base) => {
+      await go(page, base, '/minecraft/tools/tellraw', 1500);
+      const t = sel => () => tap(page, sel);
+      const fill = (sel, v) => () => page.fill(sel, v);
+      const pick = (sel, v) => () => page.selectOption(sel, v);
+      const shot = async () => pix(page, '#trCanvas');
+      const out = await steps(page, [
+        ['start', async () => {}],
+        ['pick', t('[data-at="4"]')],
+        ['action', pick('[data-f="clickAction"]', 'open_url')],
+        ['url', fill('[data-f="clickValue"]', 'https://example.com')],
+        ['hover', fill('[data-f="hover"]', 'Go &cthere')],
+        ['text', fill('[data-f="text"]', 'Read the rules now')],
+        ['style', t('[data-style="bold"]')],
+        ['color', t('[data-color="light_purple"]')],
+        ['hex', () => slide(page, '[data-f="hex"]', '#33aa77')],
+        ['addScore', t('[data-add="score"]')],
+        ['who', fill('[data-f="name"]', 'Steve')],
+        ['obj', fill('[data-f="objective"]', 'kills')],
+        ['addKey', t('[data-add="keybind"]')],
+        ['key', pick('[data-f="key"]', 'key.sneak')],
+        ['pick1', t('[data-at="2"]')],
+        ['sel', pick('[data-f="selector"]', '@a')],
+        ['del', t('[data-del="0"]')],
+        ['v1', t('[data-ver="1"]')],
+        ['v0', t('[data-ver="0"]')],
+        ['bedrock', t('[data-ver="3"]')],
+        ['title', t('[data-mode="title"]')],
+        ['fade', fill('#trIn', '5')],
+        ['stay', fill('#trStay', '')],
+        ['subtitle', t('[data-mode="subtitle"]')],
+        ['actionbar', t('[data-mode="actionbar"]')],
+        ['target', pick('#trTarget', '@r')],
+        ['v2', t('[data-ver="2"]')],
+        ['chat', t('[data-mode="chat"]')],
+        ['badJson', async () => { await page.fill('#trJson', '{nope'); await tap(page, '#trImport'); }],
+        ['json', async () => { await page.fill('#trJson', '["",{"text":"Hi ","color":"gold","bold":true,"extra":[{"text":"there","italic":true}]},{"selector":"@p"},{"text":"!","clickEvent":{"action":"run_command","value":"/say"},"hoverEvent":{"action":"show_text","contents":"tip"}}]'); await tap(page, '#trImport'); }],
+        ['empty', async () => { await page.fill('#trJson', '""'); await tap(page, '#trImport'); }],
+      ]);
+      await page.fill('#trJson', '[{"text":"Hover me please","color":"aqua","hoverEvent":{"action":"show_text","contents":"A tip"}}]');
+      await tap(page, '#trImport');
+      await page.waitForTimeout(200);
+      out.screen = await shot();
+      const box = await page.$eval('#trCanvas', el => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
+      out.hovers = [];
+      for (const [fx, fy] of [[0.05, 0.6], [0.1, 0.62], [0.15, 0.64], [0.2, 0.66]]) {
+        await page.mouse.move(box[0] + box[2] * fx, box[1] + box[3] * fy);
+        await page.waitForTimeout(60);
+        out.hovers.push(await shot());
+      }
+      await page.mouse.move(0, 0);
+      return out;
+    },
   };
 }

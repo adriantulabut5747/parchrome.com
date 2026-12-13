@@ -11,6 +11,7 @@ import { Beacon } from '~/sections/mc/tools/Beacon';
 import { Armor } from '~/sections/mc/tools/Armor';
 import { Potion } from '~/sections/mc/tools/Potion';
 import { ColorCodes } from '~/sections/mc/tools/ColorCodes';
+import { Tellraw } from '~/sections/mc/tools/Tellraw';
 import type { Route } from './+types/tool';
 import { MC } from './rebuilt';
 
@@ -23,6 +24,7 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [MC + '/tools/armor']: Armor,
   [MC + '/tools/potion']: Potion,
   [MC + '/tools/color-codes']: ColorCodes,
+  [MC + '/tools/tellraw']: Tellraw,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {
