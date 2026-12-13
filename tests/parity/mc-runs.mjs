@@ -420,5 +420,36 @@ export function mcRuns({ fullSig, pix }) {
       out.boards = await shots();
       return out;
     },
+    mcMotd: async (page, base) => {
+      await go(page, base, '/minecraft/tools/motd', 1500);
+      const t = sel => () => tap(page, sel);
+      const fill = (sel, v) => () => page.fill(sel, v);
+      const caret = (sel, a, b) => () => page.$eval(sel, (el, r) => { el.focus(); el.setSelectionRange(r[0], r[1]); }, [a, b]);
+      const out = await steps(page, [
+        ['start', async () => {}],
+        ['l1', fill('#motdL1', '&cHello &lthere')],
+        ['caret', caret('#motdL1', 2, 7)],
+        ['quickA', t('#motdQuick [data-ins="&a"]')],
+        ['quickR', t('#motdQuick [data-ins="&r"]')],
+        ['centre1', t('[data-centre="motdL1"]')],
+        ['focus2', caret('#motdL2', 0, 0)],
+        ['quickN', t('#motdQuick [data-ins="&n"]')],
+        ['long', fill('#motdL2', 'This second line is far too long to fit in the server list at all, really')],
+        ['g1', () => slide(page, '#motdG1', '#00aaff')],
+        ['gb', t('#motdGBold')],
+        ['grad', async () => { await caret('#motdL1', 0, 0)(); await tap(page, '#motdGrad'); }],
+        ['amp', t('[data-out="amp"]')],
+        ['mini', t('[data-out="mini"]')],
+        ['props', t('[data-out="props"]')],
+        ['name', fill('#motdName', '')],
+        ['on', fill('#motdOn', '3')],
+        ['max', fill('#motdMax', '')],
+        ['ping2', t('[data-ping="2"]')],
+        ['short', fill('#motdL2', '&#33cc99Hex &bline')],
+        ['centre2', t('[data-centre="motdL2"]')],
+      ]);
+      out.row = await pix(page, '#motdCanvas');
+      return out;
+    },
   };
 }

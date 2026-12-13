@@ -16,6 +16,7 @@ export const MC_PAGES = [
   'tools/tellraw',
   'tools/book',
   'tools/sign',
+  'tools/motd',
 ].map(p => `${MC}/${p}`);
 
 /** The old pages whose stylesheets the Minecraft layout loads (once, for all its tabs). */

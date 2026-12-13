@@ -14,6 +14,7 @@ import { ColorCodes } from '~/sections/mc/tools/ColorCodes';
 import { Tellraw } from '~/sections/mc/tools/Tellraw';
 import { Book } from '~/sections/mc/tools/Book';
 import { Sign } from '~/sections/mc/tools/Sign';
+import { Motd } from '~/sections/mc/tools/Motd';
 import type { Route } from './+types/tool';
 import { MC } from './rebuilt';
 
@@ -29,6 +30,7 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [MC + '/tools/tellraw']: Tellraw,
   [MC + '/tools/book']: Book,
   [MC + '/tools/sign']: Sign,
+  [MC + '/tools/motd']: Motd,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {
