@@ -97,11 +97,12 @@ function wait(ms: number) {
 }
 
 let count = 0;
+const built = new WeakSet<HTMLElement>(); // boxes already holding a form (kept off the markup)
 /** Builds the form in every empty feedback box on the page. Safe to call again after a page change. */
 export function mountFeedback(root: ParentNode = document) {
   root.querySelectorAll<HTMLElement>('[data-feedback]').forEach(mount => {
-    if (mount.dataset.fbReady) return;
-    mount.dataset.fbReady = '1';
+    if (built.has(mount)) return;
+    built.add(mount);
     const id = 'fb' + count++; // keeps names/ids unique if a page has two boxes
     mount.innerHTML =
       '<form class="fb" novalidate>' +
