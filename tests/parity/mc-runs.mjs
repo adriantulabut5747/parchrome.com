@@ -378,5 +378,47 @@ export function mcRuns({ fullSig, pix }) {
       await page.mouse.move(0, 0);
       return out;
     },
+    mcSign: async (page, base) => {
+      await go(page, base, '/minecraft/tools/sign', 1500);
+      const t = sel => () => tap(page, sel);
+      const fill = (sel, v) => () => page.fill(sel, v);
+      const pick = (sel, v) => () => page.selectOption(sel, v);
+      const shots = async () => [await pix(page, '#sgnFront'), await pix(page, '#sgnBack')];
+      const out = await steps(page, [
+        ['start', async () => {}],
+        ['line1', fill('#sgnLines [data-line="0"][data-k="text"]', 'A much longer first line here')],
+        ['bold2', t('#sgnLines [data-line="2"][data-k="bold"]')],
+        ['ital3', t('#sgnLines [data-line="3"][data-k="italic"]')],
+        ['cmd', fill('#sgnLines [data-line="1"][data-k="cmd"]', 'say hi')],
+        ['dye', t('[data-dye="light_blue"]')],
+        ['glow', t('#sgnGlow')],
+        ['wax', t('#sgnWax')],
+        ['wood', t('[data-wood="cherry"]')],
+        ['hanging', t('[data-kind="hanging"]')],
+        ['backOn', t('#sgnBackOn')],
+        ['flip', t('#sgnCard')],
+        ['backLine', fill('#sgnLines [data-line="0"][data-k="text"]', 'Bye')],
+        ['backDye', t('[data-dye="black"]')],
+        ['backGlow', t('#sgnGlow')],
+        ['sideFront', t('[data-side="front"]')],
+        ['place', t('[data-out="place"]')],
+        ['x', fill('#sgnX', '10')],
+        ['z', fill('#sgnZ', '-4')],
+        ['rot', () => slide(page, '#sgnRot', '3')],
+        ['wall', t('[data-mount="wall"]')],
+        ['face', t('[data-face="west"]')],
+        ['data', t('[data-out="data"]')],
+        ['v2', t('[data-ver="2"]')],
+        ['v1', t('[data-ver="1"]')],
+        ['sign', t('[data-kind="sign"]')],
+        ['give', t('[data-out="give"]')],
+        ['target', pick('#sgnTarget', '@a')],
+        ['v3', t('[data-ver="3"]')],
+        ['pale', t('[data-wood="pale_oak"]')],
+        ['v0', t('[data-ver="0"]')],
+      ]);
+      out.boards = await shots();
+      return out;
+    },
   };
 }
