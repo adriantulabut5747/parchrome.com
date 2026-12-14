@@ -9,20 +9,24 @@ The full plan is in the Claude Doc "Parchrome: how it works and the React plan".
 
 ## Where it stands
 
-Phase 2 (branch `phase-2-valorant`): every Valorant, Call of Duty: Mobile,
-Clash Royale and Minecraft page is rebuilt in React (see "Phase 2" below). Other games still come from
-phase 1.
+Phase 2 (branch `phase-2-valorant`): every page is now a tab of its section's layout, so moving
+inside a section never loads a page (loading only happens when switching games).
 
-Phase 1:
+- Valorant, Call of Duty: Mobile, Clash Royale and Minecraft are rebuilt in React (see "Phase 2" below).
+- Genshin Impact is rebuilt too: the simpler pages are React components, the heavier ones keep their
+  old drawing code inside the React page ("Genshin" below).
+- Clash of Clans, the articles, About, Tekken and the home page are tabs that still show today's page
+  body, with today's scripts running as page modules ("Tab pages" below). Rebuilding their bodies as
+  React components is the next step.
+
+Phase 1 (done):
 
 - The shared layout is React: top bar, desktop bar (breadcrumb, section
   links, hover menus, search box), sidebar, phone bottom bar, More sheet,
   search, footer, page loader and pull to refresh. Same markup, same rules and
   the same stylesheet as `11layout.js` / `11layout.css` today.
-- Every address of today's site (314 pages) is built to its own HTML file,
-  with the page body still taken from the old page (without its scripts).
-  Pages whose content comes from scripts (live data, calculators, trackers)
-  show only their static part until their section is rebuilt.
+- Every address of today's site is built to its own HTML file (good for search engines and a fast
+  first paint).
 - Back now closes the search, the phone sidebar and the More sheet (agreed
   change), newest first.
 
@@ -95,7 +99,12 @@ npm run test:parity -- all             # or look | markup | gestures, --only=val
 app/
   root.tsx            the HTML page around everything
   routes.ts           which file draws which address
-  routes/page.tsx     phase 1: every old page inside the new layout
+  routes/tabs/        Clash of Clans, articles, About, Tekken and home: one layout per section
+                      (groups.ts lists the pages), page.tsx draws a page with ~/tabs/TabPage
+  routes/notfound.tsx any other address
+  tabs/               TabPage.tsx, bag.ts (what a page's scripts start, stopped when it goes),
+                      registry.ts and wires/ (today's scripts as modules)
+  routes/gi/, sections/gi/  Genshin Impact (see "Genshin" below)
   routes/valorant/    phase 2: the rebuilt Valorant pages (layout + one file per kind)
   routes/codm/        phase 2: the rebuilt Call of Duty: Mobile pages (layout + one page file)
   sections/valorant/  the React pieces those pages are drawn from
@@ -247,3 +256,34 @@ Deliberate differences from today's site:
 - Animations (the portal's particles, the Nether particles, the Hardcore world's
   live dot) run on their own clocks, so a screenshot can catch them at another
   moment than today's page; the tester shows these as small pixel differences.
+
+## Genshin
+
+Every Genshin page is a tab of `routes/gi/layout.tsx`. Three kinds of page:
+
+- React components drawn from the feed (`sections/gi/core.ts`, `parts.tsx`): Codes, Banners, Abyss,
+  Events, Timers, Reactions, Artifacts, Farm, Characters, Nations, the hubs and others.
+- Wired pages (`Wired.tsx`): the fixed markup is JSX; the old drawing code is kept nearly as it was in
+  `<Name>.wire.ts` and runs when the page shows, with `makeGI` (`dom.ts`) standing in for the old
+  `window.GI` and every listener, timer and observer in a bag that is emptied when the page goes.
+  Reruns, Artifact scorer, Weapons, Tier list, Birthdays, Achievements, Enemies, Wish simulator,
+  Player and the lobby are wired. Turning their drawing code into components is a later step.
+- The 120 character pages (`routes/gi/character.tsx`): the prebuilt page text (good for search
+  engines) plus the character script, ported the same way.
+
+## Tab pages
+
+Clash of Clans, the articles, About, Tekken and the home page are tabs of one layout per section
+(`routes/tabs`). A page shows today's body (`.legacy/content`), then runs today's scripts in today's
+order, each from `app/tabs/wires/<script>.wire.ts`. Those files are today's scripts with four changes:
+listeners, timers, animation frames, observers and things added to `<body>` go through the page's bag
+(`app/tabs/bag.ts`), so all of them stop when the page goes; top-level functions go on `window` as a
+classic script's did; DOMContentLoaded and load listeners run at once; and a few hand edits, each with a
+comment (the loading screen is the layout's own, the hover menus, help button and breadcrumb are taken
+down for the next tab, Firestore likes use `feedbackFirestore()`, the 3D model loads three.js from the
+same CDN as today). Regenerate a file after a change in parcore.com by porting the change by hand: the
+wires are code now, not a copy.
+
+Scripts from other sites (Google's tag and counter.dev on the CoC lobby) load once and stay.
+Like other player pages, `/coc/player/<TAG>` and `/coc/clan/<TAG>` need the host to send those
+addresses to the player and clan pages, as today's `_redirects` does on Netlify.
