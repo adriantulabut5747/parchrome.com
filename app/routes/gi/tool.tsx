@@ -13,6 +13,7 @@ import { Timers } from '~/sections/gi/Timers';
 import { Reactions } from '~/sections/gi/Reactions';
 import { Artifacts } from '~/sections/gi/Artifacts';
 import { Farm } from '~/sections/gi/Farm';
+import { Characters } from '~/sections/gi/Characters';
 import type { Route } from './+types/tool';
 import { GI } from './rebuilt';
 
@@ -29,6 +30,7 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [GI + '/reactions']: Reactions,
   [GI + '/artifacts']: Artifacts,
   [GI + '/farm']: Farm,
+  [GI + '/characters']: Characters,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {
