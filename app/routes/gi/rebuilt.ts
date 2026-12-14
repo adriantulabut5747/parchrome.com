@@ -27,6 +27,8 @@ export const GI_PAGES = [
   'birthdays',
   'achievements',
   'enemies',
+  'wish-simulator',
+  'player',
 ].map(p => `${GI}/${p}`);
 
 /** The character pages (routes/gi/character.tsx), one per slug. */

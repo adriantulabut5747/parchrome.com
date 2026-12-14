@@ -28,6 +28,7 @@ export default [
     ...MC_PAGES.map(p => route(p.slice(1), 'routes/mc/tool.tsx', { id: 'mc' + p.slice('/minecraft'.length).replace(/\//g, '-') })),
   ]),
   layout('routes/gi/layout.tsx', [
+    route('genshin-impact', 'routes/gi/tool.tsx', { id: 'gi-lobby' }),
     ...GI_PAGES.map(p => route(p.slice(1), 'routes/gi/tool.tsx', { id: 'gi' + p.slice('/genshin-impact'.length).replace(/\//g, '-') })),
     route('genshin-impact/characters/:slug', 'routes/gi/character.tsx', { id: 'gi-character' }),
   ]),

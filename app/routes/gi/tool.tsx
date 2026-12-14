@@ -22,10 +22,14 @@ import { TierList } from '~/sections/gi/TierList';
 import { Birthdays } from '~/sections/gi/Birthdays';
 import { Achievements } from '~/sections/gi/Achievements';
 import { Enemies } from '~/sections/gi/Enemies';
+import { WishSim } from '~/sections/gi/WishSim';
+import { Player } from '~/sections/gi/Player';
+import { Lobby } from '~/sections/gi/Lobby';
 import type { Route } from './+types/tool';
 import { GI } from './rebuilt';
 
 export const PAGES: Record<string, () => React.ReactNode> = {
+  [GI]: Lobby,
   [GI + '/database']: Discover,
   [GI + '/events']: Discover,
   [GI + '/tools']: Discover,
@@ -47,6 +51,8 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [GI + '/birthdays']: Birthdays,
   [GI + '/achievements']: Achievements,
   [GI + '/enemies']: Enemies,
+  [GI + '/wish-simulator']: WishSim,
+  [GI + '/player']: Player,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {

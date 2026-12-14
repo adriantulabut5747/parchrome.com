@@ -42,7 +42,7 @@ const Fixed = memo(function Fixed({ children }: { children: ReactNode }) {
   return <>{children}</>;
 });
 
-export function Wired({ className, wire, children }: { className: string; wire: (root: HTMLElement, b: Bag) => void; children: ReactNode }) {
+export function Wired({ className, wire, children, after }: { className: string; wire: (root: HTMLElement, b: Bag) => void; children: ReactNode; after?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const undo = useRef<(() => void) | null>(null);
   useLayoutEffect(() => {
@@ -75,6 +75,7 @@ export function Wired({ className, wire, children }: { className: string; wire: 
       <GiMain className={className}>
         <Fixed>{children}</Fixed>
       </GiMain>
+      {after && <Fixed>{after}</Fixed>}
     </div>
   );
 }
