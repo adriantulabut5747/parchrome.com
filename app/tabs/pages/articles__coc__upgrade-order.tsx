@@ -1,0 +1,616 @@
+// /articles/coc/upgrade-order: the page body (and anything it puts after the page, like dialogs), as React markup.
+// It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
+
+export function Body() {
+  return (
+    <>
+      <article className="ap">
+        {/* Banner with the category tag on its bottom edge, then the author
+           block + title (Minecraft.net article header, Adrian's pick). */}
+        <div className="ap-banner">
+          <img src="/clashofclans/articles/upgrade-order/banner.webp" width="1920" height="1080" alt="Upgrade in this order: Town Halls 14 to 18 climbing a staircase" decoding="async" fetchPriority="high" />
+          {' '}
+          <span className="ap-tag">Guide</span>
+        </div>
+        <header className="ap-header">
+          <div className="ap-author">
+            <img className="ap-avatar" src="/icons/parcore-avatar.webp" alt="Parcore" width="96" height="96" decoding="async" />
+            {' '}
+            <dl>
+              <dt>Written by</dt>
+              <dd>Parcore</dd>
+              <dt>Published</dt>
+              <dd>
+                <time dateTime="2026-10">Oct 2026</time>
+              </dd>
+            </dl>
+          </div>
+          <div className="ap-heading">
+            <h1>What to Upgrade First at Every Town Hall (The Full Upgrade Order)</h1>
+            <p className="ap-read">8 min read · Updated for 2026</p>
+          </div>
+        </header>
+        <details className="ap-toc" id="apToc">
+          <summary>Table of contents</summary>
+          <div className="ap-toc-label">Table of contents</div>
+          <ol>
+            <li>
+              <a href="#the-rule">The Rule: Offense, Defense, Walls</a>
+            </li>
+            <li>
+              <a href="#laboratory">The Real Secret: The Laboratory Never Sleeps</a>
+            </li>
+            <li>
+              <a href="#pets">The Pet House Is a Second Laboratory</a>
+            </li>
+            <li>
+              <a href="#rush">Should You Rush Town Hall?</a>
+            </li>
+            <li>
+              <a href="#th3">Town Hall 3</a>
+            </li>
+            <li>
+              <a href="#th4">Town Hall 4</a>
+            </li>
+            <li>
+              <a href="#th5">Town Hall 5</a>
+            </li>
+            <li>
+              <a href="#th6">Town Hall 6</a>
+            </li>
+            <li>
+              <a href="#th7">Town Hall 7</a>
+            </li>
+            <li>
+              <a href="#th8">Town Hall 8</a>
+            </li>
+            <li>
+              <a href="#th9">Town Hall 9</a>
+            </li>
+            <li>
+              <a href="#th10">Town Hall 10</a>
+            </li>
+            <li>
+              <a href="#th11">Town Hall 11</a>
+            </li>
+            <li>
+              <a href="#th12">Town Hall 12</a>
+            </li>
+            <li>
+              <a href="#th13">Town Hall 13</a>
+            </li>
+            <li>
+              <a href="#th14">Town Hall 14</a>
+            </li>
+            <li>
+              <a href="#th15">Town Hall 15</a>
+            </li>
+            <li>
+              <a href="#th16">Town Hall 16</a>
+            </li>
+            <li>
+              <a href="#th17">Town Hall 17</a>
+            </li>
+            <li>
+              <a href="#th18">Town Hall 18</a>
+            </li>
+            <li>
+              <a href="#mistakes">Common Mistakes to Avoid</a>
+            </li>
+            <li>
+              <a href="#faq">FAQ</a>
+            </li>
+            <li>
+              <a href="#summary">Summary</a>
+            </li>
+          </ol>
+        </details>
+        <div className="ap-body">
+          <h2 id="the-rule">The Rule: Offense, Defense, Walls</h2>
+          <p>Every new Town Hall unlocks dozens of upgrades at once, and the order you take them in decides how fast your account grows. The most common mistake is upgrading whatever is cheapest. That leaves a base with strong Cannons and an army that can't win a war attack.</p>
+          <p>Here is a general plan for players who war and want a strong army at every level. Your goals can change it: a farmer, a war player and a trophy pusher each weigh things a little differently.</p>
+          <ol>
+            <li>
+              <strong>Offense.</strong>
+              {' '}The Laboratory first, then the Clan Castle and Army Camps, then heroes, then the other offense buildings.
+            </li>
+            <li>
+              <strong>Defense.</strong>
+              {' '}The newest core defenses first, older defenses after.
+            </li>
+            <li>
+              <strong>Walls.</strong>
+              {' '}Last, with whatever loot is left over.
+            </li>
+          </ol>
+          <p>
+            <strong>Traps get their own step</strong>
+            , after defenses, in this order: Giga Bomb (from Town Hall 17) → Tornado Trap, if it has an upgrade available → Hidden Teslas → Skeleton Traps → Seeking Air Mines (the black air bombs) → Air Bombs (the red ones, which kill Healers easily) → Giant Bombs → Spring Traps → Bombs. Each Town Hall below lists only the traps it has.
+          </p>
+          <p>Your goal is not a base that looks maxed. Your goal is an army that wins. A stronger army wins more attacks, and those wins bring in the loot that pays for everything else.</p>
+          {/* SHOT: Builders menu (tap the builder count at the top) with every builder busy on an offense upgrade: Laboratory, a hero, an offense building */}
+          <h2 id="laboratory">The Real Secret: The Laboratory Never Sleeps</h2>
+          <p>The Laboratory is the slowest part of any account's progress. It researches without using a builder, so every hour it sits idle is time you never get back.</p>
+          <ul>
+            <li>
+              <strong>Upgrade it first.</strong>
+              {' '}Start the Laboratory upgrade as soon as your new Town Hall finishes. Every new research level depends on it. If you have a Hammer or Book of Building, use it here.
+            </li>
+            <li>
+              <strong>Keep it running.</strong>
+              {' '}Start your longest research before you go offline. Save short research for when you can check back in.
+            </li>
+          </ul>
+          {/* SHOT: Laboratory screen with a long research running and the timer visible */}
+          <div className="ap-note">
+            <b>What to research first</b>
+            {' '}
+            <p>The troops you use most. If you attack with Dragons, upgrade Dragons first. If you attack on the ground, upgrade your main ground troops first.</p>
+          </div>
+          <p>
+            <strong>Ground attackers: don't skip Super Wall Breakers.</strong>
+            {' '}They are one of the most valuable upgrades you can make. Keep them at the same level as the walls you attack. At that level, a Super Wall Breaker still breaks the wall even if it is destroyed before it gets there.
+          </p>
+          <p>
+            <strong>Save boosts for long research.</strong>
+            {' '}Research Potions and the Gold Pass research boost save hours on a long research and almost nothing on a short one.
+          </p>
+          <h2 id="pets">The Pet House Is a Second Laboratory</h2>
+          <p>The Pet House unlocks at Town Hall 14. Like the Laboratory, it upgrades pets without a builder, so keep it busy at all times.</p>
+          <ul>
+            <li>
+              <strong>Upgrade the Pet House right after the Laboratory.</strong>
+              {' '}Each new level unlocks new pets.
+            </li>
+            <li>
+              <strong>Upgrade the pets you actually use.</strong>
+              {' '}A pet only helps the hero it is assigned to.
+            </li>
+            <li>
+              <strong>Pets are offense.</strong>
+              {' '}They come before any defense.
+            </li>
+          </ul>
+          <p>Which pet to pair with each hero has its own guide:</p>
+          <div className="art-next" data-article="best-pets" data-label="Read next" />
+          <h2 id="rush">Should You Rush Town Hall?</h2>
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/upgrade-order/rushed-base.webp" width="1600" height="1000" alt="A high-level Town Hall surrounded by a level 1 Archer Tower, Cannon, Mortar, Air Defense and Wizard Tower" loading="lazy" decoding="async" />
+            <figcaption>A high-level Town Hall with level 1 defenses: rushing at its most extreme.</figcaption>
+          </figure>
+          <p>
+            <strong>It depends on how you play.</strong>
+            {' '}Some players max every building before moving up. Others move up as soon as they can. Both work. Here is the trade-off:
+          </p>
+          <div className="ap-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rushing: pros</th>
+                  <th>Rushing: cons</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>New troops, spells and defenses arrive sooner.</td>
+                  <td>In war, a rushed base gives up stars easily, and a weaker army wins fewer back.</td>
+                </tr>
+                <tr>
+                  <td>Bigger storages let you afford bigger upgrades.</td>
+                  <td>Your base is easier to raid while it catches up.</td>
+                </tr>
+                <tr>
+                  <td>A Hero Potion makes up for low hero levels in war.</td>
+                  <td>A Hero Potion is used up, so you need a new one for every war.</td>
+                </tr>
+                <tr>
+                  <td>A Power Potion makes up for low troop levels in war.</td>
+                  <td>A Power Potion is used up the same way.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            If{' '}
+            <a href="/articles/coc/hammer-jam">Hammer Jam</a>
+            {' '}is coming, moving up just before it can pay off: recent runs cut most Home Village upgrades in half. Bonuses change from event to event, so check them when it is announced.
+          </p>
+          <p>The Town Hall lists below are for players who want to develop each level before moving up. They are not the fastest route to a high Town Hall. If you rush, move up once your key offense is ready instead of finishing every defense first.</p>
+          <p>Whichever way you play, keep the Laboratory ahead. Your army is only as strong as your research.</p>
+          <h2 id="th3" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/3.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 3
+          </h2>
+          <p>The Laboratory unlocks at this level. Build it before anything else.</p>
+          <ol>
+            <li>Laboratory, then start researching right away.</li>
+            <li>Clan Castle and Army Camps.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Mortar → Archer Towers and Cannons.</li>
+            <li>Traps: Bombs.</li>
+            <li>Walls.</li>
+          </ol>
+          <h2 id="th4" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/4.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 4
+          </h2>
+          <p>Air Defense and Balloons unlock, and the Barbarian King joins your attacks. He can't defend or be upgraded yet, and he fights at reduced strength until Town Hall 6. Upgrades still take minutes at this stage, so move quickly.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Hero Hall, Clan Castle and Army Camps.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Air Defense → Mortar and Archer Towers.</li>
+            <li>Traps: Spring Traps → Bombs.</li>
+            <li>Walls.</li>
+          </ol>
+          <h2 id="th5" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/5.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 5
+          </h2>
+          <p>Spells unlock. Keep your offense moving right after the Laboratory.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Clan Castle and Army Camps, Hero Hall.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Air Defense → Wizard Tower → Mortars.</li>
+            <li>Traps: Air Bombs → Spring Traps → Bombs.</li>
+            <li>Walls.</li>
+          </ol>
+          <h2 id="th6" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/6.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 6
+          </h2>
+          <p>Healers unlock. Together with Giants, they make your first strong attack.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Clan Castle and Army Camps, Hero Hall.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Air Defense → Wizard Towers → Air Sweeper.</li>
+            <li>Traps: Air Bombs → Giant Bombs → Spring Traps → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          <h2 id="th7" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/7.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 7
+          </h2>
+          <p>Dark Elixir and the Rage Spell unlock, and the Barbarian King can finally be upgraded. Until now he could only attack. From this level on, upgrade order starts to matter.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Clan Castle and Army Camps, Hero Hall.</li>
+            <li>Dark Elixir Drill and Dark Elixir Storage. Heroes are paid for in Dark Elixir.</li>
+            <li>Barbarian King. Place his Hero Banner, then keep him upgrading for the whole Town Hall.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Air Defense → other defenses.</li>
+            <li>Traps: Hidden Teslas → Seeking Air Mines → Air Bombs → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          <h2 id="th8" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/8.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 8
+          </h2>
+          <p>The Archer Queen and the Dark Spell Factory unlock. From now on, keep one builder on a hero at all times.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Hero Hall, Clan Castle and Army Camps.</li>
+            <li>Archer Queen, then keep both heroes upgrading.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Air Defense → Wizard Towers → Bomb Tower → other defenses.</li>
+            <li>Traps: Hidden Teslas → Skeleton Traps → Seeking Air Mines → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          <h2 id="th9" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/9.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 9
+          </h2>
+          <p>The Minion Prince and X-Bows unlock. Hero levels now decide most war attacks.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Hero Hall, Clan Castle and Army Camps.</li>
+            <li>Minion Prince, then keep all three heroes upgrading.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: X-Bows → Air Defense → Wizard Towers → other defenses.</li>
+            <li>Traps: Hidden Teslas → Skeleton Traps → Seeking Air Mines → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          <p>
+            Bases:{' '}
+            <a className="ap-tool" href="/coc/town-hall-9/layouts">
+              <img src="/icons/coc-nav/th9.webp" alt="" loading="lazy" />
+              TH9 layouts
+            </a>
+            .
+          </p>
+          <h2 id="th10" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/10.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 10
+          </h2>
+          <p>Inferno Towers and Miners unlock. Hero upgrades now take long enough to tie up builders, so plan around them.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Clan Castle and Army Camps, Hero Hall.</li>
+            <li>Heroes. Keep one builder on them at all times.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Inferno Towers → X-Bows → other defenses.</li>
+            <li>Traps: Hidden Teslas → Skeleton Traps → Seeking Air Mines → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          <p>
+            Bases:{' '}
+            <a className="ap-tool" href="/coc/town-hall-10/layouts">
+              <img src="/icons/coc-nav/th10.webp" alt="" loading="lazy" />
+              TH10 layouts
+            </a>
+            .
+          </p>
+          <h2 id="th11" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/11.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 11
+          </h2>
+          <p>The Grand Warden and the Eagle Artillery unlock. Each is the top priority on its side.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Hero Hall, Clan Castle and Army Camps.</li>
+            <li>Grand Warden, then the other heroes.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Eagle Artillery → Inferno Towers → X-Bows and Air Defenses → other defenses.</li>
+            <li>Traps: Tornado Trap (if it can be upgraded) → Hidden Teslas → Skeleton Traps → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          <p>
+            Bases:{' '}
+            <a className="ap-tool" href="/coc/town-hall-11/layouts">
+              <img src="/icons/coc-nav/th11.webp" alt="" loading="lazy" />
+              TH11 layouts
+            </a>
+            .
+          </p>
+          <h2 id="th12" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/12.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 12
+          </h2>
+          <p>Siege machines unlock and become part of every war attack.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Clan Castle and Army Camps, Hero Hall.</li>
+            <li>Heroes.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Eagle Artillery → Inferno Towers → X-Bows and Air Defenses → other defenses.</li>
+            <li>Traps: Tornado Trap (if it can be upgraded) → Hidden Teslas → Skeleton Traps → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          <p>
+            Bases:{' '}
+            <a className="ap-tool" href="/coc/town-hall-12/layouts">
+              <img src="/icons/coc-nav/th12.webp" alt="" loading="lazy" />
+              TH12 layouts
+            </a>
+            .
+          </p>
+          <h2 id="th13" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/13.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 13
+          </h2>
+          <p>The Royal Champion and the Scattershot unlock. With more heroes to upgrade, builders run short. Give heroes priority.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Hero Hall, Clan Castle and Army Camps.</li>
+            <li>Royal Champion, then the other heroes.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Eagle Artillery → Scattershots → Inferno Towers → X-Bows and Air Defenses → other defenses.</li>
+            <li>Traps: Tornado Trap (if it can be upgraded) → Hidden Teslas → Skeleton Traps → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          <p>
+            Bases:{' '}
+            <a className="ap-tool" href="/coc/town-hall-13/layouts">
+              <img src="/icons/coc-nav/th13.webp" alt="" loading="lazy" />
+              TH13 layouts
+            </a>
+            .
+          </p>
+          <h2 id="th14" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/14.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 14
+          </h2>
+          <p>The Pet House unlocks. Build it right away: like the Laboratory, it upgrades without a builder.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Clan Castle and Army Camps, Hero Hall.</li>
+            <li>
+              Pet House. Keep it busy (see{' '}
+              <a href="#pets">the Pet House section</a>
+              ).
+            </li>
+            <li>Heroes.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Eagle Artillery → Builder's Huts (at least to level 1) → Scattershots → Inferno Towers → X-Bows and Air Defenses → other defenses.</li>
+            <li>Traps: Tornado Trap (if it can be upgraded) → Hidden Teslas → Skeleton Traps → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          {/* SHOT: Pet House screen with a pet upgrade running */}
+          <p>
+            Bases:{' '}
+            <a className="ap-tool" href="/coc/town-hall-14/layouts">
+              <img src="/icons/coc-nav/th14.webp" alt="" loading="lazy" />
+              TH14 layouts
+            </a>
+            .
+          </p>
+          <h2 id="th15" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/15.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 15
+          </h2>
+          <p>The Dragon Duke, new pets, the Monolith and the Spell Tower unlock. Upgrade the Pet House early, since the new pets need it.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Hero Hall, Clan Castle and Army Camps.</li>
+            <li>Pet House.</li>
+            <li>Dragon Duke, then the other heroes.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Eagle Artillery → Monolith and Spell Towers → Inferno Towers → Scattershots → X-Bows and Air Defenses → other defenses.</li>
+            <li>Traps: Tornado Trap (if it can be upgraded) → Hidden Teslas → Skeleton Traps → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          <p>
+            Bases:{' '}
+            <a className="ap-tool" href="/coc/town-hall-15/layouts">
+              <img src="/icons/coc-nav/th15.webp" alt="" loading="lazy" />
+              TH15 layouts
+            </a>
+            .
+          </p>
+          <h2 id="th16" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/16.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 16
+          </h2>
+          <p>Upgrade times are now long enough that one idle builder overnight costs you days. Start the longest upgrades before you log off.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Army Camps, Hero Hall.</li>
+            <li>Pet House, for the new pets.</li>
+            <li>Heroes.</li>
+            <li>Offense buildings.</li>
+            <li>Clan Castle: skip it (see below).</li>
+            <li>Defenses: Eagle Artillery → Monolith → merged defenses (Ricochet Cannon, Multi-Archer Tower) → Inferno Towers → Scattershots → X-Bows and Air Defenses → other defenses.</li>
+            <li>Traps: Tornado Trap (if it can be upgraded) → Hidden Teslas → Skeleton Traps → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          <p>
+            <strong>Skip the Clan Castle here.</strong>
+            {' '}Its Town Hall 16 upgrade only adds room for one more siege machine, and most armies don't use it. Spend that builder on something your attacks feel.
+          </p>
+          <p>
+            Bases:{' '}
+            <a className="ap-tool" href="/coc/town-hall-16/layouts">
+              <img src="/icons/coc-nav/th16.webp" alt="" loading="lazy" />
+              TH16 layouts
+            </a>
+            .
+          </p>
+          <h2 id="th17" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/17.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 17
+          </h2>
+          <p>The order stays the same, with longer timers. Upgrade the Hero Hall before your heroes, because it raises their maximum level. The Town Hall weapon can be upgraded again (levels 1 to 5): do it before the Monolith.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Clan Castle and Army Camps, Hero Hall.</li>
+            <li>Heroes.</li>
+            <li>Pet House.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Town Hall weapon → Monolith → merged defenses (Multi-Gear Tower, Ricochet Cannon, Multi-Archer Tower) → Inferno Towers → Scattershots → X-Bows and Air Defenses → other defenses.</li>
+            <li>Traps: Giga Bomb → Tornado Trap (if it can be upgraded) → Hidden Teslas → other traps.</li>
+            <li>Walls.</li>
+          </ol>
+          <p>
+            Bases:{' '}
+            <a className="ap-tool" href="/coc/town-hall-17/layouts">
+              <img src="/icons/coc-nav/th17.webp" alt="" loading="lazy" />
+              TH17 layouts
+            </a>
+            .
+          </p>
+          <h2 id="th18" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/18.webp" alt="" width="40" height="40" loading="lazy" />
+            Town Hall 18
+          </h2>
+          <p>The highest level, so there is nothing left to rush toward. On defense, start with the Guardians: the Logger first, then the Longshot and the Smasher.</p>
+          <p>Guardians are not buildings. They defend from the Town Hall, and only the one you select defends at a time. Each upgrade needs a builder, and a Guardian that is upgrading can't defend in multiplayer battles, so select another one while it upgrades.</p>
+          <ol>
+            <li>Laboratory.</li>
+            <li>Clan Castle and Army Camps, Hero Hall.</li>
+            <li>Heroes.</li>
+            <li>Pet House.</li>
+            <li>Offense buildings.</li>
+            <li>Defenses: Logger → Longshot and Smasher → Revenge Tower and Super Wizard Tower → Monolith → merged defenses (Multi-Gear Tower, Ricochet Cannon, Multi-Archer Tower) → Inferno Towers → Scattershots → X-Bows and Air Defenses → other defenses.</li>
+            <li>Traps: Giga Bomb → Tornado Trap (if it can be upgraded) → Hidden Teslas → other traps.</li>
+            <li>Walls. Expect to be walling for a long time.</li>
+          </ol>
+          <p>
+            Bases:{' '}
+            <a className="ap-tool" href="/coc/town-hall-18/layouts">
+              <img src="/icons/coc-nav/th18.webp" alt="" loading="lazy" />
+              TH18 layouts
+            </a>
+            .
+          </p>
+          <h2 id="mistakes">Common Mistakes to Avoid</h2>
+          <ul>
+            <li>
+              <strong>Upgrading defenses before offense.</strong>
+              {' '}A strong base still loses loot to a strong army. A strong army wins wars and farms faster.
+            </li>
+            <li>
+              <strong>Leaving the Laboratory idle overnight.</strong>
+              {' '}It is the most common mistake in the game, and the most costly.
+            </li>
+            <li>
+              <strong>Spending a builder on walls while a hero waits.</strong>
+              {' '}Walls get the builders and loot that are left over.
+            </li>
+            <li>
+              <strong>Letting storages fill up.</strong>
+              {' '}Once they are full, the loot from every extra attack is wasted. Spend it on walls: the{' '}
+              <a className="ap-tool" href="/coc/tools/walls">
+                <img src="/clashofclans/coctools/th17-wall.webp" alt="" loading="lazy" />
+                wall calculator
+              </a>
+              {' '}shows how many your storages can pay for.
+            </li>
+            <li>
+              <strong>Moving up with outdated research.</strong>
+              {' '}You can upgrade your Town Hall whenever you like, but a higher Town Hall with a weak army only makes you a bigger target.
+            </li>
+          </ul>
+          <p>Laboratory first. Offense second. Walls with whatever is left.</p>
+          <h2 id="faq">FAQ</h2>
+          <h3>What should I upgrade first in Clash of Clans?</h3>
+          <p>The Laboratory, at every new Town Hall. Then offense (the Clan Castle and Army Camps, heroes and other offense buildings), then defenses, and walls last.</p>
+          <h3>Should I upgrade offense or defense first in Clash of Clans?</h3>
+          <p>Offense. A stronger army wins more wars and farms faster, and that loot pays for your defenses later.</p>
+          <h3>When should I upgrade my Town Hall in Clash of Clans?</h3>
+          <p>Whenever you feel ready. You don't need to max a Town Hall before moving up. Just before Hammer Jam can pay off, since recent runs cut most upgrades in half, but check the event's bonuses first.</p>
+          {/* Summary card: every takeaway in one place, at the end (Adrian's pick). */}
+          <div className="ap-summary" id="summary">
+            <b>Summary</b>
+            {' '}
+            <ul>
+              <li>A general plan: offense first (Laboratory, then Clan Castle and Army Camps), then defense, then walls. Your goals can change it.</li>
+              <li>
+                <strong>The real secret:</strong>
+                {' '}upgrade the Laboratory first at every new Town Hall, and never let it sit idle.
+              </li>
+              <li>Start your longest research and upgrades before you log off.</li>
+              <li>From TH14, the Pet House works like a second Laboratory: no builder needed, so keep it busy.</li>
+              <li>From TH7, keep one builder on a hero at all times.</li>
+              <li>Defense order from TH11 to TH16: Eagle Artillery → Monolith (plus Spell Towers at TH15) → merged defenses → Inferno Towers and Scattershots (Scattershots first at TH13 and TH14; at TH14 the Builder's Huts come before both) → X-Bows and Air Defenses → other defenses → traps. TH17 and TH18 have no Eagle Artillery. At TH17 the Town Hall weapon comes first; at TH18 the Guardians do (Logger, then Longshot and Smasher), then the Revenge Tower and Super Wizard Tower.</li>
+              <li>Rushing and maxing both work. Moving up just before Hammer Jam can pay off; check that event's bonuses first.</li>
+            </ul>
+          </div>
+        </div>
+        <aside className="ap-more">
+          <h2>More for Clash of Clans</h2>
+          <div className="ap-more-list">
+            <a href="/coc/tools/walls">
+              <img src="/clashofclans/coctools/th17-wall.webp" alt="" loading="lazy" />
+              Wall calculator
+              <span>See how many walls your storages can pay for.</span>
+            </a>
+            {' '}
+            <a href="/coc/town-hall-18/layouts">
+              <img src="/icons/coc-nav/th18.webp" alt="" loading="lazy" />
+              TH18 base layouts
+              <span>Copy a tested base straight into the game.</span>
+            </a>
+            {' '}
+            <a href="/coc/tools/army-maker">
+              <img src="/clashofclans/coctools/army-camp.webp" alt="" loading="lazy" />
+              Army maker
+              <span>Build an army and share it as a link.</span>
+            </a>
+          </div>
+        </aside>
+      </article>
+    </>
+  );
+}

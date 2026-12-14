@@ -709,6 +709,8 @@ BAG.on(window, 'popstate', () => {
     data.guides.concat(data.upcoming || []).forEach(function (g) {
       if (onTool(g)) trail = (g.crumbParent ? [g.crumbParent] : []).concat({ text: g.crumbText || g.name || g.label, href: g.href });
     });
+    // The Tools page itself (Dec 2026): COC > Tools, like every tool under it (it had only its title).
+    if (!trail && currentPage === '/coc/tools') trail = [{ text: 'Tools', href: '/coc/tools/' }];
     if (!trail) return;
     // Desktop has the room for the full name; phones keep "COC" (Oct 2026).
     trail.unshift({

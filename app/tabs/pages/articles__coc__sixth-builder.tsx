@@ -1,0 +1,575 @@
+// /articles/coc/sixth-builder: the page body (and anything it puts after the page, like dialogs), as React markup.
+// It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
+
+export function Body() {
+  return (
+    <>
+      <article className="ap">
+        {/* BANNER: Parchrome thumbnail style (Oct 11 2026, made in Figma), 1366x768 export.
+           thumb.webp is the same picture at 800x450. Layers: Downloads/parcore.com/_canva/sixth-builder/. */}
+        <div className="ap-banner">
+          <img src="/clashofclans/articles/sixth-builder/banner.webp" width="1366" height="768" alt="One more hammer: O.T.T.O and B.O.B beside a hammer, above the five B.O.B Control levels" decoding="async" fetchPriority="high" />
+          {' '}
+          <span className="ap-tag">Guide</span>
+        </div>
+        <header className="ap-header">
+          <div className="ap-author">
+            <img className="ap-avatar" src="/icons/parcore-avatar.webp" alt="Parcore" width="96" height="96" decoding="async" />
+            {' '}
+            <dl>
+              <dt>Written by</dt>
+              <dd>Parcore</dd>
+              <dt>Published</dt>
+              <dd>
+                <time dateTime="2026-10">Oct 2026</time>
+              </dd>
+            </dl>
+          </div>
+          <div className="ap-heading">
+            <h1>The Fastest Way to Unlock Your 6th Builder</h1>
+            <p className="ap-read">8 min read · Updated for 2026</p>
+          </div>
+        </header>
+        <details className="ap-toc" id="apToc">
+          <summary>Table of contents</summary>
+          <div className="ap-toc-label">Table of contents</div>
+          <ol>
+            <li>
+              <a href="#how">Your Checklist for B.O.B</a>
+            </li>
+            <li>
+              <a href="#rush">Should You Max Your Builder Base?</a>
+            </li>
+            <li>
+              <a href="#req1">Requirement 1: Gear Up the Big Three</a>
+            </li>
+            <li>
+              <a href="#req2">Requirement 2: Skip to Level 18</a>
+            </li>
+            <li>
+              <a href="#req3">Requirement 3: One Mortar, Two Requirements</a>
+            </li>
+            <li>
+              <a href="#req4">Requirement 4: Balance Your Heroes</a>
+            </li>
+            <li>
+              <a href="#order">The Order to Follow</a>
+            </li>
+            <li>
+              <a href="#secret">The Real Secret: One-Troop Elixir Farming</a>
+            </li>
+            <li>
+              <a href="#resources">Speed-Ups You Are Leaving Behind</a>
+            </li>
+            <li>
+              <a href="#routine">Your Daily Routine</a>
+            </li>
+            <li>
+              <a href="#hammer-jam">Don't Wait for Hammer Jam to Unlock B.O.B</a>
+            </li>
+            <li>
+              <a href="#mistakes">Stop Wasting Months Like This</a>
+            </li>
+            <li>
+              <a href="#timeline">How Long Will It Take?</a>
+            </li>
+            <li>
+              <a href="#faq">FAQ</a>
+            </li>
+            <li>
+              <a href="#summary">Summary</a>
+            </li>
+          </ol>
+        </details>
+        <div className="ap-body">
+          <h2 id="how">Your Checklist for B.O.B</h2>
+          <p>Most players get stuck at five builders. The 6th one can't be bought with gems. You earn it on the Builder Base.</p>
+          <p>
+            The 6th Builder is called{' '}
+            <strong>B.O.B</strong>
+            , short for “Builder’s Other Builder”. This is how you get him:
+          </p>
+          <ol>
+            <li>
+              Upgrade your Builder Base to{' '}
+              <strong>Builder Hall 9</strong>
+              .
+            </li>
+            <li>
+              Build the{' '}
+              <strong>B.O.B Control</strong>
+              . It costs 100,000 Builder Gold and starts at level 1.
+            </li>
+            <li>Finish a requirement, then upgrade the B.O.B Control. Each finished requirement unlocks one more level.</li>
+            <li>
+              At{' '}
+              <strong>level 5</strong>
+              , you can place B.O.B's Hut in your Home Village. That is your 6th builder, and he stays for good.
+            </li>
+          </ol>
+          <div className="ap-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>B.O.B Control Level</th>
+                  <th>Requirement</th>
+                  <th>What You Need</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2</td>
+                  <td>Gear ups</td>
+                  <td>Gear up the Cannon, Archer Tower and Mortar</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Troop</td>
+                  <td>Any Builder Base troop at level 18</td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>Defense</td>
+                  <td>Any Builder Base defense at level 9</td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>Heroes</td>
+                  <td>Battle Machine and Battle Copter levels adding up to 45</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The upgrades go in this order, but the work doesn't have to. You can work on all four requirements at the same time.{' '}
+            <strong>Start with the slowest ones</strong>
+            , not the easiest.
+          </p>
+          <h2 id="rush">Should You Max Your Builder Base?</h2>
+          <p>
+            <strong>No. Rush it.</strong>
+            {' '}Only upgrade what the four requirements need. Anything else uses up builders and resources that should go toward B.O.B.
+          </p>
+          <p>Three Builder Halls matter:</p>
+          <ul>
+            <li>
+              <strong>Builder Hall 6</strong>
+              {' '}gives you O.T.T.O, a second builder for the Builder Base. Get here first.
+            </li>
+            <li>
+              <strong>Builder Hall 9</strong>
+              {' '}lets you build the B.O.B Control.
+            </li>
+            <li>
+              <strong>Builder Hall 10</strong>
+              {' '}unlocks the Electro Fire Wizard, the shortcut for Requirement 2. This is the Builder Hall to aim for.
+            </li>
+          </ul>
+          <p>
+            <strong>What to upgrade first, at every Builder Hall:</strong>
+            {' '}heroes → anything a requirement needs → everything else can wait.
+          </p>
+          <h2 id="req1">Requirement 1: Gear Up the Big Three</h2>
+          <p>A gear up is a special upgrade for three Home Village defenses: the Cannon, the Archer Tower and the Mortar. You need all three.</p>
+          <div className="ap-forms ap-forms-3">
+            <div>
+              <img src="/clashofclans/articles/sixth-builder/cannon-geared.webp" alt="Geared up Cannon" loading="lazy" decoding="async" />
+              <span>Geared up Cannon</span>
+            </div>
+            <div>
+              <img src="/clashofclans/articles/sixth-builder/archer-tower-geared.webp" alt="Geared up Archer Tower" loading="lazy" decoding="async" />
+              <span>Geared up Archer Tower</span>
+            </div>
+            <div>
+              <img src="/clashofclans/articles/sixth-builder/mortar-geared.webp" alt="Geared up Mortar" loading="lazy" decoding="async" />
+              <span>Geared up Mortar</span>
+            </div>
+          </div>
+          <p>Before a gear up is available, two buildings must reach a set level: the defense in your Home Village, and a matching defense on your Builder Base.</p>
+          <div className="ap-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Gear Up</th>
+                  <th>Home Village</th>
+                  <th>Builder Base</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cannon</td>
+                  <td>Cannon, level 7</td>
+                  <td>Double Cannon, level 4</td>
+                </tr>
+                <tr>
+                  <td>Archer Tower</td>
+                  <td>Archer Tower, level 10</td>
+                  <td>Archer Tower, level 6</td>
+                </tr>
+                <tr>
+                  <td>Mortar</td>
+                  <td>Mortar, level 8</td>
+                  <td>Multi Mortar, level 8</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="req2">Requirement 2: Skip to Level 18</h2>
+          <p>This requirement asks for one Builder Base troop at level 18. Most troops start at level 1, so getting one to 18 takes a long chain of Star Lab research.</p>
+          <p>The shortcut: troops unlocked later don't start at level 1. They start at a minimum level, and the later the troop, the higher it starts.</p>
+          <div className="ap-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Troop</th>
+                  <th>Builder Barracks</th>
+                  <th>Starts At</th>
+                  <th>Upgrades to 18</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Baby Dragon</td>
+                  <td>6</td>
+                  <td>Level 5</td>
+                  <td>13</td>
+                </tr>
+                <tr>
+                  <td>Power P.E.K.K.A</td>
+                  <td>10</td>
+                  <td>Level 13</td>
+                  <td>5</td>
+                </tr>
+                <tr>
+                  <td>Hog Glider</td>
+                  <td>11</td>
+                  <td>Level 15</td>
+                  <td>3</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong>Electro Fire Wizard</strong>
+                  </td>
+                  <td>
+                    <strong>12</strong>
+                  </td>
+                  <td>
+                    <strong>Level 17</strong>
+                  </td>
+                  <td>
+                    <strong>1</strong>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            <strong>The Electro Fire Wizard starts at level 17.</strong>
+            {' '}One upgrade takes it from the day you unlock it to the level B.O.B needs.
+          </p>
+          <figure className="ap-fig" style={{ maxWidth: "180px", marginInline: "auto" }}>
+            <img src="/clashofclans/coctools/units/bb-electrofire-wizard.webp" width="128" height="128" alt="Electro Fire Wizard, the Builder Base troop used for B.O.B's level 18 requirement" loading="lazy" decoding="async" />
+            <figcaption>The Electro Fire Wizard unlocks at level 17. Level 18 is one upgrade away.</figcaption>
+          </figure>
+          <ol>
+            <li>At Builder Hall 10, upgrade the Builder Barracks to level 12. The Electro Fire Wizard unlocks at level 17.</li>
+            <li>Upgrade the Star Lab to level 10. Level 18 research needs it.</li>
+            <li>
+              Start the level 18 research. Finish it right away with a{' '}
+              <strong>Book of Fighting</strong>
+              {' '}or a{' '}
+              <strong>Hammer of Fighting</strong>
+              {' '}from the League Shop.
+            </li>
+          </ol>
+          <p>That is the only troop you need to research. You don't even have to attack with it.</p>
+          <h2 id="req3">Requirement 3: One Mortar, Two Requirements</h2>
+          <p>
+            This requirement asks for any Builder Base defense at level 9.{' '}
+            <strong>Pick the Multi Mortar.</strong>
+          </p>
+          <p>The Mortar gear up already needs the Multi Mortar at level 8. One more upgrade takes it to 9 and finishes this requirement too. Any other defense has to climb all the way to 9 on its own.</p>
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/sixth-builder/multi-mortar-9.webp" width="1330" height="980" alt="Builder Base Multi Mortar info screen at level 9" loading="lazy" decoding="async" />
+            <figcaption>The Multi Mortar at level 9: one upgrade past the gear up's level 8, and the defense requirement is done.</figcaption>
+          </figure>
+          <h2 id="req4">Requirement 4: Balance Your Heroes</h2>
+          <div className="ap-chips">
+            <span className="ap-chip">
+              <img src="/clashofclans/coctools/units/bb-battle-machine.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+              Battle Machine
+            </span>
+            <span className="ap-chip">
+              <img src="/clashofclans/coctools/units/bb-battle-copter.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+              Battle Copter
+            </span>
+          </div>
+          <p>
+            The levels of your Battle Machine and Battle Copter must add up to{' '}
+            <strong>45</strong>
+            .{' '}
+            <strong>Take the Battle Machine to 23 and the Battle Copter to 22.</strong>
+          </p>
+          <p>Both heroes cost the same at every level from 16 up: level 23 costs 3.3M Builder Elixir on either one. Each level costs more and takes longer than the one before. So a split that pushes one hero high pays for the most expensive levels, and leaves the other hero's cheap ones unused.</p>
+          <div className="ap-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Battle Machine / Battle Copter</th>
+                  <th>Builder Elixir</th>
+                  <th>Days (both upgrading)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>23 / 22</strong>
+                  </td>
+                  <td>
+                    <strong>43.9M</strong>
+                  </td>
+                  <td>
+                    <strong>35</strong>
+                  </td>
+                </tr>
+                <tr>
+                  <td>22 / 23</td>
+                  <td>43.9M</td>
+                  <td>40</td>
+                </tr>
+                <tr>
+                  <td>25 / 20</td>
+                  <td>44.5M</td>
+                  <td>45</td>
+                </tr>
+                <tr>
+                  <td>28 / 17</td>
+                  <td>46.9M</td>
+                  <td>63</td>
+                </tr>
+                <tr>
+                  <td>30 / 15</td>
+                  <td>49.5M</td>
+                  <td>75</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Counted from both heroes at level 15. The Builder Elixir gap is real but small.{' '}
+            <strong>The time gap is the reason to split evenly:</strong>
+            {' '}23/22 finishes in about 5 weeks, 30/15 takes over 10.
+          </p>
+          <ul>
+            <li>
+              <strong>Put the extra level on the Battle Machine.</strong>
+              {' '}Its levels 16 to 20 take 4 days each, the Battle Copter's take 5. Same Elixir, 5 days sooner.
+            </li>
+            <li>
+              <strong>Battle Machine already past 23?</strong>
+              {' '}Don't level it further. Upgrade the Battle Copter until the two add up to 45.
+            </li>
+            <li>
+              <strong>Never leave a hero idle.</strong>
+              {' '}Heroes are usually the slowest requirement. The 35 days only hold if both upgrade at the same time, nonstop.
+            </li>
+          </ul>
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/sixth-builder/bob-control-2.webp" width="1327" height="982" alt="B.O.B Control at level 2, its upgrade screen showing two requirements done in green and two still open in red" loading="lazy" decoding="async" />
+            <figcaption>The B.O.B Control tracks all four requirements. Green is done, red is still open.</figcaption>
+          </figure>
+          <h2 id="order">The Order to Follow</h2>
+          <p>
+            <strong>Start the Multi Mortar early.</strong>
+            {' '}It takes the longest of the three to get ready.
+          </p>
+          <p>Go from top to bottom. Everything except the last step can start before the B.O.B Control is built.</p>
+          <ol>
+            <li>
+              <strong>Reach Builder Hall 6</strong>
+              {' '}to get O.T.T.O, your second Builder Base builder.
+            </li>
+            <li>
+              <strong>Keep both heroes upgrading</strong>
+              {' '}nonstop, from the day you unlock them.
+            </li>
+            <li>
+              <strong>Prepare the gear ups.</strong>
+              {' '}On the Builder Base: Double Cannon to 4, Archer Tower to 6, Multi Mortar to 8. Then do the three gear ups in your Home Village.
+            </li>
+            <li>
+              <strong>Reach Builder Hall 9</strong>
+              {' '}and build the B.O.B Control.
+            </li>
+            <li>
+              <strong>Upgrade the Multi Mortar to level 9.</strong>
+            </li>
+            <li>
+              <strong>Reach Builder Hall 10.</strong>
+              {' '}Builder Barracks to 12, Star Lab to 10, then take the Electro Fire Wizard to 18 with a Book or Hammer of Fighting.
+            </li>
+            <li>
+              <strong>Upgrade the B.O.B Control</strong>
+              {' '}each time a requirement is done. At level 5, place B.O.B's Hut in your Home Village.
+            </li>
+          </ol>
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/sixth-builder/bob-control-5.webp" width="1427" height="1075" alt="B.O.B Control at level 5 with all four requirements ticked green and the message B.O.B completed" loading="lazy" decoding="async" />
+            <figcaption>All four requirements done: the B.O.B Control hits level 5 and B.O.B moves to your Home Village.</figcaption>
+          </figure>
+          <h2 id="secret">The Real Secret: One-Troop Elixir Farming</h2>
+          <p>
+            Builder Elixir is what slows you down. Hero upgrades and Star Lab research use a lot of it.{' '}
+            <strong>Don't farm it with full attacks. Farm it with one troop.</strong>
+          </p>
+          <ol>
+            <li>Start a Builder Base attack.</li>
+            <li>Drop one troop.</li>
+            <li>Tap Surrender.</li>
+          </ol>
+          <figure className="ap-fig">
+            <video src="/clashofclans/articles/sixth-builder/one-troop-surrender.mp4" poster="/clashofclans/articles/sixth-builder/one-troop-surrender.webp" width="960" height="600" autoPlay muted loop playsInline preload="metadata" aria-label="A Builder Base attack: one Battle Machine dropped, then Surrender, ending at 0%" />
+            <figcaption>One troop down, then Surrender. Each run takes a few seconds.</figcaption>
+          </figure>
+          <p>
+            <strong>Why it works:</strong>
+            {' '}every attack you start, even one you surrender, also sends an attack at your own base. Your defenses earn Builder Elixir for defending it, and it lands in the{' '}
+            <strong>Elixir Cart</strong>
+            {' '}next to the Boat.
+          </p>
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/sixth-builder/elixir-cart.webp" width="1600" height="1000" alt="Elixir Cart holding 216,000 of 1,600,000 Builder Elixir from defense rewards" loading="lazy" decoding="async" />
+            <figcaption>Defense rewards pile up in the Elixir Cart: 216,000 here, out of a 1.6 million limit.</figcaption>
+          </figure>
+          <p>Each run takes a few seconds, so you can do many in a row. The cart has a limit: empty it before it fills up.</p>
+          <div className="ap-note">
+            <b>Only use it when both are true</b>
+            {' '}
+            <ul>
+              <li>
+                <strong>Only Elixir upgrades are left.</strong>
+                {' '}Surrendering earns no Builder Gold.
+              </li>
+              <li>
+                <strong>You don't mind losing trophies.</strong>
+                {' '}Every surrender costs trophies. Trophies set your Builder Base league, and your league sets how much the Star Bonus pays. Drop a league and every Star Bonus gets smaller.
+              </li>
+            </ul>
+          </div>
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/sixth-builder/raid-medal-trader.webp" width="1600" height="1025" alt="The Trader's Raid Medals tab in Weekly Deals, with the Builder Gold and Builder Elixir deals sold out" loading="lazy" decoding="async" />
+            <figcaption>The Trader's Raid Medals tab: Builder Gold and Builder Elixir, bought out for the week.</figcaption>
+          </figure>
+          <h2 id="resources">Speed-Ups You Are Leaving Behind</h2>
+          <ul>
+            <li>
+              <strong>Raid Medals:</strong>
+              {' '}every week, buy the{' '}
+              <strong>Builder Gold</strong>
+              {' '}and{' '}
+              <strong>Builder Elixir</strong>
+              {' '}deals in the Trader's Raid Medals tab first. They pay for the upgrades B.O.B needs. Spend what's left on Clock Tower Potions.
+            </li>
+            <li>
+              <strong>Star Bonus:</strong>
+              {' '}collect it every time it is ready.
+            </li>
+            <li>
+              <strong>Clock Tower:</strong>
+              {' '}upgrade it early and use it. From Builder Hall 6, when both builders are busy, each boost speeds up two upgrades at once.
+            </li>
+            <li>
+              <strong>B.O.T.O's Shack (1,000 gems):</strong>
+              {' '}one more Builder Base builder, so one more upgrade runs at the same time.
+            </li>
+          </ul>
+          <h2 id="routine">Your Daily Routine</h2>
+          <ol>
+            <li>Collect your Star Bonus.</li>
+            <li>Start every upgrade you can afford, heroes first.</li>
+            <li>Only Elixir upgrades left? Farm with one-troop attacks until you can pay for the next one, then empty the Elixir Cart.</li>
+            <li>Use the Clock Tower.</li>
+            <li>Once a week, buy Builder Gold and Builder Elixir from the Trader with Raid Medals.</li>
+          </ol>
+          <h2 id="hammer-jam">Don't Wait for Hammer Jam to Unlock B.O.B</h2>
+          <p>Hammer Jam discounts Home Village upgrades, not Builder Base upgrades. Keep working on B.O.B's requirements as soon as you can; waiting for Hammer Jam will not make Builder Base progress cheaper or faster. Once unlocked, B.O.B can help with discounted Home Village upgrades during the event.</p>
+          <p>Hammer Jam usually returns in early November.</p>
+          <div className="art-next" data-article="hammer-jam" data-label="Read next" />
+          <h2 id="mistakes">Stop Wasting Months Like This</h2>
+          <ul>
+            <li>
+              <strong>Upgrading Builder Base walls.</strong>
+              {' '}Walls don't count for any of the four requirements.
+            </li>
+            <li>
+              <strong>Upgrading random troops.</strong>
+              {' '}Only the Electro Fire Wizard needs an upgrade. Every other troop upgrade spends Elixir your heroes need.
+            </li>
+            <li>
+              <strong>Leaving a hero idle.</strong>
+              {' '}Heroes are usually the slowest requirement, so every idle day pushes B.O.B back.
+            </li>
+            <li>
+              <strong>Stopping play while heroes upgrade.</strong>
+              {' '}You will need Builder Elixir for the next level, so keep farming.
+            </li>
+          </ul>
+          <h2 id="timeline">How Long Will It Take?</h2>
+          <p>
+            <strong>About 3 to 6 months</strong>
+            {' '}if you play every day. If you skip days, expect about twice as long.
+          </p>
+          <p>Three things make it faster: one-troop Elixir farming, spending Raid Medals every week, and using a Book of Fighting or Hammer of Fighting on the Electro Fire Wizard.</p>
+          <h2 id="faq">FAQ</h2>
+          <h3>How do you unlock the 6th Builder in Clash of Clans?</h3>
+          <p>Reach Builder Hall 9 and build the B.O.B Control. Then complete four requirements: three gear ups, a troop at level 18, a defense at level 9, and 45 hero levels in total. When the B.O.B Control reaches level 5, B.O.B unlocks.</p>
+          <h3>How long does it take to unlock the 6th Builder?</h3>
+          <p>About 3 to 6 months if you play every day. Playing less can take about twice as long.</p>
+          <h3>What is the fastest way to get the 6th Builder?</h3>
+          <p>Rush the Builder Base, use a Book of Fighting or Hammer of Fighting to take the Electro Fire Wizard to level 18, split the heroes 23 and 22, and farm Builder Elixir with one-troop surrender attacks once only Elixir upgrades are left.</p>
+          {/* Summary card: every takeaway in one place, at the end (Adrian's pick). */}
+          <div className="ap-summary" id="summary">
+            <b>Summary</b>
+            {' '}
+            <ul>
+              <li>The 6th Builder is B.O.B. Build the B.O.B Control at Builder Hall 9 and upgrade it to level 5.</li>
+              <li>Four requirements: three gear ups, a level 18 troop, a level 9 defense and 45 hero levels.</li>
+              <li>Rush the Builder Base. Builder Hall 10 is the one to aim for.</li>
+              <li>The Electro Fire Wizard unlocks at level 17. One upgrade, finished with a Book or Hammer of Fighting, takes it to 18.</li>
+              <li>Upgrade the Multi Mortar to level 9. It covers the Mortar gear up and the defense requirement.</li>
+              <li>Battle Machine 23, Battle Copter 22. It is the cheapest split and finishes about 40 days sooner than 30/15.</li>
+              <li>Skip Builder Base walls and random troop upgrades.</li>
+              <li>
+                <strong>The secret:</strong>
+                {' '}once only Elixir upgrades are left, drop one troop and surrender. Your defenses earn Builder Elixir for the Elixir Cart. It costs trophies, and a lower league means a smaller Star Bonus.
+              </li>
+            </ul>
+          </div>
+          <p>A free builder, a real grind and no gems needed. Go build the B.O.B Control.</p>
+        </div>
+        <aside className="ap-more">
+          <h2>More for Clash of Clans</h2>
+          <div className="ap-more-list">
+            <a href="/coc/tools/">
+              <img src="/icons/coc-nav/tools.webp" alt="" loading="lazy" />
+              Clash tools
+              <span>Calculators, trackers and planners in one place.</span>
+            </a>
+            {' '}
+            <a href="/coc/town-hall-18/layouts">
+              <img src="/icons/coc-nav/th18.webp" alt="" loading="lazy" />
+              TH18 base layouts
+              <span>Copy a tested base straight into the game.</span>
+            </a>
+            {' '}
+            <a href="/coc/tools/army-maker">
+              <img src="/clashofclans/coctools/army-camp.webp" alt="" loading="lazy" />
+              Army maker
+              <span>Build an army and share it as a link.</span>
+            </a>
+          </div>
+        </aside>
+      </article>
+    </>
+  );
+}

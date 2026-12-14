@@ -3042,15 +3042,22 @@ html body.coc-home .secondary-top-bar .secondary-left .secondary-content:not(.ha
     display: none;
   }
 }
-/* Genshin + Minecraft + Valorant (Nov 2 2026) phones show the trail too ("Genshin › Events › Banners"), like CoC's
+/* Genshin + Minecraft + Valorant (Nov 2 2026), CODM, Clash Royale and About (Dec 2026) phones show the trail too ("Genshin › Events › Banners"), like CoC's
    in-title one: it replaces the title, every step the same flat grey (current page included,
    Adrian), and the middle steps give way first. One rule since Oct 28 2026 (was genshin.css +
    mc-hero.css). Web Resources keeps its title + scroll-spy section on phones. */
 @media (max-width: 970px) {
-  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"]) .secondary-left.has-crumbs > .secondary-content { display: none; }
-  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"]) .secondary-left > .stb-crumbs { display: flex; font-size: 13px; font-weight: 500; line-height: 1; color: var(--text-muted, #949ba4); }
-  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"]) .secondary-left > .stb-crumbs a { color: inherit; }
-  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"]) .secondary-left > .stb-crumbs a:not([aria-current]) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"], [data-game-nav="call-of-duty-mobile"], [data-game-nav="clash-royale"], [data-game-nav="about"]) .secondary-left.has-crumbs > .secondary-content { display: none; }
+  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"], [data-game-nav="call-of-duty-mobile"], [data-game-nav="clash-royale"], [data-game-nav="about"]) .secondary-left > .stb-crumbs { display: flex; font-size: 13px; font-weight: 500; line-height: 1; color: var(--text-muted, #949ba4); }
+  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"], [data-game-nav="call-of-duty-mobile"], [data-game-nav="clash-royale"], [data-game-nav="about"]) .secondary-left > .stb-crumbs a { color: inherit; }
+  :is([data-game-nav="genshin-impact"], [data-game-nav="minecraft"], [data-game-nav="valorant"], [data-game-nav="call-of-duty-mobile"], [data-game-nav="clash-royale"], [data-game-nav="about"]) .secondary-left > .stb-crumbs a:not([aria-current]) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+/* The articles' phone trail (Dec 2026) looks like every other section's: the same size, every step the
+   same flat grey, current page included (it was a lighter grey with the page in white). */
+@media (max-width: 970px) {
+  html body .secondary-top-bar .secondary-content:has(> .sc-sep) { font-size: 13px; font-weight: 500; }
+  html body .secondary-top-bar .secondary-content:has(> .sc-sep) :is(a, [aria-current]) { color: var(--text-muted, #949ba4); }
+  html body .secondary-top-bar .secondary-content:has(> .sc-sep) a:hover { color: #fff; }
 }
 
 /* ============================================================
@@ -3311,6 +3318,11 @@ html body .secondary-top-bar .stb-hub-nav .stb-hub-link img.hub-pic,
    wrapper must not become its own flex box in .secondary-left. */
 .secondary-left > picture {
   display: contents;
+}
+/* ...and its <source> takes no room either (Dec 2026): as a flex item it added a gap, so CoC's icon and
+   trail sat 8px to the right of every other section's. */
+.secondary-left > picture > source {
+  display: none;
 }
 [data-game-nav] .gn-soon{
   font-style:normal;
