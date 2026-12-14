@@ -77,7 +77,7 @@ export function sectionStyles(...prefixes: string[]): { styles: LegacyPage['styl
   const styles: LegacyPage['styles'] = [];
   const inlineCss: Record<string, string> = {};
   const byPage: Record<string, string[]> = {}; // page address -> the ids (sheetId) of the sheets it uses
-  const keyOf = (s: LegacyPage['styles'][number]) => ('href' in s ? s.href : 'inline:' + read('css', s.inline));
+  const keyOf = (s: LegacyPage['styles'][number]) => ('href' in s ? s.href : 'inline:' + (s.inline.startsWith('fixes.') ? s.inline : read('css', s.inline)));
   for (const p of pages as LegacyPage[]) {
     // a prefix ending in / is that one page (the lobby), any other also takes the pages under it
     if (!prefixes.some(x => (x.endsWith('/') ? p.path === x : p.path.startsWith(x)))) continue;
@@ -85,7 +85,11 @@ export function sectionStyles(...prefixes: string[]): { styles: LegacyPage['styl
     // A sheet new to the list goes right after the sheet before it on its own
     // page, so every page keeps its own order (later sheets win in CSS).
     let after = -1;
-    for (const s of p.styles) {
+    // The page's own fixes (app/legacy/fixes/<key>.css) come last, as loadPage adds them.
+    const fix = fixesFor(p, 'css');
+    const fixName = 'fixes.' + p.key.replace(/\//g, '__') + '.css';
+    const list: LegacyPage['styles'] = fix ? [...p.styles, { inline: fixName }] : p.styles;
+    for (const s of list) {
       const key = keyOf(s);
       if (seen.has(key)) {
         after = styles.findIndex(x => keyOf(x) === key);
@@ -93,7 +97,7 @@ export function sectionStyles(...prefixes: string[]): { styles: LegacyPage['styl
         continue;
       }
       seen.add(key);
-      if ('inline' in s) inlineCss[s.inline] = read('css', s.inline);
+      if ('inline' in s) inlineCss[s.inline] = s.inline === fixName ? fix! : read('css', s.inline);
       styles.splice(after + 1, 0, s);
       after += 1;
       mine.push(sheetId(s));

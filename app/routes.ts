@@ -4,6 +4,7 @@ import { CR_PAGES } from './routes/cr/rebuilt';
 import { MC_PAGES } from './routes/mc/rebuilt';
 import { GI_PAGES } from './routes/gi/rebuilt';
 import { VALORANT_TOOLS } from './routes/valorant/rebuilt';
+import { TAB_GROUPS } from './routes/tabs/groups';
 
 export default [
   // Rebuilt sections: React draws these pages from their data.
@@ -32,8 +33,11 @@ export default [
     ...GI_PAGES.map(p => route(p.slice(1), 'routes/gi/tool.tsx', { id: 'gi' + p.slice('/genshin-impact'.length).replace(/\//g, '-') })),
     route('genshin-impact/characters/:slug', 'routes/gi/character.tsx', { id: 'gi-character' }),
   ]),
-  // Every other page of today's site (see app/legacy/pages.json): the old
-  // markup inside the new shared layout, until its section is rebuilt.
-  index('routes/page.tsx', { id: 'home' }),
-  route('*', 'routes/page.tsx', { id: 'page' }),
+  // Clash of Clans, the articles, About, Tekken and the home page: each section's pages are tabs of
+  // its own layout, still showing their old page body (routes/tabs, ~/tabs/TabPage.tsx).
+  ...Object.entries(TAB_GROUPS).map(([g, paths]) =>
+    layout('routes/tabs/layout.tsx', { id: 'tabs-' + g }, paths.map(p =>
+      p === '/' ? index('routes/tabs/page.tsx', { id: 'tab-home' }) : route(p.slice(1), 'routes/tabs/page.tsx', { id: 'tab' + p.replace(/\/$/, '').replace(/\//g, '-') })))),
+  // Any other address: not found.
+  route('*', 'routes/notfound.tsx', { id: 'notfound' }),
 ] satisfies RouteConfig;
