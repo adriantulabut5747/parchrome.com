@@ -15,9 +15,9 @@ inside a section never loads a page (loading only happens when switching games).
 - Valorant, Call of Duty: Mobile, Clash Royale and Minecraft are rebuilt in React (see "Phase 2" below).
 - Genshin Impact is rebuilt too: the simpler pages are React components, the heavier ones keep their
   old drawing code inside the React page ("Genshin" below).
-- Clash of Clans, the articles, About, Tekken and the home page are tabs that still show today's page
-  body, with today's scripts running as page modules ("Tab pages" below). Rebuilding their bodies as
-  React components is the next step.
+- Clash of Clans, the articles, About, Tekken and the home page are React tabs too, built the way the
+  heavier Genshin pages are: each page's markup is a React component and its code runs as page modules
+  ("Tab pages" below).
 
 Phase 1 (done):
 
@@ -100,10 +100,11 @@ app/
   root.tsx            the HTML page around everything
   routes.ts           which file draws which address
   routes/tabs/        Clash of Clans, articles, About, Tekken and home: one layout per section
-                      (groups.ts lists the pages), page.tsx draws a page with ~/tabs/TabPage
+                      (groups.ts lists the pages), pages/ has one route module per page
+                      (its data: loader.server.ts, its title: page.ts)
   routes/notfound.tsx any other address
-  tabs/               TabPage.tsx, bag.ts (what a page's scripts start, stopped when it goes),
-                      registry.ts and wires/ (today's scripts as modules)
+  tabs/               TabPage.tsx, pages/ (each page's markup as a component), bag.ts (what a
+                      page's code starts, stopped when it goes), registry.ts and wires/ (its code)
   routes/gi/, sections/gi/  Genshin Impact (see "Genshin" below)
   routes/valorant/    phase 2: the rebuilt Valorant pages (layout + one file per kind)
   routes/codm/        phase 2: the rebuilt Call of Duty: Mobile pages (layout + one page file)
@@ -274,8 +275,13 @@ Every Genshin page is a tab of `routes/gi/layout.tsx`. Three kinds of page:
 ## Tab pages
 
 Clash of Clans, the articles, About, Tekken and the home page are tabs of one layout per section
-(`routes/tabs`). A page shows today's body (`.legacy/content`), then runs today's scripts in today's
-order, each from `app/tabs/wires/<script>.wire.ts`. Those files are today's scripts with four changes:
+(`routes/tabs`), each page with its own route module (`routes/tabs/pages/<page>.tsx`, so each page's
+markup is its own download). A page draws its markup, `app/tabs/pages/<page>.tsx` (a `Body` component,
+and `Extras` for what it puts after the page, like dialogs), once and never again, then runs its code in
+today's order, each from `app/tabs/wires/<script>.wire.ts`. React and that code never touch the same
+nodes after the first draw, as with the Genshin pages. `scripts/tabs-to-react.mjs` wrote the page and
+route files from today's bodies once; they are the source now, edited by hand. The wires are today's
+scripts with four changes:
 listeners, timers, animation frames, observers and things added to `<body>` go through the page's bag
 (`app/tabs/bag.ts`), so all of them stop when the page goes; top-level functions go on `window` as a
 classic script's did; DOMContentLoaded and load listeners run at once; and a few hand edits, each with a

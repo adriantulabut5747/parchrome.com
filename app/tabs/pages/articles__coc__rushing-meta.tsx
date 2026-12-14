@@ -1,0 +1,462 @@
+// /articles/coc/rushing-meta: the page body (and anything it puts after the page, like dialogs), as React markup.
+// It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
+
+export function Body() {
+  return (
+    <>
+      <article className="ap">
+        {/* BANNER: Parchrome thumbnail style (Oct 11 2026), 1920x1080. Source: Downloads/parcore.com/_canva/rushing-meta/. Old graded banner: _backup/rushing-meta/original/ */}
+        <div className="ap-banner">
+          <img src="/clashofclans/articles/rushing-meta/banner.webp" width="1920" height="1080" alt="How to rush the smart way: a Town Hall 18 beside the title" decoding="async" fetchPriority="high" />
+          {' '}
+          <span className="ap-tag">Guide</span>
+        </div>
+        <header className="ap-header">
+          <div className="ap-author">
+            <img className="ap-avatar" src="/icons/parcore-avatar.webp" alt="Parcore" width="96" height="96" decoding="async" />
+            {' '}
+            <dl>
+              <dt>Written by</dt>
+              <dd>Parcore</dd>
+              <dt>Published</dt>
+              <dd>
+                <time dateTime="2026-10">Oct 2026</time>
+              </dd>
+            </dl>
+          </div>
+          <div className="ap-heading">
+            <h1>Rushing Is the New Meta: How to Rush to TH18 the Right Way</h1>
+            <p className="ap-read">9 min read · Updated for 2026</p>
+          </div>
+        </header>
+        <details className="ap-toc" id="apToc">
+          <summary>Table of contents</summary>
+          <div className="ap-toc-label">Table of contents</div>
+          <ol>
+            <li>
+              <a href="#why-meta">7 Reasons to Rush, Ranked</a>
+            </li>
+            <li>
+              <a href="#magic-items">Magic Items Pay Off at the Top</a>
+            </li>
+            <li>
+              <a href="#potions">Three Boosts Cover Your Low Levels</a>
+            </li>
+            <li>
+              <a href="#ore-tools">More Ore, Better Equipment</a>
+            </li>
+            <li>
+              <a href="#real-secret">The Real Secret: Strategic Rush, Not Bum Rush</a>
+            </li>
+            <li>
+              <a href="#merges">Town Hall Requirements You Can't Skip</a>
+            </li>
+            <li>
+              <a href="#before-th17">Checklist: Before You Upgrade to TH17</a>
+            </li>
+            <li>
+              <a href="#before-th18">Checklist: Before You Upgrade to TH18</a>
+            </li>
+            <li>
+              <a href="#how-to">How to Rush: The Upgrade Order</a>
+            </li>
+            <li>
+              <a href="#should">Should You Rush to TH18?</a>
+            </li>
+            <li>
+              <a href="#mistakes">Stop Rushing Like This</a>
+            </li>
+            <li>
+              <a href="#faq">FAQ</a>
+            </li>
+            <li>
+              <a href="#summary">Summary</a>
+            </li>
+          </ol>
+        </details>
+        <div className="ap-body">
+          <h2 id="why-meta">7 Reasons to Rush, Ranked</h2>
+          <p>Maxing every Town Hall before moving up takes years, and the strongest troops, the best equipment and the biggest rewards are only at the top. These are the reasons to move up sooner, most important first.</p>
+          <ol>
+            <li>
+              <strong>The longest upgrades start sooner.</strong>
+              {' '}About 40% of the total upgrade time for a whole account is in TH17 and TH18 alone. The sooner you reach them, the sooner those upgrades start and the sooner they finish.
+            </li>
+            <li>
+              <strong>Your offense gets stronger sooner.</strong>
+              {' '}Every new Town Hall unlocks new troops, spells, hero levels and pets. A stronger offense wins more attacks in multiplayer, clan war and CWL, and more war wins earn your clan more rewards.
+            </li>
+            <li>
+              <strong>You earn more ore.</strong>
+              {' '}A higher Town Hall raises your league floor, and higher leagues pay more ore from the daily star bonus.
+            </li>
+            <li>
+              <strong>You unlock the equipment worth keeping.</strong>
+              {' '}Higher Blacksmith levels unlock more equipment, so your ore goes into the pieces you will use for years instead of pieces you will replace.
+            </li>
+            <li>
+              <strong>Books and Hammers save weeks instead of days.</strong>
+              {' '}A magic item finishes one upgrade instantly, so it is worth the most on the long timers at TH15 and above.
+            </li>
+            <li>
+              <strong>Boosts cover the levels you skipped.</strong>
+              {' '}The Hero Potion, Power Potion and Mighty Morsel raise your army to the max level for your Town Hall for a short time, so a rushed account still attacks at full strength in war.
+            </li>
+            <li>
+              <strong>You practice the meta armies sooner.</strong>
+              {' '}The meta armies, the ones top players use most, are built around troops, spells and equipment that only unlock at high Town Halls. You learn an army by attacking with it, so rushing lets you practice the meta now instead of mastering armies you will soon outgrow.
+            </li>
+          </ol>
+          {/* SHOT: own chart: share of total time-to-max for each Town Hall, TH17 and TH18 highlighted (about 40% combined) */}
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/rushing-meta/maxed.jfif" width="1600" height="1000" alt="Bar chart of the share of total time to max for each Town Hall, with Town Hall 17 and 18 highlighted" loading="lazy" decoding="async" />
+            <figcaption>Share of the total upgrade time at each Town Hall, with TH17 and TH18 highlighted.</figcaption>
+          </figure>
+          <p>So do not max every lower Town Hall first. Move up, start the long upgrades there, and catch up on the rest while they run.</p>
+          <h2 id="magic-items">Magic Items Pay Off at the Top</h2>
+          <p>A Book or Hammer finishes one upgrade instantly, no matter how long that upgrade is. That means it saves the most time when you use it on the longest upgrades.</p>
+          <p>Save them for upgrades at TH15 and above, where single timers last one to two weeks. Used on a two-day upgrade at a low Town Hall, the same Book only saves you two days.</p>
+          {/* SHOT: a TH15+ upgrade with a long timer and the Book of Building button highlighted */}
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/rushing-meta/book.jfif" width="1600" height="1000" alt="A long Town Hall 15 or higher upgrade timer with a Book of Building ready to use" loading="lazy" decoding="async" />
+            <figcaption>One Book on a two-week upgrade saves two weeks.</figcaption>
+          </figure>
+          <h2 id="potions">Three Boosts Cover Your Low Levels</h2>
+          <p>When you rush, your heroes, troops and spells fall behind, because you move up before upgrading them. Three boosts raise them to full strength for a short time.</p>
+          <ul>
+            <li>
+              <strong>Hero Potion:</strong>
+              {' '}raises your heroes and pets to the max level for your Town Hall.
+            </li>
+            <li>
+              <strong>Power Potion:</strong>
+              {' '}does the same for your troops and spells.
+            </li>
+            <li>
+              <strong>Mighty Morsel:</strong>
+              {' '}raises your heroes, pets and hero equipment to the max level for your Town Hall for your next 3 attacks.
+            </li>
+          </ul>
+          <p>Buy the Hero Potion and Power Potion with Raid Medals every week. Drink them right before your clan war attacks, so you attack with max-level heroes, pets, troops and spells in the battles that matter most.</p>
+          <p>The Mighty Morsel is the strongest of the three for a rushed account, because it also maxes your hero equipment. It works the same whether your heroes and equipment are at level 1 or close to max. Eat a Mighty Morsel and drink a Power Potion, and a TH18 with a level 1 offense attacks with the same heroes, pets, equipment, troops and spells as a fully maxed TH18. Save your Mighty Morsels for the attacks you most need to win.</p>
+          {/* SHOT: the Raid Medal shop with the Hero Potion and Power Potion boxed in red */}
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/rushing-meta/potions.jfif" width="1600" height="1000" alt="Raid Medal shop showing the Hero Potion and the Power Potion" loading="lazy" decoding="async" />
+            <figcaption>The Hero Potion and Power Potion in the Raid Medal shop.</figcaption>
+          </figure>
+          <h2 id="ore-tools">More Ore, Better Equipment</h2>
+          <p>Every Town Hall has a league floor, which is the lowest league you can drop to. Higher Town Halls have higher floors, and higher leagues pay more ore from the daily star bonus. At TH18 you can never drop below Titan 26, so you keep a high ore income even after losses.</p>
+          {/* SHOT: the ranked league screen showing a TH18 account in a high league */}
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/rushing-meta/bonus.jfif" width="1600" height="1000" alt="Ranked league screen with the league floor of a Town Hall 18 account" loading="lazy" decoding="async" />
+            <figcaption>Your Town Hall sets the lowest league you can drop to. The higher the Town Hall, the higher that league.</figcaption>
+          </figure>
+          <p>Upgrading the Blacksmith unlocks more equipment and higher equipment levels as you climb. Epic equipment also comes from the Hero Journey and special events.</p>
+          <p>Ore is scarce, so spend it only on the pieces that carry attacks. Max the five S tier Commons first, because they never cost Starry Ore. Then put your Starry Ore into the three S tier Epics.</p>
+          <div className="ap-chips">
+            <span className="ap-chip">
+              <img src="/clashofclans/coctools/units/giant-arrow.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+              Giant Arrow
+            </span>
+            <span className="ap-chip">
+              <img src="/clashofclans/coctools/units/eternal-tome.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+              Eternal Tome
+            </span>
+            <span className="ap-chip">
+              <img src="/clashofclans/coctools/units/rage-gem.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+              Rage Gem
+            </span>
+            <span className="ap-chip">
+              <img src="/clashofclans/coctools/units/dark-orb.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+              Dark Orb
+            </span>
+            <span className="ap-chip">
+              <img src="/clashofclans/coctools/units/fire-heart.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+              Fire Heart
+            </span>
+            <span className="ap-chip">
+              <img src="/clashofclans/coctools/units/spiky-ball.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+              Spiky Ball
+            </span>
+            <span className="ap-chip">
+              <img src="/clashofclans/coctools/units/action-figure.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+              Action Figure
+            </span>
+            <span className="ap-chip">
+              <img src="/clashofclans/coctools/units/rocket-spear.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+              Rocket Spear
+            </span>
+          </div>
+          <p>
+            The full ranking for every hero is in{' '}
+            <a href="/articles/coc/equipment-tier-list">Upgrade the Right Equipment</a>
+            .
+          </p>
+          {/* SHOT: the Blacksmith screen with the newly unlocked equipment boxed in red */}
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/rushing-meta/offense.jfif" width="1600" height="1000" alt="Blacksmith screen showing equipment unlocked at higher Town Halls" loading="lazy" decoding="async" />
+            <figcaption>Each Blacksmith level unlocks more equipment.</figcaption>
+          </figure>
+          <h2 id="real-secret">The Real Secret: Strategic Rush, Not Bum Rush</h2>
+          <p>A bum rush means upgrading only what the next Town Hall requires and nothing else. Your attacks stay weak, so you lose wars and earn less loot. A strategic rush means upgrading your offense, your hero equipment and a few key defenses before you move up.</p>
+          <p>Both kinds of rush skip most upgrades. The difference is what gets skipped. A strategic rush skips walls and minor defenses, but never your offense.</p>
+          <h2 id="merges">Town Hall Requirements You Can’t Skip</h2>
+          <p>Even on a rush, you cannot skip these requirements. Most of them are merges. A merge combines two defenses into one stronger defense. Both source buildings must be at their max level before you can merge them, and the Town Hall will not upgrade until every required merge is finished. Two more requirements are not merges. The Eagle Artillery and the Inferno Artillery must each be at their max level.</p>
+          <div className="ap-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Required Before</th>
+                  <th>Defense</th>
+                  <th>Merges</th>
+                  <th>What You Need</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>TH17</td>
+                  <td className="ap-def">
+                    <img src="/clashofclans/buildings/ricochet-cannon/1.webp" alt="" width="40" height="40" loading="lazy" />
+                    Ricochet Cannon
+                  </td>
+                  <td>2, built at TH16</td>
+                  <td>Four Cannons at level 21, two per merge</td>
+                </tr>
+                <tr>
+                  <td>TH17</td>
+                  <td className="ap-def">
+                    <img src="/clashofclans/buildings/multi-archer-tower/1.webp" alt="" width="40" height="40" loading="lazy" />
+                    Multi-Archer Tower
+                  </td>
+                  <td>2, built at TH16</td>
+                  <td>Four Archer Towers at level 21, two per merge</td>
+                </tr>
+                <tr>
+                  <td>TH17</td>
+                  <td className="ap-def">
+                    <img src="/clashofclans/buildings/eagle-artillery/7.webp" alt="" width="40" height="40" loading="lazy" />
+                    Eagle Artillery
+                  </td>
+                  <td>None</td>
+                  <td>Upgraded to its max level at TH16</td>
+                </tr>
+                <tr>
+                  <td>TH18</td>
+                  <td className="ap-def">
+                    <img src="/clashofclans/buildings/multi-gear-tower/3.webp" alt="" width="40" height="40" loading="lazy" />
+                    Multi-Gear Tower
+                  </td>
+                  <td>1, built at TH17</td>
+                  <td>A geared up Cannon and a geared up Archer Tower, both level 21</td>
+                </tr>
+                <tr>
+                  <td>TH18</td>
+                  <td className="ap-def">
+                    <img src="/clashofclans/articles/rushing-meta/inferno-artillery.webp" alt="" width="40" height="40" loading="lazy" />
+                    Inferno Artillery
+                  </td>
+                  <td>None</td>
+                  <td>Upgraded to its max level at TH17</td>
+                </tr>
+                <tr>
+                  <td>TH19 (speculation)</td>
+                  <td className="ap-def">
+                    <img src="/clashofclans/buildings/super-wizard-tower/2.webp" alt="" width="40" height="40" loading="lazy" />
+                    Super Wizard Tower
+                  </td>
+                  <td>Unlocks at TH18</td>
+                  <td>Two max-level Wizard Towers (level 17)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/rushing-meta/requirements.webp" width="1600" height="900" alt="Graphic of the Town Hall requirements. Before TH17, two Ricochet Cannons, two Multi-Archer Towers and a max-level Eagle Artillery. Before TH18, the Multi-Gear Tower and a max-level Inferno Artillery." loading="lazy" decoding="async" />
+            <figcaption>Every requirement for TH17 and TH18. The Town Hall will not upgrade until all of them are done.</figcaption>
+          </figure>
+          <p>This is speculation and not confirmed. The Super Wizard Tower may be required before TH19. Supercell has not announced this. The guess comes from the pattern so far, where every earlier merge was required before the next Town Hall.</p>
+          <h2 id="before-th17" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/17.webp" alt="" width="40" height="40" loading="lazy" />
+            Checklist: Before You Upgrade to TH17
+          </h2>
+          <p>Work through this list at TH16. Steps 3, 4 and 5 are required for TH17. Steps 6 and 7 are not, but doing them now saves you weeks at TH17.</p>
+          <ol>
+            <li>Upgrade four Cannons to level 21. Start as soon as you reach TH16 and keep one builder on them, because each upgrade takes days.</li>
+            <li>Upgrade four Archer Towers to level 21 the same way.</li>
+            <li>Merge the four Cannons in pairs into two Ricochet Cannons.</li>
+            <li>Merge the four Archer Towers in pairs into two Multi-Archer Towers.</li>
+            <li>Upgrade the Eagle Artillery to its max level.</li>
+            <li>Get one more Cannon and one more Archer Tower to level 21 and gear both up. These two become your Multi-Gear Tower at TH17, so you can merge them on your first day there.</li>
+            <li>Do the Builder Base upgrades that gear ups need. The Cannon gear up needs a Double Cannon at level 4, and the Archer Tower gear up needs a Builder Base Archer Tower at level 6. The Builder Base has its own builders and timers, so start early.</li>
+          </ol>
+          <figure className="ap-fig">
+            <img src="/clashofclans/articles/rushing-meta/gear-up.webp" width="1600" height="790" alt="Graphic of the two gear ups. A Cannon plus a level 4 Double Cannon gives a geared up Cannon. An Archer Tower plus a level 6 Builder Base Archer Tower gives a geared up Archer Tower. Both at level 21 merge into the Multi-Gear Tower." loading="lazy" decoding="async" />
+            <figcaption>What each gear up needs on the Builder Base, and how the two geared up defenses become the Multi-Gear Tower.</figcaption>
+          </figure>
+          <div className="art-next" data-article="sixth-builder" data-label="Read next" />
+          <h2 id="before-th18" className="ap-th-h">
+            <img src="/clashofclans/buildings/town-hall/18.webp" alt="" width="40" height="40" loading="lazy" />
+            Checklist: Before You Upgrade to TH18
+          </h2>
+          <p>Work through this list at TH17. Steps 1 and 2 are required for TH18. Step 3 is not, but it lets you build the Super Wizard Tower on your first day at TH18.</p>
+          <ol>
+            <li>Merge your geared up Cannon and geared up Archer Tower, both at level 21, into the Multi-Gear Tower.</li>
+            <li>Upgrade the Inferno Artillery to its max level.</li>
+            <li>Upgrade two Wizard Towers to level 17, ready to merge into the Super Wizard Tower at TH18.</li>
+          </ol>
+          <h2 id="how-to">How to Rush: The Upgrade Order</h2>
+          <p>Follow this order at every Town Hall on the way up, and keep every builder busy.</p>
+          <ol>
+            <li>
+              <strong>Laboratory.</strong>
+              {' '}Keep a research running at all times.
+            </li>
+            <li>
+              <strong>Clan Castle and Army Camps.</strong>
+            </li>
+            <li>
+              <strong>Heroes.</strong>
+              {' '}Keep one builder on a hero at all times.
+            </li>
+            <li>
+              <strong>The Town Hall requirements</strong>
+              {' '}from the two checklists above. Give them a builder as soon as your Town Hall allows the upgrades, so they never hold up your next Town Hall.
+            </li>
+            <li>
+              <strong>Key defenses.</strong>
+              {' '}At TH15 and TH16, Eagle Artillery → Monolith and Spell Towers. At TH17, the Town Hall weapon. At TH18, Logger → Longshot and Smasher → Revenge Tower and Super Wizard Tower.
+            </li>
+            <li>
+              <strong>Everything else,</strong>
+              {' '}with walls always last.
+            </li>
+          </ol>
+          <p>Hero equipment does not use a builder. Upgrade it with ore whenever you have enough.</p>
+          <p>Leave every defense that is not on this list at a low level until you reach TH18. Wall upgrades cost huge amounts of gold and elixir and add little defense, so they only slow your rush down.</p>
+          <div className="ap-note">
+            <b>Timing tip</b>
+            {' '}
+            <p>
+              Time your Town Hall upgrade to finish just before{' '}
+              <a href="/articles/coc/hammer-jam">Hammer Jam</a>
+              {' '}starts. A new Town Hall unlocks a long list of upgrades, and every upgrade you start during Hammer Jam costs 50% less and takes 50% less time.
+            </p>
+          </div>
+          <p>
+            The full order for every Town Hall is in{' '}
+            <a href="/articles/coc/upgrade-order">Stop Upgrading Blind</a>
+            .
+          </p>
+          <h2 id="should">Should You Rush to TH18?</h2>
+          <p>
+            <strong>Yes, for most players.</strong>
+            {' '}If you play for strong attacks, ore and the newest content, rushing gets you there years sooner.
+          </p>
+          <p>Do not rush if you are in a competitive war clan that needs your base to hold on defense. A rushed base gives up stars easily, and many competitive war clans do not accept rushed accounts.</p>
+          <div className="ap-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>What You Give Up</th>
+                  <th>How to Handle It</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Strong defenses</td>
+                  <td>Below TH18, low-level defenses make your base only slightly easier to beat, because hero equipment made attacks much stronger and defenses have been nerfed. At TH18 the gap is big, so upgrade your key defenses once you arrive.</td>
+                </tr>
+                <tr>
+                  <td>War defense</td>
+                  <td>A rushed base gives up stars easily in clan war and CWL. Tell your clan you are rushing, and upgrade your key defenses first once you reach TH18.</td>
+                </tr>
+                <tr>
+                  <td>High hero levels</td>
+                  <td>Use the Mighty Morsel, Hero Potion and Power Potion for your clan war attacks.</td>
+                </tr>
+                <tr>
+                  <td>Wins in Ranked</td>
+                  <td>Your Town Hall’s league floor stops you from dropping below a set league, even when you lose.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="mistakes">Stop Rushing Like This</h2>
+          <ul>
+            <li>
+              <strong>Bum rushing.</strong>
+              {' '}Upgrading only what the next Town Hall requires leaves your offense too weak to win attacks.
+            </li>
+            <li>
+              <strong>Leaving the merge buildings for last.</strong>
+              {' '}Eight defenses at level 21 take weeks of builder time. Start them as soon as you reach TH16.
+            </li>
+            <li>
+              <strong>Forgetting the Town Hall requirements.</strong>
+              {' '}An unfinished merge, or an Eagle Artillery or Inferno Artillery below max level, stops your Town Hall from upgrading.
+            </li>
+            <li>
+              <strong>Ignoring the Builder Base.</strong>
+              {' '}Without the Builder Base upgrades you cannot gear up your Cannon and Archer Tower, so you cannot build the Multi-Gear Tower or reach TH18.
+            </li>
+            <li>
+              <strong>Wasting Books and Hammers.</strong>
+              {' '}Using them on short upgrades at low Town Halls saves only days. Keep them for TH15+ upgrades that take weeks.
+            </li>
+            <li>
+              <strong>Upgrading walls.</strong>
+              {' '}Walls cost a lot of gold and elixir and add little defense, so they slow your rush down.
+            </li>
+            <li>
+              <strong>Forgetting your weekly potions.</strong>
+              {' '}Buy the Hero Potion and Power Potion with Raid Medals every week, so they are ready for war.
+            </li>
+          </ul>
+          <h2 id="faq">FAQ</h2>
+          <h3>Is rushing worth it in Clash of Clans?</h3>
+          <p>Yes, for most players. Rushing to the latest Town Hall gets you the best troops, equipment and ore income sooner, and the Mighty Morsel, Hero Potion and Power Potion raise your low levels to max for your Town Hall during war attacks. Players in competitive war clans should not rush, because a rushed base gives up stars easily.</p>
+          <h3>What do you need to unlock Town Hall 17 and 18 in Clash of Clans?</h3>
+          <p>Before TH17, merge four level 21 Cannons into two Ricochet Cannons and four level 21 Archer Towers into two Multi-Archer Towers, and max the Eagle Artillery. Before TH18, merge a geared up Cannon and Archer Tower into a Multi-Gear Tower and max the Inferno Artillery.</p>
+          <h3>How do rushed players attack with low hero levels?</h3>
+          <p>They use the Hero Potion for heroes and pets, the Power Potion for troops and spells, and the Mighty Morsel for heroes, pets and hero equipment. Each one raises those to the max level for your Town Hall.</p>
+          <div className="ap-summary" id="summary">
+            <b>Summary</b>
+            {' '}
+            <ul>
+              <li>About 40% of the total upgrade time for an account is in TH17 and TH18. Reach them early so those long upgrades start sooner.</li>
+              <li>Save Books and Hammers for TH15+ upgrades, where one item saves weeks instead of days.</li>
+              <li>Use the Mighty Morsel, Hero Potion and Power Potion in clan wars. A Mighty Morsel plus a Power Potion lets a level 1 offense attack like a maxed one.</li>
+              <li>Higher Town Halls have higher league floors, and higher leagues pay more ore. At TH18 you can never drop below Titan 26.</li>
+              <li>Spend ore on the S tier Commons first, then put Starry Ore into the S tier Epics.</li>
+              <li>
+                <strong>The secret:</strong>
+                {' '}rush strategically. Laboratory, Clan Castle and Army Camps, and heroes first, then the Town Hall requirements, then key defenses. Walls last.
+              </li>
+              <li>Before TH17, finish two Ricochet Cannon and two Multi-Archer Tower merges and max the Eagle Artillery. Before TH18, finish the Multi-Gear Tower and max the Inferno Artillery.</li>
+              <li>Time your Town Hall upgrade to finish just before Hammer Jam.</li>
+              <li>Do not rush if your competitive war clan needs your base to hold on defense.</li>
+              <li>Speculation, not confirmed. The Super Wizard Tower may be required before TH19.</li>
+            </ul>
+          </div>
+          <p>Get to TH18 with your offense ready and every merge done. Your defenses can wait until you are there.</p>
+        </div>
+        <aside className="ap-more">
+          <h2>More for Clash of Clans</h2>
+          <div className="ap-more-list">
+            <a href="/coc/town-hall-18/layouts">
+              <img src="/icons/coc-nav/th18.webp" alt="" loading="lazy" />
+              TH18 base layouts
+              <span>Copy a tested base straight into the game.</span>
+            </a>
+            {' '}
+            <a href="/coc/tools/army-maker">
+              <img src="/clashofclans/coctools/army-camp.webp" alt="" loading="lazy" />
+              Army maker
+              <span>Build an army and share it as a link.</span>
+            </a>
+          </div>
+        </aside>
+      </article>
+    </>
+  );
+}

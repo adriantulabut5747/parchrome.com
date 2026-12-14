@@ -1,0 +1,336 @@
+// /about/privacy: the page body (and anything it puts after the page, like dialogs), as React markup.
+// It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
+
+export function Body() {
+  return (
+    <>
+      <main className="ab">
+        <header className="ab-hero">
+          <p className="ab-kicker">Legal</p>
+          <h1 className="pg-title">Privacy Policy</h1>
+          <p className="ab-lead">Exactly what Parchrome stores, what gets sent when you look up a player, and how to have your data deleted. No account, no ads, nothing sold.</p>
+          <div className="ab-meta">
+            <span className="ab-pill">
+              Last updated{' '}
+              <b>November 2, 2026</b>
+            </span>
+            <span className="ab-pill">11 sections</span>
+          </div>
+        </header>
+        <div className="ab-grid">
+          <div className="ab-doc">
+            <section className="ab-sec" id="short" aria-labelledby="short-h">
+              <h2 id="short-h">
+                <span className="ab-num" aria-hidden="true">01</span>
+                The short version
+              </h2>
+              <ul className="ab-tldr">
+                <li>
+                  <span className="ab-ico">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="8.5" r="3.5" />
+                      <path d="M5 19.5c0-3.6 3.1-6 7-6s7 2.4 7 6" />
+                    </svg>
+                  </span>
+                  <b>No account</b>
+                  We never ask you to sign up, so we hold no profiles or passwords.
+                </li>
+                <li>
+                  <span className="ab-ico">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="6.5" y="3.5" width="11" height="17" rx="2" />
+                      <path d="M11 17.5h2" />
+                    </svg>
+                  </span>
+                  <b>Settings stay with you</b>
+                  Your picks, recent searches and likes are saved in your own browser.
+                </li>
+                <li>
+                  <span className="ab-ico">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="11" cy="11" r="6.5" />
+                      <path d="M20 20l-4.2-4.2" />
+                    </svg>
+                  </span>
+                  <b>Lookups go to game data</b>
+                  A tag, Riot ID or UID you search is sent to the service that has that player's data.
+                </li>
+                <li>
+                  <span className="ab-ico">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <ellipse cx="12" cy="6.5" rx="7" ry="2.5" />
+                      <path d="M5 6.5v11c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-11M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" />
+                    </svg>
+                  </span>
+                  <b>Forms are stored</b>
+                  Feedback and suggestions are kept so we can read them. We never sell anything.
+                </li>
+              </ul>
+            </section>
+            <section className="ab-sec" id="collect" aria-labelledby="collect-h">
+              <h2 id="collect-h">
+                <span className="ab-num" aria-hidden="true">02</span>
+                What we collect and why
+              </h2>
+              <p>This is everything Parchrome itself stores about visitors:</p>
+              <div className="ab-table-wrap">
+                <table className="ab-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">What</th>
+                      <th scope="col">When</th>
+                      <th scope="col">Stored in</th>
+                      <th scope="col">Why</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Feedback: type, message, star rating, your email or in-game name, the page address and the time</td>
+                      <td data-th="When">You send the feedback form</td>
+                      <td data-th="Stored in">Google Firebase (Firestore)</td>
+                      <td data-th="Why">To read it, reply and fix things</td>
+                    </tr>
+                    <tr>
+                      <td>Valorant searches: the Riot name, tag and region searched, your browser's user-agent string and the time</td>
+                      <td data-th="When">You look up a Valorant player</td>
+                      <td data-th="Stored in">Google Firebase (Firestore)</td>
+                      <td data-th="Why">To see how the tracker is used</td>
+                    </tr>
+                    <tr>
+                      <td>Like counts on Clash of Clans layouts and armies (a number, not who liked)</td>
+                      <td data-th="When">You tap a like</td>
+                      <td data-th="Stored in">Google Firebase (Firestore)</td>
+                      <td data-th="Why">To show how many people liked it</td>
+                    </tr>
+                    <tr>
+                      <td>Visit statistics: pages viewed, device and browser type, rough location</td>
+                      <td data-th="When">You open the Clash of Clans hub (/coc/)</td>
+                      <td data-th="Stored in">Google Analytics</td>
+                      <td data-th="Why">To count visits</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>We don't sell, rent or trade any of it, and we don't use it for advertising.</p>
+            </section>
+            <section className="ab-sec" id="lookups" aria-labelledby="lookups-h">
+              <h2 id="lookups-h">
+                <span className="ab-num" aria-hidden="true">03</span>
+                Player lookups
+              </h2>
+              <p>When you search for a player, the identifier you type has to be sent to the service that holds that player's data. These identifiers are public in the games themselves.</p>
+              <div className="ab-table-wrap">
+                <table className="ab-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Lookup</th>
+                      <th scope="col">What is sent</th>
+                      <th scope="col">Who receives it</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Clash of Clans player or clan</td>
+                      <td data-th="What is sent">The player or clan tag</td>
+                      <td data-th="Who receives it">Our server (Cloudflare), then Supercell's Clash of Clans API through RoyaleAPI's proxy; player history from ClashKing</td>
+                    </tr>
+                    <tr>
+                      <td>Valorant player</td>
+                      <td data-th="What is sent">Riot name, tag and region</td>
+                      <td data-th="Who receives it">Our server (Cloudflare), then HenrikDev API</td>
+                    </tr>
+                    <tr>
+                      <td>Genshin Impact player</td>
+                      <td data-th="What is sent">The UID</td>
+                      <td data-th="Who receives it">Our server (Netlify), then Enka.Network</td>
+                    </tr>
+                    <tr>
+                      <td>Minecraft player or skin</td>
+                      <td data-th="What is sent">The username</td>
+                      <td data-th="Who receives it">PlayerDB, MC-Heads and Crafatar</td>
+                    </tr>
+                    <tr>
+                      <td>Minecraft server status</td>
+                      <td data-th="What is sent">The server address</td>
+                      <td data-th="Who receives it">mcsrvstat.us</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Like any website, these services also see the internet (IP) address of whoever contacts them: our servers for the first three, your browser for the Minecraft ones.</p>
+            </section>
+            <section className="ab-sec" id="browser" aria-labelledby="browser-h">
+              <h2 id="browser-h">
+                <span className="ab-num" aria-hidden="true">04</span>
+                Saved in your browser
+              </h2>
+              <p>Some things are saved only in your browser's local storage, never sent to us:</p>
+              <ul>
+                <li>Recent player searches on the trackers;</li>
+                <li>Which layouts and armies you liked, so the heart stays filled;</li>
+                <li>Your picks on tools (for example your Genshin server, farming list or wish tab, a Minecraft seed view, Clash of Clans wall settings);</li>
+                <li>The times you sent feedback (no message content), to limit spam to 5 sends every 10 minutes.</li>
+              </ul>
+              <p>Clearing your browser's site data removes all of it. It doesn't sync between devices.</p>
+            </section>
+            <section className="ab-sec" id="cookies" aria-labelledby="cookies-h">
+              <h2 id="cookies-h">
+                <span className="ab-num" aria-hidden="true">05</span>
+                Cookies
+              </h2>
+              <p>Parchrome doesn't set cookies of its own. Google Analytics, which runs only on the Clash of Clans hub page, sets its own cookies to count visits. No page uses advertising or cross-site tracking cookies.</p>
+            </section>
+            <section className="ab-sec" id="services" aria-labelledby="services-h">
+              <h2 id="services-h">
+                <span className="ab-num" aria-hidden="true">06</span>
+                Services that see your visit
+              </h2>
+              <p>Loading a page also loads files from these providers, who receive your IP address and browser details as part of normal web traffic:</p>
+              <ul>
+                <li>
+                  <strong>Netlify</strong>
+                  {' '}hosts the site;
+                </li>
+                <li>
+                  <strong>Cloudflare</strong>
+                  {' '}runs our player lookup servers;
+                </li>
+                <li>
+                  <strong>Google</strong>
+                  {' '}serves our fonts (Google Fonts) and, when a form or like button is used, Firebase;
+                </li>
+                <li>
+                  <strong>jsDelivr</strong>
+                  {' '}serves a code library on one article page;
+                </li>
+                <li>Game art is loaded from official asset servers (for example Supercell's) and from the services in the lookup table above.</li>
+              </ul>
+              <p>Each one handles that data under its own privacy policy.</p>
+            </section>
+            <section className="ab-sec" id="keep" aria-labelledby="keep-h">
+              <h2 id="keep-h">
+                <span className="ab-num" aria-hidden="true">07</span>
+                How long we keep it
+              </h2>
+              <p>Feedback, suggestions and the Valorant search log are kept until they are no longer useful to us, or sooner if you ask us to delete them. Analytics data follows Google Analytics' retention settings.</p>
+            </section>
+            <section className="ab-sec" id="rights" aria-labelledby="rights-h">
+              <h2 id="rights-h">
+                <span className="ab-num" aria-hidden="true">08</span>
+                Your choices and rights
+              </h2>
+              <p>
+                You can ask for a copy of what we hold about you, or ask us to correct or delete it. Email{' '}
+                <a href="mailto:wildparchrome@gmail.com">wildparchrome@gmail.com</a>
+                {' '}and include the email address or in-game name you used so we can find it. Depending on where you live (for example under the GDPR or CCPA), you may have further rights, and you can complain to your local data protection authority.
+              </p>
+              <p>
+                To stop Google Analytics, use a tracker blocker or Google's{' '}
+                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Analytics opt-out add-on</a>
+                .
+              </p>
+            </section>
+            <section className="ab-sec" id="children" aria-labelledby="children-h">
+              <h2 id="children-h">
+                <span className="ab-num" aria-hidden="true">09</span>
+                Children
+              </h2>
+              <p>
+                Parchrome isn't aimed at children under 13 and we don't knowingly collect their information. If you believe a child has sent us something through a form, email{' '}
+                <a href="mailto:wildparchrome@gmail.com">wildparchrome@gmail.com</a>
+                {' '}and we'll delete it.
+              </p>
+            </section>
+            <section className="ab-sec" id="changes" aria-labelledby="changes-h">
+              <h2 id="changes-h">
+                <span className="ab-num" aria-hidden="true">10</span>
+                Changes to this policy
+              </h2>
+              <p>When the site starts storing something new, this page is updated first. The date at the top shows the latest version.</p>
+            </section>
+            <section className="ab-sec" id="contact" aria-labelledby="contact-h">
+              <h2 id="contact-h">
+                <span className="ab-num" aria-hidden="true">11</span>
+                Contact
+              </h2>
+              <p>
+                Questions about your data or this policy? Email{' '}
+                <a href="mailto:wildparchrome@gmail.com">wildparchrome@gmail.com</a>
+                .
+              </p>
+            </section>
+          </div>
+          <aside className="ab-side">
+            <nav className="ab-card ab-toc" aria-labelledby="abTocHead">
+              <h2 id="abTocHead">On this page</h2>
+              <ol>
+                <li>
+                  <a href="#short">The short version</a>
+                </li>
+                <li>
+                  <a href="#collect">What we collect and why</a>
+                </li>
+                <li>
+                  <a href="#lookups">Player lookups</a>
+                </li>
+                <li>
+                  <a href="#browser">Saved in your browser</a>
+                </li>
+                <li>
+                  <a href="#cookies">Cookies</a>
+                </li>
+                <li>
+                  <a href="#services">Services that see your visit</a>
+                </li>
+                <li>
+                  <a href="#keep">How long we keep it</a>
+                </li>
+                <li>
+                  <a href="#rights">Your choices and rights</a>
+                </li>
+                <li>
+                  <a href="#children">Children</a>
+                </li>
+                <li>
+                  <a href="#changes">Changes to this policy</a>
+                </li>
+                <li>
+                  <a href="#contact">Contact</a>
+                </li>
+              </ol>
+            </nav>
+            <section className="ab-card" aria-labelledby="abHelpHead">
+              <h2 id="abHelpHead">Need a hand?</h2>
+              <p>Something wrong on a page, or a question about this one? Reach us here.</p>
+              <div className="ab-keys">
+                <a className="ab-key ab-key--red" href="mailto:wildparchrome@gmail.com">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+                    <path d="M4.5 7.5l7.5 5.5 7.5-5.5" />
+                  </svg>
+                  <span>Email us</span>
+                </a>
+                {' '}
+                <a className="ab-key" href="https://discord.gg/rfntEJ5w" target="_blank" rel="noopener">
+                  <svg className="ab-fill" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" />
+                  </svg>
+                  <span>Join the Discord</span>
+                </a>
+                {' '}
+                <a className="ab-key" href="/about/contact#feedback">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5h-2.5z" />
+                    <path d="M8.5 9.5h7M8.5 12.5h4" />
+                  </svg>
+                  <span>Send feedback</span>
+                </a>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+      {/* Built by 11layout.js "SITE FOOTER" from 11footer.json + sidebar.json. */}
+    </>
+  );
+}

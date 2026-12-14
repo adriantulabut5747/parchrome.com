@@ -6,6 +6,8 @@ import { GI_PAGES } from './routes/gi/rebuilt';
 import { VALORANT_TOOLS } from './routes/valorant/rebuilt';
 import { TAB_GROUPS } from './routes/tabs/groups';
 
+const tabFile = (p: string) => 'routes/tabs/pages/' + (p === '/' ? 'index' : p.slice(1).replace(/\/$/, '/index').replace(/\//g, '__')) + '.tsx';
+
 export default [
   // Rebuilt sections: React draws these pages from their data.
   layout('routes/valorant/layout.tsx', [
@@ -34,10 +36,10 @@ export default [
     route('genshin-impact/characters/:slug', 'routes/gi/character.tsx', { id: 'gi-character' }),
   ]),
   // Clash of Clans, the articles, About, Tekken and the home page: each section's pages are tabs of
-  // its own layout, still showing their old page body (routes/tabs, ~/tabs/TabPage.tsx).
+  // its own layout, each page with its own route module (routes/tabs/pages, ~/tabs/TabPage.tsx).
   ...Object.entries(TAB_GROUPS).map(([g, paths]) =>
     layout('routes/tabs/layout.tsx', { id: 'tabs-' + g }, paths.map(p =>
-      p === '/' ? index('routes/tabs/page.tsx', { id: 'tab-home' }) : route(p.slice(1), 'routes/tabs/page.tsx', { id: 'tab' + p.replace(/\/$/, '').replace(/\//g, '-') })))),
+      p === '/' ? index(tabFile(p), { id: 'tab-home' }) : route(p.slice(1), tabFile(p), { id: 'tab' + p.replace(/\/$/, '').replace(/\//g, '-') })))),
   // Any other address: not found.
   route('*', 'routes/notfound.tsx', { id: 'notfound' }),
 ] satisfies RouteConfig;
