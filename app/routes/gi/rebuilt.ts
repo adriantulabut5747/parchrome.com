@@ -17,6 +17,7 @@ export const GI_PAGES = [
   'timers',
   'reactions',
   'artifacts',
+  'farm',
 ].map(p => `${GI}/${p}`);
 
 /** The character pages (routes/gi/character.tsx), one per slug. */
