@@ -5,3 +5,4 @@ test-results/
 # Rebuilt from parcore.com by `npm run import-old` (see scripts/import-old-site.mjs)
 .legacy/
 public/
+tests/tmp/
