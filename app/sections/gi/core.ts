@@ -77,7 +77,7 @@ export function setServer(s: Server) {
   try { localStorage.setItem('gi-server', s); } catch { /* private mode */ }
   serverSubs.forEach(f => f());
 }
-const subServer = (f: () => void) => (serverSubs.add(f), () => void serverSubs.delete(f));
+export const subServer = (f: () => void) => (serverSubs.add(f), () => void serverSubs.delete(f));
 /** The picked server; the page draws again when any tray changes it. */
 export const useServer = () => useSyncExternalStore(subServer, getServer, () => 'asia' as Server);
 

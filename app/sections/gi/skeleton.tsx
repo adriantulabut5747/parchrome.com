@@ -153,7 +153,8 @@ export function GiMain({ className = 'gi', style, html, mainRef, children }: { c
     if (!root || (!first && loading().pending <= 0)) {
       body.classList.remove('gk');
       setOn(false);
-      return;
+      const id = window.setTimeout(() => document.dispatchEvent(new CustomEvent('gk:ready')));
+      return () => clearTimeout(id);
     }
     body.classList.remove('gk-in');
     body.classList.add('gk');

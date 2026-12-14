@@ -14,6 +14,7 @@ import { Reactions } from '~/sections/gi/Reactions';
 import { Artifacts } from '~/sections/gi/Artifacts';
 import { Farm } from '~/sections/gi/Farm';
 import { Characters } from '~/sections/gi/Characters';
+import { Nations } from '~/sections/gi/Nations';
 import type { Route } from './+types/tool';
 import { GI } from './rebuilt';
 
@@ -31,6 +32,7 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [GI + '/artifacts']: Artifacts,
   [GI + '/farm']: Farm,
   [GI + '/characters']: Characters,
+  [GI + '/nations']: Nations,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {
