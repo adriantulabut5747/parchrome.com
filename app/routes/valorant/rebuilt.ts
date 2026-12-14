@@ -1,5 +1,5 @@
-// Which Valorant addresses React draws itself so far. Everything else still
-// comes from routes/page.tsx (the old markup) and loads as a page.
+// Which Valorant addresses React draws itself: the lobby and the tools (agents and maps have
+// their own routes).
 
 /** The lobby (/valorant/) and the single pages, drawn by routes/valorant/tool.tsx. */
 export const VALORANT_TOOLS = ['/valorant/sensitivity', '/valorant/ranks', '/valorant/weapons', '/valorant/leaderboard', '/valorant/instalock-roulette', '/valorant/crosshairs', '/valorant/crosshair-gallery', '/valorant/chat-art', '/valorant/chat-art-gallery', '/valorant/player'];

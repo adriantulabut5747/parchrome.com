@@ -1,6 +1,4 @@
-// The rebuilt part of Valorant: one shared layout (~/shell/GameLayout) that
-// stays on screen while you move between its pages. Pages not rebuilt yet
-// still come from routes/page.tsx and load as pages.
+// Valorant: one shared layout (~/shell/GameLayout) that stays on screen while you move between its pages.
 
 import { GameLayout } from '~/shell/GameLayout';
 import type { Route } from './+types/layout';
