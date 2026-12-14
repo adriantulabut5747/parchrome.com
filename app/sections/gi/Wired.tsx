@@ -55,7 +55,19 @@ export function Wired({ className, wire, children }: { className: string; wire: 
   }, []);
   useEffect(() => {
     const b = bag();
-    wire(ref.current!.querySelector('main')!, b);
+    const main = ref.current!.querySelector('main')!;
+    wire(main, b);
+    // Any [data-copy] key the page draws (code rows): copies, then reads "Copied" for a moment.
+    b.on(main, 'click', (e: Event) => {
+      const copy = (e.target as Element).closest<HTMLElement>('[data-copy]');
+      if (!copy || !navigator.clipboard) return;
+      const label = copy.querySelector('span');
+      navigator.clipboard.writeText(copy.dataset.copy || '').then(() => {
+        copy.classList.add('is-done');
+        if (label) label.textContent = 'Copied';
+        b.later(1500, () => { copy.classList.remove('is-done'); if (label) label.textContent = 'Copy'; });
+      }, () => {});
+    });
     return () => b.done();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (

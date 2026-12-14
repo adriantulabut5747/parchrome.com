@@ -20,6 +20,13 @@ export const GI_PAGES = [
   'farm',
   'characters',
   'nations',
+  'reruns',
+  'artifact-scorer',
+  'weapons',
+  'tier-list',
+  'birthdays',
+  'achievements',
+  'enemies',
 ].map(p => `${GI}/${p}`);
 
 /** The character pages (routes/gi/character.tsx), one per slug. */

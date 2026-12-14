@@ -15,6 +15,13 @@ import { Artifacts } from '~/sections/gi/Artifacts';
 import { Farm } from '~/sections/gi/Farm';
 import { Characters } from '~/sections/gi/Characters';
 import { Nations } from '~/sections/gi/Nations';
+import { Reruns } from '~/sections/gi/Reruns';
+import { Scorer } from '~/sections/gi/Scorer';
+import { Weapons } from '~/sections/gi/Weapons';
+import { TierList } from '~/sections/gi/TierList';
+import { Birthdays } from '~/sections/gi/Birthdays';
+import { Achievements } from '~/sections/gi/Achievements';
+import { Enemies } from '~/sections/gi/Enemies';
 import type { Route } from './+types/tool';
 import { GI } from './rebuilt';
 
@@ -33,6 +40,13 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [GI + '/farm']: Farm,
   [GI + '/characters']: Characters,
   [GI + '/nations']: Nations,
+  [GI + '/reruns']: Reruns,
+  [GI + '/artifact-scorer']: Scorer,
+  [GI + '/weapons']: Weapons,
+  [GI + '/tier-list']: TierList,
+  [GI + '/birthdays']: Birthdays,
+  [GI + '/achievements']: Achievements,
+  [GI + '/enemies']: Enemies,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {
