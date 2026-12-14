@@ -129,11 +129,24 @@ let firstLoad = true;
 export const pageShown = () => void (firstLoad = false);
 
 /** main.gi with its skeleton layer. `waiting`: the page still has data to come (its lists show blank cards). */
-export function GiMain({ className = 'gi', children }: { className?: string; children: ReactNode }) {
+/**
+ * The page's <main>, with the loading layer over it until the page has drawn. A page written ahead of
+ * time (a character page) passes its markup as `html` instead of children; its layer is then part of
+ * that markup and is taken out by hand, so React never rewrites the page under the live parts.
+ */
+const MEMO = new Map<string, { __html: string }>();
+export function GiMain({ className = 'gi', style, html, mainRef, children }: { className?: string; style?: React.CSSProperties; html?: string; mainRef?: React.RefObject<HTMLElement | null>; children?: ReactNode }) {
   const layerRef = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(true);
+  const ownMain = useRef<HTMLElement>(null);
+  const [onState, setOnState] = useState(true);
+  const on = onState;
+  const setOn = (v: boolean) => {
+    if (html != null && !v) layerRef.current?.remove();
+    setOnState(v);
+  };
   useLayoutEffect(() => {
     const body = document.body;
+    if (html != null) layerRef.current = ownMain.current!.querySelector<HTMLDivElement>(':scope > .gk-layer');
     const root = layerRef.current?.parentElement;
     const first = firstLoad && body.classList.contains('gk');
     firstLoad = false;
@@ -221,9 +234,11 @@ export function GiMain({ className = 'gi', children }: { className?: string; chi
     };
   }, []);
   return (
-    <main className={className}>
-      {on && <div ref={layerRef} className="gk-layer" aria-hidden="true" />}
-      {children}
-    </main>
+    html != null
+      ? <main ref={el => { ownMain.current = el; if (mainRef) mainRef.current = el; }} className={className} style={style} dangerouslySetInnerHTML={MEMO.get(html) || MEMO.set(html, { __html: '<div class="gk-layer" aria-hidden="true"></div>' + html }).get(html)} />
+      : <main className={className} style={style}>
+        {on && <div ref={layerRef} className="gk-layer" aria-hidden="true" />}
+        {children}
+      </main>
   );
 }

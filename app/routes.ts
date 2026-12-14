@@ -29,6 +29,7 @@ export default [
   ]),
   layout('routes/gi/layout.tsx', [
     ...GI_PAGES.map(p => route(p.slice(1), 'routes/gi/tool.tsx', { id: 'gi' + p.slice('/genshin-impact'.length).replace(/\//g, '-') })),
+    route('genshin-impact/characters/:slug', 'routes/gi/character.tsx', { id: 'gi-character' }),
   ]),
   // Every other page of today's site (see app/legacy/pages.json): the old
   // markup inside the new shared layout, until its section is rebuilt.

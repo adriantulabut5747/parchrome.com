@@ -25,9 +25,9 @@ export const GI_PAGES = [
 export const GI_CHARACTERS: string[] = slugs;
 
 /** The old pages whose stylesheets the Genshin layout loads (once, for all its tabs). */
-export const GI_STYLES = [GI + '/', ...GI_PAGES];
+export const GI_STYLES = [GI + '/', ...GI_PAGES, `${GI}/characters/${slugs[0]}`];
 
 export function isRebuiltGi(pathname: string): boolean {
   const p = pathname.toLowerCase().replace(/\.html$/, '').replace(/\/index$/, '').replace(/(.)\/$/, '$1');
-  return p === GI || GI_PAGES.includes(p);
+  return p === GI || GI_PAGES.includes(p) || (p.startsWith(GI + '/characters/') && GI_CHARACTERS.includes(p.slice(GI.length + 12)));
 }
