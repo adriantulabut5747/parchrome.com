@@ -4990,4 +4990,16 @@ html:root body .ct-title {
   html body .mch-hero-tabs + .mch-ch .mch-frame > .mch-sec:first-of-type { margin-top: 0; }
   /* The banner's red corner wash was a glow; the chips it kept readable are gone. */
   html body .coc-content .tb::before { content: none; }
+  /* Anvil plan tree: it was wider than the plan panel on laptop screens and
+     its right side was cut off. Let every leaf share the width (down to 56px,
+     text wraps) so the whole tree fits; scrolling stays only for huge plans. */
+  html body .anv-tree-wrap { padding: 18px 12px; }
+  html body .anv-tree { min-width: 0; }
+  html body .anv-tree > .anv-node { flex: 0 1 auto; min-width: 0; }
+  html body .anv-node { align-items: stretch; min-width: 0; }
+  html body .anv-node > .anv-step { align-self: center; }
+  html body .anv-kids { gap: 8px; justify-content: center; }
+  html body .anv-kids > * { flex: 1 1 auto; min-width: 0; }
+  html body .anv-kids > .anv-leaf { width: auto; flex: 1 1 84px; min-width: 56px; max-width: 96px; }
+  html body .anv-leaf span { overflow-wrap: anywhere; }
 }
