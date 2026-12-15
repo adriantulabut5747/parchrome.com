@@ -72,10 +72,10 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
     const side = parseFloat(getComputedStyle(bar).paddingLeft) || 24;
     const colL = b.left + side, colR = b.right - side;
     const n = panel.tiles.length;
-    // A tile wants about 212px; few tiles make a small panel, many a wide one.
+    // A tile wants about 236px; few tiles make a small panel, many a wide one.
     const want = n <= 2 ? n : n <= 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : 5;
-    const cols = Math.max(1, Math.min(want, Math.floor((colR - colL - 24) / 212)));
-    const width = Math.min(colR - colL, cols * 212 + (cols - 1) * 6 + 24);
+    const cols = Math.max(1, Math.min(want, Math.floor((colR - colL - 24) / 236)));
+    const width = Math.min(colR - colL, cols * 236 + (cols - 1) * 6 + 24);
     const r = tab.getBoundingClientRect();
     const left = Math.round(Math.min(Math.max(colL, r.left + r.width / 2 - width / 2), colR - width));
     return { left, top: Math.round(b.bottom + 8), width: Math.round(width), cols };
@@ -158,7 +158,10 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
       const cs = getComputedStyle(bar);
       const inner = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (inner <= 0) return;
-      const need = trail ? trail.scrollWidth : 0, gap = 28;
+      // the trail's own width, unshortened
+      let need = 0;
+      if (trail) { trail.style.width = 'max-content'; need = trail.offsetWidth; trail.style.width = ''; }
+      const gap = 28;
       bar.style.setProperty('--stb2-tabs-w', tabs.offsetWidth + 'px');
       if (need <= (inner - tabs.offsetWidth) / 2 - gap) return;
       bar.classList.add('is-flow');
