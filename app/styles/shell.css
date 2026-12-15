@@ -4779,6 +4779,8 @@ html:root body .ct-title {
   html body .stb2-rail.is-over .stb2-label {
     position: sticky; left: 0; z-index: 1;
     background-color: var(--lb-well);
+    /* covers the well's own 3px edge beside it, ring included */
+    box-shadow: -1px 0 0 var(--lb-well), -3px 0 0 var(--lb-edge);
   }
   html body .stb2-rail.is-over .stb2-label::after {
     content: ''; position: absolute; top: 0; bottom: 0; left: 100%; width: 14px;
@@ -4788,7 +4790,10 @@ html:root body .ct-title {
   html body .stb2-rail.is-over a.stb2-label:hover {
     background: linear-gradient(rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.055)), var(--lb-well);
   }
-  html body .stb2-rail.is-over .stb2-label.is-here { background: var(--lb-raise); }
+  html body .stb2-rail.is-over .stb2-label.is-here {
+    background: var(--lb-raise);
+    box-shadow: inset 0 0 0 1px var(--lb-edge), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 0 rgba(0, 0, 0, 0.32), -1px 0 0 var(--lb-well), -3px 0 0 var(--lb-edge);
+  }
   html body .stb2-rail.is-over a.stb2-label.is-here:hover { background: var(--lb-raise-hover); }
 
   /* arrow keys: the theme's small grey key; only while the row overflows,

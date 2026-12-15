@@ -191,10 +191,19 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
     return <a key={key} className={c} href={withBase(href)} {...(here ? { 'data-here': '', 'aria-current': 'page' as const } : {})}>{name}</a>;
   };
 
-  const group = (t: SubTab) => {
+  // Plain links next to each other (Lobby, the About pages, the articles
+  // games) share one run with no hairlines; a hairline only marks a group.
+  const runs: SubTab[][] = [];
+  for (const t of nav.tabs) {
+    const last = runs[runs.length - 1];
+    if (!rowTiles(t) && last && !rowTiles(last[0])) last.push(t);
+    else runs.push([t]);
+  }
+
+  const group = (run: SubTab[]) => {
+    const t = run[0];
     const tiles = rowTiles(t);
-    // A plain link (Lobby, About pages, an articles game): one item.
-    if (!tiles) return <div key={t.key} className="stb2-group">{item(t.key, t.name, t.href, t.soon)}</div>;
+    if (!tiles) return <div key={t.key} className="stb2-group">{run.map(x => item(x.key, x.name, x.href, x.soon))}</div>;
     return (
       <div key={t.key} className={'stb2-group' + (t.active ? ' is-active' : '')} role="group" aria-label={t.name}>
         {item(t.key, t.name, t.href, t.soon, 'stb2-label')}
@@ -226,7 +235,7 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
         <div ref={scrollRef}
           className={'stb2-scroll' + (ready ? ' is-ready' : '') + (ends.start ? '' : ' fade-l') + (ends.end ? '' : ' fade-r')}>
           <nav ref={rowRef} className="stb2-row" aria-label={nav.label}>
-            {nav.tabs.map(group)}
+            {runs.map(group)}
           </nav>
         </div>
         <button type="button" className={'stb2-arrow is-next' + (ends.end ? ' is-off' : '')}
