@@ -4845,10 +4845,7 @@ html:root body .ct-title {
   html body .sidebar a.active::before,
   html body .sidebar .game.active::before { background: rgb(194, 59, 59); }
   html body .sidebar .sidebar-icon,
-  html body .sidebar .tripleimg,
-  html body .sidebar .game:hover .sidebar-icon,
-  html body .sidebar .triple-a-game:hover .sidebar-icon,
-  html body .sidebar .tripleimg:hover { box-shadow: none; }
+  html body .sidebar .tripleimg { box-shadow: none; }
 }
 
 /* ================= PREMIUM FLAT (desktop only, Dec 2026) =================
