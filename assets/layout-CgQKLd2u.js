@@ -1,0 +1,1 @@
+import{a as e}from"./components-CVjgfEwk.js";import{t}from"./GameLayout-CNAp_b8Q.js";import{n}from"./rebuilt-xHyp94Ar.js";import{t as r}from"./jsx-runtime-DsDUoChv.js";var i=r(),a=()=>!1,o=e(function({loaderData:e}){return(0,i.jsx)(t,{styles:e,isRebuilt:n})});export{o as default,a as shouldRevalidate};
