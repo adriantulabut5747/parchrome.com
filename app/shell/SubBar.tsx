@@ -77,6 +77,19 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
     setOver(isOver);
     const max = sc.scrollWidth - sc.clientWidth;
     setEnds({ start: max <= 1 || sc.scrollLeft <= 2, end: max <= 1 || sc.scrollLeft >= max - 2 });
+    // A group name that is holding at the left edge gets its cover.
+    let held = false;
+    for (const label of sc.querySelectorAll<HTMLElement>('.stb2-label')) {
+      const group = label.parentElement;
+      if (!group) continue;
+      const pad = parseFloat(getComputedStyle(group).paddingLeft) || 0;
+      const moved = label.getBoundingClientRect().left - group.getBoundingClientRect().left - pad;
+      const stuck = isOver && moved > 0.5;
+      label.classList.toggle('is-stuck', stuck);
+      held ||= stuck;
+    }
+    // While one is, it stands in for the left edge fade.
+    if (held) sc.dataset.held = ''; else delete sc.dataset.held;
   }, []);
 
   // Bring the page you're on into the middle of the row. Measured from the
