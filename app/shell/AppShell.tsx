@@ -74,9 +74,7 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
       {hasShell && <DesktopBar onSearch={() => setSearchOpen(!searchOpen)} />}
       {hasShell && sub && <SubBar nav={sub} path={page.path} />}
       {page.sidebar || page.mainClass ? (
-        // --game-accent: the section's own colour (CoC gold, Minecraft green...), used on
-        // desktop for the picked sidebar row, picked chips and main buttons (shell.css "PREMIUM FLAT").
-        <div className="main" style={sub ? ({ ['--game-accent' as string]: sub.accent } as React.CSSProperties) : undefined}>
+        <div className="main">
           {page.sidebar && <Sidebar />}
           <div className={page.mainClass || 'coc-main'}>
             {children}
