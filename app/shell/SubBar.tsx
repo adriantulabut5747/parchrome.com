@@ -1,6 +1,10 @@
-// The second desktop bar (971px and wider; phones never show it): the page
-// trail on the left, then every page of the section in one row of small
-// text links, group by group (Lobby · LAYOUTS TH18 TH17 … · ARMIES …).
+// The second desktop bar (971px and wider; phones never show it): every
+// page of the section in one row of small text links, group by group
+// (Lobby · LAYOUTS TH18 TH17 … · ARMIES …). The page trail sits in the top
+// bar, after the section's picture (SectionId below).
+//
+// Dec 16 2026, Adrian: "Move the breadcrumb on first layer, and keep my
+// major icons, keep all my icons actually".
 //
 // Dec 15 2026, Adrian: "instead of dropdown when hovered just display them
 // all on the secondary top bar, no icons and just small ones, where we can
@@ -8,7 +12,7 @@
 // if they didn't exceed the width of the bar they'll be just centered".
 //
 // The row sits in one sunken track. When it fits, the track hugs it and sits
-// centred in the space next to the trail, with no arrows. When it doesn't,
+// centred in the bar, with no arrows. When it doesn't,
 // the track fills that space, scrolls sideways (wheel, trackpad, touch, Tab)
 // and shows an arrow key at each end that glides it about three quarters of
 // a view; an arrow fades out at its end. The page you're on is scrolled into
@@ -32,13 +36,63 @@ const Arrow = ({ left }: { left?: boolean }) => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d={left ? 'M14.5 6l-6 6 6 6' : 'M9.5 6l6 6-6 6'} /></svg>
 );
 
-/** The section's name and picture, at the left of the top bar on PCs. */
+/** The section's picture and the page trail, at the left of the top bar on PCs. */
 export function SectionId({ nav }: { nav: SubNav }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  // The trail fits the space left of the search. Past that it drops its
+  // first steps (the picture still names the section), keeping at least the
+  // parent and the page, and only then shortens what is left.
+  useIsoLayout(() => {
+    const id = ref.current;
+    const trail = id?.querySelector<HTMLElement>('.stb-id-trail ol');
+    const bar = id?.parentElement;
+    if (!id || !trail || !bar) return;
+    const fit = () => {
+      id.removeAttribute('data-drop');
+      const search = bar.querySelector<HTMLElement>('.stb-search-wrap');
+      const pic = id.querySelector<HTMLElement>('.stb-id-pic-link');
+      const gap = parseFloat(getComputedStyle(id).columnGap) || 0;
+      const right = search && search.offsetWidth ? search.getBoundingClientRect().left - 16 : bar.getBoundingClientRect().right - 16;
+      const room = right - id.getBoundingClientRect().left - (pic ? pic.offsetWidth + gap : 0) - 12;
+      if (room <= 0) return;
+      const steps = trail.children.length;
+      for (let drop = 0; drop <= steps - 2; drop++) {
+        if (drop) id.setAttribute('data-drop', String(drop));
+        trail.style.width = 'max-content';
+        const need = trail.offsetWidth;
+        trail.style.width = '';
+        if (need <= room) break;
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(bar);
+    document.fonts?.ready.then(fit).catch(() => {});
+    return () => ro.disconnect();
+  }, [nav]);
+
   return (
-    <a className="stb-id" href={withBase(nav.id.href)} style={{ ['--stb2-accent' as string]: nav.accent }}>
-      <Pic img={nav.id.img} svg={nav.id.svg} className="stb-id-pic" />
-      <span className="stb-id-name">{nav.id.name}</span>
-    </a>
+    <div ref={ref} className="stb-id" style={{ ['--stb2-accent' as string]: nav.accent }}>
+      <a className="stb-id-pic-link" href={withBase(nav.id.href)} aria-label={nav.id.name} title={nav.id.name}>
+        <Pic img={nav.id.img} svg={nav.id.svg} className="stb-id-pic" />
+      </a>
+      <nav className="stb-id-trail" aria-label="Breadcrumb">
+        <ol>
+          {nav.trail.map((s, i) => {
+            const last = i === nav.trail.length - 1;
+            return (
+              <li key={i} className={last ? 'is-here' : undefined}>
+                {i > 0 && <Sep />}
+                {last
+                  ? <span aria-current="page" title={s.name}>{s.name}</span>
+                  : s.href ? <a href={withBase(s.href)} title={s.name}>{s.name}</a> : <span title={s.name}>{s.name}</span>}
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
+    </div>
   );
 }
 
@@ -167,34 +221,6 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
     return () => main.removeEventListener('scroll', on);
   }, [path]);
 
-  // The trail takes at most a third of the bar; past that it drops its first
-  // steps (the section's name is already in the bar above), keeping at least
-  // the parent and the page, and only then shortens what is left.
-  useIsoLayout(() => {
-    const bar = barRef.current;
-    const trail = bar?.querySelector<HTMLElement>('.stb2-trail ol');
-    if (!bar || !trail) return;
-    const fit = () => {
-      bar.removeAttribute('data-drop');
-      const cs = getComputedStyle(bar);
-      const inner = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (inner <= 0) return;
-      const steps = trail.children.length;
-      for (let drop = 0; drop <= steps - 2; drop++) {
-        if (drop) bar.setAttribute('data-drop', String(drop));
-        trail.style.width = 'max-content';
-        const need = trail.offsetWidth;
-        trail.style.width = '';
-        if (need <= inner * 0.34) break;
-      }
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(bar);
-    document.fonts?.ready.then(fit).catch(() => {});
-    return () => ro.disconnect();
-  }, [nav]);
-
   const item = (key: string, name: string, href: string | null, soon: boolean, cls = 'stb2-item') => {
     const here = key === hereKey;
     const c = cls + (here ? ' is-here' : '') + (soon ? ' is-soon' : '');
@@ -227,21 +253,6 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
 
   return (
     <div ref={barRef} className="stb2" id="stb2" style={{ ['--stb2-accent' as string]: nav.accent }}>
-      <nav className="stb2-trail" aria-label="Breadcrumb">
-        <ol>
-          {nav.trail.map((s, i) => {
-            const last = i === nav.trail.length - 1;
-            return (
-              <li key={i} className={last ? 'is-here' : undefined}>
-                {i > 0 && <Sep />}
-                {last
-                  ? <span aria-current="page" title={s.name}>{s.name}</span>
-                  : s.href ? <a href={withBase(s.href)} title={s.name}>{s.name}</a> : <span title={s.name}>{s.name}</span>}
-              </li>
-            );
-          })}
-        </ol>
-      </nav>
       <div ref={railRef} className={'stb2-rail' + (over ? ' is-over' : '')}>
         <button type="button" className={'stb2-arrow is-prev' + (ends.start ? ' is-off' : '')}
           tabIndex={-1} aria-hidden="true" onClick={() => glide(-1)}><Arrow left /></button>
