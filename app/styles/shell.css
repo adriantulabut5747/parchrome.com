@@ -4659,10 +4659,12 @@ html:root body .ct-title {
   html body .stb-id-trail [aria-current] { color: #eef0f3; font-weight: 600; min-width: 0; }
   html body .stb-id[data-drop="1"] .stb-id-trail li:nth-child(-n+1),
   html body .stb-id[data-drop="2"] .stb-id-trail li:nth-child(-n+2),
-  html body .stb-id[data-drop="3"] .stb-id-trail li:nth-child(-n+3) { display: none; }
+  html body .stb-id[data-drop="3"] .stb-id-trail li:nth-child(-n+3),
+  html body .stb-id[data-drop="4"] .stb-id-trail li:nth-child(-n+4) { display: none; }
   html body .stb-id[data-drop="1"] .stb-id-trail li:nth-child(2) > .stb2-sep,
   html body .stb-id[data-drop="2"] .stb-id-trail li:nth-child(3) > .stb2-sep,
-  html body .stb-id[data-drop="3"] .stb-id-trail li:nth-child(4) > .stb2-sep { display: none; }
+  html body .stb-id[data-drop="3"] .stb-id-trail li:nth-child(4) > .stb2-sep,
+  html body .stb-id[data-drop="4"] .stb-id-trail li:nth-child(5) > .stb2-sep { display: none; }
 
   /* search: centred; it keeps the site's sunken search well (ONE DESKTOP BAR) */
   html body:has(#stb2) .stb-search-wrap {

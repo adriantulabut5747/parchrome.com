@@ -41,8 +41,8 @@ export function SectionId({ nav }: { nav: SubNav }) {
   const ref = useRef<HTMLDivElement>(null);
 
   // The trail fits the space left of the search. Past that it drops its
-  // first steps (the picture still names the section), keeping at least the
-  // parent and the page, and only then shortens what is left.
+  // first steps (the picture still names the section) until only the page
+  // is left, and only then shortens it.
   useIsoLayout(() => {
     const id = ref.current;
     const trail = id?.querySelector<HTMLElement>('.stb-id-trail ol');
@@ -57,7 +57,7 @@ export function SectionId({ nav }: { nav: SubNav }) {
       const room = right - id.getBoundingClientRect().left - (pic ? pic.offsetWidth + gap : 0) - 12;
       if (room <= 0) return;
       const steps = trail.children.length;
-      for (let drop = 0; drop <= steps - 2; drop++) {
+      for (let drop = 0; drop <= steps - 1; drop++) {
         if (drop) id.setAttribute('data-drop', String(drop));
         trail.style.width = 'max-content';
         const need = trail.offsetWidth;
