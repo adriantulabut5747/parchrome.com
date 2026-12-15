@@ -4833,4 +4833,19 @@ html:root body .ct-title {
 @media (min-width: 971px) {
   html body .stb2.is-compact .stb2-tab-pic { display: none; }
   html body .stb2.is-compact .stb2-tab { padding: 0 10px; }
+  html body .stb2[data-drop="1"] .stb2-trail li:nth-child(-n+1),
+  html body .stb2[data-drop="2"] .stb2-trail li:nth-child(-n+2),
+  html body .stb2[data-drop="3"] .stb2-trail li:nth-child(-n+3) { display: none; }
+  html body .stb2[data-drop="1"] .stb2-trail li:nth-child(2) > .stb2-sep,
+  html body .stb2[data-drop="2"] .stb2-trail li:nth-child(3) > .stb2-sep,
+  html body .stb2[data-drop="3"] .stb2-trail li:nth-child(4) > .stb2-sep { display: none; }
+  html body .stb2[data-drop="1"] .stb2-trail li:nth-child(2) > a,
+  html body .stb2[data-drop="2"] .stb2-trail li:nth-child(3) > a,
+  html body .stb2[data-drop="3"] .stb2-trail li:nth-child(4) > a { margin-left: -6px; }
+}
+/* narrow PC windows: a slimmer search leaves the section's name whole */
+@media (min-width: 971px) and (max-width: 1120px) {
+  html body:has(#stb2) .stb-search-wrap,
+  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search-wrap { width: 200px; }
+  html body .stb-id { max-width: calc(50% - 114px); }
 }

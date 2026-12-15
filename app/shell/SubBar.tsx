@@ -150,17 +150,32 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
 
   // The tabs keep the right end on every page of a section, so they never
   // jump while you move between its pages. On a narrow window they drop their
-  // pictures (.is-compact) to leave the trail room; the trail then shortens
-  // its earlier steps first.
+  // pictures (.is-compact) to leave the trail room; then the trail drops its
+  // first steps (data-drop), and only then shortens what is left.
   useIsoLayout(() => {
     const bar = barRef.current, tabs = tabsRef.current;
     if (!bar || !tabs) return;
+    const trail = bar.querySelector<HTMLElement>('.stb2-trail ol');
     const fit = () => {
       bar.classList.remove('is-compact');
+      bar.removeAttribute('data-drop');
       const cs = getComputedStyle(bar);
       const inner = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      const tight = inner > 0 && inner - tabs.offsetWidth < 240;
+      if (inner <= 0) return;
+      const tight = inner - tabs.offsetWidth < 240;
       bar.classList.toggle('is-compact', tight);
+      // Still too long? Drop the trail's first steps (the section's name is
+      // already in the bar above), keeping at least the parent and the page.
+      if (!trail) return;
+      const room = inner - tabs.offsetWidth - 24;
+      const steps = trail.children.length;
+      for (let drop = 0; drop <= steps - 2; drop++) {
+        if (drop) bar.setAttribute('data-drop', String(drop));
+        trail.style.width = 'max-content';
+        const need = trail.offsetWidth;
+        trail.style.width = '';
+        if (need <= room) break;
+      }
     };
     fit();
     const ro = new ResizeObserver(fit);
