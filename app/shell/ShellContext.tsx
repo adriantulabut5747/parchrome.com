@@ -1,12 +1,14 @@
 import { createContext, useContext } from 'react';
 import type { LegacyPage, LegacyParts } from '~/legacy/types';
 import type { SectionNav } from './nav';
+import type { SubNav } from './subnav';
 
 export interface ShellState {
   page: LegacyPage;
   parts: LegacyParts;
   current: string; // normalized address, e.g. "/valorant/agents"
   nav: SectionNav | null;
+  sub: SubNav | null; // the PC second bar (trail + the section's pages)
   sidebarOpen: boolean;
   setSidebarOpen: (open: boolean) => void;
   moreOpen: boolean;

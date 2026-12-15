@@ -9,6 +9,7 @@ import { withBase } from './paths';
 import { LineIcon, Raw } from './Raw';
 import { useShell } from './ShellContext';
 import { HubMenus, useHubMenus } from './HubMenus';
+import { SectionId } from './SubBar';
 
 const esc = (t: string) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -30,7 +31,7 @@ export function HubIcon({ item }: { item: HubItem }) {
 }
 
 export function DesktopBar({ onSearch }: { onSearch: () => void }) {
-  const { page, parts, nav } = useShell();
+  const { page, parts, nav, sub } = useShell();
   const barRef = useRef<HTMLDivElement>(null);
   const menus = useHubMenus(nav?.menus || []);
   const sec = page.secondary;
@@ -52,6 +53,7 @@ export function DesktopBar({ onSearch }: { onSearch: () => void }) {
         if ((e.target as HTMLElement).closest('a, button, input, .stb-dd')) return;
         document.querySelector('.coc-main')?.scrollTo({ top: 0, behavior: 'smooth' });
       }}>
+      {sub && <SectionId nav={sub} />}
       <Raw className={(generated ? 'secondary-left' : sec.leftClass) + (crumbs ? ' has-crumbs' : '')} html={leftHtml} />
       {sec?.hasDivider && <div className="stb-divider" aria-hidden="true" />}
       {hub && (hub.off
@@ -93,9 +95,10 @@ function useFitBar(ref: React.RefObject<HTMLDivElement | null>) {
     if (!bar) return;
     const hub = bar.querySelector<HTMLElement>('.stb-hub-nav');
     const left = bar.querySelector<HTMLElement>('.secondary-left');
+    const id = bar.querySelector<HTMLElement>('.stb-id'); // PC section name, left of everything
     const rightItems = () => Array.from(bar.children)
       .flatMap(c => (getComputedStyle(c).display === 'contents' ? Array.from(c.children) : [c]))
-      .filter((c): c is HTMLElement => c !== hub && c !== left && (c as HTMLElement).offsetWidth > 0);
+      .filter((c): c is HTMLElement => c !== hub && c !== left && c !== id && (c as HTMLElement).offsetWidth > 0);
     const setHubWidth = () => {
       const gap = parseFloat(getComputedStyle(bar).columnGap) || 0;
       const act = rightItems().filter(c => !c.classList.contains('stb-search-wrap')).reduce((w, c) => w + c.offsetWidth + gap, 0);

@@ -4576,3 +4576,245 @@ html:root body .cb-title:not(.vh-title) {
 html:root body .ct-title {
   font-size: var(--fs-title-orb);
 }
+
+/* =======================================================================
+   SECOND DESKTOP BAR (Dec 15 2026, Adrian: "a second layer top bar" with
+   the trail and every page of the section). PC only, 971px and wider.
+
+   Layer 1 (.secondary-top-bar, 64px): the section's name and picture on
+   the left (.stb-id), search in the middle, the page's own buttons on the
+   right. Its old trail and links are hidden here; phones still use them.
+   Layer 2 (.stb2, 44px, right under it): the trail on the left, the
+   section's groups as tabs in the middle. The active tab has a 2px line in
+   the game's colour (--stb2-accent, the sidebar's glow) that slides from
+   tab to tab. Each group opens a panel of picture tiles (.stb2-panel).
+
+   The page scroller (.coc-main) moves down by the bar's 44px, so every
+   page keeps its own gap under the bars without touching its stylesheet;
+   things that stick inside it (sticky toolbars) move with it.
+   ======================================================================= */
+.stb2, .stb-id { display: none; }
+
+@media (min-width: 971px) {
+  :root { --stb2-h: 44px; }
+
+  /* ---- Layer 1 */
+  html body:has(#stb2) .secondary-top-bar,
+  html body:has(#stb2) .secondary-top-bar.stb-raised {
+    justify-content: flex-start;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+    box-shadow: none;
+  }
+  html body:has(#stb2) .secondary-top-bar .secondary-left,
+  html body:has(#stb2) .secondary-top-bar .stb-hub-nav { display: none !important; }
+
+  html body .stb-id {
+    display: flex; align-items: center; gap: 11px; min-width: 0; flex: 0 1 auto;
+    margin-right: auto; max-width: calc(50% - 250px);
+    padding: 6px 10px 6px 6px; margin-left: -6px; border-radius: 9px;
+    color: #eef0f3; text-decoration: none;
+    font: 650 15px/1.1 'Sora', sans-serif; letter-spacing: -0.012em;
+    transition: background-color 0.15s ease;
+  }
+  html body .stb-id:hover { background: rgba(255, 255, 255, 0.045); }
+  html body .stb-id:focus-visible { outline: 2px solid var(--stb2-accent); outline-offset: 2px; }
+  html body .stb-id-pic {
+    flex: none; width: 28px; height: 28px; border-radius: 7px; object-fit: cover;
+    box-shadow: 0 0 0 2px var(--lb-edge), 0 0 0 3px rgba(255, 255, 255, 0.06);
+  }
+  html body .stb-id-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* search: centred, wider (it is the bar's only control now) */
+  html body:has(#stb2) .stb-search-wrap {
+    position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: auto;
+    height: 40px; flex: none; min-width: 0; max-width: none;
+    width: clamp(260px, 34%, 460px);
+  }
+  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search-wrap { width: clamp(260px, 34%, 460px); }
+  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search { justify-content: flex-start; padding: 0 8px 0 14px; }
+  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search span,
+  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search kbd { display: revert; }
+  html body:has(#stb2) .secondary-top-bar > .stb-mobile-actions,
+  html body:has(#stb2) .secondary-top-bar > .help-container { margin-left: auto; }
+
+  /* the page area starts under both bars */
+  html body:has(#stb2) .main > .coc-main {
+    margin-top: var(--stb2-h);
+    height: auto; max-height: calc(100vh - var(--stb2-h)); align-self: stretch;
+  }
+
+  /* ---- Layer 2 */
+  html body .stb2 {
+    position: fixed; z-index: 14;
+    top: 64px; height: var(--stb2-h);
+    left: var(--sidebar-width); right: var(--scrollbar-w, 0px);
+    display: flex; align-items: center; gap: 16px; box-sizing: border-box;
+    padding: 0 var(--bar-side, var(--coc-side));
+    background: rgba(17, 18, 21, 0.84);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    border-bottom: 2px solid var(--lb-edge);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.035);
+    transition: box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+  html body .stb2.is-scrolled {
+    background: rgba(17, 18, 21, 0.9);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.035), 0 10px 22px -12px rgba(0, 0, 0, 0.9);
+  }
+  /* same lift as layer 1 while a page's (i) panel dims the page */
+  body:not(.sidebar-open):has(.stb-dd-overlay.open) .stb2 { z-index: 99989; }
+  body.search-modal-open .stb2 { z-index: 14; }
+
+  /* trail */
+  html body .stb2-trail {
+    flex: 1 1 0; min-width: 0;
+    max-width: calc((100% - var(--stb2-tabs-w, 0px)) / 2 - 20px);
+  }
+  html body .stb2-trail ol {
+    display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; min-width: 0;
+    font: 500 13px/1 'Sora', sans-serif; letter-spacing: 0;
+  }
+  html body .stb2-trail li { display: flex; align-items: center; gap: 2px; min-width: 0; flex: 0 1 auto; }
+  html body .stb2-trail li:not(.is-here) { flex-shrink: 4; }
+  html body .stb2-trail li.is-here { flex-shrink: 1; }
+  html body .stb2-trail a,
+  html body .stb2-trail span {
+    display: block; min-width: 2.6em; padding: 6px 6px; border-radius: 6px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: #8c919a; text-decoration: none;
+  }
+  html body .stb2-trail li:first-child a { margin-left: -6px; }
+  html body .stb2-trail a:hover { color: #e3e5e9; background: rgba(255, 255, 255, 0.04); }
+  html body .stb2-trail a:focus-visible { outline: 2px solid var(--stb2-accent); outline-offset: 0; }
+  html body .stb2-trail [aria-current] { color: #e9ebee; font-weight: 600; min-width: 0; }
+  html body .stb2-sep { flex: none; width: 12px; height: 12px; fill: none; stroke: #4c5058; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* tabs: centred in the bar, like the links they replace */
+  html body .stb2-tabs {
+    position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin-inline: auto;
+    width: max-content; display: flex; align-items: stretch; gap: 2px;
+  }
+  html body .stb2-tab {
+    position: relative; display: flex; align-items: center;
+    padding: 0 12px; border: 0; background: none; cursor: pointer;
+    color: #9a9fa8; text-decoration: none;
+    font: 500 13.5px/1 'Sora', sans-serif; letter-spacing: -0.005em;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html body .stb2-tab-in {
+    display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 9px; margin: 0 -9px;
+    border-radius: 7px; transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  html body .stb2-tab:hover .stb2-tab-in,
+  html body .stb2-tab.is-open .stb2-tab-in { background: rgba(255, 255, 255, 0.055); color: #f1f2f4; }
+  html body .stb2-tab.is-active { color: #fff; font-weight: 600; }
+  html body .stb2-tab:focus-visible { outline: none; }
+  html body .stb2-tab:focus-visible .stb2-tab-in { box-shadow: 0 0 0 2px var(--stb2-accent); }
+  html body .stb2-tab.is-soon { cursor: default; color: #5f636b; }
+  html body .stb2-tab.is-soon:hover .stb2-tab-in { background: none; color: #5f636b; }
+  html body .stb2-tab-pic { flex: none; width: 20px; height: 20px; object-fit: contain; }
+  html body .stb2-tab-pic.is-svg { stroke: currentColor; }
+  html body .stb2-tab:not(.is-active):not(:hover):not(.is-open) img.stb2-tab-pic { filter: saturate(0.55) brightness(0.88); }
+  html body .stb2-tab img.stb2-tab-pic { transition: filter 0.15s ease; }
+  html body .stb2-chev {
+    width: 11px; height: 11px; margin-left: -3px; fill: none; stroke: currentColor; stroke-width: 2.6;
+    stroke-linecap: round; stroke-linejoin: round; opacity: 0.45;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
+  }
+  html body .stb2-tab.is-open .stb2-chev { transform: rotate(180deg); opacity: 0.85; }
+  html body .stb2-soon {
+    font: 700 9px/1 'Sora', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; font-style: normal;
+    padding: 3px 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); color: #8a8f98;
+  }
+  /* the line under the active tab: static until measured, then it slides */
+  html body .stb2-tab.is-active::after {
+    content: ''; position: absolute; left: 12px; right: 12px; bottom: -2px; height: 2px;
+    border-radius: 2px 2px 0 0; background: var(--stb2-accent);
+  }
+  html body .stb2-tabs.has-ink .stb2-tab.is-active::after { display: none; }
+  html body .stb2-ink {
+    position: absolute; left: 0; bottom: -2px; height: 2px; width: 0;
+    border-radius: 2px 2px 0 0; pointer-events: none;
+    background: var(--stb2-accent);
+    box-shadow: 0 0 12px 0 color-mix(in srgb, var(--stb2-accent) 55%, transparent);
+    opacity: 0;
+  }
+  html body .stb2-tabs.has-ink .stb2-ink { opacity: 1; }
+  html body .stb2-tabs.is-ready .stb2-ink {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  /* ---- Panels */
+  .stb2-panel {
+    position: fixed; z-index: 1200; box-sizing: border-box;
+    max-height: calc(100vh - 128px); overflow-y: auto; overscroll-behavior: contain;
+    padding: 12px; border-radius: 12px;
+    border: 2px solid var(--lb-edge);
+    background: rgba(22, 23, 27, 0.97);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 24px 48px -16px rgba(0, 0, 0, 0.92), 0 6px 16px rgba(0, 0, 0, 0.4);
+    opacity: 0; transform: translateY(-6px); transform-origin: top center;
+    transition: opacity 0.15s ease, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), left 0.18s cubic-bezier(0.22, 1, 0.36, 1), width 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    scrollbar-width: thin; scrollbar-color: #34363f transparent;
+  }
+  .stb2-panel.is-open { opacity: 1; transform: none; }
+  /* a faint wash of the game's colour along the top edge */
+  .stb2-panel::before {
+    content: ''; position: absolute; inset: 0 0 auto; height: 72px; border-radius: 10px 10px 0 0; pointer-events: none;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--stb2-accent) 9%, transparent), transparent);
+  }
+  .stb2-head {
+    position: relative; display: flex; align-items: baseline; gap: 10px; padding: 4px 6px 12px;
+  }
+  .stb2-title {
+    font: 700 11px/1 'Oxanium', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #e8eaed;
+  }
+  .stb2-count { font: 500 11.5px/1 'Sora', sans-serif; color: #6f747d; }
+  .stb2-all {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 2px; padding: 5px 6px 5px 9px; margin-block: -5px;
+    border-radius: 6px; color: #b9bdc4; text-decoration: none; font: 600 12px/1 'Sora', sans-serif;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .stb2-all .stb2-sep { stroke: currentColor; opacity: 0.7; }
+  .stb2-all:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+  .stb2-all:focus-visible { outline: 2px solid var(--stb2-accent); outline-offset: 1px; }
+  .stb2-grid { position: relative; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 6px; }
+  .stb2-tile {
+    position: relative; display: flex; align-items: center; gap: 12px; min-width: 0;
+    padding: 8px 10px 8px 8px; border-radius: 9px;
+    color: #e6e8eb; text-decoration: none;
+    background: rgba(255, 255, 255, 0.022);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    transition: background-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
+  }
+  a.stb2-tile:hover { background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+  a.stb2-tile:active { transform: translateY(1px); }
+  a.stb2-tile:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--stb2-accent); }
+  .stb2-tile.is-on {
+    background: color-mix(in srgb, var(--stb2-accent) 10%, rgba(255, 255, 255, 0.02));
+    box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--stb2-accent) 80%, transparent),
+      0 0 18px -6px color-mix(in srgb, var(--stb2-accent) 70%, transparent);
+  }
+  .stb2-tile.is-on:hover { background: color-mix(in srgb, var(--stb2-accent) 14%, rgba(255, 255, 255, 0.03)); }
+  .stb2-tile.is-soon { cursor: default; opacity: 0.5; }
+  .stb2-pic {
+    flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; overflow: hidden;
+    background: var(--lb-well);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 3px 0 rgba(0, 0, 0, 0.3);
+  }
+  .stb2-pic-in { width: 34px; height: 34px; object-fit: contain; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+  a.stb2-tile:hover .stb2-pic-in { transform: scale(1.08) translateY(-1px); }
+  .stb2-pic-in.is-svg { width: 22px; height: 22px; color: #b8bcc4; }
+  .stb2-pic.is-cover .stb2-pic-in { width: 100%; height: 100%; object-fit: cover; }
+  .stb2-tile.is-on .stb2-pic { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--stb2-accent) 45%, transparent), inset 0 3px 0 rgba(0, 0, 0, 0.3); }
+  .stb2-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .stb2-name { font: 600 13.5px/1.2 'Sora', sans-serif; letter-spacing: -0.008em; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stb2-sub { font: 400 12px/1.2 'Sora', sans-serif; color: #858a93; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .stb2-tile .stb2-soon { margin-left: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stb2-panel, html body .stb2-tabs.is-ready .stb2-ink, .stb2-pic-in { transition: none; }
+  }
+}

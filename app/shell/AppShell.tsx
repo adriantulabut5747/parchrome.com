@@ -12,6 +12,8 @@ import { Footer } from './Footer';
 import { MoreSheet } from './MoreSheet';
 import gameNav from '~/data/game-nav.json';
 import { buildSectionNav } from './nav';
+import { SubBar } from './SubBar';
+import { buildSubNav } from './subnav';
 import { PageLoader } from './PageLoader';
 import { normalizePage } from './paths';
 import { PullToRefresh } from './PullToRefresh';
@@ -46,11 +48,13 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
 
   const current = normalizePage(page.path);
   const nav = useMemo(() => (page.gameNav ? buildSectionNav(page.gameNav, current, search) : null), [page.gameNav, current, search]);
+  // The PC second bar: trail and every page of the section (null on the home page).
+  const sub = useMemo(() => (page.topBar ? buildSubNav(current, page.gameNav, page.title, search) : null), [page.topBar, current, page.gameNav, page.title, search]);
   // The More sheet is a phone thing: on PCs the button isn't there.
   const setMoreOpen = useCallback((open: boolean) => setMoreOpenState(open), []);
 
   const shell: ShellState = {
-    page, parts, current, nav,
+    page, parts, current, nav, sub,
     sidebarOpen, setSidebarOpen,
     moreOpen, setMoreOpen,
     searchOpen, setSearchOpen,
@@ -68,6 +72,7 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
       {page.loader && <PageLoader path={page.path} />}
       {hasShell && <TopBar />}
       {hasShell && <DesktopBar onSearch={() => setSearchOpen(!searchOpen)} />}
+      {hasShell && sub && <SubBar nav={sub} path={page.path} />}
       {page.sidebar || page.mainClass ? (
         <div className="main">
           {page.sidebar && <Sidebar />}
@@ -194,7 +199,7 @@ function useViewLinks(setSearch: (s: string) => void, setMoreOpen: (o: boolean) 
     window.pcMarkViews = () => setSearch(location.search);
     const onClick = (e: MouseEvent) => {
       if (typeof window.pcView !== 'function' || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as Element).closest?.('.stb-dd a[href*="?"], #moreOverlay a[href*="?"]');
+      const a = (e.target as Element).closest?.('.stb-dd a[href*="?"], .stb2-panel a[href*="?"], #moreOverlay a[href*="?"]');
       if (!a) return;
       const u = new URL(a.getAttribute('href')!, location.href);
       if (u.origin !== location.origin || normalizePage(u.pathname) !== normalizePage(location.pathname)) return;
