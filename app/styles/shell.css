@@ -4986,4 +4986,6 @@ html:root body .ct-title {
   html body .anv-kids::after { border-color: #34363d; border-radius: 0 0 4px 4px; }
   html body .pt-panel { border-radius: 12px; }
   html body .pt-slot { border-radius: 8px; }
+  /* The hidden strip used to fill the top of the first section; close the gap. */
+  html body .mch-hero-tabs + .mch-ch .mch-frame > .mch-sec:first-of-type { margin-top: 0; }
 }
