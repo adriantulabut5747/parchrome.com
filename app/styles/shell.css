@@ -4771,6 +4771,26 @@ html:root body .ct-title {
   html body a.stb2-item.is-here:hover,
   html body a.stb2-label.is-here:hover { background: var(--lb-raise-hover); color: #fff; }
 
+  /* While the row scrolls, each group's name holds at the left edge until
+     its group has passed, so a run of TH numbers always says whose it is.
+     It sits on the well's own colour with a short fade on its right, which
+     stands in for the left edge fade. */
+  html body .stb2-rail.is-over .stb2-scroll.fade-l { --fl: 0px; }
+  html body .stb2-rail.is-over .stb2-label {
+    position: sticky; left: 0; z-index: 1;
+    background-color: var(--lb-well);
+  }
+  html body .stb2-rail.is-over .stb2-label::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 100%; width: 14px;
+    background: linear-gradient(to right, var(--lb-well), rgba(18, 19, 23, 0));
+    pointer-events: none;
+  }
+  html body .stb2-rail.is-over a.stb2-label:hover {
+    background: linear-gradient(rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.055)), var(--lb-well);
+  }
+  html body .stb2-rail.is-over .stb2-label.is-here { background: var(--lb-raise); }
+  html body .stb2-rail.is-over a.stb2-label.is-here:hover { background: var(--lb-raise-hover); }
+
   /* arrow keys: the theme's small grey key; only while the row overflows,
      fading out at their own end */
   html body .stb2-arrow {
