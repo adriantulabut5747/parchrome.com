@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const client = path.resolve('build/client');
-const pages = JSON.parse(fs.readFileSync('app/legacy/pages.json', 'utf8'));
+const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const pages = [...read('app/legacy/pages.json'), ...read('app/legacy/added.json')]; // old pages + new React pages
 
 // A build for a sub-path (BASE_PATH=/parchrome.com/ for GitHub Pages) writes its pages under
 // build/client/parchrome.com/ and the app shell for unknown addresses as build/client/index.html.

@@ -22,7 +22,7 @@ const SPECKS: Array<[string, string, string, string, string]> = [
 ];
 const speck = ([x, t, d, dx, h]: typeof SPECKS[number]) => ({ '--x': x, '--t': t, '--d': d, '--dx': dx, '--h': h }) as CSSProperties;
 
-// guide links, Valorant objectives-list style. Sensitivity and HUD settings land on the 404 page until they exist.
+// guide links, Valorant objectives-list style.
 const LINKS: Array<[string, string, ReactNode]> = [
   ['/call-of-duty-mobile/color-codes', 'Color codes', <><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.9-.7-1.3-.7-2.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z" /><path d="M7.5 11h.01M10 7h.01M15 7.5h.01" /></>],
   ['/call-of-duty-mobile/sensitivity', 'Sensitivity codes', <><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></>],

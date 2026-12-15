@@ -10,6 +10,7 @@ import { BottomBar } from './BottomBar';
 import { DesktopBar } from './DesktopBar';
 import { Footer } from './Footer';
 import { MoreSheet } from './MoreSheet';
+import gameNav from '~/data/game-nav.json';
 import { buildSectionNav } from './nav';
 import { PageLoader } from './PageLoader';
 import { normalizePage } from './paths';
@@ -165,7 +166,8 @@ function featuredTilesOf(g: any, get: (u: string) => Promise<any>): Promise<Tile
       (d.townhalls || []).forEach((t: any) => add(t.label + ' Armies', 'Town Hall ' + t.label.slice(2) + ' attacks', t.armyHref, t.navArmyIcon));
     });
   } else if (g.gameNav) {
-    pages = get('/game-nav.json').then(n => {
+    // the nav data the bars use too (app/data, bundled), so a new page shows here without a re-import
+    pages = Promise.resolve(gameNav as Record<string, any>).then(n => {
       const nav = n[g.gameNav] || {};
       (nav.groups || []).forEach((gr: any) => {
         const pp = gr.pages || [];

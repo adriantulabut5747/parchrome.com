@@ -2,12 +2,12 @@
 // scripts/import-old-site.mjs). Never shipped to the browser.
 import fs from 'node:fs';
 import path from 'node:path';
-import pages from './pages.json';
+import { ALL_PAGES as pages } from './allPages';
 import { rebase } from './rebase';
 import type { LegacyPage, LegacyPageData } from './types';
 
 const dir = path.resolve('.legacy');
-const byPath = new Map((pages as LegacyPage[]).map(p => [p.path, p]));
+const byPath = new Map(pages.map(p => [p.path, p]));
 // js is left as it is (old scripts fetch through the shim in root.tsx); markup and styles get the base path
 const read = (folder: string, file: string | null) => {
   const text = file ? fs.readFileSync(path.join(dir, folder, file), 'utf8') : '';
@@ -78,7 +78,7 @@ export function sectionStyles(...prefixes: string[]): { styles: LegacyPage['styl
   const inlineCss: Record<string, string> = {};
   const byPage: Record<string, string[]> = {}; // page address -> the ids (sheetId) of the sheets it uses
   const keyOf = (s: LegacyPage['styles'][number]) => ('href' in s ? s.href : 'inline:' + (s.inline.startsWith('fixes.') ? s.inline : read('css', s.inline)));
-  for (const p of pages as LegacyPage[]) {
+  for (const p of pages) {
     // a prefix ending in / is that one page (the lobby), any other also takes the pages under it
     if (!prefixes.some(x => (x.endsWith('/') ? p.path === x : p.path.startsWith(x)))) continue;
     const mine: string[] = (byPage[p.path] = []);

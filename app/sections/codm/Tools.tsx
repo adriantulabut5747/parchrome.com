@@ -11,7 +11,8 @@ const TOOLS: Card[] = [
   { href: '/call-of-duty-mobile/color-codes', name: 'Color Codes', text: 'Pick a colour, type your name, copy the code.', art: <><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.9-.7-1.3-.7-2.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z" /><path d="M7.5 11h.01M10 7h.01M15 7.5h.01" /></> },
   { href: '/call-of-duty-mobile/gun-stats', name: 'Gun Stats', text: 'Damage, fire rate and time to kill for every gun, side by side.', art: <><circle cx="12" cy="12" r="7" /><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" /><circle cx="12" cy="12" r="1.5" /></> },
   { href: '/call-of-duty-mobile/season', name: 'Season Countdown', text: "When the season ends, its dates and what's in it.", art: <><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /><path d="M12 13.5v2.5l1.6 1" /></> },
-  { name: 'Sensitivity', text: 'Sensitivity settings for each device and playstyle.', art: <><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></> },
+  { href: '/call-of-duty-mobile/sensitivity', name: 'Sensitivity', text: 'Tune camera, firing and gyroscope, then share it as a code.', art: <><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></> },
+  { href: '/call-of-duty-mobile/hud-settings', name: 'HUD Settings', text: 'Two, three and four finger layouts, and which fire mode to use.', art: <><rect x="2.5" y="6" width="19" height="12" rx="2.5" /><circle cx="7.5" cy="12" r="2" /><circle cx="16" cy="10.5" r="1.2" /><circle cx="18.2" cy="13.5" r="1.2" /></> },
 ];
 
 const SITES = [

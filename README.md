@@ -44,7 +44,11 @@ npm run typecheck
 `import-old` copies today's pictures, stylesheets and data files into
 `public/` (390 MB, not committed) and each page's body into `.legacy/` (not
 committed). The nav data (`app/data/*.json`) and the page list
-(`app/legacy/pages.json`) are committed.
+(`app/legacy/pages.json`) are committed. The nav data is edited here now, so a
+re-import only writes the data files that are missing. Pages that are new in
+React (not on today's site) go in `app/legacy/added.json`: each borrows the
+layout settings of a page in its section and gets its own address, title and
+description. `app/legacy/allPages.ts` puts both lists together.
 
 ### GitHub Pages test site
 
@@ -180,10 +184,14 @@ first screen). For the rebuilt pages it also clicks and types through each
 control on both sites and compares the results (`--runs=lobby,player,...` runs
 some of them; `PARITY_DUMP=1` saves what each site showed).
 
-Rebuilt: all of Call of Duty: Mobile (8 pages). The lobby (battle pass clock,
-store buttons, The Armory, meta builds, time to kill, this season, Field Kit,
-World Championship, official videos), Loadouts, Attachments, and the tools:
-bot checker, colour codes, gun stats and the season countdown. The live
+Rebuilt: all of Call of Duty: Mobile (8 pages), plus 2 new ones. The lobby
+(battle pass clock, store buttons, The Armory, meta builds, time to kill, this
+season, Field Kit, World Championship, official videos), Loadouts, Attachments,
+and the tools: bot checker, colour codes, gun stats and the season countdown.
+New in React: Sensitivity (camera, firing and gyroscope for MP and BR, filled
+from one number, shared as a short code: `sections/codm/sensCode.ts`) and HUD
+Settings (two, three and four finger layouts and the fire modes). Their styles
+are `sections/codm/settings.css`. The live
 season comes from ggseason.com once per visit (`sections/codm/season.ts`) and
 the time-to-kill maths is one file (`sections/codm/ttk.ts`) for the lobby and
 Gun Stats. Their tester runs are named `codm...` (`--runs=codmLobby,...`).
