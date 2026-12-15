@@ -1,0 +1,1 @@
+function e(e){matchMedia(`(min-width: 971px)`).matches&&(document.getElementById(`apToc`).open=!0)}export{e as default};

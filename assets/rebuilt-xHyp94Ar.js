@@ -1,0 +1,1 @@
+var e=`/clash-royale`,t=[`decks`,`cards`,`deck-builder`,`leaderboard`].map(t=>`${e}/${t}`);[e+``,...t];function n(e){let n=e.toLowerCase().replace(/\.html$/,``).replace(/\/index$/,``).replace(/(.)\/$/,`$1`);return n===`/clash-royale`||t.includes(n)}export{n,e as t};

@@ -1,0 +1,123 @@
+{
+ "updated": "2026-12-14T09:40:29.468Z",
+ "videos": [
+  {
+   "id": "inEN4Ie1xto",
+   "title": "Survive and thrive in the Wasteland with style!",
+   "published": "2026-12-13T18:00:24+00:00",
+   "short": true
+  },
+  {
+   "id": "-LLJMGhKXJ4",
+   "title": "Okey dokey 😄👍",
+   "published": "2026-12-13T00:00:24+00:00",
+   "short": true
+  },
+  {
+   "id": "wvmJMJvnVL4",
+   "title": "Gather your Nuka-Cola Bottle Caps, Wastelander. The CODM x Fallout collab is LIVE NOW!",
+   "published": "2026-12-12T18:00:33+00:00",
+   "short": true
+  },
+  {
+   "id": "m0H9KVC_ZeE",
+   "title": "Long time, no see 👀",
+   "published": "2026-12-12T00:15:34+00:00",
+   "short": true
+  },
+  {
+   "id": "ytQLfSQ6O7w",
+   "title": "Call of Duty®: Mobile - Season 11: Winter Wasteland Official Trailer",
+   "published": "2026-12-11T19:00:00+00:00",
+   "short": false
+  },
+  {
+   "id": "VxQQG-iRV7w",
+   "title": "The Wasteland awaits ☢️❄️",
+   "published": "2026-12-11T18:00:31+00:00",
+   "short": true
+  },
+  {
+   "id": "tiMKZAlTRE4",
+   "title": "Stay frosty. Learn what’s coming up in Season 11: Winter Wasteland ❄️",
+   "published": "2026-12-10T18:00:58+00:00",
+   "short": true
+  },
+  {
+   "id": "FcWa6zhkkZA",
+   "title": "Let’s go shopping for some action 🛒",
+   "published": "2026-12-05T18:00:25+00:00",
+   "short": true
+  },
+  {
+   "id": "wl9rMu1AnL8",
+   "title": "Legends of the Wasteland 🤠☢️",
+   "published": "2026-12-04T18:00:51+00:00",
+   "short": true
+  },
+  {
+   "id": "HJb6-IPyCrY",
+   "title": "Call of Duty®: Mobile x Fallout - Official Trailer",
+   "published": "2026-12-04T18:00:09+00:00",
+   "short": false
+  },
+  {
+   "id": "lOLf1ffrmMA",
+   "title": "Call of Duty®: Mobile | Season 11 Winter Wasteland - Official Reveal",
+   "published": "2026-11-30T18:00:40+00:00",
+   "short": false
+  },
+  {
+   "id": "aHd-pmK69sk",
+   "title": "Nuclear winter sets in ❄️",
+   "published": "2026-11-30T18:00:30+00:00",
+   "short": true
+  },
+  {
+   "id": "SfPKJCquOqY",
+   "title": "Call of Duty®: Mobile x Fallout - Official Logo",
+   "published": "2026-11-28T18:00:29+00:00",
+   "short": false
+  },
+  {
+   "id": "m0dHaPRRddk",
+   "title": "Calling all Vault Dwellers 📣",
+   "published": "2026-11-28T18:00:25+00:00",
+   "short": true
+  },
+  {
+   "id": "EZLEuY11UJM",
+   "title": "Make your mark 🎯 Mythic Signal 50 - Exobotanica takes root tomorrow at 5pm PT! 🌱",
+   "published": "2026-11-25T18:00:53+00:00",
+   "short": true
+  }
+ ],
+ "apps": {
+  "global": {
+   "name": "Call of Duty®: Mobile",
+   "version": "1.0.59",
+   "updated": "2026-11-09T03:02:33Z",
+   "rating": 4.7,
+   "ratings": 2029921,
+   "url": "https://apps.apple.com/us/app/call-of-duty-mobile/id1287282214"
+  },
+  "garena": {
+   "name": "Call of Duty®: Mobile - Garena",
+   "version": "1.6.59",
+   "updated": "2026-11-05T03:29:44Z",
+   "rating": 4.1,
+   "ratings": 165020,
+   "url": "https://apps.apple.com/ph/app/call-of-duty-mobile-garena/id1465688043"
+  }
+ },
+ "esports": {
+  "name": "CODM World Championship 2026",
+  "start": "2026-12-04",
+  "end": "2026-12-06",
+  "prizeUsd": 500000,
+  "teams": 16,
+  "city": "Mexico City",
+  "country": "MX",
+  "url": "https://liquipedia.net/callofduty/Call_of_Duty_Mobile_World_Championship/2026"
+ }
+}

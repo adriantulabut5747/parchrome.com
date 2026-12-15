@@ -1,0 +1,1 @@
+function e(e){return e?[{title:e.title},{name:`description`,content:e.description},...e.themeColor?[{name:`theme-color`,content:e.themeColor}]:[],...e.meta,...e.canonical?[{tagName:`link`,rel:`canonical`,href:e.canonical}]:[]]:[{title:`Page not found | Parchrome`}]}export{e as t};

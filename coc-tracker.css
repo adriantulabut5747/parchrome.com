@@ -1,0 +1,3988 @@
+/* Player Tracker (Oct 2026): search on /coc/tools/player-tracker, profile at
+   /coc/player/<TAG>. Built by coc-tracker.js. Orbitron headings, Oxanium
+   labels, Sora text, one red accent. Buttons reuse .th-soon-btn.
+   Raised UI (Oct 21 2026), the same three recipes as every CoC page:
+   - box (panels: search, header, groups, members table, war cards):
+     2px --lb-edge, --lb-r, --lb-box, --lb-shadow;
+   - well (fields, the header's number trays, lists inside a box):
+     2px --lb-edge, --lb-well, --card-well;
+   - tabs / switches / day chips: a well at rest, the raised grey key
+     (--lb-raise + --lb-btn) when picked -- the TH18 layouts tabs'
+     recipe (th-layouts.css "TABS + CARD ACTIONS"). */
+
+.pt-search,
+.pt-head,
+.pt-group,
+.pt-recent,
+.pt-table-wrap,
+.pt-wars,
+.pt-wms,
+.pt-mu,
+.pt-sk-card {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background-color: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+
+/* Tabs, switches, day chips and war sides: one look. */
+.pt-mode button,
+.pt-quick-mode button,
+.pt-tabs button,
+.pt-days button,
+.pt-war-sides button {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+  color: #8b9099;
+  font:
+    800 12px 'Sora',
+    sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+.pt-mode button:hover,
+.pt-quick-mode button:hover,
+.pt-tabs button:hover,
+.pt-days button:hover:not(:disabled),
+.pt-war-sides button:hover {
+  background: #17181d;
+  color: #c9ccd2;
+}
+.pt-mode button[aria-checked='true'],
+.pt-quick-mode button[aria-checked='true'],
+.pt-tabs button[aria-selected='true'],
+.pt-days button[aria-selected='true'],
+.pt-war-sides button[aria-selected='true'] {
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #fff;
+}
+.pt-mode button[aria-checked='true']:hover,
+.pt-quick-mode button[aria-checked='true']:hover,
+.pt-tabs button[aria-selected='true']:hover,
+.pt-days button[aria-selected='true']:hover,
+.pt-war-sides button[aria-selected='true']:hover {
+  background: var(--lb-raise-hover);
+}
+.pt-mode button:active,
+.pt-quick-mode button:active,
+.pt-tabs button:active,
+.pt-days button:active:not(:disabled),
+.pt-war-sides button:active {
+  transform: translateY(1px);
+}
+.pt-mode button:focus-visible,
+.pt-quick-mode button:focus-visible,
+.pt-tabs button:focus-visible,
+.pt-days button:focus-visible,
+.pt-war-sides button:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+}
+
+/* ---- Search -----------------------------------------------------------
+   Under the tool banner: one card as wide as the banner, split -- the form
+   on the left (Player / Clan switch, the tag field with a fixed "#" in
+   front, notes under a hairline), a cut-out character on the right. Phones: she stands small in the bottom-right corner. */
+.pt-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 34%); /* the art never squeezes the field */
+  overflow: hidden;
+  margin: 32px 0 0;
+}
+.pt-search-main {
+  padding: 24px 24px 26px;
+}
+.pt-search-title {
+  margin: 0 0 16px;
+}
+.pt-search-art {
+  position: relative;
+  min-height: 100%;
+  /* a soft red floor under the character, nothing behind her */
+  background: radial-gradient(42% 30% at 58% 100%, rgba(194, 59, 59, 0.22), rgba(194, 59, 59, 0) 70%);
+}
+/* A transparent cut-out (clashofclans/tracker-search-art.webp), standing on
+   the card's bottom edge. Swap the file for another render; keep it cropped
+   tight to the figure. */
+.pt-search-art img {
+  position: absolute;
+  inset: 14px 0 0;
+  width: 100%;
+  height: calc(100% - 14px);
+  object-fit: contain;
+  object-position: 58% 100%;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
+}
+/* The search bar: one sunken field holding the "#", the input and the
+   Look up key (it was a field and a separate button side by side). */
+.pt-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 5px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+  transition: box-shadow 0.15s ease;
+}
+.pt-form:focus-within {
+  box-shadow:
+    var(--card-well),
+    0 0 0 2px var(--lb-red-text);
+}
+.pt-form:has(input[aria-invalid='true']) {
+  box-shadow:
+    var(--card-well),
+    0 0 0 2px #e06363;
+}
+.pt-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.pt-field-hash {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font:
+    800 20px 'Sora',
+    sans-serif;
+  color: #c23b3b;
+  pointer-events: none;
+}
+.pt-field input {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px 0 36px;
+  border: 0;
+  background: none;
+  color: #f2f3f5;
+  font:
+    700 18px 'Sora',
+    sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  caret-color: #e06363;
+}
+.pt-field input::placeholder {
+  color: #6d7178;
+  font:
+    400 15px 'Sora',
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.pt-field input:focus {
+  outline: none;
+}
+.pt-form .th-soon-btn {
+  flex: none;
+  min-height: 46px;
+  padding: 0 22px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.pt-msg {
+  margin: 10px 0 0;
+  text-align: left;
+  font:
+    400 13px/1.6 'Sora',
+    sans-serif;
+  color: #f0a1a1;
+}
+.pt-help {
+  max-width: 62ch;
+  margin: 16px 0 0;
+  font:
+    400 13px/1.6 'Sora',
+    sans-serif;
+  color: #9ea3ab;
+}
+.pt-next {
+  margin: 6px 0 0;
+  font:
+    400 13px/1.6 'Sora',
+    sans-serif;
+  color: #7c818a;
+}
+
+.pt-recent {
+  margin: 16px 0 0;
+  padding: 20px 20px 14px;
+}
+.pt-recent h2 {
+  margin: 0 0 8px;
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #9ea3ab;
+}
+.pt-recent ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 4px 12px;
+}
+.pt-recent-row {
+  /* icon | name over tag, so a three-across row never cuts the name off */
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-areas:
+    'icon name'
+    'icon tag';
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 1px;
+  padding: 8px;
+  border-radius: 4px;
+  color: #e9eaed;
+  text-decoration: none;
+}
+.pt-recent-row:hover,
+.pt-recent-row:focus-visible {
+  background: #1b1d22;
+  outline: none;
+}
+.pt-recent-row img,
+.pt-recent-th {
+  grid-area: icon;
+}
+.pt-recent-row img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.pt-recent-th {
+  width: 36px;
+  text-align: center;
+  font:
+    800 11px 'Sora',
+    sans-serif;
+  color: #9ea3ab;
+}
+.pt-recent-name {
+  grid-area: name;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    600 14px 'Sora',
+    sans-serif;
+}
+.pt-recent-tag {
+  grid-area: tag;
+  font:
+    700 12px 'Sora',
+    sans-serif;
+  color: #7c818a;
+}
+
+/* ---- Slim search above the profile / clan header ------------------------
+   One field-shaped row as wide as the header: the Player / Clan switch
+   inside it on the left, a search glyph, the input, and a round go button
+   on the right. Replaces the lone "Search another player" button. */
+.pt-quick-wrap {
+  position: relative;
+  z-index: 5; /* the dropdown opens over the header below */
+  margin-top: 16px;
+}
+/* Player / Clan keys, then one sunken field (glyph, input, red go key). */
+.pt-quick {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  height: 48px;
+}
+.pt-quick-mode {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+.pt-quick-mode button {
+  padding: 0 16px;
+  font-size: 11px;
+}
+.pt-quick-field {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 4px 4px 4px 14px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+  transition: box-shadow 0.15s ease;
+}
+.pt-quick-field:focus-within {
+  box-shadow:
+    var(--card-well),
+    0 0 0 2px var(--lb-red-text);
+}
+.pt-quick-go:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+}
+.pt-quick-ico {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #e06363;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.pt-quick input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: #f2f3f5;
+  font:
+    600 14px 'Sora',
+    sans-serif;
+  caret-color: #e06363;
+}
+.pt-quick input::placeholder {
+  color: #6d7178;
+}
+.pt-quick input:focus {
+  outline: none;
+}
+.pt-quick-go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 100%;
+  border: 2px solid var(--lb-red-edge);
+  border-radius: 4px;
+  background: var(--lb-red);
+  box-shadow: var(--lb-btn-red);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+.pt-quick-go:hover {
+  background: var(--lb-red-hover);
+}
+.pt-quick-go:active {
+  transform: translateY(1px);
+}
+.pt-quick-go svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pt-quick-wrap + .pt-head {
+  margin-top: 12px;
+}
+/* The dropdown: Recently viewed / Featured on focus, results after Enter.
+   Same rows as the search page (.pt-recent-row, .pt-result). */
+.pt-quick-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  max-height: min(420px, 60vh);
+  overflow-y: auto;
+  overscroll-behavior: contain; /* reaching the end doesn't scroll (or refresh) the page */
+  padding: 6px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box2);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 22px 44px -10px rgba(0, 0, 0, 0.9);
+}
+.pt-quick-head {
+  margin: 6px 8px 4px;
+  font:
+    800 10.5px 'Oxanium',
+    sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #8d929a;
+}
+.pt-quick-head[hidden] {
+  display: none;
+}
+.pt-quick-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pt-quick-sk {
+  padding: 4px;
+}
+
+/* ---- Loading skeletons ---------------------------------------------------
+   Grey shapes in the layout that's coming (header, tabs, tiles or rows),
+   with one slow shimmer sweeping across, so the page doesn't jump when the
+   data lands. Still on reduced motion. */
+.pt-skel {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.pt-sk {
+  display: block;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #1a1b1f 0%, #1a1b1f 35%, #25272d 50%, #1a1b1f 65%, #1a1b1f 100%) 0 0 / 300% 100%;
+  animation: pt-shimmer 1.6s linear infinite;
+}
+@keyframes pt-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+.pt-sk-quick {
+  height: 48px;
+  border-radius: var(--lb-r);
+}
+.pt-sk-card {
+  display: grid;
+  gap: 14px;
+  padding: 22px 24px;
+}
+.pt-sk-head {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 18px 24px;
+}
+.pt-sk-th {
+  width: 88px;
+  height: 88px;
+  border-radius: 4px;
+}
+.pt-sk-lines {
+  display: grid;
+  gap: 10px;
+}
+.pt-sk-facts {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #1f2126;
+}
+.pt-sk-facts div {
+  display: grid;
+  gap: 6px;
+}
+.pt-sk-tabs {
+  display: flex;
+  gap: 18px;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid #1f2126;
+}
+.pt-sk-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pt-sk-tile {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+}
+.pt-sk-row {
+  height: 40px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-sk {
+    animation: none;
+  }
+}
+
+/* ---- Profile: header -------------------------------------------------- */
+.pt-state {
+  margin-top: 16px;
+}
+.pt-state h1 {
+  font-size: 22px;
+}
+
+.pt-head {
+  margin-top: 16px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'th id league'
+    'facts facts facts';
+  gap: 16px 24px;
+  align-items: center;
+  background-image: radial-gradient(60% 140% at 0% 0%, rgba(194, 59, 59, 0.14), rgba(194, 59, 59, 0) 65%);
+}
+/* Player header: the burning battlefield (clashofclans/tracker-battlefield.webp)
+   under a heavy dark wash -- near-black on the left where the name sits,
+   and along the bottom where the numbers sit -- so only the fire on the
+   right and the glow behind the stats show through. */
+.pt-head--player {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0c0c0e;
+}
+.pt-head--player::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(10, 10, 12, 0.95) 0%, rgba(10, 10, 12, 0.82) 34%, rgba(10, 10, 12, 0.42) 72%, rgba(10, 10, 12, 0.28) 100%),
+    linear-gradient(0deg, rgba(10, 10, 12, 0.9) 0%, rgba(10, 10, 12, 0.6) 34%, rgba(10, 10, 12, 0) 70%),
+    url('/parchrome.com/clashofclans/tracker-battlefield.webp') 72% 62% / cover no-repeat;
+}
+.pt-head--player .pt-facts dt {
+  color: #a3a8b0; /* a step lighter: it sits on the picture now */
+}
+.pt-th {
+  grid-area: th;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.pt-th img {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+}
+.pt-th span {
+  font:
+    800 11px 'Sora',
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #c9ccd2;
+  white-space: nowrap;
+}
+.pt-th i {
+  font-style: normal;
+  color: #8d929a;
+}
+.pt-id {
+  grid-area: id;
+  min-width: 0;
+}
+.pt-name {
+  margin: 0;
+  font-family: 'Orbitron Title', 'Sora', sans-serif;
+  font-size: calc(clamp(22px, 3vw, 32px) + 2px);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #f2f3f5;
+  overflow-wrap: anywhere;
+}
+.pt-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 8px 0 0;
+  font:
+    700 14px 'Sora',
+    sans-serif;
+  letter-spacing: 0.5px;
+  color: #9ea3ab;
+}
+.pt-copy {
+  padding: 5px 10px 4px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 4px;
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  font:
+    800 10.5px 'Sora',
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+.pt-copy:hover {
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.pt-copy:active {
+  transform: translateY(1px);
+  box-shadow: var(--lb-btn-down);
+}
+.pt-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pt-share svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+.pt-labels {
+  display: inline-flex;
+  gap: 4px;
+}
+.pt-clan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font:
+    400 13px 'Sora',
+    sans-serif;
+  color: #a9aeb6;
+}
+.pt-clan b {
+  color: #e9eaed;
+  font-weight: 600;
+}
+.pt-clan--none {
+  color: #7c818a;
+}
+.pt-league {
+  grid-area: league;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  max-width: 140px;
+  text-align: center;
+  font:
+    800 11px 'Sora',
+    sans-serif;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #c9ccd2;
+}
+.pt-league img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+/* ---- Profile: facts (the numbers, inside the header) ----------------
+   One sunken tray per group (All time / This season; Clan / War /
+   Requirements): the group's name in a column on the left, then the
+   numbers in even cells, each over its label, split by faint rules. The
+   tray is see-through, so the player header's picture still shows. */
+.pt-head-facts {
+  grid-area: facts;
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+.pt-facts {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: rgba(6, 7, 9, 0.55);
+  box-shadow: var(--card-well);
+}
+.pt-facts-h {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  font:
+    800 11px 'Sora',
+    sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #c9ccd2;
+}
+.pt-facts dl {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+}
+.pt-facts dl > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 12px 16px;
+}
+.pt-facts dl > div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pt-facts dd {
+  order: -1; /* number on top, label under it, numbers aligned along the row */
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    700 18px 'Oxanium',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: #f2f3f5;
+}
+.pt-facts dt {
+  margin-top: 2px;
+  font:
+    400 11.5px 'Sora',
+    sans-serif;
+  color: #8d929a;
+  white-space: nowrap;
+}
+
+/* ---- Profile: tabs ---------------------------------------------------- */
+/* Equal keys across the width, like the TH pages' Layouts / Army / Tools. */
+.pt-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0 14px;
+  padding: 2px 2px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pt-tabs button {
+  flex: 1 0 auto;
+  min-height: 48px;
+  padding: 0 18px;
+}
+.pt-copy:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+}
+
+/* ---- Profile: groups and tiles --------------------------------------- */
+.pt-group {
+  padding: 18px 20px 20px;
+  margin-bottom: 12px;
+}
+.pt-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.pt-group-head h3 {
+  margin: 0;
+  font:
+    900 14px 'Oxanium',
+    sans-serif;
+  text-transform: uppercase;
+  color: #f2f3f5;
+}
+.pt-group-head span {
+  font:
+    700 12px 'Sora',
+    sans-serif;
+  color: #8d929a;
+}
+.pt-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pt-tile-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #26282e, #1b1c21);
+  box-shadow:
+    0 0 0 2px var(--lb-edge),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.pt-tile-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.pt-tile-initials {
+  font:
+    800 14px 'Sora',
+    sans-serif;
+  color: #9ea3ab;
+}
+.pt-lvl {
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  min-width: 20px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(10, 10, 12, 0.88);
+  color: #f2f3f5;
+  font:
+    800 11px 'Sora',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+/* Maxed for this Town Hall: the level badge turns the accent red. */
+.pt-tile.is-max .pt-lvl {
+  background: #c23b3b;
+}
+.pt-tile.is-active .pt-tile-art {
+  box-shadow:
+    0 0 0 2px var(--lb-edge),
+    0 0 0 4px #c23b3b;
+}
+.pt-tile--lg .pt-tile-art {
+  width: 72px;
+  height: 72px;
+}
+.pt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Heroes: a strip of portraits, name and level under each, centred. No
+   box per hero (they already sit in the section's box), no equipment
+   (it has its own section). */
+.pt-heroes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 16px 10px;
+}
+.pt-hero {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+  text-align: center;
+}
+.pt-hero .pt-tile {
+  margin-bottom: 5px;
+}
+.pt-hero-name {
+  max-width: 100%;
+  font:
+    600 13px/1.25 'Sora',
+    sans-serif;
+  color: #e9eaed;
+}
+.pt-hero-lvl {
+  font:
+    700 12px 'Sora',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f2f3f5;
+}
+.pt-hero-lvl i {
+  font-style: normal;
+  color: #6d7178;
+}
+
+/* achievements */
+.pt-ach {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pt-ach li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #1f2125;
+}
+.pt-ach li:last-child {
+  border-bottom: 0;
+}
+.pt-ach b {
+  display: block;
+  font:
+    600 14px 'Sora',
+    sans-serif;
+  color: #e9eaed;
+}
+.pt-ach span:not(.pt-stars) {
+  font:
+    400 12.5px 'Sora',
+    sans-serif;
+  color: #9ea3ab;
+}
+.pt-ach em {
+  font:
+    700 13px 'Sora',
+    sans-serif;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: #c9ccd2;
+  white-space: nowrap;
+}
+.pt-stars {
+  display: inline-flex;
+  gap: 1px;
+}
+.pt-stars svg {
+  width: 16px;
+  height: 16px;
+  fill: #2a2c30;
+}
+.pt-stars svg.on {
+  fill: #e0a63b;
+}
+
+.pt-empty,
+.pt-source {
+  font:
+    400 13px 'Sora',
+    sans-serif;
+  color: #8d929a;
+}
+.pt-source {
+  margin: 20px 0 8px;
+}
+
+/* ---- Search: Player / Clan switch and clan results -------------------- */
+.pt-mode {
+  display: inline-flex;
+  gap: 8px;
+  margin-top: 16px; /* room under the Villager's bubble */
+}
+.pt-mode button {
+  min-width: 112px;
+  min-height: 42px;
+  padding: 0 18px;
+}
+.pt-form.is-clan .pt-field input {
+  padding-left: 12px;
+  text-transform: none;
+  letter-spacing: 0.3px;
+}
+
+.pt-results {
+  list-style: none;
+  max-height: 420px;
+  overflow-y: auto;
+  overscroll-behavior: contain; /* reaching the end doesn't scroll (or refresh) the page */
+  margin: 12px 0 0;
+  padding: 6px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+  text-align: left;
+}
+/* Scroll lists: a fade on the edge that has more (coc-tracker.js
+   scrollEdges); no fade on an edge means you're at that end. */
+.pt-results.more-b {
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 36px), transparent);
+}
+.pt-results.more-t {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 36px);
+  mask-image: linear-gradient(180deg, transparent, #000 36px);
+}
+/* The dropdown floats over the page, so a mask would fade its own
+   background too and let the page show through. It fades its rows into
+   its background instead: sticky shades pinned to the edge with more. */
+.pt-quick-panel::before,
+.pt-quick-panel::after {
+  content: '';
+  position: sticky;
+  z-index: 1;
+  display: block;
+  height: 36px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.pt-quick-panel::before {
+  top: -6px; /* the panel's padding */
+  margin: -6px -6px -30px;
+  background: linear-gradient(180deg, var(--lb-box2), transparent);
+}
+.pt-quick-panel::after {
+  bottom: -6px;
+  margin: -30px -6px -6px;
+  background: linear-gradient(0deg, var(--lb-box2), transparent);
+}
+.pt-quick-panel.more-t::before,
+.pt-quick-panel.more-b::after {
+  opacity: 1;
+}
+.pt-results.more-t.more-b {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+/* The last line of a long result list: says you've reached the end. */
+.pt-results-end {
+  padding: 12px 10px 8px;
+  border-top: 1px solid #1d1f23;
+  margin-top: 4px;
+  text-align: center;
+  font:
+    700 10.5px 'Sora',
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #6d7178;
+}
+.pt-results-note {
+  padding: 14px;
+  font:
+    400 13px 'Sora',
+    sans-serif;
+  color: #9ea3ab;
+}
+.pt-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  color: #e9eaed;
+  text-decoration: none;
+}
+.pt-result:hover,
+.pt-result:focus-visible {
+  background: #1b1d22;
+  outline: none;
+}
+.pt-result img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+.pt-result-main,
+.pt-result-meta {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.pt-result-main {
+  flex: 1;
+}
+.pt-result-main b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    600 14px 'Sora',
+    sans-serif;
+}
+.pt-result-main span,
+.pt-result-meta span {
+  font:
+    600 11.5px 'Sora',
+    sans-serif;
+  color: #7c818a;
+}
+.pt-result-meta {
+  text-align: right;
+}
+.pt-result-meta b {
+  font:
+    700 13px 'Sora',
+    sans-serif;
+  color: #c9ccd2;
+}
+.pt-recent-name i {
+  margin-left: 8px;
+  font:
+    700 10px 'Sora',
+    sans-serif;
+  font-style: normal;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #6d7178;
+}
+
+/* ---- Clan page --------------------------------------------------------- */
+.pt-clan-link {
+  color: #f2f3f5;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(224, 99, 99, 0.5);
+}
+.pt-clan-link:hover {
+  border-bottom-color: #e06363;
+}
+.pt-head--clan .pt-th img {
+  width: 80px;
+  height: 80px;
+}
+.pt-league i {
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: #7c818a;
+}
+/* the clan description sits between the name row and the numbers */
+.pt-head.pt-head--clan {
+  grid-template-areas:
+    'th id league'
+    'desc desc desc'
+    'facts facts facts';
+}
+.pt-desc {
+  grid-area: desc;
+  max-width: 80ch;
+  margin: 0;
+  font:
+    400 13.5px/1.65 'Sora',
+    sans-serif;
+  color: #a9aeb6;
+  overflow-wrap: anywhere;
+}
+.pt-facts dd i {
+  font-style: normal;
+  color: #7c818a;
+}
+
+/* members: a sortable table; the name links to the player's profile */
+.pt-table-wrap {
+  overflow-x: auto;
+  padding: 8px;
+}
+.pt-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font:
+    400 14px 'Sora',
+    sans-serif;
+  color: #c9ccd2;
+}
+/* the heading row is a sunken strip: dark lip on top, rounded ends */
+.pt-table th {
+  padding: 0;
+  background: var(--lb-well);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35);
+  text-align: right;
+}
+.pt-table th:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.pt-table th:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.pt-table th button {
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  background: none;
+  color: #8d929a;
+  font:
+    800 10.5px 'Sora',
+    sans-serif;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  text-align: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pt-table th button:hover {
+  color: #e9eaed;
+}
+.pt-table th[aria-sort] button {
+  color: #f2f3f5;
+}
+.pt-table th[aria-sort] button::after {
+  content: '';
+  display: inline-block;
+  margin-left: 6px;
+  border: 4px solid transparent;
+  vertical-align: 1px;
+}
+.pt-table th[aria-sort='ascending'] button::after {
+  border-bottom-color: #e06363;
+  border-top-width: 0;
+}
+.pt-table th[aria-sort='descending'] button::after {
+  border-top-color: #e06363;
+  border-bottom-width: 0;
+}
+.pt-table th button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.35);
+  outline-offset: -2px;
+}
+.pt-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  text-align: right;
+  font-family: 'Sora', sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pt-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.pt-table tbody tr:hover td {
+  background: var(--lb-box-hover);
+}
+.pt-table tbody tr:hover td:first-child {
+  border-radius: 4px 0 0 4px;
+}
+.pt-table tbody tr:hover td:last-child {
+  border-radius: 0 4px 4px 0;
+}
+.pt-table .pt-col-rank {
+  width: 1%;
+  color: #6d7178;
+}
+.pt-table .pt-col-name {
+  width: 100%;
+  text-align: left;
+}
+.pt-table td.pt-col-name {
+  font-family: 'Sora', sans-serif;
+  white-space: normal;
+}
+.pt-table td.pt-col-name a {
+  color: #f2f3f5;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pt-table td.pt-col-name a:hover {
+  text-decoration: underline;
+  text-decoration-color: #e06363;
+  text-underline-offset: 3px;
+}
+.pt-table td.pt-col-name span {
+  display: block;
+  font:
+    600 11px 'Sora',
+    sans-serif;
+  color: #7c818a;
+}
+.pt-table td.pt-col-th {
+  color: #e9eaed;
+}
+.pt-table td.pt-col-th img {
+  width: 26px;
+  height: 26px;
+  margin-right: 6px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* war log */
+.pt-wars {
+  list-style: none;
+  margin: 0;
+  padding: 4px 6px;
+}
+.pt-war {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto 64px;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.pt-war:last-child {
+  border-bottom: 0;
+}
+.pt-war-res {
+  justify-self: start;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font:
+    800 10.5px 'Sora',
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: #23252a;
+  color: #c9ccd2;
+}
+.pt-war-opp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.pt-war-opp img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.pt-war-opp > span {
+  display: grid;
+  min-width: 0;
+}
+.pt-war-opp b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    600 14px 'Sora',
+    sans-serif;
+  color: #e9eaed;
+}
+.pt-war-opp span span,
+.pt-war-score span {
+  font:
+    600 11.5px 'Sora',
+    sans-serif;
+  color: #7c818a;
+}
+.pt-war-score {
+  display: grid;
+  text-align: right;
+}
+.pt-war-score b {
+  font:
+    700 16px 'Oxanium',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f2f3f5;
+}
+.pt-war-score i {
+  font-style: normal;
+  color: #6d7178;
+}
+.pt-war-date {
+  text-align: right;
+  font:
+    600 12px 'Sora',
+    sans-serif;
+  color: #7c818a;
+}
+
+/* ---- War report (clan page, War tab) ------------------------------------
+   Day chips (CWL), a score card, "still to attack", then both line-ups
+   with every attack. Red stays the one accent: live, wins, pending. */
+.pt-war-kind {
+  margin: 0 0 10px;
+  font:
+    800 11px 'Sora',
+    sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #9ea3ab;
+}
+.pt-days {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 2px 2px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pt-days button {
+  position: relative;
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 11.5px;
+}
+.pt-days button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+/* result dot on each day: red = won, grey = lost, outline = drawn, ring = live */
+.pt-days i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 7px;
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: #5a5e66;
+}
+.pt-days i.is-tie {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px #9ea3ab;
+}
+
+
+.pt-missing {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--lb-red-edge);
+  border-radius: var(--lb-r);
+  background: rgba(194, 59, 59, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.pt-missing h3 {
+  margin: 0 0 4px;
+  font:
+    800 11px 'Sora',
+    sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #f08a8a;
+}
+.pt-missing h3 i {
+  font-style: normal;
+  color: #c9ccd2;
+}
+.pt-missing p {
+  margin: 0;
+  font:
+    400 13px/1.6 'Sora',
+    sans-serif;
+  color: #c9ccd2;
+}
+
+.pt-war-sides {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+.pt-war-sides button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    600 14px 'Sora',
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.pt-wms {
+  list-style: none;
+  margin: 0;
+  padding: 4px 6px;
+}
+.pt-wm {
+  display: grid;
+  grid-template-columns: 26px 34px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.pt-wm:last-child {
+  border-bottom: 0;
+}
+.pt-wm-pos {
+  font:
+    700 13px 'Sora',
+    sans-serif;
+  color: #6d7178;
+  text-align: right;
+}
+.pt-wm > img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+.pt-wm-name {
+  display: grid;
+  min-width: 0;
+}
+.pt-wm-name a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #f2f3f5;
+  font:
+    600 14px 'Sora',
+    sans-serif;
+  text-decoration: none;
+}
+.pt-wm-name a:hover {
+  text-decoration: underline;
+  text-decoration-color: #e06363;
+  text-underline-offset: 3px;
+}
+.pt-wm-name span {
+  font:
+    600 11px 'Sora',
+    sans-serif;
+  color: #7c818a;
+}
+.pt-wm-atks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.pt-atk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #1a1b1f;
+  font:
+    700 12px 'Sora',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #e9eaed;
+  white-space: nowrap;
+}
+.pt-atk .pt-stars svg {
+  width: 13px;
+  height: 13px;
+}
+.pt-atk i {
+  font-style: normal;
+  color: #7c818a;
+}
+.pt-atk--left {
+  background: rgba(194, 59, 59, 0.16);
+  color: #f08a8a;
+}
+.pt-atk--none {
+  color: #6d7178;
+}
+
+/* ---- Tracking + History tab (clan page) ---------------------------------- */
+.pt-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.pt-track:empty {
+  display: none;
+}
+.pt-track-btn {
+  min-height: 36px;
+  cursor: pointer;
+}
+.pt-track-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.pt-track-note {
+  font:
+    400 12.5px 'Sora',
+    sans-serif;
+  color: #8d929a;
+}
+.pt-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pt-events li {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid #1d1f23;
+}
+.pt-events li:last-child {
+  border-bottom: 0;
+}
+.pt-ev-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #5a5e66;
+}
+.pt-events li.is-join .pt-ev-dot,
+.pt-events li.is-role .pt-ev-dot {
+  background: #e06363;
+}
+.pt-events li.is-leave .pt-ev-dot {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px #7c818a;
+}
+.pt-ev-text {
+  font:
+    400 13.5px/1.5 'Sora',
+    sans-serif;
+  color: #a9aeb6;
+}
+.pt-ev-text a {
+  color: #f2f3f5;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pt-ev-text a:hover {
+  text-decoration: underline;
+  text-decoration-color: #e06363;
+  text-underline-offset: 3px;
+}
+.pt-ev-text i {
+  font-style: normal;
+  color: #e9eaed;
+}
+.pt-events time {
+  font:
+    600 11.5px 'Sora',
+    sans-serif;
+  color: #7c818a;
+  white-space: nowrap;
+}
+
+/* recorded wars: the war-log row as a button that opens the full war */
+.pt-wars--rec {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.pt-wars--rec > li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.pt-wars--rec > li:last-child {
+  border-bottom: 0;
+}
+.pt-wars--rec button.pt-war {
+  width: 100%;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.pt-wars--rec button.pt-war:hover {
+  background: var(--lb-box-hover);
+}
+.pt-wars--rec button.pt-war:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.35);
+  outline-offset: -2px;
+}
+.pt-wars--rec button[aria-expanded='true'] .pt-war-date {
+  color: #f2f3f5;
+}
+.pt-war.is-tie .pt-war-res {
+  background: #23252a;
+  color: #c9ccd2;
+}
+.pt-war-open {
+  padding: 4px 0 16px;
+}
+
+/* ---- Town Hall progress + rushed check (profile, Home village tab) ------ */
+.pt-group-head .pt-verdict {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(194, 59, 59, 0.16);
+  color: #f08a8a;
+  font:
+    800 11px 'Sora',
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pt-group-head .pt-verdict.is-ok {
+  background: #1f2126;
+  color: #e9eaed;
+}
+/* Overall (bigger) across the top, then the groups three to a row. In
+   every cell the percentage, the name, a hairline bar and what's left;
+   cells split by hairlines and bottom-aligned so the bars run along one
+   line. (Phones: four to a row, Overall first -- end of this file.) */
+.pt-pg {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 16px;
+}
+.pt-pg li {
+  display: grid;
+  align-content: end;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 14px;
+  border-left: 1px solid #1f2126;
+}
+.pt-pg li:nth-child(3n + 2) {
+  padding-left: 0;
+  border-left: 0;
+}
+.pt-pg li.is-total {
+  grid-column: 1 / -1;
+  padding: 0 0 14px;
+  border-left: 0;
+  border-bottom: 1px solid #1f2126;
+}
+.pt-pg b {
+  font:
+    700 22px 'Oxanium',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #f2f3f5;
+}
+.pt-pg b i {
+  margin-left: 1px;
+  font-size: 0.6em;
+  font-style: normal;
+  color: #8d929a;
+}
+.pt-pg-name {
+  font:
+    600 12px 'Sora',
+    sans-serif;
+  color: #c9ccd2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pt-pg-bar {
+  height: 3px;
+  border-radius: 4px;
+  background: #23252a;
+  overflow: hidden;
+}
+.pt-pg-bar i {
+  display: block;
+  height: 100%;
+  background: #8f2f2f;
+}
+.pt-pg-left {
+  font:
+    600 11px 'Sora',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #7c818a;
+  white-space: nowrap;
+}
+.pt-pg li.is-total b {
+  font-size: 34px;
+  color: #fff;
+}
+.pt-pg li.is-total .pt-pg-name {
+  color: #f2f3f5;
+}
+.pt-pg li.is-total .pt-pg-bar {
+  height: 4px;
+}
+.pt-pg li.is-total .pt-pg-bar i {
+  background: #c23b3b;
+}
+.pt-pg-note {
+  margin: 14px 0 0;
+  font:
+    400 11.5px/1.6 'Sora',
+    sans-serif;
+  color: #6d7178;
+}
+
+/* ---- War results: green = won, red = lost, grey = drawn (Oct 2026) -------
+   Status colours, used only for results: war log pills, day dots, the
+   score card, the standings' day squares. Red stays the brand accent too,
+   but here it always means a loss. */
+.pt-war.is-win .pt-war-res {
+  background: rgba(92, 201, 138, 0.14);
+  color: #6fd59a;
+}
+.pt-war.is-lose .pt-war-res {
+  background: rgba(224, 99, 99, 0.14);
+  color: #f08a8a;
+}
+.pt-days i.is-win {
+  background: #5cc98a;
+}
+.pt-days i.is-lose {
+  background: #e06363;
+}
+.pt-days i.is-live {
+  background: #f2f3f5;
+  box-shadow: 0 0 0 3px rgba(242, 243, 245, 0.18);
+}
+
+
+/* ---- Live war card (under the clan header) -----------------------------
+   The page's focal point while the clan is at war: the battlefield picture
+   under a dark wash, a red glow from below, both clans facing each other
+   around the score, and a solid red View war button under it. Battle day
+   gets a pulsing red dot; preparation a grey one and the line-up size. */
+.pt-live {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    'top top top'
+    'us mid them'
+    'us cta them';
+  align-items: center;
+  gap: 4px 24px;
+  margin-top: 12px;
+  padding: 18px 24px 22px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: #0c0c0e;
+  box-shadow:
+    inset 0 0 0 1px rgba(224, 99, 99, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 14px 34px -12px rgba(0, 0, 0, 0.85);
+}
+.pt-live::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 80% at 50% 115%, rgba(194, 59, 59, 0.38), rgba(194, 59, 59, 0) 70%),
+    linear-gradient(0deg, rgba(10, 10, 12, 0.5), rgba(10, 10, 12, 0.88) 70%),
+    linear-gradient(90deg, rgba(10, 10, 12, 0.6), rgba(10, 10, 12, 0.25) 50%, rgba(10, 10, 12, 0.6)),
+    url('/parchrome.com/clashofclans/tracker-battlefield.webp') 50% 70% / cover no-repeat;
+}
+.pt-live.is-prep {
+  box-shadow: var(--lb-shadow);
+}
+.pt-live-top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pt-live-top b {
+  font:
+    800 11.5px 'Sora',
+    sans-serif;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #f08a8a;
+}
+.pt-live.is-prep .pt-live-top b {
+  color: #c9ccd2;
+}
+.pt-live-time {
+  margin-left: auto;
+  font:
+    400 13px 'Sora',
+    sans-serif;
+  color: #a9aeb6;
+  white-space: nowrap;
+}
+.pt-live-time em {
+  font:
+    700 14px 'Sora',
+    sans-serif;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: #f2f3f5;
+}
+.pt-live-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9ea3ab;
+}
+.pt-live.is-battle .pt-live-dot {
+  background: #ff5a4f;
+  animation: pt-live-pulse 1.8s ease-out infinite;
+}
+@keyframes pt-live-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgba(255, 90, 79, 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 10px rgba(255, 90, 79, 0);
+  }
+}
+.pt-live-team {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  text-align: center;
+}
+.pt-live-team.is-us {
+  grid-area: us;
+}
+.pt-live-team.is-them {
+  grid-area: them;
+}
+.pt-live-team img {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 4px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
+}
+.pt-live-team b {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    800 15px 'Oxanium',
+    sans-serif;
+  text-transform: uppercase;
+  color: #f2f3f5;
+}
+.pt-live-team span {
+  font:
+    600 11.5px 'Sora',
+    sans-serif;
+  letter-spacing: 0.4px;
+  color: #9ea3ab;
+}
+.pt-live-mid {
+  grid-area: mid;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.pt-live-score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    800 46px 'Oxanium',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+}
+.pt-live-score i {
+  font-style: normal;
+  font-size: 0.5em;
+  color: #8d929a;
+}
+.pt-live-score svg {
+  width: 24px;
+  height: 24px;
+  fill: #e0a63b;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+.pt-live-mid span {
+  font:
+    600 12.5px 'Sora',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #c9ccd2;
+}
+.pt-live-cta {
+  grid-area: cta;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 20px 0 24px;
+  border: 2px solid var(--lb-red-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-red);
+  box-shadow: var(--lb-btn-red);
+  color: #fff;
+  font:
+    800 12.5px 'Sora',
+    sans-serif;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.pt-live-cta svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pt-live-cta:hover {
+  background: var(--lb-red-hover);
+}
+.pt-live-cta:hover svg {
+  transform: translateX(3px);
+}
+.pt-live-cta:active {
+  transform: translateY(1px);
+}
+.pt-live-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-live.is-battle .pt-live-dot {
+    animation: none;
+    box-shadow: 0 0 0 4px rgba(255, 90, 79, 0.25);
+  }
+  .pt-live-cta,
+  .pt-live-cta svg {
+    transition: none;
+  }
+}
+
+
+/* members table: league icon + name */
+.pt-table td.pt-col-league {
+  text-align: left;
+  font-family: 'Sora', sans-serif;
+  font-weight: 400;
+  font-size: 12.5px;
+  color: #c9ccd2;
+}
+.pt-table th.pt-col-league {
+  text-align: left;
+}
+.pt-table td.pt-col-league img {
+  width: 26px;
+  height: 26px;
+  margin-right: 6px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+/* ---- Phones ----------------------------------------------------------- */
+@media (max-width: 970px) {
+  .pt-table td.pt-col-th img {
+    width: 22px;
+    height: 22px;
+    margin-right: 4px;
+  }
+  .pt-table td.pt-col-league span {
+    display: none; /* icon only on phones; the name is in its tooltip */
+  }
+  .pt-table td.pt-col-league img {
+    margin-right: 0;
+  }
+  .pt-live {
+    grid-template-areas:
+      'top top top'
+      'us mid them'
+      'cta cta cta';
+    gap: 4px 8px;
+    padding: 14px 14px 16px;
+  }
+  .pt-live-top {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin-bottom: 8px;
+    padding-bottom: 10px;
+  }
+  .pt-live-time {
+    font-size: 12px;
+  }
+  .pt-live-team img {
+    width: 52px;
+    height: 52px;
+  }
+  .pt-live-team b {
+    font-size: 12px;
+  }
+  .pt-live-team span {
+    font-size: 10.5px;
+  }
+  .pt-live-score {
+    gap: 6px;
+    font-size: 32px;
+  }
+  .pt-live-score svg {
+    width: 16px;
+    height: 16px;
+  }
+  .pt-live-mid span {
+    font-size: 11px;
+  }
+  .pt-live-cta {
+    justify-self: stretch;
+    justify-content: center;
+    margin-top: 14px;
+  }
+  .pt-pg li {
+    padding: 0 10px;
+  }
+  .pt-pg li:nth-child(3n + 2) {
+    padding-left: 0;
+  }
+  .pt-pg li.is-total {
+    padding: 0 0 14px;
+  }
+  .pt-pg li.is-total b {
+    font-size: 30px;
+  }
+  .pt-pg b {
+    font-size: 20px;
+  }
+  .pt-wm {
+    grid-template-columns: 20px 28px minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px;
+  }
+  .pt-wm > img {
+    width: 28px;
+    height: 28px;
+  }
+  .pt-wm-atks {
+    grid-column: 3;
+    justify-content: flex-start;
+  }
+  .pt-head.pt-head--clan {
+    grid-template-areas:
+      'th id'
+      'league league'
+      'desc desc'
+      'facts facts';
+  }
+  .pt-table {
+    font-size: 13px;
+  }
+  /* 7 columns on a phone: tighter cells and smaller headings so the
+     table fits without scrolling sideways */
+  .pt-table th button,
+  .pt-table td {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+  .pt-table th button {
+    font-size: 9.5px;
+    letter-spacing: 0.4px;
+  }
+  .pt-table td {
+    font-size: 12.5px;
+  }
+  .pt-table td.pt-col-name span {
+    font-size: 10px;
+  }
+  .pt-war {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .pt-war-date {
+    display: none;
+  }
+  .pt-search {
+    grid-template-columns: 1fr;
+    margin-top: 12px;
+  }
+  .pt-search-main {
+    padding: 18px 16px 20px;
+  }
+  /* Phones: the cut-out stands in the card's bottom-right corner, beside
+     the help text (which keeps clear of her). */
+  .pt-search {
+    position: relative;
+  }
+  .pt-search-art {
+    position: absolute;
+    right: 4px;
+    bottom: 0;
+    width: 112px;
+    height: 168px;
+    min-height: 0;
+    pointer-events: none;
+  }
+  .pt-search-art img {
+    inset: 0;
+    height: 100%;
+    object-position: 50% 100%;
+  }
+  .pt-help,
+  .pt-next {
+    padding-right: 104px;
+  }
+  .pt-quick {
+    gap: 6px;
+    height: 46px;
+  }
+  .pt-quick-mode {
+    gap: 4px;
+  }
+  .pt-quick-mode button {
+    padding: 0 9px;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+  }
+  .pt-quick-field {
+    padding-left: 10px;
+  }
+  .pt-quick-ico {
+    display: none;
+  }
+  .pt-quick-wrap {
+    margin-top: 12px;
+  }
+  .pt-sk-card {
+    padding: 16px;
+  }
+  .pt-sk-th {
+    width: 64px;
+    height: 64px;
+  }
+  .pt-sk-facts {
+    gap: 16px;
+    overflow: hidden;
+  }
+  .pt-sk-tile {
+    width: 48px;
+    height: 48px;
+  }
+  .pt-form .th-soon-btn {
+    padding: 0 14px;
+  }
+  .pt-field input {
+    font-size: 16px; /* 16px+ so iOS doesn't zoom into the field */
+  }
+  .pt-mode {
+    display: flex;
+  }
+  .pt-mode button {
+    flex: 1;
+    min-width: 0;
+  }
+  .pt-head {
+    margin-top: 12px;
+    padding: 18px;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'th id'
+      'league league'
+      'facts facts';
+    gap: 14px 16px;
+  }
+  .pt-th img {
+    width: 64px;
+    height: 64px;
+  }
+  .pt-league {
+    max-width: none;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+    gap: 8px;
+  }
+  .pt-league img {
+    width: 36px;
+    height: 36px;
+  }
+  /* the group name becomes a strip on top; the numbers three to a row */
+  .pt-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt-facts-h {
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 10.5px;
+  }
+  .pt-facts dl {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pt-facts dl > div {
+    padding: 10px 12px;
+  }
+  .pt-facts dl > div + div {
+    border-left: 0;
+  }
+  .pt-facts dl > div:not(:nth-child(3n + 1)) {
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .pt-facts dl > div:nth-child(n + 4) {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .pt-facts dd {
+    font-size: 15px;
+  }
+  .pt-facts dt {
+    white-space: normal;
+  }
+  .pt-group {
+    padding: 14px 12px 14px;
+  }
+  .pt-tabs {
+    gap: 6px;
+    margin: 16px 0 12px;
+  }
+  .pt-tabs button {
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+  }
+  .pt-table-wrap {
+    padding: 4px;
+  }
+  .pt-tile-art {
+    width: 48px;
+    height: 48px;
+  }
+  .pt-heroes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 8px;
+  }
+  .pt-hero-name {
+    font-size: 12px;
+  }
+  .pt-head--player::before {
+    background:
+      linear-gradient(0deg, rgba(10, 10, 12, 0.94) 0%, rgba(10, 10, 12, 0.78) 45%, rgba(10, 10, 12, 0.5) 100%),
+      linear-gradient(90deg, rgba(10, 10, 12, 0.7) 0%, rgba(10, 10, 12, 0.2) 100%),
+      url('/parchrome.com/clashofclans/tracker-battlefield.webp') 70% 50% / cover no-repeat;
+  }
+  .pt-tile--lg .pt-tile-art {
+    width: 56px;
+    height: 56px;
+  }
+  .pt-tiles {
+    gap: 6px;
+  }
+}
+
+/* ---- Matchup card (War tab, Oct 2026) ------------------------------------
+   One card per war: state + team size on top, both clans with the score,
+   then side-by-side comparison rows. Each bar is split down the middle:
+   ours (red) grows left from the centre, theirs (grey) right, against the
+   same ceiling; the side behind is dimmed. Line-up (Town Halls in each
+   roster) at the bottom. Replaced the old score box + "War stats" table,
+   which repeated the live banner above. Built by warView in coc-tracker.js. */
+.pt-mu {
+  padding: 18px 20px 20px;
+}
+.pt-mu.is-win {
+  background-image: radial-gradient(70% 90px at 50% 0%, rgba(92, 201, 138, 0.12), rgba(92, 201, 138, 0) 100%);
+}
+.pt-mu.is-lose {
+  background-image: radial-gradient(70% 90px at 50% 0%, rgba(194, 59, 59, 0.14), rgba(194, 59, 59, 0) 100%);
+}
+.pt-mu-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1f2126;
+}
+.pt-mu-state,
+.pt-mu-size,
+.pt-mu-lineup h4 {
+  margin: 0;
+  font:
+    800 11px 'Sora',
+    sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #8d929a;
+}
+.pt-mu-state {
+  color: #f2f3f5;
+}
+.pt-mu.is-win .pt-mu-state {
+  color: #6fd59a;
+}
+.pt-mu.is-lose .pt-mu-state {
+  color: #f08a8a;
+}
+.pt-mu-teams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+.pt-mu-team {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.pt-mu-team.is-them {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.pt-mu-team img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.pt-mu-team span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.pt-mu-team b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    600 15px 'Sora',
+    sans-serif;
+  color: #f2f3f5;
+}
+.pt-mu-team i {
+  font:
+    600 11.5px 'Sora',
+    sans-serif;
+  color: #8d929a;
+}
+.pt-mu-score {
+  font:
+    800 30px 'Oxanium',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #f2f3f5;
+}
+.pt-mu-score i {
+  margin: 0 8px;
+  font-style: normal;
+  color: #5a5e66;
+}
+.pt-mu-score.is-vs {
+  font-size: 13px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #8d929a;
+}
+.pt-mu-rows {
+  display: grid;
+  gap: 14px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-mu-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px 12px;
+}
+.pt-mu-row.is-text {
+  padding-top: 12px;
+  border-top: 1px solid #1d1f23;
+}
+.pt-mu-row.is-text + .pt-mu-row.is-text {
+  padding-top: 0;
+  border-top: 0;
+}
+.pt-mu-v {
+  font:
+    700 15px 'Sora',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f2f3f5;
+}
+.pt-mu-label + .pt-mu-v {
+  text-align: right;
+}
+.pt-mu-row.is-us-ahead .pt-mu-label + .pt-mu-v,
+.pt-mu-row.is-them-ahead .pt-mu-v:first-child {
+  color: #8d929a;
+}
+.pt-mu-label {
+  text-align: center;
+  font:
+    400 12.5px 'Sora',
+    sans-serif;
+  color: #8d929a;
+}
+.pt-mu-label small {
+  font-size: 11px;
+  color: #5a5e66;
+}
+.pt-mu-bars {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.pt-mu-bar {
+  display: flex;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #1d1f23;
+}
+.pt-mu-bar:first-child {
+  justify-content: flex-end;
+}
+.pt-mu-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #e06363;
+}
+.pt-mu-bar + .pt-mu-bar i {
+  background: #c9ccd2;
+}
+.pt-mu-row.is-them-ahead .pt-mu-bar:first-child i,
+.pt-mu-row.is-us-ahead .pt-mu-bar + .pt-mu-bar i {
+  opacity: 0.4;
+}
+.pt-mu-lineup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px 16px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #1f2126;
+}
+.pt-mu-lineup h4 {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+.pt-mu-ths {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 6px;
+}
+.pt-mu-ths.is-them {
+  justify-content: flex-end;
+}
+.pt-mu-th {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px 3px 4px;
+  border-radius: 4px;
+  background: #1b1d22;
+  font:
+    700 11.5px 'Sora',
+    sans-serif;
+  color: #c9ccd2;
+}
+.pt-mu-th img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.pt-mu-th i {
+  font-style: normal;
+  font-weight: 600;
+  color: #8d929a;
+}
+
+/* ---- League standings: star race (Oct 2026) ------------------------------
+   Each clan's stars as a bar against the leader's, so the gaps read at a
+   glance; record and destruction in small type under it. Promotion /
+   demotion places tint the rank chip (key above the list). Built by
+   standingsTable in coc-tracker.js. */
+.pt-race {
+  margin-top: 16px;
+}
+.pt-race-key {
+  display: flex;
+  gap: 16px;
+  margin: -4px 0 12px;
+}
+.pt-race-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font:
+    700 11px 'Sora',
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #8d929a;
+}
+.pt-race-key span::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 4px;
+}
+.pt-race-key .is-up::before {
+  background: #5cc98a;
+}
+.pt-race-key .is-down::before {
+  background: #e06363;
+}
+.pt-race ol {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-race li {
+  display: grid;
+  grid-template-columns: 26px 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 4px;
+}
+.pt-race li.is-us {
+  background: rgba(224, 99, 99, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(224, 99, 99, 0.22);
+}
+.pt-race-rank {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  background: #1b1d22;
+  font:
+    700 13px 'Sora',
+    sans-serif;
+  color: #c9ccd2;
+}
+.pt-race-rank.is-up {
+  background: rgba(92, 201, 138, 0.16);
+  color: #6fd59a;
+}
+.pt-race-rank.is-down {
+  background: rgba(224, 99, 99, 0.16);
+  color: #f08a8a;
+}
+.pt-race li > img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+.pt-race-main {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.pt-race-main a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    600 14.5px 'Sora',
+    sans-serif;
+  color: #f2f3f5;
+  text-decoration: none;
+}
+.pt-race-main a:hover {
+  text-decoration: underline;
+  text-decoration-color: #e06363;
+  text-underline-offset: 3px;
+}
+.pt-race-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #1b1d22;
+}
+.pt-race-track i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #4a4e56, #9ea3ab);
+}
+.pt-race li.is-us .pt-race-track i {
+  background: linear-gradient(90deg, #a83232, #e06363);
+}
+.pt-race-meta {
+  font:
+    600 11.5px 'Sora',
+    sans-serif;
+  color: #8d929a;
+}
+.pt-race-stars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  min-width: 58px;
+  font:
+    800 18px 'Oxanium',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f2f3f5;
+}
+.pt-race-stars svg {
+  width: 15px;
+  height: 15px;
+  fill: #e0a63b;
+}
+
+@media (max-width: 970px) {
+  .pt-mu {
+    padding: 14px 14px 16px;
+  }
+  .pt-mu-teams {
+    gap: 8px;
+  }
+  .pt-mu-team {
+    gap: 8px;
+  }
+  .pt-mu-team img {
+    width: 34px;
+    height: 34px;
+  }
+  .pt-mu-team b {
+    font-size: 13px;
+  }
+  .pt-mu-score {
+    font-size: 24px;
+  }
+  .pt-mu-score i {
+    margin: 0 4px;
+  }
+  .pt-mu-v {
+    font-size: 13.5px;
+  }
+  .pt-mu-label {
+    font-size: 11.5px;
+  }
+  .pt-race li {
+    grid-template-columns: 24px 28px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 9px 6px;
+  }
+  .pt-race-rank {
+    width: 24px;
+    height: 24px;
+  }
+  .pt-race li > img {
+    width: 28px;
+    height: 28px;
+  }
+  .pt-race-main a {
+    font-size: 13.5px;
+  }
+  .pt-race-stars {
+    min-width: 48px;
+    font-size: 16px;
+  }
+}
+
+/* ---- History tabs (Oct 25 2026) -----------------------------------------
+   Profile: Wars / Battles / Clans (ClashKing data), clan page: Raid
+   weekends. Built from the pieces above: .pt-facts trays, .pt-group and
+   .pt-wars boxes, .pt-war-res pills, .pt-war-opp / .pt-war-score text,
+   .pt-war-sides switches. Rows here are flex so a row can wrap (battle
+   army strip, clan time bar). */
+.pt-ck-facts {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.pt-ck-facts .pt-stars svg {
+  width: 13px;
+  height: 13px;
+}
+.pt-ck-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 4px 6px;
+}
+.pt-ck-war .pt-ck-list {
+  margin: 0 -8px -8px;
+  padding: 0;
+}
+.pt-ck-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.pt-ck-row:last-child {
+  border-bottom: 0;
+}
+.pt-ck-row .pt-war-opp {
+  flex: 1;
+}
+.pt-ck-row .pt-war-res {
+  min-width: 80px;
+  text-align: center;
+}
+.pt-ck-row a {
+  color: inherit;
+  text-decoration: none;
+}
+.pt-ck-row a:hover {
+  text-decoration: underline;
+}
+.pt-ck-row .pt-stars {
+  margin-right: 6px;
+  vertical-align: -2px;
+}
+.pt-ck-none,
+.pt-ck-row.pt-ck-none {
+  margin: 0;
+  font:
+    400 13px 'Sora',
+    sans-serif;
+  color: #7c818a;
+}
+.pt-ck-rank {
+  width: 22px;
+  text-align: right;
+  font:
+    700 12px 'Sora',
+    sans-serif;
+  color: #6d7178;
+}
+.pt-ck-gold {
+  width: 16px;
+  height: 16px;
+  margin-right: 5px;
+  vertical-align: -2px;
+}
+.pt-war-score b i {
+  font-style: normal;
+  color: #6d7178;
+}
+
+/* Wars: one box per war; its result pill uses the war log's colours. */
+.pt-ck-war h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pt-ck-war h3 img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.pt-ck-war .pt-group-head > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.pt-ck-war.is-win .pt-war-res {
+  background: rgba(92, 201, 138, 0.14);
+  color: #6fd59a;
+}
+.pt-ck-war.is-lose .pt-war-res {
+  background: rgba(224, 99, 99, 0.14);
+  color: #f08a8a;
+}
+.pt-ck-war .pt-ck-list .pt-war-res {
+  background: #23252a;
+  color: #c9ccd2;
+}
+.pt-ck-more {
+  display: flex;
+  margin: 4px auto 14px;
+}
+
+/* Average stars by month: attacks grey, defenses red, 0-3 gridlines. */
+.pt-ck-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pt-ck-key i {
+  width: 10px;
+  height: 10px;
+  margin-left: 8px;
+  border-radius: 2px;
+}
+.pt-ck-key i.is-atk,
+.pt-ck-bars i.is-atk {
+  background: #c9ccd2;
+}
+.pt-ck-key i.is-def,
+.pt-ck-bars i.is-def {
+  background: #d0575d;
+}
+.pt-ck-plot {
+  position: relative;
+  display: flex;
+  padding-left: 24px;
+  background: repeating-linear-gradient(to top, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 50px) 24px 0 / calc(100% - 24px) 151px no-repeat;
+}
+.pt-ck-plot > b {
+  position: absolute;
+  left: 0;
+  transform: translateY(50%);
+  font:
+    600 11px 'Sora',
+    sans-serif;
+  color: #6d7178;
+}
+.pt-ck-month {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.pt-ck-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 150px;
+  margin-bottom: 1px;
+}
+.pt-ck-bars i {
+  width: 10px;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+}
+.pt-ck-bars i.is-none {
+  background: transparent;
+}
+.pt-ck-month span {
+  margin-top: 4px;
+  font:
+    600 11px 'Sora',
+    sans-serif;
+  text-transform: uppercase;
+  color: #8d929a;
+}
+
+/* Battles: loot, then the army on its own line. */
+.pt-ck-loot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font:
+    700 12px 'Sora',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #c9ccd2;
+}
+.pt-ck-loot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+/* The army, drawn as the army pages' card (army-sheet.css): its own line
+   under the result and loot, in a sunken well. */
+.pt-ck-sheet {
+  flex-basis: 100%;
+  padding: 12px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+}
+/* Legend League battles: the league emblem in place of the text pill. */
+.pt-ck-league {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+/* Clans: time in the clan as a bar under the row. */
+.pt-ck-bar {
+  flex-basis: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.07);
+}
+.pt-ck-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: #d0575d;
+}
+
+/* Raid weekends: ‹ Oct 9 – Oct 12 › */
+.pt-ck-season {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.pt-ck-season b {
+  min-width: 150px;
+  text-align: center;
+  font:
+    900 16px 'Oxanium',
+    sans-serif;
+  color: #f2f3f5;
+}
+.pt-ck-season b i {
+  margin-left: 6px;
+  font:
+    800 10.5px 'Sora',
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #f08a8a;
+}
+.pt-ck-season .th-soon-btn {
+  justify-content: center;
+  min-width: 44px;
+  padding: 0;
+  font-size: 20px;
+}
+.pt-ck-season .th-soon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .pt-ck-war .pt-group-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .pt-ck-bars i {
+    width: 7px;
+  }
+}
+
+/* ==== REDESIGN v2 (Oct 25 2026) =========================================
+   Player + clan header as a dossier: the hall on a sunken plinth with the
+   Home / Builder switch under it, a big name with an XP star, the league
+   emblem with trophies on the right, and every number in its own sunken
+   well (the /coc/ Raid Weekend clock's digit wells). Plus: village
+   show/hide, star strips, achievement bars, the clan's Town Hall mix.
+   Later than everything above on purpose; the phone part is at the end. */
+
+/* One village at a time (coc-tracker.js wireVillage). */
+#ptProfile[data-village='home'] [data-show='builder'],
+#ptProfile[data-village='builder'] [data-show='home'] {
+  display: none !important;
+}
+
+.pt-head {
+  padding: 28px 32px 30px;
+  gap: 22px 32px;
+}
+.pt-head--player {
+  grid-template-areas: 'th id league';
+}
+.pt-plinth {
+  display: grid;
+  place-items: center;
+  width: 148px;
+  height: 128px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background:
+    radial-gradient(55% 45% at 50% 78%, rgba(194, 59, 59, 0.28), rgba(194, 59, 59, 0) 70%),
+    rgba(6, 7, 9, 0.72);
+  box-shadow: var(--card-well);
+}
+.pt-plinth img,
+.pt-head--clan .pt-plinth img {
+  width: 112px;
+  height: 112px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.6));
+}
+.pt-th {
+  align-self: start;
+  gap: 10px;
+}
+.pt-th > span {
+  font-size: 11.5px;
+  letter-spacing: 1.4px;
+  color: #e6e8ec;
+}
+
+/* Home / Builder: the key on the hall's corner shows the OTHER village's
+   hall (coc-tracker.js villageSwitch). The plinth and the key each hold
+   both pictures in one grid cell; [data-on] says which village a picture
+   belongs to, and the other village's fades and shrinks away, so a swap
+   cross-fades the hall and the key together. */
+.pt-plinth {
+  position: relative;
+}
+.pt-plinth > img,
+.pt-swap > img {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#ptProfile[data-village='home'] [data-on='builder'],
+#ptProfile[data-village='builder'] [data-on='home'] {
+  opacity: 0;
+  transform: scale(0.6) translateY(10%);
+  pointer-events: none;
+}
+.pt-swap {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+}
+.pt-plinth .pt-swap > img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+}
+.pt-swap:hover {
+  background: var(--lb-raise-hover);
+}
+.pt-swap:active {
+  transform: translateY(1px);
+  box-shadow: var(--lb-btn-down);
+}
+.pt-swap:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-plinth > img,
+  .pt-swap > img {
+    transition: none;
+  }
+}
+
+/* Name: big, with the XP star after it. */
+.pt-id {
+  align-self: center;
+}
+.pt-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: calc(clamp(28px, 3.6vw, 46px) + 2px);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
+}
+.pt-xp {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  flex: none;
+}
+.pt-xp svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #c23b3b;
+  stroke: #060708;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+.pt-xp::after {
+  /* the badge's light top half, like the game's */
+  content: '';
+  position: absolute;
+  inset: 22% 22% 50%;
+  border-radius: 50% 50% 0 0;
+  background: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+.pt-xp b {
+  position: relative;
+  font:
+    900 14px 'Oxanium',
+    sans-serif;
+  letter-spacing: -0.02em;
+  color: #fff;
+  -webkit-text-stroke: 3px #3a0c0c;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 0 #3a0c0c;
+}
+.pt-tagline {
+  margin-top: 12px;
+}
+.pt-clan {
+  margin-top: 12px;
+  font-size: 13.5px;
+}
+
+/* League: emblem, name, trophies. */
+.pt-league {
+  align-self: start;
+  gap: 6px;
+  min-width: 128px;
+  max-width: 170px;
+  padding: 14px 16px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: rgba(6, 7, 9, 0.6);
+  box-shadow: var(--card-well);
+}
+.pt-league img {
+  width: 76px;
+  height: 76px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+.pt-league > b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font:
+    900 20px 'Oxanium',
+    sans-serif;
+  letter-spacing: 0;
+  color: #f2f3f5;
+  font-variant-numeric: tabular-nums;
+}
+.pt-trophy {
+  width: 17px;
+  height: 17px;
+  fill: #e0a63b;
+}
+.pt-head--clan .pt-league {
+  align-self: center;
+}
+
+/* Numbers (the player's Overview, the clan header): each in its own well,
+   the group name above them. */
+.pt-wellfacts {
+  display: grid;
+  gap: 16px;
+}
+.pt-panel > .pt-wellfacts {
+  margin-bottom: 14px;
+  padding: 18px 20px 20px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background-color: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+.pt-wellfacts .pt-facts {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.pt-wellfacts .pt-facts-h {
+  padding: 0;
+  border: 0;
+  font-size: 10.5px;
+  letter-spacing: 1.6px;
+  color: #9ea3ab;
+}
+.pt-wellfacts .pt-facts dl {
+  gap: 8px;
+}
+.pt-wellfacts .pt-facts dl > div,
+.pt-wellfacts .pt-facts dl > div + div {
+  padding: 12px 14px 11px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: rgba(6, 7, 9, 0.66);
+  box-shadow: var(--card-well);
+}
+.pt-wellfacts .pt-facts dd {
+  font:
+    900 22px 'Oxanium',
+    sans-serif;
+  letter-spacing: -0.01em;
+  white-space: normal; /* "Silver League III" wraps instead of being cut */
+  line-height: 1.1;
+}
+.pt-wellfacts .pt-facts dt {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #a3a8b0;
+}
+.pt-head--player::before {
+  background:
+    linear-gradient(90deg, rgba(10, 10, 12, 0.96) 0%, rgba(10, 10, 12, 0.84) 38%, rgba(10, 10, 12, 0.5) 74%, rgba(10, 10, 12, 0.34) 100%),
+    linear-gradient(0deg, rgba(10, 10, 12, 0.94) 0%, rgba(10, 10, 12, 0.7) 40%, rgba(10, 10, 12, 0) 78%),
+    url('/parchrome.com/clashofclans/tracker-battlefield.webp') 72% 62% / cover no-repeat;
+}
+/* Builder Base: the same field at night. */
+#ptProfile[data-village='builder'] .pt-head--player::before {
+  filter: saturate(0.35) hue-rotate(185deg) brightness(0.8);
+}
+#ptProfile[data-village='builder'] .pt-plinth {
+  background:
+    radial-gradient(55% 45% at 50% 78%, rgba(120, 140, 190, 0.22), rgba(120, 140, 190, 0) 70%),
+    rgba(6, 7, 9, 0.72);
+}
+
+/* ---- Star strip ---------------------------------------------------------- */
+.pt-strip .pt-group-head {
+  flex-wrap: wrap;
+}
+.pt-strip-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.pt-strip-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pt-strip-key b {
+  color: #e6e8ec;
+}
+.pt-strip-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.pt-strip-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 12px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+}
+.pt-strip-cells i {
+  width: 16px;
+  height: 11px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.pt-strip-cells i:hover {
+  transform: scale(1.4);
+}
+.pt-strip .s2 {
+  background: #e0b54a;
+}
+.pt-strip .s0 {
+  background: #b4b8c0;
+}
+/* the row a square was clicked for */
+@keyframes pt-flash {
+  0%,
+  35% {
+    box-shadow:
+      var(--lb-shadow),
+      0 0 0 2px #e6e8ec;
+  }
+  100% {
+    box-shadow:
+      var(--lb-shadow),
+      0 0 0 2px rgba(230, 232, 236, 0);
+  }
+}
+.is-flash {
+  animation: pt-flash 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+li.is-flash {
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ---- Achievements: a bar towards the next star -------------------------- */
+.pt-ach-bar {
+  display: block;
+  height: 3px;
+  margin-top: 7px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.pt-ach-bar i {
+  display: block;
+  height: 100%;
+  background: #e0a63b;
+}
+.pt-ach em i {
+  font-style: normal;
+  color: #6d7178;
+}
+.pt-ach li.is-done b {
+  color: #c9ccd2;
+}
+
+/* ---- Clan: Town Hall mix + season totals over the members table --------- */
+.pt-glance .pt-mu-ths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pt-glance .pt-ck-facts {
+  margin: 14px 0 0;
+}
+
+/* Raid weekend arrows */
+.pt-ck-season svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 640px) {
+  .pt-head {
+    padding: 18px 16px 20px;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'th id'
+      'league league'
+      'facts facts';
+    gap: 16px 14px;
+  }
+  .pt-head--player {
+    grid-template-areas:
+      'th id'
+      'league league';
+  }
+  .pt-swap {
+    width: 40px;
+    height: 40px;
+    right: -9px;
+    bottom: -9px;
+  }
+  .pt-plinth .pt-swap > img {
+    width: 30px;
+    height: 30px;
+  }
+  .pt-head.pt-head--clan {
+    grid-template-areas:
+      'th id'
+      'league league'
+      'desc desc'
+      'facts facts';
+  }
+  .pt-plinth {
+    width: 104px;
+  }
+  .pt-plinth {
+    height: 92px;
+  }
+  .pt-plinth img,
+  .pt-head--clan .pt-plinth img {
+    width: 78px;
+    height: 78px;
+  }
+  .pt-name {
+    font-size: calc(26px + 2px);
+    gap: 4px 10px;
+  }
+  .pt-xp {
+    width: 40px;
+    height: 40px;
+  }
+  .pt-xp b {
+    font-size: 11.5px;
+  }
+  .pt-league {
+    max-width: none;
+    min-width: 0;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .pt-league img {
+    width: 40px;
+    height: 40px;
+  }
+  .pt-league > b {
+    margin-left: auto;
+    font-size: 17px;
+  }
+  /* compact: three small wells a row, the group name tight above */
+  .pt-wellfacts {
+    gap: 10px;
+  }
+  .pt-panel > .pt-wellfacts {
+    padding: 12px;
+  }
+  .pt-wellfacts .pt-facts {
+    gap: 5px;
+  }
+  .pt-wellfacts .pt-facts-h {
+    font-size: 9.5px;
+  }
+  .pt-wellfacts .pt-facts dl {
+    gap: 4px;
+  }
+  .pt-wellfacts .pt-facts dl > div,
+  .pt-wellfacts .pt-facts dl > div + div,
+  .pt-wellfacts .pt-facts dl > div:not(:nth-child(3n + 1)),
+  .pt-wellfacts .pt-facts dl > div:nth-child(n + 4) {
+    padding: 6px 8px 5px;
+    border: 2px solid var(--lb-edge);
+  }
+  .pt-wellfacts .pt-facts dd {
+    font-size: 14.5px;
+  }
+  .pt-wellfacts .pt-facts dt {
+    margin-top: 1px;
+    font-size: 9.5px;
+    line-height: 1.25;
+  }
+  /* battles: loot on its own line under the result */
+  .pt-ck-battle .pt-ck-loot {
+    flex-basis: 100%;
+    order: 3;
+  }
+  .pt-ck-battle .pt-ck-sheet {
+    order: 4;
+    padding: 8px;
+  }
+  .pt-dist li b {
+    font-size: 15px;
+  }
+  .pt-dist li span {
+    font-size: 10px;
+  }
+  .pt-strip-cells {
+    gap: 3px;
+    padding: 10px;
+  }
+  .pt-strip-cells i {
+    width: 12px;
+    height: 9px;
+  }
+}
+
+/* ---- v2.1 (Oct 25 2026): Attacks / Stats tabs ---------------------------- */
+/* Classic | Clan war: the switch that opens both tabs */
+.pt-ck-mode .pt-war-sides {
+  margin-top: 0;
+}
+/* Star counts, the game's way: stars on top, "65 (90.28%)" under them. */
+.pt-dist ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-dist li {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+  text-align: center;
+}
+.pt-dist li + li {
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pt-dist li b {
+  font:
+    900 20px 'Oxanium',
+    sans-serif;
+  color: #f2f3f5;
+  font-variant-numeric: tabular-nums;
+}
+.pt-dist li span {
+  font:
+    600 11.5px 'Sora',
+    sans-serif;
+  color: #8d929a;
+}
+/* Battle rows: the result keeps its width; loot moves under it when the
+   row is too narrow, instead of squeezing the text to a few letters. */
+.pt-ck-battle .pt-war-opp {
+  flex: 1 1 170px;
+}
+.pt-ck-battle .pt-war-opp b {
+  overflow: visible;
+}
+.pt-ck-battle .pt-ck-loot {
+  margin-left: auto;
+}
+
+/* ---- v2.2 (Oct 25 2026): no jump on swap, compact phones ---------------- */
+/* Home and Builder versions of the hall name and the league box share one
+   grid cell: the hidden one keeps its space (visibility), so the header is
+   always as big as the larger of the two and swapping moves nothing. */
+.pt-stack {
+  display: grid;
+}
+.pt-stack > * {
+  grid-area: 1 / 1;
+}
+#ptProfile[data-village='home'] .pt-stack > [data-show='builder'],
+#ptProfile[data-village='builder'] .pt-stack > [data-show='home'] {
+  display: grid !important;
+  visibility: hidden;
+}
+.pt-leagues {
+  grid-area: league;
+  align-self: start;
+}
+.pt-hall {
+  justify-items: center;
+  text-align: center;
+}
+.pt-hall i {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9em;
+  color: #8d929a;
+}
+
+@media (max-width: 640px) {
+  /* a fixed hall column, so a long label never squeezes the name */
+  .pt-th {
+    width: 112px;
+  }
+  .pt-th > span {
+    font-size: 9.5px;
+    letter-spacing: 0.6px;
+  }
+  /* Progress: Overall is just the first cell, four to a row */
+  .pt-pg {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+  .pt-pg li,
+  .pt-pg li:nth-child(3n + 2) {
+    padding: 0 8px;
+    border-left: 1px solid #1f2126;
+  }
+  .pt-pg li:nth-child(4n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .pt-pg li.is-total {
+    grid-column: auto;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .pt-pg li.is-total b {
+    font-size: 21px;
+  }
+  .pt-pg b {
+    font-size: 17px;
+  }
+  .pt-pg-name {
+    font-size: 11px;
+  }
+  .pt-pg-left {
+    font-size: 10px;
+  }
+  /* Clan header numbers: four to a row */
+  .pt-head--clan .pt-wellfacts .pt-facts dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---- v2.3 (Oct 25 2026): Stats tab --------------------------------------
+   One page, no Classic | Clan war switch: the profile's numbers
+   (.pt-wellfacts), then Clan war (a split star bar per side + attacks vs
+   defenses table), Average stars by month, Classic battles (star counts,
+   averages, loot). Each block has its own shape so they read apart.
+   Star colours come from the star strip (.pt-strip .sN). */
+.pt-st-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  margin-bottom: 16px;
+}
+.pt-st-bar-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+.pt-st-bar-h b {
+  font:
+    800 12.5px 'Oxanium',
+    sans-serif;
+  color: #e6e8ec;
+}
+.pt-st-bar-h span {
+  font:
+    600 11.5px 'Sora',
+    sans-serif;
+  color: #8d929a;
+}
+.pt-st-track {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--lb-well);
+}
+.pt-st-track i {
+  min-width: 3px;
+}
+.pt-st-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font:
+    600 11.5px 'Sora',
+    sans-serif;
+  color: #8d929a;
+  font-variant-numeric: tabular-nums;
+}
+.pt-st-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pt-st-key i {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+.pt-st-key b {
+  color: #e6e8ec;
+}
+/* Attacks vs defenses: label left, the two sides right-aligned. */
+.pt-st-vs {
+  width: 100%;
+  border-collapse: collapse;
+}
+.pt-st-vs th,
+.pt-st-vs td {
+  padding: 9px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: right;
+}
+.pt-st-vs thead th {
+  border-top: 0;
+  padding-top: 0;
+  font:
+    800 10.5px 'Sora',
+    sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #8d929a;
+}
+.pt-st-vs tbody th {
+  text-align: left;
+  font:
+    500 12.5px 'Sora',
+    sans-serif;
+  color: #c9ccd2;
+}
+.pt-st-vs td {
+  width: 22%;
+  font:
+    900 16px 'Oxanium',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f2f3f5;
+}
+/* Classic battles: averages as a plain row of three numbers */
+.pt-st-avg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 12px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pt-st-avg > div {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0 0;
+}
+.pt-st-avg dd {
+  order: -1;
+  margin: 0;
+  font:
+    900 20px 'Oxanium',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f2f3f5;
+}
+.pt-st-avg dt {
+  font:
+    400 11.5px 'Sora',
+    sans-serif;
+  color: #8d929a;
+}
+/* ...and the loot as three wells with the resource pictures */
+.pt-st-loot {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pt-st-loot li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+}
+.pt-st-loot img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.pt-st-loot span {
+  display: grid;
+  min-width: 0;
+  font:
+    400 11px 'Sora',
+    sans-serif;
+  color: #8d929a;
+}
+.pt-st-loot b {
+  font:
+    900 18px 'Oxanium',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f2f3f5;
+}
+
+@media (max-width: 640px) {
+  .pt-st-bars,
+  .pt-st-loot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt-st-vs tbody th {
+    font-size: 11.5px;
+  }
+  .pt-st-vs td {
+    font-size: 14.5px;
+  }
+  .pt-st-avg dd {
+    font-size: 17px;
+  }
+  .pt-st-avg dt {
+    font-size: 10.5px;
+  }
+
+  /* Battle armies keep heroes left, units right on phones too (Adrian's
+     call), so army-sheet.css's stacked phone arrangement is undone here
+     for .pt-ck-sheet only: back to its desktop grid, with smaller tiles. */
+  .pt-ck-sheet .army-sheet {
+    display: grid;
+    gap: 8px;
+    --as-tile: clamp(22px, 7.4cqi, 32px);
+    --as-gap: 2px;
+  }
+  .pt-ck-sheet .army-sheet .as-units {
+    display: flex;
+    gap: 6px;
+  }
+  .pt-ck-sheet .army-sheet .as-army {
+    display: none;
+  }
+  .pt-ck-sheet .army-sheet .as-troops {
+    display: block;
+  }
+  .pt-ck-sheet .army-sheet .as-pair {
+    display: flex;
+  }
+  .pt-ck-sheet .army-sheet .as-heroes {
+    order: 0;
+  }
+  .pt-ck-sheet .as-hero-row {
+    flex: 1;
+    grid-template-columns: repeat(var(--slots, 4), minmax(0, 1fr));
+    gap: var(--as-gap);
+  }
+  .pt-ck-sheet .as-hero {
+    flex-direction: column;
+    gap: var(--as-gap);
+    padding: 0;
+    overflow: visible;
+    background: none;
+    box-shadow: none;
+  }
+  .pt-ck-sheet .as-hero.as-empty {
+    min-height: 0;
+    box-shadow: none;
+  }
+  .pt-ck-sheet .as-portrait {
+    --ht: 0.63;
+    --ey: 0.7;
+  }
+  .pt-ck-sheet .as-portrait::before {
+    background:
+      radial-gradient(80% 45% at 50% 30%, rgba(255, 255, 255, 0.07), transparent 70%),
+      linear-gradient(0deg, rgba(9, 10, 12, 0.96) 0%, rgba(9, 10, 12, 0.7) 26%, rgba(9, 10, 12, 0) 56%);
+  }
+  .pt-ck-sheet .as-portrait .as-pet {
+    display: block;
+  }
+  .pt-ck-sheet .as-gear {
+    width: auto;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--as-gap);
+  }
+  .pt-ck-sheet .as-gear .as-pet-side {
+    display: none;
+  }
+  .pt-ck-sheet .as-banner {
+    width: 30%;
+  }
+  .pt-ck-sheet .as-head {
+    margin-bottom: 3px;
+  }
+  .pt-ck-sheet .as-label,
+  .pt-ck-sheet .as-cap {
+    font-size: 10px;
+  }
+  .pt-ck-sheet .as-ico {
+    width: 11px;
+    height: 11px;
+  }
+  .pt-ck-sheet .as-n {
+    font-size: 9px;
+  }
+}

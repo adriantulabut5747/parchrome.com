@@ -1,0 +1,71 @@
+{
+  "_readme": "Outside websites for the Tools page (/coc/tools/, 'Outside websites'), shown in this order. coc-guides.js builds each as a grey .tc-card: the favicon, name (the title), the domain beside it (read from url), and desc -- one plain line on what the site is. Clicking one opens the 'You're leaving Parchrome' dialog first. icon: a local 128px favicon in clashofclans/coctools/favicons/.",
+  "sites": [
+    {
+      "name": "Clash of Stats",
+      "url": "https://www.clashofstats.com/",
+      "desc": "Player and clan stats, rankings and history.",
+      "icon": "/clashofclans/coctools/favicons/clashofstats.png"
+    },
+    {
+      "name": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.supercell.clashofclans&hl=en-US",
+      "desc": "Official Clash of Clans page, with the option to play on PC.",
+      "icon": "/clashofclans/coctools/favicons/googleplay.png"
+    },
+    {
+      "name": "Null's Clash",
+      "url": "https://nulls.gg/servers/nulls-clash/",
+      "desc": "Unofficial private server with unlimited gems.",
+      "icon": "/clashofclans/coctools/favicons/nulls.png"
+    },
+    {
+      "name": "Clash Ninja",
+      "url": "https://www.clash.ninja/",
+      "desc": "Upgrade tracker for buildings, lab and heroes.",
+      "icon": "/clashofclans/coctools/favicons/clashninja.png"
+    },
+    {
+      "name": "Clasher Pro",
+      "url": "https://clasher.pro/labs/coc-damage-calculator",
+      "desc": "Damage calculator for troops and spells.",
+      "icon": "/clashofclans/coctools/favicons/clasherpro.png"
+    },
+    {
+      "name": "Clasher Pro",
+      "url": "https://clasher.pro/labs/coc-troop-spin",
+      "desc": "Random army picker for challenge runs.",
+      "icon": "/clashofclans/coctools/favicons/clasherpro.png"
+    },
+    {
+      "name": "Supercell Pin Maker",
+      "url": "https://pinmaker.supercell.com/en",
+      "desc": "Official tool to design your Supercell ID pin.",
+      "icon": "/clashofclans/coctools/favicons/supercell.png"
+    },
+    {
+      "name": "War Report",
+      "url": "https://www.warreport.app/#/clans/2GYPGPJP9",
+      "desc": "Clan war logs, attack stats and war history.",
+      "icon": "/clashofclans/coctools/favicons/warreport.png"
+    },
+    {
+      "name": "Clash Armies",
+      "url": "https://clasharmies.com/army-builder",
+      "desc": "Build, save and share army comps.",
+      "icon": "/clashofclans/coctools/favicons/clasharmies.png"
+    },
+    {
+      "name": "Supercell Store",
+      "url": "https://store.supercell.com/clashofclans",
+      "desc": "Official web shop for Clash offers and bundles.",
+      "icon": "/clashofclans/coctools/favicons/supercellstore.png"
+    },
+    {
+      "name": "AC Discord",
+      "url": "https://discord.gg/tdZCgCNT",
+      "desc": "Discord server of the Ascenderians clan.",
+      "icon": "/clashofclans/coctools/favicons/discord.png"
+    }
+  ]
+}

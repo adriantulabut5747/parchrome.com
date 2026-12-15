@@ -1,0 +1,922 @@
+/* ============================================================
+   GENSHIN IMPACT -- SHARED (Oct 22 2026). Every /genshin-impact/ page links
+   this first, then its own file (genshin-lobby.css, genshin-banners.css...).
+   Here: base reset, tokens, the night-sky ground, the shared pieces (keys,
+   trays, titles, boxes, tiles). The wish card the Lobby and the Banners page
+   both draw is in genshin-wish.css. Behaviour: genshin-core.js.
+
+   Look: the site's raised UI (--lb-* box / key / well from 11layout.css)
+   on /coc/'s near-black ground. Buttons copy Minecraft's grey key
+   (.mch-more / .mch-copy) and tab tray (mc-hero.css TABS). Colour:
+   the wish card takes the featured character's element (--gi-el, set in JS);
+   everything else is grey, with a low-saturation red (--gi-acc,
+   Oct 22 2026, Adrian: "our color is red and not cream") only where something
+   needs the eye: the main key, picked chart/wheel marks, "soon" countdowns.
+   Type: Cinzel for titles, Sora for everything else.
+   ============================================================ */
+
+/* ---- BASE: reset + scroll layout (every game page carries its own) ---- */
+body { visibility: hidden; }
+html.loaded body { visibility: visible; }
+html { visibility: hidden; }
+html.loaded { visibility: visible; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Sora', sans-serif; }
+/* Sora above (was Oxanium, Oct 31 2026), but the top bar / search / loader pieces that had no font of their own stay
+   Oxanium like every other page's */
+html body :is(#search-view-more, #search-input-clear, .parchrome-word-in) { font-family: 'Oxanium', sans-serif; }
+body { height: 100vh; background: #0a0a0b; color: #eff2f5; display: flex; flex-direction: column; overflow: hidden; }
+* { scrollbar-width: thin; scrollbar-color: #2f3136 #121318; -webkit-tap-highlight-color: transparent; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #121318; }
+::-webkit-scrollbar-thumb { background: #2f3136; border: 2px solid #121318; }
+::-webkit-scrollbar-thumb:hover { background: #3a3d43; }
+html, body { touch-action: pan-x pan-y; overscroll-behavior: contain; }
+.coc-main { display: flex; flex-direction: column; flex: 1 1 auto; overflow-y: auto; }
+.coc-content { flex: 1 0 auto; }
+/* The scroller starts at the top of the viewport and gives the bar's height
+   back as padding, so nothing but the page shows behind the bars. */
+.main { margin-top: 0; }
+.coc-main { padding-top: var(--topbar-height, 52px); }
+@media (max-width: 970px) {
+  body { overflow: auto; height: auto; }
+}
+
+/* ---- TOKENS + GROUND ---------------------------------------------------- */
+.gi-page {
+  --gi-text: #eceef1;
+  --gi-muted: #9aa0a8;
+  --gi-dim: #6f737b;
+  --gi-line: rgba(255, 255, 255, 0.08);
+  --gi-el: #98d8f0;
+  --gi-r4: #9d7fd6;
+  --gi-r5: #d6a04e;
+  --gi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Accent = a low-saturation red (Oct 22 2026; gold/cream before that). Use it
+     sparingly: most things are white or grey. */
+  --gi-acc: #a3464b;
+  --gi-acc-hover: #b05257;
+  --gi-acc-text: #d68a8d;
+  --gi-acc-ink: #fff;
+  --gi-acc-rgb: 163, 70, 75;
+  --gi-btn-acc: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -3px 0 rgba(0, 0, 0, 0.3), 0 2px 8px -2px rgba(0, 0, 0, 0.6);
+  /* The gem (Oct 23 2026): a four-point Primogem-style star in the accent red, eight facets lit
+     from the top left. 16x20, so draw it at a 4:5 box. Section-title bullet on the lobby
+     (genshin-lobby.css "TITLE GEM"); reuse it anywhere as a background or mask. */
+  --gi-gem: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath fill='%23f2c4c6' d='M8 10 5.2 7 8 0zM8 10 0 10 5.2 7z'/%3E%3Cpath fill='%23c96a70' d='M8 10 8 0 10.8 7zM8 10 5.2 13 0 10z'/%3E%3Cpath fill='%239a3f45' d='M8 10 10.8 7 16 10zM8 10 8 20 5.2 13z'/%3E%3Cpath fill='%235e2327' d='M8 10 16 10 10.8 13zM8 10 10.8 13 8 20z'/%3E%3C/svg%3E");
+}
+@media (max-width: 970px) {
+  /* 10px = the CoC layouts / army pages' phone sides (1coclayouts.css .coc-content) */
+  .gi-page { --coc-side: 10px; }
+}
+/* GROUND (Oct 29 2026, Adrian): the TH Layouts / Armies pages' ground (th-layouts.css "Background grain"
+   + .coc-content's red light), same as valorant-weapons.css "GROUND": film grain over a near-black fade, a
+   whisper of red at the top. Replaced the night sky (fixed glows + dot grids). Nothing is fixed, so phones
+   have no full-screen repaint on scroll (handoff 5.4e). The hero and the nation / city bands keep their own
+   pictures on top. body's #040404 = the canvas colour (no white flash while phone bars slide). */
+body.gi-page { background: #040404; }
+.gi-page .coc-main {
+  background-color: #040404;
+  background-image:
+    radial-gradient(1100px 460px at 22% 0%, rgba(194, 59, 59, 0.07), rgba(194, 59, 59, 0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-0.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
+    linear-gradient(rgb(16, 16, 16), rgb(4, 4, 4));
+  background-size: auto, 220px 220px, auto;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-attachment: local, scroll, scroll;
+}
+/* Rising stars (GI.stars): a canvas filling its host box, e.g. the Lobby's wish card. */
+.gi-stars { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.gi-page .main,
+.gi-page .coc-content { background: transparent; }
+.gi { font-family: 'Sora', sans-serif; color: var(--gi-text); padding-bottom: 72px; }
+.gi * { font-family: inherit; }
+.gi-frame { padding-inline: var(--coc-side); }
+.gi img { display: block; }
+.gi [hidden] { display: none !important; }
+.gi-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- SHARED PIECES ------------------------------------------------------ */
+/* Grey key = Minecraft's .mch-more / .mch-copy. */
+.gi-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 2px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  font: 600 13px/1 'Sora', sans-serif;
+  color: #e6e8ec;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+.gi-key:hover { background: var(--lb-raise-hover); color: #fff; }
+.gi-key:active { transform: translateY(1px); box-shadow: var(--lb-btn-down); }
+.gi-key svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.gi-key.is-done { background: var(--lb-well); box-shadow: var(--card-well); color: #fff; } /* Copied: pressed in */
+/* "View all" links (.gi-all: All banners, All codes, View all characters...). Desktop = their key;
+   phones = the site's quiet "All articles" link (11layout.css .art-all): grey text + arrow, underlined. */
+@media (max-width: 970px) {
+  .gi-page .gi-key.gi-all {
+    height: auto;
+    gap: 6px;
+    padding: 6px 2px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font: 500 12px/1 'Sora', sans-serif;
+    color: #8a8c93;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .gi-page .gi-key.gi-all:hover { color: #fff; }
+  .gi-page .gi-key.gi-all svg { width: 14px; height: 14px; transition: transform 0.2s var(--gi-ease); }
+  .gi-page .gi-key.gi-all:hover svg { color: #e86a6a; transform: translateX(3px); }
+}
+.gi-key--red { background: var(--gi-acc); box-shadow: var(--gi-btn-acc); color: var(--gi-acc-ink); }
+.gi-key--red:hover { background: var(--gi-acc-hover); color: var(--gi-acc-ink); }
+.gi-key:focus-visible,
+.gi-tab:focus-visible,
+.gi-card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Tab tray = Minecraft's banner tabs: one sunken well, the picked one raised. */
+.gi-tray {
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  border: 2px solid var(--lb-edge);
+  border-radius: calc(var(--lb-r) + 3px);
+  background: var(--lb-well);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.gi-tray::-webkit-scrollbar { display: none; }
+.gi-tab {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 2px solid transparent;
+  border-radius: var(--lb-r);
+  background: none;
+  font: 800 11px/1 'Sora', sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #8b9099;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.gi-tab:not(.active):hover { background: #1a1b21; color: #c9ccd2; }
+.gi-tab.active { border-color: var(--lb-edge); background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+.gi-tab img { width: 24px; height: 24px; border-radius: 4px; object-fit: cover; }
+.gi-tray--sm .gi-tab { min-height: 28px; padding: 0 9px; font-size: 10px; letter-spacing: 1px; }
+
+/* Section head: Cinzel caps, plain white (the <em> doesn't change colour). */
+.gi-sec { padding-top: 72px; }
+.gi-sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+.gi-title {
+  font-family: 'Orbitron Title', sans-serif !important;
+  font-size: var(--fs-title-orb) ;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  padding-right: 0.12em; /* the gradient clip cuts the italic's last letter without it */
+  text-transform: uppercase;
+  /* Minecraft's section-title fill (mc-home.css SECTION TITLES), Oct 22 2026:
+     size from the site's --fs-title (28-36px desktop, 18px phones), white to
+     steel left to right. text-fill-color, so the <em> shares the gradient. */
+  background: linear-gradient(90deg, #ffffff, #c0c9d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent; }
+.gi-title em { font-style: italic; font-family: inherit !important; }
+/* TITLE GEM (Oct 23 2026, every Genshin page Oct 24, Adrian): every section title leads with
+   the gem (--gi-gem) like a bullet. em-sized, so it follows --fs-title on phones. Section
+   heads only: titles inside a box (the Lobby's Endgame resets) and the page banner have none. */
+.gi-sec-head .gi-title::before {
+  content: '';
+  display: inline-block;
+  width: 0.62em;
+  height: 0.78em;
+  margin-right: 0.4em;
+  vertical-align: -0.06em;
+  background: var(--gi-gem) center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(var(--gi-acc-rgb), 0.45));
+}
+.gi-sec-head .mch-sec-sub { margin-top: 8px; }
+.gi-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.gi-arrow { width: 36px; padding: 0 0 2px; }
+.gi-arrow:disabled { color: rgba(255, 255, 255, 0.25); cursor: default; }
+.gi-arrow:disabled:hover { background: var(--lb-raise); }
+
+/* ARRIVAL (GI.glide, moved from genshin-birthdays.css Oct 24 2026): after a glide lands, the section's
+   title and subtitle rise in and a short red line sweeps under the head, then fades. */
+.gi-sec-head { position: relative; }
+.gi-sec-head::after { content: ''; position: absolute; left: 0; bottom: -12px; width: 64px; height: 2px; background: var(--gi-acc); opacity: 0; transform-origin: left; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .gi-arrive .gi-sec-head .gi-title { animation: gi-arrive-t 0.7s var(--gi-ease) both; }
+  .gi-arrive .gi-sec-head .mch-sec-sub { animation: gi-arrive-t 0.7s var(--gi-ease) 0.08s both; }
+  .gi-arrive .gi-sec-head::after { animation: gi-arrive-line 0.9s var(--gi-ease) both; }
+}
+@keyframes gi-arrive-t {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gi-arrive-line {
+  0% { opacity: 0; transform: scaleX(0); }
+  35% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+/* Box = the raised UI box. */
+.gi-box {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+.gi-card { transition: transform 0.25s var(--gi-ease), box-shadow 0.25s ease, background-color 0.25s ease; text-decoration: none; color: inherit; }
+a.gi-card:hover { border-color: rgba(var(--gi-acc-rgb), 0.55); background-color: var(--lb-box-hover); box-shadow: var(--lb-shadow-hover); }
+@media (prefers-reduced-motion: no-preference) {
+  a.gi-card:hover { transform: translateY(-3px); }
+}
+.gi-label { font: 700 10px/1 'Sora', sans-serif; letter-spacing: 1.4px; text-transform: uppercase; color: #8e939b; }
+/* Small spaced caps line over a section title, red diamond first. */
+.gi-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font: 600 11px/1 'Sora', sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9aa0a8;
+}
+.gi-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--gi-acc); transform: rotate(45deg); }
+.gi-primo { display: inline-flex; align-items: center; gap: 5px; font: 700 12px/1 'Sora', sans-serif; color: #fff; white-space: nowrap; }
+.gi-primo img { width: 18px; height: 18px; }
+.gi-empty { padding: 18px; font-size: 13px; color: var(--gi-muted); }
+.gi-empty a { color: #fff; }
+
+/* Character / item tile: the in-game rarity backing. */
+.gi-tile { position: relative; flex: none; width: 48px; height: 48px; border-radius: 6px; overflow: hidden; background: linear-gradient(160deg, #3d3f4a, #2a2b33); }
+.gi-tile img { width: 100%; height: 100%; object-fit: cover; }
+.gi-tile.r4 { background: linear-gradient(160deg, #8a6cc2, #5b4785); }
+.gi-tile.r5 { background: linear-gradient(160deg, #c99648, #8d5d2a); }
+/* 2 and 3 stars (material tiers on the Farm page): the game's green and blue, as muted as the two above. */
+.gi-tile.r2 { background: linear-gradient(160deg, #5a8a6c, #3a5c47); }
+.gi-tile.r3 { background: linear-gradient(160deg, #5a7fa8, #3a5574); }
+
+/* "Did you know" box (moved from genshin-endgame.css Oct 24 2026; Endgame + Farm): static tips,
+   hand-written in the HTML. One box, cells split by hairlines (the ul's background shows through
+   the 1px gaps). The title IS the takeaway, so it's the loud part; the line under it is the why. */
+.gi-tips ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; overflow: hidden; background: var(--gi-line); list-style: none; }
+.gi-tips li { padding: 20px 22px; background: var(--lb-box); }
+.gi-tips b { display: block; margin-bottom: 6px; font: 800 16px/1.3 'Sora', sans-serif; color: #fff; text-wrap: balance; }
+.gi-tips p { font-size: 13px; line-height: 1.5; color: var(--gi-muted); }
+@media (max-width: 970px) {
+  .gi-tips ul { grid-template-columns: minmax(0, 1fr); }
+  .gi-tips li { padding: 16px 18px; }
+  .gi-tips b { font-size: 15px; }
+}
+
+/* Questions (moved from genshin-codes.css .cd-faq Oct 26 2026; Codes + Reactions): one box per
+   question, <details name="…"> so one is open at a time. The open sign was a broken '\2013'. */
+.gi-faq { display: flex; flex-direction: column; gap: 8px; max-width: 860px; }
+.gi-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; list-style: none; cursor: pointer; font: 700 14px/1.3 'Sora', sans-serif; color: #fff; }
+.gi-faq summary::-webkit-details-marker { display: none; }
+.gi-faq summary::after { content: '+'; flex: none; font: 600 18px/1 'Sora', sans-serif; color: var(--gi-dim); }
+.gi-faq details[open] summary::after { content: '\2212'; }
+.gi-faq summary:hover { background: var(--lb-box-hover); }
+.gi-faq summary:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.gi-faq p { padding: 0 18px 16px; font-size: 13px; line-height: 1.6; color: var(--gi-muted); }
+
+/* Slider (moved from genshin-lobby.css Oct 26 2026; Lobby pity + Reactions): a sunken track that fills
+   red up to the thumb (--p, set by the page's script), the thumb a raised key. */
+.gi-range { -webkit-appearance: none; appearance: none; width: 100%; height: 12px; margin: 4px 0; border: 2px solid var(--lb-edge); border-radius: 99px; background: linear-gradient(90deg, var(--gi-acc) var(--p, 0%), var(--lb-well) var(--p, 0%)); cursor: pointer; }
+.gi-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-raise); box-shadow: var(--lb-btn); }
+.gi-range::-moz-range-thumb { width: 22px; height: 22px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-raise); box-shadow: var(--lb-btn); }
+.gi-range:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+/* A number over its label, hairline under (Lobby pity stats, Reactions' Prism). */
+.gi-stat { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--gi-line); }
+.gi-stat b { font: 800 24px/1 'Sora', sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
+.gi-stat b.is-red { color: var(--gi-acc-text); }
+.gi-stat small { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; font-size: 11px; color: var(--gi-muted); }
+
+/* Pieces the wish card (.gw, genshin-wish.css) uses: the 5 stars and the countdown boxes. */
+.gi-rarity { font-size: 13px; letter-spacing: 2px; color: #f2c45a; }
+.gi-clock-units { display: flex; gap: 4px; }
+.gi-clock-units span { display: flex; align-items: baseline; gap: 2px; padding: 6px 7px 5px; border: 2px solid var(--lb-edge); border-radius: 5px; background: var(--lb-well); }
+.gi-clock-units b { font: 700 15px/1 'Sora', sans-serif; color: #fff; font-variant-numeric: tabular-nums; }
+.gi-clock-units small { font: 600 9px/1 'Sora', sans-serif; text-transform: uppercase; color: var(--gi-dim); }
+
+/* ---- PLAYER LOOKUP BOX (Lobby + /genshin-impact/player; moved here Oct 23 2026) ----
+   UID field + red Search key on the moonlit shore. Behaviour: GI.lookup (genshin-core.js). */
+.gi-look {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  align-items: center;
+  gap: 32px 48px;
+  padding: 32px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.gi-look::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(14, 15, 19, 0.96) 22%, rgba(14, 15, 19, 0.55) 55%, rgba(14, 15, 19, 0.88) 100%), url('/parchrome.com/images/genshin/art/moonlit-shore.webp') center 58% / cover;
+}
+.gi-look-form { display: flex; gap: 8px; }
+.gi-uid {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 48px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.gi-uid:focus-within { border-color: #3a3d46; }
+.gi-uid input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 700 16px/1 'Sora', sans-serif;
+  letter-spacing: 1.5px;
+  color: #fff;
+}
+.gi-uid input::placeholder { color: #565a63; letter-spacing: 0.5px; font-weight: 600; }
+.gi-uid-server { flex: none; margin-right: 10px; padding: 5px 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.07); font: 700 10px/1 'Sora', sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #c9ccd2; }
+.gi-uid-server:empty { display: none; }
+.gi-look-form .gi-key { height: 48px; padding: 0 22px 2px; font-size: 14px; }
+.gi-look-status { min-height: 18px; margin-top: 10px; font-size: 12px; color: var(--gi-muted); }
+.gi-look-status.is-warn { color: #e6b26a; }
+
+@media (max-width: 970px) {
+  .gi-look { grid-template-columns: minmax(0, 1fr); padding: 20px; gap: 20px; }
+  .gi-look::before { background: linear-gradient(180deg, rgba(14, 15, 19, 0.96) 0%, rgba(14, 15, 19, 0.82) 45%, rgba(14, 15, 19, 0.7) 70%, rgba(14, 15, 19, 0.92) 100%), url('/parchrome.com/images/genshin/art/moonlit-shore.webp') 42% 60% / cover; }
+  /* Phones: the Search key shrinks to its icon so the UID field keeps the room. */
+  .gi-look-form .gi-key { width: 48px; padding: 0 0 2px; gap: 0; }
+  .gi-look-form .gi-key-t { display: none; }
+  .gi-look-form .gi-key svg { width: 18px; height: 18px; }
+}
+
+/* ---- CODE ROWS (Lobby: 3, /genshin-impact/codes: all; built by GI.codeRow) ---- */
+.gi-codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gi-code { display: flex; align-items: center; gap: 14px; padding: 12px 12px 12px 16px; }
+.gi-code-text { flex: 1; min-width: 0; }
+.gi-code-name { font: 800 15px/1 'Sora', sans-serif; letter-spacing: 1px; color: #fff; overflow-wrap: anywhere; }
+.gi-code-rw { margin-top: 6px; font-size: 11.5px; color: var(--gi-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gi-code-when { margin-top: 5px; font-size: 11px; color: var(--gi-dim); font-variant-numeric: tabular-nums; }
+.gi-code .gi-primo { flex: none; }
+.gi-code-acts { display: flex; gap: 6px; flex: none; }
+@media (max-width: 970px) {
+  .gi-codes { grid-template-columns: minmax(0, 1fr); }
+  .gi-code { flex-wrap: wrap; row-gap: 10px; }
+  .gi-code-text { flex-basis: 100%; }
+  .gi-code-acts { flex: 1; justify-content: flex-end; }
+}
+
+/* ---- SMALL SHARED BITS ------------------------------------------------- */
+.gi-ends { font: 700 12px/1 'Sora', sans-serif; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gi-ends.is-ending, .gi-today-v.is-ending { color: #ffa395; } /* ends within a day */
+.gi-ends.is-ending { margin: -4px 0; padding: 4px 7px; border-radius: 4px; background: rgba(var(--gi-acc-rgb), 0.3); }
+.gi-credit { margin-top: 56px; font-size: 11px; line-height: 1.6; color: #565a63; }
+
+/* ---- PHONES ------------------------------------------------------------- */
+@media (max-width: 970px) {
+  .gi-sec { padding-top: 48px; }
+  .gi-sec-head { margin-bottom: 18px; }
+  .gi-arrow { display: none; }
+
+  .gi-rarity { font-size: 11px; }
+  .gi-clock-units span { padding: 5px 6px 4px; }
+  .gi-clock-units b { font-size: 13px; }
+}
+
+/* ---- PAGE HEADER (.gi-tb) -- every page but the Lobby (Banners, Reruns...) -----
+   /coc/'s .tb banner (th-layouts.css) in Genshin type: a raised box, one fixed
+   picture on the right fading into it, an icon, title, one sentence, fact chips.
+   Then .gi-bar (tabs/filters row) and .gi-more (link boxes) under the content. */
+.gi-tb {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 196px;
+  /* 48px = 11layout's gap under the bars (every page but the Lobby, whose hero
+     runs under them), + 20px of air = Minecraft's tool banner (Adrian, Oct 29 2026: was 92px; phones keep theirs). */
+  margin-top: 68px;
+  padding: 34px 44px;
+  overflow: hidden;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background-color: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+/* The picture fills the right two-thirds and fades out to the left, so the
+   words always sit on the plain box colour. Faces sit ~30% down the art. */
+.gi-tb-art {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: 0;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.3) 34%, #000 78%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.3) 34%, #000 78%);
+  animation: gi-tb-settle 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes gi-tb-settle {
+  from { transform: scale(1.06); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gi-tb-art { animation: none; }
+}
+/* Our red from the bottom-left, and a soft floor under the chips. */
+.gi-tb::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 120% at 0% 100%, rgba(var(--gi-acc-rgb), 0.16), rgba(var(--gi-acc-rgb), 0) 70%),
+    linear-gradient(0deg, rgba(10, 10, 12, 0.55) 0%, rgba(10, 10, 12, 0) 45%);
+}
+/* One grid for desktop and phones (.gi-tb-copy is display:contents, so its
+   children join it): the icon beside the title + sentence, the facts line under
+   both, so it gets the icon's width too. Phones move the icon to the title's row. */
+.gi-tb-body { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 22px; min-width: 0; max-width: min(640px, 58%); }
+.gi-tb-copy { display: contents; }
+/* FRAME (Oct 29 2026): the help panel + weapon panel hero only. One faint hairline inset from the box's edge,
+   and a short tick of our red in each corner. Markup = genshin-core.js TBF. */
+.gi-tbf { position: absolute; z-index: 2; inset: 10px; border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 4px; pointer-events: none; }
+.gi-tbf-c { position: absolute; width: 16px; height: 16px; border: 0 solid rgba(var(--gi-acc-rgb), 0.6); }
+.gi-tbf-c--tl { top: -1px; left: -1px; border-width: 1px 0 0 1px; border-top-left-radius: 4px; }
+.gi-tbf-c--tr { top: -1px; right: -1px; border-width: 1px 1px 0 0; border-top-right-radius: 4px; }
+.gi-tbf-c--bl { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; border-bottom-left-radius: 4px; }
+.gi-tbf-c--br { right: -1px; bottom: -1px; border-width: 0 1px 1px 0; border-bottom-right-radius: 4px; }
+/* MEDALLION (Oct 29 2026, Adrian picked it from ten options): the page icon on a round raised key with a thin red
+   ring, like the Paimon Menu's buttons. All on the <img> itself (padding = the disc around the picture), so no page
+   carries extra markup. */
+.gi-tb-icon {
+  grid-row: 1 / 3;
+  box-sizing: border-box;
+  width: 104px;
+  height: 104px;
+  padding: 20px;
+  object-fit: contain;
+  border: 2px solid var(--lb-edge);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #34363f, #1d1e24 70%);
+  box-shadow: var(--lb-btn), 0 0 0 5px rgba(214, 100, 106, 0.55);
+  margin: 5px; /* room for the ring */
+}
+.gi-tb .gi-title { grid-column: 2; font-size: var(--fs-banner-orb); line-height: 1.04; filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.55)); }
+.gi-tb-desc { grid-column: 2; margin-top: 10px; max-width: 54ch; font-size: 14.5px; line-height: 1.5; color: #b9bdc4; text-wrap: pretty; }
+/* Facts (Oct 23 2026): no chip boxes -- one flat line of numbers under a gold
+   hairline (the frame's colour), gold diamonds between, wrapping instead of
+   running off the edge. Same look on phones; only the spacing shrinks there. */
+.gi-tb-facts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 0;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(211, 188, 142, 0.14);
+  list-style: none;
+}
+.gi-tb-facts:empty { display: none; }
+.gi-tb-facts li { font: 600 12.5px/1 'Sora', sans-serif; letter-spacing: 0.2px; white-space: nowrap; color: var(--gi-muted); }
+.gi-tb-facts b { margin-right: 3px; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
+.gi-tb-facts li:not(:last-child)::after {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 14px 2px;
+  transform: rotate(45deg);
+  background: rgba(211, 188, 142, 0.45);
+}
+/* Tabs / filters row under the header: left group, right group. */
+.gi-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 28px 0 24px; }
+/* Link boxes under the content (e.g. "Your pity", "Rerun tracker -- Soon"). */
+.gi-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
+.gi-more > * { display: flex; align-items: center; gap: 16px; padding: 18px 20px; }
+.gi-more b { display: flex; align-items: center; gap: 10px; font: 800 15px/1.2 'Sora', sans-serif; color: #fff; }
+.gi-more p { margin-top: 5px; font-size: 12.5px; line-height: 1.5; color: var(--gi-muted); }
+.gi-more > * > div { flex: 1; min-width: 0; }
+.gi-more svg { flex: none; width: 18px; height: 18px; fill: none; stroke: #c9ccd2; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.gi-grip { display: none; }
+@media (max-width: 970px) {
+  /* Bottom sheets' grab handle (Weapons, Artifacts, Enemies; GI.sheetDrag): the More sheet's. A wider invisible hit area. */
+  .gi-grip { display: block; flex: none; position: relative; width: 36px; height: 4px; margin: 8px auto 0; border-radius: 4px; background: #3a3a3e; touch-action: none; cursor: grab; }
+  .gi-grip::before { content: ''; position: absolute; inset: -14px -40px; }
+}
+.gi-more-ico { flex: none; width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5)); }
+.gi-note { margin-top: 18px; font-size: 11.5px; line-height: 1.6; color: var(--gi-dim); }
+@media (min-width: 971px) and (max-width: 1350px) {
+  .gi-tb-body { gap: 0 18px; max-width: 74%; }
+  .gi-tb-icon { width: 88px; height: 88px; padding: 17px; }
+  .gi-tb-art { width: 50%; }
+}
+@media (max-width: 970px) {
+  /* 52px = 20px under the secondary bar, the CoC layouts / army .tb gap */
+  .gi-tb { min-height: 0; margin-top: 52px; padding: 22px 20px 18px; }
+  .gi-tbf { inset: 6px; }
+  .gi-tbf-c { width: 12px; height: 12px; }
+  .gi-tb-art {
+    width: 100%;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.5) 50%, #000 100%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.5) 50%, #000 100%);
+  }
+  .gi-tb::before {
+    background:
+      radial-gradient(70% 120% at 0% 100%, rgba(var(--gi-acc-rgb), 0.16), rgba(var(--gi-acc-rgb), 0) 70%),
+      linear-gradient(90deg, rgba(18, 19, 22, 0.9) 0%, rgba(18, 19, 22, 0.65) 70%, rgba(18, 19, 22, 0.45) 100%);
+  }
+  /* PHONE LAYOUT (Oct 23 2026, Adrian: "messy and cramped"): a side icon column
+     squeezed the title onto two lines and the sentence onto four. Now a small icon
+     shares the title's row and everything below runs the banner's full width. */
+  .gi-tb-body { gap: 0 10px; max-width: none; }
+  .gi-tb-icon { grid-row: auto; width: 46px; height: 46px; padding: 8px; margin: 3px; box-shadow: var(--lb-btn), 0 0 0 3px rgba(214, 100, 106, 0.55); }
+  .gi-tb .gi-title { font-size: 21px; line-height: 1.15; white-space: nowrap; }
+  /* Oct 24 2026 (Adrian: a shorter banner): two lines of sentence at most, no facts line. */
+  .gi-tb-desc {
+    grid-column: 1 / -1;
+    display: -webkit-box;
+    margin-top: 10px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #c4c7cd;
+  }
+  .gi-tb-facts { display: none; }
+  .gi-bar { flex-direction: column; align-items: stretch; gap: 10px; margin: 20px 0 16px; }
+  .gi-more { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 28px; }
+}
+
+/* ---- HELP PANEL "Traveler's notes" (Oct 24 2026; genshin-core.js help()) ---------------------
+   CoC's "i" button and panel shell (coc-help.css), dressed as a Genshin panel: the wish card's night
+   ground (a red glow from the top left, star dust), the header's gold frame, a Cinzel title, rows led
+   by the nav's in-game icons in sunken wells, live lines in white, the red key at the foot. The panel
+   sits on <body>, outside .gi, so it sets its own fonts. The content scrolls inside .gh-body, so the
+   frame stays put; max-height is set by the script (room under the button). */
+.stb-info-dropdown.gh {
+  display: flex;
+  width: 372px;
+  padding: 0;
+  border: 2px solid var(--lb-edge);
+  border-radius: 10px;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgba(163, 70, 75, 0.2), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, rgba(160, 170, 190, 0.06), transparent 60%),
+    radial-gradient(circle, rgba(226, 232, 240, 0.09) 1px, transparent 1.2px) 0 0 / 34px 34px,
+    linear-gradient(180deg, #16161a, #0e0e11);
+  box-shadow: var(--lb-shadow), 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+}
+.gh, .gh * { font-family: 'Sora', sans-serif; }
+.gh img { display: block; }
+.gh .gi-tbf { inset: 7px; }
+.gh-body { position: relative; z-index: 1; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.gh-body::-webkit-scrollbar { display: none; }
+.gh-head { padding: 26px 26px 18px; text-align: center; }
+.gh-kick { display: flex; align-items: center; justify-content: center; gap: 9px; font: 600 10px/1 'Sora', sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: #9aa0a8; }
+.gh-kick::before, .gh-kick::after { content: ''; width: 5px; height: 5px; background: var(--gi-acc, #a3464b); transform: rotate(45deg); }
+.gh-title {
+  margin-top: 10px;
+  font-family: 'Orbitron Title', sans-serif !important;
+  font-size: calc(24px + 2px) ;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #fff, #c0c9d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent; }
+.gh-sub { margin-top: 8px; font-size: 12px; line-height: 1.5; color: #9aa0a8; }
+.gh-srv { display: inline-flex; margin-top: 14px; }
+.gh-list { margin: 0 14px; padding: 0; list-style: none; border-top: 1px solid rgba(211, 188, 142, 0.16); }
+.gh-row { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px 6px; }
+.gh-row + .gh-row { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.gh-ico { display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-well); box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.05); }
+.gh-ico img { width: 28px; height: 28px; object-fit: contain; }
+.gh-row h4 { margin: 2px 0 4px; font: 700 13.5px/1.3 'Sora', sans-serif; color: #fff; }
+.gh-row p { margin: 0; font-size: 12px; line-height: 1.55; color: #a7abb2; }
+.gh-row p b { font-weight: 700; color: #eceef1; }
+.gh-live { margin-top: 6px !important; color: #d3c3a0 !important; font-variant-numeric: tabular-nums; }
+.gh-live:empty { display: none; }
+.gh-live b { color: #fff !important; }
+.gh-foot { display: grid; gap: 10px; padding: 16px 20px 22px; border-top: 1px solid rgba(211, 188, 142, 0.16); margin: 0 14px; }
+.gh-foot .gi-key { height: 40px; }
+.gh-foot .gi-key img { width: 18px; height: 18px; }
+.gh-src { font-size: 10.5px; line-height: 1.5; text-align: center; color: #6f737b; }
+@media (max-width: 970px) {
+  .stb-info-dropdown.gh { width: 360px; }
+  .gh-head { padding: 22px 20px 16px; }
+}
+
+/* LOBBY WINDMILL (Oct 27 2026, Adrian: the house was "ugly"): the Lobby group icon in game-nav.json is a
+   drawn Mondstadt windmill; its sails (.gi-mill) turn while the bar link is hovered. */
+.gi-mill { transform-box: view-box; transform-origin: 12px 9.5px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .stb-hub-link:hover .gi-mill { animation: gi-mill 2.4s linear infinite; }
+}
+@keyframes gi-mill { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   KLEE PIECES (Oct 27 2026, Adrian: "kleefify the whole page"; moved here from
+   genshin-lobby.css when the Banners page was kleefied, so both share them). Klee is
+   the tour guide: her dialogue lines under the section titles (.gi-klee), her clover
+   as the section-title mark (main.gi--klee), the foot key and Ask Klee (.gi-qa). Her
+   map (.gm) stays in genshin-lobby.css. Her red (the hat) is only on
+   her own pieces; keys and tabs keep the site's red.
+   ============================================================ */
+.gi {
+  --klee: #c4362f;
+  --klee-text: #ff8d82;
+  /* Klee's hat clover: four heart leaves lit from the top left, a cream heart at the centre. */
+  --klee-clover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg id='l'%3E%3Cpath fill='%23e2564c' d='M12 11C9 9 7.2 6.6 7.8 4.6 8.4 2.7 10.9 2.5 12 4.3 13.1 2.5 15.6 2.7 16.2 4.6 16.8 6.6 15 9 12 11Z'/%3E%3C/g%3E%3Cpath fill='%23b0302a' d='M12 11C9 9 7.2 6.6 7.8 4.6 8.4 2.7 10.9 2.5 12 4.3 13.1 2.5 15.6 2.7 16.2 4.6 16.8 6.6 15 9 12 11Z' transform='rotate(90 12 11.5)'/%3E%3Cpath fill='%238e231e' d='M12 11C9 9 7.2 6.6 7.8 4.6 8.4 2.7 10.9 2.5 12 4.3 13.1 2.5 15.6 2.7 16.2 4.6 16.8 6.6 15 9 12 11Z' transform='rotate(180 12 11.5)'/%3E%3Cpath fill='%23cf453c' d='M12 11C9 9 7.2 6.6 7.8 4.6 8.4 2.7 10.9 2.5 12 4.3 13.1 2.5 15.6 2.7 16.2 4.6 16.8 6.6 15 9 12 11Z' transform='rotate(270 12 11.5)'/%3E%3Ccircle cx='12' cy='11.5' r='1.6' fill='%23f6dccd'/%3E%3C/svg%3E");
+}
+/* Klee pages' section-title mark = the clover (main.gi--klee: Lobby + Banners; every other Genshin page keeps the gem). */
+.gi--klee .gi-sec-head .gi-title::before {
+  width: 0.78em;
+  height: 0.78em;
+  margin-right: 0.36em;
+  vertical-align: -0.08em;
+  background-image: var(--klee-clover);
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
+}
+
+/* ---- KLEE SAYS: one line under a section title, her face + a dialogue bubble ---- */
+.gi-klee { display: flex; align-items: center; gap: 12px; max-width: 680px; margin: -8px 0 26px; }
+/* Right under a page header (no section title above it): the bar's gap, not the pull-up. */
+.gi-tb + .gi-klee { margin-top: 28px; }
+.gi-klee-face {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--klee);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #4a2a27, #1c1213 75%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.gi-klee p {
+  position: relative;
+  padding: 9px 14px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  background: rgba(16, 13, 14, 0.82);
+  font-family: 'Sora', sans-serif; /* = every guide bubble (coc-villager.css .cv-say): change together */
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #d4d6da;
+}
+.gi-klee p::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border: solid rgba(255, 255, 255, 0.09);
+  border-width: 0 0 1px 1px;
+  background: rgb(16, 13, 14);
+  transform: rotate(45deg);
+  clip-path: polygon(0 0, 0 100%, 100% 100%); /* only the half outside the bubble */
+}
+/* p > b: one step past a page's own `.xx b` colour (the Glossary's made Klee's name white). */
+.gi-klee p > b { margin-right: 8px; font: 800 12px/1 'Sora', sans-serif; letter-spacing: 0.05em; color: var(--klee-text); }
+/* Klee's name over a dialogue box (the hero's Did you know box, the Banners page's Klee card). */
+.gi-say-who {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+  font: 800 13px/1.2 'Orbitron', sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--gi-acc-text);
+}
+.gi-say-who small { font: 600 10px/1 'Sora', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gi-dim); }
+
+/* ---- SECTION FOOT KEY (Oct 27 2026, Adrian: the "All banners" key in the title row looked
+   misplaced): the section's "see everything" key sits under its content instead, centred;
+   full width on phones. ---- */
+.gi-foot { display: flex; justify-content: center; margin-top: 22px; }
+.gi-foot-key { height: 44px; padding: 0 24px 2px; font-size: 14px; }
+.gi-foot-key svg { width: 15px; height: 15px; transition: transform 0.2s var(--gi-ease); }
+.gi-foot-key:hover svg { transform: translateX(3px); }
+
+/* ---- ASK KLEE: questions + the shared feedback box (like /coc/'s .qa) ---- */
+.gi-qa { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 56px; align-items: start; overflow: clip; interpolate-size: allow-keywords; }
+.gi-qa-side [data-feedback] { margin-top: 4px; }
+@media (min-width: 1201px) {
+  .gi-qa-side { position: sticky; top: 96px; }
+}
+.gi-qa-list { display: grid; gap: 8px; }
+.gi-qa-item { border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.gi-qa-item[open] { background: var(--lb-box2, var(--lb-box)); }
+.gi-qa-item::details-content { block-size: 0; overflow: hidden; transition: block-size 0.3s var(--gi-ease), content-visibility 0.3s allow-discrete; }
+.gi-qa-item[open]::details-content { block-size: auto; }
+.gi-qa-item summary { display: grid; grid-template-columns: 40px minmax(0, 1fr) 24px; align-items: center; gap: 14px; padding: 10px 12px; list-style: none; cursor: pointer; }
+.gi-qa-item summary::-webkit-details-marker { display: none; }
+.gi-qa-item summary:hover { background: rgba(255, 255, 255, 0.03); }
+.gi-qa-item summary:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.gi-qa-ico { display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--lb-edge); border-radius: 50%; background: var(--lb-well); }
+.gi-qa-ico img { width: 26px; height: 26px; }
+.gi-qa-q { font: 700 14px/1.4 'Sora', sans-serif; color: #fff; }
+.gi-qa-tog { position: relative; width: 14px; height: 14px; justify-self: center; transition: transform 0.25s var(--gi-ease); }
+.gi-qa-tog::before, .gi-qa-tog::after { content: ''; position: absolute; top: 6px; left: 0; width: 14px; height: 2px; border-radius: 1px; background: #c9ccd2; }
+.gi-qa-tog::after { transform: rotate(90deg); }
+.gi-qa-item[open] .gi-qa-tog { transform: rotate(45deg); }
+.gi-qa-a { padding: 0 18px 16px 66px; }
+.gi-qa-a p { font-size: 13.5px; line-height: 1.65; color: #c3c6cc; }
+.gi-qa-a b { color: #fff; }
+.gi-qa-a a { color: var(--gi-acc-text); }
+/* SHORT ASK KLEE (.gi-qa--short, Oct 27 2026, Adrian: "3-4 only" + "align it"): four questions are
+   shorter than the Lobby's left column, so the title + Klee's line run full width, then the feedback box
+   left and the questions right (Adrian: always that way round, like the Lobby). They're about the same
+   height; closed questions spread to fill it. Banners, Rerun tracker, All events, Codes, Abyss. Phones keep
+   the stack below. */
+@media (min-width: 971px) {
+  .gi-qa--short { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; }
+  .gi-qa--short .gi-qa-side { display: contents; }
+  .gi-qa--short .gi-sec-head, .gi-qa--short .gi-klee { grid-column: 1 / -1; }
+  .gi-qa--short .gi-qa-list { grid-column: 2; grid-row: 3; align-self: stretch; align-content: space-between; }
+  .gi-qa--short [data-feedback] { grid-column: 1; grid-row: 3; margin-top: 0; }
+}
+@media (max-width: 970px) {
+  .gi-klee { gap: 10px; margin: -10px 0 20px; }
+  .gi-tb + .gi-klee { margin-top: 20px; }
+  .gi-klee-face { width: 38px; height: 38px; }
+  .gi-klee p { padding: 8px 12px 9px; font-size: 11px; }
+  .gi-klee p > b { font-size: 9px; }
+  .gi-qa { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .gi-qa-side { display: contents; }
+  .gi-qa-list { order: 2; }
+  .gi-qa-side [data-feedback] { order: 3; margin-top: 24px; }
+  .gi-qa-a { padding: 0 14px 14px; }
+  .gi-foot { margin-top: 16px; }
+  .gi-foot-key { width: 100%; justify-content: center; }
+}
+
+/* ---- LIGHT WISH CARDS (.gwl-card; moved here from genshin-lobby.css Nov 3 2026 so the Banners page can
+   draw the between-versions cards too). The Lobby's Current wishes row, and GI.betweenWishes(). ---- */
+.gi-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 12px; margin: -4px -2px 0; }
+.gi-row::-webkit-scrollbar { display: none; }
+.gwl-card { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; color: inherit; text-decoration: none; transition: transform 0.25s var(--gi-ease), box-shadow 0.25s ease; }
+/* Element dress (Oct 27 2026, Adrian: the grey cards were plain): the featured 5-star's element, like the
+   Player lookup's build card (.gp-build). Toned down Oct 29 2026 (Adrian: "still want the dark grey"): the
+   element lives in the art (glow behind the character, star dust, sparkles, a thin line under it); the body
+   is our box grey with only a breath of the colour at its top, and the edge is the site's dark edge.
+   The weapon wish has no element: it wears the 5-star gold. */
+.gwl-card {
+  --gwl-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0C10.9 6.6 13.4 9.1 20 10 13.4 10.9 10.9 13.4 10 20 9.1 13.4 6.6 10.9 0 10 6.6 9.1 9.1 6.6 10 0Z'/%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
+  border-color: var(--lb-edge);
+  background:
+    radial-gradient(90% 45% at 50% 18%, color-mix(in srgb, var(--gi-el) 16%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--gi-el) 9%, var(--lb-box)) 0%, var(--lb-box) 50%);
+}
+.gwl-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(color-mix(in srgb, var(--gi-el) 55%, #fff) 0.8px, transparent 1.4px),
+    radial-gradient(color-mix(in srgb, var(--gi-el) 80%, #fff) 0.6px, transparent 1.1px);
+  background-size: 97px 89px, 53px 61px;
+  background-position: 11px 7px, 38px 29px;
+  opacity: 0.35;
+  -webkit-mask-image: linear-gradient(180deg, #000 25%, transparent 55%);
+  mask-image: linear-gradient(180deg, #000 25%, transparent 55%);
+}
+.gwl-art {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid color-mix(in srgb, var(--gi-el) 40%, transparent);
+  background: radial-gradient(60% 80% at 50% 62%, color-mix(in srgb, var(--gi-el) 32%, transparent), transparent 72%);
+}
+/* Three sparkles over the art, top left and right. */
+.gwl-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--gi-el) 60%, #fff);
+  -webkit-mask: var(--gwl-spark) 14px 14px / 18px no-repeat, var(--gwl-spark) 38px 38px / 9px no-repeat, var(--gwl-spark) right 18px top 24px / 13px no-repeat;
+  mask: var(--gwl-spark) 14px 14px / 18px no-repeat, var(--gwl-spark) 38px 38px / 9px no-repeat, var(--gwl-spark) right 18px top 24px / 13px no-repeat;
+  opacity: 0.7;
+}
+.gwl-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 0.6s var(--gi-ease); }
+.gwl-card--wep .gwl-art { gap: 10%; }
+.gwl-card--wep .gwl-art img { position: relative; inset: auto; width: auto; height: 118%; margin-top: -2%; object-fit: contain; transform: rotate(-16deg); }
+.gwl-card--wep .gwl-art img + img { transform: rotate(16deg); }
+.gwl-body { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
+.gwl-tag { color: var(--gi-dim); }
+.gwl-name { overflow: hidden; font: 900 calc(26px + 2px)/1.1 'Orbitron Title', sans-serif; text-transform: uppercase; color: #fff; white-space: nowrap; text-overflow: ellipsis; }
+.gwl-card--wep .gwl-name { font-size: 17px; line-height: 1.3; white-space: normal; }
+.gwl-name small { font-size: 0.8em; color: var(--gi-dim); }
+.gwl-meta { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gi-muted); }
+.gwl-meta img { width: 18px; height: 18px; }
+.gwl-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--gi-line); }
+.gwl-four { display: flex; gap: 5px; }
+.gwl-four .gi-tile { width: 34px; height: 34px; }
+.gwl-end { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.gwl-end b { font: 700 15px/1 'Sora', sans-serif; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gwl-end b.is-ending { color: var(--gi-acc-text); }
+@media (hover: hover) {
+  .gwl-card:hover { transform: translateY(-3px); box-shadow: var(--lb-shadow-hover), 0 10px 30px -12px color-mix(in srgb, var(--gi-el) 35%, transparent); }
+  .gwl-card:hover .gwl-art img { transform: scale(1.04); }
+  .gwl-card--wep:hover .gwl-art img { transform: rotate(-16deg) scale(1.04); }
+  .gwl-card--wep:hover .gwl-art img + img { transform: rotate(16deg) scale(1.04); }
+}
+.gwl-card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Between versions (Nov 3 2026, GI.betweenWishes): two cards, so half the row each; a lower art band.
+   The next wishes' art = the countdown on the first 5-star's element glow. */
+.gwl-card--next, .gwl-card--std { flex-basis: calc((100% - 16px) / 2); }
+.gwl-card--next .gwl-art, .gwl-card--std .gwl-art { aspect-ratio: 21 / 9; }
+.gwl-clock { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.gwl-clock b { font: 700 46px/1 'Sora', sans-serif; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; text-shadow: 0 2px 18px color-mix(in srgb, var(--gi-el) 60%, transparent); }
+.gwl-with { font-size: 13px; color: var(--gi-muted); }
+/* The 8 Standard 5-stars shrink to fit one line. */
+.gwl-card--std .gwl-four { flex: 1; min-width: 0; }
+.gwl-card--std .gwl-four .gi-tile { flex: 1 1 0; width: auto; max-width: 40px; height: auto; aspect-ratio: 1; }
+@media (max-width: 1280px) and (min-width: 971px) {
+  .gwl-card { flex-basis: calc((100% - 16px) / 2); }
+}
+@media (max-width: 970px) {
+  .gwl-card { flex-basis: 84%; }
+  .gwl-name { font-size: calc(22px + 2px); }
+  .gwl-card--next .gwl-art, .gwl-card--std .gwl-art { aspect-ratio: 16 / 9; }
+  .gwl-clock b { font-size: 36px; }
+}
+
+/* ---- SKELETON (Nov 14 2026, genshin-skeleton.js) ----------------------------------------------
+   Every Genshin page but the Lobby loads as a skeleton instead of the 3x3 loader: <body class="gk"> shows the bars
+   at once, hides the content and the footer, and genshin-skeleton.js draws the content's skeleton in .gk-layer
+   (bars for text, blocks for pictures and keys, faint panels for boxes) until the page has settled. Failsafe: if the
+   script never runs, the content still shows after 9s. */
+body.gk { visibility: visible; }
+body.gk main.gi { position: relative; pointer-events: none; } /* relative: .gk-layer scrolls with the page */
+body.gk main.gi > :not(.gk-layer),
+body.gk .pf-footer { opacity: 0; animation: gk-failsafe 0.3s ease 9s forwards; }
+@keyframes gk-failsafe { to { opacity: 1; } }
+body.gk-in main.gi > :not(.gk-layer),
+body.gk-in .pf-footer { animation: gk-in 0.35s ease both; }
+@keyframes gk-in { from { opacity: 0; } }
+.gk-layer { position: absolute; z-index: 3; width: 0; height: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.gk-layer.is-out { opacity: 0; }
+.gk-layer i { position: absolute; display: block; }
+.gk-s { background: rgba(255, 255, 255, 0.022); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.045); }
+/* The shine: one band as wide as the page sweeping left to right across every bone at once (each bone's
+   gradient is the page's, shifted by its own left edge, --l), then a short rest. */
+.gk-b {
+  background: rgba(255, 255, 255, 0.06) linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.07) 50%, transparent 62%) no-repeat;
+  background-size: var(--gk-w, 100vw) 100%;
+  animation: gk-shine 2.2s ease-in-out var(--gk-d, 0s) infinite;
+}
+@keyframes gk-shine {
+  0% { background-position: calc(0px - var(--gk-w, 100vw) - var(--l, 0px)) 0; }
+  75%, 100% { background-position: calc(var(--gk-w, 100vw) - var(--l, 0px)) 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gk-b { animation: none; background-image: none; }
+  body.gk-in main.gi > :not(.gk-layer), body.gk-in .pf-footer { animation: none; }
+}

@@ -1,0 +1,1529 @@
+/* Articles section (/articles/…): page shell + the hub header + the article
+   reading layout. Cards and feed rows live in article-cards.css (shared with
+   /coc/'s strip). Chrome (sidebar, bars, bottom nav) is 11layout's, switched
+   on by <body data-game-nav="articles"> + game-nav.json "articles". */
+
+/* ---- Shell (same as the game sections' pages) ---- */
+:root {
+  --bg-main: #202225;
+  --bg-tertiary: #0f0f10;
+  --bg-sidebar: #0f0f10;
+  --bg-hover: #202122;
+  --bg-box: #161616;
+  --bg-box-active: #303135;
+  --accent: #c22d2d;
+  --text-main: #eff2f5;
+  --text-secondary: #c8cbcd;
+  --text-muted: #949ba4;
+}
+html { visibility: hidden; }
+html.loaded { visibility: visible; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Oxanium', sans-serif; }
+* { scrollbar-width: thin; scrollbar-color: #2f3136 #121318; }
+body { height: 100vh; background: var(--bg-main); color: var(--text-main); display: flex; flex-direction: column; overflow: hidden; }
+.main { margin-top: 0; }
+.coc-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-top: var(--topbar-height, 52px);
+  /* Darker base + faint grey glow from the top. It stays put while the article
+     scrolls: .coc-main is the scroller, and a scroller's own background doesn't move. */
+  background: radial-gradient(90% 60% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 70%), #0d0e10;
+}
+@media (min-width: 971px) {
+  .sidebar { margin-top: var(--topbar-height, 40px); }
+}
+@media (max-width: 970px) {
+  body { overflow: auto; height: auto; }
+}
+/* Phone title: "Articles › CoC › Hammer Jam" (desktop shows the full
+   breadcrumb there instead). */
+.sc-sep { margin: 0 6px; color: #6d7178; }
+/* Phone trail is tappable too: earlier steps are links, the current page
+   is plain text. Padding makes the small links easier to hit. */
+.secondary-content a { color: #a9adb3; text-decoration: none; padding: 6px 0; }
+.secondary-content a:active,
+.secondary-content a:hover { color: #fff; }
+.secondary-content [aria-current] { color: #eef0f3; }
+.secondary-content { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* Phones: table of contents button at the bar's right end + its dropdown
+   (filled and scroll-spied by article-cards.js). Desktop has the sticky
+   column instead. */
+.ap-toc-btn { display: none; }
+.ap-toc-menu[hidden] { display: none; }
+@media (max-width: 970px) {
+  .ap-toc-btn {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.04);
+    color: #d4d7db;
+    cursor: pointer;
+  }
+  .ap-toc-btn svg { width: 18px; height: 18px; }
+  .ap-toc-btn[aria-expanded='true'] { color: #fff; border-color: rgba(194, 59, 59, 0.75); background: rgba(194, 59, 59, 0.18); }
+  .ap-toc-menu {
+    position: absolute; /* hangs from the (fixed) secondary bar */
+    top: calc(100% + 6px);
+    right: 10px;
+    width: min(320px, calc(100vw - 20px));
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 14px 14px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0;
+    background: #1a1b1f;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.85);
+    z-index: 50;
+  }
+  .ap-toc-menu-label {
+    margin: 0 0 10px 2px;
+    font: 800 10px/1 'Oxanium', sans-serif;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #7a7d82;
+  }
+  .ap-toc-menu ol { list-style: none; border-left: 1px solid rgba(255, 255, 255, 0.1); }
+  .ap-toc-menu a {
+    display: block;
+    margin-left: -1px;
+    padding: 9px 0 9px 14px;
+    border-left: 2px solid transparent;
+    font: 500 14px/1.4 'Sora', sans-serif;
+    color: #a9adb3;
+    text-decoration: none;
+  }
+  .ap-toc-menu a.is-current { color: #fff; border-left-color: #c23b3b; }
+}
+
+::selection { background: rgba(194, 59, 59, 0.45); color: #fff; }
+
+/* ---- Hub (/articles/, /articles/coc/) ---- */
+/* Side gutters = the CoC lobby's page column (--coc-side in coc-hub-menus.css,
+   which these pages don't load -- keep the two in step). Phones: 5%, below. */
+.ah {
+  --ah-side: clamp(24px, 8.5vw, 168px);
+  width: 100%;
+  padding: 104px var(--ah-side) 80px; /* 48px is the bar (see --topbar-height) */
+}
+@media (max-width: 1500px) {
+  .ah { --ah-side: clamp(24px, 6.5vw, 96px); }
+}
+.ah-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.ah-title {
+  font: 900 clamp(24px, 3vw, 34px) / 1.1 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+}
+.ah-sub {
+  margin-top: 8px;
+  font: 400 13px/1.4 'Sora', sans-serif;
+  color: #8b9097;
+}
+/* Search: the site's sunken search bar (.lb-search in 11layout.css); width only here. */
+.ah-search { flex: 0 1 320px; min-width: 0; }
+.ah-search .lb-search-btn { width: 34px; height: 34px; }
+.ah-search .lb-search-btn svg { width: 17px; height: 17px; }
+.ah-search .lb-search-input { font-size: 14px; }
+.ah-search .lb-search-input::-webkit-search-cancel-button { filter: grayscale(1); }
+/* Chips (game + type): the raised UI's grey key at rest, the off-white
+   --lb-pick key when picked (the non-CoC recipe, 11layout.css RAISED UI). */
+.ah-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.ah-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px 2px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #c9ccd1;
+  font: 600 13px 'Sora', sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s var(--lb-ease);
+}
+.ah-filters button:hover { background: var(--lb-raise-hover); color: #fff; }
+.ah-filters button:active { transform: translateY(1px); box-shadow: var(--lb-btn-down); }
+.ah-filters button[aria-pressed='true'] {
+  background: var(--lb-pick);
+  box-shadow: var(--lb-pick-shadow);
+  color: var(--lb-pick-ink);
+}
+.ah-filters button[aria-pressed='true']:hover { background: var(--lb-pick-hover); }
+.ah-filters button:disabled { opacity: 0.4; cursor: default; }
+.ah-filters button:disabled:hover { background: var(--lb-raise); color: #c9ccd1; }
+.ah-filters button:focus-visible { outline: 2px solid var(--lb-red); outline-offset: 2px; }
+.ah-filters span {
+  min-width: 20px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  font: 700 11px/1.2 'Oxanium', sans-serif;
+  text-align: center;
+  color: #9a9fa6;
+}
+.ah-filters button[aria-pressed='true'] span { background: rgba(20, 21, 26, 0.12); color: #4a4d55; }
+
+/* Column cap: content never runs wider than 1240px, so the grid stays at
+   3 across and the masthead's search doesn't drift off to the far right. */
+.ah { max-width: calc(1240px + 2 * var(--ah-side)); margin-inline: auto; }
+
+/* ---- Header band (/articles/ only, Oct 9 2026) ----
+   Modelled on Riot's support-site header (Adrian's reference): a short
+   brushed band with a torn bottom edge. Charcoal a step lighter than the
+   sidebar, a few muted red streaks (bright red was too loud next to the
+   dark sidebar, Adrian). Desktop: text starts at the content column's left
+   edge (same inset as .ah); phones: centred. The art is an inline SVG drawn
+   by _tools/articles-band.py, sliced from the bottom so narrow screens crop
+   its sides instead of squashing the streaks. */
+.ah-band {
+  --ah-side: clamp(24px, 8.5vw, 168px);
+  position: relative;
+  /* top: the band starts ~40px up behind the fixed bar; bottom: room for the torn edge */
+  padding: 86px max(var(--ah-side), (100% - 1240px) / 2) 72px;
+  isolation: isolate;
+}
+@media (max-width: 1500px) {
+  .ah-band { --ah-side: clamp(24px, 6.5vw, 96px); }
+}
+.ah-band-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.ah-band-title {
+  font: 900 clamp(26px, 2.6vw, 38px) / 1.05 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+.ah-band-sub {
+  max-width: 72ch;
+  margin-top: 10px;
+  font: 400 15px / 1.55 'Sora', sans-serif;
+  text-wrap: pretty;
+  color: #b4b8be;
+}
+/* The art's bottom strip under the tear is transparent (room for the
+   splinters + shadow); pull the content up over it. */
+.ah-band { margin-bottom: -8px; }
+.ah-band + .ah { padding-top: 0; }
+@media (max-width: 970px) {
+  .ah-band { padding: 64px 20px 58px; text-align: center; margin-bottom: -14px; }
+  .ah-band-title { font-size: clamp(24px, 7vw, 32px); text-wrap: balance; }
+  .ah-band-sub { margin: 10px auto 0; font-size: 14px; }
+}
+
+/* ---- HOT RIGHT NOW (/articles/ only, Oct 26 2026; replaced the cover +
+   "Also new") ----
+   articles.json hub.hot as raised boxes (#artLead, article-cards.js hot()):
+   the first is the big box on the left, two rows tall; the other four a 2x2
+   beside it. Pictures always show whole at 16:9 (the thumbnails carry their
+   own titles, so they're never cropped); the big box's text area grows so
+   both sides end level. Each picture wears a red HOT tag (/coc/'s
+   .ch-card-hot recipe). The big one's picture, blurred, tints the page
+   behind it (::before, --lead-img). */
+.ah-lead { position: relative; margin-bottom: 76px; isolation: isolate; }
+.ah-lead[hidden] { display: none; }
+.ah-lead::before {
+  content: '';
+  position: absolute;
+  inset: -120px -8% -60px;
+  z-index: -1;
+  background: var(--lead-img) center / cover no-repeat;
+  filter: blur(80px) saturate(1.4);
+  opacity: 0.28;
+  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent);
+  mask-image: radial-gradient(closest-side, #000 35%, transparent);
+  pointer-events: none;
+  animation: ah-glow-in 1.4s ease-out both;
+}
+@keyframes ah-glow-in { from { opacity: 0; } }
+
+.ah-hot {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.ah-hot-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.3s var(--lb-ease), box-shadow 0.3s ease, background-color 0.25s ease;
+}
+.ah-hot-card.is-big { grid-row: span 2; }
+.ah-hot-card:hover { transform: translateY(-3px); background-color: var(--lb-box-hover); box-shadow: var(--lb-shadow-hover); }
+.ah-hot-card:focus-visible { outline: 2px solid var(--lb-red); outline-offset: 3px; }
+.ah-hot-media {
+  position: relative;
+  display: block;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0c0d0f;
+  border-bottom: 2px solid var(--lb-edge);
+}
+.ah-hot-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--lb-ease);
+}
+.ah-hot-card:hover .ah-hot-media img { transform: scale(1.04); }
+.is-big .ah-hot-media img { animation: ah-cover-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes ah-cover-in { from { transform: scale(1.06); } }
+.ah-hot-card.is-read .ah-hot-media img { filter: saturate(0.7) brightness(0.85); }
+
+/* HOT tag: top right (the Parcore watermark holds the top left). */
+.ah-hot-tag {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px 4px 6px;
+  border: 2px solid var(--lb-red-edge);
+  border-radius: 4px;
+  background: var(--lb-red);
+  box-shadow: var(--lb-btn-red), 0 4px 12px -2px rgba(0, 0, 0, 0.55);
+  font: 800 9.5px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #fff;
+  transition: transform 0.25s var(--lb-ease);
+}
+.ah-hot-tag::before {
+  content: '';
+  width: 8px;
+  height: 10px;
+  background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 0c1 3.5 6 6 6 11.5A6 6 0 0 1 2 11.5c0-2.6 1.3-4.3 2.6-5.6.2 1.9 1 3 2.2 3.6C6.4 6.2 6.9 3 8 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 0c1 3.5 6 6 6 11.5A6 6 0 0 1 2 11.5c0-2.6 1.3-4.3 2.6-5.6.2 1.9 1 3 2.2 3.6C6.4 6.2 6.9 3 8 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform-origin: 50% 100%;
+  animation: ah-hot-flicker 1.8s ease-in-out infinite alternate;
+}
+@keyframes ah-hot-flicker { to { transform: scale(0.82, 0.9); } }
+.ah-hot-card:hover .ah-hot-tag { transform: translateY(-2px); }
+.is-big .ah-hot-tag { top: 14px; right: 14px; padding: 6px 10px 6px 8px; font-size: 11px; }
+
+/* Text: title, then the grey "Game · Tag" and "Published …" lines. The big
+   box's text area takes the spare height: title at the top, date at the foot. */
+.ah-hot-body { display: flex; flex-direction: column; gap: 7px; flex: 1 1 auto; padding: 14px 16px 16px; }
+.ah-hot-body .art-title {
+  font: 600 15px/1.4 'Sora', sans-serif;
+  text-wrap: pretty;
+  color: #e9ebee;
+  display: block; /* the shared .art-title clamps at 2 lines: here titles show in full */
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.ah-hot-card:hover .art-title { color: #fff; }
+.ah-hot-body .art-row-meta { margin-top: auto; }
+.is-big .ah-hot-body { gap: 10px; padding: 24px 28px 24px; }
+.is-big .ah-hot-body .art-title {
+  max-width: 26ch;
+  font: 700 clamp(22px, 2vw, 30px) / 1.15 'Sora', sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #fff;
+}
+/* "Read now" on the big box: the red main-action key, at the box's foot. */
+.ah-hot-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 10px 16px 12px;
+  border: 2px solid var(--lb-red-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-red);
+  box-shadow: var(--lb-btn-red);
+  font: 700 13.5px/1 'Sora', sans-serif;
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+.ah-hot-go svg { width: 16px; height: 16px; transition: transform 0.3s var(--lb-ease); }
+.ah-hot-card:hover .ah-hot-go { background: var(--lb-red-hover); }
+.ah-hot-card:hover .ah-hot-go svg { transform: translateX(3px); }
+.is-big .ah-hot-body .art-row-meta { margin-top: 0; }
+.is-big .art-row-tags { font-size: 13.5px; }
+.is-big .art-row-meta { font-size: 13px; }
+.ah-hot-card.is-big .art-read-mark { left: 14px; bottom: 14px; }
+
+/* Grid header: heading + a hairline to the edge; under it the game chips
+   (left) and the search (right), Adrian's pick. */
+.ah-feed-head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+.ah-feed-head h2 {
+  flex: 0 0 auto;
+  font: 900 18px/1 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #eceef1;
+}
+.ah-feed-head::after { content: ''; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.1); }
+.ah-tools { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px 24px; margin-bottom: 30px; }
+.ah-tools .ah-filters { margin-bottom: 0; }
+/* Two chip rows (games, then types) stacked on the left. */
+.ah-chips { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.ah-types button { height: 30px; font-size: 12.5px; }
+
+/* ---- Hub sections (Oct 26 2026) ----
+   Browse by game, the grid, Coming next and the ask box all share the
+   .ah-feed-head heading; .ah-sec only spaces them. #all is the grid a
+   game tile scrolls to (clear of the 64px desktop bar). */
+.ah-sec { margin-bottom: 76px; scroll-margin-top: 88px; }
+.ah-sec[hidden] { display: none; }
+
+/* Band stats: author + real counts in one quiet line under the subtitle. */
+.ah-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 22px;
+  margin-top: 18px;
+  font: 500 13px/1.3 'Sora', sans-serif;
+  color: #9a9fa6;
+}
+.ah-stats[hidden] { display: none; }
+.ah-stats b { font: 700 15px/1 'Oxanium', sans-serif; color: #fff; }
+.ah-stats > span { display: inline-flex; align-items: baseline; gap: 6px; }
+.ah-stats > span + span::before {
+  content: '';
+  align-self: center;
+  width: 4px;
+  height: 4px;
+  margin-right: 16px;
+  background: #4a4d55;
+  transform: rotate(45deg);
+}
+.ah-by { align-items: center !important; gap: 9px !important; }
+.ah-by img {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  object-fit: cover;
+}
+.ah-by b { font-family: 'Sora', sans-serif; font-size: 13px; }
+.ah-you b { color: var(--lb-red-text); }
+
+/* Browse by game: the home page's Featured Games tile recipe (index.html
+   .gg-tile) in a smaller dress. Baked art fills the tile (its left side is
+   already faded dark), the game's icon as a raised badge, name + counts. */
+.ah-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 18px;
+}
+.ah-game {
+  --glow: #e0302f;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: 22px;
+  aspect-ratio: 3 / 1;
+  isolation: isolate;
+  overflow: hidden;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: #0c0d10;
+  box-shadow: var(--lb-shadow);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.3s var(--lb-ease), box-shadow 0.3s ease;
+}
+.ah-game-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  transform-origin: 70% 50%;
+  transition: transform 0.8s var(--lb-ease);
+}
+/* light ring + top line over the art, and one sheen on hover */
+.ah-game::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  pointer-events: none;
+}
+.ah-game::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.13) 50%, transparent 62%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+.ah-game-icon {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border: 2px solid var(--lb-edge);
+  border-radius: 10px;
+  background: #18191d;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 10px 20px -8px rgba(0, 0, 0, 0.85);
+  transition: transform 0.45s var(--lb-ease);
+}
+.ah-game-meta { display: flex; flex-direction: column; min-width: 0; max-width: 55%; }
+.ah-game-meta::before {
+  content: '';
+  width: 26px;
+  height: 3px;
+  margin-bottom: 9px;
+  border-radius: 2px;
+  background: var(--glow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--lb-ease);
+}
+.ah-game-name {
+  font: 800 18px/1.15 'Sora', sans-serif;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+.ah-game-sub { margin-top: 6px; font: 500 12.5px/1.3 'Sora', sans-serif; color: rgba(255, 255, 255, 0.7); }
+.ah-game:hover,
+.ah-game:focus-visible { transform: translateY(-3px); box-shadow: var(--lb-shadow-hover); }
+.ah-game:hover .ah-game-art { transform: scale(1.05); }
+.ah-game:hover::before { transform: translateX(110%); transition: transform 0.9s var(--lb-ease); }
+.ah-game:hover .ah-game-meta::before,
+.ah-game:focus-visible .ah-game-meta::before { transform: scaleX(1); }
+.ah-game:hover .ah-game-icon { transform: translateY(-2px) rotate(-4deg); }
+.ah-game:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px; }
+
+/* Coming next: one box, numbered rows (CSS counter), two columns on desktop. */
+.ah-soon {
+  list-style: none;
+  counter-reset: soon;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  overflow: hidden;
+}
+.ah-soon-item {
+  counter-increment: soon;
+  display: grid;
+  grid-template-columns: 30px 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ah-soon-item[hidden] { display: none; }
+.ah-soon-item::before {
+  content: counter(soon, decimal-leading-zero);
+  order: -1;
+  font: 800 13px/1 'Oxanium', sans-serif;
+  letter-spacing: 1px;
+  color: #5a5e66;
+}
+/* left column gets a hairline on its right; the first row of each column has no top line */
+.ah-soon-item:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.06); }
+.ah-soon-item:nth-child(-n + 2) { border-top: 0; }
+.ah-soon-icon {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 8px;
+  object-fit: cover;
+  filter: grayscale(0.35);
+}
+.ah-soon-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ah-soon-title { font: 600 14.5px/1.35 'Sora', sans-serif; color: #e4e6e9; }
+.ah-soon-sub { font: 500 12.5px/1.4 'Sora', sans-serif; color: #7f848b; }
+
+/* Ask box: the site feedback box beside a short ask, inside one raised box. */
+.ah-ask {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 40px;
+  align-items: start;
+  padding: 36px 40px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: radial-gradient(70% 120% at 0% 0%, rgba(194, 59, 59, 0.1), transparent 60%), var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+.ah-ask h2 {
+  font: 900 clamp(18px, 1.8vw, 24px)/1.2 'Orbitron', sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: #eceef1;
+}
+.ah-ask p { max-width: 42ch; margin-top: 12px; font: 400 14.5px/1.6 'Sora', sans-serif; color: #9a9fa6; }
+
+@media (max-width: 970px) {
+  .ah-sec { margin-bottom: 56px; scroll-margin-top: 70px; }
+  .ah-stats { justify-content: center; gap: 8px 14px; margin-top: 16px; font-size: 12px; }
+  .ah-stats > span + span::before { display: none; } /* rows wrap here: a dot would start a line */
+  .ah-stats b { font-size: 14px; }
+  .ah-by { flex-basis: 100%; justify-content: center; }
+  .ah-games { gap: 12px; }
+  .ah-game { padding-left: 16px; gap: 12px; }
+  .ah-game-icon { width: 44px; height: 44px; }
+  .ah-game-name { font-size: 16px; }
+  .ah-soon { grid-template-columns: minmax(0, 1fr); }
+  .ah-soon-item { grid-template-columns: 22px 32px minmax(0, 1fr); gap: 12px; padding: 14px 16px; border-right: 0 !important; }
+  .ah-soon-item:nth-child(2) { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+  .ah-soon-icon { width: 32px; height: 32px; }
+  .ah-ask { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 26px 20px; }
+  /* chip rows scroll sideways instead of wrapping into a tall block */
+  .ah-chips { gap: 8px; }
+  .ah-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: -5.5%; padding: 2px 5.5% 4px; scrollbar-width: none; }
+  .ah-filters::-webkit-scrollbar { display: none; }
+  .ah-tools { flex-direction: column-reverse; align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-game, .ah-game-art, .ah-game-icon, .ah-game::before, .ah-game-meta::before { transition: none !important; }
+  .ah-game:hover, .ah-game:focus-visible { transform: none; }
+}
+
+/* Small laptops: the big box becomes a full-width row (picture left, text
+   right), the other four sit in a 2x2 under it. */
+@media (min-width: 971px) and (max-width: 1280px) {
+  .ah-hot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ah-hot-card.is-big { grid-column: 1 / -1; grid-row: auto; flex-direction: row; }
+  .is-big .ah-hot-media { width: 58%; border-bottom: 0; border-right: 2px solid var(--lb-edge); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ah-lead::before, .is-big .ah-hot-media img, .ah-hot-tag::before { animation: none; }
+}
+/* Phones: the big box on top, the other four as compact rows (picture left). */
+@media (max-width: 970px) {
+  .ah-lead { margin-bottom: 56px; }
+  .ah-hot { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .ah-hot-card.is-big { grid-row: auto; }
+  .is-big .ah-hot-body { padding: 18px 18px 20px; gap: 8px; }
+  .is-big .ah-hot-body .art-title { font-size: 22px; }
+  .ah-hot-card:not(.is-big) { display: grid; grid-template-columns: 132px minmax(0, 1fr); }
+  .ah-hot-card:not(.is-big) { align-items: center; }
+  .ah-hot-card:not(.is-big) .ah-hot-media { margin: 8px 0 8px 8px; border: 2px solid var(--lb-edge); border-radius: 4px; }
+  .ah-hot-card:not(.is-big) .ah-hot-body { padding: 10px 12px; gap: 4px; }
+  .ah-hot-card:not(.is-big) .art-title { font-size: 14px; }
+  .ah-hot-card:not(.is-big) .ah-hot-tag { top: 5px; right: auto; left: 5px; padding: 3px 6px 3px 5px; font-size: 8.5px; }
+  .ah-hot-card:not(.is-big) .ah-hot-media::before,
+  .ah-hot-card:not(.is-big) .ah-hot-media::after,
+  .ah-hot-card:not(.is-big) .art-read-mark { display: none; } /* too small for the watermark */
+  .ah-feed-head { margin-bottom: 14px; }
+  .ah-tools { flex-direction: column-reverse; align-items: stretch; gap: 14px; margin-bottom: 18px; }
+  .ah-tools .ah-search { flex-basis: auto; }
+}
+
+.ah-empty {
+  padding: 40px 0;
+  font: 400 14px 'Sora', sans-serif;
+  color: #8b9097;
+}
+@media (max-width: 970px) {
+  .ah { padding: 60px 5% 96px; } /* clears the 32px secondary bar */
+  .ah-head { flex-direction: column; align-items: stretch; gap: 16px; margin-bottom: 18px; }
+  .ah-search { flex-basis: auto; }
+  .ah-search input { font-size: 16px; } /* 16px stops iOS zooming in on focus */
+}
+
+/* ---- Article page (/articles/<game>/<slug>) ----
+   Desktop: reading column (~700px) on the left, contents column on the
+   right (sticky, Adrian's pick). Phones: one column, contents as a
+   collapsible box. The breadcrumb lives in the secondary top bar. */
+.ap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 88px 24px 96px; /* 48px is the bar (see --topbar-height) */
+  display: grid;
+  grid-template-columns: minmax(0, 760px) 300px;
+  justify-content: center;
+  column-gap: 56px;
+}
+
+/* Right column (.ap-side, made by article-cards.js around #apToc): the
+   contents, a <details> dropdown. It scrolls on its own when both are open and taller than the
+   screen, since a sticky box taller than the screen would hide its bottom. */
+.ap-side {
+  grid-column: 2;
+  grid-row: 2 / span 2; /* header + body; "More for" and "Related articles" run full width below */
+}
+/* Sticky inside .ap-side, so it stops where the article body ends. */
+.ap-panel {
+  position: sticky;
+  /* 24px under the 64px bar, and max-height leaves the same 24px at the
+     bottom. Sticky counts from inside .coc-main's padding-top (16px on
+     desktop), so 72 + 16 = 88 = 64 + 24. */
+  top: 72px;
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+  padding-right: 10px; /* room for the scrollbar */
+  /* Scrollbar: always takes its thin lane (so nothing shifts) but stays
+     invisible; article-cards.js adds .is-scrolling while you scroll it. */
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.ap-panel.is-scrolling { scrollbar-color: rgba(255, 255, 255, 0.14) transparent; }
+.ap-panel > details { padding: 16px 0; }
+.ap-panel > details:first-child { padding-top: 0; }
+.ap-panel > details:last-child { padding-bottom: 0; }
+.ap-panel > details + details { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+
+/* Small laptops: a slimmer right column so the article text keeps ~440px. */
+@media (min-width: 971px) and (max-width: 1280px) {
+  .ap { grid-template-columns: minmax(0, 760px) 260px; column-gap: 36px; }
+}
+/* Desktop only: phones keep the contents box's own header (+ / −). */
+@media (min-width: 971px) {
+  .ap-panel > details > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0 14px;
+    font: 800 11px/1 'Oxanium', sans-serif;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #8b9097;
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s;
+  }
+  .ap-panel > details > summary:hover { color: #fff; }
+  .ap-panel > details > summary::-webkit-details-marker { display: none; }
+  .ap-panel > details > summary::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    margin-right: 3px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.2s;
+  }
+  .ap-panel > details[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+  .ap-panel .ap-toc-label { display: none; }
+}
+
+.ap-latest-list img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #1c1d22; /* fills the box while the picture loads */
+  outline: 1px solid rgba(255, 255, 255, 0.06);
+  outline-offset: -1px;
+}
+.ap-latest-list h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-wrap: pretty;
+  color: #d9dce0;
+  transition: color 0.2s;
+}
+.ap-latest-list a:hover h3 { color: #fff; }
+
+/* "Related articles" (article-cards.js): the bottom row, across both columns
+   like "More for" above it. */
+.ap-more { grid-column: 1 / -1; min-width: 0; }
+.ap-latest { grid-column: 1 / -1; min-width: 0; margin-top: 56px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.ap-latest h2 {
+  font: 800 12px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #8b9097;
+}
+.ap-latest-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; margin-top: 18px; }
+.ap-latest-list a { display: flex; flex-direction: column; text-decoration: none; border-radius: 0; }
+.ap-latest-list img { border-radius: 0; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.ap-latest-list h3 { margin-top: 12px; font: 650 15px/1.4 'Sora', sans-serif; }
+.ap-latest-meta { margin-top: 6px; font: 500 12px/1.3 'Sora', sans-serif; color: #7a7f87; }
+.ap-latest-list a:hover img { transform: translateY(-3px); }
+.ap-latest-list a:focus-visible, .ap-panel > details > summary:focus-visible {
+  outline: 2px solid #c23b3b;
+  outline-offset: 4px;
+}
+.ap-toc summary {
+  display: none;
+  list-style: none;
+}
+.ap-toc summary::-webkit-details-marker { display: none; }
+.ap-toc-label {
+  margin-bottom: 12px;
+  font: 800 10px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #7a7d82;
+}
+.ap-toc ol {
+  list-style: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ap-toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 7px 0 7px 14px;
+  border-left: 2px solid transparent;
+  font: 500 13px/1.4 'Sora', sans-serif;
+  color: #8b9097;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+.ap-toc a:hover { color: #fff; }
+/* Scroll-spy (article-cards.js): the section you're reading. */
+.ap-toc a.is-current { color: #fff; border-left-color: #c23b3b; }
+
+.ap-header, .ap-body { grid-column: 1; min-width: 0; }
+/* Header, Minecraft.net style: a wide banner over both columns with the
+   category tag sitting on its bottom edge, then the author block (avatar +
+   "Written by / Published") beside the title. Phones: banner edge to edge,
+   author block centred above a centred title. */
+.ap-banner {
+  grid-column: 1 / -1;
+  position: relative;
+  margin-bottom: 44px;
+}
+.ap-banner img {
+  display: block;
+  width: 100%;
+  height: auto; /* the width/height attributes would otherwise win over aspect-ratio */
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  border-radius: 0;
+  background: #0c0d0f;
+}
+.ap-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  padding: 7px 12px;
+  border-radius: 0;
+  background: #fff;
+  color: #111214;
+  font: 800 12px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.7);
+}
+.ap-header {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.ap-author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.ap-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 0;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px #141517, 0 0 0 3px rgba(255, 255, 255, 0.14), 0 10px 24px -10px rgba(0, 0, 0, 0.8);
+}
+.ap-author dl, .ap-author dl * { font-family: 'Sora', sans-serif; }
+.ap-author dt { font-size: 11px; font-weight: 600; color: #8b9097; }
+.ap-author dd { font-size: 14px; font-weight: 650; color: #fff; }
+.ap-author dd + dt { margin-top: 8px; }
+.ap-header h1 {
+  font: 700 clamp(26px, 3vw, 36px) / 1.2 'Sora', sans-serif;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-wrap: balance;
+}
+.ap-read {
+  margin-top: 12px;
+  font: 500 13px/1.4 'Sora', sans-serif;
+  color: #8b9097;
+}
+
+/* Body copy */
+.ap-body { font-family: 'Sora', sans-serif; color: #d4d7db; }
+.ap-body * { font-family: inherit; }
+.ap-body > * + * { margin-top: 18px; }
+.ap-body p, .ap-body li { font-size: 17px; line-height: 1.75; }
+.ap-body h2 {
+  margin-top: 52px;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: #fff;
+  scroll-margin-top: 96px;
+}
+.ap-body h3 {
+  margin-top: 32px;
+  font-size: 19px;
+  font-weight: 650;
+  color: #fff;
+}
+.ap-body strong { color: #fff; font-weight: 650; }
+.ap-body a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(224, 96, 95, 0.7);
+  text-underline-offset: 3px;
+}
+.ap-body a:hover { text-decoration-color: #e0605f; }
+/* Related-article cards are whole-card links, so keep their text clean. */
+.ap-body a.art-next-card,
+.ap-body a.art-next-card:hover,
+.ap-body a.art-next-card:focus-visible { text-decoration: none; }
+.ap-body ul, .ap-body ol { padding-left: 22px; }
+.ap-body li + li { margin-top: 8px; }
+.ap-body li::marker { color: #e0605f; }
+
+/* Section pictures (16:9, same frame as the hero). */
+/* Real screenshots show whole at their own shape (no crop: a 16:9 frame
+   cut off the League Shop prices); width/height attributes keep the space
+   reserved while they load. */
+.ap-fig img,
+.ap-fig video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0;
+  background: #0c0d0f;
+}
+/* Caption: one line saying what the photo shows (every body photo has one). */
+.ap-body .ap-fig figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #8b9097;
+  text-align: center;
+}
+
+/* Tables: scroll sideways on phones instead of squashing. */
+.ap-table { overflow-x: auto; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 0; }
+.ap-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ap-table th, .ap-table td { padding: 12px 16px; text-align: left; vertical-align: top; line-height: 1.5; }
+.ap-table th {
+  font: 800 11px/1.2 'Oxanium', sans-serif;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #8b9097;
+  background: #1a1b1f;
+}
+.ap-table tr + tr td { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.ap-yes { color: #6fcf8a; font-weight: 650; white-space: nowrap; }
+.ap-no { color: #e0605f; font-weight: 650; white-space: nowrap; }
+
+/* Callout ("Key point") */
+.ap-note {
+  padding: 18px 20px;
+  border-radius: 0;
+  background: #1b1c20;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.ap-note > b {
+  display: block;
+  margin-bottom: 6px;
+  font: 800 11px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #e0605f;
+}
+.ap-note p { font-size: 16px; }
+
+/* Summary card: every takeaway in one place, at the end of each article
+   (after the last section, before "More for <game>"). */
+.ap-summary {
+  scroll-margin-top: 96px;
+  padding: 20px 22px;
+  border-radius: 0;
+  border: 1px solid rgba(194, 59, 59, 0.35);
+  background: linear-gradient(180deg, rgba(194, 59, 59, 0.1), rgba(194, 59, 59, 0.03)), #18191c;
+}
+.ap-summary > b {
+  display: block;
+  margin-bottom: 10px;
+  font: 800 12px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #e0605f;
+}
+.ap-body .ap-summary { margin-top: 40px; }
+.ap-body .ap-summary li { font-size: 15px; line-height: 1.6; }
+.ap-body .ap-summary li + li { margin-top: 6px; }
+
+/* Tool links carry the tool's icon (Adrian's rule: it draws the eye). */
+.ap-body a.ap-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 8px 1px 3px;
+  border-radius: 0;
+  background: rgba(194, 59, 59, 0.12);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.ap-body a.ap-tool:hover { background: rgba(194, 59, 59, 0.24); }
+.ap-tool img { width: 20px; height: 20px; object-fit: contain; }
+
+/* "More for <game>": links into the game's own pages and tools. */
+.ap-more { margin-top: 64px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.ap-more h2 {
+  font: 800 12px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #8b9097;
+}
+.ap-more-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.ap-more-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1a1b1f;
+  color: #fff;
+  text-decoration: none;
+  font: 650 15px/1.3 'Sora', sans-serif;
+  transition: border-color 0.2s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ap-more-list a span { font: 400 13px/1.4 'Sora', sans-serif; color: #8b9097; }
+.ap-more-list a img { width: 36px; height: 36px; object-fit: contain; margin-bottom: 6px; }
+.ap-more-list a:hover { border-color: rgba(194, 59, 59, 0.6); transform: translateY(-2px); }
+
+@media (max-width: 970px) {
+  .ap { display: block; padding: 32px 5% 104px; } /* banner sits flush under the 32px secondary bar */
+  /* Edge to edge: cancel .ap's 5% side padding (5% of the page = 5.5556%
+     of .ap's content box). */
+  .ap-banner { margin: 0 -5.5556% 36px; }
+  .ap-banner img { aspect-ratio: 2 / 1; border-radius: 0; }
+  .ap-tag { font-size: 11px; padding: 6px 10px; }
+  .ap-header { display: block; text-align: center; }
+  .ap-author { flex-direction: row; justify-content: center; gap: 22px; margin-bottom: 22px; }
+  .ap-avatar { width: 84px; height: 84px; }
+  .ap-header h1 { font-size: 26px; }
+  .ap-toc {
+    position: static;
+    margin: 24px 0 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0;
+    background: #1a1b1f;
+  }
+  .ap-toc summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    font: 600 14px 'Sora', sans-serif;
+    color: #fff;
+    cursor: pointer;
+  }
+  .ap-toc summary::after { content: '+'; font-size: 18px; color: #8b9097; }
+  .ap-toc[open] summary::after { content: '−'; }
+  .ap-toc-label { display: none; }
+  .ap-toc ol { margin: 0 16px 12px; }
+  .ap-body p, .ap-body li { font-size: 16px; }
+  .ap-body h2 { font-size: 21px; margin-top: 40px; }
+  .ap-more-list { grid-template-columns: 1fr; }
+  /* Phones: the column is just the contents box (no panel, no related). */
+  .ap-panel { position: static; max-height: none; overflow: visible; padding: 0; }
+  .ap-panel > details { padding: 0; }
+  .ap-latest-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .ap-latest-list h3 { font-size: 14px; -webkit-line-clamp: 3; }
+  .ap-latest-list img { border-radius: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-more-list a, .ap-latest-list img, .ap-panel > details > summary::after { transition: none; }
+  .ap-latest-list a:hover img { transform: none; }
+}
+
+/* Town Hall headings in the upgrade-order article: the TH picture before the text. */
+.ap-body h2.ap-th-h { display: flex; align-items: center; gap: 10px; }
+.ap-th-h img { width: 40px; height: 40px; flex: none; }
+
+/* A plain bar title stays Sora, not the page's Oxanium ("* { font-family: Oxanium }"
+   above beats the inherited Sora). Breadcrumbs are Oxanium: 11layout.css BREADCRUMB
+   FONT (Oct 24 2026), whose more specific rule wins over this one. */
+.secondary-top-bar .secondary-content,
+.secondary-top-bar .secondary-content * { font-family: 'Sora', sans-serif; }
+
+/* Stat tables (crafted defenses): tighter rows, numbers don't wrap, a bold
+   total row at the bottom. */
+.ap-stats table { font-size: 14px; }
+.ap-stats th, .ap-stats td { padding: 9px 12px; white-space: nowrap; }
+.ap-stats .ap-total td { font-weight: 700; color: #eef0f3; background: rgba(255, 255, 255, 0.03); }
+
+/* A building's looks side by side (level forms, melt stages). */
+.ap-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 12px; }
+.ap-forms > div { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px 12px; border-radius: 0; background: #16171b; }
+.ap-forms img { width: 100%; max-width: 120px; height: 110px; object-fit: contain; }
+.ap-forms span { font-size: 12.5px; color: #8b9097; text-align: center; }
+/* Always three across, phones included (the 6th Builder gear ups). */
+.ap-forms.ap-forms-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ap-forms-3 > div { padding: 12px 6px 10px; }
+.ap-forms-3 img { height: 90px; }
+
+/* A small building render (not a full-width screenshot). */
+.ap-fig-sm img { max-width: 220px; margin: 0 auto; background: none; }
+
+/* Game-icon chips (unit library pictures next to the text that names them). */
+.ap-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ap-chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 0; background: #16171b; border: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; font-weight: 600; color: #e6e8eb; }
+.ap-chip img { width: 36px; height: 36px; border-radius: 0; object-fit: cover; }
+/* Minecraft articles: the game's 16px item textures, scaled up without blur. */
+.ap-pixel img[src$=".png"] { image-rendering: pixelated; }
+.ap-pixel .ap-chip img { padding: 4px; background: #222228; }
+/* Credit for a build's original designer: quiet, at the very end of the article (Adrian, Oct 2026). */
+.ap-credit { margin-top: 28px; font: 400 13px/1.4 'Sora', sans-serif; color: #7d7d86; }
+.ap-pet-ranking { margin: 0; padding-left: 22px; color: #d5d7dc; font-size: 14px; line-height: 1.55; }
+.ap-pet-ranking li::marker { color: #e0605f; font-weight: 800; }
+
+/* A defense name with its picture inside a table cell. */
+.ap-def { white-space: nowrap; font-weight: 650; color: #fff; }
+.ap-def img { width: 40px; height: 40px; object-fit: contain; vertical-align: middle; margin-right: 10px; }
+
+/* ---- Tier lists (equipment-tier-list, Oct 2026) ----------------------------
+   Tier letter: the tier list maker's label look (coc-tierlist.css), same
+   colours per tier. Equipment pictures sit on the army cards' rarity
+   backgrounds (.as-common / .as-epic in th-layouts.css). */
+.ap-tier {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(var(--t), 0.4);
+  border-radius: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(var(--t), 0.3), rgba(var(--t), 0.05) 72%), #17181c;
+  color: rgb(var(--t));
+  font: 900 15px/1 'Orbitron', sans-serif;
+}
+.ap-tier-s { --t: 224, 99, 99; }
+.ap-tier-a { --t: 230, 140, 64; }
+.ap-tier-b { --t: 222, 190, 72; }
+.ap-tier-c { --t: 120, 194, 92; }
+.ap-tier-d { --t: 64, 184, 140; }
+.ap-tier-e { --t: 84, 156, 232; }
+.ap-tier-f { --t: 160, 116, 232; }
+.ap-tiers td:first-child { width: 1%; }
+.ap-def img.ap-eq-common, .ap-def img.ap-eq-epic { padding: 3px; border-radius: 0; }
+img.ap-eq-common { background: radial-gradient(120% 90% at 50% 0%, #2f5c9c 0%, #1b3560 60%, #142645 100%); }
+img.ap-eq-epic { background: radial-gradient(120% 90% at 50% 0%, #6e3aa6 0%, #3f2068 60%, #2c1649 100%); }
+.ap-chip img.ap-eq-common, .ap-chip img.ap-eq-epic { padding: 3px; object-fit: contain; }
+/* "Pairs Worth Maxing": two chips joined by a plus, one pair per row. */
+.ap-pairs { display: grid; gap: 18px; }
+.ap-pair-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ap-body .ap-pair p { margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: #b9bdc4; }
+.ap-plus { font: 800 16px/1 'Oxanium', sans-serif; color: #6d7178; }
+/* Phones: tier + equipment on one line, the reason full width under them. */
+@media (max-width: 600px) {
+  .ap-tiers thead { display: none; }
+  .ap-tiers tr { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: 12px 14px; }
+  .ap-tiers tr + tr { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+  .ap-tiers td { padding: 0; border: 0 !important; }
+  .ap-tiers td:first-child { width: auto; }
+  .ap-tiers td:nth-child(3) { grid-column: 1 / -1; margin-top: 8px; }
+}
+/* The tier key has two columns: on phones the text stays beside the letter. */
+@media (max-width: 600px) {
+  .ap-tier-key td:nth-child(2) { grid-column: auto; margin-top: 0; }
+}
+
+/* Long tables: the first 8 rows show, a button opens the rest
+   (farming's league bonus table). Toggled by article-cards.js. */
+.ap-rows:not(.is-open) tbody tr:nth-child(n + 9) { display: none; }
+.ap-rows .ap-def img { width: 32px; height: 32px; }
+.ap-rows td { vertical-align: middle; }
+.ap-rows-more {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.ap-rows-more:hover { background: rgba(194, 59, 59, 0.18); border-color: rgba(194, 59, 59, 0.55); }
+.ap-rows-more:focus-visible { outline: 2px solid #c23b3b; outline-offset: 2px; }
+
+/* Army cards in articles (farming): the army page's card -- name row +
+   army sheet (army-sheet.css / .js) -- with Copy Army and a link to the
+   TH armies page. Key face = the army page's buttons (th-layouts.css). */
+.ap-army {
+  --key-face: linear-gradient(180deg, #26282e, #1b1c21);
+  --key-face-hover: linear-gradient(180deg, #31343b, #24262b);
+  --key-soft: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 10px -4px rgba(0, 0, 0, 0.45);
+  --key-soft-pressed: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  padding: 12px 12px 14px;
+  border-radius: 0;
+  background: #121316;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ap-army-sheet:empty { min-height: 190px; }
+.ap-army-bar { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+/* Article armies come without clan castle troops: drop the empty row. */
+.ap-army .as-cc { display: none; }
+/* ...and Siege takes its place as its own row (Spells above it), so the units
+   column keeps the army page's height and the hero portraits aren't squashed. */
+.ap-army .as-pair { flex-direction: column; }
+.ap-body .ap-army-bar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 22px;
+  border-radius: 0;
+  background: var(--key-face);
+  box-shadow: var(--key-soft);
+  font: 700 12px/1 'Oxanium', sans-serif;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ap-body .ap-army-bar .ap-army-copy { min-width: 170px; color: #c9ccd2; }
+.ap-body .ap-army-bar .ap-army-more { color: #8b9099; }
+.ap-body .ap-army-bar a:hover { background: var(--key-face-hover); color: #fff; }
+.ap-body .ap-army-bar a:active { transform: translateY(1px); box-shadow: var(--key-soft-pressed); }
+@media (max-width: 640px) {
+  /* Phones: both buttons share one row, half each. */
+  .ap-body .ap-army-bar a { flex: 1 1 0; min-width: 0; padding: 0 10px; }
+  .ap-body .ap-army-bar .ap-army-copy { min-width: 0; }
+}
+
+/* ---- Chart blocks (clan-games, Oct 2026) -----------------------------------
+   Infographics built in HTML instead of images: .ap-viz is the card,
+   .ap-bars a "per attack" bar chart, .ap-meter a 0–100% bar with a marker,
+   .ap-steps numbered priority cards. Bar widths are set inline (true scale). */
+.ap-viz { padding: 26px 24px 24px; border-radius: 0; background: #141417; border: 1px solid rgba(255, 255, 255, 0.07); }
+.ap-viz-title { font: 800 26px/1.15 'Oxanium', sans-serif; color: #fff; }
+.ap-viz-title em { font-style: normal; color: #e0605f; }
+.ap-viz-sub { margin-top: 6px; font-size: 14px; color: #8b9097; }
+
+.ap-bars { margin-top: 22px; display: grid; gap: 20px; }
+.ap-bar-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.ap-bar-head b { font: 700 19px/1 'Oxanium', sans-serif; color: #fff; display: inline-flex; align-items: center; gap: 4px; }
+.ap-bar-head b img { width: 20px; height: auto; }
+.ap-pips { display: flex; gap: 4px; }
+.ap-pips img { width: 24px; height: 24px; padding: 2px; border-radius: 0; background: #26262c; border: 1px solid #36363e; }
+.ap-verdict { margin-left: auto; font: 800 15px/1 'Oxanium', sans-serif; letter-spacing: 1px; text-transform: uppercase; color: #7d7d86; }
+.ap-bar-good .ap-verdict { color: #e0605f; }
+.ap-bar-track { position: relative; height: 44px; border-radius: 0; background: #1d1d22; }
+.ap-bar-fill { height: 100%; border-radius: 0; background: #3a3a42; color: #d5d7dc; display: flex; align-items: center; justify-content: flex-end; padding: 0 12px; font: 700 15px/1 'Oxanium', sans-serif; white-space: nowrap; }
+.ap-bar-good .ap-bar-fill { background: #c23b3b; color: #fff; }
+.ap-bar-track::after { content: ''; position: absolute; left: var(--mark); top: -5px; bottom: -5px; border-left: 2px dashed #f2c14e; }
+.ap-bars-key { font-size: 13px; font-weight: 600; color: #f2c14e; }
+
+.ap-meter { margin-top: 64px; position: relative; }
+.ap-meter-track { display: flex; height: 50px; border-radius: 0; overflow: hidden; }
+.ap-meter-track span { flex: 1; display: flex; align-items: center; padding: 0 14px; font: 700 15px/1.1 'Oxanium', sans-serif; }
+.ap-meter-done { background: #c23b3b; color: #fff; }
+.ap-meter-rest { justify-content: center; color: #7d7d86; background: repeating-linear-gradient(135deg, #1c1c20 0 10px, #232328 10px 20px); }
+.ap-meter-flag { position: absolute; left: 50%; bottom: calc(100% + 12px); transform: translateX(-50%); padding: 7px 12px; border-radius: 0; background: #f2c14e; color: #111113; font: 800 14px/1 'Oxanium', sans-serif; white-space: nowrap; }
+.ap-meter::before { content: ''; position: absolute; left: 50%; top: -12px; bottom: -8px; border-left: 3px solid #f2c14e; }
+.ap-meter-ticks { display: flex; justify-content: space-between; margin-top: 8px; font: 600 13px/1 'Oxanium', sans-serif; color: #7d7d86; }
+.ap-meter-or { margin-top: 18px; display: flex; align-items: center; gap: 12px; font-size: 15px; color: #c9c9d0; }
+.ap-meter-or img { width: 44px; height: 44px; object-fit: contain; }
+.ap-meter-or strong { color: #fff; }
+
+.ap-steps { margin-top: 30px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 12px; padding: 0; list-style: none; }
+.ap-body .ap-steps { padding: 0; }
+.ap-body .ap-steps li + li { margin-top: 0; }
+.ap-steps li { position: relative; padding: 24px 10px 16px; border-radius: 0; background: #1c1c20; text-align: center; }
+.ap-steps li::before { counter-increment: apstep; content: counter(apstep); position: absolute; top: -13px; left: 50%; transform: translateX(-50%); width: 26px; height: 26px; border-radius: 0; background: #c23b3b; display: grid; place-items: center; font: 800 14px/1 'Oxanium', sans-serif; color: #fff; }
+.ap-steps { counter-reset: apstep; }
+.ap-steps-pics { height: 52px; display: flex; justify-content: center; align-items: center; gap: 4px; }
+.ap-steps-pics img { height: 48px; width: auto; }
+.ap-steps b { display: block; margin-top: 10px; font: 700 15px/1.2 'Oxanium', sans-serif; color: #fff; }
+.ap-steps span { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: #8b9097; }
+.ap-steps .ap-steps-last { opacity: 0.6; }
+@media (max-width: 640px) {
+  .ap-viz { padding: 20px 16px 18px; }
+  .ap-viz-title { font-size: 21px; }
+  .ap-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* An article whose body opens with a paragraph (not an h2): the h2's 52px
+   top margin is what normally separates the header from the body. */
+.ap-body > p:first-child { margin-top: 44px; }
+@media (max-width: 970px) { .ap-body > p:first-child { margin-top: 24px; } }
+
+/* "Pick your Town Hall" strip (best-layouts): TH renders that jump to each
+   section. Five across, so TH9-18 is two even rows at any width. */
+.ap-thpick ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; padding: 0; list-style: none; }
+.ap-body .ap-thpick li { margin: 0; font-size: 14px; line-height: 1; }
+.ap-body .ap-thpick a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #141518;
+  color: #e6e8eb;
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.ap-thpick img { width: 56px; height: 56px; object-fit: contain; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.ap-body .ap-thpick a:hover { border-color: rgba(194, 59, 59, 0.6); background: #18191d; }
+.ap-thpick a:hover img { transform: translateY(-3px); }
+.ap-thpick a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Base screenshots (best-layouts): Copy Layout sits on the picture's
+   bottom-right corner, sized in % of the picture so it always covers the
+   baked-in "AC.Parcore" watermark (x 77.5-98.5%, y 92.4-97.3% of every
+   screenshot). Solid background so none of the watermark shows through. */
+.ap-fig-frame { position: relative; }
+.ap-body .ap-fig-link {
+  position: absolute;
+  right: 1%;
+  bottom: 1.5%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 23%;
+  min-height: 40px;
+  padding: 0 14px;
+  background: #0c0d0f;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.7);
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.ap-fig-link svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ap-body .ap-fig-link:hover { background: #c23b3b; border-color: #c23b3b; }
+.ap-fig-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .ap-thpick ul { gap: 6px; }
+  .ap-body .ap-thpick a { padding: 10px 2px 9px; font-size: 13px; }
+  .ap-thpick img { width: 40px; height: 40px; }
+  .ap-body .ap-fig-link { gap: 6px; min-height: 28px; padding: 0 9px; font-size: 12px; }
+  .ap-fig-link svg { width: 13px; height: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-thpick img, .ap-thpick a, .ap-fig-link { transition: none; }
+  .ap-thpick a:hover img { transform: none; }
+}
+
+/* Troop tier list (Oct 15 2026): a picture board like the tier list maker
+   (each icon jumps to its troop), then one entry per troop: picture, name,
+   why it's in that tier, + and − lines. */
+.ap-tierboard { display: grid; gap: 6px; }
+.ap-tb-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 6px; }
+.ap-tb-row > .ap-tier { width: auto; height: auto; min-height: 58px; font-size: 20px; }
+.ap-tb-icons { display: flex; flex-wrap: wrap; align-content: center; gap: 6px; padding: 6px; border: 1px solid rgba(255, 255, 255, 0.06); background: #141518; }
+.ap-tb-icons a { display: block; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.1); background: #1a1b1f; transition: border-color 0.2s, transform 0.2s; }
+.ap-tb-icons img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ap-tb-icons a:hover { border-color: rgba(255, 255, 255, 0.5); transform: translateY(-2px); }
+.ap-tb-icons a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ap-body .ap-tb-link { margin-top: 10px; font-size: 14px; color: #8b9097; }
+.ap-body h2.ap-tier-h { display: flex; align-items: center; gap: 12px; }
+.ap-tier-h .ap-tier { flex: none; }
+.ap-troop { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 14px; align-items: start; scroll-margin-top: 96px; }
+.ap-body .ap-troop { margin-top: 24px; }
+.ap-troop > img { width: 48px; height: 48px; object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.1); background: #1a1b1f; }
+.ap-body .ap-troop h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+.ap-body .ap-troop p { margin-top: 4px; font-size: 16px; line-height: 1.6; }
+.ap-body .ap-pc { margin-top: 8px; padding: 0; list-style: none; }
+.ap-body .ap-pc li { position: relative; margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.5; color: #b9bdc4; }
+.ap-body .ap-pc li + li { margin-top: 4px; }
+.ap-pc li::before { content: '+'; position: absolute; left: 2px; color: #78c25c; font-weight: 800; }
+.ap-pc li.con::before { content: '\2212'; color: #e0605f; }
+@media (max-width: 600px) {
+  .ap-tierboard { gap: 4px; }
+  .ap-tb-row { grid-template-columns: 38px minmax(0, 1fr); gap: 4px; }
+  .ap-tb-row > .ap-tier { min-height: 44px; font-size: 15px; }
+  .ap-tb-icons { gap: 4px; padding: 4px; }
+  .ap-tb-icons a { width: 34px; height: 34px; }
+  .ap-body .ap-troop { margin-top: 18px; }
+  .ap-troop { grid-template-columns: 40px minmax(0, 1fr); column-gap: 12px; }
+  .ap-troop > img { width: 40px; height: 40px; }
+  .ap-body .ap-troop h3 { font-size: 17px; }
+  .ap-body .ap-troop p { font-size: 15px; line-height: 1.55; }
+  .ap-body .ap-pc li { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-tb-icons a { transition: none; }
+  .ap-tb-icons a:hover { transform: none; }
+}
+
+/* ---- RAISED ARTICLE BODY (Oct 26 2026) --------------------------------------
+   The article page's pieces in the site's raised UI (11layout.css RAISED UI):
+   box = 2px --lb-edge + --lb-shadow, well = sunken (--lb-ring-well), key = a
+   button with a bottom ledge (grey, red for a main action). Same recipes as the
+   hub above and the CoC pages. Only fill, edge, radius and depth change here:
+   never sizes or positions. */
+
+/* Header: tag = off-white key on the banner's edge, avatar framed like a box. */
+@media (min-width: 971px) {
+  .ap-banner img { border: 2px solid var(--lb-edge); border-radius: var(--lb-r); box-shadow: var(--lb-shadow); }
+}
+.ap-tag {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-pick);
+  color: var(--lb-pick-ink);
+  box-shadow: var(--lb-pick-shadow), 0 6px 16px -6px rgba(0, 0, 0, 0.7);
+}
+.ap-avatar { border: 2px solid var(--lb-edge); border-radius: var(--lb-r); box-shadow: var(--lb-shadow); }
+
+/* Pictures: framed in the box edge. */
+.ap-fig img,
+.ap-fig video { border: 2px solid var(--lb-edge); border-radius: var(--lb-r); box-shadow: var(--lb-shadow); }
+.ap-fig-sm img { border: 0; box-shadow: none; }
+.ap-latest-list img { border: 2px solid var(--lb-edge); border-radius: var(--lb-r); outline: 0; box-shadow: var(--lb-shadow); }
+
+/* Boxes: Key point, Summary (red-tinted like the hub's Ask box), charts, armies. */
+.ap-note,
+.ap-viz,
+.ap-army {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+.ap-summary {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: radial-gradient(70% 120% at 0% 0%, rgba(194, 59, 59, 0.14), transparent 60%), var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+
+/* Tables: a box, header row on the lighter box tone. */
+.ap-table {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+.ap-table th { background: var(--lb-box2); box-shadow: inset 0 -2px 0 var(--lb-edge); }
+
+/* Wells: things that hold pictures or numbers sit sunk into the page. */
+.ap-forms > div,
+.ap-chip,
+.ap-tb-icons,
+.ap-bar-track,
+.ap-meter-track {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background-color: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.ap-meter-rest { background: repeating-linear-gradient(135deg, var(--lb-well) 0 10px, #1a1b20 10px 20px); }
+.ap-chip img { border-radius: 4px; }
+.ap-pips img { border: 2px solid var(--lb-edge); border-radius: 4px; background: var(--lb-well); }
+/* Bar fills: raised out of their well (grey; red = the good pick). */
+.ap-bar-fill { border-radius: 4px; background: var(--lb-raise); box-shadow: var(--lb-btn); }
+.ap-bar-good .ap-bar-fill { background: var(--lb-red); box-shadow: var(--lb-btn-red); }
+.ap-meter-done { box-shadow: var(--lb-btn-red); }
+
+/* Raised tiles: priority steps, troop pictures, tier board icons. */
+.ap-steps li { border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-box2); box-shadow: var(--lb-shadow); }
+.ap-steps li::before { border: 2px solid var(--lb-red-edge); border-radius: 6px; background: var(--lb-red); box-shadow: var(--lb-btn-red); }
+.ap-meter-flag { border: 2px solid var(--lb-edge); border-radius: var(--lb-r); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -3px 0 rgba(0, 0, 0, 0.22); }
+.ap-troop > img,
+.ap-tb-icons a { border: 2px solid var(--lb-edge); border-radius: 4px; background: var(--lb-raise); box-shadow: var(--lb-btn); }
+.ap-tb-icons img { border-radius: 2px; }
+.ap-tb-icons a:hover { border-color: var(--lb-edge); background: var(--lb-raise-hover); }
+.ap-tier { border: 2px solid var(--lb-edge); border-radius: var(--lb-r); box-shadow: var(--lb-btn); }
+.ap-def img.ap-eq-common, .ap-def img.ap-eq-epic { border: 2px solid var(--lb-edge); border-radius: 4px; }
+
+/* Keys: every clickable thing in the body. */
+.ap-body a.ap-tool,
+.ap-rows-more,
+.ap-body .ap-army-bar a,
+.ap-body .ap-thpick a,
+.ap-body .ap-fig-link,
+.ap-more-list a {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s var(--lb-ease);
+}
+.ap-body a.ap-tool { border-radius: 4px; }
+.ap-more-list a { background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.ap-body a.ap-tool:hover,
+.ap-rows-more:hover,
+.ap-body .ap-army-bar a:hover,
+.ap-body .ap-thpick a:hover { border-color: var(--lb-edge); background: var(--lb-raise-hover); }
+.ap-more-list a:hover { border-color: var(--lb-edge); background: var(--lb-box-hover); box-shadow: var(--lb-shadow-hover); }
+/* Copy Layout / Copy Army = the main action: red key. */
+.ap-body .ap-fig-link,
+.ap-body .ap-army-bar .ap-army-copy { border-color: var(--lb-red-edge); background: var(--lb-red); box-shadow: var(--lb-btn-red); color: #fff; }
+.ap-body .ap-fig-link:hover,
+.ap-body .ap-army-bar .ap-army-copy:hover { border-color: var(--lb-red-edge); background: var(--lb-red-hover); }
+.ap-body a.ap-tool:active,
+.ap-rows-more:active,
+.ap-body .ap-army-bar a:active,
+.ap-body .ap-thpick a:active,
+.ap-body .ap-fig-link:active { transform: translateY(1px); box-shadow: var(--lb-btn-down); }
+
+/* Phones: the contents dropdown is a box. */
+@media (max-width: 970px) {
+  .ap-toc { border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-box); box-shadow: var(--lb-shadow); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-body a.ap-tool, .ap-rows-more, .ap-body .ap-army-bar a, .ap-body .ap-thpick a, .ap-body .ap-fig-link { transition: none; }
+}

@@ -1,0 +1,2002 @@
+/* =======================================================================
+   GUIDES PAGES (coctools*.html) -- the content inside each page's box.
+   Loaded after coc-armymaker.css, whose box (.am, .am-head, .am-part) and
+   one button style (.am-btn: flat at rest, a raised keycap when pressed or
+   selected) it reuses, so the guides, the army maker and the Town Hall
+   pages all share one look. Near-black surfaces, greys, and the site's red
+   only for small accents (epic pills, the open tile's ring).
+   ======================================================================= */
+
+.gd-part {
+  border: 0;
+  border-radius: var(--lb-r);
+  background-color: rgba(0, 0, 0, 0.25);
+  box-shadow: var(--lb-ring-well);
+}
+.gd-empty {
+  margin: 8px 2px;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  color: var(--am-faint);
+}
+.gd-empty[hidden],
+.gd-error[hidden] {
+  display: none;
+}
+
+/* Chips (sort / filter): the one button style; the pressed one is the key. */
+.gd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gd-chip {
+  min-height: 36px;
+  padding: 0 14px;
+}
+
+/* Inputs: the army maker's paste box look. */
+.gd-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  background: #0e0f12;
+  color: #d5d8de;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background-color: var(--lb-well);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.gd-input::placeholder {
+  color: var(--am-faint);
+}
+.gd-input:focus {
+  outline: none;
+  border-color: #000;
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35), 0 0 0 2px var(--lb-red-text);
+}
+select.gd-input {
+  cursor: pointer;
+}
+
+/* Stat cards: label, big number, small group line. Shared by the equipment
+   panel and the wall calculator. */
+.gd-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.gd-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.gd-stat-k {
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--am-muted);
+}
+.gd-stat-v {
+  font-family: 'Oxanium', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--am-text);
+  font-variant-numeric: tabular-nums;
+}
+.gd-stat-g {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  color: var(--am-faint);
+}
+.gd-sub {
+  margin-top: 22px;
+}
+.gd-sub-title {
+  margin: 0 2px 10px;
+  font-family: 'Oxanium', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--am-muted);
+}
+.gd-note {
+  margin: 10px 2px 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--am-muted);
+}
+
+/* Tables (equipment levels, wall breakdown): scroll sideways on phones. */
+.gd-table-wrap {
+  overflow-x: auto;
+  border: 0;
+  border-radius: var(--lb-r);
+  background-color: rgba(0, 0, 0, 0.25);
+  box-shadow: var(--lb-ring-well);
+}
+.gd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Sora', sans-serif;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: #c9ccd2;
+  white-space: nowrap;
+}
+.gd-table th,
+.gd-table td {
+  padding: 8px 12px;
+  text-align: right;
+}
+.gd-table th:first-child,
+.gd-table td:first-child {
+  text-align: left;
+}
+.gd-table thead th {
+  position: sticky;
+  top: 0;
+  background: #1a1b20;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--am-muted);
+}
+.gd-table thead img {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.gd-table tbody tr + tr td {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+.gd-table tbody tr.is-on td {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+.gd-table tfoot td {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 800;
+  color: #fff;
+}
+.gd-more {
+  margin-top: 10px;
+}
+
+/* ---- Glossary (redesigned Oct 21 2026) -------------------------------------------
+   A field manual, not a table. Search + topic chips on one row; then each
+   topic: its icon on a small raised key and an Orbitron heading (the
+   trackers' group heads), over one sunken well (--card-well) holding the
+   terms as a two-column ledger. A term is Oxanium, its short form a small
+   grey key, the meaning in Sora under it. Search hits get <mark> (hl() in
+   coc-guides.js). No outer well around all of this any more (wells inside
+   a well read muddy): the page's .am box is the only frame. */
+.gd-gloss-body {
+  margin-top: 22px;
+}
+.gd-gloss-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 26px;
+}
+.gd-gloss-tools .gd-chips {
+  flex-wrap: nowrap;
+}
+/* the search field with a magnifier drawn in (no extra markup) */
+#glossSearch {
+  height: 42px;
+  padding-left: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b9099' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 14px 50%;
+  background-size: 16px;
+}
+.gd-gloss + .gd-gloss {
+  margin-top: 28px;
+}
+.gd-gloss-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  font:
+    900 15px 'Oxanium',
+    sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #f2f3f5;
+}
+.gd-gloss-ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+}
+.gd-gloss-ico img {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+.gd-gloss-n {
+  margin-left: 2px;
+  font:
+    700 12px 'Sora',
+    sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--am-muted);
+}
+.gd-gloss-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+}
+/* The ledger's lines: a rule above every pair after the first and one
+   down the middle; a lone last term spans both columns. */
+.gd-term {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px 20px 18px;
+}
+.gd-term:nth-child(n + 3) {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.gd-term:nth-child(2n) {
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+.gd-term:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.gd-term dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font:
+    800 16px/1.25 'Sora',
+    sans-serif;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+.gd-term dd {
+  max-width: 62ch;
+  margin: 0;
+  font:
+    400 13.5px/1.6 'Sora',
+    sans-serif;
+  color: #a7abb3;
+}
+.gd-abbr {
+  padding: 3px 7px 2px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 4px;
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  font:
+    800 10px 'Sora',
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e6e8ec;
+}
+.gd-gloss mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: rgba(194, 59, 59, 0.38);
+  color: #fff;
+}
+@media (max-width: 970px) {
+  .gd-gloss-body {
+    margin-top: 18px;
+  }
+  .gd-gloss-tools {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 20px;
+  }
+  .gd-gloss-tools .gd-chips {
+    overflow-x: auto;
+    padding: 2px 2px 4px;
+    margin: -2px -2px -4px;
+    scrollbar-width: none;
+  }
+  .gd-gloss-tools .gd-chip {
+    flex: none;
+  }
+  .gd-gloss-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gd-term {
+    padding: 14px 16px 16px;
+  }
+  .gd-term:nth-child(n + 2) {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .gd-term:nth-child(2n) {
+    border-left: 0;
+  }
+}
+
+/* ---- Equipment (redesigned Oct 25 2026) ------------------------------------------
+   Rarity colours (Adrian): purple = Epic, blue = Common, as --rar (r, g, b) on the
+   tile, the panel and every small piece key. Nothing else on the page is coloured. */
+.gd-eq.is-epic,
+.eq-dlg.is-epic,
+.eq-chip.is-epic {
+  --rar: 160, 92, 245;
+}
+.gd-eq.is-common,
+.eq-dlg.is-common,
+.eq-chip.is-common {
+  --rar: 58, 140, 235;
+}
+.gd-eq-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.gd-eq-sortrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gd-eq-count {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--am-muted);
+}
+.gd-eq-heroes .gd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.gd-eq-heroes .gd-chip img {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.gd-eq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+/* By hero: a heading over each hero's pieces, across the whole row. */
+.gd-eq-group {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 2px 2px;
+  font-family: 'Oxanium', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: #eff1f4;
+}
+.gd-eq-group:first-child {
+  margin-top: 0;
+}
+.gd-eq-group img {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 6px;
+  object-fit: cover;
+  background: #1f2025;
+}
+.gd-eq-group span {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--am-muted);
+}
+/* A tile: a raised box; the piece sits on a square of its rarity's colour (the
+   game's equipment card), its hero in the corner, then name and rarity. */
+.gd-eq {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 6px 10px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  /* darker than the .am box it sits in (Adrian, Nov 1 2026: dark page, light tile, dark box was hard on the eyes) */
+  background: #101114;
+  box-shadow: var(--lb-shadow);
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.gd-eq:hover {
+  background: #17181d;
+  box-shadow: var(--lb-shadow-hover);
+  transform: translateY(-2px);
+}
+.gd-eq:active {
+  transform: translateY(0);
+}
+.gd-eq:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gd-eq,
+  .gd-eq:hover {
+    transform: none;
+  }
+}
+.gd-eq-pic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+}
+.gd-eq .gd-eq-pic {
+  border: 2px solid var(--lb-edge);
+  border-radius: 10px;
+  /* a dark square lit from inside in the rarity's colour, not a bright one */
+  background:
+    radial-gradient(70% 60% at 50% 40%, rgba(var(--rar), 0.34), rgba(var(--rar), 0) 75%),
+    linear-gradient(165deg, rgba(var(--rar), 0.2), rgba(var(--rar), 0.05)), #0c0d10;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.3);
+  transition: box-shadow 0.2s ease;
+}
+.gd-eq:hover .gd-eq-pic {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.3),
+    0 0 0 3px rgba(var(--rar), 0.22);
+}
+.gd-eq-pic img {
+  display: block;
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.45));
+  transition: transform 0.25s var(--lb-ease);
+}
+.gd-eq:hover .gd-eq-pic img:first-child {
+  transform: translateY(-2px) scale(1.05);
+}
+.gd-eq-pic .gd-eq-hero {
+  position: absolute;
+  right: -8px;
+  bottom: -6px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 5px;
+  object-fit: cover;
+  background: #1f2025;
+  filter: none;
+  transition: none;
+}
+/* Most picked: the top 200's share, top-left of the tile */
+.gd-eq-pct {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  font-family: 'Sora', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.gd-eq-name {
+  max-width: 100%;
+  margin-top: 4px;
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--am-text);
+}
+.gd-eq-meta {
+  font-family: 'Sora', sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgb(var(--rar, 109, 113, 120));
+  filter: brightness(1.35);
+}
+
+/* ===================================================================
+   EQUIPMENT PANEL (Oct 25 2026): the Genshin Artifacts panel
+   (genshin-artifacts.css "INSPECT") in CoC dress. The <dialog> is the
+   stage; .eq-panel is the box, centred, two columns: .eq-stage (the piece) |
+   .eq-info. Phones: one column, a sheet from the bottom (grab handle =
+   th-layouts.css .sheet-grip, drag = cocSheetDrag in th-layouts.js).
+   =================================================================== */
+.eq-dlg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: var(--am-text);
+}
+.eq-dlg:not([open]) {
+  display: none;
+}
+.eq-dlg::backdrop {
+  background: rgba(4, 4, 6, 0.72);
+}
+.eq-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.eq-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  width: min(1040px, calc(100vw - 48px));
+  max-height: min(780px, calc(100vh - 48px));
+  overflow: hidden;
+  border: 2px solid var(--lb-edge);
+  border-radius: 14px;
+  background: var(--lb-box);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 30px 80px -20px rgba(0, 0, 0, 0.9);
+  transform: translate(-50%, -50%);
+  animation: eq-in 0.28s var(--lb-ease) both;
+}
+.eq-dlg.is-closing .eq-panel {
+  animation: eq-out 0.2s ease both;
+}
+@keyframes eq-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -47%) scale(0.98);
+  }
+}
+@keyframes eq-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.98);
+  }
+}
+.eq-d-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px 12px 20px;
+  border-bottom: 1px solid var(--am-line);
+}
+.eq-d-ttl {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+.eq-d-ttl b {
+  font: 700 13px/1 'Sora', sans-serif;
+  color: #fff;
+}
+.eq-d-ttl span {
+  font: 600 11px/1 'Sora', sans-serif;
+  letter-spacing: 0.3px;
+  color: var(--am-muted);
+}
+.eq-d-keys {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* grey key (= Genshin's .gi-key) */
+.eq-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 2px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  font: 600 13px/1 'Sora', sans-serif;
+  color: #e6e8ec;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+.eq-key:hover {
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.eq-key:active {
+  transform: translateY(1px);
+  box-shadow: var(--lb-btn-down);
+}
+.eq-key svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.eq-key.is-done {
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+}
+.eq-sq {
+  width: 38px;
+  padding: 0;
+}
+.eq-sq:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.eq-d-sep {
+  width: 1px;
+  height: 22px;
+  margin: 0 4px;
+  background: var(--am-line);
+}
+.eq-d-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  outline: none;
+  overscroll-behavior: contain;
+}
+.eq-in {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  min-height: 100%;
+}
+
+/* the stage: the piece on a lit floor in its rarity's colour */
+.eq-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 34px 24px 26px;
+  border-right: 1px solid var(--am-line);
+  background:
+    radial-gradient(70% 42% at 50% 28%, rgba(var(--rar), 0.34), rgba(var(--rar), 0) 72%),
+    linear-gradient(180deg, rgba(var(--rar), 0.1), rgba(0, 0, 0, 0) 60%), #0f1013;
+  /* the glow is sized to the panel's first screen, so "Show all levels" (a taller column) doesn't stretch it */
+  background-repeat: no-repeat;
+  background-size: 100% min(718px, calc(100vh - 110px));
+}
+/* the hero's Hero Hall banner hangs top-left, as on /coc/'s hero cards */
+.eq-flag {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 44px;
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.5));
+}
+.eq-stage-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 220px;
+  aspect-ratio: 1;
+}
+/* a ring of light in the rarity's colour, and a soft shadow on the floor */
+.eq-stage-art::before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 1px solid rgba(var(--rar), 0.45);
+  background: radial-gradient(closest-side, rgba(var(--rar), 0.22), rgba(var(--rar), 0) 100%);
+  box-shadow:
+    0 0 0 12px rgba(var(--rar), 0.05),
+    0 0 70px rgba(var(--rar), 0.25);
+}
+.eq-stage-art::after {
+  content: '';
+  position: absolute;
+  bottom: 2%;
+  left: 24%;
+  right: 24%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+}
+.eq-stage-art img {
+  position: relative;
+  z-index: 1;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.55));
+  animation: eq-float 5s ease-in-out infinite;
+}
+@keyframes eq-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.eq-stage-k {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -6px;
+  font: 700 10.5px/1 'Sora', sans-serif;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--am-muted);
+}
+.eq-rar {
+  color: rgb(var(--rar));
+  filter: brightness(1.4);
+}
+.eq-stage-k span + span::before {
+  content: '·';
+  margin-right: 10px;
+  color: var(--am-faint);
+}
+/* the hero's pieces: one sunken tray, the open one raised out of it */
+.eq-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 6px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 12px;
+  background: var(--lb-well);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.eq-chip {
+  position: relative; /* holds its .eq-vh label: loose, the labels widened the phone sheet sideways */
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  aspect-ratio: 1;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: rgba(var(--rar), 0.12);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.eq-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.eq-slot img {
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+.eq-slot:hover img {
+  opacity: 0.9;
+}
+.eq-chip.is-on {
+  border-color: var(--lb-edge);
+  background: linear-gradient(160deg, rgba(var(--rar), 0.6), rgba(var(--rar), 0.22));
+  box-shadow: var(--lb-btn);
+  cursor: default;
+}
+.eq-chip.is-on img {
+  opacity: 1;
+}
+.eq-chip:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+.eq-stage-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 12px/1 'Sora', sans-serif;
+  color: var(--am-muted);
+}
+.eq-stage-h img {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+/* the info column */
+.eq-info {
+  min-width: 0;
+  padding: 26px 30px 32px;
+}
+.eq-name {
+  margin: 0;
+  font: 900 calc(clamp(24px, 2.3vw, 32px) + 2px)/1.1 'Orbitron Title', sans-serif;
+  letter-spacing: -0.3px;
+  text-transform: uppercase;
+  color: #fff;
+}
+.eq-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 12px 0 0;
+  font: 500 12px/1.2 'Sora', sans-serif;
+  color: var(--am-muted);
+}
+.eq-tag {
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  font: 700 10px/1 'Sora', sans-serif;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #c9ccd2;
+}
+.eq-tag + .eq-tag {
+  margin-left: -8px;
+}
+.eq-tag--rar {
+  background: rgba(var(--rar), 0.18);
+  box-shadow: inset 0 0 0 1px rgba(var(--rar), 0.45);
+  color: #fff;
+}
+.eq-desc,
+.eq-unlock {
+  margin: 14px 0 0;
+  font: 400 13.5px/1.6 'Sora', sans-serif;
+  color: #c6c9cf;
+  text-wrap: pretty;
+}
+.eq-unlock {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--am-muted);
+}
+.eq-unlock b {
+  font-weight: 600;
+  color: #c9ccd2;
+}
+/* top 200: a well with the share, what it means, and a bar */
+.eq-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 14px 16px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.3);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.eq-top:hover {
+  background: #16171c;
+}
+.eq-top-n {
+  flex: none;
+  min-width: 64px;
+  font: 900 34px/1 'Oxanium', sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.eq-top-n small {
+  margin-left: 1px;
+  font-size: 18px;
+  color: var(--am-muted);
+}
+.eq-top-t {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  font: 400 12px/1.35 'Sora', sans-serif;
+  color: var(--am-muted);
+}
+.eq-top-t b {
+  font-weight: 600;
+  font-size: 13px;
+  color: #e6e8ec;
+}
+.eq-top-bar {
+  position: relative;
+  height: 6px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.eq-top-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p);
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(var(--rar), 0.7), rgb(var(--rar)));
+}
+.eq-sec {
+  margin-top: 28px;
+}
+.eq-h {
+  margin: 0 0 12px;
+  font: 700 10.5px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #8e939b;
+}
+.eq-info .gd-level {
+  margin: 0 0 12px;
+}
+.eq-info .gd-stats {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+}
+.eq-info .gd-stat {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+/* pairs: both pieces, then what the pair is for */
+.eq-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eq-pair {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px 10px 10px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box2);
+  box-shadow: var(--lb-shadow);
+}
+.eq-pair-pics {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.eq-pair .eq-chip {
+  width: 46px;
+  background: linear-gradient(160deg, rgba(var(--rar), 0.5), rgba(var(--rar), 0.16));
+  border-color: var(--lb-edge);
+}
+.eq-pair button.eq-chip:hover {
+  background: linear-gradient(160deg, rgba(var(--rar), 0.7), rgba(var(--rar), 0.26));
+}
+.eq-pair .eq-chip.is-on {
+  box-shadow: none;
+}
+.eq-pair-plus {
+  font: 800 14px/1 'Sora', sans-serif;
+  color: var(--am-faint);
+}
+.eq-pair-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font: 400 12.5px/1.5 'Sora', sans-serif;
+  color: var(--am-muted);
+  text-wrap: pretty;
+}
+.eq-pair-txt b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: #fff;
+}
+.eq-pair-txt em {
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  font: 700 9px/1 'Sora', sans-serif;
+  font-style: normal;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #e6e8ec;
+}
+.eq-none {
+  margin: 0 0 2px;
+  font: 400 12.5px/1.5 'Sora', sans-serif;
+  color: var(--am-muted);
+}
+/* tips: numbered wells (the artifact set's bonus rows) */
+.eq-tips {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.eq-tips li {
+  display: flex;
+  gap: 14px;
+  padding: 13px 16px 13px 12px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+.eq-tip-n {
+  flex: none;
+  width: 26px;
+  font: 800 20px/1.1 'Oxanium', sans-serif;
+  text-align: center;
+  color: #fff;
+}
+.eq-tips p {
+  margin: 0;
+  font: 400 13.5px/1.6 'Sora', sans-serif;
+  color: #c6c9cf;
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eq-panel,
+  .eq-dlg.is-closing .eq-panel,
+  .eq-stage-art img {
+    animation: none;
+  }
+}
+
+/* Level slider */
+.gd-level {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 12px;
+}
+.gd-level-k {
+  flex: none;
+  min-width: 96px;
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--am-muted);
+}
+.gd-level-k b {
+  font-size: 16px;
+  color: var(--am-text);
+}
+.gd-level input[type='range'] {
+  flex: 1;
+  height: 28px;
+  accent-color: #c9ccd2;
+  cursor: pointer;
+}
+
+/* Ore line: "From level 12 to 27: 1,234 Shiny ..." */
+.gd-ore-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 12px 2px 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  color: #c9ccd2;
+}
+.gd-ore-k {
+  font-family: 'Sora', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--am-muted);
+}
+.gd-ore {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.gd-ore img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Fireball range pictures */
+.gd-shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.gd-shots figure {
+  margin: 0;
+}
+.gd-shots img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  cursor: zoom-in;
+}
+.gd-shots figcaption {
+  margin-top: 6px;
+  font-family: 'Sora', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--am-muted);
+}
+
+/* ---- Equipment on phones: tighter grid (3 a row, like Genshin's Artifacts),
+   filter rows that scroll sideways in one line, the panel as a bottom sheet. */
+@media (max-width: 970px) {
+  .gd-eq-heroes,
+  .gd-eq-sortrow .gd-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -4px;
+    padding: 2px 4px;
+    scrollbar-width: none;
+  }
+  .gd-eq-heroes::-webkit-scrollbar,
+  .gd-eq-sortrow .gd-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .gd-eq-heroes .gd-chip,
+  .gd-eq-sortrow .gd-chip {
+    flex: none;
+    min-height: 32px;
+    padding: 0 10px;
+  }
+  .gd-eq-sortrow {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .gd-eq-sortrow .gd-chips {
+    flex: 1;
+    min-width: 0;
+  }
+  .gd-eq-count {
+    flex: none;
+  }
+  .gd-eq-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .gd-eq {
+    padding: 10px 4px 9px;
+    gap: 4px;
+  }
+  .gd-eq-pic {
+    width: 64px;
+    height: 64px;
+  }
+  .gd-eq-pic img {
+    width: 52px;
+    height: 52px;
+  }
+  .gd-eq-pic .gd-eq-hero {
+    width: 22px;
+    height: 22px;
+  }
+  .gd-eq-name {
+    font-size: 11px;
+  }
+  .gd-eq-meta {
+    font-size: 8.5px;
+  }
+
+  .eq-panel {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: calc(100% - 40px);
+    border-radius: 18px 18px 0 0;
+    border-bottom: 0;
+    transform: none;
+    transition: transform 0.22s var(--lb-ease);
+    animation-name: eq-up;
+  }
+  .eq-panel.is-dragging {
+    transition: none;
+  }
+  .eq-dlg.is-closing .eq-panel {
+    animation-name: eq-down;
+  }
+  .eq-d-bar {
+    padding: 10px 10px 10px 16px;
+    touch-action: none;
+  }
+  .eq-d-copy span {
+    display: none;
+  }
+  .eq-d-copy {
+    width: 38px;
+    padding: 0;
+  }
+  .eq-in {
+    grid-template-columns: 1fr;
+  }
+  /* the stage turns into a row: the piece left, its rarity / type and hero right,
+     the hero's pieces scrolling in one line under them */
+  .eq-stage {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 14px;
+    padding: 16px 16px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--am-line);
+  }
+  .eq-flag {
+    display: none;
+  }
+  .eq-stage-art {
+    grid-row: 1 / 3;
+    width: 116px;
+  }
+  .eq-stage-art img {
+    width: 84px;
+    height: 84px;
+  }
+  .eq-stage-k {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin: 0;
+  }
+  .eq-stage-h {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+  .eq-slots {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin-top: 6px;
+    scrollbar-width: none;
+  }
+  .eq-slots::-webkit-scrollbar {
+    display: none;
+  }
+  .eq-slot {
+    width: 44px;
+  }
+  .eq-info {
+    padding: 18px 16px 28px;
+  }
+  .eq-name {
+    font-size: calc(24px + 2px);
+  }
+  .eq-desc {
+    font-size: 13px;
+  }
+  .eq-top {
+    gap: 12px;
+    padding: 12px;
+  }
+  .eq-top-n {
+    min-width: 54px;
+    font-size: 28px;
+  }
+  .eq-sec {
+    margin-top: 22px;
+  }
+  .eq-info .gd-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .eq-pair {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 10px 9px 8px;
+  }
+  .eq-pair .eq-chip {
+    width: 40px;
+  }
+  .eq-tips li {
+    gap: 10px;
+    padding: 11px 12px 11px 8px;
+  }
+  .eq-tips p {
+    font-size: 13px;
+  }
+}
+@keyframes eq-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes eq-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* ---- Wall calculator ------------------------------------------------------------------- */
+/* Two rows: the level route (current wall -> target wall, as cards with the
+   wall's art), then the wall count and the Gold Pass switch side by side.
+   The result under it: one total panel (gold + elixir coins, the number,
+   what the Gold Pass saved) with the per-wall and Wall Ring facts. */
+.gd-wall {
+  display: grid;
+  gap: 20px;
+}
+.gd-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+/* Two rows of all 19 walls (Current, then Target), each scrolling
+   sideways. A tile is a radio's label: the wall's art over its level.
+   The picked one is the raised key. In the Target row, walls at or below
+   the current level are greyed out, and the walls you'll pay for join
+   into one strip with a red rail along the bottom -- a built wall line. */
+.wl-rows {
+  display: grid;
+  gap: 16px;
+}
+.wl-row-set {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.wl-row-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  width: 100%;
+  padding: 0 2px;
+  margin-bottom: 6px;
+}
+.wl-row-pick {
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #eff2f5;
+}
+.wl-row-th {
+  margin-left: auto;
+  font-family: 'Sora', sans-serif;
+  font-size: 11.5px;
+  color: #a7abb3;
+}
+.wl-row {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 8px;
+  padding: 6px 4px 10px;
+  background: #0e0f12;
+  scrollbar-width: thin;
+  scrollbar-color: #2e3036 transparent;
+  border: 0;
+  border-radius: var(--lb-r);
+  background-color: rgba(0, 0, 0, 0.25);
+  box-shadow: var(--lb-ring-well);
+}
+.wl-row::-webkit-scrollbar {
+  height: 6px;
+}
+.wl-row::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: #2e3036;
+}
+/* Edge fades on whichever side has more walls (.more-l / .more-r, set by
+   coc-guides.js). */
+.wl-row-set.more-r .wl-row {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+.wl-row-set.more-l .wl-row {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent);
+}
+.wl-row-set.more-l.more-r .wl-row {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+.wl-tile {
+  position: relative;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  width: 60px;
+  padding: 7px 0 8px;
+  border-radius: 4px;
+  scroll-snap-align: center;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    background-color 0.15s ease;
+}
+.wl-tile input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.wl-tile img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.5));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wl-tile-n {
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8b9099;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) {
+  .wl-tile:hover img {
+    transform: translateY(-3px);
+  }
+  .wl-tile:hover .wl-tile-n {
+    color: #d5d8de;
+  }
+}
+.wl-tile:has(input:checked) {
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+}
+.wl-tile:has(input:checked) img {
+  transform: translateY(-3px) scale(1.08);
+}
+.wl-tile:has(input:checked) .wl-tile-n {
+  color: #fff;
+}
+.wl-tile:has(input:focus-visible) {
+  outline: 2px solid #8b9099;
+  outline-offset: -2px;
+}
+/* Current row: walls below yours are already built -- a little quieter.
+   19 can't be a current level (nothing to upgrade to). */
+.wl-tile.is-done {
+  opacity: 0.55;
+}
+.wl-tile.is-max,
+.wl-tile.is-off {
+  opacity: 0.22;
+  cursor: not-allowed;
+}
+.wl-tile.is-off img,
+.wl-tile.is-max img {
+  filter: grayscale(1);
+}
+/* Target row: the path. Tiles sit edge to edge, so the tint and the rail
+   run unbroken from the first wall you'll pay for to the target. */
+.wl-tile.is-path {
+  border-radius: 0; /* the middle of the strip; its two ends round below */
+  background: rgba(194, 59, 59, 0.1);
+}
+.wl-tile.is-path::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #c23b3b;
+}
+.wl-tile:not(.is-path) + .wl-tile.is-path {
+  border-radius: var(--lb-r) 0 0 var(--lb-r);
+}
+.wl-tile:not(.is-path) + .wl-tile.is-path::after {
+  left: 6px;
+  border-radius: 4px;
+}
+.wl-tile.is-path.is-end {
+  border-radius: 0 var(--lb-r) var(--lb-r) 0;
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+}
+.wl-tile.is-path.is-end::after {
+  right: 6px;
+  border-radius: 4px;
+}
+.wl-tile:not(.is-path) + .wl-tile.is-path.is-end {
+  border-radius: var(--lb-r);
+}
+.wl-tile.is-path .wl-tile-n {
+  color: #e7c3c3;
+}
+.wl-tile.is-path.is-end .wl-tile-n {
+  color: #fff;
+}
+.wl-opts {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.65fr);
+  gap: 14px 20px;
+}
+.wl-quick {
+  display: flex;
+  gap: 6px;
+}
+.wl-chip {
+  flex: 1;
+  min-height: 34px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+/* Gold Pass: a fieldset of four radios drawn as one segmented bar; the
+   checked one is the raised key, in gold once a discount is on. */
+.wl-gp {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.wl-gp legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  margin-bottom: 6px;
+}
+.wl-gp legend img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+.wl-seg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+}
+.wl-seg label {
+  position: relative;
+}
+.wl-seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.wl-seg span {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  border-radius: 4px;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--am-muted);
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+@media (hover: hover) {
+  .wl-seg span:hover {
+    color: #c8cbcd;
+    background: #1a1b1f;
+  }
+}
+.wl-seg input:checked + span {
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #fff;
+}
+/* a discount that's on: the same grey key, its number in gold */
+.wl-seg input:not([value='0']):checked + span {
+  color: #ffd66b;
+}
+.wl-seg input:focus-visible + span {
+  outline: 2px solid #8b9099;
+  outline-offset: 2px;
+}
+.wl-seg-2 {
+  grid-template-columns: 1fr 1fr;
+}
+/* Discounts: Gold Pass and Hammer Jam sit in .wl-opts' grid as its 2nd
+   and 3rd columns (.wl-disc is only a wrapper), and the live line that
+   explains how they combine (#wallDisc, written by coc-guides.js) runs
+   under all three. Was two columns: walls left, both discounts stacked
+   right, which left a hole under the walls. */
+.wl-disc {
+  display: contents;
+}
+.wl-disc-note {
+  grid-column: 1 / -1;
+  margin: 0 2px;
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #a7abb3;
+}
+.wl-disc-note b {
+  font-weight: 600;
+  color: #d5d8de;
+}
+.wl-disc-note.is-on b {
+  color: #ffd66b;
+}
+/* Result */
+.wl-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  background: rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--lb-r);
+  background-color: rgba(0, 0, 0, 0.25);
+  box-shadow: var(--lb-ring-well);
+}
+.wl-total {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 18px 20px;
+  background: radial-gradient(90% 120% at 0% 0%, rgba(255, 200, 70, 0.08), transparent 65%);
+}
+.wl-total-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wl-coins {
+  display: flex;
+}
+.wl-coins img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+}
+.wl-coins img + img {
+  margin-left: -10px;
+}
+.wl-total-v {
+  font-family: 'Oxanium', sans-serif;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.wl-total-full {
+  font-family: 'Sora', sans-serif;
+  font-size: 12.5px;
+  color: #a7abb3;
+  font-variant-numeric: tabular-nums;
+}
+.wl-save {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(255, 214, 107, 0.12);
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd66b;
+}
+.wl-facts {
+  display: grid;
+  align-content: center;
+  margin: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+.wl-facts > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px 18px;
+}
+.wl-facts > div + div {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.wl-facts dt {
+  font-family: 'Sora', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--am-muted);
+}
+.wl-facts dd {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+  font-family: 'Oxanium', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: #eff2f5;
+  font-variant-numeric: tabular-nums;
+}
+.wl-facts dd img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.wl-facts small {
+  font-family: 'Sora', sans-serif;
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #8b9099;
+}
+.wl-notes {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px 20px 12px;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #b4b8bf;
+}
+.wl-notes li {
+  position: relative;
+  padding-left: 14px;
+}
+.wl-notes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 4px;
+  background: #e06363;
+}
+.wl-sub-gp {
+  margin-left: 6px;
+  color: #d9b45a;
+}
+.wl-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.wl-step img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.gd-table-wall td {
+  vertical-align: middle;
+}
+.gd-table-wall s {
+  display: block;
+  font-size: 10.5px;
+  color: #6d7178;
+}
+.gd-field-label {
+  font-family: 'Sora', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--am-muted);
+}
+.gd-stepper {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  gap: 6px;
+}
+.gd-stepper .gd-input {
+  text-align: center;
+  font-family: 'Sora', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+.gd-step {
+  padding: 0;
+  font-size: 18px;
+}
+.gd-error {
+  margin: 12px 2px 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  color: #e06363;
+}
+.gd-wall-out {
+  margin-top: 18px;
+}
+
+/* ---- Phones ------------------------------------------------------------------------ */
+@media (max-width: 970px) {
+  .gd-term {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .gd-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gd-stat-v {
+    font-size: 17px;
+  }
+  /* Wall calculator: smaller wall tiles, everything stacks. */
+  .gd-wall {
+    gap: 18px;
+  }
+  .wl-tile {
+    width: 52px;
+  }
+  .wl-tile img {
+    width: 40px;
+    height: 40px;
+  }
+  .wl-opts {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .wl-result {
+    grid-template-columns: 1fr;
+  }
+  .wl-total {
+    padding: 16px;
+  }
+  .wl-total-v {
+    font-size: 32px;
+  }
+  .wl-facts {
+    grid-template-columns: 1fr 1fr;
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .wl-facts > div {
+    padding: 12px 16px;
+  }
+  .wl-facts > div + div {
+    border-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .wl-facts dd {
+    font-size: 16px;
+  }
+  .wl-notes {
+    padding: 10px 16px 12px;
+  }
+  .gd-table-wall th,
+  .gd-table-wall td {
+    padding: 7px 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-tile img {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gd-eq {
+    transition: none;
+  }
+}
+
+/* ---- Loading skeletons (coc-guides.js SK) --------------------------------------
+   Grey stand-ins shaped like each list's real items, using the .sk shimmer
+   from th-layouts.css (the army cards' skeleton), so every CoC page loads
+   the same way. They borrow the real card classes for size and spacing;
+   these rules only switch off the cards' hover and fill in the blocks. */
+.gd-skel {
+  pointer-events: none;
+}
+.gd-skel:hover {
+  transform: none;
+  box-shadow: none;
+}
+.gd-sk-title {
+  height: 14px;
+  margin-bottom: 8px;
+}
+/* glossary: a section heading, then a box of term rows */
+.gd-sk-gloss + .gd-sk-gloss {
+  margin-top: 18px;
+}
+.gd-sk-head {
+  width: 40%;
+  height: 22px;
+  margin-bottom: 10px;
+}
+.gd-sk-list {
+  display: block;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+}
+.gd-sk-row {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+}
+.gd-sk-row + .gd-sk-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+/* equipment tile: the 64px picture, name and rarity */
+.gd-sk-pic {
+  width: 64px;
+  height: 64px;
+  border-radius: 4px;
+}
+.gd-eq.gd-skel .sk-line {
+  margin: 0 auto;
+}

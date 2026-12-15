@@ -1,0 +1,1 @@
+var e=`/call-of-duty-mobile`,t=[`loadouts`,`attachments`,`tools`,`bot-checker`,`color-codes`,`gun-stats`,`season`,`sensitivity`,`hud-settings`].map(t=>`${e}/${t}`);[e+``,...t];function n(e){let n=e.toLowerCase().replace(/\.html$/,``).replace(/\/index$/,``).replace(/(.)\/$/,`$1`);return n===`/call-of-duty-mobile`||t.includes(n)}export{n,e as t};

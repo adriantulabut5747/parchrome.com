@@ -1,0 +1,1 @@
+function e(e){(function(){var t=document.querySelector(`img.hero-video`);if(!t||window.matchMedia&&matchMedia(`(prefers-reduced-motion: reduce)`).matches)return;function n(){t.classList.add(`is-lit`)}t.complete&&t.naturalWidth?n():e.on(t,`load`,n,{once:!0})})()}export{e as default};

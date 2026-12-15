@@ -1,0 +1,1 @@
+function e(e){e.on(document,`DOMContentLoaded`,function(){var e=document.querySelectorAll(`.ap-army[data-army]`);e.length&&window.ArmySheet&&ArmySheet.load().then(function(){e.forEach(function(e){var t=new URL(e.dataset.army).searchParams.get(`army`),n=e.querySelector(`.ap-army-sheet`);n.innerHTML=ArmySheet.html(18,t),ArmySheet.wire(n)})})})}export{e as default};

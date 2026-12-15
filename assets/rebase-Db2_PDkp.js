@@ -1,0 +1,1 @@
+var e=`/parchrome.com/`.replace(/\/+$/,``),t=e.replace(/[.*+?^${}()|[\]\\]/g,`\\$&`),n=RegExp(`((?:src|href|srcset|poster|action|data-src)=\\\\?["'])/(?!/|${t.slice(1)}/)`,`g`),r=RegExp(`(url\\(\\s*\\\\?["']?)/(?!/|${t.slice(1)}/)`,`g`);function i(t){return!e||!t?t:t.replace(n,`$1${e}/`).replace(r,`$1${e}/`)}export{i as t};

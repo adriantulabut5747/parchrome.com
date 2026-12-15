@@ -1,0 +1,1 @@
+function e(e){e.on(document,`DOMContentLoaded`,()=>{let t=document.getElementById(`clan-tag`),n=document.getElementById(`copy-msg`);t&&e.on(t,`click`,()=>{navigator.clipboard.writeText(t.textContent.trim()).then(()=>{n&&(n.style.display=`block`,e.timeout(()=>{n.style.display=`none`},1500))}).catch(e=>console.error(`Failed to copy:`,e))})})}export{e as default};

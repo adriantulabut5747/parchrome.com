@@ -1,0 +1,63 @@
+{
+  "_readme": "Oct 27 2026: only hcpc.html (the old design) reads this, for its hero photo and sidebar cards (mc-java.js \"HERO BANNER\"). The Minecraft nav and banner tabs live in game-nav.json \"minecraft\".",
+  "desktopSubNav": {
+    "categories": [
+      {
+        "name": "Discover",
+        "image": "/minecrafticons/mc-compass.gif",
+        "link": "/minecraft/",
+        "heroImage": "/minecrafticons/minecarftearth.jpg",
+        "subtitle": "Everything Java, all in one place"
+      },
+      {
+        "name": "Worlds",
+        "image": "/minecrafticons/vanillaworlds.png",
+        "link": "/minecraft/java/worlds",
+        "heroImage": "/minecrafticons/minecraft-hcpc/hcpc3-compresso.jpg",
+        "subtitle": "Survival worlds and custom builds"
+      },
+      {
+        "name": "Seeds",
+        "image": "/minecrafticons/seeds.png",
+        "link": "/minecraft/java/seeds",
+        "heroImage": "/minecrafticons/minecarftearth.jpg",
+        "subtitle": "Good seeds, worth starting on"
+      },
+      {
+        "name": "Resource Packs",
+        "image": "/minecrafticons/mc-resourcepacks-icon.png",
+        "link": "/minecraft/java/resource-packs",
+        "heroImage": "/minecrafticons/warden.jfif",
+        "subtitle": "Packs that change how it looks"
+      },
+      {
+        "name": "Mod Packs",
+        "image": "/minecrafticons/commandblock-minecart.gif",
+        "link": "/minecraft/java/mods",
+        "heroImage": "/minecrafticons/minecarftearth.jpg",
+        "subtitle": "Mods and launchers, tested to run"
+      },
+      {
+        "name": "Shaders",
+        "image": "/minecrafticons/lantern.gif",
+        "link": "/minecraft/java/shaders",
+        "heroImage": "/minecrafticons/minecarftearth.jpg",
+        "subtitle": "From performance friendly to photoreal"
+      },
+      {
+        "name": "Commands",
+        "image": "/minecrafticons/commandblock.gif",
+        "link": "/minecraft/java/commands",
+        "heroImage": "/minecrafticons/minecarftearth.jpg",
+        "subtitle": "Commands that just work in game"
+      },
+      {
+        "name": "Data Packs",
+        "image": "/minecrafticons/books.png",
+        "link": "/minecraft/java/data-packs",
+        "heroImage": "/minecrafticons/minecarftearth.jpg",
+        "subtitle": "New worlds and tweaks, no mods needed"
+      }
+    ]
+  }
+}

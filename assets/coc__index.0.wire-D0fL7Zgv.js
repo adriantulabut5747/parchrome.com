@@ -1,0 +1,1 @@
+function e(e){window.dataLayer=window.dataLayer||[];function t(){dataLayer.push(arguments)}t(`js`,new Date),t(`config`,`G-42H8C1VQYR`)}export{e as default};

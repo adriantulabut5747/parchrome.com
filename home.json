@@ -1,0 +1,55 @@
+{
+  "_readme": "Home page data (/). 'featured' = the Featured Topics groups, in page order. Each group's tiles come from the menus, icons included, so a page added to a menu shows up here on its own: \"cocNav\": true = coc-nav-data.json (lobby, tools, every Town Hall's layouts + armies); \"gameNav\": \"<key>\" = that game's groups/pages in game-nav.json, soon flags included. ?filter views and repeated links are skipped. 'tiles' = extra pages no menu lists (name, sub, link, icon, soon?). 'title'/'link'/'icon' = the group header. Paths are root-absolute.",
+  "featured": [
+    {
+      "title": "Clash of Clans",
+      "link": "/coc/",
+      "icon": "/icons/cocicon.jpg",
+      "cocNav": true
+    },
+    {
+      "title": "Minecraft",
+      "link": "/minecraft/",
+      "icon": "/icons/minecraft.png",
+      "gameNav": "minecraft",
+      "tiles": [
+        {
+          "name": "HCPC World",
+          "sub": "3,000 days on one life",
+          "link": "/minecraft/java/hcpc",
+          "icon": "/minecrafticons/gui/heart_full.png"
+        }
+      ]
+    },
+    {
+      "title": "Genshin Impact",
+      "link": "/genshin-impact/",
+      "icon": "/icons/genshin.jpg",
+      "gameNav": "genshin-impact"
+    },
+    {
+      "title": "Valorant",
+      "link": "/valorant/",
+      "icon": "/icons/valorant.png",
+      "gameNav": "valorant"
+    },
+    {
+      "title": "Clash Royale",
+      "link": "/clash-royale/",
+      "icon": "/icons/clashroyale.webp",
+      "gameNav": "clash-royale"
+    },
+    {
+      "title": "Call of Duty: Mobile",
+      "link": "/call-of-duty-mobile/",
+      "icon": "/icons/codm.png",
+      "gameNav": "call-of-duty-mobile"
+    },
+    {
+      "title": "Tekken 8",
+      "link": "/tekken/",
+      "icon": "/icons/tekken.jpg",
+      "gameNav": "tekken"
+    }
+  ]
+}

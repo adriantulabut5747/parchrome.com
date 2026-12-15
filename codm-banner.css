@@ -1,0 +1,646 @@
+/* ============================================================
+   CODM PAGE BANNER (Oct 29 2026, Adrian picked "Target lock")
+   The CODM take on CoC's .tb card / Minecraft's tool banner / Genshin's gold-framed .gi-tb:
+   one raised box in the page column, a gun in a sunken well on the left, the title, one line,
+   then a strip of live facts (like Minecraft's versions): the season (ggseason, the lobby
+   hero's source) and the page's own counts. A red tab on the top edge, a faint tactical grid,
+   Ghost fading in on the right. (The red reticle corners + top crosshair were removed the
+   same day, Adrian.)
+   Under it, the Loadouts tab's pages as a tray (sunken tray, the current page raised as the
+   grey key, like the TH pages' Layouts / Army / Tools).
+   Markup: /call-of-duty-mobile/loadouts + /attachments. Facts: codm-banner.js + the page.
+   ============================================================ */
+/* SIDE INSET for every CODM sub-page (Oct 29 2026, Adrian: "like the CoC layouts / armies"): desktop =
+   the shared page column (--coc-side, 11layout.css PAGE COLUMN, which the top bar uses too), phones =
+   CoC's 10px. Every margin on /loadouts and /attachments reads this (was 15% / 5%). */
+:root {
+  --codm-side: 10px;
+}
+@media (min-width: 971px) {
+  :root {
+    --codm-side: var(--coc-side, 8.5vw);
+  }
+}
+
+.cb {
+  position: relative;
+  isolation: isolate;
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-height: 196px;
+  margin: 69px var(--codm-side) 0;
+  padding: 26px 30px;
+  overflow: hidden;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  box-shadow: var(--lb-shadow);
+  background:
+    radial-gradient(ellipse 50% 90% at 0% 0%, rgba(194, 59, 59, 0.09), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 32px),
+    var(--lb-box);
+}
+/* the red tab on the top edge (the lobby's .pg-box) */
+.cb::before {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  top: -2px;
+  left: 30px;
+  width: 72px;
+  height: 3px;
+  border-radius: 0 0 2px 2px;
+  background: var(--lb-red);
+}
+/* Ghost, right side: the art's dark left half melts into the box */
+.cb-art {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  background: url('/parchrome.com/images/codm/codm-hero-ghost-red.webp') 82% 34% / cover no-repeat;
+  filter: brightness(0.82) saturate(0.95);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 55%);
+}
+/* scanlines over the art, like the lobby's sunken screens */
+.cb-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+
+/* the gun, in a sunken well (the lobby's loadout-slot look) */
+.cb-ico {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  aspect-ratio: 1;
+  border-radius: var(--lb-r);
+  background:
+    radial-gradient(ellipse 60% 60% at 50% 55%, rgba(194, 59, 59, 0.16), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px),
+    var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+/* the cut-outs carry their Gunsmith backdrop: soften it into the well (the lobby Armory's mask) */
+.cb-ico img {
+  width: 130%;
+  max-width: none;
+  height: auto;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 72%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 40%, transparent 72%);
+}
+.cb-ico {
+  overflow: hidden;
+}
+
+.cb-copy {
+  position: relative;
+  min-width: 0;
+  max-width: 560px;
+}
+.cb-copy p {
+  margin: 0;
+}
+.cb-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8d8f95;
+}
+.cb-kicker::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--lb-red);
+}
+.cb-title {
+  margin: 6px 0 0;
+  font-size: var(--fs-banner-orb-lg); /* font: 11layout.css TOURNEY TITLES */
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #f2f3f5;
+}
+.cb-text {
+  max-width: 46ch; /* stops short of Ghost's face */
+  margin-top: 8px !important;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #a3a5ab;
+}
+
+/* the live facts: label / value / note, split by hairlines (Minecraft's versions strip) */
+.cb-strip {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.cb-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 22px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+.cb-fact:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.cb-fact[hidden] {
+  display: none;
+}
+.cb-fact small {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #7d7f86;
+}
+.cb-fact b {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #f2f3f5;
+  font-variant-numeric: tabular-nums;
+}
+.cb-fact em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: #8a8a8f;
+}
+.cb-fact em i {
+  font-style: normal;
+  color: var(--lb-red-text);
+}
+
+/* the tray under the banner = this page's tabs (Loadouts: MP | BR, Attachments: the gun types):
+   a sunken tray, the picked tab raised out of it as the grey key (the TH pages' Layouts / Army / Tools).
+   Tabs share the width and never shrink below their label; a long tray scrolls inside itself. */
+.cb-tabs {
+  /* .coc-main is a flex column and this tray scrolls sideways (min-height 0): on a long page it
+     was squeezed to 12px. Never shrink it. */
+  flex-shrink: 0;
+  display: flex;
+  gap: 6px;
+  margin: 16px var(--codm-side) 0;
+  padding: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.cb-tabs::-webkit-scrollbar {
+  display: none;
+}
+html body .cb-tabs > a,
+html body .cb-tabs > button {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 2px solid transparent;
+  border-radius: var(--lb-r);
+  background: transparent;
+  box-shadow: none;
+  color: #8d8f95;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+html body .cb-tabs > a:hover,
+html body .cb-tabs > button:hover {
+  color: #e6e8ec;
+  background: rgba(255, 255, 255, 0.03);
+}
+html body .cb-tabs > a[aria-current='page'],
+html body .cb-tabs > [aria-selected='true'],
+html body .cb-tabs > .active {
+  border-color: var(--lb-edge);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #fff;
+}
+/* a tab's count ("8"), a small well inside it */
+.cb-n {
+  min-width: 20px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 10px;
+  color: #8d8f95;
+  font-variant-numeric: tabular-nums;
+}
+[aria-selected='true'] > .cb-n,
+.active > .cb-n {
+  color: #e6e8ec;
+}
+/* a tray of many tabs (Attachments' 9 gun types) fits a desktop column only without its counts;
+   phones keep them (that tray scrolls there anyway) */
+@media (min-width: 971px) {
+  .cb-tabs--many .cb-n {
+    display: none;
+  }
+}
+.cb-tabs svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cb-tabs > :focus-visible {
+  outline: 2px solid var(--lb-red-text);
+  outline-offset: 2px;
+}
+
+/* phones (Oct 29 2026, Adrian: "too tall"): one compact card, ~150px instead of ~275. No gun well
+   (Ghost is behind the copy anyway), the line clamped to one, both facts on one row: the season
+   shows only its number + days left (its name and end date are desktop-only). */
+@media (max-width: 970px) {
+  .cb {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-height: 0;
+    margin: 54px var(--codm-side) 0;
+    padding: 16px 16px 14px;
+  }
+  .cb::before {
+    left: 16px;
+  }
+  .cb-art {
+    width: 70%;
+    opacity: 0.5;
+    background-position: 78% 30%;
+  }
+  .cb-ico {
+    display: none;
+  }
+  .cb-kicker {
+    font-size: 9px;
+  }
+  .cb-title {
+    margin-top: 4px;
+    font-size: 34px;
+  }
+  .cb-text {
+    margin-top: 6px !important;
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cb-strip {
+    flex-wrap: nowrap;
+    margin-top: 10px;
+  }
+  .cb-fact {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 6px;
+    padding: 0 14px;
+  }
+  .cb-fact b {
+    font-size: 13px;
+  }
+  .cb-fact small,
+  .cb-fact b,
+  .cb-fact em {
+    white-space: nowrap;
+  }
+  .cb-fact em {
+    font-size: 11px;
+  }
+  /* the count's note ("4 modes", "4 verified · MP + BR") is desktop-only: it wrapped the row */
+  .cb-fact:not(#cbSeason) em {
+    display: none;
+  }
+  #cbSeason b,
+  .cb-end {
+    display: none;
+  }
+  .cb-tabs {
+    margin: 10px var(--codm-side) 0;
+    padding: 4px;
+  }
+  html body .cb-tabs > a,
+  html body .cb-tabs > button {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 10.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .cb-tabs > * {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   FILTER BARS + CARDS on the CODM sub-pages (Oct 29 2026, Adrian: "the sunken and raised css
+   should be applied here"). CoC recipe: every chip / switch is a sunken well at rest and rises as
+   the grey key when picked (th-layouts.css "TABS + CARD ACTIONS"), never a white or red pill.
+   `html body` because each page's own <style> comes after this file.
+   ============================================================ */
+/* chips (Loadouts' game modes): one row, scrolls on phones */
+html body .codm-pill-wrap {
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 var(--codm-side) 20px;
+}
+html body .codm-pill-wrap::-webkit-scrollbar {
+  display: none;
+}
+html body .codm-pill-wrap[hidden] {
+  display: none;
+}
+html body .codm-pill-row {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  min-width: 100%;
+}
+html body .codm-pill-wrap .codm-pill,
+html body .codm-switch .codm-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: 2px solid transparent;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+  color: #8d8f95;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+html body .codm-pill-wrap .codm-pill:hover,
+html body .codm-switch .codm-pill:hover {
+  color: #e6e8ec;
+}
+html body .codm-pill-wrap .codm-pill.active,
+html body .codm-switch .codm-pill.active {
+  border-color: var(--lb-edge);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #fff;
+}
+html body .codm-pill:focus-visible {
+  outline: 2px solid var(--lb-red-text);
+  outline-offset: 2px;
+}
+html body .codm-pill-dot {
+  display: none;
+}
+/* Attachments' MP | BR: a small two-way switch in the search row (one well, the picked side raised) */
+html body .codm-switch {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  margin-left: 10px;
+  padding: 4px;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+html body .codm-switch .codm-pill {
+  height: 36px;
+  padding: 0 12px;
+  background: transparent;
+  box-shadow: none;
+}
+/* the sort key = the grey raised key (it was the browser's white button on Attachments) */
+html body .codm-sort-btn {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+}
+html body .codm-sort-btn:hover {
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+/* the sort menu = a raised box; View more = a grey key; loadout cards = raised boxes */
+html body .codm-sort-menu {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+html body .codm-viewmore-btn {
+  height: 44px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+}
+html body .codm-viewmore-btn:hover {
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+html body .codm-grid .gun-card {
+  overflow: hidden;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  transition: transform 0.25s var(--lb-ease, ease), box-shadow 0.25s ease, background-color 0.25s ease;
+}
+@media (hover: hover) {
+  html body .codm-grid .gun-card:hover {
+    background: var(--lb-box-hover);
+    box-shadow: var(--lb-shadow-hover);
+  }
+}
+/* a tab with nothing in it yet (Loadouts' BR): one raised box, said plainly */
+.codm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 4px var(--codm-side) 48px;
+  padding: 40px 20px;
+  text-align: center;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background:
+    radial-gradient(ellipse 50% 70% at 50% 40%, rgba(194, 59, 59, 0.08), transparent 70%),
+    var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+.codm-empty[hidden] {
+  display: none;
+}
+.codm-empty svg {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: #5d5f66;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.codm-empty b {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #f2f3f5;
+}
+.codm-empty span {
+  max-width: 44ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #9a9da1;
+}
+.codm-empty button {
+  margin-top: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.codm-empty button:hover {
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+@media (max-width: 600px) {
+  html body .codm-switch {
+    margin-left: 8px;
+  }
+  html body .codm-switch .codm-pill {
+    padding: 0 9px;
+  }
+}
+
+/* SEARCH ROW (Oct 29 2026): the site's sunken search bar (.lb-search, 11layout.css) grows; the sort
+   key and Attachments' MP | BR switch sit beside it at its height. Phones: the bar takes the whole
+   first row, the rest share the second. */
+html body .codm-search-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+html body .codm-find {
+  flex: 1 1 260px;
+  min-width: 0;
+  padding: 4px 4px 4px 18px;
+}
+html body .codm-find .lb-search-input {
+  font-family: 'Sora', 'Oxanium', sans-serif;
+}
+.codm-find .lb-search-input::-webkit-search-cancel-button {
+  display: none; /* our own ✕ below */
+}
+.codm-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+html body .codm-find-clear {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #9a9da1;
+  font-size: 11px;
+  cursor: pointer;
+}
+html body .codm-find-clear:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+html body .codm-search-wrap .codm-sort-wrap {
+  flex: none;
+  margin: 0;
+}
+html body .codm-search-wrap .codm-sort-btn {
+  width: auto;
+  height: 52px;
+  padding: 0 16px;
+  justify-content: space-between;
+}
+html body .codm-search-wrap .codm-switch {
+  margin: 0;
+  padding: 6px;
+}
+html body .codm-search-wrap .codm-switch .codm-pill {
+  height: 40px;
+  padding: 0 14px;
+}
+@media (max-width: 600px) {
+  html body .codm-find {
+    flex-basis: 100%;
+  }
+  html body .codm-search-wrap .codm-sort-wrap {
+    flex: 1 1 auto;
+  }
+  html body .codm-search-wrap .codm-sort-btn {
+    width: 100%;
+    height: 48px;
+  }
+  html body .codm-search-wrap .codm-switch .codm-pill {
+    height: 36px;
+  }
+}
+html body .codm-search-wrap {
+  margin-bottom: 20px;
+}

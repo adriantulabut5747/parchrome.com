@@ -1,0 +1,285 @@
+{
+  "townhalls": [
+    {
+      "id": "th18",
+      "label": "TH18",
+      "layoutHref": "/coc/town-hall-18/layouts",
+      "layoutIcon": "/icons/th18icon.png",
+      "armyHref": "/coc/town-hall-18/army",
+      "armyIcon": "/clashofclans/th18army/th17-army.webp",
+      "navIcon": "/icons/coc-nav/th18.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th18.webp",
+      "activeOn": ["/coc/town-hall-18/layouts", "/coc/town-hall-18/army"]
+    },
+    {
+      "id": "th17",
+      "label": "TH17",
+      "layoutHref": "/coc/town-hall-17/layouts",
+      "layoutIcon": "/icons/th17icon.webp",
+      "armyHref": "/coc/town-hall-17/army",
+      "armyIcon": "/clashofclans/th17army/th17-troops.webp",
+      "navIcon": "/icons/coc-nav/th17.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th17.webp",
+      "activeOn": ["/coc/town-hall-17/layouts", "/coc/town-hall-17/army"]
+    },
+    {
+      "id": "th16",
+      "label": "TH16",
+      "layoutHref": "/coc/town-hall-16/layouts",
+      "layoutIcon": "/icons/th16icon.webp",
+      "armyHref": "/coc/town-hall-16/army",
+      "armyIcon": "/clashofclans/th16army/th16-army.webp",
+      "navIcon": "/icons/coc-nav/th16.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th16.webp",
+      "activeOn": ["/coc/town-hall-16/layouts", "/coc/town-hall-16/army"]
+    },
+    {
+      "id": "th15",
+      "label": "TH15",
+      "layoutHref": "/coc/town-hall-15/layouts",
+      "layoutIcon": "/icons/th15icon.webp",
+      "armyHref": "/coc/town-hall-15/army",
+      "armyIcon": "/clashofclans/th15army/th15-army.webp",
+      "navIcon": "/icons/coc-nav/th15.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th15.webp",
+      "activeOn": ["/coc/town-hall-15/layouts", "/coc/town-hall-15/army"]
+    },
+    {
+      "id": "th14",
+      "label": "TH14",
+      "layoutHref": "/coc/town-hall-14/layouts",
+      "layoutIcon": "/icons/th14icon.webp",
+      "armyHref": "/coc/town-hall-14/army",
+      "armyIcon": "/clashofclans/th14army/th14-army.webp",
+      "navIcon": "/icons/coc-nav/th14.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th14.webp",
+      "activeOn": ["/coc/town-hall-14/layouts", "/coc/town-hall-14/army"]
+    },
+    {
+      "id": "th13",
+      "label": "TH13",
+      "layoutHref": "/coc/town-hall-13/layouts",
+      "layoutIcon": "/icons/th13icon.webp",
+      "armyHref": "/coc/town-hall-13/army",
+      "armyIcon": "/clashofclans/th13army/th13-army.webp",
+      "navIcon": "/icons/coc-nav/th13.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th13.webp",
+      "activeOn": ["/coc/town-hall-13/layouts", "/coc/town-hall-13/army"]
+    },
+    {
+      "id": "th12",
+      "label": "TH12",
+      "layoutHref": "/coc/town-hall-12/layouts",
+      "layoutIcon": "/icons/th12icon.webp",
+      "armyHref": "/coc/town-hall-12/army",
+      "armyIcon": "/clashofclans/th12army/th12-army.webp",
+      "navIcon": "/icons/coc-nav/th12.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th12.webp",
+      "activeOn": ["/coc/town-hall-12/layouts", "/coc/town-hall-12/army"]
+    },
+    {
+      "id": "th11",
+      "label": "TH11",
+      "layoutHref": "/coc/town-hall-11/layouts",
+      "layoutIcon": "/icons/th11icon.webp",
+      "armyHref": "/coc/town-hall-11/army",
+      "armyIcon": "/clashofclans/th11army/th11-army.webp",
+      "navIcon": "/icons/coc-nav/th11.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th11.webp",
+      "activeOn": ["/coc/town-hall-11/layouts", "/coc/town-hall-11/army"]
+    },
+    {
+      "id": "th10",
+      "label": "TH10",
+      "layoutHref": "/coc/town-hall-10/layouts",
+      "layoutIcon": "/icons/th10icon.webp",
+      "armyHref": "/coc/town-hall-10/army",
+      "armyIcon": "/clashofclans/th10army/th10-army.webp",
+      "navIcon": "/icons/coc-nav/th10.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th10.webp",
+      "activeOn": ["/coc/town-hall-10/layouts", "/coc/town-hall-10/army"]
+    },
+    {
+      "id": "th9",
+      "label": "TH9",
+      "layoutHref": "/coc/town-hall-9/layouts",
+      "layoutIcon": "/icons/th9icon.webp",
+      "armyHref": "/coc/town-hall-9/army",
+      "armyIcon": "/clashofclans/th9army/th9-army.webp",
+      "navIcon": "/icons/coc-nav/th9.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th9.webp",
+      "activeOn": ["/coc/town-hall-9/layouts", "/coc/town-hall-9/army"]
+    },
+    {
+      "id": "th8",
+      "label": "TH8",
+      "layoutHref": "/coc/town-hall-8/layouts",
+      "layoutIcon": "/icons/th8icon.webp",
+      "armyHref": "/coc/town-hall-8/army",
+      "armyIcon": "/clashofclans/th8army/th8-army.webp",
+      "navIcon": "/icons/coc-nav/th8.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th8.webp",
+      "activeOn": ["/coc/town-hall-8/layouts", "/coc/town-hall-8/army"]
+    }
+  ],
+  "guides": [
+    {
+      "id": "tracker",
+      "hot": true,
+      "name": "Player Tracker",
+      "label": "Player Tracker",
+      "href": "/coc/tools/player-tracker",
+      "icon": "/clashofclans/leagues/legend.webp",
+      "desc": "Look up any player by tag",
+      "activeOn": ["/coc/tools/player-tracker"],
+      "activePrefix": ["/coc/player/", "/coc/clan/"],
+      "crumbParent": {
+        "text": "Tools",
+        "href": "/coc/tools/"
+      }
+    },
+    {
+      "id": "equipments",
+      "hot": true,
+      "name": "Equipments",
+      "label": "Equipments",
+      "href": "/coc/tools/equipment",
+      "icon": "/icons/fireball.webp",
+      "activeOn": ["/coc/tools/equipment"],
+      "desc": "Every hero item, every level",
+      "crumbParent": {
+        "text": "Tools",
+        "href": "/coc/tools/"
+      }
+    },
+    {
+      "id": "armymaker",
+      "hot": true,
+      "name": "Army Maker",
+      "label": "Army Maker",
+      "href": "/coc/tools/army-maker",
+      "icon": "/clashofclans/coctools/army-camp.webp",
+      "activeOn": ["/coc/tools/army-maker"],
+      "desc": "Build an army, share the link",
+      "crumbParent": {
+        "text": "Tools",
+        "href": "/coc/tools/"
+      }
+    },
+    {
+      "id": "damagecalc",
+      "hot": true,
+      "name": "Damage Calculator",
+      "label": "Damage Calc.",
+      "href": "/coc/tools/damage-calculator",
+      "icon": "/clashofclans/buildings/monolith/1.webp",
+      "activeOn": ["/coc/tools/damage-calculator"],
+      "desc": "Which spells take it down",
+      "crumbParent": {
+        "text": "Tools",
+        "href": "/coc/tools/"
+      }
+    },
+    {
+      "id": "legends",
+      "name": "Legend Tracker",
+      "label": "Legend Tracker",
+      "href": "/coc/tools/legend-tracker",
+      "icon": "/icons/legend-trophy.webp",
+      "desc": "Every Legend hit, trophies each",
+      "activeOn": ["/coc/tools/legend-tracker"],
+      "crumbParent": {
+        "text": "Tools",
+        "href": "/coc/tools/"
+      }
+    },
+    {
+      "id": "warplanner",
+      "name": "War Planner",
+      "label": "War Planner",
+      "href": "/coc/tools/war-planner",
+      "icon": "/icons/war-planner.webp",
+      "desc": "Give every attacker a target",
+      "activeOn": ["/coc/tools/war-planner"],
+      "crumbParent": {
+        "text": "Tools",
+        "href": "/coc/tools/"
+      }
+    },
+    {
+      "id": "leaderboards",
+      "name": "Leaderboards",
+      "label": "Leaderboards",
+      "href": "/coc/tools/leaderboards",
+      "icon": "/icons/leaderboards.webp",
+      "activeOn": ["/coc/tools/leaderboards"],
+      "desc": "World and PH top 200",
+      "crumbParent": {
+        "text": "Tools",
+        "href": "/coc/tools/"
+      }
+    },
+    {
+      "id": "wallcalc",
+      "name": "Wall Calculator",
+      "label": "Wall Calc.",
+      "href": "/coc/tools/walls",
+      "icon": "/clashofclans/coctools/walls/wall-18.webp",
+      "activeOn": ["/coc/tools/walls"],
+      "desc": "Gold to max your walls",
+      "crumbParent": {
+        "text": "Tools",
+        "href": "/coc/tools/"
+      }
+    },
+    {
+      "id": "tierlist",
+      "name": "Tier List",
+      "label": "Tier List",
+      "href": "/coc/tools/tier-list",
+      "icon": "/clashofclans/coctools/units/dragon.webp",
+      "activeOn": ["/coc/tools/tier-list"],
+      "desc": "Rank troops or hero equipment",
+      "crumbParent": {
+        "text": "Tools",
+        "href": "/coc/tools/"
+      }
+    },
+    {
+      "id": "glossary",
+      "name": "Glossary",
+      "label": "Glossary",
+      "href": "/coc/tools/slang",
+      "icon": "/icons/Book_of_Everything.webp",
+      "activeOn": ["/coc/tools/slang"],
+      "desc": "Clash slang, explained",
+      "crumbParent": {
+        "text": "Tools",
+        "href": "/coc/tools/"
+      }
+    }
+  ],
+  "primaryNav": {
+    "home": {
+      "href": "/coc/",
+      "label": "Lobby",
+      "icon": "/icons/coc-nav/lobby.webp"
+    },
+    "layouts": {
+      "href": "/coc/town-hall-18/layouts",
+      "label": "Layouts",
+      "icon": "/icons/coc-nav/th18.webp"
+    },
+    "armies": {
+      "href": "/coc/town-hall-18/army",
+      "label": "Armies",
+      "icon": "/icons/coc-nav/barracks-th18.webp"
+    },
+    "guides": {
+      "href": "/coc/tools/",
+      "label": "Tools",
+      "icon": "/icons/coc-nav/tools.webp"
+    }
+  },
+  "upcoming": []
+}

@@ -1,0 +1,1 @@
+function e(e){e.on(window,`load`,()=>{document.documentElement.classList.add(`loaded`)})}export{e as default};
