@@ -4951,6 +4951,7 @@ html:root body .ct-title {
   html body .mct-gen:has(#anvTree) { grid-template-columns: minmax(0, 1fr) minmax(0, 540px); }
   html body .anv-kids > .anv-leaf { width: auto; flex: 1 1 84px; min-width: 66px; max-width: 96px; padding: 7px 3px; font-size: 10.5px; }
   html body .anv-leaf span { overflow-wrap: normal; word-break: normal; hyphens: none; }
+  html body .main .cir-range input[type='range'], html body .main .cir-layer { accent-color: var(--game-accent, var(--mch-red)); }
 }
 
 /* ============ SECOND BAR = SIDEBAR (desktop only, Dec 15 2026) ============
