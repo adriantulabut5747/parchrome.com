@@ -45,8 +45,11 @@ const DATA_FILES = {
   'articles.json': 'articles.json',
 };
 fs.mkdirSync(out.data, { recursive: true });
+// The nav data is edited in this repo now (Dec 15 2026: CODM Sensitivity and HUD Settings), so a
+// re-import only writes the files that are missing. Delete one first to take today's copy again.
 for (const [from, to] of Object.entries(DATA_FILES)) {
-  fs.copyFileSync(path.join(oldSite, from), path.join(out.data, to));
+  const dest = path.join(out.data, to);
+  if (!fs.existsSync(dest)) fs.copyFileSync(path.join(oldSite, from), dest);
 }
 
 // ---------- 2. Static files at their old addresses ----------

@@ -277,10 +277,15 @@
           },
           {
             "name": "Sensitivity",
-            "link": "",
-            "soon": true,
+            "link": "/call-of-duty-mobile/sensitivity",
             "icon": "/icons/codm-nav/sensitivity.webp",
-            "sub": "Settings for each device"
+            "sub": "Camera, firing and gyro codes"
+          },
+          {
+            "name": "HUD Settings",
+            "link": "/call-of-duty-mobile/hud-settings",
+            "icon": "<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2.5\"/><circle cx=\"7.5\" cy=\"12\" r=\"2\"/><circle cx=\"16\" cy=\"10.5\" r=\"1.2\"/><circle cx=\"18.2\" cy=\"13.5\" r=\"1.2\"/>",
+            "sub": "Finger layouts and fire mode"
           }
         ],
         "link": "/call-of-duty-mobile/tools"

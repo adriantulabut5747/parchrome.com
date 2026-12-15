@@ -1,4 +1,5 @@
 import type { Config } from '@react-router/dev/config';
+import added from './app/legacy/added.json' with { type: 'json' };
 import pages from './app/legacy/pages.json' with { type: 'json' };
 
 // A static site: every page is built to its own HTML file at build time
@@ -11,7 +12,7 @@ export default {
   // GitHub Pages serves the repo under /parchrome.com/; set BASE_PATH for that build.
   basename: process.env.BASE_PATH || '/',
   prerender: {
-    paths: () => pages.map(p => p.path),
+    paths: () => [...pages, ...added].map(p => p.path), // old pages + new React pages (app/legacy/allPages.ts)
     concurrency: 8,
   },
 } satisfies Config;

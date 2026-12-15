@@ -4565,3 +4565,14 @@ html body :is(.cb-title, .ct-title, .pg-title, .li-title, .li-row-title) {
   font-weight: 900;
   letter-spacing: 0.01em;
 }
+/* Dec 15 2026, Adrian: "Match titles". The CODM / Valorant / Clash Royale page banners and section
+   titles take the same sizes as every other game (CoC .tb-title, Minecraft, Genshin): 40px banners and
+   32-40px section titles on PC, 28px and 24px on phones. Was 57px / 34px (CODM, Valorant) and 41px / 30px
+   (Clash Royale). The Valorant lobby's big hero title (.vh-title) keeps its own size. */
+html:root body .cb-title:not(.vh-title) {
+  font-size: var(--fs-banner-orb);
+  line-height: 1.04;
+}
+html:root body .ct-title {
+  font-size: var(--fs-title-orb);
+}

@@ -1,0 +1,278 @@
+/* CODM Sensitivity (se-) and HUD Settings (hd-), Dec 15 2026. Built on codm-tools.css: the boxes
+   (.cc-box), labels (.cc-label), inputs (.cc-name), code well (.cc-code), buttons (.ct-key), notes,
+   steps and section heads are the Color Codes page's own, so the pages match. Only what is new is here. */
+
+/* ---- Sensitivity ---- */
+.se-text {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a3a5ab;
+}
+.se-start {
+  display: flex;
+  gap: 8px;
+}
+.se-start .se-std {
+  width: 120px;
+  flex: none;
+}
+.se-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px; /* a finger-sized target, though it reads as a link */
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lb-red-text, #ff6b6b);
+  font: 600 13px 'Sora', 'Oxanium', sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.se-link:hover {
+  color: #fff;
+}
+.cc-label.se-gap {
+  margin-top: 8px;
+}
+.ct-key.se-ghost {
+  background: var(--lb-raise, #2a2b30);
+  border-color: var(--lb-edge);
+}
+.ct-key:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.se-msg {
+  min-height: 19px;
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: #7fd6a0;
+}
+.se-msg.is-bad {
+  color: var(--lb-red-text, #ff6b6b);
+}
+.se-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.se-ghead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 22px;
+  margin-bottom: 6px;
+}
+.se-ghead h3,
+.hd-modes h3 {
+  margin: 0;
+  font: 700 13px 'Orbitron', sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #f2f3f5;
+}
+.se-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #c8cbcd;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.se-switch input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--lb-red);
+  cursor: pointer;
+}
+.se-rows {
+  display: grid;
+  gap: 6px;
+}
+.se-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #dfe1e5;
+}
+.se-in {
+  width: 92px;
+  height: 40px;
+  flex: none;
+  padding: 0 10px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+  color: #fff;
+  font: 600 15px ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  text-align: right;
+  caret-color: var(--lb-red);
+  -moz-appearance: textfield;
+}
+.se-in::-webkit-inner-spin-button,
+.se-in::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+.se-in:focus {
+  outline: none;
+  border-color: #000;
+}
+.se-in:disabled {
+  color: #7d7f86;
+}
+.se-group.is-off .se-row {
+  color: #7d7f86;
+}
+
+/* ---- HUD Settings ---- */
+.hd-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.hd-lt { --hd: #5aa9ff; }
+.hd-rt { --hd: #ff5d5d; }
+.hd-li { --hd: #f2b84b; }
+.hd-ri { --hd: #4fd08a; }
+/* a phone on its side: 20:9 */
+.hd-phone {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 20 / 9;
+  overflow: hidden;
+  border: 3px solid #050506;
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 70% 10%, rgba(255, 255, 255, 0.06), transparent 60%),
+    linear-gradient(160deg, #2a2d33, #16171a);
+  box-shadow: 0 0 0 2px var(--lb-edge), 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.hd-map {
+  position: absolute;
+  top: 5%;
+  left: 3%;
+  width: 14%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  font: 700 clamp(7px, 1.8cqw, 11px) 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #8d8f95;
+}
+.hd-aim {
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  transform: translateY(-50%);
+  font: 600 clamp(7px, 1.9cqw, 12px) 'Sora', sans-serif;
+  color: rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+.hd-btn {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--hd);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--hd) 22%, rgba(10, 10, 12, 0.7));
+  font: 700 clamp(7px, 2.1cqw, 12px) 'Sora', sans-serif;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-align: center;
+  line-height: 1;
+}
+.hd-btn--big {
+  font-size: clamp(8px, 2.4cqw, 14px);
+  background: color-mix(in srgb, var(--hd) 32%, rgba(10, 10, 12, 0.7));
+}
+.hd-legend ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hd-legend li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 2px 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #a3a5ab;
+}
+.hd-legend li b {
+  font-size: 13.5px;
+  color: #f2f3f5;
+}
+.hd-legend li span {
+  grid-column: 2;
+}
+.hd-dot {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid var(--hd);
+  background: color-mix(in srgb, var(--hd) 35%, transparent);
+}
+.hd-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.hd-modes p {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #b9bbc0;
+}
+.hd-modes .hd-best {
+  color: #f2f3f5;
+  font-weight: 600;
+}
+
+@media (max-width: 1150px) and (min-width: 971px) {
+  .se-groups,
+  .hd-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 970px) {
+  .se-groups,
+  .hd-wrap,
+  .hd-modes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .se-start .se-std {
+    width: 100px;
+  }
+  /* the phone picture takes the box's full width */
+  .cc-box.hd-screen {
+    padding: 8px;
+  }
+  .hd-phone {
+    border-radius: 14px;
+  }
+}
