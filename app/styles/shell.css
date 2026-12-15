@@ -4835,8 +4835,13 @@ html:root body .ct-title {
   html body .sidebar .top-box { box-shadow: inset 0 -1px 0 #26282e; }
   html body .sidebar .games-container::after { background: #26282e; }
   html body .sidebar a.active,
-  html body .sidebar .game.active,
-  html body .sidebar .triple-a-game.active { background: #1f2026; box-shadow: none; }
+  html body .sidebar .games-container .game.active,
+  html body .sidebar .triple-a-list .triple-a-game.active,
+  html body .sidebar .top-box a.active { background: #1f2026; box-shadow: none; }
+  html body .sidebar a.active:hover,
+  html body .sidebar .games-container .game.active:hover,
+  html body .sidebar .triple-a-list .triple-a-game.active:hover,
+  html body .sidebar .top-box a.active:hover { background: #25262c; }
   html body .sidebar a.active::before,
   html body .sidebar .game.active::before { background: rgb(194, 59, 59); }
   html body .sidebar .sidebar-icon,
