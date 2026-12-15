@@ -4988,4 +4988,6 @@ html:root body .ct-title {
   html body .pt-slot { border-radius: 8px; }
   /* The hidden strip used to fill the top of the first section; close the gap. */
   html body .mch-hero-tabs + .mch-ch .mch-frame > .mch-sec:first-of-type { margin-top: 0; }
+  /* The banner's red corner wash was a glow; the chips it kept readable are gone. */
+  html body .coc-content .tb::before { content: none; }
 }
