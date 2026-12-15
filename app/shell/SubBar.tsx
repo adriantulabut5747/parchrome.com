@@ -79,21 +79,27 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
     setEnds({ start: max <= 1 || sc.scrollLeft <= 2, end: max <= 1 || sc.scrollLeft >= max - 2 });
   }, []);
 
-  // Bring the page you're on into the middle of the row.
+  // Bring the page you're on into the middle of the row. Measured from the
+  // scroller itself, since the item sits inside a group.
+  const touched = useRef(false); // the visitor has moved the row themselves
   const centre = useCallback((smooth: boolean) => {
     const sc = scrollRef.current;
     const el = sc?.querySelector<HTMLElement>('[data-here]');
     if (!sc || !el) return;
-    const to = Math.max(0, Math.min(el.offsetLeft - (sc.clientWidth - el.offsetWidth) / 2, sc.scrollWidth - sc.clientWidth));
+    const at = sc.scrollLeft + el.getBoundingClientRect().left - sc.getBoundingClientRect().left;
+    const to = Math.max(0, Math.min(at - (sc.clientWidth - el.offsetWidth) / 2, sc.scrollWidth - sc.clientWidth));
     if (smooth && !reduced()) sc.scrollTo({ left: to, behavior: 'smooth' });
     else sc.scrollLeft = to;
   }, []);
 
+  // First paint: measure, which may widen the scroller, then centre once
+  // that width is in place (the second effect runs after "over" settles).
+  useIsoLayout(() => { measure(); }, [nav.tabs.length]);
   useIsoLayout(() => {
+    if (!touched.current) centre(false);
     measure();
-    centre(false);
     setReady(true);
-  }, [nav.tabs.length]);
+  }, [over, centre]);
 
   const seen = useRef(hereKey);
   useEffect(() => {
@@ -111,23 +117,28 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
     const ro = new ResizeObserver(() => measure());
     ro.observe(rail); ro.observe(row);
     // Web fonts change the labels' widths once they arrive.
-    document.fonts?.ready.then(() => { measure(); centre(false); }).catch(() => {});
+    document.fonts?.ready.then(() => { measure(); if (!touched.current) centre(false); }).catch(() => {});
     // A plain mouse wheel turns the row while it's wider than its space.
     const onWheel = (e: WheelEvent) => {
       if (sc.scrollWidth - sc.clientWidth <= 1 || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       e.preventDefault();
+      touched.current = true;
       sc.scrollLeft += e.deltaY;
     };
     sc.addEventListener('wheel', onWheel, { passive: false });
+    const onTouch = () => { touched.current = true; };
+    sc.addEventListener('pointerdown', onTouch, { passive: true });
     return () => {
       sc.removeEventListener('scroll', onScroll);
       sc.removeEventListener('wheel', onWheel);
+      sc.removeEventListener('pointerdown', onTouch);
       ro.disconnect();
       cancelAnimationFrame(raf);
     };
   }, [measure, centre]);
 
   const glide = (dir: 1 | -1) => {
+    touched.current = true;
     const sc = scrollRef.current;
     if (sc) sc.scrollBy({ left: dir * Math.round(sc.clientWidth * 0.75), behavior: reduced() ? 'auto' : 'smooth' });
   };
