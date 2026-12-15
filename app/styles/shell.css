@@ -4823,3 +4823,22 @@ html:root body .ct-title {
   html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search-wrap { width: 200px; }
   html body .stb-id { max-width: calc(50% - 114px); }
 }
+
+/* ============================================================
+   FLAT SIDEBAR (desktop only)
+   Solid colours and thin plain lines, to match the flat second bar:
+   no gradient divider, no raised/bevelled active pill, no inset
+   highlights. Layout, spacing and behaviour are unchanged. Phones
+   (970px and under) keep the drawer exactly as it was. */
+@media (min-width: 971px) {
+  html body .sidebar { background: #0f0f10; border-right: 1px solid #26282e; }
+  html body .sidebar .top-box { background: #131418; box-shadow: none; border-bottom: 1px solid #26282e; }
+  html body .sidebar .games-container::after { background: #26282e; }
+  html body .sidebar a.active,
+  html body .sidebar .game.active,
+  html body .sidebar .triple-a-game.active { background: #1f2026; box-shadow: none; }
+  html body .sidebar a.active::before,
+  html body .sidebar .game.active::before { background: rgb(194, 59, 59); }
+  html body .sidebar .sidebar-icon,
+  html body .sidebar .tripleimg { box-shadow: none; }
+}
