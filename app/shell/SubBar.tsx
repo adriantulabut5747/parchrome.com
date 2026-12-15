@@ -78,7 +78,10 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
     const tw = cover ? 300 : 236;
     const want = n <= 2 ? n : n <= 4 ? 2 : n <= 9 || cover ? 3 : n <= 16 ? 4 : 5;
     const cols = Math.max(1, Math.min(want, Math.floor((colR - colL - 24) / tw)));
-    const width = Math.min(colR - colL, cols * tw + (cols - 1) * 6 + 24);
+    let width = Math.min(colR - colL, cols * tw + (cols - 1) * 4 + 20);
+    // Nearly as wide as the page column: take all of it, so both edges line
+    // up with the content instead of sitting a few pixels in.
+    if (colR - colL - width < 64) width = colR - colL;
     const r = tab.getBoundingClientRect();
     const left = Math.round(Math.min(Math.max(colL, r.left + r.width / 2 - width / 2), colR - width));
     return { left, top: Math.round(b.bottom + 8), width: Math.round(width), cols };
