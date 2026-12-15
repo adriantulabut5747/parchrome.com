@@ -4842,6 +4842,10 @@ html:root body .ct-title {
   html body .sidebar .games-container .game.active:hover,
   html body .sidebar .triple-a-list .triple-a-game.active:hover,
   html body .sidebar .top-box a.active:hover { background: #25262c; }
+  html body .sidebar .top-box-item:not(.active):hover,
+  html body .sidebar .games-container .game:not(.active):hover,
+  html body .sidebar .triple-a-list .triple-a-game:hover,
+  html body .sidebar .triple-a-header:hover { background: #18191d; }
   html body .sidebar a.active::before,
   html body .sidebar .game.active::before { background: rgb(194, 59, 59); }
   html body .sidebar .sidebar-icon,
