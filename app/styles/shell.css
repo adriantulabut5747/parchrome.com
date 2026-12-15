@@ -4594,9 +4594,9 @@ html:root body .ct-title {
    Layer 1 (.secondary-top-bar, 64px): the section's name and picture on
    the left (.stb-id), search in the middle, the page's own buttons on the
    right. Its old trail and links are hidden here; phones still use them.
-   Layer 2 (.stb2, 48px, right under it): the trail on the left, the
-   section's groups on the right as a row of keys in one sunken track.
-   Each group opens a menu box of picture rows (.stb2-panel).
+   Layer 2 (.stb2, 48px, right under it): the trail on the left, then every
+   page of the section as small text in one sunken track, group by group,
+   scrolling sideways with arrow keys when it doesn't fit (no menus).
 
    The page scroller (.coc-main) moves down by layer 2's height, so every
    page keeps its own gap under the bars without touching its stylesheet;
@@ -4680,7 +4680,7 @@ html:root body .ct-title {
   body.search-modal-open .stb2 { z-index: 14; }
 
   /* trail: grey steps, the page you're on in white */
-  html body .stb2-trail { flex: 1 1 0; min-width: 0; }
+  html body .stb2-trail { flex: 0 1 auto; min-width: 0; max-width: 34%; }
   html body .stb2-trail ol {
     display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; min-width: 0;
     font: 500 13px/1 'Sora', sans-serif; letter-spacing: 0;
@@ -4702,156 +4702,99 @@ html:root body .ct-title {
   html body .stb2-trail [aria-current] { color: #eef0f3; font-weight: 600; min-width: 0; }
   html body .stb2-sep { flex: none; width: 12px; height: 12px; fill: none; stroke: #4e525a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* tabs: one sunken track (the Clash tabs' well) holding a key for each
-     group; the group you're in is the raised grey key. Right end, the same
-     place on every page of a section. */
-  html body .stb2-tabs {
-    position: relative; flex: none; margin-left: auto;
-    display: flex; align-items: stretch; gap: 2px;
-    height: 36px; padding: 3px; box-sizing: border-box;
+  /* ---- The row: every page of the section, small text in one sunken
+     track (the Clash tabs' well). Each group starts with its name in the
+     panels' Oxanium caps; a hairline sits between groups. The page you're
+     on is the one raised grey key. When the row is wider than its space it
+     scrolls sideways under soft edge fades, with a grey key at each end. */
+  html body .stb2-rail {
+    flex: 1 1 0; min-width: 0; height: 34px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  html body .stb2-scroll {
+    position: relative; flex: 0 1 auto; min-width: 0; max-width: 100%; height: 34px;
+    box-sizing: border-box; padding: 3px;
     border-radius: calc(var(--lb-r) + 2px);
     background: var(--lb-well);
     box-shadow: var(--lb-ring-well), 0 1px 0 rgba(255, 255, 255, 0.05);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    --fl: 0px; --fr: 0px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
   }
-  html body .stb2-tab {
-    position: relative; display: flex; align-items: stretch;
-    padding: 0; border: 0; background: none; cursor: pointer;
-    color: #8b9099; text-decoration: none;
-    font: 600 13px/1 'Sora', sans-serif; letter-spacing: -0.005em;
+  html body .stb2-scroll::-webkit-scrollbar { display: none; }
+  html body .stb2-scroll.fade-l { --fl: 28px; }
+  html body .stb2-scroll.fade-r { --fr: 28px; }
+  html body .stb2-rail.is-over .stb2-scroll { flex: 1 1 0; }
+  @media (scripting: enabled) {
+    html body .stb2-scroll:not(.is-ready) .stb2-row { opacity: 0; }
+    html body .stb2-row { transition: opacity 0.14s ease; }
+  }
+
+  html body .stb2-row { display: flex; align-items: stretch; width: max-content; height: 100%; }
+  html body .stb2-group { display: flex; align-items: stretch; gap: 1px; }
+  html body .stb2-group + .stb2-group { margin-left: 9px; padding-left: 9px; position: relative; }
+  html body .stb2-group + .stb2-group::before {
+    content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 1px;
+    background: #2b2d35; box-shadow: 1px 0 0 rgba(0, 0, 0, 0.45);
+  }
+
+  html body .stb2-item,
+  html body .stb2-label {
+    flex: none; display: flex; align-items: center; height: 100%;
+    padding: 0 10px; box-sizing: border-box; border-radius: var(--lb-r);
+    white-space: nowrap; text-decoration: none; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
   }
-  html body .stb2-tab-in {
-    display: flex; align-items: center; gap: 8px; margin: 0; padding: 0 12px;
-    border-radius: var(--lb-r);
-    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+  html body .stb2-item { color: #969aa3; font: 500 12.5px/1 'Sora', sans-serif; letter-spacing: -0.004em; }
+  html body .stb2-label {
+    padding: 0 8px 0 7px; color: #636770;
+    font: 800 10.5px/1 'Oxanium', sans-serif; letter-spacing: 1.2px; text-transform: uppercase;
   }
-  html body .stb2-tab:hover .stb2-tab-in,
-  html body .stb2-tab.is-open .stb2-tab-in { background: rgba(255, 255, 255, 0.05); color: #d4d6da; }
-  html body .stb2-tab.is-active .stb2-tab-in {
+  html body .stb2-group.is-active > .stb2-label { color: #b9bcc3; }
+  html body a.stb2-item:hover,
+  html body a.stb2-label:hover { background: rgba(255, 255, 255, 0.055); color: #eef0f3; }
+  html body a.stb2-item:active,
+  html body a.stb2-label:active { transform: translateY(1px); }
+  html body a.stb2-item:focus-visible,
+  html body a.stb2-label:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+  html body span.stb2-label { cursor: default; }
+  html body .stb2-item.is-soon { cursor: default; color: #555961; }
+  html body .stb2-item.is-here,
+  html body .stb2-label.is-here {
     background: var(--lb-raise);
     box-shadow: inset 0 0 0 1px var(--lb-edge), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 0 rgba(0, 0, 0, 0.32), 0 2px 5px -2px rgba(0, 0, 0, 0.7);
-    color: #fff;
+    color: #fff; font-weight: 600;
   }
-  html body .stb2-tab.is-active:hover .stb2-tab-in,
-  html body .stb2-tab.is-active.is-open .stb2-tab-in { background: var(--lb-raise-hover); }
-  html body .stb2-tab:active .stb2-tab-in { transform: translateY(1px); }
-  html body .stb2-tab:focus-visible { outline: none; }
-  html body .stb2-tab:focus-visible .stb2-tab-in { outline: 2px solid #e6e8ec; outline-offset: 1px; }
-  html body .stb2-tab.is-soon { cursor: default; color: #5c6068; }
-  html body .stb2-tab.is-soon:hover .stb2-tab-in { background: none; color: #5c6068; }
-  html body .stb2-tab-pic { flex: none; width: 18px; height: 18px; object-fit: contain; }
-  html body .stb2-tab-pic.is-svg { stroke: currentColor; }
-  html body .stb2-tab img.stb2-tab-pic { transition: filter 0.15s ease, opacity 0.15s ease; }
-  html body .stb2-tab:not(.is-active):not(:hover):not(.is-open) img.stb2-tab-pic { filter: saturate(0.5); opacity: 0.75; }
-  html body .stb2-chev {
-    width: 10px; height: 10px; margin-left: -2px; fill: none; stroke: currentColor; stroke-width: 2.8;
-    stroke-linecap: round; stroke-linejoin: round; opacity: 0.5;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
-  }
-  html body .stb2-tab.is-open .stb2-chev { transform: rotate(180deg); opacity: 0.9; }
-  html body .stb2-soon {
-    font: 700 9px/1 'Oxanium', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; font-style: normal;
-    padding: 3px 5px; border-radius: 4px; background: var(--lb-well); box-shadow: inset 0 0 0 1px var(--lb-edge); color: #7f848d;
-  }
-  /* the keycap says "you are here": no underline */
-  html body .stb2-tab.is-active::after,
-  html body .stb2-ink { display: none; }
+  html body a.stb2-item.is-here:hover,
+  html body a.stb2-label.is-here:hover { background: var(--lb-raise-hover); color: #fff; }
 
-  /* ---- Menus: a box (the cards' recipe) under the tab ---- */
-  .stb2-panel {
-    position: fixed; z-index: 1200; box-sizing: border-box;
-    max-height: calc(100vh - 136px); overflow-y: auto; overscroll-behavior: contain;
-    padding: 8px; border-radius: calc(var(--lb-r) + 2px);
-    border: 2px solid var(--lb-edge);
-    background: var(--lb-box);
-    box-shadow: var(--lb-shadow), 0 26px 48px -18px rgba(0, 0, 0, 0.95);
-    opacity: 0; transform: translateY(-6px); transform-origin: top center;
-    transition: opacity 0.15s ease, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), left 0.18s cubic-bezier(0.22, 1, 0.36, 1), width 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-    scrollbar-width: thin; scrollbar-color: #34363f transparent;
-  }
-  .stb2-panel.is-open { opacity: 1; transform: none; }
-  /* header: Oxanium caps title + count, "See all" as a small grey key */
-  .stb2-head {
-    position: relative; display: flex; align-items: center; gap: 10px;
-    margin: -8px -8px 8px; padding: 10px 10px 10px 16px;
-    background: var(--lb-box2);
-    border-bottom: 2px solid var(--lb-edge);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    border-radius: var(--lb-r) var(--lb-r) 0 0;
-  }
-  .stb2-title {
-    font: 800 11px/1 'Oxanium', sans-serif; letter-spacing: 1.4px; text-transform: uppercase; color: #eef0f3;
-  }
-  .stb2-count { font: 500 11.5px/1 'Sora', sans-serif; color: #7c818a; }
-  .stb2-all {
-    margin-left: auto; display: inline-flex; align-items: center; gap: 3px;
-    height: 28px; padding: 0 8px 0 11px; box-sizing: border-box;
+  /* arrow keys: the theme's small grey key; only while the row overflows,
+     fading out at their own end */
+  html body .stb2-arrow {
+    flex: none; display: none; place-items: center;
+    width: 30px; height: 30px; padding: 0; border: 0; cursor: pointer;
     border-radius: var(--lb-r);
     background: var(--lb-raise);
     box-shadow: inset 0 0 0 1px var(--lb-edge), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 0 rgba(0, 0, 0, 0.32), 0 2px 5px -2px rgba(0, 0, 0, 0.7);
-    color: #e6e8ec; text-decoration: none; font: 600 12px/1 'Sora', sans-serif;
-    transition: background-color 0.15s ease, transform 0.1s ease;
+    color: #d4d6da;
+    transition: background-color 0.15s ease, color 0.15s ease, opacity 0.18s ease, transform 0.1s ease;
   }
-  .stb2-all .stb2-sep { stroke: currentColor; opacity: 0.75; }
-  .stb2-all:hover { background: var(--lb-raise-hover); color: #fff; }
-  .stb2-all:active { transform: translateY(1px); }
-  .stb2-all:focus-visible { outline: 2px solid #e6e8ec; outline-offset: 2px; }
-
-  /* rows: flat at rest, the theme's row wash on hover, the page you're on
-     the raised grey key; pictures sit in a sunken well */
-  .stb2-grid { position: relative; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 4px; }
-  .stb2-tile {
-    position: relative; display: flex; align-items: center; gap: 12px; min-width: 0;
-    padding: 7px 10px 7px 7px; border-radius: var(--lb-r);
-    color: #c8cbd0; text-decoration: none;
-    background: transparent; border: 0;
-    transition: background-color 0.14s ease, box-shadow 0.14s ease, color 0.14s ease, transform 0.1s ease;
-  }
-  a.stb2-tile:hover { background: var(--lb-row); box-shadow: var(--lb-row-ring); color: #fff; }
-  a.stb2-tile:active { transform: translateY(1px); }
-  a.stb2-tile:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
-  .stb2-tile.is-on {
-    background: var(--lb-raise);
-    box-shadow: inset 0 0 0 2px var(--lb-edge), inset 0 3px 0 rgba(255, 255, 255, 0.08), inset 0 -4px 0 rgba(0, 0, 0, 0.3);
-    color: #fff;
-  }
-  a.stb2-tile.is-on:hover { background: var(--lb-raise-hover); box-shadow: inset 0 0 0 2px var(--lb-edge), inset 0 3px 0 rgba(255, 255, 255, 0.1), inset 0 -4px 0 rgba(0, 0, 0, 0.3); }
-  .stb2-tile.is-on .stb2-name { font-weight: 700; }
-  .stb2-tile.is-soon { cursor: default; opacity: 0.5; }
-  .stb2-pic {
-    flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: var(--lb-r); overflow: hidden;
-    background: var(--lb-well);
-    box-shadow: var(--lb-ring-well);
-  }
-  .stb2-pic-in { width: 32px; height: 32px; object-fit: contain; transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
-  a.stb2-tile:hover .stb2-pic-in { transform: scale(1.08) translateY(-1px); }
-  .stb2-pic-in.is-svg { width: 20px; height: 20px; color: #b8bcc4; }
-  .stb2-pic.is-cover .stb2-pic-in { width: 100%; height: 100%; object-fit: cover; }
-  .stb2-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .stb2-name { font: 600 13.5px/1.2 'Sora', sans-serif; letter-spacing: -0.008em; color: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .stb2-sub {
-    font: 400 12px/1.3 'Sora', sans-serif; color: #858a93; overflow: hidden;
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
-  }
-  a.stb2-tile:hover .stb2-sub, .stb2-tile.is-on .stb2-sub { color: #a3a7ae; }
-  .stb2-tile .stb2-soon { margin-left: auto; }
-  /* articles: a wide cover and room for a two-line title */
-  .stb2-pic.is-cover { width: 76px; height: 48px; }
-  .stb2-tile.is-article .stb2-name {
-    white-space: normal; font-size: 13px; line-height: 1.25;
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
-  }
-  .stb2-tile.is-article .stb2-sub { -webkit-line-clamp: 1; line-clamp: 1; }
+  html body .stb2-rail.is-over .stb2-arrow { display: grid; }
+  html body .stb2-arrow svg { width: 14px; height: 14px; margin-top: -1px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  html body .stb2-arrow:hover { background: var(--lb-raise-hover); color: #fff; }
+  html body .stb2-arrow:active { transform: translateY(1px); }
+  html body .stb2-arrow.is-off { opacity: 0.28; pointer-events: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    .stb2-panel, .stb2-pic-in, html body .stb2-tab-in, .stb2-tile { transition: none; }
+    html body .stb2-item, html body .stb2-label, html body .stb2-arrow, html body .stb2-row { transition: none; }
   }
 }
 
-/* Second bar, crowded: the tabs lose their pictures, then the trail its first steps. */
+/* Second bar, crowded: the trail drops its first steps. */
 @media (min-width: 971px) {
-  html body .stb2.is-compact .stb2-tab-pic { display: none; }
-  html body .stb2.is-compact .stb2-tab-in { padding: 0 10px; }
   html body .stb2[data-drop="1"] .stb2-trail li:nth-child(-n+1),
   html body .stb2[data-drop="2"] .stb2-trail li:nth-child(-n+2),
   html body .stb2[data-drop="3"] .stb2-trail li:nth-child(-n+3) { display: none; }

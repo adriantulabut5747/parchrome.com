@@ -199,7 +199,7 @@ function useViewLinks(setSearch: (s: string) => void, setMoreOpen: (o: boolean) 
     window.pcMarkViews = () => setSearch(location.search);
     const onClick = (e: MouseEvent) => {
       if (typeof window.pcView !== 'function' || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as Element).closest?.('.stb-dd a[href*="?"], .stb2-panel a[href*="?"], #moreOverlay a[href*="?"]');
+      const a = (e.target as Element).closest?.('.stb-dd a[href*="?"], .stb2-row a[href*="?"], #moreOverlay a[href*="?"]');
       if (!a) return;
       const u = new URL(a.getAttribute('href')!, location.href);
       if (u.origin !== location.origin || normalizePage(u.pathname) !== normalizePage(location.pathname)) return;
