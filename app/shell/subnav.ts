@@ -73,8 +73,15 @@ const coc = cocJson as unknown as {
 const SITE_ACCENT = '#ff5a4f';
 
 const isSvg = (icon?: string) => !!icon && icon.charAt(0) === '<';
-const picOrSvg = (p: { img?: string; icon?: string }) =>
-  p.img ? { img: p.img } : isSvg(p.icon) ? { svg: p.icon } : p.icon ? { img: p.icon } : {};
+// A few nav entries point at pictures on other sites, which can fail to load.
+// The second bar uses a local picture for those instead (the phone nav is left as it is).
+const LOCAL_PIC: Record<string, string> = {
+  '/genshin-impact/nations': '/images/genshin/nav/nations.webp',
+};
+const picOrSvg = (p: { img?: string; icon?: string; link?: string }) => {
+  if (p.link && LOCAL_PIC[p.link] && /^https?:/.test(p.img ?? p.icon ?? '')) return { img: LOCAL_PIC[p.link] };
+  return p.img ? { img: p.img } : isSvg(p.icon) ? { svg: p.icon } : p.icon ? { img: p.icon } : {};
+};
 
 function sidebarGame(current: string): SidebarGame | undefined {
   return sidebar.games.find(g =>
