@@ -4865,6 +4865,6 @@ html:root body .ct-title {
 /* narrow PC windows: a slimmer search leaves the section's name whole */
 @media (min-width: 971px) and (max-width: 1120px) {
   html body:has(#stb2) .stb-search-wrap,
-  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search-wrap { width: 200px; }
-  html body .stb-id { max-width: calc(50% - 116px); }
+  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search-wrap { width: 236px; }
+  html body .stb-id { max-width: calc(50% - 134px); }
 }
