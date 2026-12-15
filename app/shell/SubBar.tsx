@@ -145,6 +145,34 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
     return () => main.removeEventListener('scroll', on);
   }, [path]);
 
+  // Tabs sit in the middle (under the search) while the trail fits beside
+  // them. When it doesn't, they move to the right end (.is-flow), and on a
+  // narrow window they drop their pictures (.is-compact). The trail then
+  // shortens its earlier steps first.
+  useIsoLayout(() => {
+    const bar = barRef.current, tabs = tabsRef.current;
+    if (!bar || !tabs) return;
+    const trail = bar.querySelector<HTMLElement>('.stb2-trail ol');
+    const fit = () => {
+      bar.classList.remove('is-flow', 'is-compact');
+      const cs = getComputedStyle(bar);
+      const inner = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (inner <= 0) return;
+      const need = trail ? trail.scrollWidth : 0, gap = 28;
+      bar.style.setProperty('--stb2-tabs-w', tabs.offsetWidth + 'px');
+      if (need <= (inner - tabs.offsetWidth) / 2 - gap) return;
+      bar.classList.add('is-flow');
+      // keep at least ~170px for the trail beside the tabs
+      if (inner - tabs.offsetWidth < 170 + gap) bar.classList.add('is-compact');
+      bar.style.setProperty('--stb2-tabs-w', tabs.offsetWidth + 'px');
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(bar);
+    document.fonts?.ready.then(fit).catch(() => {});
+    return () => ro.disconnect();
+  }, [nav]);
+
   // The underline under the active tab: measured, then it slides from tab to tab.
   const activeKey = nav.tabs.find(t => t.active)?.key || null;
   const measureInk = useCallback(() => {

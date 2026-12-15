@@ -4818,3 +4818,11 @@ html:root body .ct-title {
     .stb2-panel, html body .stb2-tabs.is-ready .stb2-ink, .stb2-pic-in { transition: none; }
   }
 }
+
+/* Second bar, crowded: the tabs move to the right end, then lose their pictures. */
+@media (min-width: 971px) {
+  html body .stb2.is-flow .stb2-tabs { position: static; margin: 0 0 0 auto; flex: none; }
+  html body .stb2.is-flow .stb2-trail { max-width: none; }
+  html body .stb2.is-compact .stb2-tab-pic { display: none; }
+  html body .stb2.is-compact .stb2-tab { padding: 0 10px; }
+}
