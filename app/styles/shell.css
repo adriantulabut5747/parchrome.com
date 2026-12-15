@@ -4854,3 +4854,115 @@ html:root body .ct-title {
   html body .sidebar .triple-a-game:hover .sidebar-icon,
   html body .sidebar .tripleimg:hover { box-shadow: none; }
 }
+
+/* ================= PREMIUM FLAT (desktop only, Dec 2026) =================
+   Adrian: the flat pass "looks cheap". Cause: every box had its own 2px
+   edge, the page repeated the new bar's navigation, and colour only showed
+   as thin lines. On PCs (971px and up; phones untouched):
+     1. the raised-UI tokens go flat: no edges, ledges, rings or drop
+        shadows, so things separate by space and a small fill step;
+     2. in-page rows that repeat the second bar are hidden (CoC's
+        Layouts/Army/Tools row and Town Hall strip, Minecraft's tool and
+        Java section tabs);
+     3. each section's own colour (--game-accent, set on .main from the
+        sidebar's card glow) marks what's picked and the main action.
+   No gradients, glows or blur. */
+@media (min-width: 971px) {
+  html:root {
+    --lb-edge: transparent;
+    --lb-red-edge: transparent;
+    --lb-pick-edge: transparent;
+    --lb-box: #15161a;
+    --lb-box-hover: #191a1f;
+    --lb-shadow: none;
+    --lb-shadow-hover: none;
+    --lb-btn: none;
+    --lb-btn-down: none;
+    --lb-btn-red: none;
+    --lb-ring-btn: none;
+    --lb-ring-red: none;
+    --lb-ring-well: none;
+    --lb-pick-shadow: none;
+    --lb-row-ring: none;
+    --card-well: none;
+    --key-face: #1f2026;
+    --key-face-hover: #26272d;
+    --key-edge: none;
+  }
+  html body .main {
+    --accent: var(--game-accent, #ff5a4f);
+    --lb-pick: var(--accent);
+    --lb-pick-hover: color-mix(in srgb, var(--accent) 86%, #fff);
+    --lb-pick-ink: #121316;
+  }
+
+  /* 2. Navigation the second bar already gives. */
+  html body .coc-content .first-layer,
+  html body .coc-content .second-layer-container,
+  html body .coc-content .th-rail,
+  html body .mch-nav { display: none !important; }
+
+  /* 3a. Sidebar: the picked game in its own colour. */
+  html body .sidebar a.active,
+  html body .sidebar .games-container .game.active,
+  html body .sidebar .top-box a.active {
+    background: color-mix(in srgb, var(--accent) 13%, #131418);
+    box-shadow: inset 3px 0 0 var(--accent);
+    color: #fff;
+  }
+  html body .sidebar a.active:hover,
+  html body .sidebar .games-container .game.active:hover,
+  html body .sidebar .top-box a.active:hover {
+    background: color-mix(in srgb, var(--accent) 18%, #131418);
+  }
+  /* Triple A: the games' own covers in full colour, no "#" in front. */
+  html body .sidebar .ta-hash { display: none; }
+  html body .sidebar .triple-a-game .sidebar-icon {
+    filter: none;
+    border: 0;
+    border-radius: 5px;
+    object-fit: cover;
+  }
+  html body .sidebar .triple-a-game { color: rgba(255, 255, 255, 0.62); }
+
+  /* 3b. CoC: banner and base cards as calm panels, Copy Layout the one
+     gold button, like and share quiet until hovered. */
+  html body .coc-content .tb { border-radius: 12px; }
+  html body .coc-content .grid-container > .discord-card {
+    padding: 10px 10px 12px;
+    border-radius: 12px;
+    background: #15161a;
+  }
+  html body .coc-content .grid-container > .discord-card:hover { background: #18191e; }
+  html body .coc-content .grid-container > .discord-card .card-media,
+  html body .coc-content .grid-container > .discord-card .card-media > img { border-radius: 8px; }
+  html body .coc-content .corner-like,
+  html body .coc-content .card-share {
+    background: transparent;
+    color: #8b9099;
+  }
+  html body .coc-content .corner-like:hover,
+  html body .coc-content .card-share:hover { background: #202127; color: #fff; }
+  html body .coc-content .layout-link {
+    border-radius: 8px;
+    background: var(--accent);
+    color: #17130a;
+    font-weight: 700;
+  }
+  html body .coc-content .layout-link:hover {
+    background: color-mix(in srgb, var(--accent) 86%, #fff);
+    color: #17130a;
+  }
+
+  /* 3c. Minecraft tools: picked slots and books ringed in green, no bevels. */
+  html body .pt-slot { box-shadow: none; }
+  html body button.pt-slot[aria-pressed='true'] {
+    background: color-mix(in srgb, var(--accent) 14%, #16171b);
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+  html body .anv-book { background: #17181c; box-shadow: none; }
+  html body .anv-book.is-on {
+    background: color-mix(in srgb, var(--accent) 12%, #17181c);
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+}
