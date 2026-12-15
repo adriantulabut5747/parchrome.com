@@ -13,6 +13,16 @@ import sidebarJson from '~/data/sidebar.json';
 import { gameNav, type NavGroup, type NavPage, type NavSection } from './nav';
 import { normalizePage, underPrefix } from './paths';
 
+
+/** A tile's second line without the tile's own name in front ("Glossary: C6R5…" → "C6R5…"). */
+function tidySub(sub: string | undefined, name: string): string | undefined {
+  if (!sub || !name) return sub;
+  const m = sub.match(/^([^:]{1,40}):\s+(.+)$/);
+  const pre = m?.[1].trim().toLowerCase(), nm = name.trim().toLowerCase();
+  if (!m || !pre || !(nm === pre || nm.startsWith(pre + ' '))) return sub;
+  return m[2].charAt(0).toUpperCase() + m[2].slice(1);
+}
+
 export interface SubTile {
   name: string;
   sub?: string;
@@ -143,7 +153,7 @@ function groupsSubNav(key: string, game: NavSection, current: string, title: str
         allHref: g.link || undefined,
         allLabel: g.link ? (hub?.name || 'All ' + g.name.toLowerCase()) : undefined,
         tiles: rows.map(p => ({
-          name: p.name, sub: p.sub || p.desc, href: p.soon || !p.link ? null : p.link,
+          name: p.name, sub: tidySub(p.sub || p.desc, p.name), href: p.soon || !p.link ? null : p.link,
           ...picOrSvg(p), on: lit(g, p),
         })),
       } : undefined,
@@ -232,7 +242,7 @@ function cocSubNav(current: string, title: string): SubNav {
       panel: {
         title: 'Tools', allHref: prim.guides.href, allLabel: 'All tools',
         tiles: coc.guides.map(g => ({
-          name: g.name || g.label || '', sub: g.desc, href: g.soon ? null : g.href, img: g.icon, on: guideOn(g),
+          name: g.name || g.label || '', sub: tidySub(g.desc, g.name || g.label || ''), href: g.soon ? null : g.href, img: g.icon, on: guideOn(g),
         })),
       },
     },

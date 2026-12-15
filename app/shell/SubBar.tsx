@@ -72,10 +72,13 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
     const side = parseFloat(getComputedStyle(bar).paddingLeft) || 24;
     const colL = b.left + side, colR = b.right - side;
     const n = panel.tiles.length;
-    // A tile wants about 236px; few tiles make a small panel, many a wide one.
-    const want = n <= 2 ? n : n <= 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : 5;
-    const cols = Math.max(1, Math.min(want, Math.floor((colR - colL - 24) / 236)));
-    const width = Math.min(colR - colL, cols * 236 + (cols - 1) * 6 + 24);
+    // A tile wants about 236px (an article, with its cover and two-line
+    // title, 300px); few tiles make a small panel, many a wide one.
+    const cover = panel.tiles.some(isCover);
+    const tw = cover ? 300 : 236;
+    const want = n <= 2 ? n : n <= 4 ? 2 : n <= 9 || cover ? 3 : n <= 16 ? 4 : 5;
+    const cols = Math.max(1, Math.min(want, Math.floor((colR - colL - 24) / tw)));
+    const width = Math.min(colR - colL, cols * tw + (cols - 1) * 6 + 24);
     const r = tab.getBoundingClientRect();
     const left = Math.round(Math.min(Math.max(colL, r.left + r.width / 2 - width / 2), colR - width));
     return { left, top: Math.round(b.bottom + 8), width: Math.round(width), cols };
@@ -304,10 +307,14 @@ function Panels({ nav, shownKey, openKey, pos, onEnter, onLeave, onPick, onEsc }
   );
 }
 
+/** An article's tile: a wide cover picture instead of an icon. */
+const isCover = (x: SubTile) => !!x.img && /\/articles\//.test(x.img);
+
 function Tile({ x }: { x: SubTile }) {
-  const cls = 'stb2-tile' + (x.on ? ' is-on' : '') + (x.href ? '' : ' is-soon');
+  const cover = isCover(x);
+  const cls = 'stb2-tile' + (x.on ? ' is-on' : '') + (x.href ? '' : ' is-soon') + (cover ? ' is-article' : '');
   const body = <>
-    <span className={'stb2-pic' + (x.img && /\/articles\//.test(x.img) ? ' is-cover' : '')}><Pic img={x.img} svg={x.svg} className="stb2-pic-in" /></span>
+    <span className={'stb2-pic' + (cover ? ' is-cover' : '')}><Pic img={x.img} svg={x.svg} className="stb2-pic-in" /></span>
     <span className="stb2-text">
       <span className="stb2-name">{x.name}</span>
       {x.sub && <span className="stb2-sub">{x.sub}</span>}
