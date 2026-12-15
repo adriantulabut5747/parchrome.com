@@ -4836,7 +4836,9 @@ html:root body .ct-title {
         sidebar's card glow) marks what's picked and the main action.
    No gradients, glows or blur. */
 @media (min-width: 971px) {
-  html:root {
+  /* Page content only: the sidebar and the second bar keep the original
+     raised tokens (Adrian, Dec 15: "revert my sidebar back"). */
+  html body .main > :not(.sidebar) {
     --lb-edge: transparent;
     --lb-red-edge: transparent;
     --lb-pick-edge: transparent;
@@ -4857,7 +4859,7 @@ html:root body .ct-title {
     --key-face-hover: #26272d;
     --key-edge: none;
   }
-  html body .main {
+  html body .main > :not(.sidebar) {
     --accent: var(--game-accent, #ff5a4f);
     --lb-pick: var(--accent);
     --lb-pick-hover: color-mix(in srgb, var(--accent) 86%, #fff);
@@ -4870,13 +4872,6 @@ html:root body .ct-title {
   html body .coc-content .th-rail,
   html body .mch-hero-tabs { display: none !important; }
 
-  /* 3a. Sidebar: Adrian asked for it back exactly as it was, so it keeps
-     its own raised keycap (the flat tokens above stop at the sidebar). */
-  html body .sidebar {
-    --key-face: linear-gradient(180deg, #26282e, #1b1c21);
-    --key-face-hover: linear-gradient(180deg, #31343b, #24262b);
-    --key-edge: 0 3px 0 #08090a, inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
 
   /* 3b. CoC: banner and base cards as calm panels, Copy Layout the one
      gold button, like and share quiet until hovered. */
@@ -4955,4 +4950,93 @@ html:root body .ct-title {
   html body .anv-kids > * { flex: 1 1 auto; min-width: 0; }
   html body .anv-kids > .anv-leaf { width: auto; flex: 1 1 84px; min-width: 56px; max-width: 96px; }
   html body .anv-leaf span { overflow-wrap: anywhere; }
+}
+
+/* ============ SECOND BAR = SIDEBAR (desktop only, Dec 15 2026) ============
+   Adrian: "revert my sidebar back and use it as a reference to fix the
+   secondary top bar". The bar and its panels now use the sidebar's own
+   system, so the two read as one:
+     surface   the sidebar's raised group (--sb-raised) closed by the same
+               black edge + faint light line it ends on;
+     rest      no box, just text (like a sidebar row);
+     hover     --sb-hover wash, 6px corners (--sb-radius);
+     picked    the sidebar's raised keycap (--key-face + 3px --key-edge),
+               white text, weight 600 -- the current tab and the tile
+               for the page you're on;
+     labels    Oxanium 10px caps, 1.4px tracking, --sb-label;
+     pictures  sitting in a well with the sidebar's 1px --sb-line edge.
+   The coloured underline is gone: the keycap says "you are here", as it
+   does in the sidebar. Phones untouched. */
+@media (min-width: 971px) {
+  html body .stb2 {
+    background: var(--sb-raised);
+    border-bottom: 0;
+    box-shadow: inset 0 -2px 0 #060708, inset 0 -3px 0 rgba(255, 255, 255, 0.05);
+  }
+  html body .stb-id:hover,
+  html body .stb2-trail a:hover { background: var(--sb-hover); }
+  html body .stb2-trail a,
+  html body .stb2-trail span { border-radius: var(--sb-radius); }
+  html body .stb-id-pic { box-shadow: 0 0 0 1px var(--sb-line); }
+
+  /* tabs: rows at rest, keycap when picked */
+  html body .stb2-tab { color: var(--text-muted); }
+  html body .stb2-tab-in { border-radius: var(--sb-radius); }
+  html body .stb2-tab:hover .stb2-tab-in,
+  html body .stb2-tab.is-open .stb2-tab-in { background: var(--sb-hover); color: var(--text-main); }
+  html body .stb2-tab.is-active .stb2-tab-in {
+    background: var(--key-face);
+    box-shadow: var(--key-edge);
+    color: #fff;
+  }
+  html body .stb2-tab.is-active:hover .stb2-tab-in,
+  html body .stb2-tab.is-active.is-open .stb2-tab-in { background: var(--key-face-hover); }
+  html body .stb2-tab.is-active::after,
+  html body .stb2-ink { display: none; }
+  html body .stb2-tab:focus-visible .stb2-tab-in { box-shadow: 0 0 0 2px var(--sb-accent); }
+
+  /* panels: the sidebar's surface, edge and labels */
+  .stb2-panel {
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid #060708;
+    background: var(--sb-raised);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 36px -14px rgba(0, 0, 0, 0.9);
+  }
+  .stb2-head {
+    padding: 6px 10px 12px;
+    margin-bottom: 8px;
+    box-shadow: inset 0 -1px 0 var(--sb-line);
+  }
+  .stb2-title {
+    font: 700 10px/1 'Oxanium', sans-serif;
+    letter-spacing: 1.4px;
+    color: var(--sb-label);
+  }
+  .stb2-count { font-size: 11px; color: rgba(255, 255, 255, 0.34); }
+  .stb2-all { border-radius: var(--sb-radius); color: var(--text-muted); }
+  .stb2-all:hover { background: var(--sb-hover); color: var(--text-main); }
+  .stb2-grid { gap: 4px; }
+  .stb2-tile {
+    padding: 8px 10px 8px 8px;
+    border: 0;
+    border-radius: var(--sb-radius);
+    background: transparent;
+    color: var(--text-secondary);
+  }
+  a.stb2-tile:hover { background: var(--sb-hover); color: var(--text-main); }
+  .stb2-tile.is-on {
+    background: var(--key-face);
+    box-shadow: var(--key-edge);
+    color: #fff;
+  }
+  a.stb2-tile.is-on:hover { background: var(--key-face-hover); }
+  .stb2-tile.is-on .stb2-name { font-weight: 700; }
+  a.stb2-tile:focus-visible { outline: 2px solid var(--sb-accent); outline-offset: -2px; }
+  .stb2-pic {
+    background: var(--bg-sidebar);
+    box-shadow: inset 0 0 0 1px var(--sb-line);
+    border-radius: var(--sb-radius);
+  }
+  .stb2-sub { color: rgba(255, 255, 255, 0.42); }
 }
