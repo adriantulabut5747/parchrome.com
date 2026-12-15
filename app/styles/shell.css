@@ -4610,7 +4610,7 @@ html:root body .ct-title {
 
   html body .stb-id {
     display: flex; align-items: center; gap: 11px; min-width: 0; flex: 0 1 auto;
-    margin-right: auto; max-width: calc(50% - 250px);
+    margin-right: auto; max-width: calc(50% - clamp(110px, 17%, 230px) - 14px);
     padding: 6px 10px 6px 6px; margin-left: -6px; border-radius: 9px;
     color: #eef0f3; text-decoration: none;
     font: 650 15px/1.1 'Sora', sans-serif; letter-spacing: -0.012em;
@@ -4628,9 +4628,9 @@ html:root body .ct-title {
   html body:has(#stb2) .stb-search-wrap {
     position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: auto;
     height: 40px; flex: none; min-width: 0; max-width: none;
-    width: clamp(260px, 34%, 460px);
+    width: clamp(220px, 34%, 460px);
   }
-  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search-wrap { width: clamp(260px, 34%, 460px); }
+  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search-wrap { width: clamp(220px, 34%, 460px); }
   html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search { justify-content: flex-start; padding: 0 8px 0 14px; }
   html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search span,
   html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search kbd { display: revert; }

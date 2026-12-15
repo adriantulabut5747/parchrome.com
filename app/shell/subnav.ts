@@ -151,7 +151,7 @@ function groupsSubNav(key: string, game: NavSection, current: string, title: str
       panel: rows.length ? {
         title: g.name,
         allHref: g.link || undefined,
-        allLabel: g.link ? (hub?.name || 'All ' + g.name.toLowerCase()) : undefined,
+        allLabel: g.link ? (hub?.name && hub.name.toLowerCase() !== g.name.toLowerCase() ? hub.name : 'All ' + g.name.toLowerCase()) : undefined,
         tiles: rows.map(p => ({
           name: p.name, sub: tidySub(p.sub || p.desc, p.name), href: p.soon || !p.link ? null : p.link,
           ...picOrSvg(p), on: lit(g, p),
