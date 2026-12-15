@@ -4668,7 +4668,6 @@ html:root body .ct-title {
   /* trail */
   html body .stb2-trail {
     flex: 1 1 0; min-width: 0;
-    max-width: calc((100% - var(--stb2-tabs-w, 0px)) / 2 - 20px);
   }
   html body .stb2-trail ol {
     display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; min-width: 0;
@@ -4689,10 +4688,10 @@ html:root body .ct-title {
   html body .stb2-trail [aria-current] { color: #e9ebee; font-weight: 600; min-width: 0; }
   html body .stb2-sep { flex: none; width: 12px; height: 12px; fill: none; stroke: #4c5058; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* tabs: centred in the bar, like the links they replace */
+  /* tabs: at the right end, the same place on every page of a section */
   html body .stb2-tabs {
-    position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin-inline: auto;
-    width: max-content; display: flex; align-items: stretch; gap: 2px;
+    position: relative; flex: none; height: 100%; margin-left: auto;
+    display: flex; align-items: stretch; gap: 2px;
   }
   html body .stb2-tab {
     position: relative; display: flex; align-items: center;
@@ -4822,10 +4821,8 @@ html:root body .ct-title {
   }
 }
 
-/* Second bar, crowded: the tabs move to the right end, then lose their pictures. */
+/* Second bar, crowded: the tabs lose their pictures. */
 @media (min-width: 971px) {
-  html body .stb2.is-flow .stb2-tabs { position: relative; inset: auto; margin: 0 0 0 auto; flex: none; height: 100%; }
-  html body .stb2.is-flow .stb2-trail { max-width: none; }
   html body .stb2.is-compact .stb2-tab-pic { display: none; }
   html body .stb2.is-compact .stb2-tab { padding: 0 10px; }
 }

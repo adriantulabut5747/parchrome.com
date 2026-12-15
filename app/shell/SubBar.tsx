@@ -145,29 +145,19 @@ export function SubBar({ nav, path }: { nav: SubNav; path: string }) {
     return () => main.removeEventListener('scroll', on);
   }, [path]);
 
-  // Tabs sit in the middle (under the search) while the trail fits beside
-  // them. When it doesn't, they move to the right end (.is-flow), and on a
-  // narrow window they drop their pictures (.is-compact). The trail then
-  // shortens its earlier steps first.
+  // The tabs keep the right end on every page of a section, so they never
+  // jump while you move between its pages. On a narrow window they drop their
+  // pictures (.is-compact) to leave the trail room; the trail then shortens
+  // its earlier steps first.
   useIsoLayout(() => {
     const bar = barRef.current, tabs = tabsRef.current;
     if (!bar || !tabs) return;
-    const trail = bar.querySelector<HTMLElement>('.stb2-trail ol');
     const fit = () => {
-      bar.classList.remove('is-flow', 'is-compact');
+      bar.classList.remove('is-compact');
       const cs = getComputedStyle(bar);
       const inner = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (inner <= 0) return;
-      // the trail's own width, unshortened
-      let need = 0;
-      if (trail) { trail.style.width = 'max-content'; need = trail.offsetWidth; trail.style.width = ''; }
-      const gap = 28;
-      bar.style.setProperty('--stb2-tabs-w', tabs.offsetWidth + 'px');
-      if (need <= (inner - tabs.offsetWidth) / 2 - gap) return;
-      bar.classList.add('is-flow');
-      // keep at least ~170px for the trail beside the tabs
-      if (inner - tabs.offsetWidth < 170 + gap) bar.classList.add('is-compact');
-      bar.style.setProperty('--stb2-tabs-w', tabs.offsetWidth + 'px');
+      const tight = inner > 0 && inner - tabs.offsetWidth < 240;
+      bar.classList.toggle('is-compact', tight);
     };
     fit();
     const ro = new ResizeObserver(fit);
