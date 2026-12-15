@@ -4783,8 +4783,8 @@ html:root body .ct-title {
     box-shadow: -1px 0 0 var(--lb-well), -3px 0 0 var(--lb-edge);
   }
   html body .stb2-rail.is-over .stb2-label::after {
-    content: ''; position: absolute; top: 0; bottom: 0; left: 100%; width: 14px;
-    background: linear-gradient(to right, var(--lb-well), rgba(18, 19, 23, 0));
+    content: ''; position: absolute; top: 0; bottom: 0; left: 100%; width: 20px;
+    background: linear-gradient(to right, var(--lb-well) 35%, rgba(18, 19, 23, 0));
     pointer-events: none;
   }
   html body .stb2-rail.is-over a.stb2-label:hover {
