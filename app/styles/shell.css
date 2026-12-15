@@ -4832,7 +4832,7 @@ html:root body .ct-title {
    (970px and under) keep the drawer exactly as it was. */
 @media (min-width: 971px) {
   html body .sidebar { background: #0f0f10; border-right: 1px solid #26282e; }
-  html body .sidebar .top-box { box-shadow: inset 0 -1px 0 #26282e; }
+  html body .sidebar .top-box { background: #131418; box-shadow: none; border-bottom: 1px solid #26282e; }
   html body .sidebar .games-container::after { background: #26282e; }
   html body .sidebar a.active,
   html body .sidebar .game.active,
