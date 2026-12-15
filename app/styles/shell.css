@@ -4823,26 +4823,6 @@ html:root body .ct-title {
   html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search-wrap { width: 200px; }
   html body .stb-id { max-width: calc(50% - 114px); }
 }
-
-/* ============================================================
-   FLAT SIDEBAR (desktop only)
-   Solid colours and thin plain lines, to match the flat second bar:
-   no gradient divider, no raised/bevelled active pill, no inset
-   highlights. Layout, spacing and behaviour are unchanged. Phones
-   (970px and under) keep the drawer exactly as it was. */
-@media (min-width: 971px) {
-  html body .sidebar { background: #0f0f10; border-right: 1px solid #26282e; }
-  html body .sidebar .top-box { background: #131418; box-shadow: none; border-bottom: 1px solid #26282e; }
-  html body .sidebar .games-container::after { background: #26282e; }
-  html body .sidebar a.active,
-  html body .sidebar .game.active,
-  html body .sidebar .triple-a-game.active { background: #1f2026; box-shadow: none; }
-  html body .sidebar a.active::before,
-  html body .sidebar .game.active::before { background: rgb(194, 59, 59); }
-  html body .sidebar .sidebar-icon,
-  html body .sidebar .tripleimg { box-shadow: none; }
-}
-
 /* ================= PREMIUM FLAT (desktop only, Dec 2026) =================
    Adrian: the flat pass "looks cheap". Cause: every box had its own 2px
    edge, the page repeated the new bar's navigation, and colour only showed
@@ -4890,28 +4870,13 @@ html:root body .ct-title {
   html body .coc-content .th-rail,
   html body .mch-hero-tabs { display: none !important; }
 
-  /* 3a. Sidebar: the picked game in its own colour. */
-  html body .sidebar a.active,
-  html body .sidebar .games-container .game.active,
-  html body .sidebar .top-box a.active {
-    background: color-mix(in srgb, var(--accent) 13%, #131418);
-    box-shadow: inset 3px 0 0 var(--accent);
-    color: #fff;
+  /* 3a. Sidebar: Adrian asked for it back exactly as it was, so it keeps
+     its own raised keycap (the flat tokens above stop at the sidebar). */
+  html body .sidebar {
+    --key-face: linear-gradient(180deg, #26282e, #1b1c21);
+    --key-face-hover: linear-gradient(180deg, #31343b, #24262b);
+    --key-edge: 0 3px 0 #08090a, inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
-  html body .sidebar a.active:hover,
-  html body .sidebar .games-container .game.active:hover,
-  html body .sidebar .top-box a.active:hover {
-    background: color-mix(in srgb, var(--accent) 18%, #131418);
-  }
-  /* Triple A: the games' own covers in full colour, no "#" in front. */
-  html body .sidebar .ta-hash { display: none; }
-  html body .sidebar .triple-a-game .sidebar-icon {
-    filter: none;
-    border: 0;
-    border-radius: 5px;
-    object-fit: cover;
-  }
-  html body .sidebar .triple-a-game { color: rgba(255, 255, 255, 0.62); }
 
   /* 3b. CoC: banner and base cards as calm panels, Copy Layout the one
      gold button, like and share quiet until hovered. */

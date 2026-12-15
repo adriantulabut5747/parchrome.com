@@ -100,8 +100,7 @@ export function Sidebar() {
           {sidebar.tripleA.map(game => (
             <a key={game.name} href={game.link ? withBase(game.link) : undefined} className="triple-a-game">
               <img src={withBase(game.icon)} className="sidebar-icon" alt="" />
-              {/* The data's "# " prefix: phones keep it, desktop hides it (.ta-hash). */}
-              <span>{game.name.startsWith('# ') ? <><span className="ta-hash"># </span>{game.name.slice(2)}</> : game.name}</span>
+              <span>{game.name}</span>
             </a>
           ))}
         </div>
