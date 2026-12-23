@@ -1,0 +1,71 @@
+// node --test tests/home.test.mjs : the home page's event calendar, resets and ticks, and the marks behind Jett, no browser needed.
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { DAY, isDone, left, nextDaily, supercell, upcoming } from '../app/sections/home/events.ts';
+import { gust, LOOP, marks } from '../app/sections/home/scene.ts';
+import { whoseTurn } from '../app/sections/home/turn.ts';
+
+const at = s => Date.parse(s + 'Z');
+const find = (now, id) => supercell(at(now)).find(e => e.id === id);
+const iso = t => new Date(t).toISOString().slice(0, 16);
+
+test('Clash of Clans: this month until it ends, then the next, over a new year', () => {
+  assert.equal(iso(find('2026-12-28T07:59', 'clan-games').start), '2026-12-22T08:00');
+  assert.equal(iso(find('2026-12-28T08:00', 'clan-games').start), '2027-01-22T08:00');
+  assert.equal(iso(find('2026-12-22T10:00', 'war-league').start), '2027-01-01T08:00');
+  assert.equal(iso(find('2026-12-22T10:00', 'battle-pass').end), '2027-01-01T08:00');
+  assert.equal(iso(find('2027-01-01T03:00', 'battle-pass').end), '2027-01-01T08:00'); // before the 1st's reset
+});
+
+test('Raid Weekend: Friday to Monday, 07:00 UTC', () => {
+  assert.equal(iso(find('2026-12-22T10:00', 'raid').start), '2026-12-25T07:00'); // Tuesday
+  assert.equal(iso(find('2026-12-28T06:59', 'raid').start), '2026-12-25T07:00'); // Monday, still on
+  assert.equal(iso(find('2026-12-28T07:00', 'raid').start), '2027-01-01T07:00');
+  assert.equal(iso(find('2026-12-25T06:00', 'raid').start), '2026-12-25T07:00'); // Friday, before it opens
+});
+
+test('Clash Royale: first Monday, 10:00 UTC', () => {
+  assert.equal(iso(find('2026-12-22T10:00', 'clash-royale').end), '2027-01-04T10:00');
+  assert.equal(iso(find('2027-01-04T10:00', 'clash-royale').end), '2027-02-01T10:00');
+});
+
+test('every hour of two years: nothing over, nothing upside down', () => {
+  for (let t = at('2026-01-01T00:00'); t < at('2028-01-01T00:00'); t += DAY / 24)
+    for (const e of supercell(t)) assert.ok(e.end > t && e.end > e.start && (e.start <= t || e.start - t < 32 * DAY), e.id + ' ' + iso(t));
+});
+
+test('order, text, resets', () => {
+  const now = at('2026-12-22T09:54');
+  assert.deepEqual(upcoming(supercell(now), now).map(e => e.id), ['raid', 'clan-games', 'war-league', 'battle-pass', 'clash-royale']);
+  assert.deepEqual(upcoming([{ id: 'over', start: 0, end: now }], now), []);
+  assert.deepEqual([left(2 * DAY + 36e5), left(5 * 36e5 + 7 * 6e4), left(15 * DAY, true)], ['2d 1h', '5h 07m', 'about 15d']);
+  assert.equal(iso(nextDaily(now, 10)), '2026-12-22T10:00');
+  assert.equal(iso(nextDaily(now, 8)), '2026-12-23T08:00');
+});
+
+test('ticks: clear at the reset, or when a new code comes out', () => {
+  assert.equal(isDone(100, 99), true);
+  assert.equal(isDone(100, 100), false);
+  assert.equal(isDone(undefined, 0), false);
+  assert.equal(isDone(['A', 'B'], 0, ['A']), true); // B expired
+  assert.equal(isDone(['A', 'B'], 0, ['A', 'C']), false);
+});
+
+test('behind Jett: no mark on the words, a few of them on the left, calm where the loop restarts', () => {
+  for (const [w, h] of [[899, 540], [1067, 561], [1611, 607], [2251, 626]]) {
+    const words = [{ x: 163, y: 140, w: w * 0.3, h: 170 }, { x: 163, y: 400, w: w * 0.34, h: 56 }], all = marks(w, h, words);
+    for (const m of all) assert.ok(!words.some(c => m.x < c.x + c.w && m.x + m.w > c.x && m.y < c.y + c.h && m.y + m.h > c.y), `${w}: ${JSON.stringify(m)}`);
+    assert.ok(all.filter(m => m.x < w / 2).length >= 4, `${w}: ${all.filter(m => m.x < w / 2).length} on the left`);
+    assert.deepEqual(marks(w, h, words), all); // the same on every visit
+  }
+  assert.equal(gust(0), 0);
+  assert.equal(gust(LOOP - 3.05), 0);
+  assert.equal(gust(0.25), 1);
+});
+
+test('the banner: one character a visit, the other on the next, Jett when storage is off', () => {
+  const store = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
+  const browser = store(), visit = () => { const tab = store(); return [0, 1].map(() => whoseTurn(() => tab, () => browser)); };
+  assert.deepEqual([visit(), visit(), visit()], [['jett', 'jett'], ['queen', 'queen'], ['jett', 'jett']]);
+  assert.equal(whoseTurn(() => { throw new Error('denied'); }), 'jett');
+});

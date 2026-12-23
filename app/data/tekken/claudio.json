@@ -1,0 +1,42 @@
+{
+  "glow": "#4a86c8",
+  "art": [0.933, 0.55],
+  "line": "Simple and strong. He owns the space in front of him, and a blue glow makes every hit worse.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+6", "on block", "His turn, even if they block the run-up"], ["67", "damage", "Best combo on this page"]],
+  "good": [
+    ["Easy to learn", "Under a hundred moves, and each one has a clear job."],
+    ["Punishes a miss", "His Heat starters and launchers reach you when you swing at nothing."],
+    ["Starburst", "The glow makes some moves launch or stick you to the wall. In Heat he always has it."]
+  ],
+  "bad": [
+    ["Weak lows", "They are slow or easy to punish, so he can’t scare you into crouching."],
+    ["Weak jabs", "His -10 punish is small and leads nowhere."],
+    ["Needs the glow", "Without Starburst or a wall, his combos are below average."]
+  ],
+  "learn": [
+    ["1,2", "Your first punish", "For anything that is -10. Small, but always there."],
+    ["3,2", "The Heat starter", "For moves that are -14. A mid, then a high, and safe when blocked."],
+    ["uf+4", "The launcher", "For moves that are -15 or worse. It jumps over lows, and it reaches further than most."],
+    ["ws2", "After you block a low", "Do it as you stand up. It launches at -15."],
+    ["b+1", "The all-rounder", "Follows sidesteps, keeps them out, sticks them to the wall and is safe. Use it a lot."],
+    ["SS.4", "The low", "From a sidestep. It leaves you ahead, and it is his best one."]
+  ],
+  "punish": {
+    "stand": [[10, "1,2"], [12, "f+2,2"], [12, "4,STB.2"], [13, "d+1+2"], [14, "3,2"], [15, "uf+4", 64], [15, "df+1,2", 76]],
+    "crouch": [[11, "ws4"], [12, "ws1,1"], [15, "ws2", 67], [15, "uf+4", 64]]
+  },
+  "combos": [
+    {"name": "Sky Slash Nova", "from": ["uf+4"], "list": [["Main", 0, "f,F+4 b+3 uf+3+4 db+1+2 T! f,f,F+2"]]},
+    {"name": "Sky's Arc", "from": ["df+1,2"], "list": [["Main", 0, "b+2 T! f,F+4 b+3 f+2 f,F+4 3,2"]]},
+    {"name": "Sylvia", "from": ["ws2"], "list": [["Main", 67, "b+3 dash b+3 b+3 uf+3+4 db+1+2 T! f,f,F+2"]]},
+    {"name": "Above the Storm", "from": ["f+3+4"], "list": [["Main", 0, "db+1+2 T! SSR f,F+4 b+3 f+2 f,F+4 3,2"]]},
+    {"name": "Counter hits", "from": ["df+2", "db+1+2"], "list": [["df+2", 0, "f,F+4 b+3 dash b+3 2,1,2 d+1,2 T! dash 1 f,f,F+2"], ["db+1+2", 0, "f,F+4 b+3 f+2 f,F+4 3,2"]]}
+  ],
+  "versus": [
+    ["Stand and block", "His lows are weak. You lose more by crouching than by waiting."],
+    ["Duck the run-up", "`f,f,F+2` is high. Crouch as he runs in and launch him."],
+    ["Fight before the glow", "Without Starburst he is far less scary. Take your chances then."]
+  ],
+  "stances": [["STB", "Starburst, the blue glow", ""]],
+  "taken": "2026-12-22"
+}

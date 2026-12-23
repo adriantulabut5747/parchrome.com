@@ -1,0 +1,44 @@
+{
+  "glow": "#c9a02e",
+  "art": [0.898, 0.5],
+  "line": "Fast hands and faster feet. He stands in your face and dares you to press something.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+7", "on block", "His turn, even if they block Wild Dragon’s Flight"], ["87", "damage", "Best combo on this page"]],
+  "good": [
+    ["Very fast", "He gets out of trouble with some of the quickest attacks in the game."],
+    ["Stays on you", "He stops his strings halfway, again and again, until you press at the wrong moment."],
+    ["Good punishes", "Strong answers both standing and after a low."]
+  ],
+  "bad": [
+    ["Short reach", "From far away he can do very little."],
+    ["Slow backdash", "One of the slower ones, so making you miss is hard for him."],
+    ["Heat costs him", "His best Heat combos burn the Heat he would like to keep."]
+  ],
+  "learn": [
+    ["1,1,2", "Your first punish", "For anything that is -10 or worse. Safe, and it leaves you ahead."],
+    ["3,4", "The better punish", "At -12. More damage, and it sticks them to a wall."],
+    ["df+2", "The launcher", "For moves that are -15 or worse. It is safe when blocked and follows people who step."],
+    ["ws1,2", "After you block a low", "Punishes at -13 with a lot of damage, and it is safe."],
+    ["d+2,3", "The panic button", "Ducks under their attack and launches. Blocked, it is -15, so don’t mash it."],
+    ["FC.df,d,df+3", "The slide", "From a crouch. Fast, long and low. Blocked, it is a free launch for them."]
+  ],
+  "punish": {
+    "stand": [[10, "1,1,2"], [10, "2,b+2"], [12, "3,4"], [13, "4,3"], [14, "3+4,4"], [14, "b+4,3"], [15, "df+2", 69], [15, "uf+4", 71], [16, "1+2"]],
+    "crouch": [[11, "ws4"], [13, "ws1,2"], [15, "uf+4", 71], [15, "ws2", 81], [16, "ws3", 0]]
+  },
+  "combos": [
+    {"name": "Dragon Raise", "from": ["df+2"], "list": [["Easy", 0, "4,u+3 b+2 b+2,1 T! 4,3~F DSS.f+4"], ["Main", 69, "4,u+3 f,F+4 2 f,F+2,3 T! dash 4,3~F DSS.f:4"]]},
+    {"name": "Dragon's Rising Kick", "from": ["uf+4"], "list": [["Easy", 0, "4,u+3 b+2 b+2,1 T! 4,3~F DSS.f+4"], ["Main", 71, "4,u+3 f,F+4 2 f,F+2,3 T! dash 4,3~F DSS.f:4"]]},
+    {"name": "Dragon Uppercut", "from": ["ws2"], "list": [["Easy", 0, "4,u+3 b+2 b+2,1 T! 4,3~F DSS f+4"], ["Main", 81, "4,u+3 dash 4,3~F DSS.uf+2 dash 1+2 T! dash 4,3~F DSS.f:4"]]},
+    {"name": "Double Dragon", "from": ["ss3+4"], "list": [["Easy", 0, "4,u+3 b+2 b+2,1 T! 4,3~F DSS f+4"], ["Main", 80, "4,u+3 dash 4,3~F DSS.uf+2 dash 1+2 T! dash 4,3~F DSS.f:4"]]},
+    {"name": "Knee Lift", "from": ["f,F+3+4"], "list": [["Easy", 0, "4,u+3 b+2 b+2,1 T! 4,3~F DSS f+4"], ["Main", 71, "4,u+3 dash 4,3~F DSS.uf+2 dash 1+2 T! dash 4,3~F DSS.f:4"]]},
+    {"name": "Counter hits", "from": ["d+2,3", "b+2,3,4", "df+4,3", "4,3,4"], "list": [["d+2,3", 87, "4,u+3 f,F+4 2 f,F+2,3 T! dash 4,3~F DSS.f:4"], ["b+2,3,4", 84, "1+2 T! SSL uf+2 b+2,3,4~F DSS.f:4"], ["df+4,3", 85, "T! dash df+1,2 b+2,3,4~F DSS.f:4"], ["4,3,4", 60, "1+2 T! 4,3~F DSS.f:4"]]},
+    {"name": "At the wall", "from": [], "list": [["Easy", 23, "4,3~F DSS.f:3"], ["Main", 48, "b+2,3,4~F T! DSS.f:3 f+2,2,1+2"]]}
+  ],
+  "versus": [
+    ["Don’t sidestep", "His launcher and other main moves follow you. Block or dash back."],
+    ["Duck the jabs", "`1,1,1` and `1,1,2` both have a high second hit. Crouch under it and launch him."],
+    ["Step right in Dragon Charge", "When he leans in with `d+1+2`, step right and crouch."]
+  ],
+  "stances": [["DSS", "Dragon Charge", "d+1+2"]],
+  "taken": "2026-12-22"
+}

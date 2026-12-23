@@ -13,7 +13,7 @@ export default function wire(BAG: Bag) {
 (function () {
   var box = document.getElementById('chWar');
   if (!box) return;
-  var API = 'https://parchrome-coc.adriantulabut5747.workers.dev/api/coc'; // Cloudflare Worker: cloudflare/coc-api/worker.js
+  var API = import.meta.env.DEV ? '/api/coc' : 'https://parchrome-coc.adriantulabut5747.workers.dev/api/coc'; // Cloudflare Worker: cloudflare/coc-api/worker.js
   // Ascendere by default; a visitor's "Show" pick (tracker search above) is
   // saved in localStorage "coc-phone-clan" and shown on every later visit.
   var KEY = 'coc-phone-clan';

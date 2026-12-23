@@ -1,0 +1,9 @@
+{
+  "_readme": "The PC top bar's \"What's new\" list, newest first. Give each entry a new id: the gold count shows how many ids this visitor hasn't opened yet. img = a 16:9 picture, icon = the game's icon.",
+  "items": [
+    { "id": "coc-tournament-layouts", "title": "Tournament Layouts", "game": "Clash of Clans", "link": "/coc/town-hall-18/layouts", "img": "/icons/home/th16-layouts.webp", "icon": "/icons/cocicon.jpg" },
+    { "id": "coc-player-tracker", "title": "Player Tracker", "game": "Clash of Clans", "link": "/coc/tools/player-tracker", "img": "/icons/home/tracker-ranks.webp", "icon": "/icons/cocicon.jpg" },
+    { "id": "codm-attachments", "title": "Attachments", "game": "Call of Duty: Mobile", "link": "/call-of-duty-mobile/attachments", "img": "/icons/home/codm-loadouts.webp", "icon": "/icons/codm.png" },
+    { "id": "mc-java-worlds", "title": "Java Worlds", "game": "Minecraft", "link": "/minecraft/java/worlds", "img": "/icons/home/mc-hcpc.webp", "icon": "/icons/minecraft.png" }
+  ]
+}

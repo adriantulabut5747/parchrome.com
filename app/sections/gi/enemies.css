@@ -1,0 +1,100 @@
+/* /genshin-impact/enemies (Dec 23 2026): two boards. The archive: a row per enemy, what it resists said in words. The hunt
+   list: a row per material, who drops it and who needs it. The finder is in shared.css; the details panel (en-*) keeps the
+   old file's styles, its labels calmed at the end. */
+.nm-head, .nm-row { display: grid; grid-template-columns: 56px minmax(0, 250px) minmax(0, 1fr) 104px 132px 18px; align-items: center; gap: 0 16px; width: 100%; padding: 0 16px; font-family: 'Sora', sans-serif; text-align: left; }
+.nm-head { height: 42px; background: var(--lb-well); font-size: 12.5px; font-weight: 600; color: #a8adb5; }
+.nm-head > :first-child { grid-column: 1 / 3; margin: 0; font-weight: 600; }
+#nmList li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.nm-row { min-height: 76px; padding-block: 10px; border: 0; background: none; color: #c9ccd2; cursor: pointer; transition: background-color 0.15s; }
+.nm-row:hover { background: #1a1b20; }
+.nm-row:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.nm-pic { display: grid; width: 56px; height: 56px; place-items: center; overflow: clip; border-radius: 8px; background: radial-gradient(circle at 50% 30%, #34363f, #1d1e24); }
+.nm-pic img { width: 100%; height: 100%; object-fit: contain; }
+.nm-name { min-width: 0; }
+.nm-name b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; color: #fff; }
+.nm-name small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #a8adb5; }
+.nm-name .gi-flag { margin-bottom: 5px; }
+.nm-res { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 13.5px; line-height: 1.4; color: #a8adb5; }
+.nm-res > span { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; }
+.nm-res b { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; color: #fff; }
+.nm-res b img, .nm-res b svg { width: 18px; height: 18px; }
+.nm-res .is-weak b { color: #8fd6a4; }
+.nm-hits { display: flex; align-items: center; gap: 5px; font-size: 13px; color: #a8adb5; }
+.nm-hits img, .nm-hits svg { width: 22px; height: 22px; }
+.nm-drops { display: flex; gap: 6px; }
+.nm-drops .gi-tile { width: 40px; height: 40px; }
+.nm-row > svg { width: 18px; height: 18px; fill: none; stroke: #8d929a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.nm-more { width: 100%; min-height: 50px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.06); background: none; font: 600 14px/1 'Sora', sans-serif; color: #eceef1; cursor: pointer; }
+.nm-more:hover { background: #1a1b20; }
+.nm-more:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* With an element picked, the rows fall into three groups. */
+.nm-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 18px 16px 12px; font: 500 13px/1.4 'Sora', sans-serif; color: #a8adb5; }
+.nm-group h3 { margin: 0; font: 600 16px/1.3 'Sora', sans-serif; color: var(--lb-ivory); }
+.nm-rest { margin: 0; padding: 16px; border-top: 1px solid rgba(255, 255, 255, 0.06); font: 500 13px/1.5 'Sora', sans-serif; color: #a8adb5; }
+.nm-with { display: flex; align-items: center; gap: 10px; font: 600 13px/1.2 'Sora', sans-serif; white-space: nowrap; color: #a8adb5; }
+body.gi-page .gi-finder .nm-with .gi-tab { min-width: 40px; padding: 0 8px 1px; }
+.nm-with svg { width: 20px; height: 20px; }
+#nmCls .gi-tab { gap: 4px; }
+@media (min-width: 971px) { #nmFam { max-width: 148px; } }
+
+/* ---- THE HUNT LIST ---- */
+.nm-keys { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px; }
+.nm-hhead, .nm-mat { display: grid; grid-template-columns: 136px minmax(0, 1fr) 268px 268px; align-items: center; gap: 0 18px; padding: 0 16px; font-family: 'Sora', sans-serif; }
+.nm-hhead { height: 42px; background: var(--lb-well); font-size: 12.5px; font-weight: 600; color: #a8adb5; }
+.nm-hhead > :first-child { grid-column: 1 / 3; }
+.nm-mat { min-height: 72px; padding-block: 10px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+
+@container gisheet (max-width: 900px) {
+  .nm-head, .nm-row { grid-template-columns: 56px minmax(0, 210px) minmax(0, 1fr) 132px 18px; }
+  .nm-head > :nth-child(3), .nm-hits { display: none; }
+  .nm-hhead { display: none; }
+  .nm-mat { grid-template: 'tiers name name' auto 'by by need' auto / 136px 1fr minmax(0, 1fr); gap: 12px 14px; padding-block: 14px; }
+  .gi-tiers { grid-area: tiers; }
+  .nm-by { grid-area: by; }
+  .nm-need { grid-area: need; }
+}
+@container gisheet (max-width: 700px) {
+  .nm-head { display: flex; padding: 0 12px; }
+  .nm-head > :nth-child(n + 2) { display: none; }
+  .nm-head .gi-clear { margin-block: 0; }
+  .nm-row { grid-template: 'pic name go' auto 'pic res go' auto / 56px minmax(0, 1fr) 16px; gap: 5px 12px; padding: 12px; }
+  .nm-pic { grid-area: pic; }
+  .nm-name { grid-area: name; }
+  .nm-res { grid-area: res; gap: 3px 12px; font-size: 13px; }
+  .nm-drops { display: none; }
+  .nm-row > svg { grid-area: go; width: 16px; }
+  .nm-group, .nm-rest { padding-inline: 12px; }
+  .nm-mat { grid-template: 'tiers name' auto 'by by' auto 'need need' auto / auto minmax(0, 1fr); padding-inline: 12px; }
+}
+@media (max-width: 970px) {
+  .nm-with { flex: 1 1 100%; flex-direction: column; align-items: stretch; gap: 7px; min-width: 0; }
+  .gi-finder .nm-with .gi-tray { flex: none; width: 100%; }
+  body.gi-page .gi-finder .nm-with .gi-tab { flex: 1 1 0; min-width: 0; padding: 0; }
+  .nm-keys .gi-tray { display: flex; flex: 1 1 100%; }
+  .nm-keys .gi-tab { flex: 1 1 0; }
+  .nm-pc { display: none; }
+}
+
+/* A narrow PC window: one card in the header, so the words have room. */
+
+/* The details panel: sentence-case labels in a grey that reads. */
+.en-panel { --gi-acc: var(--lb-ivory); --gi-acc-rgb: 232, 220, 214; --gi-acc-text: var(--lb-ivory); }
+.en-panel .en-h { font: 600 13.5px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #c9ccd2; }
+.en-panel .en-facts dt, .en-panel .en-stat span, .en-panel .en-lv-in span, .en-panel .en-hp-bar span { font: 600 12px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #a8adb5; }
+.en-panel .en-lv-in span b { font-size: 15px; color: #fff; }
+.en-panel .en-cls-tag { font: 600 12px/1.2 'Sora', sans-serif; letter-spacing: 0; text-transform: none; }
+.en-panel .en-cls-tag.is-weekly { color: var(--lb-ivory); border-color: rgba(232, 220, 214, 0.5); }
+.en-panel .en-now-box b { font: 600 12.5px/1.3 'Sora', sans-serif; letter-spacing: 0; text-transform: none; }
+.en-panel .en-chart-ten b { display: none; } /* every column says its own number */
+.en-panel .en-fine { font-size: 12.5px; color: #a8adb5; }
+.en-panel .en-d-ttl > span, .en-panel .en-abil li, .en-panel .en-col-v, .en-panel .en-verdict small, .en-panel .en-hp-m :is(b, small), .en-panel .en-drop-who, .en-panel .en-drop-who b, .en-panel .en-h small { font-size: 12px; }
+@media (max-width: 970px) {
+  .en-panel .en-d-keys { gap: 4px; }
+  .en-panel .en-hp-m small { display: none; } /* no room side by side: the marks show how many, the line under the bar says what */
+  .en-panel .en-d-keys .gi-key { width: 44px; min-width: 44px; padding-inline: 0; }
+  .en-panel .en-now-box, .en-panel .en-atk-all, .en-panel #enLv { min-height: 44px; }
+  .en-panel .en-face, .en-panel .en-face img { width: 44px; height: 44px; }
+}
+.en-panel .en-title { font-style: normal; }
+.en-panel .en-col-k span { font-size: 12px; color: #a8adb5; }

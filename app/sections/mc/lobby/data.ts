@@ -1,17 +1,19 @@
-// The lobby's fixed lists: the tools on the item-frame wall, the top 10 worlds, the three rows of packs,
-// the Piglin's lines, and the update names on the release history.
+// The lobby's fixed lists: the popular tools, the top 10 worlds, the banner's worlds and the three rows of packs.
 
-export interface Tool { href: string; item: string; name: string; sub: string; glint?: boolean }
-export const TOOLS: Tool[] = [
-  { href: '/minecraft/tools/mob', item: '/minecrafticons/eggs/zombie.png', name: 'Mob Generator', sub: 'Dress any mob' },
-  { href: '/minecraft/tools/seed-map', item: '/minecrafticons/items/filled_map.png', name: 'Seed Map', sub: 'Analyze any seed' },
-  { href: '/minecraft/tools/enchanted-item', item: '/minecrafticons/items/enchanted_book.png', name: 'Enchant Generator', sub: 'Edit tools and armor', glint: true },
-  { href: '/minecraft/tools/skin-lookup', item: '/minecrafticons/items/armor_stand.png', name: 'Skin Lookup', sub: 'Check player skins and heads' },
-  { href: '/minecraft/tools/firework', item: '/minecrafticons/items/firework_rocket.png', name: 'Fireworks Generator', sub: 'Edit custom fireworks' },
-  { href: '/minecraft/tools/banner', item: '/minecrafticons/items/banner_icon.png', name: 'Banner Editor', sub: 'Create custom banners' },
-  { href: '/minecraft/tools/potion', item: '/minecrafticons/items/potion.png', name: 'Potion Generator', sub: 'Brew custom potions' },
-  { href: '/minecraft/tools/anvil', item: '/minecrafticons/items/anvil.png', name: 'Anvil Optimizer', sub: 'Shows the cheapest upgrade' },
-];
+/** Popular tools, two to a row as /coc/'s tools section (Dec 22 2026): [address, one short line]. The name and
+ *  icon come from the tools hub (an icon here replaces the hub's); the hub's own lines run to two rows, these keep to one. */
+export const TOP_TOOLS: [string, string, string?][] = ([
+  ['seed-map', 'Every village and stronghold on any Java seed.'],
+  ['mob', 'Any mob with custom stats, gear and riders.'],
+  ['enchanted-item', 'Any enchantment up to level 255, in one /give.'],
+  ['skin-lookup', 'See any Java player’s skin in 3D, or get their head.'],
+  ['banner', 'Up to 16 patterns, with the loom steps.'],
+  ['firework', 'Pick the colours and shape, watch it launch.'],
+  ['potion', 'Potions and tipped arrows with any effect.'],
+  ['anvil', 'The cheapest order to put your books on.', '/minecrafticons/items/anvil.png'], // the hub's book is the Enchant Generator's too
+  ['armor', 'Leather armor in any colour, with the dye recipe.'],
+  ['coordinates', 'Overworld to Nether and back, plus slime chunks.'],
+] as [string, string, string?][]).map(([p, line, icon]) => ['/minecraft/tools/' + p, line, icon]);
 
 /** name and meta are the list's two lines ("1. Parkour Spiral", "Hielke, Version: 26.2"); ext opens a new tab. */
 export interface World { href: string; ext: boolean; img: string; desc: string; by: string; ver: string; players: string; tag: string; tagi: string; name: string; meta: string }
@@ -26,6 +28,20 @@ export const WORLDS: World[] = [
   {"href": "https://www.planetminecraft.com/project/atheria-v2-0/", "ext": true, "img": "/minecrafticons/atheria.jpg", "desc": "Explore a growing city full of landmarks", "by": "Tazluh", "ver": "", "players": "", "tag": "City", "tagi": "/minecrafticons/items/bricks.png", "name": "8. Atheria (v2.06)", "meta": "by Tazluh"},
   {"href": "https://www.planetminecraft.com/project/stonehill-castle-4407920/", "ext": true, "img": "/minecrafticons/stonehill.jpg", "desc": "A royal fortress full of secrets", "by": "FALL Studios", "ver": "1.15", "players": "", "tag": "Castle", "tagi": "/minecrafticons/items/shield.png", "name": "9. Stonehill Castle", "meta": "FALL Studios, Version: 1.15"},
   {"href": "https://www.planetminecraft.com/project/nova-celes-city-the-futuristic-town-cit-du-swagg-download/", "ext": true, "img": "/minecrafticons/worlds/nova-celes.webp", "desc": "A futuristic city in eight themed districts", "by": "QuanticsBuild", "ver": "", "players": "", "tag": "City", "tagi": "/minecrafticons/items/bricks.png", "name": "10. Nova Celes City", "meta": "by QuanticsBuild"},
+];
+
+/** The banner's world window. SLIDES take turns in the big picture (Adrian, Dec 22 2026: Eldham Castle, Nova Celes,
+ *  Atheria V2); PICKS are the three thumbnails under it, each opening its own world. */
+export interface Pick { name: string; by: string; line: string; img: string; href: string }
+export const SLIDES: Pick[] = [
+  { name: 'Eldham Castle', by: 'QuanticsBuild', line: 'A castle to explore', img: '/minecrafticons/worlds/eldham-castle.webp', href: 'https://www.planetminecraft.com/project/eldham-castle-gamepass-challenge-2021-download/' },
+  { name: 'Nova Celes', by: 'QuanticsBuild', line: 'A city of eight districts', img: '/minecrafticons/worlds/nova-celes.webp', href: 'https://www.planetminecraft.com/project/nova-celes-city-the-futuristic-town-cit-du-swagg-download/' },
+  { name: 'Atheria V2', by: 'Tazluh', line: 'A growing city full of landmarks', img: '/minecrafticons/atheria.jpg', href: 'https://www.planetminecraft.com/project/atheria-v2-0/' },
+];
+export const PICKS: Pick[] = [
+  { name: 'Imperium Athenaeum', by: 'Korean Trash', line: 'A citadel in the peaks', img: '/minecrafticons/worlds/imperium-athenaeum.webp', href: 'https://www.planetminecraft.com/project/the-imperium-athenaeum/' },
+  { name: 'Custom End City', by: 'EdCroix', line: 'Strange islands in the End', img: '/minecrafticons/worlds/custom-end-city.webp', href: 'https://www.planetminecraft.com/project/the-custom-end-city/' },
+  { name: 'Beast Fortress', by: 'TheGimmicky', line: 'Built for a MrBeast video', img: '/minecrafticons/worlds/beast-fortress.webp', href: 'https://www.planetminecraft.com/project/beast-fortress/' },
 ];
 
 /** [link, picture, name, line, favicon domain, site name] */
@@ -67,44 +83,3 @@ export const MODPACKS: Mod[] = [
   ["https://www.curseforge.com/minecraft/modpacks/better-adventures-plus", "https://media.forgecdn.net/avatars/thumbnails/1606/687/256/256/639037309955176837.png", "Better Adventures+", "Enhances vanilla exploration with richer biomes, villages, and world structures", "curseforge.com", "CurseForge"],
 ];
 
-export const LINES = [
-  "Gold first. Then we talk. That's how it works down here.",
-  "Wear one piece of gold and I won't bite. Boots count.",
-  'Throw me an ingot. I admire it. You get something. That is a barter.',
-  "That blue fire over there? Not scared of it. I'm just not looking at it.",
-  "Fifteen seconds in the Overworld and I turn zombie. I'll stay right here.",
-  "Don't open that chest. I can see you. I can always see you.",
-  'The ghast cries all day. Somebody throw him an ingot.',
-  'Hoglin for dinner again. Yes, I danced about it.',
-  'Every page here is free. Your gold is still welcome.',
-];
-
-export const BARTER = [
-  'Mine now. You get the {p}.',
-  'Hmph. Fair trade. Take the {p}.',
-  'Shiny. Very shiny. Here, the {p}.',
-  'In the Nether you would get gravel. Here: the {p}.',
-  'Gold accepted. The {p} is yours.',
-];
-
-export const SPOTLIGHTS: Record<string, { title: string; item: string; icon: string }> = {
-  '1.0': { title: 'Adventure Update', item: 'Eye of Ender', icon: 'ender_eye.png' },
-  '1.1': { title: 'No official title', item: 'Spawn Egg', icon: 'spawn_egg.png' },
-  '1.8': { title: 'Bountiful Update', item: 'Prismarine Shard', icon: 'prismarine_shard.png' },
-  '1.9': { title: 'Combat Update', item: 'Elytra', icon: 'elytra.png' },
-  '1.10': { title: 'Frostburn Update', item: 'Polar Bear Spawn Egg', icon: 'polar_bear_spawn_egg.png' },
-  '1.11': { title: 'Exploration Update', item: 'Totem of Undying', icon: 'totem_of_undying.png' },
-  '1.12': { title: 'World of Color Update', item: 'Glazed Terracotta', icon: 'orange_glazed_terracotta.png' },
-  '1.13': { title: 'Update Aquatic', item: 'Trident', icon: 'trident.png' },
-  '1.14': { title: 'Village & Pillage', item: 'Bell', icon: 'bell.png' },
-  '1.15': { title: 'Buzzy Bees', item: 'Honeycomb', icon: 'honeycomb.png' },
-  '1.16': { title: 'Nether Update', item: 'Netherite Ingot', icon: 'netherite_ingot.png' },
-  '1.17': { title: 'Caves & Cliffs: Part I', item: 'Copper Ingot', icon: 'copper_ingot.png' },
-  '1.18': { title: 'Caves & Cliffs: Part II', item: 'Pointed Dripstone', icon: 'pointed_dripstone.png' },
-  '1.19': { title: 'The Wild Update', item: 'Echo Shard', icon: 'echo_shard.png' },
-  '1.20': { title: 'Trails & Tales', item: 'Brush', icon: 'brush.png' },
-  '1.21': { title: 'Tricky Trials', item: 'Mace', icon: 'mace.png' },
-  '26.1': { title: 'Tiny Takeover', item: 'Golden Dandelion', icon: 'golden_dandelion.png' },
-  '26.2': { title: 'Chaos Cubed', item: 'Sulfur Cube Bucket', icon: 'sulfur_cube_bucket.png' },
-  '26.3': { title: 'Wilderness Bound', item: 'Abandoned Camp Map', icon: 'abandoned_camp_map.png' },
-};

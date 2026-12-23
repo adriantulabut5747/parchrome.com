@@ -4,20 +4,21 @@
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { mountFeedback } from './feedback';
+import { flushSync } from 'react-dom';
 import { useLocation } from 'react-router';
 import type { LegacyPage, LegacyParts } from '~/legacy/types';
 import { BottomBar } from './BottomBar';
 import { DesktopBar } from './DesktopBar';
 import { Footer } from './Footer';
 import { MoreSheet } from './MoreSheet';
-import gameNav from '~/data/game-nav.json';
 import { buildSectionNav } from './nav';
-import { SubBar } from './SubBar';
+import { BrandStrip, DeskNav } from './DeskNav';
 import { buildSubNav } from './subnav';
 import { PageLoader } from './PageLoader';
 import { normalizePage } from './paths';
 import { PullToRefresh } from './PullToRefresh';
 import { SearchPanel } from './SearchPanel';
+import { useSaved } from './saved';
 import { DESKTOP, ShellContext, type ShellState } from './ShellContext';
 import { Sidebar, SidebarBackdrop } from './Sidebar';
 import { TopBar } from './TopBar';
@@ -53,8 +54,18 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
   // The More sheet is a phone thing: on PCs the button isn't there.
   const setMoreOpen = useCallback((open: boolean) => setMoreOpenState(open), []);
 
+  // Hiding the panel moves the whole page: it is laid out once, and the browser slides the old picture to the new one.
+  const [panelHidden, setPanelHidden] = useSaved('pc-nav-hidden', false);
+  const togglePanel = () => {
+    const root = document.documentElement, flip = () => flushSync(() => setPanelHidden(() => !panelHidden));
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return flip();
+    root.classList.add('panel-moving');
+    document.startViewTransition(flip).finished.finally(() => root.classList.remove('panel-moving'));
+  };
+
   const shell: ShellState = {
     page, parts, current, nav, sub,
+    panelHidden, togglePanel,
     sidebarOpen, setSidebarOpen,
     moreOpen, setMoreOpen,
     searchOpen, setSearchOpen,
@@ -70,11 +81,13 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
   return (
     <ShellContext.Provider value={shell}>
       {page.loader && <PageLoader path={page.path} />}
+      {hasShell && <SkipLink />}
       {hasShell && <TopBar />}
       {hasShell && <DesktopBar onSearch={() => setSearchOpen(!searchOpen)} />}
-      {hasShell && sub && <SubBar nav={sub} path={page.path} />}
+      {hasShell && <BrandStrip />}
       {page.sidebar || page.mainClass ? (
         <div className="main">
+          {page.sidebar && <DeskNav />}
           {page.sidebar && <Sidebar />}
           <div className={page.mainClass || 'coc-main'}>
             {children}
@@ -93,6 +106,16 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
       {page.sidebar && <SidebarBackdrop />}
       {hasShell && <PullToRefresh />}
     </ShellContext.Provider>
+  );
+}
+
+/** PCs: the first Tab stop, past the bars and the sidebar to the page area (which is what scrolls). */
+function SkipLink() {
+  return (
+    <button type="button" className="skip-link" onClick={() => {
+      const main = document.querySelector<HTMLElement>('.coc-main');
+      if (main) { main.tabIndex = -1; main.focus(); }
+    }}>Skip to content</button>
   );
 }
 
@@ -143,49 +166,6 @@ if (typeof window !== 'undefined') {
     if (!r.ok) throw new Error(url + ' ' + r.status);
     return r.json();
   }));
-  // The home page script still calls these two from 11layout.js by name.
-  const w = window as unknown as Record<string, unknown>;
-  const get = (u: string) => window.pcJSON!(u) as Promise<any>;
-  w.loadSidebarData = () => get('/sidebar.json').catch(err => console.error('Sidebar load error:', err));
-  w.loadFeaturedGroups = () => get('/home.json').then((d: any) => Promise.all((d.featured || []).map((g: any) =>
-    featuredTilesOf(g, get).catch(() => []).then(tiles => Object.assign({}, g, { tiles })))));
-}
-
-type Tile = { name: string; sub: string; link?: string; icon?: string; soon: boolean };
-/** Ported from 11layout.js featuredTilesOf: a home page group's tiles, from the menus themselves. */
-function featuredTilesOf(g: any, get: (u: string) => Promise<any>): Promise<Tile[]> {
-  const out: Tile[] = [], seen = new Set<string>();
-  const add = (name: string, sub?: string, link?: string, icon?: string, soon?: boolean) => {
-    if (link ? link.indexOf('?') > -1 || seen.has(link) : !soon) return;
-    if (link) seen.add(link);
-    out.push({ name, sub: sub || g.title, link, icon, soon: !!soon });
-  };
-  let pages: Promise<void> = Promise.resolve();
-  if (g.cocNav) {
-    pages = get('/coc-nav-data.json').then(d => {
-      const prim = d.primaryNav || {};
-      add('Lobby', '', '/coc/', (prim.home || {}).icon);
-      add('All tools', '', '/coc/tools/', (prim.guides || {}).icon);
-      (d.guides || []).forEach((t: any) => add(t.name, t.desc, t.href, t.icon, t.soon));
-      (d.townhalls || []).forEach((t: any) => add(t.label + ' Layouts', 'Town Hall ' + t.label.slice(2) + ' bases', t.layoutHref, t.navIcon));
-      (d.townhalls || []).forEach((t: any) => add(t.label + ' Armies', 'Town Hall ' + t.label.slice(2) + ' attacks', t.armyHref, t.navArmyIcon));
-    });
-  } else if (g.gameNav) {
-    // the nav data the bars use too (app/data, bundled), so a new page shows here without a re-import
-    pages = Promise.resolve(gameNav as Record<string, any>).then(n => {
-      const nav = n[g.gameNav] || {};
-      (nav.groups || []).forEach((gr: any) => {
-        const pp = gr.pages || [];
-        if (gr.link && !pp.some((p: any) => p.link === gr.link)) add(gr.name, '', gr.link, gr.img || gr.icon);
-        pp.forEach((p: any) => add(p.name, p.sub || p.desc, p.link, p.img || p.icon, p.soon));
-      });
-      (nav.pages || []).forEach((p: any) => add(p.name, p.sub || p.desc, p.link, p.img || p.icon, p.soon));
-    });
-  }
-  return pages.then(() => {
-    (g.tiles || []).forEach((t: any) => add(t.name, t.sub, t.link, t.icon, t.soon));
-    return out;
-  });
 }
 
 /**
@@ -199,7 +179,7 @@ function useViewLinks(setSearch: (s: string) => void, setMoreOpen: (o: boolean) 
     window.pcMarkViews = () => setSearch(location.search);
     const onClick = (e: MouseEvent) => {
       if (typeof window.pcView !== 'function' || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as Element).closest?.('.stb-dd a[href*="?"], .stb2-row a[href*="?"], #moreOverlay a[href*="?"]');
+      const a = (e.target as Element).closest?.('.stb-dd a[href*="?"], .sp-nav a[href*="?"], #moreOverlay a[href*="?"]');
       if (!a) return;
       const u = new URL(a.getAttribute('href')!, location.href);
       if (u.origin !== location.origin || normalizePage(u.pathname) !== normalizePage(location.pathname)) return;
@@ -256,6 +236,9 @@ function useDesktopScrollRestore(path: string) {
     main.addEventListener('scroll', save, { passive: true });
     let saved: string | null = null;
     try { saved = sessionStorage.getItem(key); } catch { /* private mode */ }
+    // An address that names a section (/tekken/#ranks) opens there.
+    const section = location.hash && document.getElementById(location.hash.slice(1));
+    if (section) { section.scrollIntoView({ behavior: 'instant' }); return () => main.removeEventListener('scroll', save); }
     // A tab switch keeps the same page area, so a page never seen starts at the top.
     main.scrollTop = saved ? parseInt(saved, 10) : 0;
     const t = saved ? window.setTimeout(() => { main.scrollTop = parseInt(saved!, 10); }, 100) : 0;

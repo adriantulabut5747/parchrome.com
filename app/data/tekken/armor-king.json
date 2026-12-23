@@ -1,0 +1,44 @@
+{
+  "glow": "#5a5f78",
+  "art": [0.889, 0.52],
+  "line": "Throws you can’t read, punishes that hurt, and a crouch dash that belongs to the Mishimas.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+5", "on block", "His turn, even if they block the lariat"], ["98", "damage", "Best combo on this page"]],
+  "good": [
+    ["Hits back hard", "He has a strong answer to almost every blocked move, standing or crouched."],
+    ["Counter hits", "Catching you in the middle of an attack is his thing. A long list of moves launches you for it."],
+    ["Throws", "Each one needs its own break, and you can’t tell them apart in time."]
+  ],
+  "bad": [
+    ["Weak to sidesteps", "Most of his attacks go straight ahead."],
+    ["Slow when he misses", "A miss leaves him open for a long time."],
+    ["He is not King", "Fewer chain throws than King, and they do about half the damage."]
+  ],
+  "learn": [
+    ["2,1", "Your first punish", "For anything that is -10 or worse. Good damage, and it is safe."],
+    ["f,F+4", "The Heat starter", "Long, quick and safe. Use it to punish and to keep them away."],
+    ["uf+4", "The launcher", "For moves that are -15 or worse. It also jumps over lows."],
+    ["ws1", "After you block a low", "Do it as you stand up. It launches."],
+    ["f,n,d,df+2", "The Dark Upper", "The big one. When they miss in front of you, dash in with this and start a combo."],
+    ["d+3+4,1", "The low", "A low, then a high. It is safe and leaves you far ahead."]
+  ],
+  "punish": {
+    "stand": [[10, "2,1"], [12, "b+1,2"], [12, "d+1+3"], [12, "d+2+4"], [13, "f+1+4"], [13, "4,3"], [14, "db+2,3"], [15, "uf+4", 79], [15, "f+2,1"], [15, "uf+2,1", 78], [15, "f,F+4"], [16, "b+3"]],
+    "crouch": [[11, "ws4"], [12, "ws2"], [12, "d+1+3"], [12, "d+2+4"], [13, "ws3,1"], [15, "ws1", 82], [15, "uf+4", 79], [15, "uf+2,1", 78]]
+  },
+  "combos": [
+    {"name": "Rising Toe Kick", "from": ["uf+4"], "list": [["Easy", 73, "4,3 f+3,2~DF CD.1 f+3,2,1 T! f,f,F+2+4"], ["Main", 79, "f,n,df+2 df+3 f+3,2~DF CD.1 f+3,2,1 T! dash f+1+2 BAD.2+4"], ["Heat", 91, "f,n,df+2 df+3 f+3,2~DF CD.1 f+3,2,1 T! dash f+1+2 2+3 ws3,1,H.f OTG.d+4,4,3+4"]]},
+    {"name": "Dark Smash", "from": ["f,n,d,df+2"], "list": [["Easy", 77, "f,n,df+2 df+3 f+3,2~DF CD.1 f+3,2,1 T! ws3,1"], ["Main", 86, "f,n,df+2 df+3 f+3,2~DF CD.1 f+3,2,1 T! dash f+1+2 BAD.2+4"], ["Heat", 98, "f,n,df+2 df+3 f+3,2~DF CD.1 f+3,2,1 T! dash f+1+2 2+3 ws3,1,H.f OTG.d+4,4,3+4"]]},
+    {"name": "Death Sandwich", "from": ["uf+2,1"], "list": [["Main", 78, "df+3 df+1 f+3,2~DF CD.1 f+3,2,1 T! dash f+1+2 BAD.2+4"]]},
+    {"name": "Snap Uppercut", "from": ["ws1"], "list": [["Easy", 73, "f,n,df+2 df+3 f+3,2~DF CD.1 f+3,2,1 T! ws3,1"], ["Main", 82, "f,n,df+2 df+3 f+3,2~DF CD.1 f+3,2,1 T! dash f+1+2 BAD.2+4"], ["Heat", 94, "f,n,df+2 df+3 f+3,2~DF CD.1 f+3,2,1 T! dash f+1+2 2+3 ws3,1,H.f OTG.d+4,4,3+4"]]},
+    {"name": "Dark Toll Kick", "from": ["b+3"], "list": [["Main", 73, "T! f,n,d,df+1 df+3 f+3,2~DF CD.1 f+3,2~DF CD.1 f,hcf:1"]]},
+    {"name": "Counter hits", "from": ["4,3", "df+2", "ws2", "uf+3"], "list": [["4,3", 80, "f+3,2~DF CD.1 f+3,2,1 T! dash f+1+2 BAD.2+4"], ["df+2", 74, "d+3+4,1 f+3,2~DF CD.4 T! SSL f+3,2~DF CD.1 f+1+4"], ["ws2", 0, "d+3+4,1 f+3,2~DF CD.1 f+3,2,1 T! f+1+2~F BAD.1+3"], ["uf+3", 86, "f,n,df+2 df+3 f+3,2~DF CD.1 f+3,2,1 T! dash f+1+2 BAD.2+4"]]},
+    {"name": "At the wall", "from": [], "list": [["Main", 39, "d+3+4,3 T! 3,4,1"]]}
+  ],
+  "versus": [
+    ["Keep stepping", "His moves are mostly straight lines. Small sidesteps make him hit the air."],
+    ["Make him miss", "He recovers slowly. Dash back out of reach, then launch him."],
+    ["Duck the throws", "Don’t try to read them. If he keeps grabbing, crouch and make him pay."]
+  ],
+  "stances": [["CD", "Beast Step", "f,n,d,df"], ["BAD", "Bad Jaguar", "f+3+4"], ["BT", "back turned", "3+4"]],
+  "taken": "2026-12-22"
+}

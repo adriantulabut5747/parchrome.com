@@ -1,12 +1,12 @@
 // The two hub pages: /minecraft/tools/ (every web tool, with the news from Mojang) and
 // /minecraft/java/ (one card per Java page). Both are a banner over a grid of cards.
-import { Hero } from "../Hero";
+import { Hero, TOOL_ART } from "../Hero";
 import { u } from "../core";
 import { MojangNews } from "./News";
 
 interface Card { href?: string; icon: string; name: string; desc: string; soon?: boolean }
 
-const TOOLS: Card[] = [
+export const TOOLS: Card[] = [
   { href: '/minecraft/tools/anvil', icon: '/minecrafticons/items/enchanted_book.png', name: 'Anvil Optimizer', desc: 'The cheapest order to put your books on, shown as a merge tree.' },
   { href: '/minecraft/tools/armor', icon: '/minecrafticons/items/leather_chestplate.png', name: 'Armor Colour', desc: 'Leather armor in any colour, seen in 3D, with the closest dye recipe.' },
   { href: '/minecraft/tools/banner', icon: '/minecrafticons/items/banner_icon.png', name: 'Banner Editor', desc: 'Design a banner or shield with up to 16 patterns. Get the command, the loom steps or a PNG.' },
@@ -90,10 +90,10 @@ export function ToolsHub() {
   return (
     <div className="coc-content">
       <div className="mch">
-        <Hero className="mch-hero mch-hero--page" title="Minecraft" sub="Web Tools." bg={["/minecrafticons/mc-tools-banner.webp", 1200, 675]} aside={<MojangNews where="hero" count={5} />} />
+        <Hero title="Minecraft web tools" icon="/minecrafticons/nav-groups/tools.png" art={TOOL_ART}>Make commands, plan builds, edit skins and map seeds.</Hero>
         <Grid id="tools" label="Web tools" titleId="mc-tools-t" title="Parchrome" em="tools." cards={TOOLS}
           sub="Generators and calculators for Java Edition. They run in your browser with nothing to install, and the commands they make work in chat or a command block." />
-        <MojangNews where="end" count={5} />
+        <MojangNews count={4} />
       </div>
     </div>
   );
@@ -103,7 +103,7 @@ export function JavaHub() {
   return (
     <div className="coc-content">
       <div className="mch">
-        <Hero title="Minecraft" sub="Java Edition." bg={["/minecrafticons/mc-java-banner.jpg", 736, 414]} tabs="Java sections" />
+        <Hero title="Minecraft Java Edition" icon="/minecrafticons/nav-groups/resources.png" tabs="Java sections">Something new to play, or a new look for the world you have.</Hero>
         <Grid id="java" label="Java pages" titleId="mc-java-t" title="Every Java" em="page." cards={JAVA}
           sub="Hand-picked Java Edition worlds, seeds, packs, mods and commands, each on its own page." />
       </div>

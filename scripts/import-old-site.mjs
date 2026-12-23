@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 // Reads today's site (the parcore.com repo's site/ folder) and brings what
 // the new app needs for now:
 //
@@ -23,7 +24,7 @@ import path from 'node:path';
 import { JSDOM } from 'jsdom';
 
 const oldSite = path.resolve(process.argv[2] || '../adriantulabut5747/parcore.com/site');
-const appRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 if (!fs.existsSync(path.join(oldSite, '11layout.js'))) {
   console.error(`No old site at ${oldSite} (expected 11layout.js there).`);
   process.exit(1);
@@ -107,7 +108,7 @@ const THZ_TRIMMED = '/legacy-js/thz-script.page-only.js';
 // the old engine on its own, copied out of 11layout.js.
 const HUB_ENGINE = '/legacy-js/stb-hub-menus.js';
 {
-  const src = fs.readFileSync(path.join(oldSite, '11layout.js'), 'utf8');
+  const src = fs.readFileSync(path.join(oldSite, '11layout.js'), 'utf8').replace(/\r\n/g, '\n'); // a Windows checkout has CRLF
   const a = src.indexOf('window.stbHubMenus = function');
   const b = a < 0 ? -1 : src.indexOf('\n};\n', a);
   if (b > 0) {
@@ -339,3 +340,6 @@ for (const file of listPages(oldSite).sort()) {
 fs.mkdirSync(path.dirname(out.manifest), { recursive: true });
 fs.writeFileSync(out.manifest, JSON.stringify(pages, null, 1) + '\n');
 console.log(`Imported ${pages.length} pages, nav data and static files from ${oldSite}`);
+
+// The artifact page's "Good on" for sets the hand-written picks leave out.
+await import('./genshin-artifact-picks.mjs');

@@ -49,7 +49,6 @@ export const WIRES: Record<string, () => Promise<{ default: Wire }>> = {
   'coc__index.7': () => import('./wires/coc__index.7.wire'),
   'coc__index.8': () => import('./wires/coc__index.8.wire'),
   'coc__index.9': () => import('./wires/coc__index.9.wire'),
-  'index.0': () => import('./wires/index.0.wire'),
   'mc-build': () => import('./wires/mc-build.wire'),
   'stb-hub-menus': () => import('./wires/stb-hub-menus.wire'),
   'th-layouts': () => import('./wires/th-layouts.wire'),

@@ -380,7 +380,7 @@ function closePalette() {
 
 BAG.on(window, 'popstate', () => {
   const lb = document.getElementById('pal-lightbox');
-  if (lb.classList.contains('open')) {
+  if (lb && lb.classList.contains('open')) { // pages without the viewer (a #link fires popstate too)
     lb.classList.remove('open');
     document.getElementById('pal-lb-close').style.display = 'none';
     palScale = 1;

@@ -78,7 +78,7 @@ export function Body() {
         <div className="ap-body">
           <h2 id="ore-runs-out">Why Your Ore Always Runs Out</h2>
           <p>You will run out of ore long before you run out of pieces to spend it on.</p>
-          <p>Maxing all 43 pieces of hero equipment takes more than 1.6 million Shiny Ore, with Glowy and Starry Ore on top. Nobody gets there, and nobody needs to.</p>
+          <p>Maxing all 44 pieces of hero equipment takes more than 1.6 million Shiny Ore, with Glowy and Starry Ore on top. Nobody gets there, and nobody needs to.</p>
           <p>Each hero takes two pieces into an attack. Max the right two, and the rest can sit.</p>
           <h2 id="real-secret">The Real Secret: Max Pairs, Not Everything</h2>
           <p>Don’t try to max every piece. Pick the pair you actually attack with for each hero, max those two, and stop.</p>
@@ -140,7 +140,7 @@ export function Body() {
             <img src="/clashofclans/coctools/units/barbarian-king.webp" alt="" width="40" height="40" loading="lazy" />
             Barbarian King Equipment Tier List
           </h2>
-          <p>Spiky Ball is the reason the King still smashes through a side of the base.</p>
+          <p>The Blizzard Axe, his first Legendary, is the new favourite. Spiky Ball is still the reason he smashes through a side of the base.</p>
           <div className="ap-table ap-tiers">
             <table>
               <thead>
@@ -156,10 +156,20 @@ export function Body() {
                     <span className="ap-tier ap-tier-s">S</span>
                   </td>
                   <td className="ap-def">
+                    <img className="ap-eq-legendary" src="/clashofclans/coctools/units/blizzard-axe.webp" alt="" loading="lazy" />
+                    Blizzard Axe
+                  </td>
+                  <td>His first Legendary. A blizzard swirls around him, hurting and slowing everything it catches, and it is the King piece the top 200 equip most this December.</td>
+                </tr>
+                <tr>
+                  <td>
+                    <span className="ap-tier ap-tier-s">S</span>
+                  </td>
+                  <td className="ap-def">
                     <img className="ap-eq-epic" src="/clashofclans/coctools/units/spiky-ball.webp" alt="" loading="lazy" />
                     Spiky Ball
                   </td>
-                  <td>Bounces between buildings for heavy damage on every hit. The King’s strongest piece, and it sits in two of his three pairs.</td>
+                  <td>Bounces between buildings for heavy damage on every hit. His best Epic, and it sits in three of his four pairs.</td>
                 </tr>
                 <tr>
                   <td>
@@ -236,6 +246,20 @@ export function Body() {
           </div>
           <h3>Pairs Worth Maxing</h3>
           <div className="ap-pairs">
+            <div className="ap-pair">
+              <div className="ap-pair-chips">
+                <span className="ap-chip">
+                  <img className="ap-eq-legendary" src="/clashofclans/coctools/units/blizzard-axe.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+                  Blizzard Axe
+                </span>
+                <span className="ap-plus" aria-hidden="true">+</span>
+                <span className="ap-chip">
+                  <img className="ap-eq-epic" src="/clashofclans/coctools/units/spiky-ball.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+                  Spiky Ball
+                </span>
+              </div>
+              <p>The King’s two most-picked pieces in Legend League this December. Level them together.</p>
+            </div>
             <div className="ap-pair">
               <div className="ap-pair-chips">
                 <span className="ap-chip">
@@ -945,7 +969,7 @@ export function Body() {
             </div>
           </div>
           <h2 id="ore-priority">Where Your Ore Goes First</h2>
-          <p>Commons and Epics cost very different amounts, and that decides the order.</p>
+          <p>Commons, Epics and Legendaries cost very different amounts, and that decides the order.</p>
           <ul>
             <li>
               <strong>Commons</strong>
@@ -953,7 +977,11 @@ export function Body() {
             </li>
             <li>
               <strong>Epics</strong>
-              {' '}go to level 27, cost about twice as much Shiny and Glowy Ore, and they are the only pieces that use Starry Ore.
+              {' '}go to level 27, cost about twice as much Shiny and Glowy Ore, and use Starry Ore.
+            </li>
+            <li>
+              <strong>Legendaries</strong>
+              {' '}go to level 33 and cost the most. Maxing the Blizzard Axe takes 79,760 Shiny, 5,100 Glowy and 705 Starry Ore.
             </li>
           </ul>
           {/* SHOT: the Blacksmith upgrade screen of an Epic past level 18, the Starry Ore cost boxed in red */}
@@ -964,7 +992,7 @@ export function Body() {
               {' '}Cheap to max and used in almost every attack.
             </li>
             <li>
-              <strong>S tier Epics next.</strong>
+              <strong>S tier Epics and Legendaries next.</strong>
               {' '}This is where your Starry Ore goes.
             </li>
             <li>
@@ -1001,6 +1029,10 @@ export function Body() {
           <p>The five S tier Commons: Giant Arrow, Eternal Tome, Rage Gem, Dark Orb and Fire Heart.</p>
           <div className="ap-chips">
             <span className="ap-chip">
+              <img className="ap-eq-legendary" src="/clashofclans/coctools/units/blizzard-axe.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
+              Blizzard Axe
+            </span>
+            <span className="ap-chip">
               <img className="ap-eq-epic" src="/clashofclans/coctools/units/spiky-ball.webp" alt="" width="36" height="36" loading="lazy" decoding="async" />
               Spiky Ball
             </span>
@@ -1013,7 +1045,7 @@ export function Body() {
               Rocket Spear
             </span>
           </div>
-          <p>The three S tier Epics: Spiky Ball, Action Figure and Rocket Spear.</p>
+          <p>The S tier Legendary and Epics: Blizzard Axe, Spiky Ball, Action Figure and Rocket Spear.</p>
           <h2 id="mistakes">Stop Wasting Ore Like This</h2>
           <ul>
             <li>
@@ -1030,7 +1062,7 @@ export function Body() {
             </li>
             <li>
               <strong>Skipping the Commons.</strong>
-              {' '}Five of the eight S tiers are Commons, and none of them cost Starry Ore.
+              {' '}Five of the nine S tiers are Commons, and none of them cost Starry Ore.
             </li>
             <li>
               <strong>Copying a pair without its army.</strong>
@@ -1039,11 +1071,11 @@ export function Body() {
           </ul>
           <h2 id="faq">FAQ</h2>
           <h3>What is the best hero equipment in Clash of Clans?</h3>
-          <p>Each hero has its own: Spiky Ball for the King, Giant Arrow and Action Figure for the Queen, Eternal Tome and Rage Gem for the Warden, Rocket Spear for the Royal Champion, Dark Orb for the Minion Prince and Fire Heart for the Dragon Duke.</p>
+          <p>Each hero has its own: Blizzard Axe and Spiky Ball for the King, Giant Arrow and Action Figure for the Queen, Eternal Tome and Rage Gem for the Warden, Rocket Spear for the Royal Champion, Dark Orb for the Minion Prince and Fire Heart for the Dragon Duke.</p>
           <h3>Should you max all hero equipment in Clash of Clans?</h3>
-          <p>No. Max the pair you attack with on each hero. Maxing all 43 pieces takes more than 1.6 million Shiny Ore.</p>
+          <p>No. Max the pair you attack with on each hero. Maxing all 44 pieces takes more than 1.6 million Shiny Ore.</p>
           <h3>What should you spend Starry Ore on in Clash of Clans?</h3>
-          <p>Only on Epics you will use for months, starting with the S tier ones: Spiky Ball, Action Figure and Rocket Spear. Commons never cost Starry Ore.</p>
+          <p>Only on Epics and Legendaries you will use for months, starting with the S tier ones: Blizzard Axe, Spiky Ball, Action Figure and Rocket Spear. Commons never cost Starry Ore.</p>
           {/* Summary card: every takeaway in one place, at the end (Adrian's pick). */}
           <div className="ap-summary" id="summary">
             <b>Summary</b>
@@ -1053,15 +1085,15 @@ export function Body() {
                 <strong>The real secret:</strong>
                 {' '}don’t max everything. Max the pair you attack with on each hero, and learn the meta.
               </li>
-              <li>Maxing all 43 pieces takes more than 1.6 million Shiny Ore. Nobody needs it.</li>
-              <li>S tier: Spiky Ball, Giant Arrow, Action Figure, Eternal Tome, Rage Gem, Rocket Spear, Dark Orb and Fire Heart.</li>
-              <li>Commons max at level 18 and never cost Starry Ore. Epics go to 27 and are the only pieces that use it.</li>
+              <li>Maxing all 44 pieces takes more than 1.6 million Shiny Ore. Nobody needs it.</li>
+              <li>S tier: Blizzard Axe, Spiky Ball, Giant Arrow, Action Figure, Eternal Tome, Rage Gem, Rocket Spear, Dark Orb and Fire Heart.</li>
+              <li>Commons max at level 18 and never cost Starry Ore. Epics go to 27, and the Legendary Blizzard Axe to 33.</li>
               <li>Spend in order: S tier Commons, S tier Epics, then the second piece of each pair you run.</li>
               <li>A low tier isn’t a ban. Two pairs use a C tier piece because it fits one strategy.</li>
               <li>Before spending Starry Ore, check what the top 200 equip. Treat it as one signal, not proof.</li>
             </ul>
           </div>
-          <p>Forty-two pieces. Two per hero. Spend like it.</p>
+          <p>Forty-four pieces. Two per hero. Spend like it.</p>
         </div>
       </article>
     </>

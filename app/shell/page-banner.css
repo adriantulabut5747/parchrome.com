@@ -1,0 +1,158 @@
+/* The page banner (PageBanner.tsx): the Clash of Clans Layouts / Armies box, the same size on every game.
+   --pb-top / --pb-side: the games whose page starts behind the bars, or has no side margins of its own, say so here. */
+.pb {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 196px;
+  margin: calc(20px + var(--pb-top, 0px)) var(--pb-side, 0px) 0;
+  padding: 28px 32px;
+  overflow: hidden;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+:is([data-game-nav='valorant'], [data-game-nav='minecraft'], [data-game-nav='genshin-impact']) .pb { --pb-top: 48px; }
+[data-game-nav='minecraft'] .pb { --pb-side: var(--coc-side); }
+[data-game-nav='valorant'] .pb { --pb-side: var(--codm-side); margin-bottom: 16px; }
+
+/* The picture fills the right two-thirds and fades out to the left, so the words sit on the plain box. */
+.pb-art {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: 0;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.3) 34%, #000 78%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.3) 34%, #000 78%);
+  animation: pb-settle 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes pb-settle { from { transform: scale(1.06); } }
+/* A red wash from the bottom-left and a soft floor. */
+.pb::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 120% at 0% 100%, rgba(194, 59, 59, 0.16), rgba(194, 59, 59, 0) 70%),
+    linear-gradient(0deg, rgba(10, 10, 12, 0.55) 0%, rgba(10, 10, 12, 0) 45%);
+}
+
+.pb-body { display: flex; align-items: center; gap: 22px; min-width: 0; max-width: min(640px, 58%); }
+.pb-icon { flex: none; width: 76px; height: 76px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6)); }
+[data-game-nav='minecraft'] .pb-icon { image-rendering: pixelated; } /* 16px item sprites */
+.pb-copy { min-width: 0; }
+.pb-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 12px;
+  font: 900 clamp(10px, 0.9vw, 13px)/1 'Orbitron Title', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lb-ivory);
+  text-shadow: var(--lb-ivory-glow);
+}
+.pb-kicker span { display: inline-flex; align-items: center; gap: 0.3em; font-family: inherit; white-space: nowrap; }
+.pb-kicker span + span { color: var(--lb-ivory-dim); }
+.pb-kicker b { font: 800 1em/1 'Oxanium', sans-serif; letter-spacing: 0.12em; } /* the title face's 8 reads as a B */
+.pb-kicker span + span::before { content: ''; flex: none; width: 6px; height: 6px; margin-right: 0.4em; background: var(--lb-red); transform: rotate(45deg); }
+
+.pb-head { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+.pb .pb-title {
+  min-width: 0;
+  margin: 0;
+  font: 900 var(--fs-banner-orb)/1.04 'Orbitron Title', sans-serif;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  color: #f2f3f5;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+}
+.pb-title i { margin-left: 4px; font-size: 0.62em; font-style: normal; color: #a3a5ab; } /* a Riot ID's tag */
+.pb-page { flex: none; font: 600 13px/1 'Sora', sans-serif; letter-spacing: 0.5px; white-space: nowrap; color: #9ea3ab; } /* "Page 1 of 2" */
+.pb-page[hidden] { display: none; }
+.pb .pb-desc { max-width: 54ch; margin: 10px 0 0; font: 400 14.5px/1.5 'Sora', sans-serif; color: #b9bdc4; text-wrap: pretty; }
+.pb-desc a { color: #f2f3f5; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.pb-desc a:focus-visible, .pb-back:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 3px; }
+/* "Did you know?" on the Town Hall pages (its own type is in th-layouts.css). */
+.pb .t18-dyk { max-width: 52ch; margin-top: 10px; }
+.pb .t18-dyk-fact { -webkit-line-clamp: 3; line-clamp: 3; }
+
+/* "Back to tools", top right. Phones: the icon alone (the words stay for screen readers). */
+.pb-back {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 12px 0 14px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  font: 700 12px/1 'Sora', sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #e6e8ec;
+  transition: background-color 0.15s ease;
+}
+.pb-back span { font: inherit; }
+.pb-back svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.pb-back:hover { background: var(--lb-raise-hover); color: #fff; }
+.pb-back:hover svg { transform: translateX(2px); }
+
+/* Between the sidebars the box is 560-860px wide: the words get more of it. */
+@media (min-width: 971px) and (max-width: 1350px) {
+  .pb-body { gap: 18px; max-width: 74%; }
+  .pb-icon { width: 60px; height: 60px; }
+  .pb-art { width: 50%; }
+}
+@media (max-width: 970px) {
+  .pb { min-height: 0; padding: 18px 16px 16px; }
+  :is([data-game-nav='valorant'], [data-game-nav='minecraft'], [data-game-nav='genshin-impact']) .pb { --pb-top: 32px; }
+  [data-game-nav='valorant'] .pb { margin-bottom: 4px; }
+  [data-game-nav='minecraft'] .pb { --pb-side: 5%; } /* its pages' own phone margin */
+  /* The art runs behind the words, dimmed on their side. */
+  .pb-art {
+    width: 100%;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.5) 50%, #000 100%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.5) 50%, #000 100%);
+  }
+  .pb::before {
+    background:
+      radial-gradient(70% 120% at 0% 100%, rgba(194, 59, 59, 0.16), rgba(194, 59, 59, 0) 70%),
+      linear-gradient(90deg, rgba(18, 19, 22, 0.9) 0%, rgba(18, 19, 22, 0.65) 70%, rgba(18, 19, 22, 0.45) 100%);
+  }
+  .pb-body { align-items: flex-start; gap: 12px; max-width: none; }
+  .pb-icon { width: 46px; height: 46px; }
+  .pb-back { top: 10px; right: 10px; justify-content: center; width: 30px; height: 30px; padding: 0; }
+  .pb-back::after { content: ''; position: absolute; inset: -8px; } /* a thumb-sized target */
+  .pb-back svg { width: 15px; height: 15px; }
+  .pb-back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pb-back ~ .pb-copy { padding-right: 26px; }
+  .pb-kicker { letter-spacing: 0.14em; } /* clear of the back key */
+  .pb .pb-title { letter-spacing: -0.01em; }
+  .pb-page { display: none; } /* it's in the bar up there */
+  .pb .pb-desc { margin-top: 6px; font-size: 13px; color: #c4c7cd; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-art { animation: none; }
+  .pb-back, .pb-back svg { transition: none; }
+}

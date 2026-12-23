@@ -1,34 +1,15 @@
 // /coc/tools/tier-list: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import { ToolBanner } from '~/sections/coc/Banner';
+
 export function Body() {
   return (
     <>
       <div className="coc-content">
-        {/* TOOL BANNER -- same block as every Tools page (coc-tools.css).
-                Art: clashofclans/tools-header.webp. */}
-        <div className="tb">
-          <img className="tb-art" src="/clashofclans/tools-header.webp" alt="" decoding="async" fetchPriority="high" />
-          {' '}
-          <div className="tb-body">
-            <a className="tb-back" href="/coc/tools/">
-              <span className="tb-back-text">Back to tools</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-            {' '}
-            <img className="tb-icon" src="/clashofclans/coctools/army-camp.webp" alt="" />
-            {' '}
-            <div className="tb-copy">
-              <h1 className="tb-title">
-                CoC{' '}
-                <em>tier list</em>
-              </h1>
-              <p className="tb-desc">Rank every troop or every piece of hero equipment, then share the link or save the picture.</p>
-            </div>
-          </div>
-        </div>
+        <ToolBanner title="CoC tier list" icon="/clashofclans/coctools/army-camp.webp" about="Rank &amp; share">
+          Rank every troop or every piece of hero equipment, then share the link or save the picture.
+        </ToolBanner>
         {/* TIER LIST MAKER (troops + equipment, merged Oct 21 2026) -- the army
                    maker's box look (.am). ?type=equipment picks the list (no type =
                    troops); coc-tierlist.js builds the rows, pool and filter chips from

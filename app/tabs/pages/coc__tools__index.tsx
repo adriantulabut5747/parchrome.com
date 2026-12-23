@@ -1,31 +1,16 @@
 // /coc/tools/: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import { PageBanner } from '~/shell/PageBanner';
+
 export function Body() {
   return (
     <>
       <div className="coc-content">
-        {/* TOOL BANNER -- the Tools section's header (Oct 2026; replaces the
-                t18 hero, its "Did you know?" and its event clock). Same block on
-                every tool page: title, one line, real numbers from the data.
-                The art is clashofclans/tools-header.webp (Oct 2026); to give a tool its own
-                picture, swap the src, and nudge --tb-pos to frame it.
-                Styles: coc-tools.css. */}
-        <div className="tb">
-          <img className="tb-art" src="/clashofclans/tools-header.webp" alt="" decoding="async" fetchPriority="high" />
-          {' '}
-          <div className="tb-body">
-            <img className="tb-icon" src="/icons/coctoolsicon.png" alt="" />
-            {' '}
-            <div className="tb-copy">
-              <h1 className="tb-title">
-                Clash{' '}
-                <em>tools</em>
-              </h1>
-              <p className="tb-desc">The Clash of Clans tools we built, from a player tracker to a wall calculator, plus the outside websites we use.</p>
-            </div>
-          </div>
-        </div>
+        {/* shortcut: the 10 is counted by hand; update it with ToolsSection. */}
+        <PageBanner art="/clashofclans/tools-header.webp" icon="/icons/coctoolsicon.png" title="Clash tools" kicker={['Made by Parchrome', <><b>10</b> tools</>]}>
+          The Clash of Clans tools we built, from a player tracker to a wall calculator, plus the outside websites we use.
+        </PageBanner>
         {/* Layouts / Army / Tools tabs. The Tools page is the only tool page
                 that keeps them; the tools themselves have just the banner. */}
         <div className="first-layer" data-role="first-layer" />

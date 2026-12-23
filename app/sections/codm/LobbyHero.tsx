@@ -4,7 +4,7 @@
 // the right. The empty space under the battle pass card is deliberate for now.
 import { useEffect, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { GGS, liveSeason, officialUrl, type SeasonEvent } from './season';
+import { GGS, liveSeason, officialUrl, type SeasonEvent } from './seasonData';
 import { pad, u } from './util';
 
 export interface Feed {

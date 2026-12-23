@@ -50,26 +50,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
   const FRAME = ['tl', 'tr', 'bl', 'br'].map((k) => `<i class="gp-orn gp-orn--${k}">${CORNER}</i>`).join('') +
     '<svg class="gp-crest" viewBox="0 0 160 20"><path d="M0 10h58M102 10h58M62 10h6M92 10h6"/><path d="M80 1l9 9-9 9-9-9z"/><path d="M80 5.5l4.5 4.5-4.5 4.5-4.5-4.5z" class="f"/></svg>';
 
-  // Milestones: the card's right column. Plain facts about the profile's numbers, each with the
-  // game's matching achievement category medal (yatta), gold when reached. Floor / stars = this period's.
-  const ACH = (n) => `/images/genshin/achievement/${n}.webp`;
-  function medals(p) {
-    const floor = +p.towerFloorIndex || 0;
-    const room = +p.towerLevelIndex || 1;
-    const stars = p.towerStarIndex;
-    const B = [
-      ['A002', 'Max Adventure Rank', 'Adventure Rank 60', p.level >= 60, p.level != null ? `AR ${p.level}` : ''],
-      ['B005', 'Floor 12', 'Reached Spiral Abyss Floor 12 this period', floor >= 12, floor ? `At ${floor}-${room}` : 'No run'],
-      ['B004', 'Full stars', 'All 36 Spiral Abyss stars this period', stars >= 36, stars != null ? `${stars} / 36` : 'No stars shown'],
-      ['O001', '1,000 achievements', 'Completed 1,000 achievements', p.finishAchievementNum >= 1000, p.finishAchievementNum != null ? `${Number(p.finishAchievementNum).toLocaleString('en-US')} / 1,000` : ''],
-      ['E001', 'Close bonds', '10 characters at max friendship', p.fetterCount >= 10, `${p.fetterCount || 0} / 10`],
-    ];
-    return B.map(
-      ([i, t, d, ok, prog]) =>
-        `<li class="gp-badge${ok ? ' is-on' : ''}" title="${d}"><span class="gp-medal"><img src="${ACH(i)}" alt="" loading="lazy" decoding="async"></span><span><b>${t}</b><small>${ok ? 'Earned' : prog || d}</small></span></li>`,
-    ).join('');
-  }
-
   // ---- recent searches: this browser only. Each = { u: UID, n: nickname, p: profile picture };
   // older entries were bare UID strings, still read. n / p came from Enka, so they're checked
   // and escaped like any player text (p must be an Enka picture URL).
@@ -93,17 +73,11 @@ export function wire(root: HTMLElement, BAG: Bag) {
   }
 
   // ---- no UID: the search ----
+  // Said both ways: the loading skeleton shows the search until this runs (data-gk-show).
+  $('gpHome').hidden = !!raw;
   if (!raw) {
-    $('gpHome').hidden = false;
     const form = $('gpLook');
     lookup(form);
-    // The server box lights the row the typed UID belongs to.
-    const input = form.querySelector('input');
-    const rows = [...document.querySelectorAll('.gp-srv li')];
-    BAG.on(input, 'input', () => {
-      const s = input.value ? uidServer(input.value) : '';
-      rows.forEach((li) => li.classList.toggle('is-on', li.dataset.s === s));
-    });
     const r = recent();
     if (r.length) {
       $('gpRecent').hidden = false;
@@ -164,7 +138,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
     const [t, p] = ERR[code] || ERR.unreachable;
     const retry = code !== 'badUid' && code !== 'notFound';
     card.className = 'gi-box gp-card gp-msg';
-    card.innerHTML = `<div><p class="gi-eyebrow">UID ${esc(raw)}</p><h1 class="gp-msg-t">${esc(t)}</h1><p>${esc(p)}</p>
+    card.innerHTML = `<div><p class="gp-msg-k">UID ${esc(raw)}</p><h1 class="gp-msg-t">${esc(t)}</h1><p>${esc(p)}</p>
       <div class="gp-uid">${finder('Another UID', '')}<p class="gi-look-status gp-find-st" aria-live="polite"></p></div></div>${retry ? '<button type="button" class="gi-key gi-key--red" id="gpRetry">Try again</button>' : ''}`;
     wireFind();
     if (retry) $('gpRetry').onclick = load;
@@ -251,7 +225,9 @@ export function wire(root: HTMLElement, BAG: Bag) {
       theater: p.theaterActIndex && `Act ${num(p.theaterActIndex)}${star(p.theaterStarIndex)}`,
       fr: p.fetterCount != null && num(p.fetterCount),
     };
-    const stats = STATS.map(([i, k]) => [i, k, val[i]]).filter((s) => s[2]);
+    // The ones there is nothing left to do for.
+    const top = { ar: p.level >= 60 && 'Highest rank', abyss: p.towerStarIndex >= 36 && 'Every star' };
+    const stats = STATS.map(([i, k]) => [i, k, val[i], top[i]]).filter((s) => s[2]);
     const server = uidServer(uid);
     card.className = 'gi-box gp-card';
     card.innerHTML = `<div class="gp-card-art" aria-hidden="true"><img src="/images/genshin/art/teyvat-map.webp" alt="" decoding="async"></div>
@@ -261,15 +237,14 @@ export function wire(root: HTMLElement, BAG: Bag) {
         <div class="gp-who">
           <h1 class="gp-name">${esc(nick)}</h1>
           <div class="gp-uid">${finder(uid, server)}
-            <button type="button" class="gp-uid-copy" data-copy="${uid}" title="Copy UID" aria-label="Copy UID ${uid}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>Copy</span></button>
-            <button type="button" class="gp-uid-copy" id="gpShare" data-copy="" title="Copy the link to this profile" aria-label="Copy the link to this profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Link</span></button>
+            <button type="button" class="gp-uid-copy" data-copy="${uid}" title="Copy UID" aria-label="Copy UID ${uid}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg><span>Copy UID</span></button>
+            <button type="button" class="gp-uid-copy" id="gpShare" data-copy="" title="Copy the link to this profile" aria-label="Copy the link to this profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Copy link</span></button>
             <button type="button" class="gp-uid-copy" id="gpRefresh" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span id="gpRefreshT">Refresh</span></button>
             <p class="gi-look-status gp-find-st" aria-live="polite"></p></div>
           ${p.signature ? `<p class="gp-sig">${esc(p.signature)}</p>` : ''}
         </div>
-        <ul class="gp-badges" aria-label="Milestones">${medals(p)}</ul>
       </div>
-      <ul class="gp-stats">${stats.map(([i, k, v]) => `<li>${ico(i)}<b>${v}</b><span>${k}</span></li>`).join('')}</ul>`;
+      <ul class="gp-stats">${stats.map(([i, k, v, t]) => `<li${t ? ' class="is-top"' : ''}>${ico(i)}<b>${v}</b><span>${k}</span>${t ? `<em>${t}</em>` : ''}</li>`).join('')}</ul>`;
     wireFind();
     share(shareHash);
     $('gpRefresh').onclick = load;
@@ -287,19 +262,19 @@ export function wire(root: HTMLElement, BAG: Bag) {
       const [n, t] = (map.ncn || {})[id] || ['Namecard', ''];
       return { n, t: NC_TYPE[t] || 'Namecard' };
     };
-    const kinds = {};
-    all.forEach((id) => (kinds[info(id).t] = (kinds[info(id).t] || 0) + 1));
-    $('gpNcSub').textContent =
-      `${all.length} namecard${all.length > 1 ? 's' : ''} on the profile: ` +
-      Object.entries(kinds)
-        .sort((x, y) => y[1] - x[1])
-        .map(([t, n]) => `${n} ${t.toLowerCase()}`)
-        .join(', ') +
-      '. Pick one for its story.';
+    // One row of them first.
+    const first = Math.max(4, getComputedStyle($('gpNcList')).gridTemplateColumns.split(' ').length);
+    $('gpNcAll').hidden = all.length <= first;
+    $('gpNcAll').textContent = `Show all ${all.length} namecards`;
+    $('gpNcAll').onclick = () => {
+      $('gpNcAll').hidden = true;
+      $('gpNcList').querySelectorAll('[hidden]').forEach((li) => (li.hidden = false));
+      $('gpNcList').children[first].firstElementChild.focus({ preventScroll: true });
+    };
     $('gpNcList').innerHTML = all
-      .map((id) => {
+      .map((id, i) => {
         const x = info(id);
-        return `<li><button type="button" data-id="${id}" aria-label="${esc(x.n)}"><span class="gp-nc-art"><img src="${esc(namecard(id))}" alt="" loading="lazy" decoding="async">${id === inUse ? '<em>In use</em>' : ''}</span>
+        return `<li${i < first ? '' : ' hidden'}><button type="button" data-id="${id}" aria-label="${esc(x.n)}"><span class="gp-nc-art"><img src="${esc(namecard(id))}" alt="" loading="lazy" decoding="async">${id === inUse ? '<em>In use</em>' : ''}</span>
           <span class="gp-nc-cap"><b>${esc(x.n)}</b><small>${esc(x.t)}</small></span></button></li>`;
       })
       .join('');
@@ -312,7 +287,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
       $('gpDlgImg').src = namecard(id);
       $('gpDlgT').textContent = x.n;
       $('gpDlgT').dataset.id = id;
-      $('gpDlgType').textContent = x.t + (id === inUse ? ' · In use' : '');
+      $('gpDlgType').textContent = x.t + (id === inUse ? ', in use' : '');
       $('gpDlgSrc').textContent = $('gpDlgDesc').textContent = '';
       dlg.showModal();
       // The in-game text and where it comes from: yatta (CORS open), only when opened; quiet on failure.
@@ -348,7 +323,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
       $('gpShowSub').textContent = "This player isn't showing any characters yet.";
       $('gpBuild').innerHTML = `<div class="gi-box gp-noshow">
         <div class="gp-noshow-art" aria-hidden="true"><img class="gp-noshow-paimon" src="/images/genshin/sticker/paimon-sad.webp" alt="" loading="lazy" decoding="async"><div class="gp-ghosts">${'<span></span>'.repeat(4)}</div><div class="gp-switch"><span>Show Character Details</span><i></i></div></div>
-        <div class="gp-noshow-copy"><p class="gi-eyebrow">Showcase empty</p><h3>Nothing on show yet</h3>
+        <div class="gp-noshow-copy"><h3>Nothing on show yet</h3>
           <p>Builds come from the Character Showcase on the player's in-game profile. This one is empty, so there's nothing to read.</p>
           <ol><li><span>Open the Paimon Menu and select your profile.</span></li><li><span>Add characters to the Character Showcase.</span></li><li><span>Turn on <b>Show Character Details</b> so their builds show here.</span></li><li><span>Come back in a few minutes and press Refresh.</span></li></ol></div></div>`;
       return;
@@ -363,7 +338,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
         const el = c.e ? `<img class="gp-ch-el" src="${elIcon(c.e.toLowerCase())}" alt="">` : '';
         return `<button type="button" class="gi-tab gp-ch" role="tab" data-i="${i}" aria-label="${esc(c.n)}" style="--gi-el:${EL[c.e] || NEUTRAL}">
           <span class="gi-tile r${c.r}"><img src="${esc(face(c, s.costumeId || (a && a.costumeId)))}" alt="" loading="lazy" decoding="async">${el}</span>
-          <span class="gp-ch-t"><b>${esc(c.n)}</b><small>${lv ? 'Lv ' + num(lv) : ''}${d ? ' &middot; C' + d.cons : ''}</small></span></button>`;
+          <span class="gp-ch-t"><b>${esc(c.n)}</b><small>${lv ? 'Lv ' + num(lv) : ''}${d ? ', C' + d.cons : ''}</small></span></button>`;
       })
       .join('');
     const tabs = [...tray.querySelectorAll('.gp-ch')];
@@ -416,7 +391,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
   }
 
   function hidden({ s, c }) {
-    return `<div class="gi-box gp-hidden"><span class="gi-tile r${c.r}"><img src="${esc(face(c, s.costumeId))}" alt=""></span><div><b>${esc(c.n)}${s.level ? ' &middot; Lv ' + num(s.level) : ''}</b><p>Builds are hidden. The player can show them by turning on "Show Character Details" in their in-game profile.</p></div></div>`;
+    return `<div class="gi-box gp-hidden"><span class="gi-tile r${c.r}"><img src="${esc(face(c, s.costumeId))}" alt=""></span><div><b>${esc(c.n)}${s.level ? ', Lv ' + num(s.level) : ''}</b><p>Builds are hidden. The player can show them by turning on "Show Character Details" in their in-game profile.</p></div></div>`;
   }
 
   // ---- one character's numbers (the build box and the roster both read these) ----
@@ -650,8 +625,8 @@ export function wire(root: HTMLElement, BAG: Bag) {
 
   // ---- card options: remembered in this browser (a convenience, so try/catch) ----
   const OPTS_KEY = 'gi-card-opts';
-  // text = the caption on the art, ada = colour from the art instead of the element.
-  const opts = { uid: true, name: true, rolls: false, brk: false, port: false, text: '', ada: false };
+  // port = the tall card: where a narrow page starts, the wide one is too small to read there. text = the caption on the art, ada = colour from the art instead of the element.
+  const opts = { uid: true, name: true, rolls: false, brk: false, port: root.clientWidth < 760, text: '', ada: false };
   try {
     // Roll counts + Substat breakdown start off on every visit (Adrian): not restored from last time.
     const { rolls, brk, ...kept } = JSON.parse(localStorage.getItem(OPTS_KEY)) || {};
@@ -659,8 +634,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
   } catch (e) {}
   const optCls = () => ['uid', 'name', 'rolls', 'brk'].map((k) => (opts[k] ? '' : ' no-' + k)).join('') + (opts.port ? ' is-portrait' : '');
   const bar = $('gpCardBar');
-  // Desktop always shows the options (its summary is hidden); phones start them folded.
-  $('gpStMore').open = !matchMedia('(max-width: 970px)').matches;
   // Landscape on a narrow page (Oct 28 2026, Adrian): the stacked layout looked like Portrait, so the
   // real 1280px card is drawn and shrunk to the page's width (CSS zoom, #gpBuild.is-fit) = the picture.
   const fitBox = $('gpBuild');
@@ -1220,13 +1193,11 @@ export function wire(root: HTMLElement, BAG: Bag) {
         const t = d.talents.map((x) => `<b class="${x.up ? 'is-up' : ''}">${x.lv}</b>`).join('<i>/</i>');
         const w = d.wep;
         return `<tr data-i="${i}" tabindex="0" style="--gi-el:${EL[c.e] || NEUTRAL}">
-          <th scope="row"><span class="gp-r-who"><span class="gi-tile r${c.r}"><img src="${esc(face(c, s.costumeId || d.costume))}" alt="" loading="lazy" decoding="async"></span><span class="gp-r-name"><b>${esc(c.n)}</b><small>${c.e ? `<img src="${elIcon(c.e.toLowerCase())}" alt="">${esc(c.e)}` : ''}</small></span></span></th>
-          <td class="gp-r-num">${d.lv}</td>
-          <td class="gp-r-num">C${d.cons}</td>
+          <th scope="row"><span class="gp-r-who"><span class="gi-tile r${c.r}"><img src="${esc(face(c, s.costumeId || d.costume))}" alt="" loading="lazy" decoding="async"></span><span class="gp-r-name"><b>${esc(c.n)}${c.e ? `<img src="${elIcon(c.e.toLowerCase())}" alt="${c.e}">` : ''}</b><small>Lv ${d.lv}, C${d.cons}</small></span></span></th>
           <td class="gp-r-tal">${t}</td>
-          <td>${w ? `<span class="gp-r-wep"><span class="gi-tile r${w.r}"><img src="${esc(w.icon)}" alt="" loading="lazy" decoding="async"></span><span><b>${esc(w.name)}</b><small>Lv ${w.lv}${w.refine ? ' &middot; R' + w.refine : ''}</small></span></span>` : '&mdash;'}</td>
+          <td>${w ? `<span class="gp-r-wep"><span class="gi-tile r${w.r}"><img src="${esc(w.icon)}" alt="" loading="lazy" decoding="async"></span><span><b>${esc(w.name)}</b><small>Lv ${w.lv}${w.refine ? ', R' + w.refine : ''}</small></span></span>` : '&mdash;'}</td>
           <td class="gp-r-sets">${d.sets.map((x) => `<span><b>${x.n}</b>${esc(x.name)}</span>`).join('') || '<span class="gp-noset">No set</span>'}</td>
-          <td class="gp-r-num">${pct(d.fp[20] || 0)}<small>${pct(d.fp[22] || 0)}</small></td>
+          <td class="gp-r-num">${pct(d.fp[20] || 0)}<small>${pct(d.fp[22] || 0)} DMG</small></td>
           <td class="gp-r-num gp-r-cv">${d.cv.toFixed(1)}</td>
         </tr>`;
       })

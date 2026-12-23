@@ -1,0 +1,42 @@
+{
+  "glow": "#4f62b0",
+  "art": [0.82, 0.48],
+  "line": "The French spy who teleports behind a knife. Elegant, quick and very rude at the wall.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+3", "on block", "His turn, even if they block Durandal"], ["83", "damage", "Best combo on this page"]],
+  "good": [
+    ["Catches you pressing", "Some of the fastest and safest counter hits in the game."],
+    ["Owns the middle", "Safe mids, a quick way in and good punishes."],
+    ["Cruel at the wall", "His sword stance leaves you guessing again and again."]
+  ],
+  "bad": [
+    ["Weak to steps right", "Most of his main moves go straight."],
+    ["Poor lows", "Little reward, and the good ones get him launched."],
+    ["Slow when he misses", "Make him swing at the air and he is open for a long time."]
+  ],
+  "learn": [
+    ["2,2,2", "The punish", "For moves that are -12 or worse. Safe, and it leaves you ahead."],
+    ["f+4,1", "The Heat starter", "For moves that are -14. Safe, but the second hit is high."],
+    ["df+2", "The launcher", "For moves that are -15 or worse. Blocked, it is -14."],
+    ["ws1", "After you block a low", "Do it as you stand up. It launches at -15."],
+    ["1+2", "The trap", "A safe mid. On a counter hit it launches."],
+    ["d+1,1", "The low", "A low, then a high, and into the next guess. It is safe."]
+  ],
+  "punish": {
+    "stand": [[10, "1,1,2"], [12, "2,2,2"], [12, "2,1"], [12, "3,1+2"], [13, "uf+1,1"], [13, "df+4,2"], [14, "f+4,1"], [15, "df+2", 73]],
+    "crouch": [[11, "ws4"], [13, "ws1+2"], [13, "uf+1,1"], [15, "ws1", 79]]
+  },
+  "combos": [
+    {"name": "Arcadia", "from": ["df+2"], "list": [["Main", 73, "df+4,2 IAI.4,2 df+3 db+1,1~F PRF.2,2 IAI.2 T! b+3,1"]]},
+    {"name": "Oval Cut", "from": ["ws1"], "list": [["Main", 79, "df+4,2 IAI.4,2 df+3 db+1,1~F PRF.2,2 IAI.2 T! b+3,1"]]},
+    {"name": "Carnwennan", "from": ["f,F+2"], "list": [["Main", 83, "df+4,2 IAI.4,2 df+3 db+1,1~F PRF.2,2 IAI.2 T! b+3,1"]]},
+    {"name": "Counter hits", "from": ["1+2", "ws2", "db+3"], "list": [["1+2", 79, "df+4,2 IAI.4,2 df+3 db+1,1~F PRF.2,2 IAI.2 T! b+3,1"], ["ws2", 77, "df+4,2 IAI.4,2 df+3 db+1,1~F PRF.2,2 IAI.2 T! b+3,1"], ["db+3", 75, "T! df+4,2 IAI.4,2 db+1,1~F PRF.2,2 IAI.1,2,2"]]},
+    {"name": "At the wall", "from": [], "list": [["Main", 0, "4,3 2"]]}
+  ],
+  "versus": [
+    ["Step right", "In front of him, away from the wall, this beats most of his attacks."],
+    ["Don’t low parry", "He uses blades, so it won’t work. Block low instead."],
+    ["Stand more than you crouch", "His mids hurt far more than his lows."]
+  ],
+  "stances": [["IAI", "Iai, the sword stance", "3+4"], ["PRF", "Perfumer", "f+3"]],
+  "taken": "2026-12-22"
+}

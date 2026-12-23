@@ -2,6 +2,7 @@
 // listeners, timers, frames, observers and body appends go through BAG (../bag.ts), so all of them stop
 // when the page goes; top-level functions are put on window, as the old classic script's were.
 import type { Bag } from '../bag';
+import TH19 from '~/data/coc-th19-armies.json';
 
 export default function wire(BAG: Bag) {
 /* =======================================================================
@@ -201,6 +202,15 @@ export default function wire(BAG: Bag) {
     s.heroes.set(h.id, a);
   }
 
+  // Squad levels are a TH19 thing, and two squads get smaller with them.
+  function fitSquads() {
+    data.troops.forEach(function (u) {
+      if (!u.spaceTo18) return;
+      u.space19 = u.space19 || u.space;
+      u.space = s.th < 19 ? u.spaceTo18 : u.space19;
+    });
+  }
+
   // ---- Building the panels ----------------------------------------------
   function tile(kind, u, extra) {
     // No housing number on the tile (it cluttered them); screen readers still get it.
@@ -218,10 +228,9 @@ export default function wire(BAG: Bag) {
       '"><img src="' +
       esc(img(u)) +
       '" alt="" width="128" height="128" loading="lazy" decoding="async">' +
-      '<span class="am-count" aria-hidden="true"></span><span class="am-vh">' +
-      esc(u.name) +
-      space +
-      '</span></button>'
+      '<span class="am-count" aria-hidden="true"></span>' +
+      (u.squad ? '<span class="am-opt-name">' + esc(u.name.replace(/ Squad$/, '')) + '<i>' + u.space + ' space</i></span>' : '<span class="am-vh">' + esc(u.name) + space + '</span>') +
+      '</button>'
     );
   }
   function group(title, meterKey, kind, units, filterKey) {
@@ -256,8 +265,12 @@ export default function wire(BAG: Bag) {
     var T = data.troops;
     if (row === 'troops') {
       // Elixir and dark troops in one group: elixir first, then dark.
-      var regular = T.filter((u) => !u.dark && !u.super).concat(T.filter((u) => u.dark && !u.super));
-      return group('Troops', '', 'troop', regular, 'th') + group('Super troops', 'supers', 'troop', T.filter((u) => u.super), 'th');
+      var regular = T.filter((u) => !u.dark && !u.super && !u.squad).concat(T.filter((u) => u.dark && !u.super));
+      return (
+        group('Troops', '', 'troop', regular, 'th') +
+        group('Super troops', 'supers', 'troop', T.filter((u) => u.super), 'th') +
+        group('Squads', '', 'troop', T.filter((u) => u.squad), 'th').replace('am-grid', 'am-grid am-grid-squads')
+      );
     }
     if (row === 'sieges') return group('Siege machines', '', 'troop', data.sieges, 'th');
     if (row === 'spells')
@@ -380,7 +393,7 @@ export default function wire(BAG: Bag) {
     return (
       '<button type="button" class="am-tile am-opt' +
       // Only equipment has a hero; commons carry no "epic" field at all.
-      (o.hero != null ? (o.epic ? ' am-epic' : ' am-common') : '') +
+      (o.hero != null ? (o.legendary ? ' am-legendary' : o.epic ? ' am-epic' : ' am-common') : '') +
       (on ? ' is-on' : '') +
       (taken ? ' is-taken' : '') +
       '" data-pick="' +
@@ -843,6 +856,7 @@ export default function wire(BAG: Bag) {
 
     var c = c0;
     var open = $('#amOpen');
+    root.classList.toggle('has-army', !!c);
     $$('.am-actions [data-act]').forEach((b) => (b.disabled = !c));
     if (c) open.href = GAME_LINK + c;
     else open.removeAttribute('href');
@@ -865,6 +879,60 @@ export default function wire(BAG: Bag) {
       var q = pageQuery();
       if (location.search !== q) history.replaceState(null, '', q + location.hash);
     }, 250);
+  }
+
+  // ---- Armies to start from ------------------------------------------------
+  // TH19: what top players attack with, from their battle logs (coc-th19-armies.json).
+  // Below it: that Town Hall's armies on this site (thNN-army.json; TH8 has none).
+  var SIX = 6;
+  function topRow(a) {
+    // The army's six biggest troops by camp space, squads and sieges included.
+    var pics = ((a.code.match(/u([0-9x-]+)/) || [])[1] || '')
+      .split('-')
+      .map((p) => p.split('x').map(Number))
+      .filter((p) => byId.troop[p[1]])
+      .sort((x, y) => y[0] * (byId.troop[y[1]].space || 0) - x[0] * (byId.troop[x[1]].space || 0))
+      .slice(0, SIX)
+      .map((p) => '<img src="' + esc(img(byId.troop[p[1]])) + '" alt="" title="' + esc(byId.troop[p[1]].name) + '" width="44" height="44" loading="lazy" decoding="async">');
+    return (
+      '<li><button type="button" class="am-top-row" data-top="' + esc(a.code) + '"><span class="am-top-name"><b>' + esc(a.name) + '</b>' +
+      (a.attacks ? '<span>' + a.attacks.toLocaleString('en-US') + ' attacks by ' + a.players + ' players</span>' : '') +
+      '</span><span class="am-top-pics" aria-hidden="true">' + pics.join('') + '</span>' +
+      (a.three ? '<span class="am-top-rate"><b>' + a.three + '%</b> three stars</span>' : '') +
+      '<span class="am-top-use">Use this army</span></button></li>'
+    );
+  }
+  function renderTop() {
+    var th = s.th;
+    var box = $('#amTop');
+    var show = function (title, line, list) {
+      if (th !== s.th) return; // another Town Hall was picked meanwhile
+      box.hidden = !list.length;
+      box.innerHTML = '<h2 class="ct-h">' + title + '</h2><p class="ct-note">' + line + '</p><ul class="am-top-list">' + list.map(topRow).join('') + '</ul>';
+    };
+    if (th === 19) {
+      var day = (d) => new Date(d.replace(/(....)(..)(..)/, '$1-$2-$3')).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+      return show('What top players attack with', 'Legend League attacks, ' + day(TH19.from) + ' to ' + day(TH19.to) + '. Pick one and change it as you like.', TH19.armies);
+    }
+    box.hidden = true;
+    fetch('/th' + th + '-army.json')
+      .then((r) => (r.ok ? r.json() : { armies: [] }))
+      .then(function (d) {
+        var list = d.armies.map((a) => ({ name: a.name, code: (a.link || '').split('army=')[1] })).filter((a) => a.code);
+        show('Start from a TH' + th + ' army', 'Pick one and change it as you like, or see <a href="/coc/town-hall-' + th + '/army">all TH' + th + ' armies</a>.', list.slice(0, SIX));
+      })
+      .catch(function () {}); // the builder works without it
+  }
+  function useTop(armyCode) {
+    var go = function () {
+      var skipped = load(armyCode) || [];
+      closeTray();
+      changed();
+      $('#amList').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      toast(skipped.length ? 'Loaded. Left out: ' + skipped.join(', ') : 'Army loaded');
+    };
+    if (!code() || code() === armyCode) return go();
+    cocConfirm('Replace your army?', 'The army you have now comes out. This can’t be undone.', 'Replace').then((ok) => ok && go());
   }
 
   var toastTimer;
@@ -909,6 +977,8 @@ export default function wire(BAG: Bag) {
   function setTh(n) {
     s.th = n;
     TH = data.townHalls[n];
+    fitSquads();
+    renderTop();
     // Drop whatever this Town Hall hasn't unlocked.
     var gone = [];
     [
@@ -990,6 +1060,7 @@ export default function wire(BAG: Bag) {
       return;
     }
     if (t.dataset.share) return shareAction(t);
+    if (t.dataset.top) return useTop(t.dataset.top);
 
     if (t.id === 'amOpen' && t.getAttribute('aria-disabled') === 'true') return e.preventDefault();
     var act = t.dataset.act;
@@ -1196,6 +1267,8 @@ export default function wire(BAG: Bag) {
       var top = Math.max.apply(null, data.enabledTh);
       s.th = data.enabledTh.indexOf(th) !== -1 ? th : top;
       TH = data.townHalls[s.th];
+      fitSquads();
+      renderTop();
       var skipped = q.get('army') ? load(q.get('army')) : [];
       buildThs();
       updateJumps();

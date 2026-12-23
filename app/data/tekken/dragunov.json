@@ -1,0 +1,42 @@
+{
+  "glow": "#6d7f96",
+  "art": [0.82, 0.56],
+  "line": "The quiet one. He runs at you, and even when you block, it is still his turn.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+6", "on block", "His turn, even if they block the hammer"], ["85", "damage", "Best combo on this page"]],
+  "good": [
+    ["Never stops", "His big mids leave him ahead when you block them, so he keeps coming."],
+    ["Hits hard", "High damage, and a good push toward the wall."],
+    ["Throws", "He has the full set, and in Heat some of them can’t be broken."]
+  ],
+  "bad": [
+    ["Weak to sidesteps", "Almost none of his main moves follow you."],
+    ["Not that fast", "His pressure has gaps. A quick jab can stop it."],
+    ["Few counter hits", "Attack him and he has less to scare you with than most."]
+  ],
+  "learn": [
+    ["2,1", "Your first punish", "For anything that is -10. Safe, and it leaves you ahead."],
+    ["b+4,3", "The Heat starter", "For moves that are -14. A mid, then a high, and safe when blocked."],
+    ["df+2", "The launcher", "For moves that are -15 or worse, and for people who crouch too much."],
+    ["ws1+2", "After you block a low", "Punishes at -12 and starts Heat. One of the best in the game."],
+    ["f,f,F+2", "The run-up", "Run at them with this. Blocked, you are ahead. On a counter hit it launches."],
+    ["b+1+2", "The hammer", "Slow, heavy, and you are far ahead when they block it. It hits people who crouch, too."]
+  ],
+  "punish": {
+    "stand": [[10, "2,1"], [12, "4,1"], [12, "df+4"], [13, "df+1"], [14, "b+4,3"], [14, "f+4,3"], [14, "uf+1"], [15, "df+2", 69]],
+    "crouch": [[11, "ws4"], [12, "ws1,3"], [12, "ws1,2"], [12, "ws1+2"], [15, "ws2", 72]]
+  },
+  "combos": [
+    {"name": "Scimitar", "from": ["df+2"], "list": [["Main", 0, "4,4 FC.df+1,4~2 T! df+3+4 2,1,df~1+2"], ["Heat", 81, "4,1 4,4 FC.df+1:4 SNK.2 T! 3+4,2 2+3 df+3+4 d,df,f+1+2,H.F d,df,f+1+2"]]},
+    {"name": "Ballistic Upper", "from": ["ws2"], "list": [["Easy", 71, "4,1 4,4 FC.df+1:4 SNK.2 T! d+3+4,2 d,df,f+3"], ["Main", 72, "4,4 ws1~df SNK.3+4 3,1~df SNK.2 T! d+3+4,2 d,df,f+3"], ["Heat", 82, "4,1 4,4 FC.df+1:4 SNK.2 T! 3+4,2 2+3 df+3+4 d,df,f+1+2,H.F d,df,f+1+2"]]},
+    {"name": "Under Pressure", "from": ["uf+2"], "list": [["Main", 74, "d,df,f+3+4 4,4 FC.df+1:4~2 T! df+3+4 4,1"]]},
+    {"name": "Counter hits", "from": ["f,f,F+2", "ub+2", "f+2,4"], "list": [["f,f,F+2", 85, "d,df,f+3+4 4,4 FC.df+1:4~2 T! df+3+4 4,1"], ["ub+2", 80, "df+3+4 d,df,f+3+4 4,4 FC.df+1:4~2 T! df+3+4 4,1"], ["f+2,4", 76, "d+2 ws4 b+1,2 T! df+3+4 3,1~df SNK.2"]]},
+    {"name": "At the wall", "from": [], "list": [["Easy", 18, "b+2 ws1+2"], ["Main", 42, "d,df,f+2 T! 4,4 ws1+2"]]}
+  ],
+  "versus": [
+    ["Sidestep", "His strongest moves go straight ahead. Step, then hit him from the side."],
+    ["Keep him away", "He is at his best right in front of you. Long mids make him work for it."],
+    ["Block the slow sweep", "`db+3` is -26. Crouch when you see it and launch him."]
+  ],
+  "stances": [["SNK", "Sneak", "qcf"]],
+  "taken": "2026-12-22"
+}

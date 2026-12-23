@@ -2,6 +2,7 @@
 // colours, the nations, the server clock (daily reset 04:00 server time), countdowns, the feed
 // (genshin-feed.json, written every three hours by scripts/genshin-feed.py in parcore.com) and the
 // list of character pages. Everything from the feed is third-party text: React escapes it.
+import gameNav from '~/data/game-nav.json';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { withBase } from '~/shell/paths';
 
@@ -143,6 +144,8 @@ export const charSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+
 export const charHas = (name: string) => charPages.has(charSlug(name));
 export const charHref = (name: string) => (charHas(name) ? '/genshin-impact/characters/' + charSlug(name) : '/genshin-impact/characters?q=' + encodeURIComponent(name));
 let feedP: Promise<Feed> | null = null;
+/** The name to use where a full one spills: "Sangonomiya Kokomi" is Kokomi. */
+export const call = (n: string) => { const [a, b, c] = n.split(' '); return b && !c && a.length > 6 ? b : n; };
 /** The feed, once the character page list is in too (so charHref is right). */
 export const feed = (): Promise<Feed> => {
   if (feedP) return track(feedP);
@@ -151,6 +154,10 @@ export const feed = (): Promise<Feed> => {
     fresh<string[]>('/genshin-character-pages.json').catch(() => [] as string[]),
   ]).then(([f, pages]) => {
     charPages = new Set(pages);
+    // Someone brand new is on their wish before the source's roster has them: every page shows them from the first day.
+    (f.banners || []).forEach(b => (b.characters || []).forEach((c: FeedChar) => {
+      if (!f.characters.some(x => x.name === c.name)) f.characters.push({ ...c, release: b.start, strip: c.splash?.replace('/splash/', '/strip/') });
+    }));
     return f;
   });
   feedP.catch(() => (feedP = null));
@@ -160,11 +167,7 @@ export const feed = (): Promise<Feed> => {
 // ---- the nav (game-nav.json): the group pages' cards and every page's two More cards ----
 export interface NavPage { name: string; link: string; icon: string; desc?: string; soon?: boolean; activePrefix?: string }
 export interface NavGroup { name: string; link?: string; icon: string; pages?: NavPage[] }
-let navP: Promise<NavGroup[]> | null = null;
-export const nav = () => track(navP ||= fetch(u('/game-nav.json'))
-  .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-  .then((all: Record<string, { groups: NavGroup[] }>) => all['genshin-impact'].groups)
-  .catch(e => { navP = null; throw e; }));
+export const NAV = (gameNav as unknown as Record<string, { groups: NavGroup[] }>)['genshin-impact'].groups;
 export const navPath = (link: string) => link.replace(/\.html$/, '').replace(/\/$/, '');
 
 /** Shrink a one-line title until it fits its column; the line box keeps its full-size height. */

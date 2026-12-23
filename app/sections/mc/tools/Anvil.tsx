@@ -160,7 +160,7 @@ export function Anvil() {
   lastNotes.current = notes;
 
   return (
-    <ToolPage title="Anvil" sub="Optimizer.">
+    <ToolPage title="Anvil Optimizer">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Anvil optimizer">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

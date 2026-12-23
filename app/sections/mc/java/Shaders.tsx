@@ -88,7 +88,7 @@ function ShaderBoard() {
 
 export function Shaders() {
   return (
-    <JavaPage sub="Shaders." sora>
+    <JavaPage title="Shaders">
       <div className="mch-ch mch-ch--surface" id="ch-shaders" role="region" aria-label="Shaders">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-shaders" aria-labelledby="mc-shaders-t">

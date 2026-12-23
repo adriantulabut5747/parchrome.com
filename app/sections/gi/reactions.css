@@ -1,0 +1,131 @@
+/* The element wheel (the Lobby and /genshin-impact/reactions) and the rest of the Reactions page (Dec 23 2026): the wheel,
+   every reaction with what it hits for on your character, then what Lunar and Stellar change. The old styles are in
+   public/genshin-reactions.css, which git ignores: "body.gi-page" keeps these a step above it. */
+
+/* ---- THE WHEEL: words big enough to read. Its sizes are in the drawing's own units (400 wide). ---- */
+body.gi-page .gi-wheel .rx-node text { font: 600 12.5px 'Sora', sans-serif; letter-spacing: 0; text-transform: none; fill: #a8adb5; }
+body.gi-page .gi-wheel .rx-node.is-on text { fill: #fff; }
+body.gi-page .gi-wheel .rx-link, body.gi-page .gi-wheel .rx-node .rx-halo { stroke: var(--lb-ivory); }
+body.gi-page .gi-wheel .rx-node.is-on circle { fill: #26262b; stroke: var(--lb-ivory); }
+body.gi-page .gi-wheel .rx-node.is-on .rx-halo { fill: none; }
+body.gi-page .gi-wheel .rx-node:focus-visible circle:not(.rx-halo) { stroke: #fff; }
+body.gi-page .gi-wheel .rx-mid { font-size: 15px; }
+body.gi-page .gi-wheel .rx-mid-k { font: 600 12px 'Sora', sans-serif; letter-spacing: 0; text-transform: none; fill: #a8adb5; }
+body.gi-page .rx-mode-note { font-size: 13px; line-height: 1.5; }
+body.gi-page .rx-kind { font: 600 13px/1.2 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #a8adb5; }
+body.gi-page .rx-kind.is-new { color: #d3c3a0; }
+body.gi-page .rx-nums dt { font: 600 12px/1.2 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #a8adb5; }
+body.gi-page .rx-nums dd { font-size: 13.5px; }
+body.gi-page .rx-face { width: 66px; }
+body.gi-page .rx-face figcaption { font-size: 12px; font-weight: 500; line-height: 1.25; overflow-wrap: normal; }
+body.gi-page .rx-list button { font: 600 12px/1 'Sora', sans-serif; letter-spacing: 0; color: #a8adb5; }
+body.gi-page .rx-list button.is-on { color: #fff; }
+.rk-tip { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.09); font-size: 13.5px; line-height: 1.6; color: #c9ccd2; }
+
+/* ---- EVERY REACTION: your level and Elemental Mastery, then a row each; a row opens for the rest. ---- */
+.rk .rk-fams { margin-bottom: 14px; }
+.rk-fams img, .rk-fams .rx-star { width: 15px; height: 15px; object-fit: contain; }
+.rk-you { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: end; gap: 18px 30px; padding: 22px 20px 20px; font-family: 'Sora', sans-serif; }
+.rk-you label { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; color: #c9ccd2; }
+.rk-you .gi-sel { width: 100%; margin-top: 8px; }
+.rk-you label b { float: right; font-size: 20px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; }
+.rk-you .gi-range { display: block; margin: 20px 0 10px; }
+.rk-adds { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; margin: 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.rk-adds dt { font-size: 13px; line-height: 1.35; color: #a8adb5; }
+.rk-adds dd { margin: 4px 0 0; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: #fff; }
+.rk-fam { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; padding: 13px 20px 14px; background: var(--lb-well); font-family: 'Sora', sans-serif; }
+.rk-fam h3 { display: flex; align-items: center; gap: 8px; font: 700 14px/1.3 'Sora', sans-serif; color: #fff; }
+.rk-fam h3 img, .rk-fam h3 .rx-star { width: 16px; height: 16px; }
+.rk-fam p { font-size: 13px; line-height: 1.45; color: #a8adb5; }
+.rk-row { border-top: 1px solid rgba(255, 255, 255, 0.06); font-family: 'Sora', sans-serif; }
+.rk-row summary { display: grid; grid-template-columns: 88px 158px minmax(0, 1fr) 132px 14px; align-items: center; gap: 0 18px; min-height: 76px; padding: 14px 20px; list-style: none; cursor: pointer; }
+.rk-row summary::-webkit-details-marker { display: none; }
+.rk-row summary:hover { background: #1a1b20; }
+.rk-row summary:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.rk-els { display: flex; align-items: center; gap: 3px; font-size: 12px; color: #8d929a; }
+.rk-els img { width: 24px; height: 24px; object-fit: contain; }
+.rk-row summary > b { font-size: 14.5px; font-weight: 700; line-height: 1.3; color: #fff; }
+.rk-row summary > p { font-size: 13.5px; line-height: 1.5; color: #c9ccd2; text-wrap: pretty; }
+.rk-num { font-size: 15px; font-weight: 700; line-height: 1.3; text-align: right; font-variant-numeric: tabular-nums; color: #fff; }
+.rk-num small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: #a8adb5; }
+.rk-num.is-none { font-size: 13.5px; font-weight: 500; color: #a8adb5; }
+.rk-chev { width: 14px; height: 14px; fill: none; stroke: #a8adb5; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+.rk-row[open] .rk-chev { transform: rotate(180deg); }
+.rk-row[open] summary { background: #1a1b20; }
+.rk-more { display: grid; gap: 16px; padding: 4px 48px 22px 126px; background: #1a1b20; font-size: 13.5px; line-height: 1.6; color: #c9ccd2; }
+.rk-more .rx-nums { margin: 0; }
+.rk-say { display: none; }
+.rk-more .gi-key { justify-self: start; }
+
+/* ---- LUNAR AND STELLAR: what each pair becomes, and with whom. ---- */
+.rk-swap { display: grid; grid-template-columns: 74px minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: 0 22px; padding: 14px 20px; font-family: 'Sora', sans-serif; }
+.rk-swap + .rk-swap { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.rk-to { font-size: 16px; font-weight: 700; line-height: 1.3; color: #fff; }
+.rk-to small { display: block; margin-bottom: 3px; font-size: 13px; font-weight: 500; color: #a8adb5; }
+.rk-to img, .rk-to .rx-star { display: inline-block; width: 16px; height: 16px; margin-right: 8px; vertical-align: -2px; }
+.rk-with { display: grid; grid-template-columns: repeat(4, minmax(0, 88px)); gap: 4px; }
+.rk-with a { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 7px 2px; border-radius: 8px; font-size: 12.5px; font-weight: 500; line-height: 1.25; text-align: center; text-decoration: none; color: #c9ccd2; }
+.rk-with a:hover { background: #1f2026; color: #fff; }
+.rk-with a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.rk-with .gi-tile { width: 46px; height: 46px; border-radius: 8px; }
+.rk .rk-pick { margin: 34px 0 14px; }
+.rk-rule { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.6fr); gap: 0 28px; padding: 20px; font-family: 'Sora', sans-serif; }
+.rk-rule + .rk-rule { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.rk-rule h3 { font: 700 15px/1.4 'Sora', sans-serif; color: #fff; text-wrap: balance; }
+.rk-rule p { font-size: 14px; line-height: 1.6; color: #c9ccd2; text-wrap: pretty; }
+.rk-rule p + p { margin-top: 8px; }
+.rk-share { display: grid; grid-template-columns: 6fr 3fr 1.15fr 1.15fr; gap: 3px; margin-top: 14px !important; }
+.rk-share li { padding: 9px 4px 0 0; border-top: 10px solid #4b4e58; font-size: 12.5px; line-height: 1.35; color: #a8adb5; }
+.rk-share li:first-child { border-color: var(--lb-ivory); border-radius: 4px 0 0 0; }
+.rk-share li:nth-child(2) { border-color: #9a8f8a; }
+.rk-share b { display: block; font-size: 14px; color: #fff; }
+.rk-buffs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin-top: 14px !important; }
+.rk-buffs li { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; gap: 0 10px; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: #fff; }
+.rk-buffs span { display: flex; gap: 3px; }
+.rk-buffs img { width: 22px; height: 22px; }
+.rk-buffs small { grid-column: 2; font-size: 12.5px; font-weight: 500; color: #a8adb5; }
+
+@container gisheet (max-width: 760px) {
+  /* Name and number only; the words are inside. */
+  .rk-row summary { grid-template: 'name num chev' auto 'els num chev' auto / minmax(0, 1fr) auto 14px; gap: 5px 12px; min-height: 68px; padding: 11px 16px 12px; }
+  .rk-row summary > .rk-els { grid-area: els; }
+  .rk-row summary > b { grid-area: name; font-size: 15px; }
+  .rk-row summary > .rk-num { grid-area: num; max-width: 132px; }
+  .rk-row summary > p { display: none; }
+  .rk-row summary > .rk-chev { grid-area: chev; }
+  .rk-els img { width: 20px; height: 20px; }
+  .rk-say { display: block; color: #e6e8ec; }
+  .rk-more { padding: 6px 16px 20px; }
+  .rk-fam, .rk-rule { padding-inline: 16px; }
+  .rk-you { grid-template-columns: 104px minmax(0, 1fr); gap: 18px 20px; padding: 20px 16px; }
+  .rk-adds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rk-swap { grid-template-columns: 62px minmax(0, 1fr); gap: 10px 14px; padding: 16px; }
+  .rk-with { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rk-rule { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@container gisheet (max-width: 420px) {
+  .rk-buffs { grid-template-columns: minmax(0, 1fr); }
+  .rk-share { grid-template-columns: 5fr 3fr 1.6fr 1.6fr; }
+}
+/* A narrow PC window: the wheel, then the reaction under it. */
+@media (min-width: 971px) and (max-width: 1240px) { .rk .rx-big { grid-template-columns: minmax(0, 1fr); } .rk .rx-wheel-col { width: 100%; max-width: 440px; margin-inline: auto; } }
+@media (max-width: 970px) {
+  body.gi-page .gi-wheel .rx-node text { font-size: 15.5px; }
+  body.gi-page .gi-wheel .rx-mid { font-size: 17px; }
+  body.gi-page .gi-wheel .rx-mid-k { font-size: 15px; }
+  .rk .gi-wheel { max-width: 340px; }
+  .rk .rx-big { gap: 20px; }
+  .rk .rx-big .rx-card { padding: 20px 16px; }
+  .rk .rk-fams { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  body.gi-page .rk-fams .gi-tab { padding-inline: 4px; font-size: 12.5px; }
+  .rk-fams .gi-tab { grid-column: span 4; }
+  .rk-fams .gi-tab:nth-child(-n + 4) { grid-column: span 3; }
+  .rk-you .gi-range::-webkit-slider-thumb { width: 36px; height: 36px; }
+  .rk-you .gi-range::-moz-range-thumb { width: 32px; height: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .rk-chev { transition: none; } }
+/* The two elements meet: the line runs from one to the other. */
+@media (prefers-reduced-motion: no-preference) {
+  .gi-wheel .rx-link { stroke-dasharray: 400; animation: rx-meet 0.45s var(--gi-ease); }
+  @keyframes rx-meet { from { stroke-dashoffset: 400; } }
+}

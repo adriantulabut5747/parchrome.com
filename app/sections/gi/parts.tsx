@@ -1,17 +1,23 @@
 // Genshin Impact: the small pieces the pages share (ported from genshin-core.js): a rarity tile,
-// countdowns, the server tray, a redeem code row, the Abyss floor, the player lookup box, the help
+// countdowns, the server tray, the player lookup box, the help
 // panel's frame, stat icons, the stars, the two "More" cards and the "between versions" wish cards.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
-  EL, NEUTRAL, PRIMO_SRC, SERVERS, elIcon, json, nav, navPath, now, playerHref, setServer, short, shuffle, srvEnd,
-  u, uidServer, useNow, useServer, type Code, type Feed, type Server,
+  EL, NEUTRAL, PRIMO_SRC, SERVERS, elIcon, json, NAV, navPath, now, playerHref, setServer, short, shuffle, srvEnd,
+  u, uidServer, useNow, useServer, type Feed, type Server,
 } from './core';
+import { PageBanner } from '~/shell/PageBanner';
 import { withBase } from '~/shell/paths';
+
+/** The header of every page but the Lobby: the site's banner, with the game's name for search and screen readers. */
+export const Head = ({ title, ...rest }: { title: string; icon?: ReactNode; art: ReactNode; children: ReactNode }) => (
+  <PageBanner title={<><span className="gi-vh">Genshin Impact </span>{title}</>} {...rest} />
+);
 
 export const Primo = ({ size = 18 }: { size?: number }) => <img src={u(PRIMO_SRC)} alt="" width={size} height={size} />;
 
 export const Tile = ({ icon, rarity, name }: { icon: string; rarity?: number; name?: string }) => (
-  <span className={'gi-tile r' + (rarity || 4)}><img src={icon} alt={name || ''} title={name || ''} loading="lazy" decoding="async" /></span>
+  <span className={'gi-tile r' + (rarity || 4)}><img src={icon || undefined} alt={name || ''} title={name || ''} loading="lazy" decoding="async" /></span>
 );
 
 /** A countdown to `end` (seconds), or with `srv` to a wish end (feed time) moved to the picked server. "Ended" once past. */
@@ -58,77 +64,8 @@ export function CopyKey({ code, className = 'gi-key', label, children }: { code:
   );
 }
 
-// When a code went out + how long it's been live (+ its announced last day). A code the wiki doesn't list has no line.
-function day(d: string) {
-  const [y, m, n] = d.split('-').map(Number);
-  return { t: Date.UTC(y, m - 1, n), s: new Date(Date.UTC(y, m - 1, n)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC', ...(y !== new Date().getFullYear() && { year: 'numeric' }) }) };
-}
-export function CodeWhen({ c }: { c: Code }) {
-  if (!c.start) return null;
-  const s = day(c.start);
-  const live = Math.max(0, Math.floor((Date.now() - s.t) / 864e5));
-  return <p className="gi-code-when">Out since {s.s} · live {live === 1 ? '1 day' : live + ' days'}{c.end ? ` · ends ${day(c.end).s}` : ''}</p>;
-}
-/** One redeem code row: code, rewards, when it went out, Primogems, Copy + Redeem (HoYoverse's gift page, code filled in). */
-export function CodeRow({ c }: { c: Code }) {
-  return (
-    <div className="gi-box gi-code">
-      <div className="gi-code-text"><p className="gi-code-name">{c.code}</p><p className="gi-code-rw">{(c.rewards || []).join(', ')}</p><CodeWhen c={c} /></div>
-      {c.primos ? <span className="gi-primo"><Primo />{c.primos}</span> : null}
-      <div className="gi-code-acts">
-        <CopyKey code={c.code} />
-        <a className="gi-key" href={'https://genshin.hoyoverse.com/en/gift?code=' + encodeURIComponent(c.code)} target="_blank" rel="noopener" aria-label={'Redeem ' + c.code}>
-          Redeem<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 6H4v14h14v-6" /></svg>
-        </a>
-      </div>
-    </div>
-  );
-}
-
-// ---- ABYSS FLOOR: ley line disorders, then its three chambers (star targets, each half's waves). ----
-function StarTargets({ t }: { t: string }) {
-  const m = t.match(/\((\d+)\/(\d+)\/(\d+)\)\s*(sec|%)/);
-  if (!m) return <p className="eg-target"><span aria-hidden="true">★</span>{t}</p>;
-  const unit = m[4] === '%' ? '%' : 's';
-  return (
-    <div className="eg-stars"><span className="gi-label">{unit === '%' ? 'Monolith HP left' : 'Time left'}</span>
-      <ul aria-label={t}>{[m[1], m[2], m[3]].map((n, i) => <li key={i}><span aria-hidden="true">{'★'.repeat(i + 1)}</span>{n}{unit}</li>)}</ul>
-    </div>
-  );
-}
-interface Foe { name: string; n: number }
-const FoeFig = ({ e, icons }: { e: Foe; icons: Record<string, string> }) => (
-  <figure className="eg-foe" title={e.name}>
-    <span className="eg-foe-pic">{icons[e.name] ? <img src={icons[e.name]} alt="" loading="lazy" decoding="async" /> : null}{e.n > 1 ? <b>×{e.n}</b> : null}</span>
-    <figcaption>{e.name}</figcaption>
-  </figure>
-);
-function Half({ label, waves, icons, spawn }: { label: string; waves: Foe[][]; icons: Record<string, string>; spawn?: string }) {
-  return (
-    <div className="eg-half"><span className="gi-label">{label}</span>
-      <div className="eg-waves">{waves.length
-        ? waves.flatMap((w, i) => [...(i ? [<i key={'t' + i} className="eg-then" aria-hidden="true" />] : []), <div key={i} className="eg-wave">{w.map((e, j) => <FoeFig key={j} e={e} icons={icons} />)}</div>])
-        : <p className="eg-none">Not listed yet.</p>}</div>
-      {spawn ? <p className="eg-spawn">{spawn}</p> : null}
-    </div>
-  );
-}
-export interface Floor { floor: number; disorders: string[]; chambers: { level: number; target: string; halves: Foe[][][]; spawns?: string[] }[] }
-export function AbyssFloor({ f, icons, on }: { f: Floor; icons: Record<string, string>; on?: boolean }) {
-  return (
-    <div className={'eg-floor' + (on ? ' is-on' : '')} data-floor={f.floor} role="tabpanel" aria-label={'Floor ' + f.floor}>
-      <div className="gi-box eg-dis"><span className="gi-label">Ley line disorder</span><ul>{f.disorders.map((d, i) => <li key={i}>{d}</li>)}</ul></div>
-      <div className="eg-chambers">{f.chambers.map((c, i) => (
-        <article key={i} className="gi-box eg-ch" data-n={['I', 'II', 'III'][i] || ''}>
-          <header><b>Chamber {i + 1}</b><span>Lv. {c.level}</span></header>
-          <StarTargets t={c.target} />
-          <Half label="First half" waves={c.halves[0]} icons={icons} spawn={(c.spawns || [])[0]} />
-          <Half label="Second half" waves={c.halves[1]} icons={icons} spawn={(c.spawns || [])[1]} />
-        </article>
-      ))}</div>
-    </div>
-  );
-}
+/** An Abyss floor in the feed: each chamber's star times and both halves' waves (n = 0: how many isn't known). */
+export interface Floor { floor: number; disorders: string[]; chambers: { level: number; target: string; halves: { name: string; n: number }[][][]; spawns?: string[] }[] }
 
 // ---- PLAYER LOOKUP BOX (Lobby + the player page): letters are dropped as they're typed (and it says why). ----
 const LOOK_WARN = 'UIDs are numbers only, like 800123456. Player names can’t be searched.';
@@ -240,14 +177,9 @@ const ARROW = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6
 export function More({ here, className = 'gi-more', children, ...rest }: { here: string; className?: string; children?: ReactNode } & React.HTMLAttributes<HTMLDivElement>) {
   const [pick, setPick] = useState<{ name: string; link: string; icon: string; desc?: string }[] | null>(null);
   useEffect(() => {
-    let live = true;
-    nav().then(groups => {
-      const hubs = groups.map(g => navPath(g.link || ''));
-      const pool = shuffle(groups.flatMap(g => g.pages || [])
-        .filter(p => !p.soon && !hubs.includes(navPath(p.link)) && navPath(p.link) !== here && !(p.activePrefix && here.startsWith(p.activePrefix))));
-      if (live) setPick(pool.slice(0, 2));
-    }).catch(() => {});
-    return () => { live = false; };
+    const hubs = NAV.map(g => navPath(g.link || ''));
+    setPick(shuffle(NAV.flatMap(g => g.pages || [])
+      .filter(p => !p.soon && !hubs.includes(navPath(p.link)) && navPath(p.link) !== here && !(p.activePrefix && here.startsWith(p.activePrefix)))).slice(0, 2));
   }, [here]);
   return (
     <div className={className} {...rest}>

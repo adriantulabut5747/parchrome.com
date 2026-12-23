@@ -1,0 +1,198 @@
+/* Resin & timers (Dec 23 2026): three boards and a table. Resin (the orb, what you type, when it reaches what you need),
+   your timers (start one | what is running | the Jar of Riches), the server's resets, and what resin buys. */
+.tz .gi-sheet { font-family: 'Sora', sans-serif; }
+.tz-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 13px; font-weight: 600; line-height: 1.3; color: #c9ccd2; }
+.tz-field small { font-size: 12.5px; font-weight: 500; color: #8d929a; }
+.tz-in { width: 100%; height: 46px; padding: 0 14px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-well); box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.05); font: 700 16px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #fff; appearance: none; -moz-appearance: textfield; }
+.tz-in::-webkit-inner-spin-button { display: none; }
+.tz-in::placeholder { font-weight: 500; color: #7f858e; opacity: 1; }
+.tz-in:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tz .gi-key { min-height: 46px; }
+.tz-ico { display: grid; place-items: center; width: 44px; min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: none; color: #a8adb5; cursor: pointer; }
+.tz-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.tz-ico:hover { background: #24252c; color: #fff; }
+.tz-ico:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.tz-ico[aria-pressed='true'] { color: var(--lb-ivory); }
+.tz-ico[aria-pressed='true'] svg { fill: currentColor; }
+.tz-say button { padding: 0 2px; border: 0; background: none; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: #fff; cursor: pointer; }
+.tz-say button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---- ORIGINAL RESIN ---- */
+.tz-resin { display: grid; grid-template-columns: 330px minmax(0, 1fr); }
+.tz-look { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 22px; background: radial-gradient(80% 60% at 50% 42%, rgba(108, 103, 220, 0.2), transparent 75%), var(--lb-well); text-align: center; }
+.tz-orb { position: relative; display: grid; place-content: center; justify-items: center; width: 230px; aspect-ratio: 1; border: 3px solid #08090b; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #21222c, #0c0d11 72%); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 34px -16px #000; overflow: clip; isolation: isolate; }
+.tz-orb::after { content: ''; position: absolute; inset: 6px; z-index: 2; border-radius: 50%; background: radial-gradient(46% 26% at 34% 17%, rgba(255, 255, 255, 0.3), transparent 72%); box-shadow: inset 0 -14px 26px -12px rgba(190, 186, 255, 0.35), inset 0 0 22px rgba(0, 0, 0, 0.55); pointer-events: none; }
+/* The surface is a wave twice as wide as the orb, sliding by exactly one of its two lengths. */
+.tz-sea { position: absolute; inset: 0; z-index: -1; transform: translateY(calc((1 - var(--lv)) * 100%)); transition: transform 0.7s var(--gi-ease); }
+.tz-sea::before, .tz-sea::after { content: ''; position: absolute; left: 0; width: 200%; height: 14px; top: -13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7C38 0 77 0 115 7s77 7 115 0v7H0z' fill='%237f7be8'/%3E%3C/svg%3E") 0 0 / 50% 100%; animation: tz-wave 7s linear infinite; }
+.tz-sea::before { top: -16px; opacity: 0.45; animation-duration: 11s; animation-direction: reverse; }
+.tz-sea i { position: absolute; inset: 0 0 -8px; background: linear-gradient(180deg, #7f7be8, #4c47b4 45%, #2c2879); }
+@keyframes tz-wave { to { transform: translateX(-50%); } }
+.tz-orb img { width: 40px; height: 40px; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6)); }
+.tz-orb b { margin-top: 4px; font-size: 58px; font-weight: 800; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; text-shadow: 0 2px 10px rgba(8, 8, 30, 0.75); color: #fff; }
+.tz-orb b.is-long { font-size: 44px; }
+.tz-orb span { margin-top: 5px; font-size: 14px; font-weight: 600; line-height: 1.2; text-shadow: 0 1px 6px rgba(8, 8, 30, 0.9); color: #e4e6ff; }
+.tz-orb.is-full { box-shadow: 0 0 0 3px var(--lb-ivory), 0 0 44px rgba(127, 123, 232, 0.55); }
+.tz-look h3 { margin-top: 20px; font: 700 20px/1.3 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #fff; }
+.tz-look p { margin-top: 5px; font-size: 13.5px; line-height: 1.5; font-variant-numeric: tabular-nums; color: #c9ccd2; text-wrap: balance; }
+.tz-do { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid rgba(255, 255, 255, 0.08); }
+.tz-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 12px; padding: 22px 22px 0; }
+.tz-form .gi-key { padding: 0 24px 2px; }
+.tz-say { grid-column: 1 / -1; min-height: 40px; font-size: 13px; line-height: 1.5; color: #a8adb5; }
+.tz-say.is-new { color: #fff; }
+.tz-spent { padding: 14px 22px 22px; }
+.tz-spent h3, .tz-when h3, .tz-start h3, .tz-run h3 { font: 600 13px/1.3 'Sora', sans-serif; color: #c9ccd2; }
+.tz-keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.tz .tz-keys .gi-key { display: flex; flex-direction: column; justify-content: center; gap: 5px; height: auto; min-height: 68px; padding: 9px 6px 11px; }
+.tz-keys b { font-size: 18px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; }
+.tz-keys small { font-size: 12px; font-weight: 500; line-height: 1.3; letter-spacing: 0; text-align: center; white-space: normal; color: #a8adb5; text-wrap: balance; }
+.tz-when { margin-top: auto; padding: 16px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.tz-when h3 { padding: 0 22px; }
+.tz-when ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 12px 8px 14px; list-style: none; }
+.tz-when li { position: relative; display: grid; align-content: start; gap: 5px; min-height: 84px; padding: 2px 6px 2px 14px; font-variant-numeric: tabular-nums; }
+.tz-when li + li { border-left: 1px solid rgba(255, 255, 255, 0.08); }
+.tz-when b { font-size: 22px; font-weight: 700; line-height: 1.2; color: #fff; }
+.tz-when span { font-size: 14px; font-weight: 600; line-height: 1.3; color: #fff; }
+.tz-when small { font-size: 12.5px; line-height: 1.4; color: #a8adb5; }
+.tz-when .is-there b { color: var(--lb-ivory); }
+.tz-when .is-there span { color: var(--lb-ivory); }
+.tz-when .tz-ico { position: absolute; top: -8px; right: 0; }
+
+/* ---- YOUR TIMERS ---- */
+.tz-timers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.tz-start, .tz-run { min-width: 0; padding: 18px 0 8px; }
+.tz-run { display: flex; flex-direction: column; border-left: 1px solid rgba(255, 255, 255, 0.08); background: var(--lb-well); }
+.tz-start h3, .tz-run h3 { padding: 0 20px 12px; }
+.tz-pre { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; min-height: 68px; padding: 10px 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.tz-pre > svg, .tz-go > svg { width: 24px; height: 24px; fill: none; stroke: var(--lb-ivory); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tz-pre b { font-size: 14.5px; font-weight: 600; line-height: 1.35; color: #fff; }
+.tz-pre b small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: #a8adb5; }
+.tz-pre .gi-key { min-width: 76px; padding: 0 14px 2px; }
+.tz-exp { display: flex; gap: 6px; }
+.tz-exp .gi-key { min-width: 48px; padding: 0 8px 2px; }
+.tz-cool { grid-column: 2 / -1; }
+.tz-cool summary { display: inline-flex; align-items: center; min-height: 30px; font-size: 13px; font-weight: 500; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; color: #c9ccd2; list-style: none; cursor: pointer; }
+.tz-cool summary::-webkit-details-marker { display: none; }
+.tz-cool summary:hover { color: #fff; }
+.tz-cool summary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.tz-cool form { display: grid; grid-template-columns: 78px 78px auto; justify-content: start; align-items: end; gap: 8px; padding: 8px 0 8px; }
+.tz-run ul { display: grid; }
+.tz-run li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 0 14px; min-height: 80px; padding: 12px 10px 12px 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-variant-numeric: tabular-nums; }
+.tz-go > svg { stroke: #a8adb5; }
+.tz-go b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.35; color: #fff; }
+.tz-go p { margin-top: 3px; font-size: 13px; line-height: 1.4; color: #a8adb5; }
+.tz-go p strong { font-weight: 700; color: #fff; }
+.tz-bar { display: block; height: 5px; margin-top: 9px; border-radius: 3px; background: #2a2b33; overflow: clip; }
+.tz-bar i { display: block; height: 100%; border-radius: 3px; background: var(--lb-ivory); transition: width 0.6s var(--gi-ease); }
+.tz-acts { display: flex; align-items: center; gap: 0; }
+.tz-acts .gi-key { padding: 0 14px 2px; margin-right: 4px; }
+.tz-go.is-done { background: rgba(232, 220, 214, 0.07); }
+.tz-go.is-done > svg { stroke: var(--lb-ivory); }
+.tz-go.is-done p strong { color: var(--lb-ivory); }
+.tz-idle { display: grid; place-content: center; justify-items: center; flex: 1; gap: 12px; min-height: 180px; padding: 20px 30px 34px; font-size: 14px; line-height: 1.55; text-align: center; color: #a8adb5; text-wrap: balance; }
+.tz-idle img { width: 92px; height: 92px; object-fit: contain; }
+.tz-run .tz-say { min-height: 0; padding: 12px 20px; }
+.tz-jar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.tz-jar h3 { font: 700 16px/1.35 'Sora', sans-serif; color: #fff; }
+.tz-jar h3 small { display: block; margin-top: 3px; font-size: 13px; font-weight: 500; line-height: 1.5; color: #a8adb5; }
+.tz-pot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; padding: 20px; }
+.tz-pot h3 { grid-column: 1 / -1; }
+.tz-pot .gi-sel { flex: none; width: 100%; padding-inline: 14px 34px; font-size: 13.5px; }
+.tz-has { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-left: 1px solid rgba(255, 255, 255, 0.08); background: var(--lb-well); }
+.tz-has form { display: grid; grid-template-columns: auto minmax(90px, 1fr) auto; align-items: end; gap: 8px; margin-top: auto; }
+.tz-has form .gi-key { padding: 0 16px 2px; }
+.tz-now { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: 44px; font-size: 13px; line-height: 1.45; font-variant-numeric: tabular-nums; color: #a8adb5; }
+.tz-now b { display: block; font-size: 20px; font-weight: 700; line-height: 1.3; color: #fff; }
+.tz-now .tz-bar { grid-column: 1 / -1; }
+
+/* ---- SERVER RESETS ---- */
+#resets .gi-sec-head { flex-wrap: wrap; }
+#resets .gi-title { white-space: nowrap; }
+.tz-reset { display: grid; grid-template-columns: 210px 220px minmax(0, 1fr); align-items: start; gap: 0 26px; padding: 20px 22px; font-variant-numeric: tabular-nums; }
+.tz-reset + .tz-reset { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.tz-reset h3 { font: 700 15.5px/1.35 'Sora', sans-serif; color: #fff; }
+.tz-reset small { display: block; margin-top: 4px; font-size: 13px; font-weight: 500; line-height: 1.4; color: #a8adb5; }
+.tz-reset > p { font-size: 20px; font-weight: 700; line-height: 1.2; color: #fff; }
+.tz-reset ul { columns: 2; column-gap: 26px; }
+.tz-reset li { break-inside: avoid; padding-bottom: 5px; font-size: 13.5px; line-height: 1.45; color: #c9ccd2; }
+.tz-odd { padding: 14px 22px 16px; border-top: 1px solid rgba(255, 255, 255, 0.08); background: var(--lb-well); font-size: 13px; line-height: 1.55; color: #a8adb5; }
+
+/* ---- WHAT RESIN BUYS ---- */
+.tz-buys { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.tz-buys table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tz-buys th, .tz-buys td { height: 66px; padding: 10px 12px; text-align: right; }
+.tz-buys thead th { height: 46px; padding-block: 6px; font-size: 13px; font-weight: 600; white-space: nowrap; color: #a8adb5; }
+.tz-buys th:first-child { padding-left: 22px; text-align: left; }
+.tz-buys td:last-child, .tz-buys th:last-child { padding-right: 22px; }
+.tz-buys tbody tr { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.tz-buys tbody th { font-size: 14.5px; font-weight: 600; line-height: 1.35; color: #fff; }
+.tz-buys tbody th small { display: block; margin-top: 3px; font-size: 13px; font-weight: 500; line-height: 1.4; color: #a8adb5; }
+.tz-buys td { font-size: 17px; font-weight: 700; white-space: nowrap; color: #fff; }
+.tz-buys td img { width: 20px; height: 20px; margin-right: 6px; vertical-align: -4px; }
+.tz-buys td:last-child { color: var(--lb-ivory); }
+.tz-refill { padding: 20px 22px 22px; border-left: 1px solid rgba(255, 255, 255, 0.08); background: var(--lb-well); }
+.tz-refill h3 { font: 700 15.5px/1.35 'Sora', sans-serif; color: #fff; }
+.tz-refill p { margin-top: 4px; font-size: 13.5px; line-height: 1.55; color: #a8adb5; }
+.tz-refill ol { margin: 14px 0; padding: 0; list-style: none; }
+.tz-refill li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 36px; font-size: 14px; font-variant-numeric: tabular-nums; color: #a8adb5; }
+.tz-refill li i { height: 6px; border-radius: 3px; background: #6f6bd6; }
+.tz-refill li b { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 60px; font-weight: 700; color: #fff; }
+.tz-refill li img { width: 18px; height: 18px; }
+
+@container gisheet (max-width: 860px) {
+  .tz-resin { grid-template-columns: 250px minmax(0, 1fr); }
+  .tz-orb { width: 200px; }
+  .tz-orb b { font-size: 50px; }
+  .tz-keys { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tz-keys .gi-key { grid-column: span 2; }
+  .tz-keys .gi-key:nth-child(n + 4) { grid-column: span 3; }
+  .tz-when ol { grid-template-columns: minmax(0, 1fr); padding: 8px 8px 8px 22px; }
+  .tz-when li { grid-template-columns: 46px minmax(0, 1fr) auto 44px; align-items: center; align-content: center; gap: 0 10px; min-height: 48px; padding: 0; }
+  .tz-when li + li { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .tz-when b { font-size: 18px; }
+  .tz-when small { text-align: right; }
+  .tz-when .tz-ico { position: static; }
+  .tz-reset { grid-template-columns: 170px minmax(0, 1fr); gap: 14px 20px; }
+  .tz-reset ul { grid-column: 1 / -1; }
+}
+@container gisheet (max-width: 700px) {
+  .tz-timers, .tz-jar, .tz-buys { grid-template-columns: minmax(0, 1fr); }
+  .tz-run, .tz-has, .tz-refill { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+  /* What is running comes first; with nothing running there is only the list to start one. */
+  .tz-run.is-on { order: -1; border-top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+  .tz-run:not(.is-on) > h3, .tz-idle { display: none; }
+  .tz-run:not(.is-on) { padding: 0; }
+  .tz-run:not(.is-on):not(:has(.tz-say)) { display: none; }
+}
+@container gisheet (max-width: 560px) {
+  .tz-resin { grid-template-columns: minmax(0, 1fr); }
+  .tz-look { padding: 24px 18px 22px; }
+  .tz-do { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .tz-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 10px; padding: 18px 16px 0; }
+  .tz-form .gi-key { grid-column: 1 / -1; }
+  .tz-spent { padding: 10px 16px 18px; }
+  .tz-when h3 { padding: 0 16px; }
+  .tz-when ol { padding: 6px 6px 6px 16px; }
+  .tz-start h3, .tz-run h3 { padding-inline: 16px; }
+  .tz-pre { padding: 10px 16px; }
+  .tz-exp { grid-column: 1 / -1; padding: 6px 0 4px; }
+  .tz-exp .gi-key { flex: 1; }
+  .tz-cool { grid-column: 1 / -1; }
+  .tz-cool summary { min-height: 44px; }
+  .tz-run li { grid-template-columns: minmax(0, 1fr) auto; padding: 14px 6px 12px 16px; }
+  .tz-go > svg { display: none; }
+  .tz-run .tz-say { padding-inline: 16px; }
+  .tz-pot, .tz-has { padding: 18px 16px; }
+  .tz-pot { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .tz-has form { grid-template-columns: minmax(0, 1fr) auto; }
+  .tz-has form > .gi-key:first-child { grid-column: 1 / -1; }
+  .tz-reset { grid-template-columns: minmax(0, 1fr) auto; padding: 18px 16px 14px; }
+  .tz-reset > p { text-align: right; }
+  .tz-reset ul { columns: 1; }
+  .tz-odd { padding-inline: 16px; }
+  .tz-buys th, .tz-buys td { padding-inline: 6px; }
+  .tz-buys th:first-child { padding-left: 16px; }
+  .tz-buys td:last-child, .tz-buys th:last-child { padding-right: 16px; }
+  .tz-refill { padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .tz-sea::before, .tz-sea::after { animation: none; } .tz-sea, .tz-bar i { transition: none; } }

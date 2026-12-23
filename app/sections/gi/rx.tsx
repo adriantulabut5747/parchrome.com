@@ -1,9 +1,10 @@
 // The reactions engine (ported from genshin-reactions.js "THE WHEEL"): the element wheel + reaction card,
 // on the Lobby (lobby: adds the "Full chart" key) and on /genshin-impact/reactions. One data file:
 // /genshin-reactions.json. Portraits come from the feed's characters; without the feed the names still show.
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { elIcon, feed, json, track, type FeedChar } from './core';
 import { Tile } from './parts';
+import './reactions.css';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface Rx {
@@ -53,9 +54,9 @@ const hits = (r: Rx, a: string, b: string) =>
   !r.on && (r.with ? (r.pair[0] === a && r.with.includes(b)) || (r.pair[0] === b && r.with.includes(a)) : r.pair.includes(a) && r.pair.includes(b));
 
 const MODE_NOTE: Record<string, string> = {
-  classic: 'Classic = no Lunar or Stellar character in your team: every reaction works the normal way.',
-  lunar: "Lunar = a Lunar character like Ineffa or Columbina in your team: Hydro's reactions change.",
-  stellar: "Stellar = a Stellar character like Sandrone or the Cryo Traveler in your team: Cryo's reactions change.",
+  classic: 'No Lunar or Stellar character in your team, so reactions work the usual way.',
+  lunar: "With a Lunar character like Ineffa or Columbina in your team, Hydro's reactions change.",
+  stellar: "With a Stellar character like Sandrone or the Cryo Traveler in your team, Cryo's reactions change.",
 };
 const C = 200;
 const R = 140;
@@ -116,7 +117,7 @@ export function Wheel({ D, map, lobby, go }: { D: RxData; map: People; lobby?: b
     <>
       <div className="rx-wheel-col">
         <div className="gi-tray gi-tray--sm rx-mode" role="tablist" aria-label="Your party">
-          {[['classic', null, 'Classic'], ['lunar', MOON, 'Lunar'], ['stellar', STAR, 'Stellar']].map(([k, ico, name]) => (
+          {[['classic', null, 'Normal'], ['lunar', MOON, 'Lunar'], ['stellar', STAR, 'Stellar']].map(([k, ico, name]) => (
             <Fragment key={k as string}>{k !== 'classic' ? '\n          ' : null}<button type="button" className={'gi-tab' + (mode === k ? ' active' : '')} role="tab" data-mode={k as string} aria-selected={mode === k} onClick={() => setMode(k as string)}>{ico}{name}</button></Fragment>
           ))}
         </div>
@@ -125,7 +126,7 @@ export function Wheel({ D, map, lobby, go }: { D: RxData; map: People; lobby?: b
           onKeyDown={e => { const g = (e.target as Element).closest<SVGGElement>('.rx-node'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(g.dataset.el!); } }}>
           <circle className="rx-ring" cx={C} cy={C} r={R + 44} /><circle className="rx-ring" cx={C} cy={C} r={R - 44} />
           <polygon className="rx-poly" points={POS.map(p => p.join(',')).join(' ')} />
-          <g className="rx-links">{pts.length > 1 ? pts.map((p, i) => (i < pts.length - 1 || pts.length > 2 ? <line key={i} className="rx-link" x1={p[0]} y1={p[1]} x2={pts[(i + 1) % pts.length][0]} y2={pts[(i + 1) % pts.length][1]} /> : null)) : null}</g>
+          <g className="rx-links">{pts.length > 1 ? pts.map((p, i) => (i < pts.length - 1 || pts.length > 2 ? <line key={p.join() + pts[(i + 1) % pts.length].join()} className="rx-link" x1={p[0]} y1={p[1]} x2={pts[(i + 1) % pts.length][0]} y2={pts[(i + 1) % pts.length][1]} /> : null)) : null}</g>
           <text className="rx-mid-k" x={C} y={C - 8}>{r ? fam[r.fam].name : two ? 'No reaction' : 'Tap one more'}</text><text className="rx-mid" x={C} y={C + 14}>{r ? r.name : ''}</text>
           {ELS.map((el, i) => (
             <g key={el} className={'rx-node' + (picked.includes(el) ? ' is-on' : '')} data-el={el} tabIndex={0} role="button" aria-label={cap(el)} transform={`translate(${POS[i][0]},${POS[i][1]})`}>
@@ -140,10 +141,10 @@ export function Wheel({ D, map, lobby, go }: { D: RxData; map: People; lobby?: b
         <h3 className="rx-name">{r ? r.name : two ? 'Nothing happens' : cap(picked[0])}</h3>
         <p className="rx-eq">{picked.map((el, i) => <Fragment key={i}>{i ? <span aria-hidden="true">+</span> : null}<img src={elIcon(el)} alt="" />{cap(el)}</Fragment>)}</p>
         <p className="rx-desc">{r ? r.desc : two ? "Anemo, Geo and Dendro don't react with each other, and no element reacts with itself." : 'Choose another element on the wheel.'}</p>
-        <div className="rx-extra">{r ? <Nums r={r} /> : null}{extra}</div>
-        <div className="rx-list">{RX.map(x => (
+        <div className="rx-extra">{r ? <Nums r={r} /> : null}{extra}{r && !lobby ? <p className="rk-tip">{r.tip}</p> : null}</div>
+        {lobby ? <div className="rx-list">{RX.map(x => (
           <button key={x.id} type="button" data-id={x.id} className={[MODE_ICON[x.fam] ? 'is-' + x.fam : '', r && x.id === r.id ? 'is-on' : ''].filter(Boolean).join(' ') || undefined} onClick={() => show(x.id)}>{MODE_ICON[x.fam] || null}{x.name}</button>
-        ))}</div>
+        ))}</div> : null}
         {lobby ? <a className="gi-key gi-all rx-more" href="/genshin-impact/reactions">Full reactions chart<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a> : null}
       </div>
     </>
@@ -151,12 +152,10 @@ export function Wheel({ D, map, lobby, go }: { D: RxData; map: People; lobby?: b
 }
 
 /** A `.gi-rx` box with the wheel in it once the data is in (`wait` = the placeholder until then). */
-export function RxBox({ className, id, kind, wait, go, onData }: { className: string; id?: string; kind: 'lobby' | 'page'; wait: ReactNode; go?: React.MutableRefObject<(id: string) => void>; onData?: (d: [RxData, People]) => void }) {
+export function RxBox({ className, id, kind, wait, go }: { className: string; id?: string; kind: 'lobby' | 'page'; wait: ReactNode; go?: React.MutableRefObject<(id: string) => void>}) {
   const [d, setD] = useState<[RxData, People] | null | false>(null);
-  const cb = useRef(onData);
-  cb.current = onData;
   useEffect(() => {
-    rxData().then(x => { setD(x); cb.current?.(x); }, err => { console.error('genshin-reactions.json failed to load:', err); setD(false); });
+    rxData().then(setD, err => { console.error('genshin-reactions.json failed to load:', err); setD(false); });
   }, []);
   return (
     <div className={className} id={id} data-rx={kind}>

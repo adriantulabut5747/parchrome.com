@@ -308,7 +308,7 @@ export function Firework() {
   const set = (p: Partial<S>) => setS(x => ({ ...x, ...p }));
 
   return (
-    <ToolPage title="Fireworks" sub="Generator.">
+    <ToolPage title="Fireworks Generator">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Firework generator">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

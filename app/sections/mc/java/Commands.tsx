@@ -50,7 +50,7 @@ const Bar = ({ q, setQ, count }: { q: string; setQ: (v: string) => void; count: 
 
 export function Commands() {
   return (
-    <JavaPage sub="Commands.">
+    <JavaPage title="Commands">
       <div className="mch-ch mch-ch--surface" id="ch-commands" role="region" aria-label="Commands">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-commands" aria-labelledby="mc-commands-t">

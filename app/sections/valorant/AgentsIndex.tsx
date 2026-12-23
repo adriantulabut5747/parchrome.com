@@ -8,7 +8,7 @@ import { useHydrated } from '~/shell/useHydrated';
 import { AGENT_ICON, AgentCard, AgentIcon, RoleImg } from './AgentBits';
 import { agents, ROLES, roleText, starters, type Agent } from './agents';
 import { Banner } from './Banner';
-import { day, patchText, u, vars } from './format';
+import { day, u, vars } from './format';
 import { Section } from './Section';
 
 const newest = agents[agents.length - 1];
@@ -72,14 +72,7 @@ export function AgentsIndex() {
 
   return (
     <>
-      <Banner kicker="Valorant" title="Agents"
-        text={`All ${agents.length} agents: every ability, role and release date, from the closed beta to ${newest.name}.`}
-        color={newest.c1} art={`/images/valorant/agents/${newest.slug}.webp`} icon="/icons/valorant-nav/agents.webp" iconClass="va-ico-pic"
-        facts={[
-          { label: 'Agents', value: String(agents.length), sub: `${ROLES.length} roles` },
-          { label: 'Newest', value: newest.name, sub: `${day(newest.released)} · ${patchText(newest.patch)}` },
-          { label: 'Free from the start', value: String(starters.length), sub: 'Starter agents' },
-        ]} />
+      <Banner agent={newest.slug} color={newest.c1} title="Agents">All {agents.length} agents: every ability, role and release date.</Banner>
 
       <Section id="vaRosterTitle" title="The roster"
         jett="Every agent, newest first, with the day they dropped. Click a card for their abilities and file. Pick me, obviously.">

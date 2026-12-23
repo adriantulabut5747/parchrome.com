@@ -305,7 +305,7 @@ export function SkinEditor() {
 
   const setColor = (c: string) => { setColor0(c); if (tool === 'eraser' || tool === 'picker') setTool('pencil'); };
   return (
-    <ToolPage title="Skin" sub="Editor.">
+    <ToolPage title="Skin Editor">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Skin editor">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

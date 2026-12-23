@@ -1,0 +1,40 @@
+{
+  "glow": "#b87a3a",
+  "art": [0.619, 0.5],
+  "line": "A boxing kangaroo with a very strong tail. It is as silly as it sounds, and it hurts.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+5", "on block", "His turn, even if they block Whac-A-Mole"], ["5", "moves", "Start his Heat"]],
+  "good": [
+    ["Good pokes", "Quick and useful, and some get much better on a counter hit."],
+    ["A full set of throws", "Giant Swing included. Some even come out of a stance."],
+    ["Huge combos", "Every launch hurts, and in Heat even more."]
+  ],
+  "bad": [
+    ["Short backdash", "Hopping backwards with a passenger is slow."],
+    ["A gap after a low", "From a crouch he has nothing good between -11 and -14."],
+    ["Weak to steps right", "Most of his normal attacks can be walked around."]
+  ],
+  "learn": [
+    ["1,2,2", "The Heat starter", "Three quick highs that start Heat, and safe. They can be ducked, so mix it up."],
+    ["b+2,4", "The punish", "For moves that are -14. Two mids that stick them to a wall."],
+    ["uf+4", "The launcher", "For moves that are -15 or worse. It jumps over lows."],
+    ["ws1", "After you block a low", "Do it as you stand up. It launches at -15."],
+    ["df+2", "The trap", "A safe mid. On a counter hit it launches."],
+    ["d+2", "The low", "Quick, with good damage for the risk."]
+  ],
+  "punish": {
+    "stand": [[10, "1,2"], [13, "f+2"], [14, "b+2,4"], [15, "uf+4", 0]],
+    "crouch": [[11, "ws4"], [14, "ws2,1"], [15, "ws1", 0]]
+  },
+  "combos": [
+    {"name": "Rising Roo Kick", "from": ["uf+4"], "list": [["Main", 0, "4 df+4,3 df+2 ROC.1+2,1+2 T! dash uf+3 f,F+2"]]},
+    {"name": "Liftoff Knuckle", "from": ["ws1"], "list": [["Main", 0, "4 df+4,3 df+2 ROC.1+2,1+2 T! dash uf+3 f,F+2"]]},
+    {"name": "At the wall", "from": [], "list": [["Main", 0, "2 b+2,1 1+2"]]}
+  ],
+  "versus": [
+    ["Step right, then duck", "Up close that beats most of what he does."],
+    ["Keep him away", "His reach is short. Long moves bother him."],
+    ["Heat? Walk left", "When he is in Heat, walk left from a distance."]
+  ],
+  "stances": [["ROC", "Rocket Stance", "b+3"], ["CD", "Nature Step", "f,n,d,df"], ["AST", "Astronauts", ""], ["BOB", "Bobbin Dance, in Heat", "H.f+3+4"]],
+  "taken": "2026-12-22"
+}

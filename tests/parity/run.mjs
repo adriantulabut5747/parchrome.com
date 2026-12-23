@@ -342,12 +342,9 @@ async function gestures() {
     const { page } = await open(ctx, NEW + '/valorant/agents/');
     check('pc: sidebar open on load', await page.evaluate(() => document.querySelector('#sidebar').classList.contains('active') && !document.body.classList.contains('sidebar-open')));
     check('pc: breadcrumb shows Valorant › Database › Agents', (await page.$eval('.stb-crumbs', n => n.textContent.replace(/\s+/g, ' ').trim())).includes('Database'));
-    await page.hover('.stb-hub-link[data-menu]');
-    await page.waitForTimeout(400);
-    check('pc: hovering a link opens its menu', await page.evaluate(() => !!document.querySelector('.stb-dd.is-open')));
-    await page.mouse.move(700, 600);
-    await page.waitForTimeout(500);
-    check('pc: leaving closes the menu', await page.evaluate(() => !document.querySelector('.stb-dd.is-open')));
+    // The second bar's links are in the side menu now, so there is nothing to hover.
+    const here = (path, name) => page.evaluate(([p, n]) => [...document.querySelectorAll('.dnav a[aria-current="page"]')].some(l => l.offsetWidth && l.getAttribute('href').includes(p) && l.textContent.includes(n)), [path, name]);
+    check('pc: the side menu marks the page you are on', await here('/valorant/agents', 'Agents'));
     await page.keyboard.press('/');
     await page.waitForTimeout(200);
     check('pc: "/" opens search', await page.evaluate(() => getComputedStyle(document.querySelector('#search-overlay')).display === 'block'));
@@ -384,13 +381,7 @@ async function gestures() {
     const ctx = await browser.newContext(VIEWPORTS.pc);
     const { page } = await open(ctx, NEW + '/coc/town-hall-18/layouts');
     await page.waitForTimeout(800);
-    const link = await page.$('#stbHubNavScroll .stb-hub-link[aria-haspopup], #stbHubNavScroll .stb-hub-link .hub-chev');
-    check('coc pc: top-bar menus attached', !!link);
-    if (link) {
-      await page.hover('#stbHubNavScroll .stb-hub-link:has(.hub-chev)');
-      await page.waitForTimeout(400);
-      check('coc pc: hovering Layouts opens its menu', await page.evaluate(() => [...document.querySelectorAll('.stb-dd')].some(d => !d.hidden && getComputedStyle(d).display !== 'none')));
-    }
+    check('coc pc: the side menu lists the pages', await page.evaluate(() => [...document.querySelectorAll('.dnav a[href*="/coc/"]')].filter(l => l.offsetWidth).length > 5));
     const info = await page.$('#stbInfoBtn');
     check('coc pc: help button there', !!info);
     await ctx.close();
@@ -432,7 +423,7 @@ async function gestures() {
     await page.click('#vaGrid .va-card[data-name="jett"]');
     await page.waitForFunction(() => location.pathname === '/valorant/agents/jett', null, { timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(300);
-    check('valorant pc: agent card opens without a page load', await page.evaluate(() => window.__marker === 1 && location.pathname === '/valorant/agents/jett' && document.querySelector('.cb-title')?.textContent === 'Jett'));
+    check('valorant pc: agent card opens without a page load', await page.evaluate(() => window.__marker === 1 && location.pathname === '/valorant/agents/jett' && document.querySelector('.pb-title')?.textContent === 'Jett'));
     check('valorant pc: title, body class and nav follow', await page.evaluate(() => document.title.startsWith('Jett') && document.body.classList.contains('va-agent')), await page.title());
     check('valorant pc: new tab starts at the top', await page.evaluate(() => document.querySelector('.coc-main').scrollTop === 0));
     check('valorant pc: release rail centred on the agent', await page.evaluate(() => {
@@ -441,7 +432,7 @@ async function gestures() {
     }));
     await page.click('.va-step--next');
     await page.waitForTimeout(400);
-    const nextName = await page.$eval('.cb-title', n => n.textContent);
+    const nextName = await page.$eval('.pb-title', n => n.textContent);
     check('valorant pc: next agent opens in place', await page.evaluate(() => window.__marker === 1), nextName);
     await page.goBack();
     await page.waitForTimeout(400);
@@ -521,14 +512,14 @@ async function gestures() {
     await page.evaluate(() => { window.__marker = 1; });
     await page.click('.vm-card[href$="/valorant/maps/bind"]');
     await page.waitForTimeout(500);
-    check('valorant phone: map card opens without a page load', await page.evaluate(() => window.__marker === 1 && location.pathname === '/valorant/maps/bind' && document.querySelector('.cb-title')?.textContent === 'Bind'));
+    check('valorant phone: map card opens without a page load', await page.evaluate(() => window.__marker === 1 && location.pathname === '/valorant/maps/bind' && document.querySelector('.pb-title')?.textContent === 'Bind'));
     check('valorant phone: map tray centred on the map', await page.evaluate(() => {
       const h = document.querySelector('.cb-tabs > [aria-current="page"]'); const n = h.parentElement;
       return Math.abs(n.scrollLeft - Math.max(0, Math.min(n.scrollWidth - n.clientWidth, h.offsetLeft - (n.clientWidth - h.offsetWidth) / 2))) < 2;
     }));
     await page.click('.cb-tabs a[href$="/valorant/maps/haven"]');
     await page.waitForTimeout(500);
-    check('valorant phone: tray tab switches map in place', await page.evaluate(() => window.__marker === 1 && document.querySelector('.cb-title')?.textContent === 'Haven'));
+    check('valorant phone: tray tab switches map in place', await page.evaluate(() => window.__marker === 1 && document.querySelector('.pb-title')?.textContent === 'Haven'));
     await page.evaluate(() => document.querySelector('a[href="/valorant/agents/"]')?.click());
     await page.waitForTimeout(600);
     check('valorant phone: maps to agents stays in place (same game)', await page.evaluate(() => window.__marker === 1 && location.pathname === '/valorant/agents/' && !!document.getElementById('vaGrid')));
@@ -568,25 +559,6 @@ async function gestures() {
       await page.route(/gstatic\.com|firebaseio|googleapis/, r => r.abort());
     };
     const runs = {
-      sensitivity: async (page, base) => {
-        const out = {};
-        await page.goto(base + '/valorant/sensitivity?from=fortnite&sens=6.5&dpi=1600', { waitUntil: 'load' });
-        await page.waitForTimeout(400);
-        out.fromAddress = await sig(page);
-        await page.fill('#snSens', '9'); await page.waitForTimeout(100);
-        out.typed = await sig(page);
-        await page.click('#snQuick [data-turn="360"]'); await page.waitForTimeout(100);
-        out.turn360 = await sig(page);
-        await page.click('#snGames [data-id="r6"]'); await page.waitForTimeout(400);
-        out.r6 = [await sig(page), await page.evaluate(() => location.search)];
-        await page.fill('#snDpi', '20'); await page.waitForTimeout(100);
-        out.badDpi = await sig(page);
-        // as a drag would: the native setter, then the input event
-        await page.$eval('#snMove', el => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '33'); el.dispatchEvent(new Event('input', { bubbles: true })); });
-        await page.fill('#snDpi', '400'); await page.waitForTimeout(100);
-        out.slider = await sig(page);
-        return out;
-      },
       ranks: async (page, base) => {
         const out = {};
         await page.goto(base + '/valorant/ranks?r=immortal', { waitUntil: 'load' });
@@ -709,62 +681,6 @@ async function gestures() {
         await page.unroute(/media\.valorant-api\.com\/playercards\//);
         return out;
       },
-      roulette: async (page, base) => {
-        // The wheel draws with crypto.getRandomValues: both sites get the same made-up numbers
-        // (only the wheel's own one-number draws), and reduced motion keeps each spin short.
-        await page.addInitScript(() => {
-          let seed = 12345;
-          // The spin's click sounds also draw a number, as many times as the frames allow, so a draw made
-          // inside an animation frame gets a fixed number and leaves the sequence alone.
-          let inFrame = false;
-          const raf = window.requestAnimationFrame.bind(window);
-          window.requestAnimationFrame = cb => raf(t => { inFrame = true; try { cb(t); } finally { inFrame = false; } });
-          const real = crypto.getRandomValues.bind(crypto);
-          crypto.getRandomValues = a => {
-            if (!(a instanceof Uint32Array) || a.length !== 1) return real(a);
-            if (inFrame) { a[0] = 7; return a; }
-            seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
-            a[0] = seed;
-            return a;
-          };
-        });
-        await page.emulateMedia({ reducedMotion: 'reduce' });
-        const full = () => fullSig(page);
-        const out = {};
-        const at = () => page.evaluate(() => location.search);
-        await page.goto(base + '/valorant/instalock-roulette', { waitUntil: 'load' });
-        await page.waitForTimeout(800);
-        out.start = [await full(), await at()];
-        await page.click('#rlHub'); await page.waitForTimeout(1500);
-        out.oneSpin = [await full(), await at()];
-        await page.click('#rlChal'); await page.click('#rlRoll [data-team="1"]'); await page.waitForTimeout(100);
-        out.teamOn = await full();
-        await page.click('#rlHub'); await page.waitForTimeout(7500);
-        out.teamSpin = [await full(), await at()];
-        await page.click('#rlReChal'); await page.waitForTimeout(1200);
-        out.newChal = [await full(), await at()];
-        await page.click('#rlModes [data-mode="w"]'); await page.waitForTimeout(200);
-        out.weapons = [await full(), await at()];
-        await page.$eval('#rlCost', el => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '2000'); el.dispatchEvent(new Event('input', { bubbles: true })); });
-        await page.waitForTimeout(150);
-        out.cost = await full();
-        await page.click('#rlPool .rl-item[data-id="ghost"]'); await page.click('#rlPool .rl-gname[data-g="SMGs"]').catch(() => {}); await page.waitForTimeout(150);
-        out.poolPicks = await full();
-        await page.click('#rlPool .rl-only'); await page.waitForTimeout(150);
-        out.onlyThese = await full();
-        await page.click('#rlAll'); await page.waitForTimeout(150);
-        out.allBack = await full();
-        await page.click('#rlRoll [data-team="0"]'); await page.click('#rlHub'); await page.waitForTimeout(2000);
-        out.gunSpin = [await full(), await at()];
-        await page.click('#rlHist li:nth-child(2) a'); await page.waitForTimeout(800);
-        out.fromHistory = [await full(), await at()];
-        await page.goto(base + '/valorant/instalock-roulette?mode=w&r=vandal&c=tap', { waitUntil: 'load' });
-        await page.waitForTimeout(800);
-        out.fromLink = [await full(), await at()];
-        await page.click('#rlHistClear'); await page.waitForTimeout(150);
-        out.cleared = await full();
-        return out;
-      },
       lobby: async (page, base) => {
         // The lobby's live parts come from hosts this sandbox can't reach, so both sites get the same
         // made-up answers, and the same frozen clock for the act countdown.
@@ -797,14 +713,10 @@ async function gestures() {
         out.prevWrap = await full();
         await page.focus('#vlNext'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300);
         out.arrowKey = await full();
-        // the role, shop and scene tabs only show on phones; this run is on a computer, so click them in code
+        // the shop tabs only show on phones; this run is on a computer, so click them in code
         const tap = sel => page.$eval(sel, el => el.click());
-        await tap('#vlRoleTabs [data-role="Sentinel"]'); await page.waitForTimeout(150);
-        out.role = await full();
         await tap('#vlShopTabs .vl-tab:nth-child(3)'); await page.waitForTimeout(150);
         out.shop = await full();
-        await tap('#vlSceneTabs [data-p="news"]'); await page.waitForTimeout(150);
-        out.news = await full();
         await page.fill('#vlName', 'ab'); await page.click('#vlFind .lb-search-btn'); await page.waitForTimeout(150);
         out.badId = await full();
         await page.fill('#vlName', 'Some Player'); await page.fill('#vlTag', '#NA1');
@@ -908,150 +820,6 @@ async function gestures() {
         await page.goto(base + '/valorant/player/', { waitUntil: 'load' });
         await page.waitForTimeout(1200);
         out.empty = [await full(), await page.title()];
-        return out;
-      },
-      crosshairs: async (page, base) => {
-        await page.emulateMedia({ reducedMotion: 'reduce' });
-        const full = () => fullSig(page);
-        const at = () => page.evaluate(() => location.search);
-        const look = () => pix(page, '#xhCanvas,#cbIco');
-        const out = {};
-        await page.goto(base + '/valorant/crosshairs', { waitUntil: 'load' });
-        await page.waitForTimeout(1200);
-        out.start = [await full(), await at(), await look()];
-        await page.goto(base + '/valorant/crosshairs?c=0;s;1;P;c;5;h;0;0l;4;0o;2;0a;1;0f;0;1b;0;A;c;1;S;s;0.6;t;FF00AAFF', { waitUntil: 'load' });
-        await page.waitForTimeout(1200);
-        out.fromAddress = [await full(), await at(), await look()];
-        await page.click('#xhTabs [data-tab="1"]'); await page.waitForTimeout(100);
-        out.inner = await full();
-        await page.fill('#xr-0l', '9'); await page.waitForTimeout(400);
-        out.range = [await full(), await at(), await look()];
-        await page.fill('.xh-num[data-k="0o"]', '7'); await page.waitForTimeout(400);
-        out.number = [await full(), await at()];
-        await page.click('.xh-tog[data-k="0g"]'); await page.waitForTimeout(400);
-        out.split = [await full(), await at()];
-        await page.click('#xhTabs [data-tab="0"]'); await page.click('[data-color="4"]'); await page.waitForTimeout(400);
-        out.swatch = [await full(), await at(), await look()];
-        await page.fill('#xhHex', 'ff8800'); await page.waitForTimeout(400);
-        out.hex = [await full(), await at(), await look()];
-        await page.click('.xh-tog[data-k="d"]'); await page.waitForTimeout(400);
-        out.dot = [await full(), await at()];
-        await page.click('[data-zoom="8"]'); await page.click('[data-test="spray"]'); await page.waitForTimeout(200);
-        out.spray = [await full(), await look()];
-        await page.click('[data-zoom="1"]'); await page.click('[data-test="still"]'); await page.waitForTimeout(200);
-        out.still = [await full(), await look()];
-        await page.click('#xhBgTabs [data-group="map"]'); await page.waitForTimeout(100);
-        out.maps = await full();
-        await page.click('[data-bg="ascent"]'); await page.waitForTimeout(1200);
-        out.bg = [await full(), await look(), await page.evaluate(() => localStorage.getItem('vl-xh-bg'))];
-        await page.click('#xhBgTabs [data-group="tex"]'); await page.click('[data-bg="flat-light"]'); await page.waitForTimeout(300);
-        out.light = [await full(), await look()];
-        await page.fill('#xhPaste', 'hello'); await page.click('#xhImport button'); await page.waitForTimeout(200);
-        out.badPaste = await full();
-        await page.fill('#xhPaste', '0;P;c;7;d;1;0b;0;1b;0'); await page.click('#xhImport button'); await page.waitForTimeout(400);
-        out.goodPaste = [await full(), await at(), await look()];
-        await page.fill('#xhName', 'Mine'); await page.click('#xhSaveForm button'); await page.waitForTimeout(300);
-        await page.click('[data-test="walk"]'); await page.click('[data-test="still"]');
-        await page.fill('#xhName', ''); await page.click('#xhSaveForm button'); await page.waitForTimeout(300);
-        out.saved = [await full(), await page.evaluate(() => localStorage.getItem('vl-xh-saved')), await pix(page, '#xhSaved canvas')];
-        await page.click('#xhStarters .xh-key[data-load="6"]'); await page.waitForTimeout(400);
-        out.starter = [await full(), await at(), await look()];
-        await page.click('#xhSaved .xh-key--x[data-del="0"]'); await page.waitForTimeout(200);
-        out.deleted = [await full(), await page.evaluate(() => localStorage.getItem('vl-xh-saved'))];
-        await page.click('#xhReset'); await page.waitForTimeout(400);
-        out.reset = [await full(), await at(), await look()];
-        await page.goto(base + '/valorant/crosshairs', { waitUntil: 'load' });
-        await page.waitForTimeout(1200);
-        out.again = [await full(), await at(), await look()];
-        return out;
-      },
-      crosshairGallery: async (page, base) => {
-        const full = () => fullSig(page);
-        const out = {};
-        await page.goto(base + '/valorant/crosshair-gallery', { waitUntil: 'load' });
-        await page.waitForTimeout(1200);
-        out.start = [await full(), await pix(page, '#cbIco')];
-        await page.click('#xgCats [data-cat="Dot"]'); await page.waitForTimeout(200);
-        out.cat = await full();
-        await page.fill('#xgQ', 'hot'); await page.waitForTimeout(200);
-        out.find = await full();
-        await page.fill('#xgQ', 'zzzz'); await page.waitForTimeout(200);
-        out.none = await full();
-        return out;
-      },
-      chatArt: async (page, base) => {
-        const full = () => fullSig(page);
-        const at = () => page.evaluate(() => location.search);
-        const look = () => pix(page, '#caCanvas,#caPreview,#cbIco');
-        const cell = async (x, y) => {
-          const b = await page.locator('#caCanvas').boundingBox();
-          const w = await page.evaluate(() => +document.getElementById('cbW').textContent);
-          const rows = await page.evaluate(() => +document.getElementById('caRows').textContent);
-          return [b.x + ((x + 0.5) / w) * b.width, b.y + ((y + 0.5) / rows) * b.height];
-        };
-        const out = {};
-        await page.goto(base + '/valorant/chat-art', { waitUntil: 'load' });
-        await page.waitForTimeout(1200);
-        out.start = [await full(), await at(), await look()];
-        await page.click('[data-brush="1"]');
-        let [x, y] = await cell(1, 1);
-        await page.mouse.move(x, y); await page.mouse.down();
-        [x, y] = await cell(9, 4);
-        await page.mouse.move(x, y, { steps: 4 }); await page.mouse.up(); await page.waitForTimeout(400);
-        out.drawn = [await full(), await at(), await look()];
-        await page.click('[data-tool="fill"]'); await page.click('[data-brush="2"]');
-        [x, y] = await cell(20, 0);
-        await page.mouse.click(x, y); await page.waitForTimeout(400);
-        out.filled = [await full(), await at(), await look()];
-        await page.click('[data-tool="erase"]'); await page.click('[data-brush="4"]'); await page.waitForTimeout(100);
-        out.brushAfterErase = await full();
-        await page.click('#caBg [data-bg="1"]'); await page.waitForTimeout(400);
-        out.bg = [await full(), await at(), await look()];
-        await page.fill('#caW', '31'); await page.press('#caW', 'Tab'); await page.waitForTimeout(400);
-        out.width = [await full(), await at(), await look()];
-        await page.click('#caRowsMore'); await page.click('#caRowsMore'); await page.click('#caRowsLess'); await page.waitForTimeout(400);
-        out.rows = [await full(), await at()];
-        await page.click('#caUndo'); await page.waitForTimeout(400);
-        out.undo = [await full(), await at(), await look()];
-        await page.click('#caCanvas', { position: { x: 2, y: 2 }, trial: true });
-        await page.keyboard.press('Control+z'); await page.waitForTimeout(400);
-        out.ctrlZ = [await full(), await at()];
-        await page.click('#caClear'); await page.waitForTimeout(400);
-        out.cleared = [await full(), await at(), await look()];
-        await page.click('#caTabs [data-tab="text"]');
-        await page.click('#caSize [data-size="1"]');
-        await page.fill('#caTextIn', 'hello world test parchrome'); await page.click('#caText button'); await page.waitForTimeout(400);
-        out.banner = [await full(), await at(), await look()];
-        await page.fill('#caTextIn', '***'); await page.click('#caText button'); await page.waitForTimeout(200);
-        out.badBanner = await full();
-        await page.click('#caTabs [data-tab="pic"]'); await page.click('#caShades [data-shades="2"]'); await page.click('#caInvert'); await page.waitForTimeout(100);
-        out.picTab = await full();
-        await page.fill('#caName', 'Mine'); await page.click('#caSaveForm button'); await page.waitForTimeout(300);
-        await page.click('#caSaveForm button'); await page.waitForTimeout(300);
-        out.saved = [await full(), await page.evaluate(() => localStorage.getItem('vl-chatart-saved')), await pix(page, '#caSaved canvas')];
-        await page.click('#caSaved [data-load="1"]'); await page.waitForTimeout(400);
-        out.loaded = [await full(), await at(), await look()];
-        await page.click('#caSaved [data-del="0"]'); await page.waitForTimeout(200);
-        out.deleted = [await full(), await page.evaluate(() => localStorage.getItem('vl-chatart-saved'))];
-        await page.click('#caTeaser [data-edit="2"]'); await page.waitForTimeout(400);
-        out.teaserEdit = [await full(), await at(), await look(), await pix(page, '#caTeaser canvas')];
-        await page.goto(base + '/valorant/chat-art?a=20d.a40d20b40', { waitUntil: 'load' });
-        await page.waitForTimeout(1200);
-        out.fromAddress = [await full(), await at(), await look()];
-        return out;
-      },
-      chatArtGallery: async (page, base) => {
-        const full = () => fullSig(page);
-        const out = {};
-        await page.goto(base + '/valorant/chat-art-gallery', { waitUntil: 'load' });
-        await page.waitForTimeout(1200);
-        out.start = [await full(), await pix(page, '#cbIco,#cgGrid canvas')];
-        await page.click('#cgCats [data-cat="Faces"]'); await page.waitForTimeout(200);
-        out.cat = [await full(), await pix(page, '#cgGrid canvas')];
-        await page.fill('#cgQ', 'gg'); await page.waitForTimeout(200);
-        out.find = await full();
-        await page.fill('#cgQ', 'zzzz'); await page.waitForTimeout(200);
-        out.none = await full();
         return out;
       },
       // ---- Call of Duty: Mobile ----

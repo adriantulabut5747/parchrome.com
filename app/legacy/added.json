@@ -12,5 +12,684 @@
     "path": "/call-of-duty-mobile/hud-settings",
     "title": "HUD Settings | CODM | Parchrome",
     "description": "CODM HUD and control layouts: two, three and four finger claw setups, Simple vs Advanced fire mode, and where to change it all in game."
+  },
+  {
+    "from": "/valorant/sensitivity",
+    "key": "valorant/economy",
+    "path": "/valorant/economy",
+    "title": "Economy Calculator | Valorant | Parchrome",
+    "description": "Valorant economy calculator: set your credits and loss streak, pick your buy, and see what a win or a loss leaves you next round."
+  },
+  {
+    "from": "/valorant/sensitivity",
+    "key": "valorant/quiz",
+    "path": "/valorant/quiz",
+    "title": "Valo Quiz | Valorant | Parchrome",
+    "description": "A ten-question Valorant quiz on agents, abilities, maps and gun prices, with new questions every round."
+  },
+  {
+    "from": "/valorant/sensitivity",
+    "key": "valorant/skins",
+    "path": "/valorant/skins",
+    "title": "Skins & Bundles | Valorant | Parchrome",
+    "description": "Every Valorant skin line: its guns, tier, colours and levels, and what each tier costs in the store."
+  },
+  {
+    "from": "/valorant/sensitivity",
+    "key": "valorant/teams",
+    "path": "/valorant/teams",
+    "title": "Pro Teams | Valorant | Parchrome",
+    "description": "Valorant pro teams: live rosters, next matches and latest results."
+  },
+  {
+    "from": "/valorant/sensitivity",
+    "key": "valorant/lineups",
+    "path": "/valorant/lineups",
+    "title": "Lineups | Valorant | Parchrome",
+    "description": "Over 2,500 Valorant lineups and setups for 29 agents, from Sova and Viper to Omen, Chamber and Veto, played from the exact second in their creators' videos."
+  },
+  {
+    "from": "/valorant/sensitivity",
+    "key": "valorant/lineup-builder",
+    "path": "/valorant/lineup-builder",
+    "title": "Lineup Builder | Valorant | Parchrome",
+    "description": "Mark your own Valorant lineups on the minimap, save them on your device and share them with a link."
+  },
+  {
+    "from": "/articles/minecraft/returning-player",
+    "key": "articles/valorant/economy",
+    "path": "/articles/valorant/economy",
+    "title": "Valorant Economy Guide: When to Buy, Save or Force | Parchrome",
+    "description": "What every Valorant round pays, what a full buy costs, and one simple sum that tells you when to buy, save or force.",
+    "gameNav": "articles-valorant",
+    "canonical": "https://parchrome.netlify.app/articles/valorant/economy",
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left has-crumbs",
+      "leftHtml": "<img src=\"/icons/articles.svg\" alt=\"\" class=\"th-icon\" decoding=\"async\"><div class=\"secondary-content\"><a href=\"/articles/\">Articles</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=valorant\">Valorant</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><span aria-current=\"page\">Economy Guide</span></div><nav class=\"stb-crumbs\" aria-label=\"Breadcrumb\"><a href=\"/articles/\">Articles</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=valorant\">Valorant</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><span class=\"stb-crumb-name\" aria-current=\"page\">Economy Guide</span></nav>",
+      "hasCrumbs": true,
+      "hasDivider": true,
+      "hub": {
+        "off": true,
+        "label": "Article pages"
+      }
+    },
+    "scripts": [
+      {
+        "inline": "articles__minecraft__returning-player.0.js"
+      },
+      {
+        "src": "/article-cards.js?v=20261031logo"
+      }
+    ]
+  },
+  {
+    "from": "/articles/minecraft/returning-player",
+    "key": "articles/valorant/ranked",
+    "path": "/articles/valorant/ranked",
+    "title": "How Valorant Ranked Works: RR, Rank Shields and Parties | Parchrome",
+    "description": "How RR goes up and down in Valorant, what hidden MMR and rank shields do, and who you can queue with.",
+    "gameNav": "articles-valorant",
+    "canonical": "https://parchrome.netlify.app/articles/valorant/ranked",
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left has-crumbs",
+      "leftHtml": "<img src=\"/icons/articles.svg\" alt=\"\" class=\"th-icon\" decoding=\"async\"><div class=\"secondary-content\"><a href=\"/articles/\">Articles</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=valorant\">Valorant</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><span aria-current=\"page\">How Ranked Works</span></div><nav class=\"stb-crumbs\" aria-label=\"Breadcrumb\"><a href=\"/articles/\">Articles</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=valorant\">Valorant</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><span class=\"stb-crumb-name\" aria-current=\"page\">How Ranked Works</span></nav>",
+      "hasCrumbs": true,
+      "hasDivider": true,
+      "hub": {
+        "off": true,
+        "label": "Article pages"
+      }
+    },
+    "scripts": [
+      {
+        "inline": "articles__minecraft__returning-player.0.js"
+      },
+      {
+        "src": "/article-cards.js?v=20261031logo"
+      }
+    ]
+  },
+  {
+    "from": "/articles/minecraft/returning-player",
+    "key": "articles/valorant/first-agent",
+    "path": "/articles/valorant/first-agent",
+    "title": "Your First Valorant Agent: Which Free Agent to Play | Parchrome",
+    "description": "Sage, Brimstone, Phoenix, Sova or Jett: what each free Valorant agent does, who to start with and how to unlock more.",
+    "gameNav": "articles-valorant",
+    "canonical": "https://parchrome.netlify.app/articles/valorant/first-agent",
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left has-crumbs",
+      "leftHtml": "<img src=\"/icons/articles.svg\" alt=\"\" class=\"th-icon\" decoding=\"async\"><div class=\"secondary-content\"><a href=\"/articles/\">Articles</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=valorant\">Valorant</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><span aria-current=\"page\">Your First Agent</span></div><nav class=\"stb-crumbs\" aria-label=\"Breadcrumb\"><a href=\"/articles/\">Articles</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=valorant\">Valorant</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><span class=\"stb-crumb-name\" aria-current=\"page\">Your First Agent</span></nav>",
+      "hasCrumbs": true,
+      "hasDivider": true,
+      "hub": {
+        "off": true,
+        "label": "Article pages"
+      }
+    },
+    "scripts": [
+      {
+        "inline": "articles__minecraft__returning-player.0.js"
+      },
+      {
+        "src": "/article-cards.js?v=20261031logo"
+      }
+    ]
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/index",
+    "path": "/mobile-legends/",
+    "title": "Mobile Legends Tier List, Bans and Hero Stats | Parchrome",
+    "description": "Mobile Legends hero tier list by picks and win rate, the most banned heroes, and win, ban and pick rates from Epic to Mythical Immortal, plus win rate and star calculators.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/kazuya",
+    "path": "/tekken/fighters/kazuya",
+    "title": "Kazuya: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Kazuya in Tekken 8: the six moves to learn first, what to punish with, combos with their damage, how to beat him, and all 135 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/alisa",
+    "path": "/tekken/fighters/alisa",
+    "title": "Alisa: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Alisa in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 188 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/anna",
+    "path": "/tekken/fighters/anna",
+    "title": "Anna: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Anna in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 166 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/armor-king",
+    "path": "/tekken/fighters/armor-king",
+    "title": "Armor King: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Armor King in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 173 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/asuka",
+    "path": "/tekken/fighters/asuka",
+    "title": "Asuka: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Asuka in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 147 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/azucena",
+    "path": "/tekken/fighters/azucena",
+    "title": "Azucena: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Azucena in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 149 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/bob",
+    "path": "/tekken/fighters/bob",
+    "title": "Bob: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Bob in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 161 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/bryan",
+    "path": "/tekken/fighters/bryan",
+    "title": "Bryan: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Bryan in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 168 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/claudio",
+    "path": "/tekken/fighters/claudio",
+    "title": "Claudio: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Claudio in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 99 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/clive",
+    "path": "/tekken/fighters/clive",
+    "title": "Clive: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Clive in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 122 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/devil-jin",
+    "path": "/tekken/fighters/devil-jin",
+    "title": "Devil Jin: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Devil Jin in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 141 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/dragunov",
+    "path": "/tekken/fighters/dragunov",
+    "title": "Dragunov: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Dragunov in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 141 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/eddy",
+    "path": "/tekken/fighters/eddy",
+    "title": "Eddy: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Eddy in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 152 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/fahkumram",
+    "path": "/tekken/fighters/fahkumram",
+    "title": "Fahkumram: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Fahkumram in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 150 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/feng",
+    "path": "/tekken/fighters/feng",
+    "title": "Feng: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Feng in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 149 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/heihachi",
+    "path": "/tekken/fighters/heihachi",
+    "title": "Heihachi: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Heihachi in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 145 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/hwoarang",
+    "path": "/tekken/fighters/hwoarang",
+    "title": "Hwoarang: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Hwoarang in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 209 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/jack-8",
+    "path": "/tekken/fighters/jack-8",
+    "title": "Jack-8: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Jack-8 in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 199 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/jin",
+    "path": "/tekken/fighters/jin",
+    "title": "Jin: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Jin in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 128 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/jun",
+    "path": "/tekken/fighters/jun",
+    "title": "Jun: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Jun in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 150 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/king",
+    "path": "/tekken/fighters/king",
+    "title": "King: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "King in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 215 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/kuma",
+    "path": "/tekken/fighters/kuma",
+    "title": "Kuma: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Kuma in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 142 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/kunimitsu",
+    "path": "/tekken/fighters/kunimitsu",
+    "title": "Kunimitsu: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Kunimitsu in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 168 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/lars",
+    "path": "/tekken/fighters/lars",
+    "title": "Lars: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Lars in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 121 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/law",
+    "path": "/tekken/fighters/law",
+    "title": "Law: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Law in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 162 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/lee",
+    "path": "/tekken/fighters/lee",
+    "title": "Lee: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Lee in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 156 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/leo",
+    "path": "/tekken/fighters/leo",
+    "title": "Leo: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Leo in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat them, and all 140 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/leroy",
+    "path": "/tekken/fighters/leroy",
+    "title": "Leroy: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Leroy in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 131 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/lidia",
+    "path": "/tekken/fighters/lidia",
+    "title": "Lidia: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Lidia in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 167 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/lili",
+    "path": "/tekken/fighters/lili",
+    "title": "Lili: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Lili in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 148 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/miary-zo",
+    "path": "/tekken/fighters/miary-zo",
+    "title": "Miary Zo: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Miary Zo in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 122 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/nina",
+    "path": "/tekken/fighters/nina",
+    "title": "Nina: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Nina in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 191 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/panda",
+    "path": "/tekken/fighters/panda",
+    "title": "Panda: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Panda in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 133 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/paul",
+    "path": "/tekken/fighters/paul",
+    "title": "Paul: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Paul in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 144 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/raven",
+    "path": "/tekken/fighters/raven",
+    "title": "Raven: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Raven in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 177 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/reina",
+    "path": "/tekken/fighters/reina",
+    "title": "Reina: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Reina in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 150 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/roger-jr",
+    "path": "/tekken/fighters/roger-jr",
+    "title": "Roger Jr.: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Roger Jr. in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 131 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/shaheen",
+    "path": "/tekken/fighters/shaheen",
+    "title": "Shaheen: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Shaheen in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 90 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/steve",
+    "path": "/tekken/fighters/steve",
+    "title": "Steve: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Steve in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 174 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/victor",
+    "path": "/tekken/fighters/victor",
+    "title": "Victor: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Victor in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 122 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/xiaoyu",
+    "path": "/tekken/fighters/xiaoyu",
+    "title": "Xiaoyu: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Xiaoyu in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 175 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/yoshimitsu",
+    "path": "/tekken/fighters/yoshimitsu",
+    "title": "Yoshimitsu: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Yoshimitsu in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat him, and all 312 moves with frame data."
+  },
+  {
+    "from": "/tekken/",
+    "key": "tekken/fighters/zafina",
+    "path": "/tekken/fighters/zafina",
+    "title": "Zafina: Tekken 8 Combos, Punishes and Frame Data | Parchrome",
+    "description": "Zafina in Tekken 8: the six moves to learn first, what to punish with, combos, how to beat her, and all 146 moves with frame data."
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/hero-stats",
+    "path": "/mobile-legends/hero-stats",
+    "title": "MLBB Hero Stats: Win, Pick and Ban Rates | Parchrome",
+    "description": "Win, pick and ban rates for all 134 Mobile Legends heroes at every rank from Epic to Mythical Immortal, with who each hero beats and loses to.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/tier-list",
+    "path": "/mobile-legends/tier-list",
+    "title": "MLBB Tier List for Every Rank | Parchrome",
+    "description": "Mobile Legends tier list of all 134 heroes by win rate, picks or bans, for every rank and lane, from Moonton’s own numbers.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/counter-picks",
+    "path": "/mobile-legends/counter-picks",
+    "title": "MLBB Counter Picks: Who Beats Any Hero | Parchrome",
+    "description": "Choose the enemy hero in Mobile Legends and see who beats them, by how many wins, who to avoid, and how to play it.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/draft-helper",
+    "path": "/mobile-legends/draft-helper",
+    "title": "MLBB Draft Helper: Best Next Pick | Parchrome",
+    "description": "Fill in both Mobile Legends teams and get the best free hero for your lane, with the counters and teammates behind each pick.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/hero-builds",
+    "path": "/mobile-legends/hero-builds",
+    "title": "MLBB Hero Builds: Items, Emblems and Spells | Parchrome",
+    "description": "The most used Mobile Legends builds for every hero and lane at Mythic, with core items, emblem, talents, battle spell and win rates.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/m8",
+    "path": "/mobile-legends/m8",
+    "title": "M8 World Championship: Matches, Teams and Results | Parchrome",
+    "description": "M8 World Championship for Mobile Legends. Next matches in your own time, every result with video, all 23 teams and the heroes they pick and ban.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
   }
 ]

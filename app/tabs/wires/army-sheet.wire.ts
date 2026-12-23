@@ -254,7 +254,7 @@ export default function wire(BAG: Bag) {
     if (h.modes && edit)
       mode = `<button type="button" class="as-mode" data-sheet="mode" data-hero="${h.id}" aria-label="Switch to ${x.air ? 'ground' : 'air'} mode" title="${x.air ? 'Air' : 'Ground'} mode: tap to switch">${x.air ? AIR : GROUND}</button>`;
     else if (h.modes) mode = `<span class="as-mode" aria-hidden="true">${x.air ? AIR : GROUND}</span>`;
-    var eqTile = (q, i) => gearTile(q, 'as-eq' + (q ? (q.epic ? ' as-epic' : ' as-common') : ''), null, h.id, 'eq' + i);
+    var eqTile = (q, i) => gearTile(q, 'as-eq' + (q ? (q.legendary ? ' as-legendary' : q.epic ? ' as-epic' : ' as-common') : ''), null, h.id, 'eq' + i);
     var eq, pet, petSide;
     if (edit) {
       // Every slot, filled or not, so each one can be tapped.
@@ -282,6 +282,8 @@ export default function wire(BAG: Bag) {
     var army = units && code != null ? parseArmy(code) : null;
     if (!army) return '';
     edit = !!(opt && opt.edit);
+    // Two squads take less space from TH19 on (scripts/coc-th19.mjs).
+    [army.troops, army.ccTroops].forEach((l) => l.forEach((x) => x.u.spaceTo18 && th < 19 && (x.u = Object.assign({}, x.u, { space: x.u.spaceTo18 }))));
     var cap = units.th[th] || {};
     var cc = cap.cc || {};
     var hasPets = units.petTh <= th;

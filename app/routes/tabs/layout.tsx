@@ -1,5 +1,5 @@
 // The shared layout of a section whose pages are tabs but still show their old page body (Clash of
-// Clans, the articles, About, Tekken, the home page): it stays on screen while you move between the
+// Clans, the articles, About, the home page): it stays on screen while you move between the
 // section's pages. See ~/tabs/TabPage.tsx.
 
 import { GameLayout } from '~/shell/GameLayout';

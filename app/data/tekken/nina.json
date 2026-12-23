@@ -1,0 +1,44 @@
+{
+  "glow": "#8a4fb0",
+  "art": [0.911, 0.5],
+  "line": "A professional. Always busy, always close, and she always has an answer.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+3", "on block", "Her turn, even if they block Siren’s Kiss"], ["95", "damage", "Best combo on this page"]],
+  "good": [
+    ["Punishes everything", "Even moves that push her far away are not safe."],
+    ["Smothers you", "Long strings that beat most of the ways you can hit back."],
+    ["Great Heat starters", "She has one for almost every situation."]
+  ],
+  "bad": [
+    ["Short arms", "Her pressure only works up close."],
+    ["Busy hands", "Playing her well means pressing a lot of buttons quickly."],
+    ["You can duck her", "Many of her strings have a high in the middle or at the end."]
+  ],
+  "learn": [
+    ["1,4", "Your first punish", "For anything that is -10. Safe."],
+    ["db+1+2", "The Heat starter", "Already punishes -11, and knocks them down. Blocked, it is -14."],
+    ["df+2", "The launcher", "For moves that are -15 or worse, and it is safe when blocked. It misses people who crouch."],
+    ["ws2", "After you block a low", "Do it as you stand up. It launches at -15."],
+    ["f+3", "Keep your turn", "Two quick kicks. Blocked, you are ahead. They are high, so watch for people who duck."],
+    ["db+3", "The low", "A heel that leaves you ahead. On a counter hit it knocks them down."]
+  ],
+  "punish": {
+    "stand": [[10, "1,4"], [10, "1,2"], [11, "db+1+2"], [12, "b+1,4"], [12, "b+2,2"], [14, "b+3+4,1+2"], [14, "3,4"], [14, "f+3"], [14, "f+3+4,1"], [15, "b+1+4", 83], [15, "df+2", 77]],
+    "crouch": [[10, "hFC.1"], [11, "ws4"], [13, "ws3"], [13, "ws1,1+2"], [15, "ws2", 65]]
+  },
+  "combos": [
+    {"name": "Silent Uppercut", "from": ["df+2"], "list": [["Main", 77, "uf+4 uf+3 df+3,2,B db+2 f+2,1,3 T! uf+4 f+1+2"]]},
+    {"name": "Reverse Ivory Cutter", "from": ["b+1+4"], "list": [["Main", 0, "uf+4 uf+3 df+3,2,B db+2 f+2,1,3 T! uf+4 f+1+2"]]},
+    {"name": "Palm Uppercut", "from": ["ws2"], "list": [["Main", 65, "uf+3 df+3,2,F,n ws1 b+1,4 T! f+2,1,3"]]},
+    {"name": "Geyser Cannon", "from": ["db+3+4"], "list": [["Main", 80, "uf+4 uf+3 df+3,2,F,n ws1 1 db+3+4 T! uf+4 f+1+2"]]},
+    {"name": "Binding Whip", "from": ["uf+2,1"], "list": [["Main", 73, "db+2 df+1 df+3,2,F,n ws1 1 db+3+4 T! uf+4 f+1+2"]]},
+    {"name": "Counter hit", "from": ["f+3"], "counter": true, "list": [["Main", 95, "db+2 CD.1 df+3,2,B db+2 f+2,1,3 T! uf+4 f+1+2"]]},
+    {"name": "At the wall", "from": [], "list": [["Easy", 12, "df+3,2 1+4"], ["Main", 28, "db+3+4 T! 2 2 df+1,2,1+2"]]}
+  ],
+  "versus": [
+    ["Look for the highs", "Learn which hit of her strings is high, crouch under it and launch her."],
+    ["Block `1,4,1` to the end", "The last hit is a mid and it is -11. Then it is your turn."],
+    ["Punish `b+1+4`", "Her long launcher is -15. Block it and launch her back."]
+  ],
+  "stances": [["CD", "Ducking Step", "qcf"], ["SWA", "Sway", "qcb"]],
+  "taken": "2026-12-22"
+}

@@ -23,7 +23,7 @@ export default function wire(BAG: Bag) {
 (function () {
   'use strict';
 
-  var API = 'https://parchrome-coc.adriantulabut5747.workers.dev/api/coc';
+  var API = import.meta.env.DEV ? '/api/coc' : 'https://parchrome-coc.adriantulabut5747.workers.dev/api/coc';
   var RECENT_KEY = 'wp-recent';
   var FEATURED = {
     tag: '2GYPGPJP9',

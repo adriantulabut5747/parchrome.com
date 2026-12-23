@@ -155,7 +155,7 @@ export function Coordinates() {
   }
 
   return (
-    <ToolPage title="Nether" sub="Portals.">
+    <ToolPage title="Nether Portals">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Coordinate calculator">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

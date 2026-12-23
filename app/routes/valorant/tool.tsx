@@ -14,6 +14,12 @@ import { Roulette } from '~/sections/valorant/Roulette';
 import { Ranks } from '~/sections/valorant/Ranks';
 import { Sensitivity } from '~/sections/valorant/Sensitivity';
 import { Weapons } from '~/sections/valorant/Weapons';
+import { Economy } from '~/sections/valorant/Economy';
+import { LineupBuilder } from '~/sections/valorant/LineupBuilder';
+import { Lineups } from '~/sections/valorant/Lineups';
+import { Quiz } from '~/sections/valorant/Quiz';
+import { Skins } from '~/sections/valorant/Skins';
+import { Teams } from '~/sections/valorant/Teams';
 import type { Route } from './+types/tool';
 
 export const TOOLS: Record<string, () => React.ReactNode> = {
@@ -28,6 +34,12 @@ export const TOOLS: Record<string, () => React.ReactNode> = {
   '/valorant/chat-art': ChatArt,
   '/valorant/chat-art-gallery': ChatArtGallery,
   '/valorant/player': Player,
+  '/valorant/economy': Economy,
+  '/valorant/lineups': Lineups,
+  '/valorant/lineup-builder': LineupBuilder,
+  '/valorant/quiz': Quiz,
+  '/valorant/skins': Skins,
+  '/valorant/teams': Teams,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {

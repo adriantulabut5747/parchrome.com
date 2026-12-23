@@ -105,7 +105,7 @@ export function startInstall(box: HTMLElement, first: Os) {
   img.icon.onload = still;
   img.icon.src = u('/minecrafticons/minecraft-hcpc/hcpc3-compresso.jpg');
   let fontReady = false;
-  McFont.load(() => { fontReady = true; still(); });
+  McFont.load(() => { fontReady = true; queueMicrotask(still); }); // load may call back at once, before playing/scene below exist
 
   const size = () => {
     W = matchMedia('(max-width: 600px)').matches ? 320 : 384; // 4:3 on phones, 16:10 wider: same query as mc-worlds.css

@@ -6,8 +6,8 @@
 // Data: genshin-enemies.json (feed script `enemies()`: the wiki's enemy list, resistances, level tables,
 // energy drops + yatta's drops / icons), genshin-enemies-more.json (lore, tips, attacks; fetched the first
 // time a dossier opens) and the feed (characters for faces, endgame for "Fighting now").
-// Sections: Fighting now -> the archive (grid + dossier ?e=<slug>) -> the hunt list -> the resistance board.
-// "Yours" = Daily domains' gi-farm-mine (character ids). Styles: genshin-enemies.css.
+// Two boards: the archive (a row per enemy, dossier ?e=<slug>) and the hunt list (who drops what, who needs it).
+// "Yours" = Daily domains' gi-farm-mine (character ids). Styles: enemies.css, the dossier genshin-enemies.css.
 // Everything from the data is third-party text, so it goes through esc().
 import { makeGI, type Bag } from './dom';
 
@@ -15,24 +15,12 @@ export function wire(root: HTMLElement, BAG: Bag) {
   const GI = makeGI(BAG);
 
   const { $, esc, EL, SI, elIcon } = GI;
-  const grid = $('enGrid');
   const dlg = $('enDlg');
   // Resistance order = the data's (feed RES_KEYS).
   const ELS = ['Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo', 'Physical'];
   const COLOR = (e) => EL[e] || '#c9ccd2';
   const CLS = { common: 'Common', elite: 'Elite', boss: 'World boss', weekly: 'Weekly boss' };
   const CLS_RANK = { weekly: 0, boss: 1, elite: 2, common: 3 };
-  // The in-game Archive's order (Living Beings > Enemies and Monsters); anything else after, A-Z.
-  const FAMILIES = [
-    'Elemental Lifeforms',
-    'Hilichurls',
-    'The Abyss',
-    'Fatui',
-    'Automatons',
-    'Other Human Factions',
-    'Mystical Beasts',
-    'Enemies of Note',
-  ];
   const key = (s) =>
     String(s || '')
       .toLowerCase()
@@ -58,71 +46,102 @@ export function wire(root: HTMLElement, BAG: Bag) {
     mine = new Set(JSON.parse(localStorage.getItem('gi-farm-mine') || '[]').filter(Number.isInteger));
   } catch (e) {}
   const isMine = (n) => faces[n] && mine.has(faces[n].id);
-  const base = (e) => (e.forms[0] && e.forms[0].states[0] ? e.forms[0].states[0][1] : ELS.map(() => 10));
+  // Its plain resistances: the first state that has any numbers (Rhodeia's first has none).
+  const plain = (e) => e.forms.flatMap((f) => f.states).find((s) => s[1].some((v) => v != null)) || ['', ELS.map(() => null)];
+  const base = (e) => plain(e)[1];
 
   // ---- state, kept in the address ----
   const url = new URLSearchParams(location.search);
   const st = {
     cls: CLS[url.get('cls')] ? url.get('cls') : '',
-    res: url.get('res') || '',
+    el: url.get('el') || url.get('res') || '', // the element you attack with (?res= in older links)
     deals: url.get('deals') || '',
     fam: url.get('fam') || '',
-    sort: ['new', 'az'].includes(url.get('sort')) ? url.get('sort') : 'family',
+    sort: ['new', 'az'].includes(url.get('sort')) ? url.get('sort') : '',
     q: url.get('q') || '',
   };
   function save(open) {
     const p = new URLSearchParams();
-    for (const k of ['cls', 'res', 'deals', 'fam', 'q']) if (st[k]) p.set(k, st[k]);
-    if (st.sort !== 'family') p.set('sort', st.sort);
+    for (const k of Object.keys(st)) if (st[k]) p.set(k, st[k]);
     if (open) p.set('e', open);
     const qs = p.toString();
     history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
   }
 
-  // ---- FILTER TRAYS ----
-  function tray(el, field, values) {
-    el.innerHTML =
-      `<button type="button" class="gi-tab" data-v="">All</button>` +
-      values.map((v) => `<button type="button" class="gi-tab" data-v="${esc(v.v)}">${v.mark || ''}${esc(v.t)}</button>`).join('');
-    BAG.on(el, 'click', (e) => {
-      const b = e.target.closest('[data-v]');
-      if (!b) return;
-      st[field] = b.dataset.v;
-      render();
+  // ---- THE FINDER: two trays (kind of enemy, your element), three menus ----
+  const TRAYS = { nmCls: 'cls', nmEl: 'el' };
+  const MENUS = { nmFam: 'fam', nmDeals: 'deals', nmSort: 'sort' };
+  function paint() {
+    Object.entries(TRAYS).forEach(([id, k]) =>
+      $(id).querySelectorAll('[data-v]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.v === st[k]);
+        b.setAttribute('aria-pressed', b.dataset.v === st[k]);
+      }),
+    );
+    Object.entries(MENUS).forEach(([id, k]) => {
+      $(id).value = st[k];
+      $(id).classList.toggle('is-on', !!st[k]);
     });
   }
-  function paint() {
-    const on = (el, v) => el.querySelectorAll('[data-v]').forEach((b) => b.classList.toggle('active', b.dataset.v === v));
-    on($('enCls'), st.cls);
-    on($('enRes'), st.res);
-    on($('enDeals'), st.deals);
-    on($('enFam'), st.fam);
-    on($('enSort'), st.sort);
-    const n = (st.deals ? 1 : 0) + (st.fam ? 1 : 0);
-    $('enMoreN').hidden = !n;
-    $('enMoreN').textContent = n;
-    $('enClear').hidden = !(st.cls || st.res || st.deals || st.fam || st.q);
-  }
+  Object.entries(TRAYS).forEach(([id, k]) =>
+    BAG.on($(id), 'click', (e) => {
+      const b = e.target.closest('[data-v]');
+      if (!b) return;
+      st[k] = k === 'el' && st.el === b.dataset.v ? '' : b.dataset.v; // the picked element taps off again
+      render();
+    }),
+  );
+  Object.entries(MENUS).forEach(([id, k]) =>
+    BAG.on($(id), 'change', (e) => {
+      st[k] = e.target.value;
+      render();
+    }),
+  );
 
-  // ---- TILE: the archive icon on a dark square tinted by class, notable resistances on the foot ----
-  function notable(e, n) {
-    const r = base(e);
-    return ELS.map((el, i) => ({ el, v: r[i] }))
-      .filter((x) => x.v !== 10 && x.v != null)
-      .sort((a, b) => resNum(b.v) - resNum(a.v))
-      .slice(0, n);
+  // ---- A ROW: the enemy, what it resists in words, what it hits with, the best tier of each drop ----
+  const pct = (v) => String(v).replace('-', '−') + '%';
+  const names = (xs, n) => xs.map((x) => `<b>${mark(x.el, 18)}${esc(x.el)}${n ? ' ' + pct(x.v) : ''}</b>`).join('');
+  function saidRes(e) {
+    const [state, vals] = plain(e);
+    const all = ELS.map((el, i) => ({ el, v: vals[i] })).filter((x) => x.v != null);
+    if (!all.length) return 'Not listed';
+    const usual = [...new Set(all.map((x) => x.v))].find((v) => all.filter((x) => x.v === v).length > 4) ?? 10;
+    const odd = all.filter((x) => x.v !== usual);
+    const imm = odd.filter((x) => x.v === 'I');
+    const up = odd.filter((x) => x.v !== 'I' && x.v > 10);
+    const low = odd.filter((x) => x.v !== 'I' && x.v < 10);
+    const out = [];
+    if (imm.length) out.push(`<span>Immune to ${names(imm)}</span>`);
+    if (up.length) out.push(`<span>Resists ${names(up, true)}</span>`);
+    if (low.length) out.push(`<span class="is-weak">Weak to ${names(low, true)}</span>`);
+    if (usual !== 10) out.push(`<span>${odd.length ? 'Everything else' : 'Resists everything'} <b>${pct(usual)}</b></span>`);
+    if (!out.length) return 'No special resistance';
+    // The first state isn't always the plain one (Regisvines open shielded): say which it is.
+    return out.join('') + (state && !/^(base|normal)$/i.test(state) ? `<span>(${esc(state)})</span>` : '');
   }
-  const resChip = (x) =>
-    `<span class="en-rc${x.v === 'I' ? ' is-imm' : resNum(x.v) < 10 ? ' is-low' : ''}" style="--c:${COLOR(x.el)}" title="${esc(x.el)} RES ${esc(resText(x.v))}">${mark(x.el, 12)}${x.v === 'I' ? '' : esc(x.v)}</span>`;
-  function tileHtml(e) {
-    const chips = notable(e, 3);
+  const tile = (k) => {
+    const m = db.materials[k];
+    return `<span class="gi-tile r${m.rarity}" title="${esc(m.name)}"><img src="${esc(m.icon)}" alt="${esc(m.name)}" loading="lazy" width="48" height="48"></span>`;
+  };
+  const pic = (e) => `<span class="nm-pic">${e.icon ? `<img src="${esc(e.icon)}" alt="" loading="lazy" decoding="async" width="160" height="160">` : ''}</span>`;
+  function row(e) {
+    const drops = [
+      ...new Set(
+        e.drops
+          .filter((k) => db.materials[k] && db.materials[k].kind !== 'gem')
+          .map((k) => (db.materials[k].kind === 'common' && db.materials[k].series ? db.materials[k].series.at(-1) : k)),
+      ),
+    ].filter((k) => db.materials[k]);
     const now = fighting[e.slug];
-    return `<button type="button" class="en-tile is-${e.cls}" data-e="${esc(e.slug)}" aria-label="${esc(e.name)}, ${CLS[e.cls]}">
-      <span class="en-tile-art">${e.icon ? `<img src="${esc(e.icon)}" alt="" loading="lazy" decoding="async" width="160" height="160" referrerpolicy="strict-origin-when-cross-origin">` : ''}</span>
-      ${e.cls !== 'common' ? `<span class="en-tile-cls">${esc(CLS[e.cls])}</span>` : ''}
-      ${now ? '<i class="en-now-tag" title="In this cycle\'s Abyss or Theater">Now</i>' : e.version && e.version === db.newest ? '<i class="en-new">New</i>' : ''}
-      <span class="en-tile-foot"><b>${esc(e.name)}</b>${chips.length ? `<span class="en-tile-res">${chips.map(resChip).join('')}</span>` : ''}</span>
-    </button>`;
+    const flag = now ? `In the ${now.map((x) => x.mode).join(' and ')} now` : e.version && e.version === db.newest ? 'New' : '';
+    return `<li><button type="button" class="nm-row" data-e="${esc(e.slug)}">
+      ${pic(e)}
+      <span class="nm-name">${flag ? `<em class="gi-flag">${flag}</em>` : ''}<b>${esc(e.name)}</b><small>${[CLS[e.cls], esc(e.region || e.group || e.family.replace('Enemies of Note', ''))].filter(Boolean).join(' · ')}</small></span>
+      <span class="nm-res">${saidRes(e)}</span>
+      <span class="nm-hits" role="img" aria-label="Hits with ${esc(e.deals.join(', ') || 'nothing listed')}" title="${esc(e.deals.join(', '))}">${e.deals.length > 4 ? e.deals.length + ' elements' : e.deals.map((d) => mark(d, 22)).join('') || '–'}</span>
+      <span class="nm-drops">${drops.slice(0, 3).map(tile).join('') || '–'}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button></li>`;
   }
 
   function hay(e) {
@@ -143,81 +162,60 @@ export function wire(root: HTMLElement, BAG: Bag) {
         .toLowerCase();
     return e._hay;
   }
-  function match(e) {
-    if (st.cls && e.cls !== st.cls) return false;
-    if (st.fam && key(e.family) !== st.fam) return false;
-    if (st.deals && !e.deals.some((d) => key(d) === st.deals)) return false;
-    if (st.res) {
-      const i = ELS.findIndex((x) => key(x) === st.res);
-      if (i < 0 || !e.forms.some((f) => f.states.some((s) => resNum(s[1][i]) > 10))) return false;
-    }
-    if (
-      st.q &&
-      !st.q
-        .toLowerCase()
-        .split(/\s+/)
-        .every((w) => hay(e).includes(w))
-    )
-      return false;
-    return true;
-  }
-  const famRank = (f) => (FAMILIES.indexOf(f) < 0 ? 99 : FAMILIES.indexOf(f));
+  const match = (e) =>
+    (!st.cls || e.cls === st.cls) &&
+    (!st.fam || key(e.family) === st.fam) &&
+    (!st.deals || e.deals.some((d) => key(d) === st.deals)) &&
+    (!st.q || st.q.toLowerCase().split(/\s+/).every((w) => hay(e).includes(w)));
+
+  const SHOW = 20;
+  let every = false;
   function render(keep) {
-    if (!keep) pages = 0; // a new filter / sort starts from the first page
+    if (!keep) every = false; // a new choice starts from the short list
+    const az = (a, b) => a.name.localeCompare(b.name, 'en', { ignorePunctuation: true });
+    const newest = (a, b) => vkey(b.version) - vkey(a.version) || az(a, b);
+    const SORT = { az, new: newest, '': (a, b) => !!fighting[b.slug] - !!fighting[a.slug] || CLS_RANK[a.cls] - CLS_RANK[b.cls] || newest(a, b) };
+    const pool = list.filter(match).sort(SORT[st.sort]);
+    const at = ELS.findIndex((x) => key(x) === st.el);
+    const cap = every ? Infinity : SHOW;
+    let html = '';
+    if (at < 0) {
+      shown = pool;
+      html = `<ul>${pool.slice(0, cap).map(row).join('')}</ul>`;
+    } else {
+      // Your element: who it does nothing to, who shrugs it off, who it hits harder.
+      const v = (e) => base(e)[at];
+      const el = ELS[at];
+      const groups = [
+        [`Immune to ${el}`, 'It does no damage.', pool.filter((e) => v(e) === 'I')],
+        [`Resists ${el}`, 'It does less damage than usual.', pool.filter((e) => typeof v(e) === 'number' && v(e) > 10).sort((a, b) => v(b) - v(a))],
+        [`Weak to ${el}`, 'It does more damage than usual.', pool.filter((e) => typeof v(e) === 'number' && v(e) < 10).sort((a, b) => v(a) - v(b))],
+      ].filter((g) => g[2].length);
+      shown = groups.flatMap((g) => g[2]);
+      let left = cap;
+      html = groups
+        .map(([t, sub, xs]) => {
+          const some = xs.slice(0, Math.max(0, left));
+          left -= some.length;
+          return some.length ? `<div class="nm-group"><h3>${t}</h3><span>${xs.length} ${xs.length === 1 ? 'enemy' : 'enemies'}. ${sub}</span></div><ul>${some.map(row).join('')}</ul>` : '';
+        })
+        .join('');
+      if (shown.length <= cap && pool.length > shown.length)
+        html += `<p class="nm-rest">${shown.length ? 'The other' : 'All'} ${pool.length - shown.length} take ${el} damage as usual.</p>`;
+    }
+    if (shown.length > cap) html += `<button type="button" class="nm-more" id="nmMore">Show all ${shown.length}</button>`;
+    $('nmList').innerHTML = pool.length ? html : '<p class="gi-none">No enemy matches that. Clear the filters or try another name.</p>';
+    const on = !!(st.cls || st.el || st.deals || st.fam || st.q);
+    $('nmCount').textContent = on ? `${shown.length} of ${list.length}` : `${list.length} enemies`;
+    $('nmClear').hidden = !on;
     paint();
     save(dlg.open && dlg.dataset.e);
-    const out = list.filter(match);
-    if (st.sort === 'az') out.sort((a, b) => a.name.localeCompare(b.name));
-    else if (st.sort === 'new') out.sort((a, b) => vkey(b.version) - vkey(a.version) || a.name.localeCompare(b.name));
-    else
-      out.sort(
-        (a, b) =>
-          famRank(a.family) - famRank(b.family) ||
-          a.family.localeCompare(b.family) ||
-          CLS_RANK[a.cls] - CLS_RANK[b.cls] ||
-          a.name.localeCompare(b.name),
-      );
-    shown = out;
-    $('enCount').textContent = out.length === list.length ? list.length + ' enemies' : out.length + ' of ' + list.length + ' enemies';
-    if (!out.length) {
-      grid.innerHTML =
-        '<p class="gi-box gi-empty">No enemy matches that. <button type="button" class="en-clear" data-clear>Clear filters</button></p>';
-      return;
-    }
-    // Not all 365 at once (21,000px on a phone): By family shows two rows per family + "Show all N";
-    // Newest / A-Z show six rows, then "Show more". Rows = the grid's current column count.
-    const cols = Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').length);
-    let html = '';
-    if (st.sort === 'family') {
-      const fams = [...new Set(out.map((e) => e.family))];
-      for (const f of fams) {
-        const xs = out.filter((e) => e.family === f);
-        const cap = openFam.has(f) ? xs.length : cols * 2;
-        html +=
-          `<h3 class="en-fam"><span>${esc(f || 'Other')}</span><small>${xs.length}</small></h3>` + xs.slice(0, cap).map(tileHtml).join('');
-        if (xs.length > cap)
-          html += `<button type="button" class="gi-key en-grid-more" data-fam="${esc(f)}">Show all ${xs.length} ${esc(f || 'others')}</button>`;
-      }
-    } else {
-      const cap = cols * 6 * (pages + 1);
-      html = out.slice(0, cap).map(tileHtml).join('');
-      if (out.length > cap)
-        html += `<button type="button" class="gi-key en-grid-more" data-page>Show more <small>${out.length - cap} left</small></button>`;
-    }
-    grid.innerHTML = html;
   }
-  const openFam = new Set();
-  let pages = 0;
-  BAG.on(grid, 'click', (e) => {
-    const f = e.target.closest('[data-fam]');
-    if (f) {
-      openFam.add(f.dataset.fam);
-      render(true);
-    }
-    if (e.target.closest('[data-page]')) {
-      pages++;
-      render(true);
-    }
+  BAG.on($('nmList'), 'click', (e) => {
+    if (!e.target.closest('#nmMore')) return;
+    every = true;
+    render(true);
+    $('nmList').querySelectorAll('.nm-row')[SHOW].focus({ preventScroll: true });
   });
   // "5.5" -> 5.05, "Luna II" -> 6.02 (the wiki's names for 6.x; see the feed script's version_key).
   const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
@@ -375,7 +373,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
     const idx = shown.indexOf(e);
     dlg.className = 'en-dlg is-' + e.cls;
     dlg.dataset.e = e.slug;
-    $('enDPos').textContent = CLS[e.cls] + (idx >= 0 ? ' · ' + (idx + 1) + ' of ' + shown.length : '');
+    $('enDPos').textContent = idx >= 0 ? (idx + 1) + ' of ' + shown.length : '';
     $('enDPrev').disabled = $('enDNext').disabled = idx < 0 || shown.length < 2;
     view.form = Math.min(view.form, e.forms.length - 1);
     if (view.form < 0) view.form = 0;
@@ -414,7 +412,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
         ${e.abilities.length ? `<ul class="en-abil">${e.abilities.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
       </div></div>
       <div class="en-info">
-        ${now ? `<a class="en-now-box" href="/genshin-impact/all-events#abyss"><b>Fighting now</b><span>${now.map((x) => esc(x.mode + (x.where ? ' ' + x.where : '') + (x.level ? ', Lv. ' + x.level : ''))).join(' · ')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
+        ${now ? `<a class="en-now-box" href="/genshin-impact/abyss"><b>Fighting now</b><span>${now.map((x) => esc(x.mode + (x.where ? ' ' + x.where : '') + (x.level ? ', Lv. ' + x.level : ''))).join(' · ')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>` : ''}
         ${forms}
         <section class="en-sec en-sec--first"><h3 class="en-h">Resistances</h3>${states}${chart(vals)}${verdict(vals)}</section>
         ${f ? statsHtml(f) : ''}
@@ -503,211 +501,81 @@ export function wire(root: HTMLElement, BAG: Bag) {
     open(shown[(i + d + shown.length) % shown.length].slug);
   }
 
-  // ============================================================
-  // FIGHTING NOW: this cycle's Spiral Abyss (floors 9-12) + Imaginarium Theater, from the feed's endgame
-  // ============================================================
+  // ---- FIGHTING NOW: this period's Spiral Abyss and Imaginarium Theater, from the feed. Old floors don't count. ----
+  // The Theater calls some bosses by their title; this one is a name of its own (the wiki redirects it to Kongamato).
+  const ALIAS = { 'Gluttonous Yumkasaur Mountain King': 'Kongamato' };
   function findEnemy(name) {
-    const by = (n) => list.find((e) => e.name === n) || list.find((e) => e.variants.includes(n));
+    name = ALIAS[name] || name;
+    const by = (n) => list.find((e) => e.name === n) || list.find((e) => e.variants.includes(n) || e.titles.includes(n));
     return (
-      by(name) || by(name.replace(/\s+-\s+.*$/, '')) || by(name.replace(/^(Battle-Hardened|Abyss-Corroded|Sky-Searing|Radiant)\s+/, ''))
+      by(name) || by(name.replace(/\s+-\s+.*$/, '')) || by(name.replace(/^(Battle-Hardened|Abyss-Corroded|Sky-Searing|Radiant|Veteran)\s+/, ''))
     );
   }
-  function buildNow(feed) {
-    const eg = feed.endgame || {};
-    const seen = new Map();
+  function findFighting(eg) {
+    const day = new Date((GI.now() + 4 * 3600) * 1000).toISOString().slice(0, 10); // the day flips at 04:00 UTC+8
+    const live = (x) => x && x.end && x.end.slice(0, 10) >= day;
     const add = (name, mode, where, level) => {
       const e = findEnemy(name);
-      const k = e ? e.slug : name;
-      if (!seen.has(k)) seen.set(k, { e, name, icon: (eg.icons || {})[name] || '', hits: [] });
-      seen.get(k).hits.push({ mode, where, level });
+      if (!e) return;
+      const hits = (fighting[e.slug] = fighting[e.slug] || []);
+      const cur = hits.find((h) => h.mode === mode); // one per mode: the highest level it shows up at
+      if (!cur) hits.push({ mode, where, level });
+      else if (level > cur.level) Object.assign(cur, { where, level });
     };
-    const ab = eg.abyss || {};
-    (ab.floors || []).forEach((fl) =>
-      fl.chambers.forEach((c, ci) =>
-        c.halves.forEach((h) => h.forEach((w) => w.forEach((x) => add(x.name, 'Abyss', fl.floor + '-' + (ci + 1), c.level)))),
-      ),
-    );
-    ((eg.theater || {}).enemies || []).forEach((x) => add(x.name, 'Theater', '', x.level));
-    const rows = [...seen.values()];
-    rows.forEach((r) => {
-      if (!r.e) return;
-      // one line per mode: the highest floor / level it shows up at
-      const byMode = {};
-      r.hits.forEach((h) => {
-        const cur = byMode[h.mode];
-        if (!cur || h.level > cur.level) byMode[h.mode] = h;
-      });
-      fighting[r.e.slug] = Object.values(byMode);
-    });
-    if (!rows.length) {
-      $('now').hidden = true;
-      return;
-    }
-    const top = (r) => Math.max(...r.hits.map((h) => h.level || 0));
-    rows.sort((a, b) => top(b) - top(a));
-    const card = (r) => {
-      const e = r.e;
-      const where = Object.values(
-        r.hits.reduce((o, h) => {
-          if (!o[h.mode] || h.level > o[h.mode].level) o[h.mode] = h;
-          return o;
-        }, {}),
-      )
-        .map((h) => `<span>${h.mode === 'Abyss' ? 'Abyss ' + esc(h.where) : 'Theater'}<b>Lv. ${h.level}</b></span>`)
-        .join('');
-      const chips = e ? notable(e, 4) : [];
-      const pic = e && e.icon ? e.icon : r.icon;
-      const inner = `<span class="en-nc-art">${pic ? `<img src="${esc(pic)}" alt="" loading="lazy" width="72" height="72">` : ''}</span>
-        <span class="en-nc-txt"><b>${esc(e ? e.name : r.name)}</b><span class="en-nc-where">${where}</span>
-        <span class="en-nc-res">${e ? (chips.length ? chips.map(resChip).join('') : '<span class="en-rc is-flat">10% to all</span>') : '<span class="en-rc is-flat">Not in the archive yet</span>'}</span></span>`;
-      return e
-        ? `<button type="button" class="en-nc gi-box" data-e="${esc(e.slug)}">${inner}</button>`
-        : `<div class="en-nc gi-box is-off">${inner}</div>`;
-    };
-    // Desktop shows the toughest 8 (two rows) + "Show all"; phones swipe through every card (CSS).
-    const CAP = 8;
-    $('enNow').innerHTML = rows.map((r, i) => card(r).replace('class="en-nc', `class="${i >= CAP ? 'is-extra ' : ''}en-nc`)).join('');
-    if (rows.length > CAP)
-      $('enNow').insertAdjacentHTML(
-        'afterend',
-        `<button type="button" class="gi-key en-now-all" id="enNowAll">Show all ${rows.length}</button>`,
+    if (live(eg.abyss))
+      (eg.abyss.floors || []).forEach((fl) =>
+        fl.chambers.forEach((c, i) => c.halves.flat(2).forEach((x) => add(x.name, 'Abyss', fl.floor + '-' + (i + 1), c.level))),
       );
-    const ab2 = ab.version ? `Spiral Abyss floors 9 to 12 (${esc(ab.version)})` : 'Spiral Abyss floors 9 to 12';
-    const th = (eg.theater || {}).season ? ` and Imaginarium Theater season ${esc(eg.theater.season)}` : '';
-    $('enNowSub').innerHTML = `${rows.length} enemies in ${ab2}${th}, toughest first. Tap one for its resistances.`;
+    if (live(eg.theater)) (eg.theater.enemies || []).forEach((x) => add(x.name, 'Theater', '', x.level));
   }
 
-  // ============================================================
-  // HUNT LIST: every drop -> who drops it -> who needs it (yours first)
-  // ============================================================
+  // ---- THE HUNT LIST: every drop -> who drops it -> who needs it (yours first) ----
   const hunt = { tab: 'common', mineOnly: false, all: false };
   function huntRows(tab) {
     const rows = [];
     const ms = db.materials;
-    const dropsBy = (ids) => list.filter((e) => e.drops.some((k) => ids.includes(k)));
-    if (tab === 'common') {
-      const done = new Set();
-      for (const [k, m] of Object.entries(ms)) {
-        if (m.kind !== 'common' || done.has(k)) continue;
-        const ids = (m.series || [k]).filter((x) => ms[x]);
-        ids.forEach((x) => done.add(x));
-        const topM = ms[ids[ids.length - 1]];
-        rows.push({ ids, name: topM.name, users: topM.users, weapons: topM.weapons, by: dropsBy(ids) });
-      }
-    } else {
-      for (const [k, m] of Object.entries(ms))
-        if (m.kind === 'boss') rows.push({ ids: [k], name: m.name, users: m.users, weapons: m.weapons, by: dropsBy([k]) });
+    const dropsBy = (ids) => list.filter((e) => e.drops.some((k) => ids.includes(k))).sort((a, b) => CLS_RANK[b.cls] - CLS_RANK[a.cls]);
+    const done = new Set();
+    for (const [k, m] of Object.entries(ms)) {
+      if (m.kind !== tab || done.has(k)) continue;
+      const ids = tab === 'common' ? (m.series || [k]).filter((x) => ms[x]) : [k];
+      ids.forEach((x) => done.add(x));
+      const best = ms[ids[ids.length - 1]];
+      rows.push({ ids, name: best.name, users: best.users.filter((n) => faces[n]), weapons: best.weapons, by: dropsBy(ids) });
     }
     rows.forEach((r) => (r.my = r.users.filter(isMine).length));
-    rows.sort((a, b) => b.my - a.my || b.users.length - a.users.length || a.name.localeCompare(b.name));
-    return rows;
+    return rows.sort((a, b) => b.my - a.my || b.users.length - a.users.length || a.name.localeCompare(b.name));
   }
-  function huntHtml(tab, all) {
-    let rows = huntRows(tab);
-    if (hunt.mineOnly) rows = rows.filter((r) => r.my);
-    if (!rows.length)
-      return `<p class="gi-box gi-empty">${hunt.mineOnly ? 'None of your characters needs these.' : 'Nothing here yet.'}</p>`;
-    const CAP = 8;
-    const ms = db.materials;
-    const body = (all ? rows : rows.slice(0, CAP))
-      .map((r) => {
-        const tiers = r.ids
-          .map(
-            (k) =>
-              `<span class="gi-tile r${ms[k].rarity}" title="${esc(ms[k].name)}"><img src="${esc(ms[k].icon)}" alt="${esc(ms[k].name)}" loading="lazy" width="40" height="40"></span>`,
-          )
-          .join('');
-        const by = r.by
-          .slice(0, 6)
-          .map(
-            (e) =>
-              `<button type="button" class="en-mini is-${e.cls}" data-e="${esc(e.slug)}" title="${esc(e.name)}">${e.icon ? `<img src="${esc(e.icon)}" alt="${esc(e.name)}" loading="lazy" width="36" height="36">` : esc(e.name.slice(0, 2))}</button>`,
-          )
-          .join('');
-        const n = r.users.filter((x) => faces[x]).length;
-        return `<div class="gi-box en-hr${r.my ? ' is-mine' : ''}">
-          <div class="en-hr-head"><span class="en-hr-tiers">${tiers}</span><span class="en-hr-name"><b>${esc(r.name)}</b><small>${n} character${n === 1 ? '' : 's'}${r.weapons ? ' · ' + r.weapons + ' weapon' + (r.weapons === 1 ? '' : 's') : ''}${r.my ? ` · <em>${r.my} of yours</em>` : ''}</small></span></div>
-          <div class="en-hr-by"><span class="gi-label">Dropped by</span><span class="en-hr-minis">${by}${r.by.length > 6 ? `<span class="en-plus">+${r.by.length - 6}</span>` : ''}</span></div>
-          ${n ? `<div class="en-hr-who"><span class="gi-label">Needed by</span><span class="en-faces">${facesRow(r.users, 10)}</span></div>` : ''}
-        </div>`;
-      })
-      .join('');
-    return `<div class="en-hunt-grid">${body}</div>${rows.length > CAP ? `<button type="button" class="gi-key en-hunt-all" data-hunt-all>${all ? 'Show fewer' : `Show all ${rows.length}`}</button>` : ''}`;
+  const some = (xs, n, one) => (xs.length > n ? xs.slice(0, n - 1).map(one).join('') + `<small>+${xs.length - n + 1}</small>` : xs.map(one).join(''));
+  const count = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+  function mat(r) {
+    const who = [...r.users].sort((a, b) => isMine(b) - isMine(a));
+    return `<li class="nm-mat">
+      <span class="gi-tiers">${r.ids.map(tile).join('')}</span>
+      <span class="nm-name"><b>${esc(r.name)}</b><small>${[r.my ? r.my + ' of yours' : count(who.length, 'character'), r.weapons ? count(r.weapons, 'weapon') : ''].filter(Boolean).join(' · ')}</small></span>
+      <span class="gi-who nm-by"><span>Dropped by</span>${some(r.by, 6, (e) => `<button type="button" data-e="${esc(e.slug)}" title="${esc(e.name)}" aria-label="${esc(e.name)}">${pic(e)}</button>`) || '<small>Not listed</small>'}</span>
+      <span class="gi-who nm-need"><span>Needed by</span>${some(who, 6, (n) => `<a href="${GI.charHref(n)}" title="${esc(n)}"${isMine(n) ? ' class="is-mine"' : ''}><span class="gi-tile r${faces[n].rarity}"><img src="${esc(faces[n].icon)}" alt="${esc(n)}" loading="lazy" width="44" height="44"></span></a>`) || '<small>Weapons only</small>'}</span>
+    </li>`;
   }
-  // The tabs never change the section's height (Adrian's rule): the box keeps the taller tab's first-page height.
   function renderHunt() {
-    const box = $('enHunt');
-    document.querySelectorAll('#enHuntTabs [data-v]').forEach((b) => b.classList.toggle('active', b.dataset.v === hunt.tab));
-    const mk = $('enHuntMine');
-    mk.setAttribute('aria-pressed', hunt.mineOnly);
-    mk.classList.toggle('active', hunt.mineOnly);
-    if (!hunt.all) {
-      box.style.minHeight = '';
-      let h = 0;
-      for (const t of ['common', 'boss']) {
-        box.innerHTML = huntHtml(t, false);
-        h = Math.max(h, box.offsetHeight);
-      }
-      box.style.minHeight = h + 'px';
-    } else box.style.minHeight = '';
-    box.innerHTML = huntHtml(hunt.tab, hunt.all);
-  }
-
-  // ============================================================
-  // RESISTANCE BOARD: pick an element -> who's immune, who resists it, who takes more (base state)
-  // ============================================================
-  let board = 'Pyro';
-  function boardHtml(el) {
-    const i = ELS.indexOf(el);
-    const rows = list.map((e) => ({ e, v: base(e)[i], s: (e.forms[0].states[0] || [''])[0] })).filter((x) => x.v != null && x.v !== 10);
-    // the first state isn't always the plain one (Regisvines open shielded): say which it is
-    const stateOf = (x) => (x.s && !/^(base|normal)$/i.test(x.s) ? `<small>${esc(x.s)}</small>` : '');
-    const lanes = [
-      ['Immune', 'Its damage does nothing', rows.filter((x) => x.v === 'I')],
-      ['Resists', 'Above the usual 10%', rows.filter((x) => typeof x.v === 'number' && x.v > 10).sort((a, b) => b.v - a.v)],
-      ['Takes more', 'Below 10%', rows.filter((x) => typeof x.v === 'number' && x.v < 10).sort((a, b) => a.v - b.v)],
-    ];
-    const CAP = 18;
-    return lanes
-      .map(([t, sub, xs], li) => {
-        const items = xs
-          .map(
-            (x, k) =>
-              `<button type="button" class="en-bc${k >= CAP ? ' is-extra' : ''}" data-e="${esc(x.e.slug)}"><span class="en-bc-art">${x.e.icon ? `<img src="${esc(x.e.icon)}" alt="" loading="lazy" width="32" height="32">` : ''}</span><span class="en-bc-n">${esc(x.e.name)}</span><span class="en-bc-v"><b>${esc(resText(x.v))}</b>${stateOf(x)}</span></button>`,
-          )
-          .join('');
-        return `<div class="en-lane en-lane--${li}"><header><b>${t}</b><span>${sub}</span><em>${xs.length}</em></header><div class="en-lane-list">${items || '<p class="en-lane-none">Nobody.</p>'}</div>${xs.length > CAP ? `<button type="button" class="en-clear en-lane-all" data-lane>Show all ${xs.length}</button>` : ''}</div>`;
-      })
-      .join('');
-  }
-  function renderBoard() {
-    const box = $('enBoard');
-    document.querySelectorAll('#enBoardTabs [data-v]').forEach((b) => b.classList.toggle('active', b.dataset.v === board));
-    box.style.minHeight = '';
-    let h = 0;
-    for (const el of ELS) {
-      box.innerHTML = boardHtml(el);
-      h = Math.max(h, box.offsetHeight);
-    }
-    box.style.minHeight = h + 'px';
-    box.innerHTML = boardHtml(board);
-    box.style.setProperty('--c', COLOR(board));
+    const CAP = 8;
+    const all = huntRows(hunt.tab);
+    const rows = hunt.mineOnly ? all.filter((r) => r.my) : all;
+    $('nmHuntTabs').querySelectorAll('[data-v]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.v === hunt.tab);
+      b.setAttribute('aria-pressed', b.dataset.v === hunt.tab);
+    });
+    $('nmMine').setAttribute('aria-pressed', hunt.mineOnly);
+    $('nmMine').classList.toggle('active', hunt.mineOnly);
+    $('nmHunt').innerHTML = rows.length
+      ? `<ul>${(hunt.all ? rows : rows.slice(0, CAP)).map(mat).join('')}</ul>${rows.length > CAP && !hunt.all ? `<button type="button" class="nm-more" data-hunt-all>Show all ${rows.length}</button>` : ''}`
+      : '<p class="gi-none">None of your characters needs these.</p>';
   }
 
   // ---- events ----
   BAG.on(document, 'click', (e) => {
     const t = e.target.closest('[data-e]');
     if (t && !dlg.contains(t)) return open(t.dataset.e);
-    if (e.target.closest('[data-clear]')) clearAll();
-    if (e.target.closest('#enNowAll')) {
-      const on = $('enNow').classList.toggle('is-all');
-      e.target.closest('#enNowAll').textContent = on ? 'Show fewer' : 'Show all ' + $('enNow').children.length;
-    }
-    const lane = e.target.closest('[data-lane]');
-    if (lane) {
-      lane.parentElement.classList.add('is-all');
-      lane.remove();
-    }
   });
   BAG.on($('enIn'), 'click', (e) => {
     const cur = list.find((x) => x.slug === dlg.dataset.e);
@@ -760,58 +628,33 @@ export function wire(root: HTMLElement, BAG: Bag) {
     if (e.key === 'ArrowLeft') step(-1);
     if (e.key === 'ArrowRight') step(1);
   });
-  const q = $('enQ');
+  const q = $('nmQ');
   q.value = st.q;
   BAG.on(q, 'input', () => {
     st.q = q.value.trim();
     render();
   });
-  function clearAll() {
-    st.cls = st.res = st.deals = st.fam = st.q = '';
-    q.value = '';
+  BAG.on($('nmClear'), 'click', () => {
+    st.cls = st.el = st.deals = st.fam = st.q = q.value = '';
     render();
-  }
-  BAG.on($('enClear'), 'click', clearAll);
-  BAG.on($('enMoreKey'), 'click', (e) => {
-    const on = $('enMore').classList.toggle('is-open');
-    e.currentTarget.setAttribute('aria-expanded', on);
+    q.focus({ preventScroll: true });
   });
-  BAG.on($('enSort'), 'click', (e) => {
-    const b = e.target.closest('[data-v]');
-    if (!b) return;
-    st.sort = b.dataset.v;
-    render();
-  });
-  BAG.on($('enHuntTabs'), 'click', (e) => {
+  BAG.on($('nmHuntTabs'), 'click', (e) => {
     const b = e.target.closest('[data-v]');
     if (!b) return;
     hunt.tab = b.dataset.v;
     hunt.all = false;
     renderHunt();
   });
-  BAG.on($('enHuntMine'), 'click', () => {
+  BAG.on($('nmMine'), 'click', () => {
     hunt.mineOnly = !hunt.mineOnly;
     renderHunt();
   });
-  BAG.on($('enHunt'), 'click', (e) => {
+  BAG.on($('nmHunt'), 'click', (e) => {
     if (!e.target.closest('[data-hunt-all]')) return;
-    hunt.all = !hunt.all;
+    hunt.all = true;
     renderHunt();
-  });
-  BAG.on($('enBoardTabs'), 'click', (e) => {
-    const b = e.target.closest('[data-v]');
-    if (!b) return;
-    board = b.dataset.v;
-    renderBoard();
-  });
-  // Re-measure the steady boxes when the width changes (phone URL bars fire resize on scroll: ignore height).
-  let lastW = innerWidth;
-  addEventListener('resize', () => {
-    if (innerWidth === lastW || !list.length) return;
-    lastW = innerWidth;
-    render(true);
-    renderHunt();
-    renderBoard();
+    $('nmHunt').querySelectorAll('.nm-mat')[8].querySelector('button, a')?.focus({ preventScroll: true });
   });
 
   // ---- load ----
@@ -820,67 +663,25 @@ export function wire(root: HTMLElement, BAG: Bag) {
       db = d;
       list = (d.enemies || []).filter((e) => e.forms && e.forms.length);
       (feed.characters || []).forEach((c) => (faces[c.name] = c));
-      // Hunt list "Yours": only once picks exist.
-      const hasMine = [...mine].length > 0;
-      $('enHuntMine').hidden = !hasMine;
-      $('enHuntPick').hidden = hasMine;
+      // "Only mine" once picks exist; until then, where to pick them.
+      $('nmMine').hidden = !mine.size;
+      $('nmPick').hidden = !!mine.size;
 
-      const count = (c) => list.filter((e) => e.cls === c).length;
-      tray(
-        $('enCls'),
-        'cls',
-        Object.keys(CLS).map((c) => ({
-          v: c,
-          t: (c === 'boss' ? 'World bosses' : c === 'weekly' ? 'Weekly bosses' : CLS[c]) + ' ' + count(c),
-        })),
-      );
-      tray(
-        $('enRes'),
-        'res',
-        ELS.map((el) => ({ v: key(el), t: el === 'Physical' ? 'Phys' : el, mark: mark(el, 15) })),
-      );
-      const deals = ELS.filter((el) => list.some((e) => e.deals.includes(el)));
-      tray(
-        $('enDeals'),
-        'deals',
-        deals.map((el) => ({ v: key(el), t: el === 'Physical' ? 'Phys' : el, mark: mark(el, 15) })),
-      );
-      const fams = [...new Set(list.map((e) => e.family).filter(Boolean))].sort((a, b) => famRank(a) - famRank(b) || a.localeCompare(b));
-      tray(
-        $('enFam'),
-        'fam',
-        fams.map((f) => ({ v: key(f), t: f })),
-      );
+      const opts = (any, xs) => `<option value="">${any}</option>` + xs.map((x) => `<option value="${key(x)}">${esc(x)}</option>`).join('');
+      $('nmFam').innerHTML = opts('Any family', [...new Set(list.map((e) => e.family).filter(Boolean))].sort());
+      $('nmDeals').innerHTML = opts('Hits with any', ELS.filter((el) => list.some((e) => e.deals.includes(el)))).replace(/>(?!Hits)(?=[A-Z])/g, '>Hits with ');
 
       const imm = list.filter((e) => e.forms.some((f) => f.states.some((s) => s[1].includes('I')))).length;
-      $('enFacts').innerHTML = [
-        `<b>${list.length}</b> enemies`,
-        `<b>${count('elite')}</b> elites`,
-        `<b>${count('boss')}</b> world bosses`,
-        `<b>${count('weekly')}</b> weekly bosses`,
-        `<b>${imm}</b> with an immunity`,
-        d.newest ? `Newest: <b>${esc(d.newest)}</b>` : '',
-      ]
-        .filter(Boolean)
-        .map((x) => `<li>${x}</li>`)
-        .join('');
-
-      // Klee's line under the header (Oct 27 2026): the count + the immunities, in her voice.
       $('enKlee').textContent = `Klee found ${list.length} enemies! ${imm} of them are immune to an element, so check before you fight.`;
-      buildNow(feed);
+      findFighting(feed.endgame || {});
       render();
-      $('enBoardTabs').innerHTML = ELS.map(
-        (el) => `<button type="button" class="gi-tab" data-v="${el}">${mark(el, 15)}${el === 'Physical' ? 'Phys' : el}</button>`,
-      ).join('');
-      renderBoard();
       renderHunt();
       const e = url.get('e');
       if (e) open(e);
-      // Fonts change text widths: measure the steady boxes again once they're in.
-      if (document.fonts) document.fonts.ready.then(() => (renderHunt(), renderBoard()));
     })
     .catch(() => {
-      grid.innerHTML = '<p class="gi-box gi-empty">The enemy list didn’t load. Refresh to try again.</p>';
-      $('enKlee').textContent = "Klee couldn't find the enemies. Refresh to try again!";
+      $('nmList').innerHTML = '<p class="gi-none">Couldn\'t load the enemies. Refresh to try again.</p>';
+      $('hunt').hidden = true;
+      ($('enKlee').closest('.gi-klee') as HTMLElement).hidden = true;
     });
 }

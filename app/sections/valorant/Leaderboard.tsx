@@ -14,6 +14,7 @@
 
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
+import { Banner } from './Banner';
 import { u, vars } from './format';
 import { JettSays } from './Section';
 import * as line from './line';
@@ -32,7 +33,7 @@ const COLOR: Record<number, string> = { 27: '#ffe58a', 26: '#e2577f', 25: '#d34b
 const SIZE = 100;
 const DASH = '–';
 
-interface Player { rank: number; name?: string; tag?: string; card?: string; tier: number; rr: number; wins: number }
+export interface Player { rank: number; name?: string; tag?: string; card?: string; tier: number; rr: number; wins: number }
 interface Board { total?: number | string; thresholds?: Array<{ tier?: { id?: number }; start_index?: number; threshold?: number }>; players: Player[]; updated_at?: string }
 interface Tier { id: number; start: number; rr: number; first: number; count: number }
 
@@ -40,10 +41,11 @@ const num = (n: number) => (Number.isFinite(n) ? n.toLocaleString('en-US') : DAS
 const icon = (t: number) => (t >= 3 && t <= 27 ? u('/images/valorant/ranks/' + t + '.webp') : '');
 const tierName = (t: number) => TIERS[t] || 'Unranked';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const art = (card: string | undefined, kind: string) => (UUID.test(card || '') ? 'https://media.valorant-api.com/playercards/' + card + '/' + kind + '.png' : '');
+export const cardArt = (card: string | undefined, kind: string) => (UUID.test(card || '') ? 'https://media.valorant-api.com/playercards/' + card + '/' + kind + '.png' : '');
 export const playerHref = (p: { name?: string; tag?: string }) => {
   const id = encodeURIComponent(p.name!) + '-' + encodeURIComponent(p.tag!);
-  return location.hostname.endsWith('github.io') ? u('/valorant/player/?id=' + id) : u('/valorant/player/' + id);
+  // GitHub Pages and the dev server have no redirect for /player/<id>
+  return import.meta.env.DEV || location.hostname.endsWith('github.io') ? u('/valorant/player/?id=' + id) : u('/valorant/player/' + id);
 };
 // Riot shows hidden players as "Secret Agent"
 const Who = ({ p }: { p: { name?: string; tag?: string } }) => (p.name ? <>{p.name}<small>#{p.tag}</small></> : <>Secret Agent</>);
@@ -68,6 +70,9 @@ async function getJSON(url: string): Promise<Board> {
   return body;
 }
 
+/** A region's first page, for the Player Tracker before a search. */
+export const topOf = (region: string) => getJSON(`${API}&region=${region}&page=1`).then(b => b.players.filter(p => p.name).slice(0, 6));
+
 // thresholds[].start_index = the place a tier starts at (Radiant first; 0- or 1-based, same maths as the ranks page)
 function tiersOf(j: Board): Tier[] {
   const th = (Array.isArray(j.thresholds) ? j.thresholds : [])
@@ -82,7 +87,6 @@ function tiersOf(j: Board): Tier[] {
   }));
 }
 
-type Fact = { b: string; em: string; hidden: boolean };
 type ListView =
   | { kind: 'start' } // as built: empty and busy
   | { kind: 'ghost' }
@@ -90,7 +94,6 @@ type ListView =
   | { kind: 'msg'; text: string };
 interface View {
   region: string | null; // the tray, once drawn
-  facts: Record<'total' | 'rad' | 'top' | 'when', Fact>;
   podium: 'start' | 'ghost' | { j: Board | null };
   split: { hidden: boolean; tiers: Tier[]; total: number };
   tiers: 'empty' | { j: Board | null };
@@ -103,10 +106,8 @@ interface View {
   finding: boolean;
   scroll: { place: number; smooth: boolean; title: boolean; n: number } | null;
 }
-const noFact: Fact = { b: '', em: '', hidden: true };
 const START: View = {
   region: null,
-  facts: { total: noFact, rad: noFact, top: noFact, when: noFact },
   podium: 'start',
   split: { hidden: false, tiers: [], total: 0 },
   tiers: 'empty',
@@ -173,26 +174,11 @@ export function Leaderboard() {
       return;
     }
     const best = (s.top && s.top.players[0] && s.top.players[0].rr) || rows[0].rr || 1;
+    const when = new Date(j.updated_at || NaN);
     draw({
       list: { kind: 'rows', j, best, mark: s.mark, page: s.page },
-      note: `Places ${num(rows[0].rank)} to ${num(rows[rows.length - 1].rank)} of ${num(s.total)} on the ${regionName()} board. Only Immortal 1 and up are ranked here; players who haven't played for a while drop off until they play again.`,
+      note: `Places ${num(rows[0].rank)} to ${num(rows[rows.length - 1].rank)} of ${num(s.total)} on the ${regionName()} board. Only Immortal 1 and up are ranked here; players who haven't played for a while drop off until they play again.${isNaN(+when) ? '' : ` Updated ${when.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}.`}`,
     });
-  }
-  function drawFacts(j: Board | null) {
-    const tiers = j ? tiersOf(j) : [];
-    const rad = tiers.find(t => t.id === 27);
-    const first = j && j.players && j.players[0];
-    const when = j && new Date(j.updated_at!);
-    const ok = when && !isNaN(+when);
-    const set = (o: Fact, b: string, em: string): Fact => (b ? { b, em: em || '', hidden: false } : { ...o, hidden: true });
-    draw(o => ({
-      facts: {
-        total: set(o.facts.total, j && Number.isFinite(Number(j.total)) ? num(Number(j.total)) : '', 'Players in ' + S.current.region.toUpperCase()),
-        rad: set(o.facts.rad, rad && Number.isFinite(rad.rr) ? num(rad.rr) + ' RR' : '', rad ? num(rad.count) + ' Radiants' : ''),
-        top: set(o.facts.top, first && first.rank === 1 ? num(first.rr) + ' RR' : '', first ? first.name || 'Secret Agent' : ''),
-        when: set(o.facts.when, ok ? when!.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '', ok ? when!.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''),
-      },
-    }));
   }
   function drawTiers(j: Board | null) {
     const tiers = j ? tiersOf(j) : [];
@@ -231,7 +217,6 @@ export function Leaderboard() {
     s.top = null;
     s.total = 0;
     const region = s.region;
-    drawFacts(null);
     const list1 = getPage(region, 1);
     if (s.page !== 1) showPage(s.page, false);
     try {
@@ -239,7 +224,6 @@ export function Leaderboard() {
       if (region !== s.region) return;
       s.top = j;
       s.total = Number(j.total) || 0;
-      drawFacts(j);
       draw({ podium: { j } });
       drawTiers(j);
       if (s.page === 1) {
@@ -329,38 +313,9 @@ export function Leaderboard() {
     goPlace(n);
   }
 
-  const f = v.facts;
-  const FactBox = ({ k, label }: { k: keyof View['facts']; label: string }) => (
-    <span className="cb-fact" data-f={k} hidden={f[k].hidden}>
-      <small>{label}</small>
-      <b>{f[k].b}</b>
-      <em>{f[k].em}</em>
-    </span>
-  );
   return (
     <>
-      <header className="cb" aria-labelledby="cbTitle">
-        <span className="cb-art" aria-hidden="true" />
-        {' '}
-        <span className="cb-ico" aria-hidden="true">
-          <img src={u('/icons/valorant-nav/leaderboards.webp')} alt="" width="128" height="128" decoding="async" />
-        </span>
-        {' '}
-        <div className="cb-copy">
-          <p className="cb-kicker">Valorant</p>
-          <h1 className="cb-title" id="cbTitle">Leaderboard</h1>
-          <p className="cb-text">Every ranked player from Immortal 1 to Radiant in six regions, live from Riot's leaderboard. Find anyone and open their profile.</p>
-          <div className="cb-strip" id="lbdFacts">
-            <FactBox k="total" label="On the board" />
-            {' '}
-            <FactBox k="rad" label="Radiant" />
-            {' '}
-            <FactBox k="top" label="#1 has" />
-            {' '}
-            <FactBox k="when" label="Updated" />
-          </div>
-        </div>
-      </header>
+      <Banner agent="reyna" color="#662d62" title="Leaderboard">Every ranked player from Immortal 1 to Radiant, live in six regions.</Banner>
       <section className="ct-sec" aria-labelledby="lbdTopTitle">
         <header className="ct-head">
           <h2 className="ct-title" id="lbdTopTitle">Top 3</h2>
@@ -452,7 +407,7 @@ function Podium({ j }: { j: Board | null }) {
   const top = j ? j.players.filter(p => p.rank <= 3).sort((a, b) => a.rank - b.rank) : [];
   if (!top.length) return <p className="lbd-empty">{j ? 'Nobody is on this board yet.' : "The leaderboard isn't answering right now."}</p>;
   return [top[1], top[0], top[2]].filter(Boolean).map(p => {
-    const pic = art(p.card, 'largeart');
+    const pic = cardArt(p.card, 'largeart');
     const inner = (
       <>
         <span className="lbd-pod-art">{pic && <Art src={pic} />}</span>
@@ -515,7 +470,7 @@ function Rows({ j, best, mark }: { j: Board; best: number; mark: number }) {
       );
       last = p.tier;
     }
-    const pic = art(p.card, 'smallart');
+    const pic = cardArt(p.card, 'smallart');
     return (
       <Fragment key={p.rank}>
         {head}

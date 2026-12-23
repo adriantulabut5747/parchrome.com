@@ -155,7 +155,7 @@ export function Beacon() {
   const out = lines.join('\n');
 
   return (
-    <ToolPage title="Beacon" sub="Colour.">
+    <ToolPage title="Beacon Colour">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Beacon colour calculator">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

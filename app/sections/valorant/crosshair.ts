@@ -34,7 +34,7 @@ const ORDER = ['c', 'u', 'h', 't', 'o', 'd', 'z', 'a', 'b', 'f', 's', 'm'].conca
   LINE.map(k => '0' + k),
   LINE.map(k => '1' + k),
 );
-export const rank = (k: string) => (ORDER.includes(k) ? ORDER.indexOf(k) : 999);
+const rank = (k: string) => (ORDER.includes(k) ? ORDER.indexOf(k) : 999);
 
 export function parse(code: string): Cross {
   const tok = String(code || '').trim().split(';').map(s => s.trim());
@@ -72,7 +72,7 @@ export function ok(code: string) {
 export const clone = (x: Cross): Cross => ({ G: x.G.slice(), P: { ...x.P }, A: x.A.slice(), S: x.S.slice() });
 
 // a P key the code must carry: not a default (u and a used vertical length always go)
-export function carries(P: Record<string, string>, k: string) {
+function carries(P: Record<string, string>, k: string) {
   if (k === 'u') return true;
   if (/^[01]v$/.test(k) && P[k[0] + 'g'] === '1') return true;
   return !(k in DEF) || parseFloat(P[k]) !== parseFloat(DEF[k]);
@@ -179,26 +179,19 @@ export function reach(x: Cross) {
 
 export interface Bg { id: string; name: string; group: 'tex' | 'map'; tex?: boolean; flat?: string; src?: string; tile?: string; card?: string }
 
-// background: a flat colour, a texture tile repeated at `ts` device px per texture px, or a map
-// shot (cover, at least `ih` device px tall, centred)
-export function drawBg(ctx: CanvasRenderingContext2D, bg: Pick<Bg, 'flat' | 'src' | 'tex'>, W: number, H: number, ih: number, ts: number) {
+// background: a flat colour, or a picture centred and covering the canvas: a wall (`tex`) at no less
+// than `ts` device px per picture px, a map shot at least `ih` device px tall. `look` = which way the
+// view points, -1 to 1 across the part that doesn't fit
+export function drawBg(ctx: CanvasRenderingContext2D, bg: Pick<Bg, 'flat' | 'src' | 'tex'>, W: number, H: number, ih: number, ts: number, look = [0, 0]) {
   ctx.fillStyle = bg.flat || '#0b0c0e';
   ctx.fillRect(0, 0, W, H);
   const im = bg.flat || !bg.src ? null : picture(bg.src);
   if (!im || !im.naturalWidth) return;
-  if (bg.tex) {
-    const pat = ctx.createPattern(im, 'repeat')!;
-    // this texture spot sits under the crosshair: inside a block / plank on every tile, never on a seam
-    pat.setTransform(new DOMMatrix().translateSelf(W / 2 - 154 * ts, H / 2 - 215 * ts).scaleSelf(ts));
-    ctx.fillStyle = pat;
-    ctx.fillRect(0, 0, W, H);
-    return;
-  }
-  const s = Math.max(W / im.naturalWidth, H / im.naturalHeight, ih / im.naturalHeight);
+  const s = Math.max(W / im.naturalWidth, H / im.naturalHeight, bg.tex ? ts : ih / im.naturalHeight);
   const w = im.naturalWidth * s;
   const h = im.naturalHeight * s;
   ctx.imageSmoothingQuality = 'high';
-  ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  ctx.drawImage(im, ((W - w) / 2) * (1 + look[0]), ((H - h) / 2) * (1 + look[1]), w, h);
 }
 
 // Pictures load once per visit; when one arrives the page on screen draws again.
@@ -219,19 +212,8 @@ function picture(src: string) {
 
 export const dpr = () => Math.min(window.devicePixelRatio || 1, 3);
 
-/** The banner well: the crosshair as big as fits. */
-export function drawIcon(c: HTMLCanvasElement, x: Cross) {
-  const k = dpr();
-  if (c.width !== 104 * k) {
-    c.width = c.height = 104 * k;
-  }
-  const g = c.getContext('2d')!;
-  g.clearRect(0, 0, c.width, c.height);
-  drawCross(g, x, c.width / 2, c.height / 2, Math.min(3 * k, (c.width * 0.42) / reach(x)), { move: 0, fire: 0 });
-}
-
-// one canvas per card: the card's code on the picked background
-export function drawCard(c: HTMLCanvasElement, bg: Bg) {
+// one canvas per card: the card's code on the picked background, `px` screen pixels per game pixel
+function drawCard(c: HTMLCanvasElement, bg: Bg, px: number) {
   const k = dpr();
   const r = c.getBoundingClientRect();
   if (!r.width) return;
@@ -240,9 +222,9 @@ export function drawCard(c: HTMLCanvasElement, bg: Bg) {
   const g = c.getContext('2d')!;
   drawBg(g, bg.group === 'map' ? { src: bg.card } : bg, c.width, c.height, c.height * 1.6, c.height / 288);
   const cx = parse(c.dataset.code!);
-  drawCross(g, cx, Math.floor(c.width / 2), Math.floor(c.height / 2), Math.min(Math.max(1, Math.round(1.6 * k)), (c.height * 0.42) / reach(cx)), { move: 0, fire: 0 });
+  drawCross(g, cx, Math.floor(c.width / 2), Math.floor(c.height / 2), Math.min(Math.max(1, Math.round(px * k)), (c.height * 0.42) / reach(cx)), { move: 0, fire: 0 });
 }
-export const drawCards = (root: ParentNode | null, bg: Bg) => root?.querySelectorAll<HTMLCanvasElement>('canvas[data-code]').forEach(c => drawCard(c, bg));
+export const drawCards = (root: ParentNode | null, bg: Bg, px: number) => root?.querySelectorAll<HTMLCanvasElement>('canvas[data-code]').forEach(c => drawCard(c, bg, px));
 
 /* ================= DATA ================= */
 const MAPS = [
@@ -252,19 +234,21 @@ const MAPS = [
   ['district', 'District'], ['kasbah', 'Kasbah'], ['piazza', 'Piazza'], ['gauntlet', 'Gauntlet'], ['skirmish', 'Skirmish'],
   ['basic-training', 'Basic Training'], ['the-range', 'The Range'],
 ];
-// our own seamless surfaces, baked by scripts/valorant-crosshair-backgrounds.py in parcore.com (same ids there)
+// walls (and a sky) cropped from in-game screenshots on Sunset and Bind, colours untouched; the first is the default
 const TEXTURES = [
-  ['sandstone', 'Sandstone'], ['stone-floor', 'Stone floor'], ['brick', 'Brick'], ['crate', 'Crate'], ['metal', 'Container'],
-  ['concrete', 'Concrete'], ['tile-floor', 'Tiles'], ['snow', 'Snow'], ['foliage', 'Foliage'], ['sky', 'Sky'],
+  ['ruin', 'Worn brick'], ['tile', 'Tiles'], ['blue', 'Blue wall'], ['sky', 'Pink sky'], ['panel', 'Metal'], ['streaks', 'Dye streaks'], ['stucco', 'Stucco'],
+  ['brick', 'Brick'], ['plaster', 'Plaster'], ['greybrick', 'Grey brick'], ['dye', 'Dyed clay'], ['painted', 'Blue brick'], ['peeling', 'Old paint'],
+  ['stone', 'Stone'], ['slab', 'Concrete'], ['shutter', 'Shutter'],
 ];
+const WALLS = import.meta.glob<string>('./walls/*.webp', { eager: true, query: '?url', import: 'default' });
 const T = '/images/valorant/crosshairs/';
 export const BGS: Bg[] = TEXTURES.map(([id, name]): Bg => ({
   id,
   name,
   group: 'tex',
   tex: true,
-  src: u(T + 'tex-' + id + '.webp'),
-  tile: u(T + 'tex-' + id + '-tile.webp'),
+  src: WALLS[`./walls/${id}.webp`],
+  tile: WALLS[`./walls/${id}.webp`],
 }))
   .concat([
     { id: 'flat-dark', name: 'Dark', group: 'tex', flat: '#0b0c0e' },
@@ -299,7 +283,7 @@ export const store = {
     }
   },
 };
-export const savedBg = () => BGS.find(b => b.id === store.get('vl-xh-bg', 'sandstone')) || BGS[0];
+export const savedBg = () => BGS.find(b => b.id === store.get('vl-xh-bg', '')) || BGS[0];
 
 /** A Copy button says "Copied" for a moment; a failed copy says so in the message line. */
 export function copyText(text: string, flash: () => void, fail: () => void) {

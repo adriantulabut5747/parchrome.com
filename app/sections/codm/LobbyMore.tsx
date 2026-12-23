@@ -12,7 +12,7 @@ import type { CSSProperties } from 'react';
 import type { Feed } from './LobbyHero';
 import { Key, LOCK, Sec, useTouchLock } from './LobbyParts';
 import type { SeasonFile } from './Season';
-import { officialUrl, type SeasonEvent } from './season';
+import { officialUrl, type SeasonEvent } from './seasonData';
 import { DAY, pad, u } from './util';
 
 const utc = (d: string) => new Date(d + 'T00:00:00Z');

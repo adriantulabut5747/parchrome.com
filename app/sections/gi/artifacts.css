@@ -1,0 +1,49 @@
+/* /genshin-impact/artifacts (Dec 23 2026): the board, a row per set with both bonuses and who wears it. The finder is in
+   shared.css; the details panel (af-*) keeps the old file's styles, with its small capitals calmed here. */
+.al-head, .al-row { display: grid; grid-template-columns: 56px minmax(0, 170px) minmax(0, 1fr) minmax(0, 1.5fr) 142px 18px; align-items: center; gap: 0 16px; width: 100%; padding: 0 16px; font-family: 'Sora', sans-serif; text-align: left; }
+.al-head { height: 42px; background: var(--lb-well); font-size: 12.5px; font-weight: 600; color: #a8adb5; }
+.al-head > :first-child { grid-column: 1 / 3; margin: 0; font-weight: 600; }
+.al li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.al-row { min-height: 84px; padding-block: 12px; border: 0; background: none; color: #c9ccd2; cursor: pointer; transition: background-color 0.15s; }
+.al-row:hover { background: #1a1b20; }
+.al-row:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.al-row > .gi-tile { width: 56px; height: 56px; }
+.al-name { min-width: 0; }
+.al-name b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; color: #fff; }
+.al-name small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #a8adb5; }
+.al-name .gi-flag { margin-bottom: 5px; }
+.al-two { font-size: 13px; line-height: 1.45; color: var(--lb-ivory); }
+.al-four { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; font-size: 12.5px; line-height: 1.5; color: #b4b9c1; }
+.al-two b, .al-four b { font-weight: inherit; }
+.al-k { display: none; }
+.al-who { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: #a8adb5; }
+.al-who .gi-tile { width: 36px; height: 36px; }
+.al-no { font-weight: 500; color: #8d929a; }
+.al-row > svg { width: 18px; height: 18px; fill: none; stroke: #8d929a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.al-more { width: 100%; min-height: 50px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.06); background: none; font: 600 14px/1 'Sora', sans-serif; color: #eceef1; cursor: pointer; }
+.al-more:hover { background: #1a1b20; }
+.al-more:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+@container gisheet (max-width: 760px) {
+  .al-head { display: flex; padding: 0 12px; }
+  .al-head > :nth-child(n + 2) { display: none; }
+  .al-head .gi-clear { margin-block: 0; }
+  .al-row { grid-template: 'pic name go' auto 'pic two go' auto 'pic who go' auto / 56px minmax(0, 1fr) 16px; align-items: start; gap: 5px 12px; padding: 14px 12px; }
+  .al-row > .gi-tile { grid-area: pic; }
+  .al-name { grid-area: name; }
+  .al-two { grid-area: two; }
+  .al-k { display: inline; color: #a8adb5; }
+  .al-four { display: none; }
+  .al-who { grid-area: who; margin-top: 4px; }
+  .al-who:has(.al-no) { display: none; }
+  .al-who .gi-tile { width: 32px; height: 32px; }
+  .al-row > svg { grid-area: go; align-self: center; width: 16px; }
+}
+
+/* The details panel. */
+.af-dlg .gi-label, .af-dlg .af-dom-k { font: 600 12.5px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #a8adb5; }
+.af-dlg .af-h { font: 600 14px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #fff; }
+.af-dlg .af-bonus-n small { font: 600 12px/1.2 'Sora', sans-serif; letter-spacing: 0; text-transform: none; }
+.af-dlg .af-tag { font: 600 12px/1.2 'Sora', sans-serif; letter-spacing: 0; text-transform: none; }
+.af-dlg .af-d-ttl > span, .af-dlg .gi-rarity, .af-dlg .af-dom-f li { font-size: 12px; }
+@media (max-width: 970px) { .af-dlg .af-d-keys { gap: 4px; } .af-dlg .af-d-keys .gi-key { width: 44px; min-width: 44px; padding-inline: 0; } }

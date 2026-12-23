@@ -239,7 +239,7 @@ export function Armor() {
   const loreLines = s.lore.split('\n').filter(l => l.trim());
 
   return (
-    <ToolPage title="Armor" sub="Colour.">
+    <ToolPage title="Armor Colour">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Armor colour generator">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

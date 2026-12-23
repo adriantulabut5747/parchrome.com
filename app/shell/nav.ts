@@ -174,7 +174,7 @@ function buildGroups(game: NavSection, current: string, search: string): Section
     return true;
   };
   const here = (p: NavPage) =>
-    !p.soon && !!p.link && (isView(p) ? viewMatches(p.link)
+    !p.soon && !p.noActive && !!p.link && (isView(p) ? viewMatches(p.link)
       : normalizePage(p.link) === current || (!!p.activePrefix && current.startsWith(normalizePage(p.activePrefix) + '/')));
 
   const menuGroups = groups.filter(g => g.pages.length);

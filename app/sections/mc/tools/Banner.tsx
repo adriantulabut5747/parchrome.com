@@ -244,7 +244,7 @@ export function Banner() {
   }, () => {});
 
   return (
-    <ToolPage title="Banner" sub="Editor.">
+    <ToolPage title="Banner Editor">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Banner maker">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

@@ -1,13 +1,13 @@
-// /genshin-impact/banners (ported from genshin-banners.js): one card per live wish, all on the page: the 5-star's
-// wish art on its element, who they are, how many banners they've had and how long since the last one, the
-// featured 4-stars, the countdown on the picked server, Build guide + Wish simulator. The rates under them are
-// static. #<wish> in the address (#skirk, #weapons) scrolls to that card; the Lobby's wish cards link that way.
+// /genshin-impact/banners: the countdown they share, a card per character wish (their art, how many banners they've
+// had, how long since the last one), then one sheet with the featured 4-stars, listed once, and the weapon wish. The
+// rates under them are static. #<wish> in the address (#skirk, #weapons) scrolls to it; the Lobby links that way.
 // Data: the feed "banners" + /genshin-history.json. Counting = the Rerun tracker's rules: a 5-star's banners
 // include Chronicled Wishes, a 4-star's are Event Wishes only.
-import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { EL, NEUTRAL, charHas, charHref, elIcon, feed as getFeed, fresh, now, pad, parts, srvDate, srvEnd, useNow, type Feed } from './core';
-import { BetweenWishes, More, Tile, useSrv, useWishPool } from './parts';
+import { Head, BetweenWishes, Cd, More, Tile, useSrv, useWishPool } from './parts';
 import { GiMain } from './skeleton';
+import './banners.css';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type B = any;
@@ -33,17 +33,6 @@ function phase(hist: H[] | null, b: B) {
   const starts = [...new Set(hist.filter(h => h.kind === 'event' && h.version === b.version).map(h => h.start))].sort((x, y) => x - y);
   return starts.indexOf(+b.start) + 1;
 }
-const RunLine = ({ r }: { r: ReturnType<typeof back> }) => (!r ? null : r.n === 1 ? <><b className="gbw-new">New</b><span>Their first banner ever</span></> : <><b>{nth(r.n)} banner</b><span>Back after {plural(r.gap, 'day')}</span></>);
-
-function Head({ b, hist, name, children }: { b: B; hist: H[] | null; name: string; children: ReactNode }) {
-  const p = phase(hist, b);
-  return (
-    <>
-      <p className="gbw-tag"><span className="gi-label">{kind(b)}{b.version ? ' · ' + b.version : ''}</span>{p ? <span className="gbw-phase">Phase {p}</span> : null}</p>
-      <h3 className="gbw-name">{name}</h3>{children}
-    </>
-  );
-}
 /** d / h / m / s to the wish's end on the picked server. */
 function Clock({ end }: { end: number }) {
   const t = useNow();
@@ -55,57 +44,83 @@ function Clock({ end }: { end: number }) {
     </div>
   );
 }
-const Foot = ({ b, keys }: { b: B; keys?: ReactNode }) => (
-  <div className="gbw-foot">
-    <div className="gbw-ends"><span className="gi-label">Ends in</span><Clock end={b.end} /><small>{srvDate(b.end)} server time</small></div>
-    <div className="gbw-keys">{keys}<a className="gi-key" href="/genshin-impact/wish-simulator">Wish simulator{ARROW}</a></div>
-  </div>
-);
-function Fours({ list, label, sub, link }: { list: B[]; label: string; sub: (x: B) => ReactNode; link?: boolean }) {
-  if (!list.length) return null;
+function CharCard({ b, five, hist, ends }: { b: B; five: B; hist: H[] | null; ends: boolean }) {
+  const r = back(hist, five.name, b, true);
+  const tag = kind(b) === 'Event Wish' ? null : <b>{kind(b)}</b>;
   return (
-    <div className="gbw-four"><p className="gi-label">{label}</p><ul>{list.map((x, i) => (
-      <li key={i}><Tile icon={x.icon} rarity={4} name="" /><span><b>{link ? <a href={charHref(x.name)}>{x.name}</a> : x.name}</b><small>{sub(x)}</small></span></li>
-    ))}</ul></div>
-  );
-}
-const join = (xs: ReactNode[]) => xs.flatMap((x, i) => (i ? [<i key={'d' + i} aria-hidden="true">·</i>, x] : [x]));
-
-function CharCard({ b, five, hist }: { b: B; five: B; hist: H[] | null }) {
-  const four = b.characters.filter((c: B) => c.rarity === 4);
-  const el = five.element ? <><img src={elIcon(five.element.toLowerCase())} alt="" />{five.element}</> : '';
-  const meta = join([el, five.weapon || '', five.affiliation || ''].filter(Boolean).map((x, i) => <Fragment key={i}>{x}</Fragment>));
-  const sub4 = (c: B) => {
-    const r = back(hist, c.name, b, false);
-    return <>{c.element ? <img src={elIcon(c.element.toLowerCase())} alt={c.element} /> : null}{!r ? c.element || '' : r.n === 1 ? 'First banner' : 'Back after ' + plural(r.gap, 'day')}</>;
-  };
-  return (
-    <article className="gi-box gbw" id={slug(five.name)} style={{ '--gi-el': EL[five.element] || NEUTRAL } as CSSProperties} aria-label={five.name + ' ' + kind(b)}>
-      <div className="gbw-art" aria-hidden="true">{five.splash ? <img src={five.splash} alt="" /> : null}</div>
-      <div className="gbw-info">
-        <Head b={b} hist={hist} name={five.name}><p className="gbw-title">{five.title || ''} <span className="gi-rarity" aria-label="5 stars">★★★★★</span></p><p className="gbw-meta">{meta}</p></Head>
-        {hist ? <p className="gbw-run"><RunLine r={back(hist, five.name, b, true)} /></p> : null}
-        <Fours list={four} label="Featured 4★" sub={sub4} link />
-        <Foot b={b} keys={<a className="gi-key" href={'/genshin-impact/characters/' + slug(five.name)} data-guide="" hidden={!charHas(five.name)}>Build guide{ARROW}</a>} />
+    <article className="bn-card" id={slug(five.name)} style={{ '--gi-el': EL[five.element] || NEUTRAL } as CSSProperties} aria-label={five.name + ' ' + kind(b)}>
+      <div className="bn-art" aria-hidden="true">{five.splash ? <img src={five.splash} alt="" /> : null}</div>
+      <div className="bn-info">
+        {r || tag ? <p className="bn-run">{tag}{!r ? null : r.n === 1 ? <><b className="is-new">New</b>First banner ever</> : <><b>{nth(r.n)} banner</b>Back after {plural(r.gap, 'day')}</>}</p> : null}
+        <h3>{five.name}</h3>
+        {five.title ? <p className="bn-title">{five.title}</p> : null}
+        <p className="bn-meta">
+          {five.element ? <span><img src={elIcon(five.element.toLowerCase())} alt="" width="18" height="18" />{five.element}</span> : null}
+          {five.weapon ? <span>{five.weapon}</span> : null}
+          {five.affiliation ? <span>{five.affiliation}</span> : null}
+        </p>
+        {ends ? <p className="bn-end">Ends in <Cd as="b" end={b.end} srv /></p> : null}
+        {charHas(five.name) ? <a className="gi-key" href={charHref(five.name)}>Build guide{ARROW}</a> : null}
       </div>
     </article>
   );
 }
-function WepCard({ b, hist }: { b: B; hist: H[] | null }) {
-  const top = b.weapons.filter((w: B) => w.rarity === 5);
-  const four = b.weapons.filter((w: B) => w.rarity === 4);
-  const sub = (w: B) => (w.sub === 'Elemental Mastery' ? String(w.max[2]) : w.max[2].toFixed(1) + '%');
-  const stats = (w: B) => [w.type || '', w.max ? `${w.max[1]} Base ATK` : '', w.max && w.sub ? `${w.sub} ${sub(w)}` : ''].filter(Boolean).join(' · ');
+/** The rest of the wishes on one sheet: the featured 4-stars (once, when every wish has the same ones) and the weapons. */
+function Rest({ live, hist, ends }: { live: B[]; hist: H[] | null; ends: boolean }) {
+  const chars = live.filter(fiveOf);
+  const wep = live.find(b => !fiveOf(b));
+  const names = (b: B) => b.characters.filter((c: B) => c.rarity === 4).map((c: B) => c.name).join();
+  const same = chars.every(b => names(b) === names(chars[0]));
+  const lists = (same ? chars.slice(0, 1) : chars).filter(names);
+  const stat = (w: B) => (w.max ? `${w.max[1]} base ATK` + (w.sub ? `, +${w.sub === 'Elemental Mastery' ? w.max[2] : w.max[2].toFixed(1) + '%'} ${w.sub}` : '') : '');
   return (
-    <article className="gi-box gbw gbw--wep" id="weapons" style={{ '--gi-el': 'var(--gi-r5)' } as CSSProperties} aria-label="Weapon Wish">
-      <div className="gbw-art" aria-hidden="true">{top.map((w: B, i: number) => (w.art ? <img key={i} src={w.art} alt="" decoding="async" /> : null))}</div>
-      <div className="gbw-info">
-        <Head b={b} hist={hist} name="Epitome Invocation"><p className="gbw-title">Two featured 5★ weapons. Chart a course to one.</p></Head>
-        <ul className="gbw-weps">{top.map((w: B, i: number) => <li key={i}><Tile icon={w.icon} rarity={5} name="" /><span><b>{w.name}</b><small>{stats(w)}</small></span></li>)}</ul>
-        <Fours list={four} label="Featured 4★ weapons" sub={w => w.type || ''} />
-        <Foot b={b} />
+    <div className="gi-sheet bn-rest">
+      {lists.map((b, i) => (
+        <div key={i} className="bn-row">
+          <h4>{same ? '4★ characters' : '4★ with ' + fiveOf(b).name}<small>{same && chars.length > 1 ? (chars.length === 2 ? 'The same on both wishes' : 'The same on every wish') : 'More likely to drop'}</small></h4>
+          <ul>{b.characters.filter((c: B) => c.rarity === 4).map((c: B) => {
+            const r = back(hist, c.name, b, false);
+            return (
+              <li key={c.name}><Tile icon={c.icon} rarity={4} name="" />
+                <span><b>{charHas(c.name) ? <a href={charHref(c.name)}>{c.name}</a> : c.name}</b>
+                  <small>{c.element ? <img src={elIcon(c.element.toLowerCase())} alt={c.element} width="15" height="15" /> : null}{!r ? c.element || '' : r.n === 1 ? 'First banner' : `Back after ${plural(r.gap, 'day')}`}</small></span></li>
+            );
+          })}</ul>
+        </div>
+      ))}
+      {wep ? <>
+        <div className="bn-row bn-row--five" id="weapons">
+          <h4>Weapon wish<small>{ends ? <>Ends in <Cd end={wep.end} srv /></> : 'Pick which one you want'}</small></h4>
+          <ul>{wep.weapons.filter((w: B) => w.rarity === 5).map((w: B) => (
+            <li key={w.name}><Tile icon={w.icon} rarity={5} name="" /><span><b><a href={'/genshin-impact/weapons?w=' + slug(w.name)}>{w.name}</a></b><small>{w.type}{stat(w) ? ', ' + stat(w) : ''}</small></span></li>
+          ))}</ul>
+        </div>
+        <div className="bn-row bn-row--w4">
+          <h4>4★ weapons<small>More likely to drop</small></h4>
+          <ul>{wep.weapons.filter((w: B) => w.rarity === 4).map((w: B) => (
+            <li key={w.name}><Tile icon={w.icon} rarity={4} name="" /><span><b><a href={'/genshin-impact/weapons?w=' + slug(w.name)}>{w.name}</a></b><small>{w.type}</small></span></li>
+          ))}</ul>
+        </div>
+      </> : null}
+    </div>
+  );
+}
+function Wishes({ live, hist }: { live: B[]; hist: H[] | null }) {
+  const chars = live.filter(fiveOf);
+  const first = live.reduce((a, b) => (b.end < a.end ? b : a));
+  const ends = live.some(b => b.end !== first.end); // they don't all leave together: each says when
+  const p = phase(hist, first);
+  return (
+    <>
+      <div className="gi-sheet bn-time">
+        <p className="bn-when"><b>{ends ? 'First one ends in' : live.length > 1 ? 'All end in' : 'Ends in'}</b><small>{srvDate(first.end)} server time</small></p>
+        <Clock end={first.end} />
+        <p className="bn-ver">{first.version ? <>Version {first.version}</> : null}{p ? <small>Phase {p}</small> : null}</p>
+        <a className="gi-key" href="/genshin-impact/wish-simulator">Try your luck in the simulator{ARROW}</a>
       </div>
-    </article>
+      {chars.length ? <div className="bn-cards">{chars.map((b, i) => <CharCard key={i} b={b} five={fiveOf(b)} hist={hist} ends={ends} />)}</div> : null}
+      <Rest live={live} hist={hist} ends={ends} />
+    </>
   );
 }
 
@@ -154,45 +169,17 @@ export function Banners() {
     klee = `Klee counted ${n}! ${live.length === 1 ? 'It leaves' : all ? 'They all leave' : 'The first one leaves'} ${when}.` +
       (fresh5.length ? ` ${fresh5.map((c: B) => c.name).join(' and ')} ${fresh5.length === 1 ? 'is' : 'are'} brand new!` : '');
   }
-  const v = live.find(b => b.version);
   return (
     <div className="coc-content">
       <GiMain className="gi gi--klee">
         <div className="gi-frame">
-          {/* HEADER (Oct 22 2026): /coc/'s .tb banner in Genshin type (genshin.css .gi-tb).
-               One fixed picture (the Fatui Harbingers), the Intertwined Fate icon, title, one
-               sentence, fact chips (#gbFacts, filled from the feed). */}
-          <header className="gi-tb">
-            <img className="gi-tb-art" src="/images/genshin/art/fatui-harbingers.webp" alt="" fetchPriority="high" />
-            {' '}
-            <div className="gi-tb-body">
-              <img className="gi-tb-icon" src="/images/genshin/nav/banners.webp" alt="" width="76" height="76" />
-              {' '}
-              <div className="gi-tb-copy">
-                <h1 className="gi-title">
-                  <span className="gi-vh">Genshin Impact </span>
-                  Current{' '}
-                  <em>banners</em>
-                </h1>
-                <p className="gi-tb-desc">Every wish live right now: who's featured, if they're new or back, the real rates, and when it ends on your server.</p>
-                <ul className="gi-tb-facts" id="gbFacts">
-                  {live.length ? <>{v ? <li><b>{v.version}</b>version</li> : null}<li><b>{live.length}</b>wish{live.length === 1 ? '' : 'es'} live</li><li>ends <b>{srvDate(Math.min(...live.map(b => b.end)))}</b></li></>
-                    : got === null ? <><li data-gk="" inert><b>7.2</b>version</li><li data-gk="" inert><b>4</b>wishes live</li><li data-gk="" inert>ends <b>Dec 23, 17:59</b></li></> : null}
-                </ul>
-              </div>
-            </div>
-          </header>
-          {/* ON THE WISHES NOW (v3, Oct 27 2026, Adrian: "a fresh restart", only what a player wants): one
-               card per live wish, all on the page at once (no tabs): the 5-star's wish art on its element,
-               name + title + element / weapon / nation, how many banners they've had and how long since the
-               last one (genshin-history.json), the featured 4-stars, the countdown on the picked server, then
-               Build guide (only when that page exists) + Wish simulator. Built by genshin-banners.js cards(). */}
-          <section className="gi-sec gb-first" id="wishes" aria-labelledby="gbWishesT">
+          <Head title="Current banners" art="/images/genshin/art/fatui-harbingers.webp">Who's on the wishes right now, when they leave, and what a 5★ really costs.</Head>
+          <section className="gi-sec bn-first" id="wishes" aria-labelledby="gbWishesT">
             <header className="gi-sec-head">
               <div>
                 <h2 className="gi-title" id="gbWishesT">
-                  On the wishes{' '}
-                  <em>now.</em>
+                  Live{' '}
+                  <em>wishes.</em>
                 </h2>
               </div>
               <div className="gi-acts">
@@ -214,15 +201,14 @@ export function Banners() {
                 </span>
               </p>
             </div>
-            <div className="gb-list" id="gbList">
+            <div className="bn" id="gbList">
               {got === 'failed' ? <p className="gi-empty">Couldn't load the wishes right now. Try again in a bit.</p>
-                : live.length ? live.map((b, i) => (fiveOf(b) ? <CharCard key={i} b={b} five={fiveOf(b)} hist={ok!.hist} /> : <WepCard key={i} b={b} hist={ok!.hist} />))
+                : live.length ? <Wishes live={live} hist={ok!.hist} />
                   : ok && wp !== undefined ? <Between feed={ok.feed} wp={wp} /> : null}
             </div>
           </section>
-          {/* HOW WISHES WORK: the official rates (handoff section 10, confirmed Oct 22 2026), each wish's
-               path to the featured 5-star drawn as three diamonds, and the most it can cost. Static: these
-               only change if HoYoverse changes the rules. Klee's card first (her happy wish art). */}
+          {/* HOW WISHES WORK: the official rates, both wishes side by side. Static: these only change if
+               HoYoverse changes the rules. */}
           <section className="gi-sec" id="rules" aria-labelledby="gbRulesT">
             <header className="gi-sec-head">
               <div>
@@ -230,204 +216,28 @@ export function Banners() {
                   How wishes{' '}
                   <em>work.</em>
                 </h2>
-                <p className="mch-sec-sub">The official rates, and the most a featured 5★ can ever cost you.</p>
               </div>
             </header>
-            <div className="gb-rules">
-              <aside className="gb-guide">
-                <div className="gb-guide-art" aria-hidden="true" />
-                <div className="gb-guide-say">
-                  <p className="gi-say-who">
-                    Klee{' '}
-                    <small>Klee's math</small>
-                  </p>
-                  <p>Every wish costs 160 Primogems, so the featured 5★ costs 28,800 at most. Start saving early!</p>
-                </div>
-              </aside>
-              <article className="gi-box gb-rule">
-                <header className="gb-rule-head">
-                  <img src="/images/genshin/fate.webp" alt="" width="44" height="44" loading="lazy" />
-                  <div>
-                    <p className="gi-label">Character Event Wish</p>
-                    <h3>The 50/50</h3>
-                  </div>
-                </header>
-                <ul className="gb-nums">
-                  <li>
-                    <b>0.6%</b>
-                    <span>base 5★ rate</span>
-                  </li>
-                  <li>
-                    <b>90</b>
-                    <span>wishes to a sure 5★</span>
-                  </li>
-                  <li>
-                    <b>55%</b>
-                    <span>it's the featured one</span>
-                  </li>
-                  <li>
-                    <b>180</b>
-                    <span>wishes to a sure featured 5★</span>
-                  </li>
-                </ul>
-                <ol className="gb-path">
-                  <li>
-                    <span className="gb-pip" aria-hidden="true" />
-                    <b>Pull a 5★</b>
-                    <small>At most 90 wishes after your last one.</small>
-                  </li>
-                  <li>
-                    <span className="gb-pip is-point" aria-hidden="true" />
-                    <b>55%: it's the featured one</b>
-                    <small>The 50/50, with Capturing Radiance counted in.</small>
-                  </li>
-                  <li>
-                    <span className="gb-pip is-yours" aria-hidden="true" />
-                    <b>Miss it: the next 5★ is</b>
-                    <small>Both character wishes share this pity, and it carries over to the next ones.</small>
-                  </li>
-                </ol>
-                <p className="gb-cost">
-                  <img src="/images/genshin/primogem.webp" alt="" width="22" height="22" loading="lazy" />
-                  <span>
-                    <b>28,800</b>
-                    {' '}Primogems at most
-                  </span>
-                  <small>180 × 160</small>
-                </p>
-              </article>
-              <article className="gi-box gb-rule">
-                <header className="gb-rule-head">
-                  <img src="/images/genshin/fate.webp" alt="" width="44" height="44" loading="lazy" />
-                  <div>
-                    <p className="gi-label">Weapon Event Wish</p>
-                    <h3>Epitomized Path</h3>
-                  </div>
-                </header>
-                <ul className="gb-nums">
-                  <li>
-                    <b>0.7%</b>
-                    <span>base 5★ rate</span>
-                  </li>
-                  <li>
-                    <b>80</b>
-                    <span>wishes to a sure 5★</span>
-                  </li>
-                  <li>
-                    <b>75%</b>
-                    <span>it's a featured one</span>
-                  </li>
-                  <li>
-                    <b>160</b>
-                    <span>wishes to a sure pick</span>
-                  </li>
-                </ul>
-                <ol className="gb-path">
-                  <li>
-                    <span className="gb-pip" aria-hidden="true" />
-                    <b>Chart a course</b>
-                    <small>Pick one of the two featured 5★ weapons.</small>
-                  </li>
-                  <li>
-                    <span className="gb-pip is-point" aria-hidden="true" />
-                    <b>Miss it: 1 Fate Point</b>
-                    <small>Any other 5★ weapon fills it.</small>
-                  </li>
-                  <li>
-                    <span className="gb-pip is-yours" aria-hidden="true" />
-                    <b>The next 5★ is yours</b>
-                    <small>Fate Points reset when this wish ends. Your pity doesn't.</small>
-                  </li>
-                </ol>
-                <p className="gb-cost">
-                  <img src="/images/genshin/primogem.webp" alt="" width="22" height="22" loading="lazy" />
-                  <span>
-                    <b>25,600</b>
-                    {' '}Primogems at most
-                  </span>
-                  <small>160 × 160</small>
-                </p>
-              </article>
+            <div className="gi-klee">
+              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
+              <p>
+                <b>Klee</b>
+                <span>Every wish costs 160 Primogems, so the featured character costs 28,800 at most. Start saving early!</span>
+              </p>
             </div>
-          </section>
-          {/* ASK KLEE (Oct 27 2026): the Lobby's FAQ (genshin.css "KLEE PIECES", <details name="qa">: one
-               open at a time, no script) with banner questions, + the shared feedback box (11layout.js). */}
-          <section className="gi-sec gi-qa gi-qa--short" id="faq" aria-labelledby="gbQaT">
-            <div className="gi-qa-side">
-              <header className="gi-sec-head">
-                <div>
-                  <h2 className="gi-title" id="gbQaT">
-                    Ask{' '}
-                    <em>Klee.</em>
-                  </h2>
-                </div>
-              </header>
-              <div className="gi-klee">
-                <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-                <p>
-                  <b>Klee</b>
-                  <span>Klee asked around for all of these! Tell Klee what else you want to know.</span>
-                </p>
-              </div>
-              <div data-feedback="" />
-            </div>
-            <div className="gi-qa-list">
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/pity.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">Do the two character wishes share pity?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>Yes. Both character wishes count toward the same pity and the same guarantee, and both carry over to the next character wishes. The weapon wish has its own pity, which carries over too.</p>
-                </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/banners.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">What happens if I lose the 50/50?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>
-                    Your next 5★ on a character wish is the featured one, so 180 wishes is the most it can take. Since version 5.0,{' '}
-                    <b>Capturing Radiance</b>
-                    {' '}can also turn a lost 50/50 into the featured 5★, which lifts the odds to 55%.
-                  </p>
-                </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/weapons.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">How does Epitomized Path work?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>Chart a course to one of the two featured 5★ weapons. Any other 5★ weapon gives you 1 Fate Point, and with 1 point the next 5★ is your pick. Fate Points reset when the wish ends, so only chart a course you'll finish.</p>
-                </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/reruns.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">When is my favourite coming back?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>
-                    HoYoverse only says who's next when the next version is announced. Until then, the{' '}
-                    <a href="/genshin-impact/reruns">Rerun tracker</a>
-                    {' '}shows how long every character has waited since their last banner.
-                  </p>
-                </div>
-              </details>
+            <div className="gi-sheet">
+              <table className="bn-rules">
+                <thead><tr><th scope="col"><span className="gi-vh">Rule</span></th><th scope="col">Character wish</th><th scope="col">Weapon wish</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Chance of a 5★ on each wish</th><td><b>0.6%</b></td><td><b>0.7%</b></td></tr>
+                  <tr><th scope="row">A 5★ for sure by</th><td><b>90 wishes</b></td><td><b>80 wishes</b></td></tr>
+                  <tr><th scope="row">Chance that 5★ is a featured one</th><td><b>55%</b><small>The 50/50, with Capturing Radiance counted in</small></td><td><b>75%</b><small>One of the two featured weapons</small></td></tr>
+                  <tr><th scope="row">If it isn't</th><td>The next 5★ is the featured one.</td><td>You get 1 Fate Point, and the next 5★ is the weapon you picked.</td></tr>
+                  <tr><th scope="row">The one you want for sure by</th><td><b>180 wishes</b></td><td><b>160 wishes</b></td></tr>
+                  <tr className="is-sum"><th scope="row">The most it can cost</th><td><b><img src="/images/genshin/primogem.webp" alt="" width="20" height="20" loading="lazy" />28,800</b><small>Primogems</small></td><td><b><img src="/images/genshin/primogem.webp" alt="" width="20" height="20" loading="lazy" />25,600</b><small>Primogems</small></td></tr>
+                  <tr><th scope="row">Carries over to the next wish</th><td>Yes: your count, and a sure featured 5★.</td><td>Your count, yes. Fate Points reset when the wish ends.</td></tr>
+                </tbody>
+              </table>
             </div>
           </section>
           <More here="/genshin-impact/banners">

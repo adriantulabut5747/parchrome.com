@@ -167,7 +167,7 @@ export function Sign() {
   });
 
   return (
-    <ToolPage title="Sign" sub="Maker.">
+    <ToolPage title="Sign Maker">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Sign generator">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

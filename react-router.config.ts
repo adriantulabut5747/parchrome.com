@@ -1,6 +1,8 @@
 import type { Config } from '@react-router/dev/config';
-import added from './app/legacy/added.json' with { type: 'json' };
-import pages from './app/legacy/pages.json' with { type: 'json' };
+import fs from 'node:fs';
+
+// Read each time, not imported: a running dev server keeps an imported list, so adding a page broke every page until a restart.
+const list = (file: string): { path: string }[] => JSON.parse(fs.readFileSync(`app/legacy/${file}.json`, 'utf8'));
 
 // A static site: every page is built to its own HTML file at build time
 // (good for search engines and a fast first paint), then React takes over
@@ -12,7 +14,7 @@ export default {
   // GitHub Pages serves the repo under /parchrome.com/; set BASE_PATH for that build.
   basename: process.env.BASE_PATH || '/',
   prerender: {
-    paths: () => [...pages, ...added].map(p => p.path), // old pages + new React pages (app/legacy/allPages.ts)
+    paths: () => [...list('pages'), ...list('added')].map(p => p.path), // old pages + new React pages (app/legacy/allPages.ts)
     concurrency: 8,
   },
 } satisfies Config;

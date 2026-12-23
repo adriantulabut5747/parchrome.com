@@ -160,7 +160,7 @@ export function Motd() {
   };
 
   return (
-    <ToolPage title="Server" sub="MOTD.">
+    <ToolPage title="Server MOTD">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="MOTD generator">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

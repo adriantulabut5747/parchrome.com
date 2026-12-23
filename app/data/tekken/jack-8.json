@@ -1,0 +1,43 @@
+{
+  "glow": "#4f8f5a",
+  "art": [0.959, 0.5],
+  "line": "A walking tank. Slow and huge, but a few clean hits and the round is over.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+2", "on block", "His turn, even if they block the big gun"], ["83", "damage", "Best combo on this page"]],
+  "good": [
+    ["Stops you in your tracks", "Long, safe punches keep you at the end of his arm."],
+    ["Huge damage", "His combos and his big mids are among the heaviest in the game."],
+    ["The fastest Heat Smash", "It takes 10 frames, so it punishes almost anything."]
+  ],
+  "bad": [
+    ["No quick jab", "It is slower than everyone else’s, so he loses the close fights."],
+    ["A huge target", "He can hardly sidestep, and some combos only work on him."],
+    ["Weak lows", "The small ones do little. The big ones are slow and get him launched."]
+  ],
+  "learn": [
+    ["1,1", "The punish", "For moves that are -12 or worse. The second hit drives them down."],
+    ["df+1", "The poke", "A long mid that is safe and stops people from walking in."],
+    ["df+2", "The launcher", "For moves that are -15 or worse."],
+    ["ws1", "After you block a low", "Do it as you stand up. It launches at -15."],
+    ["b+2", "The big gun", "Long, heavy, starts Heat, and you are ahead when they block it."],
+    ["db+2", "The low", "Hits hard and leaves you ahead. Blocked, it is a free launch for them."]
+  ],
+  "punish": {
+    "stand": [[10, "f+2"], [11, "2,1"], [11, "2,3"], [12, "1,1"], [13, "df+3+4"], [14, "f+1,1"], [14, "b+1+2"], [15, "df+2", 70]],
+    "crouch": [[11, "hFC.2"], [11, "ws4"], [12, "FC.df+4,2"], [12, "d+2+4"], [14, "ws2,1"], [14, "ws2,4"], [15, "ws1", 83]]
+  },
+  "combos": [
+    {"name": "Programmed Uppercut", "from": ["df+2"], "list": [["Easy", 64, "f+4 b+3,2 b+3,2~D GMH.f+1 T! 3,2"], ["Main", 70, "b+3,2 2,1,UF+1+2 GMC.1 dash 3~D GMH.f+1 T! 3,2"]]},
+    {"name": "Killing Uppercut", "from": ["ws1"], "list": [["Easy", 65, "f+4 b+3,2 b+3,2~D GMH.f+1 T! 3,2"], ["Main", 83, "u+1+2 b+3,2 2,1,UF+1+2 GMC.1 dash 3~D GMH.f+1 T! 3,2"]]},
+    {"name": "Discharger", "from": ["ss1"], "list": [["Easy", 74, "f+4 b+3,2 b+3,2~D GMH.f+1 T! 3,2"], ["Main", 80, "b+3,2 2,1,UF+1+2 GMC.1 dash 3~D GMH.f+1 T! 3,2"]]},
+    {"name": "f,F+1+2", "from": ["f,F+1+2"], "list": [["Easy", 61, "b+3,2 b+3,2~D GMH.f+1 T! 3,2"], ["Main", 77, "b+3,2 2,1,UF+1+2 GMC.1 dash 3~D GMH.f+1 T! 3,2"]]},
+    {"name": "Counter hits", "from": ["ws2,1", "b+1,2", "f,F+3"], "list": [["ws2,1", 77, "b+3,2 2,1,UF+1+2 GMC.1 dash 3~D GMH.f+1 T! 3,2"], ["b+1,2", 77, "b+3,2 2,1,UF+1+2 GMC.1 dash 3~D GMH.f+1 T! 3,2"], ["f,F+3", 83, "b+3,2 2,1,UF+1+2 GMC.1 dash 3~D GMH.f+1 T! 3,2"]]},
+    {"name": "At the wall", "from": [], "list": [["Main", 0, "b+3,2~D GMH.f+2"], ["Heat", 0, "2+3 2 H.uf+3 GMC.f+2"]]}
+  ],
+  "versus": [
+    ["Get close and press first", "His jab is slow. Next to him, yours wins."],
+    ["He can’t dodge", "Use the moves that others walk around. They hit him."],
+    ["Punish the lows", "`db+2` is -18. Block it and launch him."]
+  ],
+  "stances": [["GMH", "Gamma Howl", "3+4"], ["GMC", "Gamma Charge", ""]],
+  "taken": "2026-12-22"
+}

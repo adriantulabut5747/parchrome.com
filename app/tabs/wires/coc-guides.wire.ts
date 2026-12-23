@@ -66,7 +66,7 @@ function cocPagePath(u) {
       '<div class="gd-skel gd-sk-gloss" aria-hidden="true"><span class="sk gd-sk-head"></span><span class="gd-sk-list">' +
       ('<span class="gd-sk-row">' + line(35) + line(90) + '</span>').repeat(5) +
       '</span></div>',
-    eq: '<div class="gd-eq gd-skel" aria-hidden="true"><span class="sk gd-sk-pic"></span>' + line(70) + line(35) + '</div>',
+    eq: '<div class="eqg" aria-hidden="true"><span class="sk eqg-pic"></span>' + line(70) + line(35) + '</div>',
   };
   var fmt = (n) => Number(n).toLocaleString('en-US');
 
@@ -269,12 +269,11 @@ function cocPagePath(u) {
   }
 
   // ---- Equipment ----------------------------------------------------------------
-  // Redesigned Oct 25 2026 (Adrian): tiles in their rarity's colour (purple =
-  // Epic, blue = Common), filtered by hero and sorted by the chips. A tile opens
-  // the INSPECT panel (#eqDlg, the Genshin Artifacts panel in CoC dress;
-  // coc-guides.css "EQUIPMENT PANEL"): a modal on desktop, a bottom sheet on
-  // phones. #<id> in the address opens one (shared links, the leaderboards
-  // and /coc/ link here that way).
+  // Dec 22 2026: the heroes in the header are the filter; each hero's pieces stand in one
+  // list, the most used by the world's top 200 first, in their rarity's colour. A tile
+  // opens the INSPECT panel (#eqDlg; coc-guides.css "EQUIPMENT PANEL"): a modal on desktop,
+  // a bottom sheet on phones. #<id> in the address opens one (shared links, the
+  // leaderboards and /coc/ link here that way). Styles: app/sections/coc/tools.css.
   var grid = $('#eqGrid');
   if (grid) {
     var UNIT_DIR = '/clashofclans/coctools/units/';
@@ -286,13 +285,8 @@ function cocPagePath(u) {
     ];
     var HERO_ORDER = [0, 1, 6, 2, 4, 7]; // the order heroes unlock: King, Queen, Prince, Warden, Champion, Duke
     var HERO_SHORT = { 0: 'King', 1: 'Queen', 2: 'Warden', 4: 'Champion', 6: 'Prince', 7: 'Duke' };
-    var SORTS = [
-      { key: 'hero', label: 'By hero' },
-      { key: 'name', label: 'A–Z' },
-      { key: 'epic', label: 'Epic first' },
-      { key: 'unlock', label: 'Unlock order' },
-      { key: 'picked', label: 'Legend Picks' },
-    ];
+    var HERO_ART = '/clashofclans/coctools/dragonscale/';
+    var rarCls = (e) => 'is-' + String(e.rarity).toLowerCase(); // is-common / is-epic / is-legendary (coc-guides.css)
     var slug = (n) =>
       n
         .toLowerCase()
@@ -301,7 +295,8 @@ function cocPagePath(u) {
     var dlg = $('#eqDlg');
     var dBody = $('#eqDBody');
     var box = $('#eqIn');
-    skeleton(grid, SK.eq, 12);
+    skeleton(grid, SK.eq, 9);
+    grid.className = 'eqg-row';
     // The top 200's picks (coc-lobby-stats.json, weekly) are a bonus: the page works without them.
     Promise.all([load(grid.dataset.src), load('/coc-lobby-stats.json').catch(() => null)])
       .then(function (res) {
@@ -325,102 +320,67 @@ function cocPagePath(u) {
           return of ? Math.round(((picks[e.name] || 0) / of) * 100) : null;
         };
         var heroRank = (e) => HERO_ORDER.indexOf(e.hero);
-        var epicRank = (e) => (e.rarity === 'Epic' ? 1 : 0);
-        var CMP = {
-          hero: (a, b) => heroRank(a) - heroRank(b) || epicRank(a) - epicRank(b) || a._i - b._i,
-          name: (a, b) => a.name.localeCompare(b.name),
-          epic: (a, b) => epicRank(b) - epicRank(a) || heroRank(a) - heroRank(b) || a._i - b._i,
-          unlock: (a, b) => a.th - b.th || heroRank(a) - heroRank(b) || a._i - b._i,
-          picked: (a, b) => (pickPct(b) || 0) - (pickPct(a) || 0) || CMP.hero(a, b),
-        };
-        var sort = 'hero';
-        var hero = 'all';
-        var shown = []; // the grid's pieces in order: the panel's ‹ › walk through these
+        var epicRank = (e) => ({ Epic: 1, Legendary: 2 })[e.rarity] || 0;
+        var order = (a, b) => heroRank(a) - heroRank(b) || (pickPct(b) || 0) - (pickPct(a) || 0) || epicRank(b) - epicRank(a) || a._i - b._i;
+        var hero = null; // null = every hero
+        var shown = []; // the pieces in order: the panel's ‹ › walk through these
         var level = 0; // level shown in the open panel
         var showAll = false;
 
-        $('#eqCount').textContent = list.length + ' pieces';
-        chips($('#eqSort'), stats ? SORTS : SORTS.slice(0, -1), sort, function (k) {
-          sort = k;
+        if (stats) $('#eqNote').innerHTML = 'The % is how many of the world’s top 200 players use the piece. <a href="/coc/tools/leaderboards#equipment">Full stats</a>';
+        var heroBar = $('#eqHero');
+        heroBar.innerHTML = HERO_ORDER.map(
+          (i) =>
+            '<button type="button" class="eqh-key" data-hero="' + i + '" aria-pressed="false" aria-label="' + esc(d.heroes[i].name) + '"><img src="' +
+            HERO_ART + esc(d.heroes[i].img) + '" alt="" width="480" height="480" decoding="async"><span>' + HERO_SHORT[i] + '</span></button>',
+        ).join('');
+        BAG.on(heroBar, 'click', function (ev) {
+          var b = ev.target.closest('.eqh-key');
+          if (!b) return;
+          var i = parseInt(b.dataset.hero, 10);
+          hero = hero === i ? null : i; // tap the lit one again: everyone's back
+          heroBar.classList.toggle('has-pick', hero != null);
+          heroBar.querySelectorAll('.eqh-key').forEach((x) => x.setAttribute('aria-pressed', x.dataset.hero === String(hero)));
           renderGrid();
         });
-        chips(
-          $('#eqHero'),
-          [{ key: 'all', label: 'All heroes' }].concat(
-            HERO_ORDER.map((i) => ({ key: String(i), label: HERO_SHORT[i], img: UNIT_DIR + d.heroes[i].img })),
-          ),
-          hero,
-          function (k) {
-            hero = k;
-            renderGrid();
-          },
-        );
 
         function tile(e) {
-          var h = d.heroes[e.hero];
-          var pct = sort === 'picked' ? pickPct(e) : null;
+          var pct = pickPct(e);
           return (
-            '<button type="button" class="gd-eq ' +
-            (e.rarity === 'Epic' ? 'is-epic' : 'is-common') +
-            '" data-id="' +
-            e.id +
-            '" aria-haspopup="dialog">' +
-            '<span class="gd-eq-pic"><img src="' +
-            UNIT_DIR +
-            esc(e.img) +
-            '" alt="" width="128" height="128" loading="lazy" decoding="async"><img class="gd-eq-hero" src="' +
-            UNIT_DIR +
-            esc(h.img) +
-            '" alt="" title="' +
-            esc(h.name) +
-            '" width="128" height="128" loading="lazy"></span>' +
-            (pct != null ? '<span class="gd-eq-pct">' + pct + '%</span>' : '') +
-            '<span class="gd-eq-name">' +
-            esc(e.name) +
-            '</span><span class="gd-eq-meta">' +
-            esc(e.rarity) +
-            '</span></button>'
+            '<button type="button" class="eqg ' + rarCls(e) + '" data-id="' + e.id + '" aria-haspopup="dialog"><span class="eqg-pic"><img src="' +
+            UNIT_DIR + esc(e.img) + '" alt="" width="128" height="128" loading="lazy" decoding="async"></span><span class="eqg-name">' +
+            esc(e.name) + '</span><span class="eqg-meta">' + (pct != null ? '<b>' + pct + '%</b> ' : '') + '<i>' + esc(e.rarity) + '</i></span></button>'
           );
         }
         function renderGrid() {
-          shown = list.filter((e) => hero === 'all' || String(e.hero) === hero).sort(CMP[sort]);
-          // By hero, all heroes: a heading over each hero's pieces.
-          var html = '';
-          var last = null;
-          shown.forEach(function (e) {
-            if (sort === 'hero' && hero === 'all' && e.hero !== last) {
-              last = e.hero;
-              var h = d.heroes[e.hero];
-              html +=
-                '<h3 class="gd-eq-group"><img src="' +
-                UNIT_DIR +
-                esc(h.img) +
-                '" alt="" width="28" height="28">' +
-                esc(h.name) +
-                '<span>' +
-                list.filter((x) => x.hero === e.hero).length +
-                '</span></h3>';
-            }
-            html += tile(e);
-          });
-          grid.innerHTML = html;
+          shown = list.filter((e) => hero == null || e.hero === hero).sort(order);
+          grid.className = '';
+          grid.innerHTML = HERO_ORDER.filter((i) => hero == null || i === hero)
+            .map(function (i) {
+              var mine = shown.filter((e) => e.hero === i);
+              return (
+                '<section class="eqg-hero" aria-labelledby="eqg-' + i + '"><h2 class="ct-h" id="eqg-' + i + '">' + esc(d.heroes[i].name) +
+                ' <small>' + mine.length + ' pieces</small></h2><div class="eqg-row">' + mine.map(tile).join('') + '</div></section>'
+              );
+            })
+            .join('');
         }
 
         function cell(v) {
           return v === '' || v == null ? '–' : esc(v);
         }
+        // The numbers in two plain groups: what the ability does, what the hero gains.
         function statCards(e, L) {
-          return e.cols
-            .map(
-              (c, i) =>
-                '<div class="gd-stat"><span class="gd-stat-k">' +
-                esc(c.n) +
-                '</span><span class="gd-stat-v">' +
-                cell(L.s[i]) +
-                '</span><span class="gd-stat-g">' +
-                (c.g === 'hero' ? 'Hero boost' : 'Ability') +
-                '</span></div>',
-            )
+          return [
+            ['ability', 'Ability'],
+            ['hero', HERO_SHORT[e.hero] + ' gains'],
+          ]
+            .map(function (g) {
+              var rows = e.cols
+                .map((c, i) => ((c.g === 'hero') === (g[0] === 'hero') ? '<div><dt>' + esc(c.n.replace(/^Ability | increase$/gi, '').replace(/Hitpoint$/, 'Hitpoints')) + '</dt><dd>' + cell(L.s[i]) + '</dd></div>' : ''))
+                .join('');
+              return rows && '<h4 class="eq-stat-h">' + g[1] + '</h4><dl class="eq-stats">' + rows + '</dl>';
+            })
             .join('');
         }
         function summonHtml(e, L) {
@@ -516,9 +476,7 @@ function cocPagePath(u) {
           var L = e.levels[level - 1];
           var max = e.levels.length;
           return (
-            '<div class="gd-stats">' +
             statCards(e, L) +
-            '</div>' +
             summonHtml(e, L) +
             (level === max
               ? oreLine('Ore for levels 1 to ' + max, oreFrom(e, 1))
@@ -530,7 +488,7 @@ function cocPagePath(u) {
         function chip(e, cls, self) {
           var inner =
             '<img src="' + UNIT_DIR + esc(e.img) + '" alt="" width="64" height="64" loading="lazy"><span class="eq-vh">' + esc(e.name) + '</span>';
-          var c = 'eq-chip ' + (e.rarity === 'Epic' ? 'is-epic' : 'is-common') + (cls ? ' ' + cls : '');
+          var c = 'eq-chip ' + rarCls(e) + (cls ? ' ' + cls : '');
           return self
             ? '<span class="' + c + ' is-on" aria-current="true" title="' + esc(e.name) + '">' + inner + '</span>'
             : '<button type="button" class="' + c + '" data-id="' + e.id + '" title="' + esc(e.name) + '">' + inner + '</button>';
@@ -579,14 +537,13 @@ function cocPagePath(u) {
 
         function inspect(e) {
           var h = d.heroes[e.hero];
-          var epic = e.rarity === 'Epic';
           var max = e.levels.length;
           var i = shown.indexOf(e);
-          var mates = list.filter((x) => x.hero === e.hero).sort(CMP.hero);
+          var mates = list.filter((x) => x.hero === e.hero).sort(order);
           var pct = pickPct(e);
-          dlg.className = 'eq-dlg ' + (epic ? 'is-epic' : 'is-common');
+          dlg.className = 'eq-dlg ' + rarCls(e);
           dlg.dataset.id = e.id;
-          $('#eqDPos').textContent = e.rarity + (i >= 0 ? ' · ' + (i + 1) + ' of ' + shown.length : '');
+          $('#eqDPos').textContent = i >= 0 ? i + 1 + ' of ' + shown.length : '';
           $('#eqDPrev').disabled = $('#eqDNext').disabled = i < 0 || shown.length < 2;
 
           var top200 =
@@ -616,24 +573,11 @@ function cocPagePath(u) {
             UNIT_DIR +
             esc(e.img) +
             '" alt="" width="128" height="128"></div>' +
-            '<div class="eq-stage-k"><span class="eq-rar">' +
-            esc(e.rarity) +
-            '</span><span>' +
-            esc(e.type) +
-            '</span></div>' +
             '<div class="eq-slots" role="group" aria-label="' +
             esc(h.name) +
             '&rsquo;s equipment">' +
             mates.map((x) => chip(x, 'eq-slot', x === e)).join('') +
             '</div>' +
-            '<p class="eq-stage-h"><img src="' +
-            UNIT_DIR +
-            esc(h.img) +
-            '" alt="" width="24" height="24">' +
-            esc(h.name) +
-            ' &middot; ' +
-            mates.length +
-            ' pieces</p>' +
             '</div>' +
             '<div class="eq-info">' +
             '<h2 class="eq-name" id="eqDName">' +
@@ -727,7 +671,7 @@ function cocPagePath(u) {
             dlg.close();
             dlg.classList.remove('is-closing');
             history.replaceState(null, '', location.pathname + location.search);
-            var t = grid.querySelector('.gd-eq[data-id="' + id + '"]');
+            var t = grid.querySelector('.eqg[data-id="' + id + '"]');
             if (t) t.focus({ preventScroll: true });
           };
           if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
@@ -743,7 +687,7 @@ function cocPagePath(u) {
         cocSheetDrag($('#eqPanel'), [$('#eqGrip'), $('#eqDBar')], dBody, closeEq);
 
         BAG.on(grid, 'click', function (ev) {
-          var t = ev.target.closest('.gd-eq');
+          var t = ev.target.closest('.eqg');
           if (t) openEq(t.dataset.id);
         });
         BAG.on(box, 'click', function (ev) {
@@ -797,6 +741,11 @@ function cocPagePath(u) {
         renderGrid();
         var fromHash = decodeURIComponent(location.hash.slice(1));
         if (byId[fromHash]) openEq(fromHash);
+        // Links to #<piece> on this page (the Legend League picks below the grid) open it too.
+        BAG.on(window, 'hashchange', function () {
+          var id = decodeURIComponent(location.hash.slice(1));
+          if (byId[id]) openEq(id);
+        });
       })
       .catch(() => failed(grid, 'equipment list'));
   }

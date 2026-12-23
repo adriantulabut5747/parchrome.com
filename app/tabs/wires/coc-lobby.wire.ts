@@ -4,14 +4,14 @@
 import type { Bag } from '../bag';
 
 export default function wire(BAG: Bag) {
-// CoC home (/coc/): fills the Hero meta (.hm) and Top players of the week
-// (.gt) sections from /coc-lobby-home.json (scripts/lobby-stats.mjs writes it
-// every Monday, before the league reset). Styles: coc-lobby.css. If the file can't be read, both
-// sections stay hidden rather than showing empty frames.
+// Fills Top players of the week (.gt, on /coc/) and, if a page has one, the Hero
+// meta (.hm; its equipment picks are app/sections/coc/LegendPicks.tsx since Dec 21 2026) from /coc-lobby-home.json (scripts/lobby-stats.mjs writes it
+// every Monday, before the league reset). Styles: coc-lobby.css. Each page has
+// one of them; if the file can't be read, it stays hidden rather than showing an empty frame.
 (function () {
   var hm = document.getElementById('heroMeta');
   var gt = document.getElementById('worldTop');
-  if (!hm || !gt) return;
+  if (!hm && !gt) return;
 
   var ASSETS = 'https://api-assets.clashofclans.com/';
   var UNITS = '/clashofclans/coctools/units/';
@@ -174,15 +174,19 @@ export default function wire(BAG: Bag) {
     .then((r) => r.json())
     .then((d) => {
       var week = 'Week of ' + weekOf(d.updated);
-      document.getElementById('hmKicker').textContent = 'Global top ' + d.sample + ' · ' + week;
-      document.getElementById('gtKicker').textContent = 'Global · ' + week;
-
-      document.getElementById('hmGrid').innerHTML = d.heroes.map(heroCard).join('');
-      document.getElementById('gtBoard').innerHTML = d.top.slice(0, 10).map(row).join('');
-      hm.hidden = false;
-      gt.hidden = false;
-      arrows();
-      touchPose(document.getElementById('hmGrid'));
+      if (hm) {
+        document.getElementById('hmKicker').textContent = 'Global top ' + d.sample + ' · ' + week;
+        document.getElementById('hmGrid').innerHTML = d.heroes.map(heroCard).join('');
+        hm.hidden = false;
+        arrows();
+        touchPose(document.getElementById('hmGrid'));
+      }
+      if (gt) {
+        // Second eyebrow: the week, digits in <b> (the title face's 8 reads as a B). The title already says "of the week".
+        document.getElementById('gtKicker').insertAdjacentHTML('beforeend', ' <span>' + weekOf(d.updated).replace(/\d+/g, '<b>$&</b>') + '</span>');
+        document.getElementById('gtBoard').innerHTML = d.top.slice(0, 10).map(row).join('');
+        gt.hidden = false;
+      }
     })
     .catch(() => {});
 })();

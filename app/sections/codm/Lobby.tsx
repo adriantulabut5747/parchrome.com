@@ -14,7 +14,7 @@ import { Armory, Builds, CLASSES, close, firstOf, TimeToKill, type Arm } from '.
 import { LobbyHero, type Feed } from './LobbyHero';
 import { Championship, FieldKit, ThisSeason, Videos } from './LobbyMore';
 import type { SeasonFile } from './Season';
-import { liveSeason, type SeasonEvent } from './season';
+import { liveSeason, type SeasonEvent } from './seasonData';
 import { withIds, type Change, type Gun } from './ttk';
 import { json } from './util';
 

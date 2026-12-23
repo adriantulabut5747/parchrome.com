@@ -10,15 +10,17 @@ import { Fragment, useEffect, useLayoutEffect, useReducer, useRef, useState } fr
 import type { FormEvent, ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { u, vars } from './format';
-import { playerHref } from './Leaderboard';
+import { Banner } from './Banner';
+import { cardArt, playerHref, topOf } from './Leaderboard';
+import type { Player as Ranked } from './Leaderboard';
 import * as line from './line';
 import type { Wait } from './line';
 import {
   ago, agentOf, agentStats, acts, actName, avg, boardNumbers, clock, day, deep, dist, eloTier, fromMatch, fromStored, gunIcon, idFromAddress,
   mapCard, mapStats, mins, num, okName, okTag, params, pct, plus, rankNow, ratio, readRecent, remember, REGIONS, roundKills, setParam, sign, slug,
   sum, TABS, tierName, weaponStats, NO_ROUNDS,
-} from './player';
-import type { Act, Agent, Game, Recent, Roster } from './player';
+} from './playerData';
+import type { Act, Agent, Game, Recent, Roster } from './playerData';
 
 const API = 'https://parchrome-valorant.adriantulabut5747.workers.dev/api/valorant';
 const api = (type: string, q: Record<string, string | number>) => API + '?type=' + type + '&' + new URLSearchParams(q as Record<string, string>);
@@ -180,6 +182,7 @@ function PlayerPage() {
   const m = ref.current;
   const [, redraw] = useReducer((x: number) => x + 1, 0);
   const [recents, setRecents] = useState<Recent[]>([]);
+  const [top, setTop] = useState<Ranked[] | null | undefined>(undefined); // null = failed
   const [find, setFind] = useState('');
   const [copied, setCopied] = useState(false);
   const dlgRef = useRef<HTMLDialogElement>(null);
@@ -208,6 +211,7 @@ function PlayerPage() {
       m.state = 'empty';
       document.title = 'Valorant Player Tracker | Parchrome';
       redraw();
+      topOf('na').then(b => live && setTop(b), () => live && setTop(null));
       return () => void (live = false);
     }
     document.title = `${who.name}#${who.tag} | Valorant Player | Parchrome`;
@@ -370,27 +374,17 @@ function PlayerPage() {
             {STEPS.map(([k, n]) => <li key={k} data-step={k} data-s={m.steps[k]}>{n}</li>)}
           </ol>
         </div>
-        <header className="cb vp-cb" aria-labelledby="cbTitle">
-          <span className="cb-art vp-art" id="vpArt" aria-hidden="true" style={/^https:\/\//.test(wide) ? vars({ '--art': `url("${wide.replace(/"/g, '')}")` }) : undefined} />
-          <span className="cb-ico vp-ico" id="vpIco" aria-hidden="true">
-            {/^https:\/\//.test(acc?.card?.small || '')
-              ? <img src={acc.card.small} alt="" width={128} height={128} decoding="async" />
-              : <img className="vp-ico-pic" src={u('/icons/valorant-nav/player-tracker.webp')} alt="" width={128} height={128} decoding="async" />}
-          </span>
-          <div className="cb-copy">
-            <p className="cb-kicker">Valorant player</p>
-            <h1 className="cb-title" id="cbTitle">{m.title ? <Name {...m.title} /> : 'Player tracker'}</h1>
-            <p className="cb-text" id="vpSub">{(m.sub || 'Look up any Riot ID: rank, RR, every match, agents, maps and guns.') + (m.noGames && m.state !== 'error' ? ' · no games found' : '')}</p>
-            <div className="vp-wells" id="vpWells">{rank && <Wells m={m} />}</div>
-          </div>
-          <div className="vp-top">
+        <Banner agent="cypher" color="#2f5078" photo={/^https:\/\//.test(wide) ? wide : undefined}
+          title={m.title ? <Name {...m.title} /> : 'Player tracker'}
+          extra={<div className="vp-top">
             <button type="button" className="vp-copy" id="vpCopy" data-done={copied ? '' : undefined} onClick={copy}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
               <span>Copy link</span>
               <span className="vp-copied">Copied</span>
             </button>
-          </div>
-        </header>
+          </div>}>
+          {(m.sub || 'Look up any Riot ID: rank, RR, every match, agents, maps and guns.') + (m.noGames && m.state !== 'error' ? ' · no games found' : '')}
+        </Banner>
         <div className="cb-tabs cb-tabs--many vp-tabs" id="vpTabs" role="tablist" aria-label="Player sections">
           {TAB_BUTTONS.map(([t, label, icon]) => (
             <button key={t} type="button" role="tab" data-tab={t} aria-selected={m.tab === t} hidden={m.tabsHidden?.has(t)} onClick={() => showTab(t, true)}>{icon}{label}</button>
@@ -514,6 +508,20 @@ function PlayerPage() {
           </div>
         </div>
       </section>
+      {m.state === 'empty' && top !== null && (
+        <section className="ct-sec ct-sec--last" aria-labelledby="vpTopTitle">
+          <header className="ct-head"><h2 className="ct-title" id="vpTopTitle">Top players in NA</h2></header>
+          <div className="vp-tops" aria-busy={!top || undefined}>
+            {top ? top.map(p => (
+              <a key={p.rank} className="vp-topcard" href={playerHref(p)}>
+                {cardArt(p.card, 'wideart') && <img src={cardArt(p.card, 'wideart')} alt="" width={452} height={128} loading="lazy" decoding="async" />}
+                <em>{p.rank}</em>
+                <span><b><Name name={p.name!} tag={p.tag!} /></b><small>{p.rr} RR · {p.wins} wins</small></span>
+              </a>
+            )) : [0, 1, 2, 3, 4, 5].map(i => <div key={i} className="vp-topcard" />)}
+          </div>
+        </section>
+      )}
       {/* one game (?m=<match id>). Desktop = a centred panel, phones = a bottom sheet. */}
       <dialog
         className="vp-dlg"
@@ -537,29 +545,6 @@ const TAB_BUTTONS: Array<[string, string, ReactNode]> = [
   ['maps', 'Maps', <svg key="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="7" height="7" rx="1" /><rect x="14" y="3.5" width="7" height="7" rx="1" /><rect x="8" y="15" width="8" height="5.5" rx="1" /><path d="M6.5 10.5v7H8M17.5 10.5v7H16M10 7h4" /><path className="vp-ico-fill" d="M6.5 5.3 8.2 7 6.5 8.7 4.8 7z" /></svg>],
   ['weapons', 'Weapons', <svg key="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-5q0-3 2-4.5q2 1.5 2 4.5v5zM10 20v-9q0-3 2-4.5q2 1.5 2 4.5v9zM17 20V7q0-3 2-4.5Q21 4 21 7v13z" /><path d="M3 15h4M10 11h4M17 7h4" /></svg>],
 ];
-
-/* ---- the banner's wells: rank / peak / this act / leaderboard ---- */
-function Well({ label, tier, title, children }: { label: string; tier?: number; title: string; children: ReactNode }) {
-  return <div className="vp-well"><span className="vp-well-ico"><RankImg id={tier} size={44} /></span><span><small>{label}</small><b>{title}</b><em>{children}</em></span></div>;
-}
-function Wells({ m }: { m: Model }) {
-  const { mmr3, mmr } = m.rank as { mmr3: Any; mmr: Any };
-  const r = rankNow(mmr3, mmr);
-  const list = acts(mmr3, mmr);
-  const cur = list[list.length - 1];
-  return (
-    <>
-      <Well label="Rank" tier={r.tier} title={tierName(r.tier)}>
-        {r.tier >= 3 ? <>{num(r.rr)} RR{Number.isFinite(r.change) && r.change ? <> · <i data-sign={r.change > 0 ? 'up' : 'down'}>{plus(r.change)}</i> last game</> : ''}</> : 'No rank this act'}
-      </Well>
-      {r.peak >= 3 && <Well label="Peak" tier={r.peak} title={tierName(r.peak)}>{actName(r.peakSeason)}</Well>}
-      {cur?.games ? <div className="vp-well"><span className="vp-well-ico vp-well-n">{num(cur.wins)}</span><span><small>This act</small><b>{num(cur.wins)}W {num(cur.games - cur.wins)}L</b><em>{pct(cur.wins, cur.games)} won · {num(cur.games)} games</em></span></div> : null}
-      {Number.isFinite(r.lb) && r.lb > 0 && (
-        <a className="vp-well vp-well--link" href={u(`/valorant/leaderboard?region=${m.region}&rank=${r.lb}`)}><span className="vp-well-ico vp-well-n">#</span><span><small>Leaderboard</small><b>#{num(r.lb)}</b><em>{m.region.toUpperCase()} ranked</em></span></a>
-      )}
-    </>
-  );
-}
 
 /* ---- rank: the progress bar to the next rank + the act's best wins ---- */
 function RankBox({ m }: { m: Model }) {
@@ -587,6 +572,7 @@ function RankBox({ m }: { m: Model }) {
         <Tile label="Peak rank" value={r.peak >= 3 ? <><RankImg id={r.peak} size={28} /> {tierName(r.peak)}</> : '-'} sub={r.peak >= 3 ? actName(r.peakSeason) : ''} />
         <Tile label="Last game" value={Number.isFinite(r.change) ? <span data-sign={sign(r.change)}>{plus(r.change)} RR</span> : '-'} sub="Ranked" />
         {cur?.games ? <Tile label="This act" value={`${num(cur.wins)}W ${num(cur.games - cur.wins)}L`} sub={pct(cur.wins, cur.games) + ' won'} /> : null}
+        {Number.isFinite(r.lb) && r.lb > 0 && <Tile label="Leaderboard" value={<a href={u(`/valorant/leaderboard?region=${m.region}&rank=${r.lb}`)}>#{num(r.lb)}</a>} sub={`${m.region.toUpperCase()} ranked`} />}
         {cur?.best?.length ? <div className="vp-tile vp-tile--wide"><small>Best wins this act</small><span className="vp-best">{cur.best.slice(0, 9).map((t, i) => <RankImg key={i} id={t} size={26} />)}</span></div> : null}
       </div>
     </div>

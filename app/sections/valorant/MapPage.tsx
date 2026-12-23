@@ -5,7 +5,7 @@
 
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { u } from './format';
-import { MapBanner, type MapFact } from './MapBits';
+import { Banner } from './Banner';
 import { MAP_ICON, mapPic, maps, modeInfo, modeName, useRankedPool, when, type CalloutGroup, type VMap } from './maps';
 import { Section } from './Section';
 
@@ -77,15 +77,6 @@ export function MapPage({ m }: { m: VMap }) {
   const name = m.name;
   const inPool = live ? live.has(name) : undefined;
 
-  const facts: MapFact[] = [];
-  if (comp) facts.push({ label: 'Sites', value: m.sites.replace(' sites', ''), sub: `${m.sites.replace(' sites', '').split('/').length} sites` });
-  else facts.push({ label: 'Mode', value: m.kind || modeName(m), sub: m.place || '' });
-  if (when(m)) facts.push({ label: 'Released', value: when(m), sub: /^\d/.test(m.patch || '') ? `Patch ${m.patch}` : m.patch || '' });
-  if (comp) facts.push({
-    label: 'Ranked pool', value: inPool === undefined ? ' ' : inPool ? 'In the pool' : 'Out', sub: 'Live from the game',
-    attrs: { id: 'vmPool', 'data-pool': name, 'data-state': inPool === undefined ? undefined : inPool ? 'in' : 'out', hidden: inPool === undefined },
-  });
-
   // The tray of maps scrolls itself so this map's tab is in view (Ascent sits far right).
   const tray = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -113,13 +104,13 @@ export function MapPage({ m }: { m: VMap }) {
   if (m.sites) rows.push(['Sites', m.sites]);
   if (when(m)) rows.push(['Released', when(m)]);
   if (m.patch) rows.push(['Patch', m.patch]);
+  if (comp && inPool !== undefined) rows.push(['Ranked pool', inPool ? 'In the pool' : 'Out']);
   if (comp) rows.push(['Codename', m.codename]);
   if (m.feature) rows.push(['Known for', m.feature]);
 
   return (
     <>
-      <MapBanner kicker="Valorant maps" title={name} text={m.blurb} art={mapPic(`${m.slug}.webp`)}
-        icon={m.minimap ? mapPic(`${m.slug}-minimap.webp`) : MAP_ICON} facts={facts} />
+      <Banner photo={mapPic(`${m.slug}.webp`)} title={name}>{m.blurb.split('. ')[0].replace(/\.$/, '')}.</Banner>
       <nav className="cb-tabs cb-tabs--many" aria-label={`${modeName(m)} maps`} ref={tray}>
         <a href={u('/valorant/maps/')}>{MAP_ICON}All maps</a>
         {same.map(o => <a key={o.slug} href={u(`/valorant/maps/${o.slug}`)} aria-current={o === m ? 'page' : undefined}>{o.name}</a>)}

@@ -11,8 +11,9 @@ const FETCH_SHIM = `(function(){var b=${JSON.stringify(BASE)},f=window.fetch;
 function fix(u){return typeof u==='string'&&u.charAt(0)==='/'&&u.charAt(1)!=='/'&&u!==b&&u.indexOf(b+'/')!==0?b+u:u}
 window.fetch=function(u,o){return f.call(this,fix(u),o)};
 var A=['src','href','srcset','poster'];
-function el(n){if(n.nodeType!==1)return;for(var i=0;i<A.length;i++){var v=n.getAttribute(A[i]);if(v){var w=A[i]==='srcset'?v.split(',').map(function(p){p=p.trim();return fix(p)}).join(', '):fix(v);if(w!==v)n.setAttribute(A[i],w)}}}
-function tree(n){if(n.nodeType!==1)return;el(n);var q=n.querySelectorAll('[src],[href],[srcset],[poster]');for(var i=0;i<q.length;i++)el(q[i])}
+function el(n){if(n.nodeType!==1)return;for(var i=0;i<A.length;i++){var v=n.getAttribute(A[i]);if(v){var w=A[i]==='srcset'?v.split(',').map(function(p){p=p.trim();return fix(p)}).join(', '):fix(v);if(w!==v)n.setAttribute(A[i],w)}}
+var s=n.getAttribute('style');if(s&&s.indexOf('url(')>-1){var t=s.replace(/(url\\(\\s*["']?)(\\/[^"')]*)/g,function(_,a,p){return a+fix(p)});if(t!==s)n.setAttribute('style',t)}}
+function tree(n){if(n.nodeType!==1)return;el(n);var q=n.querySelectorAll('[src],[href],[srcset],[poster],[style*="url("]');for(var i=0;i<q.length;i++)el(q[i])}
 new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes')el(m.target);else for(var j=0;j<m.addedNodes.length;j++)tree(m.addedNodes[j])}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:A})})()`;
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -54,7 +55,7 @@ export function HydrateFallback() {
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const notFound = isRouteErrorResponse(error) && error.status === 404;
   return (
-    <main style={{ padding: 32, color: '#eee', fontFamily: 'system-ui, sans-serif', visibility: 'visible' }}>
+    <main style={{ position: 'fixed', inset: 0, padding: 32, background: '#0a0a0b', color: '#eee', fontFamily: 'system-ui, sans-serif', visibility: 'visible' }}>
       <h1>{notFound ? 'Page not found' : 'Something went wrong'}</h1>
       <p><a href={withBase('/')} style={{ color: '#8ab4ff' }}>Back to Parchrome</a></p>
       {!notFound && import.meta.env.DEV && error instanceof Error && <pre>{error.stack}</pre>}

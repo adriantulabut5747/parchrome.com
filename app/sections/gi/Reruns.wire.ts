@@ -1,15 +1,12 @@
-// @ts-nocheck -- the old page's own drawing code (genshin-reruns.js), kept as it was so the page reads and looks the
-// same; it fills the lists the React markup leaves for it (see Wired.tsx and dom.ts). Changes from the old
-// file: window.GI is the page's own GI (dom.ts makeGI), fetches are counted by the loading layer, and every
-// listener and timer goes in BAG, so all of them go when the page does.
-// Genshin Impact rerun tracker (/genshin-impact/reruns; v2 Oct 23 2026). Every character's
-// wish history since 1.0 from /genshin-history.json (scripts/genshin-feed.py, from
-// paimon.moe's banner list + our live feed), drawn against the roster in
-// /genshin-feed.json. Shared helpers: genshin-core.js. Styles: genshin-reruns.css.
+// @ts-nocheck -- draws strings of HTML into the lists the React markup leaves for it (see Wired.tsx and dom.ts), as
+// the old page's code did. Fetches are counted by the loading layer; every listener and timer goes in BAG.
+// Genshin Impact rerun tracker (/genshin-impact/reruns). Every character's wish history since 1.0 from
+// /genshin-history.json (scripts/genshin-feed.py: paimon.moe's banner list + our live feed), drawn against the
+// roster in /genshin-feed.json. Styles: reruns.css.
 //
-// Sections it fills: Longest waits (#rtTop), Every character
-// (filters + #rtList, state kept in the address), Every wish since 1.0 (#rtRibbon) and
-// Rerun records (#rtRecs + #rtHist). Any face with data-go="<name>" opens that row.
+// Sections it fills: Longest waits (#rtTop), Every character (filters + #rtList, state kept in the address),
+// Every wish (#rtMajor + #rtWishes) and Rerun records (#rtRecs + #rtHist). Any face with data-go="<name>"
+// opens that character's row.
 //
 // Counting rules (shown on the page in .gi-note):
 // - A 5-star's runs = Event Wishes + Chronicled Wishes (both let you aim for them).
@@ -36,8 +33,9 @@ export function wire(root: HTMLElement, BAG: Bag) {
   const plural = (n, w) => n.toLocaleString() + ' ' + w + (n === 1 ? '' : 's');
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const ELEMENTS = ['Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo'];
-  const WEAPONS = ['Sword', 'Claymore', 'Polearm', 'Bow', 'Catalyst'];
-  const VERSION_DAYS = 42; // a version is six weeks: the gap chart's bin
+  const SHOW = 15; // characters listed before "Show all"
+  const QUARTER = 365.25 / 4; // three months: the gap chart's step
+  const CHEV = '<svg class="rr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>';
 
   let rows = { 5: [], 4: [] };
   let byName = {}; // roster entry by name
@@ -57,16 +55,15 @@ export function wire(root: HTMLElement, BAG: Bag) {
     rarity: url.get('r') === '4' ? 4 : 5,
     sort: pick(url.get('sort'), Object.keys(SORTS), 'wait'),
     el: pick(url.get('el'), ELEMENTS, ''),
-    w: pick(url.get('w'), WEAPONS, ''),
     q: url.get('q') || '',
   };
   let topRarity = 5;
+  let all = false; // the whole list, not just the first SHOW
   function save() {
     const p = new URLSearchParams();
     if (state.rarity === 4) p.set('r', '4');
     if (state.sort !== 'wait') p.set('sort', state.sort);
     if (state.el) p.set('el', state.el.toLowerCase());
-    if (state.w) p.set('w', state.w.toLowerCase());
     if (state.q.trim()) p.set('q', state.q.trim());
     const qs = p.toString();
     history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
@@ -128,11 +125,9 @@ export function wire(root: HTMLElement, BAG: Bag) {
         last,
         live,
         events: n,
-        chron: mine.length - n,
         wait,
         avg,
         longest: gaps.reduce((a, g) => (!a || g.d > a.d ? g : a), null),
-        ratio: !live && avg ? wait / avg : 0,
         debut: mine[0].s,
       };
       out[c.rarity].push(row);
@@ -144,118 +139,100 @@ export function wire(root: HTMLElement, BAG: Bag) {
   // ---- PIECES ----
   const pos = (s, e) => {
     const all = now() - T0;
-    return `left:${(((s - T0) / all) * 100).toFixed(2)}%;width:${Math.max(0.5, ((Math.min(e, now()) - s) / all) * 100).toFixed(2)}%`;
+    return `left:${(((s - T0) / all) * 100).toFixed(2)}%;width:${(((Math.min(e, now()) - s) / all) * 100).toFixed(2)}%`;
   };
-  const ord = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); // 1st, 2nd, 3rd, 11th
-  const runCount = (r) => plural(r.events, 'run') + (r.chron ? ` + ${r.chron} Chronicled` : '');
+  const and = (names) => esc(names.length < 3 ? names.join(' & ') : names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1]);
+  // One rerun so far isn't a habit yet.
+  const usual = (r, word) => (!r.avg ? 'never rerun yet' : r.gaps.length > 1 ? 'usually ' + word(r.avg) : word(r.avg) + ' last time');
   // A face that opens that character's row (any data-go, see the click handler).
-  function face(name, cls) {
+  function face(name) {
     const c = byName[name];
     if (!c) return '';
-    const tracked = rowOf[name];
     const inner = tile(c.icon, c.rarity, name);
-    return tracked ? `<button type="button" class="rt-face ${cls || ''}" data-go="${esc(name)}" aria-label="${esc(name)}: open their banner history">${inner}</button>` : `<span class="rt-face ${cls || ''}">${inner}</span>`;
+    return rowOf[name] ? `<button type="button" class="rr-face" data-go="${esc(name)}" aria-label="${esc(name)}: open their banner history">${inner}</button>` : `<span class="rr-face">${inner}</span>`;
   }
 
   // ---- LONGEST WAITS: the top five, wish-card art ----
   function top() {
     const list = rows[topRarity].filter((r) => !r.live).sort(SORTS.wait).slice(0, 5);
-    $('rtTopSub').textContent = `The ${topRarity}★ characters with the longest time since their last ${topRarity === 5 ? 'banner (Event or Chronicled)' : 'Event Wish'}.`;
-    // Klee's line follows the picked rarity, so it always names this row's #1.
-    if (list[0]) $('rtKlee').textContent = `${list[0].c.name} has waited longest: ${plural(list[0].wait, 'day')}. Come back soon!`;
     $('rtTop').innerHTML = list
-      .map((r, i) => {
-        const p = r.ratio ? Math.min(r.ratio / 2, 1) * 100 : 0;
-        return `<button type="button" class="rt-tc r${r.c.rarity}" data-go="${esc(r.c.name)}" style="--i:${i}">
-          ${r.c.strip ? `<img class="rt-tc-art" src="${esc(r.c.strip)}" alt="" loading="lazy" decoding="async">` : ''}
-          <span class="rt-tc-rank">${i + 1}</span>
-          <span class="rt-tc-body">
-            <b class="rt-tc-name">${esc(r.c.name)}</b>
-            <span class="rt-tc-days"><strong>${r.wait.toLocaleString()}</strong>days</span>
-            <span class="rt-tc-meta">since v${esc(r.last.v)} &middot; ${month(r.last.s)}</span>
-            ${
-              r.ratio
-                ? `<span class="rt-meter${r.ratio > 1 ? ' is-over' : ''}" style="--p:${p.toFixed(1)}%"><i></i></span><span class="rt-tc-meta">${r.ratio.toFixed(1)}&times; their usual ${plural(r.avg, 'day')}</span>`
-                : '<span class="rt-tc-meta">Never rerun yet</span>'
-            }
+      .map(
+        (r) => `<button type="button" class="rr-card r${r.c.rarity}" data-go="${esc(r.c.name)}">
+          ${r.c.strip ? `<img src="${esc(r.c.strip)}" alt="" loading="lazy" decoding="async">` : ''}
+          <span>
+            <b>${esc(r.c.name)}</b>
+            <strong>${plural(r.wait, 'day')}</strong>
+            <small class="rr-usual">${usual(r, (n) => plural(n, 'day'))}</small>
+            <small>Last in ${month(r.last.s)}</small>
           </span>
-        </button>`;
-      })
+        </button>`
+      )
       .join('');
   }
 
   // ---- EVERY CHARACTER: one row each ----
   function row(r) {
     const c = r.c;
-    const ticks = r.list
-      .map(
-        (x) =>
-          `<i class="rt-tick${x.chron ? ' is-chron' : ''}${x === r.last ? ' is-last' : ''}${x.live ? ' is-now' : ''}" style="${pos(x.s, x.e)}" title="${x.chron ? 'Chronicled Wish' : 'Event Wish'} · v${esc(x.v)} · ${esc(span(x.s, x.e))}"></i>`
-      )
-      .join('');
-    const meta = [c.weapon, c.region].filter(Boolean).map(esc).join(' &middot; ');
-    const p = r.ratio ? Math.min(r.ratio / 2, 1) * 100 : 0;
+    const ticks = r.list.map((x) => `<i class="${x.chron ? 'is-chron' : ''}${x === r.last ? ' is-last' : ''}" style="${pos(x.s, x.e)}"></i>`).join('');
     const wait = r.live
-      ? '<span class="rt-now">On a banner now</span>'
-      : `<b>${r.wait.toLocaleString()}</b><small>days${r.ratio ? ` &middot; ${r.ratio.toFixed(1)}&times; usual` : r.list.length === 1 ? ' &middot; no rerun yet' : ''}</small>${
-          r.ratio ? `<span class="rt-meter${r.ratio > 1 ? ' is-over' : ''}" style="--p:${p.toFixed(1)}%" title="${r.ratio.toFixed(1)}× their average gap of ${plural(r.avg, 'day')}"><i></i></span>` : ''
-        }`;
-    return `<details class="gi-box rt-row" id="c-${slug(c.name)}" data-name="${esc(c.name)}">
-      <summary>${tile(c.icon, c.rarity, c.name)}
-        <div class="rt-who"><b>${esc(c.name)}</b><span>${c.element ? `<img src="${elIcon(c.element.toLowerCase())}" alt="">` : ''}<i>${esc(c.element)}${meta ? ' &middot; ' + meta : ''}</i><em>${runCount(r)}</em></span></div>
-        <div class="rt-line" aria-hidden="true">${ticks}</div>
-        <div class="rt-last"><b>${r.live ? 'Now' : month(r.last.s)}</b><small>v${esc(r.last.v)} &middot; ${runCount(r)}</small></div>
-        <div class="rt-wait">${wait}</div>
+      ? `<span class="rr-now">On a banner now</span><small>until ${date(r.live.e)}</small>`
+      : `<b>${plural(r.wait, 'day')}</b><small>${usual(r, (n) => n.toLocaleString())}</small>`;
+    return `<details class="rr-row" id="c-${slug(c.name)}" data-name="${esc(c.name)}">
+      <summary>${tile(c.icon, c.rarity, '')}
+        <div class="rr-who"><b>${esc(c.name)}</b><small>${c.element ? `<img src="${elIcon(c.element.toLowerCase())}" alt="">` : ''}${[c.element, c.weapon].filter(Boolean).map(esc).join(' &middot; ')}</small></div>
+        <div class="rr-line" aria-hidden="true">${ticks}</div>
+        <div class="rr-last"><b>${month(r.last.s)}</b><small><span class="rr-ver-no">v${esc(r.last.v)} &middot; </span>${plural(r.list.length, 'banner')}</small></div>
+        <div class="rr-wait">${wait}</div>
+        ${CHEV}
       </summary>
-      <div class="rt-runs"></div>
+      <div class="rr-open"></div>
     </details>`;
   }
 
-  // Opened: every run as a card, the gap between each, then the sums. Built on first open.
-  function runs(r) {
+  // Opened: the sums, then every banner, newest first. Built on first open.
+  function fill(d) {
+    const box = d.querySelector('.rr-open');
+    if (box.firstChild) return;
+    const r = rowOf[d.dataset.name];
     const name = r.c.name;
-    const cards = r.list
+    const bits = [`First banner <b>${month(r.debut)}</b>`];
+    if (r.gaps.length > 1) bits.push(`Usual wait <b>${plural(r.avg, 'day')}</b>`);
+    if (r.gaps.length > 1) bits.push(`Longest wait <b>${plural(r.longest.d, 'day')}</b>`);
+    const log = r.list
       .map((x, i) => {
         const co = x.b.five.concat(x.chron ? [] : x.b.four).filter((n) => n !== name);
-        const shown = co.slice(0, 6);
-        return `${x.gap && i ? `<span class="rt-gap" aria-label="${x.gap} days later"><b>${x.gap.toLocaleString()}</b>days</span>` : ''}
-          <div class="rt-run${x.chron ? ' is-chron' : ''}${x.live ? ' is-now' : ''}">
-            <div class="rt-run-top"><b>v${esc(x.v)}</b><span>${x.live ? 'Now' : x.chron ? 'Chronicled' : ord(x.n) + ' run'}</span></div>
-            <p>${esc(span(x.s, x.e))}</p>
-            ${co.length ? `<div class="rt-run-co">${shown.map((n) => face(n, 'is-sm')).join('')}${co.length > shown.length ? `<span class="rt-more">+${co.length - shown.length}</span>` : ''}</div>` : ''}
-          </div>`;
+        return `<li><b>${esc(x.v)}</b>
+          <span>${esc(span(x.s, x.e))}${x.live || x.chron ? `<small>${[x.live && 'On now', x.chron && 'Chronicled Wish'].filter(Boolean).join(', ')}</small>` : ''}</span>
+          <span>${i ? (x.gap ? `Back after ${plural(x.gap, 'day')}` : '') : 'First banner'}</span>
+          <span class="rr-with">${co.map(face).join('')}</span></li>`;
       })
+      .reverse()
       .join('');
-    const bits = [`First banner <b>${month(r.debut)}</b>`];
-    if (r.avg) bits.push(`average gap <b>${plural(r.avg, 'day')}</b>`);
-    if (r.longest && r.gaps.length > 1) bits.push(`longest <b>${plural(r.longest.d, 'day')}</b> (v${esc(r.longest.from.v)} to v${esc(r.longest.to.v)})`);
-    bits.push(r.live ? '<b>on a banner right now</b>' : `<b>${plural(r.wait, 'day')}</b> since the last one ended`);
-    const page = GI.charHas(name) ? `<a class="gi-key rt-page" href="${GI.charHref(name)}">Character page</a>` : '';
-    return `<div class="rt-log">${cards}</div><p class="rt-sum">${bits.join(' &middot; ')}.</p>${page}`;
+    box.innerHTML = `<div class="rr-sum">${bits.map((b) => `<span>${b}</span>`).join('')}${GI.charHas(name) ? `<a class="gi-key" href="${GI.charHref(name)}">Character page</a>` : ''}</div><ol class="rr-log">${log}</ol>`;
   }
 
+  const filtering = () => !!(state.el || state.q.trim());
   function filtered() {
     const q = state.q.trim().toLowerCase();
-    return rows[state.rarity].filter((r) => (!state.el || r.c.element === state.el) && (!state.w || r.c.weapon === state.w) && (!q || r.c.name.toLowerCase().includes(q)));
+    return rows[state.rarity].filter((r) => (!state.el || r.c.element === state.el) && (!q || r.c.name.toLowerCase().includes(q)));
   }
   function render() {
     const list = filtered().sort(SORTS[state.sort]);
-    $('rtList').innerHTML = list.length ? list.map(row).join('') : '<p class="gi-box gi-empty rt-empty">No one matches that. Clear the search or pick another element or weapon.</p>';
-    $('rtCount').innerHTML = `<b>${list.length}</b> of ${rows[state.rarity].length}`;
-    $('rtClear').hidden = !(state.el || state.w || state.q.trim());
+    const some = !all && !filtering() && list.length > SHOW;
+    $('rtList').innerHTML = list.length
+      ? (some ? list.slice(0, SHOW) : list).map(row).join('') + (some ? `<button type="button" class="rr-more" id="rtMore">Show all ${list.length}</button>` : '')
+      : `<p class="rr-empty">No ${state.rarity}★ character matches that.</p>`;
+    $('rtCount').textContent = filtering() ? `${list.length} of ${rows[state.rarity].length} characters` : `${list.length} characters`;
+    $('rtClear').hidden = !filtering();
     save();
   }
-  // Rows build their run cards the first time they open.
-  BAG.on($('rtList'), 
-    'toggle',
-    (e) => {
-      const d = e.target;
-      if (!d.open || !d.classList.contains('rt-row')) return;
-      const box = d.querySelector('.rt-runs');
-      if (!box.firstChild) box.innerHTML = runs(rowOf[d.dataset.name]);
-    },
-    true
-  );
+  BAG.on($('rtList'), 'click', (e) => {
+    if (!e.target.closest('#rtMore')) return;
+    all = true;
+    render();
+    $('rtList').children[SHOW].firstElementChild.focus({ preventScroll: true });
+  });
+  BAG.on($('rtList'), 'toggle', (e) => e.target.open && fill(e.target), true);
 
   // Trays: the picked button raised, the rest in the well.
   function tray(id, get, set) {
@@ -275,26 +252,35 @@ export function wire(root: HTMLElement, BAG: Bag) {
     paint();
     return paint;
   }
+  function clear() {
+    state.el = state.q = '';
+    $('rtQ').value = '';
+    paints.forEach((p) => p());
+    render();
+  }
 
-  // Open one character's row: switch rarity, drop filters that hide them, scroll to it.
+  // Open one character's row: switch rarity, drop filters or the short list if they hide it, scroll to it.
   function go(name) {
     const r = rowOf[name];
     if (!r) return;
+    const id = 'c-' + slug(name);
     if (!filtered().includes(r)) {
       state.rarity = r.c.rarity;
-      state.el = state.w = state.q = '';
-      $('rtQ').value = '';
-      paints.forEach((p) => p());
+      clear();
+    }
+    if (!$(id)) {
+      all = true;
       render();
     }
-    const d = $('c-' + slug(name));
-    if (!d) return;
+    const d = $(id);
     d.open = true;
-    d.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    fill(d);
+    d.scrollIntoView({ block: d.offsetHeight > innerHeight - 240 ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    d.firstElementChild.focus({ preventScroll: true });
     d.classList.remove('is-flash');
     void d.offsetWidth;
     d.classList.add('is-flash');
-    history.replaceState(history.state, '', location.pathname + location.search + '#c-' + slug(name));
+    history.replaceState(history.state, '', location.pathname + location.search + '#' + id);
   }
   BAG.on(document, 'click', (e) => {
     const b = e.target.closest('[data-go]');
@@ -303,137 +289,88 @@ export function wire(root: HTMLElement, BAG: Bag) {
     go(b.dataset.go);
   });
 
-  // The axis over the timelines: a band per major version (1.x, 2.x...) and Jan 1 of each year.
-  // The same bands sit behind every row's line (--bands), so a tick reads against its version.
+  // The axis over the timelines: a band per major version (1.x, 2.x...). The same bands sit behind
+  // every row's line (--bands), so a mark reads against its version.
   function axis(banners) {
-    const all = now() - T0;
-    const at = (t) => (((t - T0) / all) * 100).toFixed(2);
-    const majors = [];
-    banners.forEach((b) => {
-      const m = String(b.v).split('.')[0];
-      if (!b.chron && m && !majors.some((x) => x.m === m)) majors.push({ m, s: b.s });
-    });
-    let grad = [];
-    let bands = '';
-    majors.forEach((x, i) => {
-      const a = i ? at(x.s) : 0;
-      const b = i + 1 < majors.length ? at(majors[i + 1].s) : 100;
-      const fill = i % 2 ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0)';
-      grad.push(`${fill} ${a}% ${b}%`);
-      bands += `<span class="rt-ax-v" style="left:${a}%;width:${(b - a).toFixed(2)}%">${esc(x.m)}.x</span>`;
-    });
-    $('all').style.setProperty('--bands', `linear-gradient(90deg, ${grad.join(', ')})`);
-    let years = '';
-    for (let y = asia(T0).getUTCFullYear() + 1; Date.UTC(y, 0, 1) / 1000 < now(); y++) years += `<span class="rt-ax-y" style="left:${at(Date.UTC(y, 0, 1) / 1000)}%">${y}</span>`;
-    $('rtAxis').innerHTML = bands + years + '<span class="rt-ax-now">Today</span>';
+    const at = (t) => ((t - T0) / (now() - T0)) * 100;
+    const list = majors(banners).map((m) => ({ m, a: at(banners.find((b) => !b.chron && major(b) === m).s) }));
+    const to = (i) => (i + 1 < list.length ? list[i + 1].a : 100);
+    $('all').style.setProperty('--bands', `linear-gradient(90deg, ${list.map((x, i) => `rgba(255,255,255,${i % 2 ? 0.045 : 0}) ${x.a.toFixed(2)}% ${to(i).toFixed(2)}%`).join(', ')})`);
+    $('rtAxis').innerHTML = list.map((x, i) => `<span style="left:${x.a.toFixed(2)}%;width:${(to(i) - x.a).toFixed(2)}%">${esc(x.m)}.x</span>`).join('');
   }
 
-  // ---- EVERY WISH SINCE 1.0: one column per phase, grouped by version ----
-  function ribbon(banners) {
-    const groups = [];
-    banners.forEach((b) => {
-      const g = groups[groups.length - 1];
-      if (g && g.v === b.v) g.list.push(b);
-      else groups.push({ v: b.v, list: [b] });
-    });
+  // ---- EVERY WISH: pick a major version, then a row per version, newest first ----
+  const major = (b) => String(b.v).split('.')[0];
+  const majors = (banners) => [...new Set(banners.map(major))];
+  function wishes(banners) {
+    const list = majors(banners).reverse();
+    let on = list[0];
     const t = now();
-    $('rtRibbon').innerHTML = groups
-      .map(
-        (g) => `<div class="rt-ver"><span class="rt-ver-n">${esc(g.v)}</span><div class="rt-ver-ph">${g.list
-          .map((b) => {
-            const isNow = b.s <= t && t < b.e;
-            return `<div class="rt-ph${b.chron ? ' is-chron' : ''}${isNow ? ' is-now' : ''}" title="${b.chron ? 'Chronicled Wish' : 'Event Wish'} · v${esc(b.v)} · ${esc(span(b.s, b.e))}">
-              <span class="rt-ph-d">${isNow ? 'Now' : b.chron ? 'Chronicled' : date(b.s)}</span>
-              <div class="rt-ph-5">${b.five.map((n) => face(n)).join('')}</div>
-              ${b.chron ? '' : `<div class="rt-ph-4">${b.four.map((n) => face(n, 'is-sm')).join('')}</div>`}
-            </div>`;
-          })
-          .join('')}</div></div>`
-      )
-      .join('');
-    const el = $('rtRibbon');
-    el.scrollLeft = el.scrollWidth; // newest first in view
-    const arrows = () => {
-      $('rtRibPrev').disabled = el.scrollLeft < 4;
-      $('rtRibNext').disabled = el.scrollLeft + el.clientWidth > el.scrollWidth - 4;
+    const phase = (b) => {
+      const isNow = b.s <= t && t < b.e;
+      return `<div class="rr-ph${b.chron ? ' is-chron' : ''}"><span>${b.five.map(face).join('')}</span>
+        <p><b>${b.chron ? 'Chronicled Wish' : and(b.five)}</b>${esc(span(b.s, b.e))}${isNow ? ' &middot; <em>On now</em>' : ''}${b.chron ? '' : `<br>${esc(b.four.join(', '))}`}</p></div>`;
     };
-    BAG.on(el, 'scroll', arrows, { passive: true });
-    arrows();
-    [$('rtRibPrev'), $('rtRibNext')].forEach((k) =>
-      BAG.on(k, 'click', () => el.scrollBy({ left: (k.id === 'rtRibNext' ? 1 : -1) * el.clientWidth * 0.8, behavior: 'smooth' }))
-    );
+    const draw = () => {
+      const mine = banners.filter((b) => major(b) === on);
+      $('rtWishes').innerHTML = [...new Set(mine.map((b) => b.v))]
+        .reverse()
+        .map((v) => `<div class="rr-ver"><h3>${esc(v)}</h3><div class="rr-phs">${mine.filter((b) => b.v === v).map(phase).join('')}</div></div>`)
+        .join('');
+    };
+    $('rtMajor').innerHTML = list.map((m) => `<button type="button" class="gi-tab" data-v="${esc(m)}">${esc(m)}.x</button>`).join('');
+    tray('rtMajor', () => on, (v) => ((on = v), draw()));
+    draw();
   }
 
-  // ---- RERUN RECORDS: tiles + how long a 5-star's rerun takes ----
-  function records(phases) {
+  // ---- RERUN RECORDS: a row each + how long a 5-star's rerun takes ----
+  function records() {
     const five = rows[5];
-    const four = rows[4];
     const gaps = five.flatMap((r) => r.gaps.map((g) => Object.assign({ r }, g)));
     const most = (list, key) => {
       const max = Math.max(...list.map(key));
       return { max, who: list.filter((r) => key(r) === max).map((r) => r.c.name) };
     };
-    const faces = (names) => `<div class="rt-rec-faces">${names.slice(0, 4).map((n) => face(n)).join('')}</div>`;
-    const names = (list) => list.map(esc).join(list.length === 2 ? ' &amp; ' : ', ');
-    const tileHtml = (label, value, unit, who, detail) =>
-      `<div class="gi-box rt-rec"><span class="gi-label">${label}</span><p class="rt-rec-v"><b>${value}</b>${unit}</p>${who}<p class="rt-rec-d">${detail}</p></div>`;
+    const line = (label, names, detail, value) =>
+      `<div class="rr-rec">${face(names[0])}<p>${label}<b>${names.length > 3 ? and(names.slice(0, 2)) + ` and ${names.length - 2} more` : and(names)}</b>${detail}</p><strong>${value}</strong></div>`;
     const sorted = gaps.map((g) => g.d).sort((a, b) => a - b);
-    const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : 0;
+    const median = sorted[Math.floor(sorted.length / 2)];
     const longest = gaps.reduce((a, g) => (!a || g.d > a.d ? g : a), null);
     const quickest = gaps.reduce((a, g) => (!a || g.d < a.d ? g : a), null);
-    const runsTop = most(five, (r) => r.list.length);
-    const fourTop = most(four, (r) => r.events);
+    const fiveTop = most(five, (r) => r.list.length);
+    const fourTop = most(rows[4], (r) => r.events);
     const once = five.filter((r) => r.list.length === 1 && !r.live).sort(SORTS.wait);
-    const html = [];
-    if (longest)
-      html.push(tileHtml('Longest wait between runs', longest.d.toLocaleString(), 'days', faces([longest.r.c.name]), `${esc(longest.r.c.name)}, v${esc(longest.from.v)} to v${esc(longest.to.v)}`));
-    if (quickest)
-      html.push(tileHtml('Quickest comeback', quickest.d.toLocaleString(), quickest.d === 1 ? 'day' : 'days', faces([quickest.r.c.name]), `${esc(quickest.r.c.name)}, v${esc(quickest.from.v)} to v${esc(quickest.to.v)}`));
-    html.push(tileHtml('Most 5&#9733; banners', runsTop.max, 'banners', faces(runsTop.who), names(runsTop.who)));
-    html.push(tileHtml('Most featured 4&#9733;', fourTop.max, 'Event Wishes', faces(fourTop.who), names(fourTop.who)));
-    html.push(
-      tileHtml(
-        'Never rerun yet',
-        once.length,
-        once.length === 1 ? 'limited 5&#9733;' : 'limited 5&#9733;s',
-        faces(once.map((r) => r.c.name)),
-        once.length ? `Waiting longest: ${esc(once[0].c.name)}, ${plural(once[0].wait, 'day')}` : 'Every limited 5&#9733; has had a second banner.'
-      )
-    );
-    html.push(tileHtml('Wish phases since 1.0', phases.filter((b) => !b.chron).length, 'Event Wish phases', '', `plus ${phases.filter((b) => b.chron).length} Chronicled Wishes`));
-    $('rtRecs').innerHTML = html.join('');
+    const trip = (g) => `${esc(g.from.v)} to ${esc(g.to.v)}`;
+    $('rtRecs').innerHTML =
+      (longest ? line('Longest wait for a rerun', [longest.r.c.name], trip(longest), plural(longest.d, 'day')) : '') +
+      (quickest ? line('Quickest comeback', [quickest.r.c.name], trip(quickest), plural(quickest.d, 'day')) : '') +
+      line('Most banners, 5★', fiveTop.who, '', plural(fiveTop.max, 'banner')) +
+      line('Most banners, 4★', fourTop.who, '', plural(fourTop.max, 'banner')) +
+      (once.length ? line('Longest without a rerun, 5★', [once[0].c.name], once.length > 1 ? `One of ${once.length} who never had one` : '', plural(once[0].wait, 'day')) : '');
 
-    // The chart: every 5-star comeback, binned by version (42 days). Median bin in red.
+    // The chart: every 5-star comeback in three-month steps. The step holding the median is lit.
     if (!sorted.length) return;
-    const bins = Array.from({ length: Math.floor(sorted[sorted.length - 1] / VERSION_DAYS) + 1 }, () => []);
-    gaps.forEach((g) => bins[Math.floor(g.d / VERSION_DAYS)].push(g));
+    const bins = Array.from({ length: Math.floor(sorted[sorted.length - 1] / QUARTER) + 1 }, () => []);
+    gaps.sort((a, b) => a.d - b.d).forEach((g) => bins[Math.floor(g.d / QUARTER)].push(g.r.c.name));
     const peak = Math.max(...bins.map((b) => b.length));
-    const mid = Math.floor(median / VERSION_DAYS);
-    $('rtHist').style.setProperty('--n', bins.length);
-    $('rtHistSub').innerHTML = `Every time a limited 5&#9733; came back (${sorted.length} comebacks), by how long it took. Half came back within <b>${plural(median, 'day')}</b>, about ${Math.round(median / VERSION_DAYS)} versions.`;
+    const mid = Math.floor(median / QUARTER);
+    const n = bins.length;
+    $('rtHistSub').innerHTML = `Limited 5★ characters have come back ${sorted.length} times. Half of those took <b>${plural(median, 'day')}</b> or less, about ${Math.round(median / 42)} versions.`;
     $('rtHist').innerHTML =
-      `<div class="rt-hist-bars">${bins
-        .map((b, i) => {
-          const lo = i * VERSION_DAYS;
-          const who = b
-            .slice()
-            .sort((x, y) => x.d - y.d)
-            .map((g) => esc(g.r.c.name));
-          const list = who.length > 6 ? who.slice(0, 6).join(', ') + ` +${who.length - 6}` : who.join(', ');
-          return `<div class="rt-bin${i === mid ? ' is-mid' : ''}${b.length ? '' : ' is-zero'}" tabindex="${b.length ? 0 : -1}" style="--h:${((b.length / peak) * 100).toFixed(1)}%">
-            <i></i>${b.length ? `<span class="rt-tip" role="tooltip"><b>${plural(b.length, 'comeback')}</b>${lo}–${lo + VERSION_DAYS - 1} days later${list ? `<small>${list}</small>` : ''}</span>` : ''}
-          </div>`;
+      `<div class="rr-bars" style="--n:${n}">${bins
+        .map((who, i) => {
+          if (!who.length) return '<div class="rr-bin"></div>';
+          const names = [...new Set(who)];
+          return `<div class="rr-bin${i === mid ? ' is-mid' : ''}${i < n / 3 ? ' at-start' : i > (n * 2) / 3 ? ' at-end' : ''}" tabindex="0">${who.length}<i style="--h:${(who.length / peak).toFixed(3)}"></i>
+            <span class="rr-tip"><b>${i ? `${i * 3} to ${i * 3 + 3} months` : 'Under 3 months'}</b>${esc(names.slice(0, 6).join(', '))}${names.length > 6 ? ` and ${names.length - 6} more` : ''}</span></div>`;
         })
-        .join('')}</div>` +
-      `<div class="rt-hist-x">${bins.map((b, i) => `<span>${i % 4 === 0 ? i : ''}</span>`).join('')}</div>` +
-      `<p class="rt-hist-cap"><span class="gi-label">Versions later (42 days each)</span><span class="rt-hist-key"><i></i>median</span></p>`;
+        .join('')}</div><div class="rr-years"><span style="left:0">0</span>${Array.from({ length: Math.floor((n - 1) / 4) }, (_, i) => `<span style="left:${(((i + 1) * 4) / n) * 100}%">${plural(i + 1, 'year')}</span>`).join('')}</div>`;
   }
 
   // ---- CONTROLS ----
   $('rtEl').innerHTML =
     '<button type="button" class="gi-tab" data-v="">All</button>' +
     ELEMENTS.map((e) => `<button type="button" class="gi-tab" data-v="${e}" aria-label="${e}" title="${e}"><img src="${elIcon(e.toLowerCase())}" alt=""></button>`).join('');
-  $('rtW').innerHTML = '<button type="button" class="gi-tab" data-v="">All</button>' + WEAPONS.map((w) => `<button type="button" class="gi-tab" data-v="${w}">${w}</button>`).join('');
   $('rtQ').value = state.q;
 
   let paints = [];
@@ -449,19 +386,11 @@ export function wire(root: HTMLElement, BAG: Bag) {
       byName = Object.fromEntries((feed.characters || []).map((c) => [c.name, c]));
       T0 = banners.length ? banners[0].s : now() - 365 * DAY;
       rows = build(banners);
-      const five = rows[5];
-      const longest = five.slice().sort(SORTS.wait)[0];
-      const onNow = Object.values(rowOf).filter((r) => r.live).length;
-      $('rtFacts').innerHTML =
-        `<li><b>${five.length}</b>limited 5&#9733;</li><li><b>${rows[4].length}</b>4&#9733;</li>` +
-        (longest ? `<li>longest wait <b>${esc(longest.c.name)}, ${plural(longest.wait, 'day')}</b></li>` : '') +
-        (onNow ? `<li><b>${onNow}</b>on the wishes now</li>` : '');
       axis(banners);
       paints = [
         tray('rtRarity', () => state.rarity, (v) => ((state.rarity = +v), render())),
         tray('rtSort', () => state.sort, (v) => ((state.sort = v), render())),
         tray('rtEl', () => state.el, (v) => ((state.el = v), render())),
-        tray('rtW', () => state.w, (v) => ((state.w = v), render())),
       ];
       tray('rtTopR', () => topRarity, (v) => ((topRarity = +v), top()));
       BAG.on($('rtQ'), 'input', (e) => {
@@ -469,22 +398,21 @@ export function wire(root: HTMLElement, BAG: Bag) {
         render();
       });
       BAG.on($('rtClear'), 'click', () => {
-        state.el = state.w = state.q = '';
-        $('rtQ').value = '';
-        paints.forEach((p) => p());
-        render();
+        clear();
+        $('rtQ').focus();
       });
       top();
       render();
-      ribbon(banners);
-      records(banners);
+      wishes(banners);
+      records();
       // A shared link to one character (#c-<name>) opens their row.
       const hash = location.hash.slice(3);
       const hit = hash && Object.values(rowOf).find((r) => slug(r.c.name) === hash);
-      if (hit) setTimeout(() => go(hit.c.name), 300);
+      if (hit) BAG.later(300, () => go(hit.c.name));
     })
     .catch((err) => {
       console.error('Rerun data failed to load:', err);
-      $('rtList').innerHTML = "<p class=\"gi-box gi-empty rt-empty\">Couldn't load the banner history right now. Try again in a bit.</p>";
+      $('rtList').innerHTML = '<p class="rr-empty">Couldn\'t load the banner history right now. Try again in a bit.</p>';
+      root.querySelectorAll('[data-needs]').forEach((el) => (el.hidden = true));
     });
 }

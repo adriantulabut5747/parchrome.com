@@ -140,7 +140,7 @@ export function SkinLookup() {
   const ids = { dashed: player.uuid, raw: raw(player), ints: uuidInts(raw(player)) };
   const playing = paused === null ? true : !paused;
   return (
-    <ToolPage title="Skin" sub="Lookup.">
+    <ToolPage title="Skin Lookup">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Skin lookup">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

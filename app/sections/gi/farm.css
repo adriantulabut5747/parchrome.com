@@ -1,0 +1,131 @@
+/* /genshin-impact/farm (Dec 22 2026): the Lobby's Farm board in full. One sheet (.gi-sheet, shared.css): your own
+   characters on top, then a row per nation (book, who needs it, weapon material and its weapons). The week is a
+   table under it. Sizes follow the sheet, not the window. The picker dialog is still public/genshin-farm.css. */
+.fdb-first { padding-top: 44px; scroll-margin-top: 90px; }
+.fdb-first .mch-sec-sub b { font-weight: 600; color: var(--lb-ivory); font-variant-numeric: tabular-nums; }
+.fdb-days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 12px; }
+.fdb-days .gi-tab { min-height: 42px; gap: 8px; font-size: 14px; }
+.fdb-days em { padding: 3px 7px 4px; border-radius: 4px; background: rgba(232, 220, 214, 0.16); font: 700 11px/1.1 'Sora', sans-serif; color: var(--lb-ivory); }
+.fdb-first img { display: block; }
+
+.fdb-mine { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 18px; background: var(--lb-well); }
+.fdb-mine > p { flex: 1 1 300px; font-size: 13.5px; line-height: 1.5; color: #b4b9c1; }
+.fdb-mine > p b { display: block; margin-bottom: 2px; font-size: 14.5px; font-weight: 600; color: #fff; }
+.fdb-keys { display: flex; flex-wrap: wrap; gap: 8px; }
+.fdb-mine ul { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 12px 28px; }
+.fdb-mine li { display: flex; align-items: center; gap: 10px; }
+.fdb-mine li > b { font-size: 13.5px; font-weight: 600; color: #eceef1; }
+.fdb-mine li > b small { display: block; font-size: 12px; font-weight: 400; color: #a8adb5; }
+.fdb-mine li button { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0; border: 0; background: none; font: 600 13px/1.3 'Sora', sans-serif; color: #a8adb5; cursor: pointer; }
+.fdb-mine li button:hover { color: #fff; }
+
+.fdb-top, .fdb-row { display: grid; grid-template-columns: 124px 172px minmax(0, 1fr) 270px; align-items: center; gap: 8px 16px; padding: 0 18px; }
+.fdb-top { min-height: 40px; border-top: 1px solid rgba(255, 255, 255, 0.06); background: var(--lb-well); font: 600 12.5px/1 'Sora', sans-serif; color: #a8adb5; }
+.fdb-list { animation: fdb-in 0.22s var(--gi-ease); }
+@keyframes fdb-in { from { opacity: 0; } }
+.fdb-row { min-height: 72px; padding-block: 11px; }
+.fdb-row.is-nat { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.fdb-nat { display: flex; align-items: center; gap: 10px; font: 700 14px/1.25 'Sora', sans-serif; white-space: nowrap; color: #fff; }
+.fdb-nat img { flex: none; width: 24px; height: 24px; object-fit: contain; }
+.fdb-mat { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.fdb-mat .gi-tile { flex: none; width: 44px; height: 44px; }
+.fdb-mat > span:last-child { min-width: 0; }
+.fdb-mat b { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: #eceef1; }
+.fdb-mat small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: #a8adb5; }
+.fdb-mat button { display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; padding: 0; border: 0; background: none; font: 600 12.5px/1.5 'Sora', sans-serif; color: var(--lb-ivory); cursor: pointer; }
+.fdb-mat button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fdb-mat button svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--gi-ease); }
+.fdb-mat button[aria-expanded='true'] svg { transform: rotate(180deg); }
+.fdb-first :is(button, a):focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 6px; }
+
+.fdb-faces { display: flex; flex-wrap: wrap; gap: 6px; }
+.fdb-face { padding: 0; border: 0; border-radius: 7px; background: none; cursor: pointer; transition: transform 0.18s var(--gi-ease), box-shadow 0.18s, opacity 0.18s; }
+.fdb-faces .gi-tile { display: block; width: 40px; height: 40px; border-radius: 7px; }
+.fdb-first .fdb-face[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--lb-box), 0 0 0 4px var(--lb-ivory); }
+.fdb-row .fdb-face[aria-pressed='true'] { margin-inline: 3px; }
+/* With your own picked, everyone else steps back. */
+.fdb.has-mine .fdb-row .fdb-face[aria-pressed='false'] { opacity: 0.42; }
+.fdb.has-mine .fdb-row .fdb-face:is(:hover, :focus-visible) { opacity: 1; }
+@media (hover: hover) { .fdb-face:hover { transform: translateY(-2px); } }
+.fdb-mine .fdb-faces .gi-tile { width: 36px; height: 36px; }
+
+.fdb-row > .fdb-weps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px; margin: 6px 0 4px; padding: 12px 0 2px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.fdb-weps a { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; line-height: 1.35; color: #d3d6db; text-decoration: none; }
+.fdb-weps a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.fdb-weps .gi-tile { flex: none; width: 36px; height: 36px; }
+
+/* ---- THE WEEK ---- */
+.fdb-week { display: grid; grid-template-columns: 144px repeat(3, minmax(0, 1fr)); }
+.fdb-week > * { min-width: 0; padding: 11px 16px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.06); background: none; font-family: 'Sora', sans-serif; text-align: left; color: inherit; }
+.fdb-week > :nth-child(-n + 4) { border-top: 0; background: var(--lb-well); }
+.fdb-week button { cursor: pointer; transition: background-color 0.15s; }
+.fdb-week button:hover { background: #1e1f25; }
+.fdb-week button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.fdb-week .is-today { background: rgba(232, 220, 214, 0.045); }
+.fdb-day { font-size: 14px; font-weight: 600; color: #fff; }
+.fdb-day em { margin-left: 8px; padding: 3px 7px 4px; border-radius: 4px; background: rgba(232, 220, 214, 0.16); font: 700 11px/1 'Sora', sans-serif; color: var(--lb-ivory); }
+.fdb-cell { display: grid; gap: 8px; align-content: center; }
+.fdb-cell .fdb-mat .gi-tile { width: 32px; height: 32px; }
+.fdb-cell .fdb-mat { gap: 10px; }
+.fdb-cell .fdb-mat small { margin: 0; color: #b4b9c1; }
+.fdb-cell .fdb-mat b small { display: inline; margin-left: 7px; font-weight: 600; color: var(--lb-ivory); white-space: nowrap; }
+.fdb-week .fdb-sun { grid-column: 1 / -1; min-height: 48px; font-size: 13.5px; color: #b4b9c1; }
+.fdb-sun b { margin-right: 10px; font-weight: 600; color: #fff; }
+
+body.gi-page .fm-tips p { font-size: 13px; line-height: 1.55; color: #b4b9c1; }
+body.gi-page .fm-dlg-ttl span { font-size: 13px; }
+body.gi-page .fm-pc > span:not(.gi-tile) { overflow: visible; font-size: 12px; line-height: 1.25; white-space: normal; }
+
+@container gisheet (max-width: 860px) {
+  .fdb-top { display: none; }
+  .fdb-row { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px 14px; padding: 14px 16px; }
+  .fdb-nat { grid-column: 1 / -1; }
+  .fdb-row:not(.is-nat) { padding-top: 0; }
+  .fdb-faces { grid-area: auto / 1 / auto / -1; order: 1; }
+  .fdb-row > .fdb-weps { order: 2; margin-top: 2px; }
+  .fdb-week { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fdb-week > * { padding: 10px 12px; }
+  .fdb-week > :nth-child(-n + 4) { background: none; }
+  .fdb-week .fdb-corner { display: none; }
+  .fdb-week .fdb-day { background: var(--lb-well); }
+  .fdb-week .fdb-nat { grid-column: 1 / -1; padding-bottom: 2px; }
+  .fdb-week .fdb-cell { border-top: 0; }
+}
+@container gisheet (max-width: 520px) {
+  .fdb-mine { padding: 14px; }
+  .fdb-keys { flex: 1 1 100%; }
+  .fdb-keys .gi-key { flex: 1; justify-content: center; padding-inline: 8px; }
+  .fdb-row { padding: 14px 14px 16px; }
+  .fdb-mat { align-items: flex-start; gap: 9px; }
+  .fdb-mat .gi-tile { width: 38px; height: 38px; }
+  .fdb-mat b { font-size: 13px; }
+  .fdb-row .fdb-mat button { min-height: 44px; margin-block: -8px -12px; }
+  .fdb-faces { gap: 8px; }
+  .fdb-faces .gi-tile { width: 44px; height: 44px; }
+  .fdb-row > .fdb-weps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Three days across: the pictures and the books' names; the tabs above have the rest. */
+  .fdb-week > * { padding: 9px 8px; }
+  .fdb-week > .fdb-nat { padding: 12px 12px 0; }
+  .fdb-day { font-size: 13px; }
+  .fdb-day em { display: block; width: fit-content; margin: 4px 0 0; }
+  .fdb-cell { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px; }
+  .fdb-cell .fdb-mat { display: contents; }
+  .fdb-cell .fdb-mat .gi-tile { width: 30px; height: 30px; }
+  .fdb-cell .fdb-mat > span:last-child { grid-area: 2 / 1 / 3 / 3; }
+  .fdb-cell .fdb-mat b { font-size: 12.5px; }
+  .fdb-cell .fdb-mat b small { display: block; margin: 0; }
+  .fdb-cell .fdb-mat--w > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (max-width: 970px) {
+  .fdb-first { padding-top: 32px; }
+  .fdb-first .gi-sec-head { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .fdb-days .gi-tab { min-height: 48px; }
+}
+@media (max-width: 560px) { .fdb-days .gi-tab { flex-direction: column; gap: 4px; padding: 6px 2px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) { .fdb-list { animation: none; } .fdb-face, .fdb-mat button svg { transition: none; } }
+/* The picker on phones: a key that fits its word, and every element in view. */
+@media (max-width: 560px) {
+  body.gi-page .fm-dlg-uid .gi-look-form .gi-key { flex: none; width: auto; padding-inline: 16px; }
+  body.gi-page .fm-els { display: flex; width: 100%; }
+  body.gi-page .fm-els .gi-tab { flex: 1 1 0; min-width: 0; padding: 0; }
+}

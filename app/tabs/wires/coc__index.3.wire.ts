@@ -84,16 +84,18 @@ export default function wire(BAG: Bag) {
               if (t.id === 'trader') return 'Every day';
               if (t.id === 'legend') return 'Week ' + Math.min(4, Math.ceil(n / 7)) + ' of 4';
               if (t.id === 'season') return 'Day ' + n + ' of ' + Math.round((r.target - r.from) / DAY);
-              return live ? 'Day ' + Math.min(n, t.days) + ' of ' + t.days : 'Runs ' + t.days + ' days';
+              return live ? 'Day ' + Math.min(n, t.days) + ' of ' + t.days : 'Starts in';
             }
             function when(t, r, ms, live) {
               // Resets land on the hour in UTC, so ":00" is dropped unless the reader's zone is offset ("4:30 PM").
               var hour = r.target.toLocaleString([], r.target.getMinutes() ? { hour: 'numeric', minute: '2-digit' } : { hour: 'numeric' });
               if (t.id === 'trader') return 'Daily at ' + hour;
-              var verb = t.id === 'legend' ? 'Resets ' : t.id === 'season' ? 'New pass ' : live ? 'Ends ' : 'Starts ';
+              var upcoming = t.days > 0 && !live;
+              // Upcoming: the line above already says "Starts in", so this one is when + how long ("Tue 4 PM · 6 days").
+              var verb = upcoming ? '' : t.id === 'legend' ? 'Resets ' : t.id === 'season' ? 'New pass ' : 'Ends ';
               // Within the week the weekday and hour say it; further out, the date does ("Dec 28").
               return verb + (ms < 6 * DAY ? r.target.toLocaleString([], { weekday: 'short' }) + ' ' + hour
-                : r.target.toLocaleString([], { month: 'short', day: 'numeric' }));
+                : r.target.toLocaleString([], { month: 'short', day: 'numeric' })) + (upcoming ? ' · ' + t.days + ' days' : '');
             }
             function tick() {
               if (!seen || document.hidden) return;

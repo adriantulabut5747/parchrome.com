@@ -26,7 +26,7 @@ export default function wire(BAG: Bag) {
 (function () {
   'use strict';
 
-  var API = 'https://parchrome-coc.adriantulabut5747.workers.dev/api/coc';
+  var API = import.meta.env.DEV ? '/api/coc' : 'https://parchrome-coc.adriantulabut5747.workers.dev/api/coc';
   var CK = 'https://api.clashk.ing/v2/';
   var WATCH_KEY = 'lg-watch';
   var RECENT_KEY = 'lg-recent';

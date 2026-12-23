@@ -1,0 +1,494 @@
+/* The Player Tracker's search page (/coc/tools/player-tracker, .pf-*; Dec 22 2026). Its player and clan pages take only
+   the page's sides and the width container from here; the rest of them is tracker/record.css. Loads after
+   public/coc-tracker.css (the old site's; tiles and skeletons).
+   Under the shared banner (~/shell/PageBanner): one field and one live card, then
+   the other lookups as plain rows between hairlines, no box around them.
+   Sized by the page's own width (@container pf), not the window's: the two
+   sidebars open and close. */
+.coc-content:has(> #ptClan, > #ptProfile) {
+  padding: 0; /* the page reaches the edges; its parts keep the sides */
+}
+.pf,
+#ptClan,
+#ptProfile {
+  container: pf / inline-size;
+  --side: var(--coc-side);
+}
+.pf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  align-items: start;
+  gap: 40px clamp(32px, 6cqw, 88px);
+  padding: 32px 0 56px;
+}
+.pf-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 600px;
+  padding: 6px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 8px;
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+  transition: box-shadow 0.15s ease;
+}
+.pf-form:focus-within {
+  box-shadow: var(--card-well), 0 0 0 2px var(--lb-ivory);
+}
+.pf-form:has([aria-invalid='true']) {
+  box-shadow: var(--card-well), 0 0 0 2px var(--lb-red-text);
+}
+.pf-glass {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: 12px;
+  fill: none;
+  stroke: #9ea3ab;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.pf-form input {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  padding: 0 8px;
+  border: 0;
+  outline: none; /* the whole field lights up instead */
+  background: none;
+  color: #fff;
+  font: 600 18px 'Sora', sans-serif;
+  caret-color: var(--lb-red-text);
+}
+.pf-form input::placeholder {
+  color: #9a9fa8;
+  font-weight: 400;
+  opacity: 1;
+}
+.pf-form input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+.pf-form .th-soon-btn {
+  flex: none;
+  min-height: 50px;
+  padding: 0 24px;
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+}
+.pf-say {
+  min-height: 72px; /* two lines: her answers don't move the page */
+}
+
+/* The live card: who it is, then what players check first. */
+.pf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 424px;
+  padding: 20px 22px 22px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 10px;
+  background: rgba(17, 18, 21, 0.94);
+  box-shadow: var(--lb-shadow), 0 30px 60px -30px #000;
+}
+.pf-card[hidden] {
+  display: none;
+}
+.pf-card > * {
+  transition: opacity 0.2s ease;
+}
+.pf-card[aria-busy='true'] > * {
+  opacity: 0.45;
+}
+.pf-label {
+  margin: 0;
+  font: 600 13px/1 'Sora', sans-serif;
+  color: var(--lb-ivory-dim);
+}
+.pf-who {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+.pf-pic {
+  display: grid;
+  place-items: center;
+  height: 84px;
+}
+.pf-pic img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55));
+}
+.pf-who h2 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 800 23px/1.25 'Sora', sans-serif;
+  color: #fff;
+}
+/* The one ivory thing on the card: this is what a tag looks like. */
+.pf-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  margin: 4px 0 0 -2px;
+  padding: 0 9px;
+  border: 1.5px solid rgba(232, 220, 214, 0.45);
+  border-radius: 5px;
+  background: rgba(232, 220, 214, 0.07);
+  color: var(--lb-ivory);
+  font: 700 14px 'Sora', sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.pf-tag:hover {
+  background: rgba(232, 220, 214, 0.16);
+}
+.pf-tag:active {
+  transform: translateY(1px);
+}
+.pf-tag svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.pf-who p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 8px 0 0;
+  font: 400 13.5px/1.4 'Sora', sans-serif;
+  color: #a9aeb6;
+}
+.pf-who p img {
+  width: 24px;
+  height: 24px;
+}
+.pf-who p a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: inherit;
+  font-weight: 700;
+  color: #f2f3f5;
+  text-underline-offset: 3px;
+}
+.pf-league {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font: 400 13.5px/1.3 'Sora', sans-serif;
+  color: #a9aeb6;
+}
+.pf-league b {
+  font: 700 15px/1.3 'Sora', sans-serif;
+  color: #f2f3f5;
+}
+.pf-league span {
+  margin-left: auto;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.pf-heroes .pt-tile-art {
+  width: 52px;
+  height: 52px;
+}
+.pf-labels {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 0;
+  padding: 0;
+}
+.pf-labels li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 13.5px/1.3 'Sora', sans-serif;
+  color: #c9ccd2;
+}
+.pf-labels img {
+  width: 28px;
+  height: 28px;
+}
+.pf-facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+.pf-facts div {
+  display: grid;
+  gap: 3px;
+}
+.pf-facts dt {
+  font: 400 12.5px/1.3 'Sora', sans-serif;
+  color: #a9aeb6;
+}
+.pf-facts dd {
+  order: -1;
+  margin: 0;
+  font: 800 19px/1.2 'Sora', sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.pf .pf-open {
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  font-size: 12.5px;
+  letter-spacing: 0.07em;
+  margin-top: auto; /* the key stays at the foot of a shorter card */
+}
+.pf-open svg,
+.pf-more-head svg,
+.pf-row > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s var(--lb-ease);
+}
+.pf-open:hover svg,
+.pf-more-head a:hover svg,
+.pf-row:hover > svg {
+  transform: translateX(3px);
+}
+
+/* A hall with no picture here yet: a stone plate with its number. */
+.pt-hall-num {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 78%;
+  max-width: 88px;
+  aspect-ratio: 1;
+  border: 2px solid var(--lb-edge);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #3a3d48, #22242b);
+  box-shadow: var(--lb-btn);
+  color: #fff;
+  font: 900 16px/1 'Oxanium', sans-serif;
+}
+.pt-hall-num i {
+  font: 700 10px/1.2 'Sora', sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--lb-ivory-dim);
+}
+.pf-pic .pt-hall-num {
+  font-size: 34px;
+}
+.pf-pic .pt-hall-num i {
+  font-size: 12px;
+}
+.pf-more {
+  padding: 8px 0 72px;
+}
+.pf-more-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  min-height: 44px;
+  margin-bottom: 8px;
+}
+.pf-more-head h2 {
+  margin: 0;
+  font: 900 22px/1.15 'Orbitron Title', sans-serif;
+  text-transform: uppercase;
+  color: #f2f3f5;
+}
+.pf-more-head a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-left: auto;
+  font: 600 14px/1.3 'Sora', sans-serif;
+  color: #d4d6da;
+  text-decoration: none;
+}
+.pf-more-head a:hover {
+  color: #fff;
+}
+.pf-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pf-list li {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pf-list li:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pf-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 18px;
+  min-height: 72px;
+  padding: 8px 12px;
+  color: #8b9099;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.pf-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+}
+.pf-row-pic {
+  display: grid;
+  place-items: center;
+  height: 44px;
+}
+.pf-row-pic img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.pf-row-pic .pt-hall-num {
+  width: 42px;
+}
+.pf-row-name {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.pf-row-name b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 700 16px/1.35 'Sora', sans-serif;
+  color: #f2f3f5;
+}
+.pf-row-name span,
+.pf-row-about {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 400 13.5px/1.4 'Sora', sans-serif;
+  color: #a0a5ae;
+}
+.pf-row-fact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font: 600 14px/1.35 'Sora', sans-serif;
+  color: #d4d6da;
+}
+.pf-row-fact > span {
+  flex: 1;
+  font: inherit;
+}
+.pf-row .pt-sk {
+  width: 60%;
+}
+:is(.pf, #ptClan, #ptProfile) :is(a, button):focus-visible {
+  outline: 2px solid var(--lb-ivory);
+  outline-offset: 2px;
+}
+
+/* The card goes under the field; on a tablet it keeps the field's width. */
+@container pf (max-width: 859px) {
+  .pf-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .pf-card {
+    max-width: 600px;
+  }
+}
+@container pf (max-width: 599px) {
+  .pf-row {
+    grid-template-columns: 40px minmax(0, 1fr) minmax(0, max-content);
+    gap: 12px;
+    min-height: 68px;
+    padding: 8px 2px;
+  }
+  .pf-row-about,
+  .pf-row > svg {
+    display: none;
+  }
+  .pf-row-fact {
+    max-width: 116px;
+    font-size: 12.5px;
+    text-align: right;
+  }
+  .pf-row-fact .pt-sk {
+    width: 72px;
+  }
+  .pf-more-head {
+    flex-wrap: wrap;
+  }
+  .pf-more-head a {
+    margin-left: 0;
+  }
+}
+@media (max-width: 970px) {
+  .pf,
+  #ptClan,
+  #ptProfile {
+    --side: 16px;
+  }
+  .pf-hero {
+    padding-block: 18px 32px;
+  }
+  .pf-form input {
+    font-size: 16px; /* 16px+ so iOS doesn't zoom into the field */
+  }
+  .pf-form .th-soon-btn {
+    padding: 0 18px;
+  }
+  .pf-glass {
+    margin-left: 8px;
+  }
+  .pf-card {
+    min-height: 408px;
+    padding: 16px 16px 18px;
+  }
+  .pf-tag {
+    min-height: 36px;
+  }
+  .pf-heroes {
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .pf-heroes .pt-tile-art {
+    width: clamp(40px, 12.4vw, 56px);
+    height: clamp(40px, 12.4vw, 56px);
+  }
+  .pf-more {
+    padding-bottom: 48px;
+  }
+  .pf-more-head h2 {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf *,
+  .pt-hall-num {
+    transition: none;
+  }
+}

@@ -3093,7 +3093,7 @@
   "key": "coc/tools/army-maker",
   "path": "/coc/tools/army-maker",
   "title": "CoC Army Maker | Clash of Clans | Parchrome",
-  "description": "Build a CoC army for any Town Hall from TH8 to TH18, then copy a link that opens it in Clash of Clans.",
+  "description": "Build a CoC army for any Town Hall from TH8 to TH19, then copy a link that opens it in Clash of Clans.",
   "themeColor": null,
   "canonical": "https://parchrome.netlify.app/coc/tools/army-maker",
   "meta": [
@@ -3111,7 +3111,7 @@
    },
    {
     "property": "og:description",
-    "content": "Build a CoC army for any Town Hall from TH8 to TH18, then copy a link that opens it in Clash of Clans."
+    "content": "Build a CoC army for any Town Hall from TH8 to TH19, then copy a link that opens it in Clash of Clans."
    },
    {
     "property": "og:url",
@@ -22291,25 +22291,9 @@
    },
    {
     "href": "/11layout.css"
-   },
-   {
-    "href": "/article-cards.css"
-   },
-   {
-    "inline": "index.0.css"
-   },
-   {
-    "inline": "index.1.css"
    }
   ],
-  "scripts": [
-   {
-    "inline": "index.0.js"
-   },
-   {
-    "src": "/article-cards.js?v=20261031logo"
-   }
-  ],
+  "scripts": [],
   "jsonLd": [],
   "loader": true,
   "topBar": true,
@@ -26399,8 +26383,8 @@
  {
   "key": "tekken/index",
   "path": "/tekken/",
-  "title": "AC | Tekken Discover",
-  "description": "",
+  "title": "Tekken 8 Fighters, Move Search and Combo Maker | Parchrome",
+  "description": "All 43 Tekken 8 fighters with a search over every move, a combo maker that writes in your controller's buttons, the rank ladder, and the best Tekken 8 and Tekken 7 matches to watch.",
   "themeColor": null,
   "canonical": null,
   "meta": [],
@@ -26408,22 +26392,13 @@
   "gameNav": "tekken",
   "styles": [
    {
-    "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-   },
-   {
     "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
    },
    {
     "href": "/11layout.css"
    },
    {
-    "inline": "tekken__index.0.css"
-   },
-   {
-    "inline": "tekken__index.1.css"
-   },
-   {
-    "inline": "tekken__index.2.css"
+    "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
    }
   ],
   "scripts": [],
@@ -26448,14 +26423,14 @@
    "off": false
   },
   "more": {
-   "headerClass": "more-sheet-header",
-   "headerHtml": "<div class=\"more-sheet-title\">Tekken Contents</div>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+   "headerClass": "more-sheet-header mx-hdr",
+   "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/tekken.jpg\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Tekken Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
    "listClass": "more-list",
    "selfBuilt": false
   },
   "footer": true,
   "mainClass": "coc-main",
-  "contentFile": "tekken__index.html",
+  "contentFile": null,
   "extrasFile": null,
   "partsFile": "tekken__index.parts.json"
  },
@@ -26541,8 +26516,8 @@
  {
   "key": "valorant/agents/breach",
   "path": "/valorant/agents/breach",
-  "title": "Breach Valorant Guide: Abilities, Release Date and Lore | Parchrome",
-  "description": "Breach in Valorant: Initiator, released April 7, 2020 (Closed beta). Every ability (Aftershock, Flashpoint, Fault Line, Rolling Thunder), real name, origin and release order. The bionic Swede Breach fires powerful, targeted kinetic blasts to aggressively clear a path through enemy ground. The damage",
+  "title": "Breach Valorant Guide: How to Play, Stuns, Flashes and Lineups | Parchrome",
+  "description": "Picked Breach and don't know how to play? The six things to do first, when to stun and when to flash, an attack and defense plan, and full site plans with clips.",
   "themeColor": "#0a0a0b",
   "canonical": null,
   "meta": [],
@@ -26620,8 +26595,8 @@
  {
   "key": "valorant/agents/brimstone",
   "path": "/valorant/agents/brimstone",
-  "title": "Brimstone Valorant Guide: Abilities, Release Date and Lore | Parchrome",
-  "description": "Brimstone in Valorant: Controller, released April 7, 2020 (Closed beta). Every ability (Stim Beacon, Incendiary, Sky Smoke, Orbital Strike), real name, origin and release order. Joining from the U.S.A., Brimstone's orbital arsenal ensures his squad always has the advantage. His ability to deliver ut",
+  "title": "Brimstone Valorant Guide: How to Play, Smokes and Lineups | Parchrome",
+  "description": "Picked Brimstone and don't know how to play? The six things to do first, where to smoke on every map, when to use fire and the ult, and easy lineups with clips.",
   "themeColor": "#0a0a0b",
   "canonical": null,
   "meta": [],
@@ -27015,8 +26990,8 @@
  {
   "key": "valorant/agents/fade",
   "path": "/valorant/agents/fade",
-  "title": "Fade Valorant Guide: Abilities, Release Date and Lore | Parchrome",
-  "description": "Fade in Valorant: Initiator, released April 27, 2022 (Patch 4.08). Every ability (Prowler, Seize, Haunt, Nightfall), real name, origin and release order. Turkish bounty hunter Fade unleashes the power of raw nightmare to seize enemy secrets. Attuned with terror itself, she hunts down targets and rev",
+  "title": "Fade Valorant Guide: How to Play, Haunts and Lineups | Parchrome",
+  "description": "Picked Fade and don't know how to play? The six things to do first, how to use Haunt and Prowlers together, an attack and defense plan, and Haunt lineups with clips.",
   "themeColor": "#0a0a0b",
   "canonical": null,
   "meta": [],
@@ -27094,8 +27069,8 @@
  {
   "key": "valorant/agents/gekko",
   "path": "/valorant/agents/gekko",
-  "title": "Gekko Valorant Guide: Abilities, Release Date and Lore | Parchrome",
-  "description": "Gekko in Valorant: Initiator, released March 7, 2023 (Patch 6.04). Every ability (Mosh Pit, Wingman, Dizzy, Thrash), real name, origin and release order. Gekko the Angeleno leads a tight-knit crew of calamitous creatures. His buddies bound forward, scattering enemies out of the way, with Gekko chasi",
+  "title": "Gekko Valorant Guide: How to Play, Wingman Tips and Lineups | Parchrome",
+  "description": "Picked Gekko and don't know how to play? The six things to do first, how Wingman plants and defuses, when to pick your buddies up, and Mosh Pit lineups with clips.",
   "themeColor": "#0a0a0b",
   "canonical": null,
   "meta": [],
@@ -27568,8 +27543,8 @@
  {
   "key": "valorant/agents/kay-o",
   "path": "/valorant/agents/kay-o",
-  "title": "KAY/O Valorant Guide: Abilities, Release Date and Lore | Parchrome",
-  "description": "KAY/O in Valorant: Initiator, released June 22, 2021 (Patch 3.0). Every ability (FRAG/ment, FLASH/drive, ZERO/point, NULL/cmd), real name, origin and release order. KAY/O is a machine of war built for a single purpose: neutralizing radiants. His power to Suppress enemy abilities dismantles his oppon",
+  "title": "KAY/O Valorant Guide: How to Play, Knives, Flashes and Lineups | Parchrome",
+  "description": "Picked KAY/O and don't know how to play? The six things to do first, when to throw the knife, which flash to use, an attack and defense plan, and lineups with clips.",
   "themeColor": "#0a0a0b",
   "canonical": null,
   "meta": [],
@@ -28279,8 +28254,8 @@
  {
   "key": "valorant/agents/skye",
   "path": "/valorant/agents/skye",
-  "title": "Skye Valorant Guide: Abilities, Release Date and Lore | Parchrome",
-  "description": "Skye in Valorant: Initiator, released October 27, 2020 (Patch 1.11). Every ability (Regrowth, Trailblazer, Guiding Light, Seekers), real name, origin and release order. Hailing from Australia, Skye and her band of beasts trailblaze the way through hostile territory. With her creations hampering the ",
+  "title": "Skye Valorant Guide: How to Play, Flashes and Lineups | Parchrome",
+  "description": "Picked Skye and don't know how to play? The six things to do first, how to pop a bird at the right time, when to heal, an attack and defense plan, and flashes with clips.",
   "themeColor": "#0a0a0b",
   "canonical": null,
   "meta": [],
@@ -28358,8 +28333,8 @@
  {
   "key": "valorant/agents/sova",
   "path": "/valorant/agents/sova",
-  "title": "Sova Valorant Guide: Abilities, Release Date and Lore | Parchrome",
-  "description": "Sova in Valorant: Initiator, released April 7, 2020 (Closed beta). Every ability (Owl Drone, Shock Bolt, Recon Bolt, Hunter's Fury), real name, origin and release order. Born from the eternal winter of Russia's tundra, Sova tracks, finds, and eliminates enemies with ruthless efficiency and precision",
+  "title": "Sova Valorant Guide: How to Play, Tips and Lineups | Parchrome",
+  "description": "Picked Sova and don't know how to play? The six things to do first, when to use each ability, an attack and defense plan, and the arrows to learn on every map with clips.",
   "themeColor": "#0a0a0b",
   "canonical": null,
   "meta": [],
@@ -28437,8 +28412,8 @@
  {
   "key": "valorant/agents/tejo",
   "path": "/valorant/agents/tejo",
-  "title": "Tejo Valorant Guide: Abilities, Release Date and Lore | Parchrome",
-  "description": "Tejo in Valorant: Initiator, released January 8, 2025 (Patch 10.00). Every ability (Stealth Drone, Special Delivery, Guided Salvo, Armageddon), real name, origin and release order. A veteran intelligence consultant from Colombia, Tejo’s ballistic guidance system pressures the enemy to relinquish the",
+  "title": "Tejo Valorant Guide: How to Play, Missiles and Lineups | Parchrome",
+  "description": "Picked Tejo and don't know how to play? The six things to do first, when to fire your missiles, an attack and defense plan, and stun lineups and ults with clips.",
   "themeColor": "#0a0a0b",
   "canonical": null,
   "meta": [],
@@ -29149,7 +29124,7 @@
   "key": "valorant/crosshairs",
   "path": "/valorant/crosshairs",
   "title": "Valorant Crosshair Maker | Parchrome",
-  "description": "Make a Valorant crosshair on real map shots, test it walking and spraying, then copy the profile code into the game. Paste any code to see how it's built.",
+  "description": "Make a Valorant crosshair on real walls and maps from the game, try it moving and shooting, then copy the profile code into Valorant. Paste any code to change it.",
   "themeColor": "#0a0a0b",
   "canonical": null,
   "meta": [],

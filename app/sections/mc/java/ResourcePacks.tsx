@@ -73,7 +73,7 @@ function PackBoard() {
 
 export function ResourcePacks() {
   return (
-    <JavaPage sub="Packs." sora>
+    <JavaPage title="Packs">
       <div className="mch-ch mch-ch--surface" id="ch-packs" role="region" aria-label="Resource packs">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-packs" aria-labelledby="mc-packs-t">

@@ -1,0 +1,41 @@
+{
+  "glow": "#a3582f",
+  "art": [0.827, 0.5],
+  "line": "Yes, a bear. He reaches further than you, hits harder than you, and most people don’t know what he does.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+3", "on block", "His turn, even if they block the running bear"], ["68", "damage", "Best combo on this page"]],
+  "good": [
+    ["Reach and weight", "Huge paws, huge damage."],
+    ["Catches people swinging", "His jab string `1,1,1` launches on a counter hit."],
+    ["Odd shape", "Lows miss him more often than you would think, and his hunting stance slips under attacks."]
+  ],
+  "bad": [
+    ["The biggest target", "Some combos only work on bears, and he can hardly sidestep."],
+    ["Lives on surprise", "Once you know his strings, he has to work much harder."],
+    ["Unsafe", "Most of his lows and some of his main moves get him launched."]
+  ],
+  "learn": [
+    ["f+2,1", "The punish", "For moves that are -12 or worse. Big damage, safe, and it sticks them to a wall."],
+    ["1+2", "The Heat starter", "Bear breath. For moves that are -13, but only then: it is unsafe."],
+    ["df+2,1", "The launcher", "For moves that are -15 or worse."],
+    ["ws2", "After you block a low", "Do it as you stand up. It launches at -15."],
+    ["1,1,1", "The trap", "Use it when they keep pressing. If it hits them out of a move, it launches."],
+    ["db+4", "The low", "He spins and it hurts, but blocked, it is a free launch for them."]
+  ],
+  "punish": {
+    "stand": [[10, "2,1"], [12, "f+2,1"], [13, "1+2"], [14, "db+1,2"], [15, "df+2,1", 68], [16, "uf+3", 63]],
+    "crouch": [[11, "ws4"], [13, "ws1,2"], [15, "ws2", 62]]
+  },
+  "combos": [
+    {"name": "Kuma Musou", "from": ["df+2,1"], "list": [["Easy", 63, "u+1+2,3+4 HBS.1 b+2,2,1 T! uf+2 b+1"], ["Main", 68, "u+1+2,3+4 HBS.1 b+2,1,3+4 HBS.d+1+2 HBS.df+2 T! dash uf+2 b,f+2"]]},
+    {"name": "Mad Angler", "from": ["ws2"], "list": [["Main", 62, "b+2,1 b+2,1,3+4 HBS.d+1+2 HBS.df+2 T! dash uf+2 b,f+2"]]},
+    {"name": "uf+3", "from": ["uf+3"], "list": [["Main", 63, "b+2,1 b+2,1,3+4 HBS.d+1+2 HBS.df+2 T! uf+2 b+1"]]},
+    {"name": "At the wall", "from": [], "list": [["Main", 0, "b+2,1 d+1+2"]]}
+  ],
+  "versus": [
+    ["He can’t step", "Use moves that others walk around. He won’t."],
+    ["Block all of it, then hit", "Many strings are unsafe at the end. Wait for the last hit."],
+    ["Watch for the slow lows", "His strong lows can be seen. Block or parry them, then launch."]
+  ],
+  "stances": [["HBS", "Hunting", "3+4"], ["ROL", "Bear Roll", "FC.1+2"], ["SIT", "Bear Sit", "d+3+4"]],
+  "taken": "2026-12-22"
+}

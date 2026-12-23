@@ -64,8 +64,8 @@ export function Wired({ className, wire, children, after }: { className: string;
       const label = copy.querySelector('span');
       navigator.clipboard.writeText(copy.dataset.copy || '').then(() => {
         copy.classList.add('is-done');
-        if (label) label.textContent = 'Copied';
-        b.later(1500, () => { copy.classList.remove('is-done'); if (label) label.textContent = 'Copy'; });
+        if (label) { copy.dataset.was ??= label.textContent || ''; label.textContent = 'Copied'; }
+        b.later(1500, () => { copy.classList.remove('is-done'); if (label) label.textContent = copy.dataset.was!; });
       }, () => {});
     });
     return () => b.done();

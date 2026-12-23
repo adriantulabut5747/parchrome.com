@@ -1,15 +1,25 @@
 // /genshin-impact/codes (ported from genshin-codes.js): every active code (feed `codes`), How to redeem (the
 // cursor walks a drawn Paimon Menu), every expired code (feed `expired`) with a "check a code" box, and the FAQ.
 import { useEffect, useRef, useState } from 'react';
-import { feed as getFeed, type Code } from './core';
-import { CodeRow, More, Primo } from './parts';
+import { feed as getFeed, u, type Code } from './core';
+import { Head, CopyKey, More, Primo } from './parts';
 import { GiMain } from './skeleton';
+import './codes.css';
 
 const SHOW = 24; // expired codes shown before "Show all"
 // Reward icons the mail shows, by item name (yatta item ids).
 const ITEM: Record<string, string | number> = { Primogem: '/images/genshin/primogem.webp', Mora: 202, "Hero's Wit": 104003, "Adventurer's Experience": 104002, 'Mystic Enhancement Ore': 104013, 'Fine Enhancement Ore': 104012 };
 const ASSET_ITEM = (id: number) => 'https://gi.yatta.moe/assets/UI/UI_ItemIcon_' + id + '.png';
 const SCENES = ['menu', 'set', 'dlg', 'mail'];
+/** "Mora ×20000" -> its name and count. */
+const reward = (r: string) => {
+  const m = r.match(/^(.*?)\s*[×x]\s*([\d,]+)$/);
+  return { name: m ? m[1] : r, n: m ? +m[2].replace(/,/g, '') : 0 };
+};
+const itemSrc = (name: string) => (typeof ITEM[name] === 'number' ? ASSET_ITEM(ITEM[name]) : u(ITEM[name]));
+const DAY = (d: string) => Date.parse(d + 'T00:00:00Z');
+const date = (d: string) => new Date(DAY(d)).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC', ...(d.slice(0, 4) !== String(new Date().getFullYear()) && { year: 'numeric' }) });
+const AGO = new Intl.RelativeTimeFormat('en', { numeric: 'auto' }); // today, yesterday, 5 days ago
 const norm = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
 const STEPS: [string, string][] = [
   ['Open the Paimon Menu', 'Press Esc on PC, or tap Paimon in the top-left corner on mobile. Codes unlock at Adventure Rank 10.'],
@@ -88,12 +98,41 @@ function useRedeemDemo(code: Code | null | undefined, stage: React.RefObject<HTM
   return { step, typed, play: (i: number) => play.current(i, true) };
 }
 
+/** One code: a tick for "claimed", what it gives in full, when it went out, Copy + Redeem (HoYoverse's gift page). */
+function Row({ c, done, onDone }: { c: Code; done: boolean; onDone: (on: boolean) => void }) {
+  const isNew = c.start && Date.now() - DAY(c.start) < 7 * 864e5;
+  return (
+    <li className={'cdb-row' + (done ? ' is-done' : '')}>
+      <label className="cdb-tick"><input type="checkbox" checked={done} onChange={e => onDone(e.target.checked)} aria-label={`I claimed ${c.code}`} /></label>
+      <div className="cdb-code">
+        <b>{c.code}</b>
+        {c.start ? <small>{isNew ? <em>New</em> : null}Out since {date(c.start)}{c.end ? `, ends ${date(c.end)}` : ''}</small> : null}
+      </div>
+      <ul className="cdb-rw">
+        {(c.rewards || []).map(reward).map(r => (
+          // The feed has Hero's Wit by the thousand on one code: a slip of its source, so that count is left out.
+          <li key={r.name}>{ITEM[r.name] ? <img src={itemSrc(r.name)} alt="" width="24" height="24" loading="lazy" decoding="async" /> : null}<span>{r.name}{r.n && !(r.name === "Hero's Wit" && r.n > 999) ? <b> ×{r.n.toLocaleString('en-US')}</b> : null}</span></li>
+        ))}
+      </ul>
+      <div className="cdb-acts">
+        <CopyKey code={c.code}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></CopyKey>
+        <a className="gi-key" href={'https://genshin.hoyoverse.com/en/gift?code=' + encodeURIComponent(c.code)} target="_blank" rel="noopener" aria-label={'Redeem ' + c.code}>
+          Redeem<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M10 6H4v14h14v-6" /></svg>
+        </a>
+      </div>
+    </li>
+  );
+}
+const WAIT: Code = { code: 'XXXXXXXXXXXX', rewards: ['Primogem ×60', "Adventurer's Experience ×5"], primos: 60, start: '2026-12-04' };
+
 export function Codes() {
+  const [claimed, setClaimed] = useState<string[]>([]);
   const [data, setData] = useState<{ active: Code[]; expired: Code[] } | 'failed' | null>(null);
   const [q, setQ] = useState('');
   const [all, setAll] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    try { setClaimed((JSON.parse(localStorage.getItem('gi-codes-claimed') || '[]') as unknown[]).filter((x): x is string => typeof x === 'string')); } catch { /* the page works without it */ }
     // The month in the title, so a search result never looks stale.
     document.title = document.title.replace(/\(.*?\)/, '(' + new Date().toLocaleString('en', { month: 'long', year: 'numeric' }) + ')');
     getFeed().then(f => setData({ active: f.codes || [], expired: f.expired || [] }), err => {
@@ -104,81 +143,68 @@ export function Codes() {
   const ok = data && data !== 'failed' ? data : null;
   const active = ok?.active || [];
   const expired = ok?.expired || [];
+  // Two groups, newest first; a code with no known date goes last.
+  const byDate = [...active].sort((a, b) => (b.start || '').localeCompare(a.start || ''));
+  const groups: [string, Code[]][] = ok ? [['With Primogems', byDate.filter(c => c.primos)], ['Mora and materials', byDate.filter(c => !c.primos)]] : [['With Primogems', Array(8).fill(WAIT)]];
+  // The real release date from the feed, so this line grows old if the feed stops.
+  const newest = byDate[0]?.start;
+  const nDone = active.filter(c => claimed.includes(c.code)).length;
+  const mark = (code: string, on: boolean) => {
+    // Only codes that still work are kept, so the list never grows.
+    const next = active.map(c => c.code).filter(x => (x === code ? on : claimed.includes(x)));
+    setClaimed(next);
+    try { localStorage.setItem('gi-codes-claimed', JSON.stringify(next)); } catch { /* private mode */ }
+  };
   const sum = active.reduce((a, c) => a + (c.primos || 0), 0);
   const demo = useRedeemDemo(data === null ? undefined : active.find(c => c.primos) || active[0] || null, stage);
   const code = data === null ? null : active.find(c => c.primos) || active[0];
   const nq = norm(q);
   const hits = nq ? expired.filter(c => c.code.includes(nq)) : expired;
   const list = nq || all ? hits : hits.slice(0, SHOW);
-  let msg: React.ReactNode = null;
-  if (ok && nq) {
-    if (active.some(c => c.code === nq)) msg = <><b>{nq}</b> still works: it's in Active codes above.</>;
-    else if (expired.some(c => c.code === nq)) msg = <><b>{nq}</b> has expired.</>;
-    else if (!hits.length) msg = <><b>{nq}</b> isn't on our list. Check the spelling, or it may be too new or never existed.</>;
+  // Klee answers the box.
+  let msg: React.ReactNode = 'Not sure a code still works? Type it in the box and Klee checks it for you!';
+  if (data && !expired.length) msg = 'Klee can\'t find the list of expired codes right now. Try again in a bit!';
+  else if (ok && nq) {
+    if (active.some(c => c.code === nq)) msg = <><strong>{nq}</strong> still works! It's in Active codes, at the top of this page.</>;
+    else if (expired.some(c => c.code === nq)) msg = <><strong>{nq}</strong> has expired.</>;
+    else if (hits.length) msg = `${hits.length} expired ${hits.length === 1 ? 'code has' : 'codes have'} that in ${hits.length === 1 ? 'it' : 'them'}. Type the whole code and Klee will know for sure.`;
+    else msg = <><strong>{nq}</strong> isn't on Klee's list. Check the spelling. It may also be brand new.</>;
   }
   const gifts = (code?.rewards || (data === null ? [] : ['Primogem ×50'])).map((r, i) => {
-    const m = r.match(/^(.*?)\s*[×x]\s*([\d,]+)$/);
-    if (!m || !ITEM[m[1]]) return null;
-    const src = typeof ITEM[m[1]] === 'string' ? (ITEM[m[1]] as string) : ASSET_ITEM(ITEM[m[1]] as number);
-    return <span key={i} className="gr-gift"><img src={src} alt="" /><b>{m[2]}</b></span>;
+    const { name, n } = reward(r);
+    return ITEM[name] ? <span key={i} className="gr-gift"><img src={itemSrc(name)} alt="" /><b>{n}</b></span> : null;
   });
   return (
     <div className="coc-content">
       <GiMain className="gi gi--klee">
         <div className="gi-frame">
-          {/* HEADER: the shared .gi-tb (genshin.css). Facts filled from the feed. */}
-          <header className="gi-tb">
-            <img className="gi-tb-art" src="/images/genshin/art/moonlit-shore.webp" alt="" fetchPriority="high" />
-            {' '}
-            <div className="gi-tb-body">
-              <img className="gi-tb-icon" src="/images/genshin/primogem.webp" alt="" width="76" height="76" />
-              {' '}
-              <div className="gi-tb-copy">
-                <h1 className="gi-title">
-                  <span className="gi-vh">Genshin Impact </span>
-                  Redeem{' '}
-                  <em>codes</em>
-                </h1>
-                <p className="gi-tb-desc">Every code that works right now and what it gives. Copy it, or open the official gift page with the code filled in.</p>
-                <ul className="gi-tb-facts" id="cdFacts">
-                  {ok ? <>
-                    <li><b>{active.length}</b>active code{active.length === 1 ? '' : 's'}</li>
-                    {sum ? <li><b>{sum.toLocaleString()}</b>Primogems</li> : null}
-                    {expired.length ? <li><b>{expired.length}</b>expired</li> : null}
-                  </> : data === null ? <><li data-gk="" inert><b>13</b>active codes</li><li data-gk="" inert><b>540</b>Primogems</li><li data-gk="" inert><b>272</b>expired</li></> : null}
-                </ul>
-              </div>
-            </div>
-          </header>
-          {/* ACTIVE: every live code (GI.codeRow, genshin-core.js). */}
-          <section className="gi-sec cd-first" id="active" aria-labelledby="cdActiveT">
+          <Head title="Redeem codes" icon="/images/genshin/primogem.webp" art="/images/genshin/art/moonlit-shore.webp">Every code that works right now, and everything it gives you.</Head>
+          {/* ACTIVE: every live code on one sheet, the ones with Primogems first. The ticks stay in this browser. */}
+          <section className="gi-sec cdb-first" id="active" aria-labelledby="cdActiveT">
             <header className="gi-sec-head">
               <div>
                 <h2 className="gi-title" id="cdActiveT">
                   Active{' '}
                   <em>codes.</em>
                 </h2>
-                <p className="mch-sec-sub" id="cdActiveSub">
-                  {sum ? `${active.length} codes worth ${sum.toLocaleString()} Primogems, checked every three hours. Redeem opens the official gift page with the code filled in.` : 'Checked every three hours. Redeem opens the official gift page with the code filled in.'}
-                </p>
+                {newest || data === null ? <p className="cdb-fresh" data-gk={ok ? undefined : ''}><b>{ok ? active.length : 19} codes</b> work right now. The newest came out <b>{newest ? AGO.format(-Math.max(0, Math.floor((Date.now() - DAY(newest)) / 864e5)), 'day') : '5 days ago'}</b>.</p> : null}
+                <p className="mch-sec-sub" id="cdActiveSub">Redeem opens the official gift page with the code filled in. Tick a code once you've claimed it.</p>
               </div>
+              {' '}
+              <p className="cdb-count" role="status" hidden={!active.length}><b>{nDone} of {active.length}</b> claimed</p>
             </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span id="cdKlee">
-                  {data === null ? 'Klee is hunting for codes…' : data === 'failed' ? 'Klee couldn\'t find the codes. Try again in a bit!' : active.length
-                    ? `Klee found ${active.length} code${active.length === 1 ? '' : 's'}${sum ? ` worth ${sum.toLocaleString()} Primogems` : ''}! Redeem them before they run out.`
-                    : 'No codes right now. Klee is watching for the next livestream!'}
-                </span>
-              </p>
-            </div>
-            <div className="gi-codes" id="cdList">
-              {data === 'failed' ? <p className="gi-box gi-empty">Couldn't load the codes right now. Try again in a bit.</p>
-                : ok ? (active.length ? active.map(c => <CodeRow key={c.code} c={c} />) : <p className="gi-box gi-empty">No active codes right now. New ones usually come with the next version's livestream.</p>)
-                  : [0, 1, 2, 3, 4, 5].map(i => <div key={i} data-gk="" inert><CodeRow c={{ code: 'XXXXXXXXXXXX', rewards: ['Primogem ×60, Adventurer\'s Experience ×5'], primos: 60 }} /></div>)}
-            </div>
+            {data === 'failed' ? <p className="gi-box gi-empty">Couldn't load the codes right now. Try again in a bit.</p>
+              : ok && !active.length ? <p className="gi-box gi-empty">No active codes right now. New ones usually come with the next version's livestream.</p>
+                : (
+                  <div className="gi-sheet" id="cdList" data-gk={ok ? undefined : ''} inert={!ok}>
+                    {groups.filter(g => g[1].length).map(([name, list]) => (
+                      <section key={name} aria-label={name}>
+                        <h3 className="cdb-group">{name}<span>{list.length} {list.length === 1 ? 'code' : 'codes'}{name.endsWith('Primogems') && sum ? <>, <Primo size={16} />{sum.toLocaleString('en-US')} in all</> : null}</span></h3>
+                        <ul>{list.map((c, i) => <Row key={ok ? c.code : i} c={c} done={claimed.includes(c.code)} onDone={on => mark(c.code, on)} />)}</ul>
+                      </section>
+                    ))}
+                  </div>
+                )}
           </section>
           <section className="gi-sec" id="redeem" aria-labelledby="cdHowT">
             <header className="gi-sec-head">
@@ -404,18 +430,17 @@ export function Codes() {
               </div>
             </div>
           </section>
-          {/* EXPIRED: every code that no longer works, with a check box ("is my code dead?"). */}
+          {/* EXPIRED: every code that no longer works, with a check box ("is my code dead?"): Klee answers it. */}
           <section className="gi-sec" id="expired" aria-labelledby="cdOldT">
-            <header className="gi-sec-head cd-old-head">
+            <header className="gi-sec-head cdb-old-head">
               <div>
                 <h2 className="gi-title" id="cdOldT">
                   Expired{' '}
                   <em>codes.</em>
                 </h2>
-                <p className="mch-sec-sub" id="cdOldSub">{ok && !expired.length ? "The expired list isn't available right now." : 'Codes that no longer work. Type one to check it.'}</p>
               </div>
               {' '}
-              <label className="lb-search cd-find" htmlFor="cdQ">
+              <label className="lb-search cdb-find" htmlFor="cdQ">
                 <span className="gi-vh">Check a code</span>
                 {' '}
                 <input id="cdQ" className="lb-search-input" type="search" placeholder="Check a code" autoComplete="off" autoCapitalize="characters" spellCheck="false" value={q} onChange={e => setQ(e.target.value)} />
@@ -432,41 +457,22 @@ export function Codes() {
               <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
               <p>
                 <b>Klee</b>
-                <span>Not sure a code still works? Type it in the box and Klee checks it for you!</span>
+                <span id="cdCheck" aria-live="polite">{msg}</span>
               </p>
             </div>
-            <p className="cd-check" id="cdCheck" aria-live="polite">{msg}</p>
-            <div className="cd-old" id="cdOld">
-              {ok ? list.map(c => (
-                <span key={c.code} className={'cd-chip' + (nq && c.code === nq ? ' is-hit' : '')}><b>{c.code}</b>{c.primos ? <span className="gi-primo"><Primo />{c.primos}</span> : null}</span>
-              )) : data === null ? Array.from({ length: 24 }, (_, i) => <span key={i} className="cd-chip" data-gk="" inert><b>XXXXXXXXXXXX</b></span>) : null}
-            </div>
-            {' '}
-            <button type="button" className="gi-key cd-more" id="cdMore" hidden={!ok || !!nq || all || expired.length <= SHOW} onClick={() => setAll(true)}>
-              {ok ? `Show all ${expired.length}` : 'Show all'}
-            </button>
-          </section>
-          {/* ASK KLEE (Oct 27 2026; was "Code questions"): the short FAQ (.gi-qa--short, genshin.css "KLEE PIECES")
-               + the shared feedback box (11layout.js). Same four answers as before. */}
-          <section className="gi-sec gi-qa gi-qa--short" id="faq" aria-labelledby="cdFaqT">
-            <div className="gi-qa-side">
-              <header className="gi-sec-head">
-                <div>
-                  <h2 className="gi-title" id="cdFaqT">
-                    Ask{' '}
-                    <em>Klee.</em>
-                  </h2>
-                </div>
-              </header>
-              <div className="gi-klee">
-                <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-                <p>
-                  <b>Klee</b>
-                  <span>Klee has redeemed every code there is! Tell Klee what else you want to know.</span>
-                </p>
+            {data === null || list.length ? (
+              <div className="gi-sheet" id="cdOld">
+                <ul className="cdb-old" data-gk={ok ? undefined : ''} inert={!ok}>
+                  {(ok ? list : Array<Code>(SHOW).fill(WAIT)).map((c, i) => (
+                    <li key={ok ? c.code : i} className={nq && c.code === nq ? 'is-hit' : undefined}>{c.code}</li>
+                  ))}
+                </ul>
+                {ok && !nq && !all && expired.length > SHOW ? <button type="button" className="cdb-more" id="cdMore" onClick={() => setAll(true)}>Show all {expired.length}</button> : null}
               </div>
-              <div data-feedback="" />
-            </div>
+            ) : null}
+          </section>
+          <section className="gi-sec" id="faq" aria-labelledby="cdFaqT">
+            <header className="gi-sec-head"><div><h2 className="gi-title" id="cdFaqT">Ask <em>Klee.</em></h2></div></header>
             <div className="gi-qa-list">
               <details className="gi-qa-item" name="qa">
                 <summary>
@@ -478,42 +484,6 @@ export function Codes() {
                 </summary>
                 <div className="gi-qa-a">
                   <p>Codes only work from Adventure Rank 10, once per account, and only until they expire. Check the spelling (Copy above avoids typos). If it's listed under Expired codes, it's gone for good.</p>
-                </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/timeline.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">Where are my rewards?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>In your in-game Mail, the envelope in the Paimon Menu, whether you redeemed in the game or on the gift page. Claim them before the letter expires.</p>
-                </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/player.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">Can I redeem without opening the game?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>Yes. Redeem opens HoYoverse's official gift page with the code filled in. Log in, pick your server and character, and the rewards are mailed to you in the game.</p>
-                </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/timers.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">When do new codes come out?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>Most arrive during the Special Program livestream before each new version, three at a time, and those expire quickly. Others come with events and collaborations. This page checks for new codes every three hours.</p>
                 </div>
               </details>
             </div>

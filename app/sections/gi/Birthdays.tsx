@@ -1,387 +1,277 @@
-import { More } from './parts';
-import { Swap, Wired } from './Wired';
-import { wire } from './Birthdays.wire';
+// /genshin-impact/birthdays: who has a birthday next, the letter they send, the whole year, and your own birthday.
+// Data: the feed's characters (birthday [m, d]) + genshin-birthdays.json (scripts/genshin-feed.py birthdays(): `people` by id,
+// `letters` by name = their newest birthday mail from the wiki). "Today" is the game day on the picked server.
+// Saved on this device: gi-bday "m-d" and Daily domains' gi-farm-mine. In the address: ?c=<slug> ?nation= ?mine=1 ?q=
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { NATIONS, call, charHas, charHref, charSlug, elIcon, feed as getFeed, gameDay, glide, json, pad, track, u, useNow, useServer, type FeedChar } from './core';
+import { Head, More, Tile, useSrv } from './parts';
+import { GiMain } from './skeleton';
+import './birthdays.css';
+
+interface Person { title?: string; constellation?: string; affiliation?: string; line?: string; dish?: [string, string]; namecard?: string }
+interface Letter { title: string; date: string; text: string[]; items: [string, number, string][] }
+type Char = FeedChar & { birthday: [number, number] };
+interface Day { y: number; m: number; d: number }
+interface Data { chars: Char[]; people: Record<string, Person>; letters: Record<string, Letter> }
+
+const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const DAY = 86400e3;
+const SHOW = 4; // months before "Show the whole year"
+const SEAL = 'M50 6c6 4 9 2 14 6s3 9 8 13 9 3 11 9-2 9 0 15 7 7 5 13-8 6-11 11-1 11-7 14-9-1-14 2-7 8-13 8-9-5-14-7-11 0-14-5 0-11-4-15-10-3-12-9 3-8 2-14-6-8-3-13 9-4 11-9 0-11 5-14 10 1 14-3 7-8 13-8z';
+const plural = (n: number, w: string) => n + ' ' + w + (n === 1 ? '' : 's');
+const dateText = (c: Char) => MONTH[c.birthday[0] - 1].slice(0, 3) + ' ' + c.birthday[1];
+
+// Feb 29 (Bennett): the game sends his mail on Feb 28 in other years (wiki mail dates 2021-2026).
+const daysIn = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate();
+const dayIn = (m: number, d: number, y: number) => Math.min(d, daysIn(y, m));
+/** The next [m, d]: how many days from `t` (0 = today), and when. */
+function until([m, d]: [number, number], t: Day) {
+  const t0 = Date.UTC(t.y, t.m - 1, t.d);
+  let at = Date.UTC(t.y, m - 1, dayIn(m, d, t.y));
+  if (at < t0) at = Date.UTC(t.y + 1, m - 1, dayIn(m, d, t.y + 1));
+  return { n: Math.round((at - t0) / DAY), at: new Date(at) };
+}
+const inText = (n: number) => (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : `In ${n} days`);
+const doy = ([m, d]: [number, number]) => (Date.UTC(2000, m - 1, d) - Date.UTC(2000, 0, 1)) / DAY; // counted in a leap year, so Feb 29 has its place
+
+/** Saves a calendar file of these birthdays: all-day events that repeat every year (RFC 5545). */
+function saveIcs(list: Char[], people: Data['people'], today: Day, name: string) {
+  const e = (s: string) => s.replace(/[\\,;]/g, x => '\\' + x);
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const body = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Parchrome//Genshin Impact birthdays//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Genshin Impact birthdays',
+    ...list.flatMap(c => {
+      const [m, d] = c.birthday;
+      return ['BEGIN:VEVENT', `UID:gi-birthday-${c.id}@parchrome`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${today.y}${pad(m)}${pad(dayIn(m, d, today.y))}`,
+        m === 2 && d === 29 ? 'RRULE:FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1' : 'RRULE:FREQ=YEARLY', `SUMMARY:${e(c.name + "'s birthday (Genshin Impact)")}`,
+        `DESCRIPTION:${e([people[c.id]?.title, c.region, c.element].filter(Boolean).join(' · ') + '. Check your in-game mail for their letter.')}`,
+        `URL:${location.origin}${u('/genshin-impact/birthdays')}?c=${charSlug(c.name)}`, 'TRANSP:TRANSPARENT', 'END:VEVENT'];
+    }), 'END:VCALENDAR', ''].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([body], { type: 'text/calendar' }));
+  a.download = name + '.ics';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// What the loading cards stand in for: ten birthdays a month.
+const WAIT_DAY: Day = { y: 2026, m: 1, d: 2 };
+const WAIT: Data = {
+  chars: Array.from({ length: 120 }, (_, i) => ({ id: i, name: 'Name', rarity: 5, icon: '', element: 'Pyro', region: 'Liyue', birthday: [Math.floor(i / 10) + 1, (i % 10) * 2 + 2] }) as unknown as Char),
+  people: { 0: { title: 'Their title', constellation: 'Constellation', affiliation: 'Affiliation', dish: ['Special dish', ''], line: 'What they say to you on your birthday. '.repeat(8) } },
+  letters: { Name: { title: 'A birthday letter', date: '2026', text: Array(5).fill('A few lines of the letter they send you on their birthday. '.repeat(3)), items: [['A gift', 1, ''], ['Another gift', 1, '']] } },
+};
+const read = (k: string) => { try { return JSON.parse(localStorage.getItem(k) || 'null') as unknown; } catch { return null; } };
 
 export function Birthdays() {
+  const [got, setGot] = useState<Data | null | false>(null);
+  const [mine, setMine] = useState<Set<number>>(new Set());
+  const [cur, setCur] = useState(''); // the slug picked; '' = whoever is next
+  const [f, setF] = useState({ q: '', nation: '', mine: false });
+  const [all, setAll] = useState(false);
+  const [open, setOpen] = useState(false); // the whole letter, on phones
+  const [you, setYou] = useState<[number, number]>([0, 0]);
+  const spotRef = useRef<HTMLElement>(null);
+  useServer();
+  useNow(30000); // the game day can flip while the page is open
+  const srv = useSrv();
+
+  useEffect(() => {
+    const ask = new URLSearchParams(location.search);
+    const ids = new Set(([read('gi-farm-mine')].flat() as unknown[]).filter(Number.isInteger) as number[]);
+    const [m, d] = String(read('gi-bday') || '').split('-').map(Number);
+    setMine(ids);
+    if (m >= 1 && m <= 12 && d >= 1 && d <= 31) setYou([m, d]);
+    setCur(ask.get('c') || '');
+    setF({ q: ask.get('q') || '', nation: NATIONS.some(n => n.name === ask.get('nation')) ? ask.get('nation')! : '', mine: ask.get('mine') === '1' && ids.size > 0 });
+    track(Promise.all([getFeed(), json<Partial<Data>>('/genshin-birthdays.json').catch(() => ({}) as Partial<Data>)])).then(([feed, db]) => {
+      const chars = (feed.characters || []).filter((c): c is Char => !!c.birthday?.[0]).sort((a, b) => doy(a.birthday) - doy(b.birthday) || a.name.localeCompare(b.name));
+      if (!chars.length) throw new Error('no birthdays');
+      setGot({ chars, people: db.people || {}, letters: db.letters || {} });
+    }).catch(err => { console.error('Birthdays failed to load:', err); setGot(false); });
+  }, []);
+
+  const wait = got === null;
+  const D = got || WAIT;
+  const g = gameDay();
+  const today: Day = wait ? WAIT_DAY : { y: g.getUTCFullYear(), m: g.getUTCMonth() + 1, d: g.getUTCDate() };
+  const up = D.chars.map(c => ({ c, ...until(c.birthday, today) })).sort((a, b) => a.n - b.n || a.c.name.localeCompare(b.c.name));
+  const spot = (!wait && up.find(x => charSlug(x.c.name) === cur)) || up[0];
+  const isDefault = spot === up[0];
+  const c = spot.c, p = D.people[c.id] || {}, letter = D.letters[c.name], nat = NATIONS.find(n => n.name === c.region);
+
+  useEffect(() => {
+    if (!got) return;
+    const url = new URL(location.href);
+    ([['c', isDefault ? '' : charSlug(c.name)], ['q', f.q.trim()], ['nation', f.nation], ['mine', f.mine ? '1' : '']] as const).forEach(([k, v]) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k)));
+    history.replaceState(history.state, '', url);
+  }, [got, c, isDefault, f]);
+
+  /** Opens a character above; from further down the page it also goes there. */
+  const [trip, setTrip] = useState(0);
+  const pick = (x: Char, go = false) => {
+    setCur(charSlug(x.name));
+    setOpen(false);
+    if (go) setTrip(trip + 1);
+  };
+  useEffect(() => { // after the new character is drawn, so the focus has somewhere to land
+    if (trip && spotRef.current) glide(spotRef.current, () => spotRef.current?.querySelector('h3')?.focus({ preventScroll: true }));
+  }, [trip]);
+  const face = (x: Char) => <Tile icon={x.icon} rarity={x.rarity} name="" />;
+
+  // The year, from this month on.
+  const q = f.q.trim().toLowerCase();
+  const filtering = !!(q || f.nation || f.mine);
+  const shown = D.chars.filter(x => (!q || x.name.toLowerCase().includes(q)) && (!f.nation || x.region === f.nation) && (!f.mine || mine.has(x.id)));
+  const months = MONTH.map((_, i) => (today.m - 1 + i) % 12).map(i => ({ i, list: shown.filter(x => x.birthday[0] === i + 1) })).filter(m => m.list.length);
+  const some = all || filtering ? months : months.slice(0, SHOW);
+
+  // Your birthday.
+  const saveYou = (m: number, d: number) => {
+    const next: [number, number] = [m, m ? Math.min(d, daysIn(2000, m)) : d];
+    setYou(next);
+    try { if (next[0] && next[1]) localStorage.setItem('gi-bday', JSON.stringify(next.join('-'))); else localStorage.removeItem('gi-bday'); } catch { /* private mode */ }
+  };
+  const yours = you[0] && you[1] ? until(you, today).n : null;
+  const near = D.chars.map(x => { const n = doy(x.birthday) - doy(you); return { c: x, n: n > 183 ? n - 366 : n < -183 ? n + 366 : n }; });
+  const twins = near.filter(x => x.n === 0);
+  const closest = twins.length ? twins : [near.filter(x => x.n < 0).sort((a, b) => b.n - a.n)[0], near.filter(x => x.n > 0).sort((a, b) => a.n - b.n)[0]].filter(Boolean);
+
+  const todays = up.filter(x => x.n === 0);
+  const next = up.find(x => x.n > 0)!;
+  const klee = got === false ? ''
+    : todays.length ? `Happy birthday, ${todays.map(x => x.c.name).join(' and ')}! Klee is throwing a party!`
+      : `${next.c.name}'s birthday is ${next.n === 1 ? 'tomorrow' : `in ${next.n} days`}! Klee is already making a card.`;
+  const gk = { 'data-gk': wait ? '' : undefined, inert: wait };
+
   return (
-    <Wired className="gi gi--klee bd" wire={wire}>
+    <div className="coc-content">
+      <GiMain className="gi gi--klee by">
         <div className="gi-frame">
-          {/* HEADER: the shared .gi-tb (genshin.css). Its art = the next five birthdays' wish cards, fanned like the
-               Characters header, each with its date (genshin-birthdays.js "HEADER"). Icon = a drawn cake. */}
-          <header className="gi-tb bd-tb">
-            <div className="gi-tb-art bd-fan" id="bdFan" aria-hidden="true">
-              {GK1}
-            </div>
-            <div className="gi-tb-body">
-              <img className="gi-tb-icon" src="/images/genshin/nav/birthdays.webp" alt="" width="76" height="76" />
-              {' '}
-              <div className="gi-tb-copy">
-                <h1 className="gi-title">
-                  <span className="gi-vh">Genshin Impact </span>
-                  Character{' '}
-                  <em>birthdays</em>
-                </h1>
-                <p className="gi-tb-desc">Every character's birthday on one calendar, who's next, the letter they send you, and what they say on yours.</p>
-                <ul className="gi-tb-facts" id="bdFacts">
-                  {GK2}
-                </ul>
-              </div>
-            </div>
-          </header>
-          <div className="gi-klee">
+          <Head title="Character birthdays" art={<div className="pb-art bd-fan" aria-hidden="true">
+              {got ? up.slice(0, 5).reverse().map(x => <span key={x.c.id} className={'bd-fan-card' + (x.n === 0 ? ' is-today' : '')}><img src={x.c.strip || x.c.icon} alt="" width="320" height="512" /></span>) : null}
+            </div>}>Who has a birthday next, and the letter they send you.</Head>
+          <div className="gi-klee" hidden={got === false}>
             <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" decoding="async" />
-            <p>
-              <b>Klee</b>
-              <span id="bdKlee">
-                <Swap wait={GK3} own={'Klee is checking whose birthday is next…'} />
-              </span>
-            </p>
+            <p><b>Klee</b><span {...gk}>{klee}</span></p>
           </div>
-          {/* Add to calendar + server. "Today" follows the server's 04:00 reset (GI.gameDay). */}
-          <div className="gi-bar bd-bar">
-            <div className="bd-bar-r">
-              <a className="gi-key" href="#calendar">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
-                  <path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5" />
-                </svg>
-                Add to calendar
-              </a>
-              {' '}
-              <div className="gi-tray gi-tray--sm" id="bdServer" role="tablist" aria-label="Server">
-                <button type="button" className="gi-tab" data-server="asia" role="tab">Asia</button>
-                {' '}
-                <button type="button" className="gi-tab" data-server="america" role="tab">NA</button>
-                {' '}
-                <button type="button" className="gi-tab" data-server="europe" role="tab">EU</button>
-              </div>
-            </div>
-          </div>
-          {/* SPOTLIGHT: one character (today's birthday, else the next one; any face on the page swaps it, ?c=<slug>).
-               Left = their wish card on their namecard; middle = who they are + countdown; right = the drawn
-               letter (their newest birthday mail from the wiki: envelope, our red wax seal) and its gifts.
-               Fixed height: the letter scrolls inside, so switching never moves the page. */}
-          <section className="bd-spot-wrap" id="spotlight" aria-label="Birthday spotlight">
-            <div className="gi-box bd-spot" id="bdSpot" data-gk-style="--gi-el: #b48ef0">
-              {GK4}
-            </div>
-            <div className="gi-tray bd-next" id="bdNext" role="group" aria-label="Coming up">
-              {GK5}
-            </div>
-          </section>
-          {/* THE YEAR: the drawn ring (every birthday a dot in its element's colour, today's hand) + the 12
-               months as calendars (phones: one month at a time, picked in the tray). Filters dim faces instead
-               of removing them, so nothing changes height. */}
-          <section className="gi-sec" id="year" aria-labelledby="bdYearT">
-            <header className="gi-sec-head">
-              <div>
-                <h2 className="gi-title" id="bdYearT">
-                  The{' '}
-                  <em>year.</em>
-                </h2>
-              </div>
-            </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span>Every birthday on one calendar. Tap a face and Klee puts it in the spotlight!</span>
-              </p>
-            </div>
-            {/* Filters: one labelled tray each. Phones fold them behind the Filters key (bdFKey). */}
-            <div className="bd-filters">
-              <button type="button" className="gi-key bd-fkey" id="bdFKey" aria-expanded="false" aria-controls="bdFRows">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
-                  <circle cx="16" cy="7" r="2" />
-                  <circle cx="10" cy="17" r="2" />
-                </svg>
-                Filters
-                <b id="bdFN" hidden />
-              </button>
-              {' '}
-              <div className="bd-frows" id="bdFRows">
-                <div className="bd-frow">
-                  <span className="gi-label">Element</span>
-                  <div className="gi-tray gi-tray--sm" id="bdEl" role="group" aria-label="Element">
-                    {GK6}
-                  </div>
-                </div>
-                <div className="bd-frow">
-                  <span className="gi-label">Nation</span>
-                  <div className="gi-tray gi-tray--sm" id="bdNat" role="group" aria-label="Nation">
-                    {GK7}
-                  </div>
-                </div>
-                <div className="bd-frow">
-                  <span className="gi-label">Rarity</span>
-                  <div className="gi-tray gi-tray--sm" id="bdRar" role="group" aria-label="Rarity">
-                    {GK8}
-                  </div>
-                </div>
-              </div>
-              <p className="bd-count">
-                <span id="bdCount" aria-live="polite">
-                  {GK9}
-                </span>
-                <button type="button" className="bd-clear" id="bdClear" hidden>Clear filters</button>
-              </p>
-            </div>
-            <div className="bd-year">
-              <div className="gi-box bd-ring-box">
-                <div className="bd-ring" id="bdRing">
-                  {GK10}
-                </div>
-              </div>
-              <div className="bd-cal">
-                <div className="gi-tray gi-tray--sm bd-mtabs" id="bdMTabs" role="tablist" aria-label="Month" />
-                <div className="bd-months" id="bdMonths">
-                  {GK11}
-                </div>
-              </div>
-            </div>
-          </section>
-          {/* YOUR BIRTHDAY: month + day (localStorage gi-bday, try/catch). Who shares it, who's closest, the
-               countdown, then every character's "Birthday" voice line (yatta avatarFetter) as a swipe row. */}
-          <section className="gi-sec" id="you" aria-labelledby="bdYouT">
-            <header className="gi-sec-head">
-              <div>
-                <h2 className="gi-title" id="bdYouT">
-                  Your{' '}
-                  <em>birthday.</em>
-                </h2>
-              </div>
-            </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span>Tell Klee your birthday! She shows who shares it and what everyone says to you on the day.</span>
-              </p>
-            </div>
-            <div className="gi-box bd-you">
-              <div className="bd-you-pick">
-                <span className="gi-label">Your birthday</span>
-                {' '}
-                <div className="bd-you-row">
-                  <label className="bd-sel">
-                    <span className="gi-vh">Month</span>
-                    <select id="bdYouM">
-                      {GK12}
-                    </select>
-                  </label>
-                  {' '}
-                  <label className="bd-sel bd-sel--d">
-                    <span className="gi-vh">Day</span>
-                    <select id="bdYouD">
-                      {GK13}
-                    </select>
-                  </label>
-                </div>
-                <p className="bd-you-note">Saved on this device only.</p>
-              </div>
-              <div className="bd-you-out" id="bdYouOut">
-                {GK14}
-              </div>
-            </div>
-            <div className="bd-lines-head">
-              <div>
-                <span className="gi-label">On your birthday</span>
-                <p className="bd-lines-sub">Their "Birthday" voice line, word for word.</p>
-              </div>
-              <div className="gi-acts">
-                <label className="lb-search bd-find" htmlFor="bdQ">
-                  <span className="gi-vh">Find a character</span>
-                  {' '}
-                  <input id="bdQ" className="lb-search-input" type="search" placeholder="Find a character" autoComplete="off" spellCheck="false" />
-                  {' '}
-                  <span className="lb-search-btn" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="2.2" />
-                      <line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                    </svg>
-                  </span>
-                </label>
-                {' '}
-                <button type="button" className="gi-key gi-arrow" data-dir="-1" aria-label="Scroll left">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M15 5l-7 7 7 7" />
-                  </svg>
-                </button>
-                {' '}
-                <button type="button" className="gi-key gi-arrow" data-dir="1" aria-label="Scroll right">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div className="bd-lines" id="bdLines">
-              {GK15}
-            </div>
-          </section>
-          {/* FACTS: counted from the feed, nothing typed in. Months as bars, nations, shared days, the longest
-               wait, and your characters (Daily domains' gi-farm-mine list). */}
-          <section className="gi-sec" id="facts" aria-labelledby="bdFactsT">
-            <header className="gi-sec-head">
-              <div>
-                <h2 className="gi-title" id="bdFactsT">
-                  By the{' '}
-                  <em>numbers.</em>
-                </h2>
-              </div>
-            </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span>Klee counted every birthday in the roster!</span>
-              </p>
-            </div>
-            <div className="bd-facts" id="bdFactGrid">
-              {GK16}
-            </div>
-          </section>
-          {/* ADD TO CALENDAR: a yearly-repeating .ics file, made in the browser (no server). */}
-          <section className="gi-sec" id="calendar" aria-labelledby="bdIcsT">
-            <div className="gi-box bd-ics">
-              <div className="bd-ics-art" id="bdIcsArt" aria-hidden="true">
-                {GK17}
-              </div>
-              <div className="bd-ics-copy">
-                <h2 className="gi-title" id="bdIcsT">
-                  Never miss{' '}
-                  <em>one.</em>
-                </h2>
-                <p>A calendar file with every birthday, repeating each year. Open it with Apple Calendar or Outlook, or import it in Google Calendar (Settings, Import & export).</p>
-                <div className="bd-ics-keys" id="bdIcsKeys">
-                  <button type="button" className="gi-key gi-key--red" data-ics="all">All birthdays</button>
-                  {' '}
-                  <button type="button" className="gi-key" data-ics="mine" hidden>Only my characters</button>
-                  {' '}
-                  <button type="button" className="gi-key" data-ics="shown" hidden>Only the filtered ones</button>
-                </div>
-              </div>
-            </div>
-          </section>
-          {/* HOW BIRTHDAYS WORK: static, hand-written (Oct 24 2026). Adrian to fact-check every line. */}
-          <section className="gi-sec" id="how" aria-labelledby="bdHowT">
-            <header className="gi-sec-head">
-              <div>
-                <h2 className="gi-title" id="bdHowT">
-                  How birthdays{' '}
-                  <em>work.</em>
-                </h2>
-              </div>
-            </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span>What happens in the game on someone’s birthday. Klee loves the gifts!</span>
-              </p>
-            </div>
-            <div className="gi-tips">
-              <ul className="gi-box">
-                <li>
-                  <b>They write to you</b>
-                  <p>On a character's birthday, a letter from them arrives in your in-game mail, with gifts attached.</p>
-                </li>
-                <li>
-                  <b>Gifts come with the letter</b>
-                  <p>Often their special dish or something they made, plus a few materials. The letter in the spotlight lists this year's real attachments.</p>
-                </li>
-                <li>
-                  <b>The day starts at the daily reset</b>
-                  <p>Birthdays follow the server's 04:00 reset, like commissions, so Asia, America and Europe flip at different hours.</p>
-                </li>
-                <li>
-                  <b>Claim the gifts in time</b>
-                  <p>Mail expires. Star a letter to keep it in your Collected Mail after the gifts are claimed.</p>
-                </li>
-                <li>
-                  <b>Set your own in your profile</b>
-                  <p>Pick your birthday in the Paimon Menu profile and you get a letter of your own on the day.</p>
-                </li>
-                <li>
-                  <b>A new drawing every year</b>
-                  <p>HoYoverse posts official birthday art for the character each year on HoYoLAB and the game's socials.</p>
-                </li>
-              </ul>
-            </div>
-          </section>
-          {/* ASK KLEE (Oct 27 2026): the short FAQ (.gi-qa--short, genshin.css "KLEE PIECES") + the shared
-               feedback box (11layout.js). Answers follow the page's notes and "how it works" box. */}
-          <section className="gi-sec gi-qa gi-qa--short" id="faq" aria-labelledby="bdQaT">
-            <div className="gi-qa-side">
-              <header className="gi-sec-head">
-                <div>
-                  <h2 className="gi-title" id="bdQaT">
-                    Ask{' '}
-                    <em>Klee.</em>
-                  </h2>
+
+          {got === false ? <div className="gi-sheet" style={{ marginTop: 36 }}><p className="gi-none">Couldn't load the birthdays. Refresh to try again.</p></div> : <>
+            <section className="gi-sec" id="next" aria-labelledby="byNextT" ref={spotRef}>
+              <header className="gi-sec-head by-head">
+                <div><h2 className="gi-title" id="byNextT">Coming{' '}<em>up.</em></h2></div>
+                <div className="gi-tray gi-tray--sm" role="tablist" aria-label="Server">
+                  <button {...srv('asia')} role="tab">Asia</button>{' '}<button {...srv('america')} role="tab">America</button>{' '}<button {...srv('europe')} role="tab">Europe</button>
                 </div>
               </header>
-              <div className="gi-klee">
-                <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-                <p>
-                  <b>Klee</b>
-                  <span>Klee never forgets a birthday (Jean reminds her)! Tell Klee what else you want to know.</span>
-                </p>
+              <div className="gi-tray by-next" role="group" aria-label="The next eight birthdays" {...gk}>
+                {up.slice(0, 8).map(x => (
+                  <button key={x.c.id} type="button" className={'gi-tab' + (x === spot ? ' active' : '') + (x.n === 0 ? ' is-today' : '')} aria-pressed={x === spot} onClick={() => pick(x.c)}>
+                    {face(x.c)}{call(x.c.name)}<small>{x.n < 2 ? inText(x.n) : dateText(x.c)}</small>
+                  </button>))}
               </div>
-              <div data-feedback="" />
-            </div>
-            <div className="gi-qa-list">
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/characters.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
+              <div className="gi-sheet" {...gk}>
+                <article className="by-one" key={c.id} aria-label={c.name}>
+                  <div className="by-who" style={{ '--card': p.namecard ? `url('${u(p.namecard)}')` : 'none' } as CSSProperties}>
+                    <img className="by-art" src={c.strip || c.icon || undefined} alt="" width="320" height="512" decoding="async" />
+                    <div>
+                      <h3 tabIndex={-1}>{c.name}</h3>
+                      {p.title ? <p className="by-title">{p.title}</p> : null}
+                      <p className="by-when">{spot.n === 0 ? <em className="gi-flag">Birthday today</em> : null}
+                        <span style={{ display: 'block' }}>{MONTH[c.birthday[0] - 1]} {c.birthday[1]}</span>
+                        {spot.n ? <small>{inText(spot.n)}, on a {WD[spot.at.getUTCDay()]}</small> : null}
+                      </p>
+                    </div>
+                  </div>
+                  <section className={'by-letter' + (!letter ? ' is-none' : open ? ' is-open' : '')} aria-label={`The birthday letter from ${c.name}`}>
+                    <span className="by-seal" aria-hidden="true">
+                      <svg viewBox="0 0 100 100"><path d={SEAL} fill="#b83a35" /><circle cx="50" cy="50" r="28" fill="#a5302c" stroke="#7f211e" strokeWidth="2.5" /></svg>
+                      {c.element ? <img src={elIcon(c.element.toLowerCase())} alt="" /> : null}
+                    </span>
+                    {letter ? <>
+                      <header><h3>{letter.title}</h3><p>Their birthday letter from {letter.date.slice(0, 4)}</p></header>
+                      <div className="by-text" id="byText">{letter.text.map((t, i) => <p key={i}>{t}</p>)}<p className="by-sign">{c.name}</p></div>
+                      <button type="button" className="by-more" aria-expanded={open} aria-controls="byText" onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Read the whole letter'}</button>
+                      {letter.items.length ? <div className="by-gifts"><h4>Gifts inside</h4><ul>{letter.items.map(([name, n, icon]) => <li key={name}><Tile icon={icon} rarity={3} name="" /><span>{name}{n > 1 ? ` ×${n}` : ''}</span></li>)}</ul></div> : null}
+                    </> : <header><h3>No letter yet</h3><p>{c.name} is new. {spot.n ? `Their first birthday letter comes on ${MONTH[c.birthday[0] - 1]} ${c.birthday[1]}.` : 'Their first birthday letter comes today: check your mail in the game.'}</p></header>}
+                  </section>
+                  <div className="by-say">
+                    <dl className="by-facts">
+                      <div><dt>From</dt><dd>{nat ? <img src={nat.el ? elIcon(nat.el) : u(nat.icon!)} alt="" /> : null}{c.region || 'No nation'}</dd></div>
+                      {p.affiliation ? <div><dt>Affiliation</dt><dd>{p.affiliation}</dd></div> : null}
+                      {p.constellation ? <div><dt>Constellation</dt><dd>{p.constellation}</dd></div> : null}
+                      {p.dish ? <div><dt>Special dish</dt><dd><img src={p.dish[1] || undefined} alt="" />{p.dish[0].replace(/^"|"$/g, '')}</dd></div> : null}
+                    </dl>
+                    {p.line ? <div><h4>What they say on your birthday</h4><blockquote>{p.line}</blockquote></div> : null}
+                    <div className="by-keys">
+                      {charHas(c.name) ? <a className="gi-key gi-key--red" href={charHref(c.name)}>See the build</a> : null}
+                      <button type="button" className="gi-key" onClick={() => saveIcs([c], D.people, today, 'genshin-birthday-' + charSlug(c.name))}>Add to my calendar</button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section className="gi-sec" id="year" aria-labelledby="byYearT">
+              <header className="gi-sec-head"><div><h2 className="gi-title" id="byYearT">The whole{' '}<em>year.</em></h2><p className="mch-sec-sub">Tap a face to read their letter.</p></div></header>
+              <div className="gi-finder" style={{ marginTop: 0 }}>
+                <label className="lb-search gi-find">
+                  <span className="gi-vh">Find a character</span>
+                  <input className="lb-search-input" type="search" placeholder="Find a character" autoComplete="off" spellCheck={false} value={f.q} onChange={e => setF({ ...f, q: e.target.value })} />
+                  <span className="lb-search-btn" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="2.2" /><line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
                   </span>
-                  <span className="gi-qa-q">Why isn’t the Traveler on the calendar?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>The Traveler’s birthday is the one you set in your profile, so it’s different for every player.</p>
+                </label>
+                <select className={'gi-sel' + (f.nation ? ' is-on' : '')} aria-label="Nation" value={f.nation} onChange={e => setF({ ...f, nation: e.target.value })}>
+                  <option value="">Any nation</option>
+                  {NATIONS.map(n => <option key={n.key} value={n.name}>{n.name}</option>)}
+                </select>
+                {mine.size ? <select className={'gi-sel' + (f.mine ? ' is-on' : '')} aria-label="Whose" value={f.mine ? '1' : ''} onChange={e => setF({ ...f, mine: !!e.target.value })}><option value="">Everyone</option><option value="1">My characters</option></select> : null}
+                <p className="gi-count" aria-live="polite">{filtering ? <><span>{plural(shown.length, 'birthday')}</span><button type="button" className="gi-clear" onClick={() => setF({ q: '', nation: '', mine: false })}>Clear</button></> : null}</p>
+              </div>
+              <div className="gi-sheet" {...gk}>
+                {some.length ? some.map(({ i, list }) => (
+                  <section key={i} className="by-month" aria-label={MONTH[i]}>
+                    <h3>{MONTH[i]}<small>{plural(list.length, 'birthday')}</small></h3>
+                    <ul>{list.map(x => {
+                      const now0 = i + 1 === today.m && dayIn(...x.birthday, today.y) === today.d;
+                      return <li key={x.id}><button type="button" className={(now0 ? 'is-today' : '') + (mine.has(x.id) ? ' is-mine' : '')} aria-pressed={x === c} onClick={() => pick(x, true)}>{face(x)}<b>{now0 ? 'Today' : x.birthday[1]}</b>{call(x.name)}</button></li>;
+                    })}</ul>
+                  </section>)) : <p className="gi-none">No birthday matches. Try another name or nation.</p>}
+              </div>
+              {some.length < months.length ? <button type="button" className="gi-showall" onClick={() => setAll(true)}>Show the whole year</button> : null}
+            </section>
+
+            <section className="gi-sec" id="you" aria-labelledby="byYouT">
+              <header className="gi-sec-head"><div><h2 className="gi-title" id="byYouT">Your{' '}<em>birthday.</em></h2></div></header>
+              <div className="by-two">
+                <div className="gi-sheet">
+                  <h3>Who shares your birthday?</h3>
+                  <p>Pick your day. It's saved on this device only.</p>
+                  <div className="by-pick">
+                    <label><span className="gi-vh">Month</span><select className="gi-sel" id="byM" value={you[0]} onChange={e => saveYou(+e.target.value, you[1])}><option value={0}>Month</option>{MONTH.map((m, i) => <option key={m} value={i + 1}>{m}</option>)}</select></label>
+                    <label><span className="gi-vh">Day</span><select className="gi-sel" id="byD" value={you[1]} onChange={e => saveYou(you[0], +e.target.value)}><option value={0}>Day</option>{Array.from({ length: you[0] ? daysIn(2000, you[0]) : 31 }, (_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}</select></label>
+                  </div>
+                  {yours !== null && got ? (
+                    <div className="by-out" aria-live="polite">
+                      <p>{yours === 0 ? 'Happy birthday! Check your mail in game. ' : yours === 1 ? 'Yours is tomorrow. ' : `Yours is in ${yours} days. `}{twins.length ? 'You share it with:' : 'Nobody shares it. The closest are:'}</p>
+                      <ul>{closest.map(x => <li key={x.c.id}><button type="button" onClick={() => pick(x.c, true)}>{face(x.c)}<span>{x.c.name}<small>{dateText(x.c)}{x.n ? `, ${plural(Math.abs(x.n), 'day')} ${x.n < 0 ? 'before' : 'after'} yours` : ''}</small></span></button></li>)}</ul>
+                    </div>) : null}
                 </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/timers.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">Why doesn’t “today” match my clock?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>Birthdays follow the server’s 04:00 reset, like commissions. Pick your server and the page follows its day.</p>
+                <div className="gi-sheet">
+                  <h3>Put them in your calendar</h3>
+                  <p>One file with every birthday, repeating each year. It opens in Apple Calendar and Outlook. In Google Calendar, use Settings, then Import.</p>
+                  <div className="by-keys">
+                    <button type="button" className="gi-key gi-key--red" onClick={() => saveIcs(D.chars, D.people, today, 'genshin-birthdays')}>Save every birthday</button>
+                    {mine.size ? <button type="button" className="gi-key" onClick={() => saveIcs(D.chars.filter(x => mine.has(x.id)), D.people, today, 'genshin-birthdays-mine')}>Only my characters</button> : null}
+                  </div>
                 </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/birthdays.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">Which year’s letter is shown?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>Each character’s newest birthday letter. Older years are on the Genshin Impact Wiki.</p>
-                </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/farm.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">What are the red dots?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>Your characters: the ones you picked on Daily domains. Their birthdays get a red dot, and the calendar file can hold only theirs.</p>
-                </div>
-              </details>
-            </div>
-          </section>
+              </div>
+            </section>
+          </>}
+
           <More here="/genshin-impact/birthdays">
             <a className="gi-box gi-card" href="/genshin-impact/characters">
               <div>
@@ -405,1365 +295,9 @@ export function Birthdays() {
               </svg>
             </a>
           </More>
-          <p className="gi-note">"Today" follows the server you pick: the game day starts at 04:00 server time. The Traveler's birthday is the one you set, so they aren't on the calendar. Each letter is the character's newest birthday mail; older years are on the wiki.</p>
           <p className="gi-credit">Game assets © HoYoverse. Parchrome is a fan site and isn't affiliated with HoYoverse. Birthdays, profiles, namecards and voice lines: Project Amber (gi.yatta.moe). Birthday letters: the Genshin Impact Wiki (Fandom, CC BY-SA). Checked every three hours.</p>
         </div>
-    </Wired>
+      </GiMain>
+    </div>
   );
 }
-
-// Placeholders shown while the data loads (the old page's <template data-gk>).
-const GK1 = (
-<>
-  <span className="bd-fan-card" style={{ "--gi-el": "#5fd3b4" } as React.CSSProperties} data-gk="" inert>
-    <img width="320" height="512" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='512'/%3E" alt="" />
-    <b>Nov 26</b>
-  </span>
-  <span className="bd-fan-card" style={{ "--gi-el": "#98d8f0" } as React.CSSProperties} data-gk="" inert>
-    <img width="320" height="512" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='512'/%3E" alt="" />
-    <b>Nov 23</b>
-  </span>
-  <span className="bd-fan-card" style={{ "--gi-el": "#5fd3b4" } as React.CSSProperties} data-gk="" inert>
-    <img width="320" height="512" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='512'/%3E" alt="" />
-    <b>Nov 20</b>
-  </span>
-  <span className="bd-fan-card" style={{ "--gi-el": "#b48ef0" } as React.CSSProperties} data-gk="" inert>
-    <img width="320" height="512" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='512'/%3E" alt="" />
-    <b>Nov 20</b>
-  </span>
-  <span className="bd-fan-card" style={{ "--gi-el": "#b48ef0" } as React.CSSProperties} data-gk="" inert>
-    <img width="320" height="512" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='512'/%3E" alt="" />
-    <b>Nov 15</b>
-  </span>
-</>
-);
-const GK2 = (
-<>
-  <li data-gk="" inert>
-    <b>No birthday</b>
-    today
-  </li>
-  <li data-gk="" inert>
-    Next{' '}
-    <b>Varesa</b>
-    Tomorrow
-  </li>
-  <li data-gk="" inert>
-    <b>120</b>
-    birthdays
-  </li>
-  <li data-gk="" inert>
-    <b>9</b>
-    in November
-  </li>
-  <li data-gk="" inert>
-    Busiest{' '}
-    <b>March</b>
-    (13)
-  </li>
-</>
-);
-const GK3 = (
-<>
-  <span>Varesa's birthday is tomorrow! Klee is already making a card.</span>
-</>
-);
-const GK4 = (
-<>
-  <div className="bd-s-art" aria-hidden="true" data-gk="" inert>
-    <i className="bd-s-card" />
-    <img className="bd-s-strip" width="320" height="512" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='512'/%3E" alt="" />
-  </div>
-  <div className="bd-s-info" data-gk="" inert>
-    <p className="gi-eyebrow bd-s-eye">Birthday tomorrow</p>
-    <h2 className="bd-s-name" style={{ lineHeight: "51px", height: "51px" }}>Varesa</h2>
-    <p className="bd-s-title">
-      Strength in Serenity
-      <span className="gi-rarity">★★★★★</span>
-    </p>
-    <p className="bd-s-date">
-      <b>November 15</b>
-      <span>Sunday this year · Tomorrow</span>
-    </p>
-    <dl className="bd-s-facts">
-      <div>
-        <dt>Nation</dt>
-        <dd>
-          <img width="18" height="18" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-          <span>Natlan</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Element</dt>
-        <dd>
-          <img width="18" height="18" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-          <span>Electro</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Constellation</dt>
-        <dd>
-          <span>Mascara Luctatori</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Affiliation</dt>
-        <dd>
-          <span>Teteocan</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Special dish</dt>
-        <dd>
-          <img width="18" height="18" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          <span>Mt. Mushroom (For One)</span>
-        </dd>
-      </div>
-      <div>
-        <dt>Namecard</dt>
-        <dd>
-          <span>Powerhouse</span>
-        </dd>
-      </div>
-    </dl>
-    <div className="bd-s-count">
-      <span className="gi-label">Starts in</span>
-      <div className="gi-clock-units" data-bd-count="1794686400">
-        <span>
-          <b>0</b>
-          <small>d</small>
-        </span>
-        <span>
-          <b>14</b>
-          <small>h</small>
-        </span>
-        <span>
-          <b>16</b>
-          <small>m</small>
-        </span>
-        <span>
-          <b>18</b>
-          <small>s</small>
-        </span>
-      </div>
-    </div>
-    <div className="bd-s-keys">
-      <a className="gi-key">Character page</a>
-      {' '}
-      <button type="button" className="gi-key" data-copy="http://127.0.0.1:8767/genshin-impact/birthdays?c=varesa">
-        <svg viewBox="0 0 24 24" aria-hidden="true" />
-        <span>Copy</span>
-      </button>
-      {' '}
-      <button type="button" className="gi-key" data-ics="one:10000111">
-        <svg viewBox="0 0 24 24" aria-hidden="true" />
-        Add to calendar
-      </button>
-    </div>
-  </div>
-  <div className="bd-s-mail" data-gk="" inert>
-    <svg className="bd-env" viewBox="0 0 100 100" aria-hidden="true" />
-    {' '}
-    <img className="bd-seal-ic" width="30" height="30" aria-hidden="true" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-    {' '}
-    <article className="bd-letter">
-      <header className="bd-l-head">
-        <span className="gi-label">Birthday mail · 2025</span>
-        <h3>Let's Eat to Our Hearts' Content!</h3>
-        <p>
-          From{' '}
-          <b>Varesa</b>
-        </p>
-      </header>
-      <div className="bd-l-text">
-        <p>Even though Mom and Dad said I could sleep in today, I feel like the more important the day is, the more I should push myself. Now that I'm a year older, I want to give them even less to worry about.</p>
-        <p>You know, I was already in the orchard before the sun came up! I turned the soil, did the watering, and the harvesting... I did it all myself! I even wiped down the delivery crates and stacked them nice and neat.</p>
-        <p>You know what? Work really does make you feel fulfilled inside, and now it's time to fill my stomach too! I got a birthday feast from Uncle Atolli for 200 people. Come join us! Heroes like you burn tons of energy in battle, so don't hold back and eat as much as you want! And if there isn't enough food, I can always get more!</p>
-        <p>Hehe, my stomach's already growling... Maybe I should just start eating while I wait?</p>
-        <p className="bd-l-sign">Varesa</p>
-      </div>
-      {' '}
-      <button type="button" className="bd-l-more" data-more="" aria-expanded="false">See more</button>
-      {' '}
-      <footer className="bd-l-gifts">
-        <span className="gi-label">Attached</span>
-        <div>
-          <span className="bd-gift">
-            <span className="gi-tile r3">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-            <b />
-            <small>Guide to Conflict</small>
-          </span>
-          <span className="bd-gift">
-            <span className="gi-tile r3">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-            <b />
-            <small>Mt. Mushroom (For One)</small>
-          </span>
-        </div>
-      </footer>
-    </article>
-  </div>
-</>
-);
-const GK5 = (
-<>
-  <button type="button" className="bd-nx is-on" data-c="10000111" aria-pressed="true" style={{ "--gi-el": "#b48ef0" } as React.CSSProperties} data-gk="" inert>
-    <span className="gi-tile r5">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-    </span>
-    <span className="bd-nx-t">
-      <b>Varesa</b>
-      <small>Nov 15</small>
-    </span>
-    <span className="bd-nx-in">1d</span>
-  </button>
-  <button type="button" className="bd-nx" data-c="10000042" aria-pressed="false" style={{ "--gi-el": "#b48ef0" } as React.CSSProperties} data-gk="" inert>
-    <span className="gi-tile r5">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-    </span>
-    <span className="bd-nx-t">
-      <b>Keqing</b>
-      <small>Nov 20</small>
-    </span>
-    <span className="bd-nx-in">6d</span>
-  </button>
-  <button type="button" className="bd-nx" data-c="10000132" aria-pressed="false" style={{ "--gi-el": "#5fd3b4" } as React.CSSProperties} data-gk="" inert>
-    <span className="gi-tile r4">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-    </span>
-    <span className="bd-nx-t">
-      <b>Prune</b>
-      <small>Nov 20</small>
-    </span>
-    <span className="bd-nx-in">6d</span>
-  </button>
-  <button type="button" className="bd-nx" data-c="10000086" aria-pressed="false" style={{ "--gi-el": "#98d8f0" } as React.CSSProperties} data-gk="" inert>
-    <span className="gi-tile r5">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-    </span>
-    <span className="bd-nx-t">
-      <b>Wriothesley</b>
-      <small>Nov 23</small>
-    </span>
-    <span className="bd-nx-in">9d</span>
-  </button>
-  <button type="button" className="bd-nx" data-c="10000043" aria-pressed="false" style={{ "--gi-el": "#5fd3b4" } as React.CSSProperties} data-gk="" inert>
-    <span className="gi-tile r4">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-    </span>
-    <span className="bd-nx-t">
-      <b>Sucrose</b>
-      <small>Nov 26</small>
-    </span>
-    <span className="bd-nx-in">12d</span>
-  </button>
-  <button type="button" className="bd-nx" data-c="10000015" aria-pressed="false" style={{ "--gi-el": "#98d8f0" } as React.CSSProperties} data-gk="" inert>
-    <span className="gi-tile r4">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-    </span>
-    <span className="bd-nx-t">
-      <b>Kaeya</b>
-      <small>Nov 30</small>
-    </span>
-    <span className="bd-nx-in">16d</span>
-  </button>
-  <button type="button" className="bd-nx" data-c="10000037" aria-pressed="false" style={{ "--gi-el": "#98d8f0" } as React.CSSProperties} data-gk="" inert>
-    <span className="gi-tile r5">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-    </span>
-    <span className="bd-nx-t">
-      <b>Ganyu</b>
-      <small>Dec 2</small>
-    </span>
-    <span className="bd-nx-in">18d</span>
-  </button>
-</>
-);
-const GK6 = (
-<>
-  <button type="button" className="gi-tab active" data-f="el" data-v="" aria-pressed="true" data-gk="" inert>All</button>
-  <button type="button" className="gi-tab" data-f="el" data-v="Pyro" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="el" data-v="Hydro" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="el" data-v="Anemo" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="el" data-v="Electro" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="el" data-v="Dendro" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="el" data-v="Cryo" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="el" data-v="Geo" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-</>
-);
-const GK7 = (
-<>
-  <button type="button" className="gi-tab active" data-f="nation" data-v="" aria-pressed="true" data-gk="" inert>All</button>
-  <button type="button" className="gi-tab" data-f="nation" data-v="Mondstadt" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="nation" data-v="Liyue" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="nation" data-v="Inazuma" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="nation" data-v="Sumeru" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="nation" data-v="Fontaine" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="nation" data-v="Natlan" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="nation" data-v="Nod-Krai" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-  <button type="button" className="gi-tab" data-f="nation" data-v="Snezhnaya" aria-pressed="false" data-gk="" inert>
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-  </button>
-</>
-);
-const GK8 = (
-<>
-  <button type="button" className="gi-tab active" data-f="r" data-v="0" aria-pressed="true" data-gk="" inert>All</button>
-  <button type="button" className="gi-tab" data-f="r" data-v="5" aria-pressed="false" data-gk="" inert>5★</button>
-  <button type="button" className="gi-tab" data-f="r" data-v="4" aria-pressed="false" data-gk="" inert>4★</button>
-</>
-);
-const GK9 = (
-<>
-  <b data-gk="" inert>120</b>
-  <span data-gk="" inert>characters</span>
-</>
-);
-const GK10 = (
-<>
-  <svg viewBox="0 0 600 600" aria-hidden="true" data-gk="" {...{ inert: true }} />
-  <div className="bd-ring-mid" data-gk="" inert>
-    <span className="gi-tile r5">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-    </span>
-    <b>Varesa</b>
-    <span>November 15</span>
-    <small>Tomorrow</small>
-  </div>
-  <ul className="bd-ring-key" data-gk="" inert>
-    <li style={{ "--gi-el": "#ef8a4c" } as React.CSSProperties}>
-      <i />
-      Pyro
-      <b>18</b>
-    </li>
-    <li style={{ "--gi-el": "#4cb8ef" } as React.CSSProperties}>
-      <i />
-      Hydro
-      <b>17</b>
-    </li>
-    <li style={{ "--gi-el": "#5fd3b4" } as React.CSSProperties}>
-      <i />
-      Anemo
-      <b>19</b>
-    </li>
-    <li style={{ "--gi-el": "#b48ef0" } as React.CSSProperties}>
-      <i />
-      Electro
-      <b>19</b>
-    </li>
-    <li style={{ "--gi-el": "#a5c83b" } as React.CSSProperties}>
-      <i />
-      Dendro
-      <b>12</b>
-    </li>
-    <li style={{ "--gi-el": "#98d8f0" } as React.CSSProperties}>
-      <i />
-      Cryo
-      <b>21</b>
-    </li>
-    <li style={{ "--gi-el": "#efc35e" } as React.CSSProperties}>
-      <i />
-      Geo
-      <b>14</b>
-    </li>
-  </ul>
-</>
-);
-const GK11 = (
-<>
-  <article className="gi-box bd-month" data-m="0" role="tabpanel" data-gk="" inert>
-    <header>
-      <h3>January</h3>
-      <span>11 birthdays</span>
-    </header>
-    <div className="bd-wk" aria-hidden="true">
-      <span>M</span>
-      <span>T</span>
-      <span>W</span>
-      <span>T</span>
-      <span>F</span>
-      <span>S</span>
-      <span>S</span>
-    </div>
-    <div className="bd-grid">
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <div className="bd-day is-past">
-        <span className="bd-dn">1</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">2</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">3</span>
-        <button type="button" className="bd-face" data-c="10000075">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">4</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">5</span>
-        <button type="button" className="bd-face" data-c="10000124">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">6</span>
-        <button type="button" className="bd-face" data-c="10000108">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">7</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">8</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">9</span>
-        <button type="button" className="bd-face" data-c="10000050">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">10</span>
-        <button type="button" className="bd-face" data-c="10000090">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">11</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">12</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">13</span>
-        <button type="button" className="bd-face" data-c="10000133">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">14</span>
-        <button type="button" className="bd-face" data-c="10000125">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">15</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">16</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">17</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">18</span>
-        <button type="button" className="bd-face" data-c="10000039">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">19</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">20</span>
-        <button type="button" className="bd-face" data-c="10000107">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">21</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">22</span>
-        <button type="button" className="bd-face" data-c="10000061">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">23</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">24</span>
-        <button type="button" className="bd-face" data-c="10000045">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">25</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">26</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">27</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">28</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">29</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">30</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">31</span>
-      </div>
-      <span className="bd-pad" />
-    </div>
-  </article>
-  <article className="gi-box bd-month" data-m="1" role="tabpanel" data-gk="" inert>
-    <header>
-      <h3>February</h3>
-      <span>10 birthdays</span>
-    </header>
-    <div className="bd-wk" aria-hidden="true">
-      <span>M</span>
-      <span>T</span>
-      <span>W</span>
-      <span>T</span>
-      <span>F</span>
-      <span>S</span>
-      <span>S</span>
-    </div>
-    <div className="bd-grid">
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <div className="bd-day is-past">
-        <span className="bd-dn">1</span>
-      </div>
-      <div className="bd-day has-b is-two is-past">
-        <span className="bd-dn">2</span>
-        <button type="button" className="bd-face" data-c="10000083">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-        <button type="button" className="bd-face" data-c="10000084">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">3</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">4</span>
-        <button type="button" className="bd-face" data-c="10000143">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">5</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">6</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">7</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">8</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">9</span>
-        <button type="button" className="bd-face" data-c="10000148">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">10</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">11</span>
-        <button type="button" className="bd-face" data-c="10000078">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">12</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">13</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">14</span>
-        <button type="button" className="bd-face" data-c="10000024">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">15</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">16</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">17</span>
-        <button type="button" className="bd-face" data-c="10000128">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">18</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">19</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">20</span>
-        <button type="button" className="bd-face" data-c="10000150">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">21</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">22</span>
-        <button type="button" className="bd-face" data-c="10000054">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">23</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">24</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">25</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">26</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">27</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">28</span>
-        <button type="button" className="bd-face" data-c="10000032">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <span className="bd-pad" />
-    </div>
-  </article>
-  <article className="gi-box bd-month" data-m="2" role="tabpanel" data-gk="" inert>
-    <header>
-      <h3>March</h3>
-      <span>13 birthdays</span>
-    </header>
-    <div className="bd-wk" aria-hidden="true">
-      <span>M</span>
-      <span>T</span>
-      <span>W</span>
-      <span>T</span>
-      <span>F</span>
-      <span>S</span>
-      <span>S</span>
-    </div>
-    <div className="bd-grid">
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">1</span>
-        <button type="button" className="bd-face" data-c="10000119">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">2</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">3</span>
-        <button type="button" className="bd-face" data-c="10000035">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">4</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">5</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">6</span>
-        <button type="button" className="bd-face" data-c="10000077">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">7</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">8</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">9</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">10</span>
-        <button type="button" className="bd-face" data-c="10000063">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">11</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">12</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">13</span>
-        <button type="button" className="bd-face" data-c="10000103">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day has-b is-two is-past">
-        <span className="bd-dn">14</span>
-        <button type="button" className="bd-face" data-c="10000123">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-        <button type="button" className="bd-face" data-c="10000003">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">15</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">16</span>
-        <button type="button" className="bd-face" data-c="10000109">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">17</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">18</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">19</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">20</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">21</span>
-        <button type="button" className="bd-face" data-c="10000034">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">22</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">23</span>
-        <button type="button" className="bd-face" data-c="10000113">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">24</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">25</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">26</span>
-        <button type="button" className="bd-face" data-c="10000066">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">27</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">28</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">29</span>
-        <button type="button" className="bd-face" data-c="10000140">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">30</span>
-        <button type="button" className="bd-face" data-c="10000095">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">31</span>
-      </div>
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-    </div>
-  </article>
-  <article className="gi-box bd-month" data-m="3" role="tabpanel" data-gk="" inert>
-    <header>
-      <h3>April</h3>
-      <span>11 birthdays</span>
-    </header>
-    <div className="bd-wk" aria-hidden="true">
-      <span>M</span>
-      <span>T</span>
-      <span>W</span>
-      <span>T</span>
-      <span>F</span>
-      <span>S</span>
-      <span>S</span>
-    </div>
-    <div className="bd-grid">
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <div className="bd-day is-past">
-        <span className="bd-dn">1</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">2</span>
-        <button type="button" className="bd-face" data-c="10000116">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">3</span>
-        <button type="button" className="bd-face" data-c="10000129">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">4</span>
-        <button type="button" className="bd-face" data-c="10000062">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">5</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">6</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">7</span>
-        <button type="button" className="bd-face" data-c="10000079">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">8</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">9</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">10</span>
-        <button type="button" className="bd-face" data-c="10000088">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">11</span>
-        <button type="button" className="bd-face" data-c="10000093">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">12</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">13</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">14</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">15</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">16</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">17</span>
-        <button type="button" className="bd-face" data-c="10000026">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">18</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">19</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">20</span>
-        <button type="button" className="bd-face" data-c="10000060">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">21</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">22</span>
-        <button type="button" className="bd-face" data-c="10000100">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">23</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">24</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">25</span>
-        <button type="button" className="bd-face" data-c="10000082">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">26</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">27</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">28</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">29</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">30</span>
-        <button type="button" className="bd-face" data-c="10000016">
-          <span className="gi-tile r5">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-    </div>
-  </article>
-  <article className="gi-box bd-month" data-m="4" role="tabpanel" data-gk="" inert>
-    <header>
-      <h3>May</h3>
-      <span>10 birthdays</span>
-    </header>
-    <div className="bd-wk" aria-hidden="true">
-      <span>M</span>
-      <span>T</span>
-      <span>W</span>
-      <span>T</span>
-      <span>F</span>
-      <span>S</span>
-      <span>S</span>
-    </div>
-    <div className="bd-grid">
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <span className="bd-pad" />
-      <div className="bd-day is-past">
-        <span className="bd-dn">1</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">2</span>
-      </div>
-      <div className="bd-day has-b is-past">
-        <span className="bd-dn">3</span>
-        <button type="button" className="bd-face" data-c="10000072">
-          <span className="gi-tile r4">
-            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          </span>
-        </button>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">4</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">5</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn">6</span>
-      </div>
-      <div className="bd-day is-past">
-        <span className="bd-dn" />
-      </div>
-    </div>
-  </article>
-</>
-);
-const GK12 = (
-<>
-  <option data-gk="" inert>Month</option>
-  <option data-gk="" inert>January</option>
-  <option data-gk="" inert>February</option>
-</>
-);
-const GK13 = (
-<>
-  <option data-gk="" inert>Day</option>
-  <option data-gk="" inert>1</option>
-  <option data-gk="" inert>2</option>
-</>
-);
-const GK14 = (
-<>
-  <div className="bd-you-empty" data-gk="" inert>
-    <b>Pick your birthday</b>
-    <p>See which characters share it, who's closest, and how long you've got.</p>
-  </div>
-</>
-);
-const GK15 = (
-<>
-  <figure className="gi-box bd-line" style={{ "--gi-el": "#4cb8ef" } as React.CSSProperties} data-gk="" inert>
-    <blockquote>Looks like someone's waiting for an Aino surprise... Tada! Hehe, it's the Spinny Chanty Wishing Lantern! When you light the candle, it sings happy birthday and spins around. Isn't it fun? If you like it, then you have to play with me next year too! Oh, uh, now you gotta make a wish, and you gotta say it out loud so I can hear it! Whatever you wish for, Aino the genius can make it come true!</blockquote>
-    <figcaption>
-      <button type="button" className="bd-face" data-c="10000121">
-        <span className="gi-tile r4">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-        </span>
-      </button>
-      <span>
-        <b>Aino</b>
-        <small>Born Sep 21</small>
-      </span>
-    </figcaption>
-  </figure>
-  <figure className="gi-box bd-line" style={{ "--gi-el": "#efc35e" } as React.CSSProperties} data-gk="" inert>
-    <blockquote>Happy birthday. You look especially happy, would you mind if I sketched you? The capacity of our brains is limited, so we are bound to forget things. But when an image is transferred onto paper or canvas, the sketch becomes an extension of our memory. We can remember that past feeling when we later look at the sketch.</blockquote>
-    <figcaption>
-      <button type="button" className="bd-face" data-c="10000038">
-        <span className="gi-tile r5">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-        </span>
-      </button>
-      <span>
-        <b>Albedo</b>
-        <small>Born Sep 13</small>
-      </span>
-    </figcaption>
-  </figure>
-  <figure className="gi-box bd-line" style={{ "--gi-el": "#a5c83b" } as React.CSSProperties} data-gk="" inert>
-    <blockquote>Happy birthday. I've always thought people are a little too enthusiastic about celebrating the day they were born. Wouldn't it be better to apply all that enthusiasm towards their daily lives and improve their standards of living? But you seem to have done well for yourself. I didn't know what kind of gift to get, so I'll just set up a special application channel, reserved for your submissions alone.</blockquote>
-    <figcaption>
-      <button type="button" className="bd-face" data-c="10000078">
-        <span className="gi-tile r5">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-        </span>
-      </button>
-      <span>
-        <b>Alhaitham</b>
-        <small>Born Feb 11</small>
-      </span>
-    </figcaption>
-  </figure>
-  <figure className="gi-box bd-line" style={{ "--gi-el": "#98d8f0" } as React.CSSProperties} data-gk="" inert>
-    <blockquote>Never put much stock in birthdays. Where I come from, it's a time to celebrate your mother, not yourself. Even so, I wish you a, uh... happy day.</blockquote>
-    <figcaption>
-      <button type="button" className="bd-face" data-c="10000062">
-        <span className="gi-tile r5">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-        </span>
-      </button>
-      <span>
-        <b>Aloy</b>
-        <small>Born Apr 4</small>
-      </span>
-    </figcaption>
-  </figure>
-</>
-);
-const GK16 = (
-<>
-  <div className="gi-box bd-f bd-f--months" data-gk="" inert>
-    <span className="gi-label">Birthdays per month</span>
-    <ol className="bd-bars">
-      <li className="">
-        <b>11</b>
-        <i style={{ height: "84.6%" }} />
-        <span>Jan</span>
-      </li>
-      <li className="">
-        <b>10</b>
-        <i style={{ height: "76.9%" }} />
-        <span>Feb</span>
-      </li>
-      <li className="is-max">
-        <b>13</b>
-        <i style={{ height: "100.0%" }} />
-        <span>Mar</span>
-      </li>
-      <li className="">
-        <b>11</b>
-        <i style={{ height: "84.6%" }} />
-        <span>Apr</span>
-      </li>
-      <li className="">
-        <b>10</b>
-        <i style={{ height: "76.9%" }} />
-        <span>May</span>
-      </li>
-      <li className="">
-        <b>8</b>
-        <i style={{ height: "61.5%" }} />
-        <span>Jun</span>
-      </li>
-      <li className="">
-        <b>9</b>
-        <i style={{ height: "69.2%" }} />
-        <span>Jul</span>
-      </li>
-      <li className="">
-        <b>11</b>
-        <i style={{ height: "84.6%" }} />
-        <span>Aug</span>
-      </li>
-      <li className="">
-        <b>9</b>
-        <i style={{ height: "69.2%" }} />
-        <span>Sep</span>
-      </li>
-      <li className="">
-        <b>9</b>
-        <i style={{ height: "69.2%" }} />
-        <span>Oct</span>
-      </li>
-      <li className=" is-now">
-        <b>9</b>
-        <i style={{ height: "69.2%" }} />
-        <span>Nov</span>
-      </li>
-      <li className="">
-        <b>10</b>
-        <i style={{ height: "76.9%" }} />
-        <span>Dec</span>
-      </li>
-    </ol>
-    <p>March is the busiest with 13; June the quietest with 8.</p>
-  </div>
-  <div className="gi-box bd-f" data-gk="" inert>
-    <span className="gi-label">By nation</span>
-    <ul className="bd-nats">
-      <li>
-        <img width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-        <span>Mondstadt</span>
-        <i>
-          <i style={{ width: "100.0%" }} />
-        </i>
-        <b>24</b>
-      </li>
-      <li>
-        <img width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-        <span>Liyue</span>
-        <i>
-          <i style={{ width: "87.5%" }} />
-        </i>
-        <b>21</b>
-      </li>
-      <li>
-        <img width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-        <span>Inazuma</span>
-        <i>
-          <i style={{ width: "70.8%" }} />
-        </i>
-        <b>17</b>
-      </li>
-      <li>
-        <img width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-        <span>Sumeru</span>
-        <i>
-          <i style={{ width: "58.3%" }} />
-        </i>
-        <b>14</b>
-      </li>
-      <li>
-        <img width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-        <span>Fontaine</span>
-        <i>
-          <i style={{ width: "54.2%" }} />
-        </i>
-        <b>13</b>
-      </li>
-      <li>
-        <img width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-        <span>Natlan</span>
-        <i>
-          <i style={{ width: "45.8%" }} />
-        </i>
-        <b>11</b>
-      </li>
-      <li>
-        <img width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-        <span>Nod-Krai</span>
-        <i>
-          <i style={{ width: "41.7%" }} />
-        </i>
-        <b>10</b>
-      </li>
-      <li>
-        <img width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-        <span>Snezhnaya</span>
-        <i>
-          <i style={{ width: "29.2%" }} />
-        </i>
-        <b>7</b>
-      </li>
-    </ul>
-    <p>3 characters from outside the seven nations: Aloy, Nicole, Skirk.</p>
-  </div>
-</>
-);
-const GK17 = (
-<>
-  <div className="bd-page" style={{ "--gi-el": "#b48ef0" } as React.CSSProperties} data-gk="" inert>
-    <span className="bd-page-m">November</span>
-    <b className="bd-page-d">15</b>
-    <span className="gi-tile r5">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-    </span>
-    <span className="bd-page-n">Varesa</span>
-  </div>
-  <div className="bd-page bd-page--b" data-gk="" inert />
-  <div className="bd-page bd-page--c" data-gk="" inert />
-</>
-);

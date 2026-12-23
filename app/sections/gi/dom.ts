@@ -21,21 +21,24 @@ export const elIconRaw = (el: string) => `/images/genshin/element/${el}.webp`;
 /** Listeners and timers that all go away together. */
 export function bag() {
   const off: (() => void)[] = [];
-  return {
+  // Data that lands after the page has gone still runs its .then: what it adds then is taken off at once.
+  const keep = (f: () => void) => { if (b.gone) f(); else off.push(f); };
+  const b = {
     on<K extends string>(el: EventTarget | null | undefined, type: K, f: (e: any) => void, opt?: AddEventListenerOptions) { // eslint-disable-line @typescript-eslint/no-explicit-any
       if (!el) return;
       el.addEventListener(type, f, opt);
-      off.push(() => el.removeEventListener(type, f, opt));
+      keep(() => el.removeEventListener(type, f, opt));
     },
-    every(ms: number, f: () => void) { const id = window.setInterval(f, ms); off.push(() => clearInterval(id)); },
-    interval(f: () => void, ms: number) { const id = window.setInterval(f, ms); off.push(() => clearInterval(id)); return id; },
-    later(ms: number, f: () => void) { const id = window.setTimeout(f, ms); off.push(() => clearTimeout(id)); return id; },
-    add(f: () => void) { off.push(f); },
+    every(ms: number, f: () => void) { const id = window.setInterval(f, ms); keep(() => clearInterval(id)); },
+    interval(f: () => void, ms: number) { const id = window.setInterval(f, ms); keep(() => clearInterval(id)); return id; },
+    later(ms: number, f: () => void) { const id = window.setTimeout(f, ms); keep(() => clearTimeout(id)); return id; },
+    add(f: () => void) { keep(f); },
     /** new ResizeObserver(f) / IntersectionObserver(f, o), disconnected when the page goes. */
-    observer<T extends { disconnect(): void }>(Kind: new (...a: any[]) => T, ...a: any[]): T { const o = new Kind(...a); off.push(() => o.disconnect()); return o; }, // eslint-disable-line @typescript-eslint/no-explicit-any
+    observer<T extends { disconnect(): void }>(Kind: new (...a: any[]) => T, ...a: any[]): T { const o = new Kind(...a); keep(() => o.disconnect()); return o; }, // eslint-disable-line @typescript-eslint/no-explicit-any
     gone: false,
-    done() { this.gone = true; off.splice(0).forEach(f => f()); },
+    done() { b.gone = true; off.splice(0).forEach(f => f()); },
   };
+  return b;
 }
 export type Bag = ReturnType<typeof bag>;
 

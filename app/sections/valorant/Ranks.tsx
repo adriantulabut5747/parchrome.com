@@ -4,6 +4,7 @@
 
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useHydrated } from '~/shell/useHydrated';
+import { Banner } from './Banner';
 import { u } from './format';
 import { JettSays } from './Section';
 
@@ -97,7 +98,6 @@ export function Ranks() {
   const rank = picked || fromAddress || RANKS[0];
   const [region, setRegion] = useState('na');
   const [live, setLive] = useState<Board | null>(null);
-  const [radFact, setRadFact] = useState<{ region: string; rr: number } | null>(null);
   const [a, setA] = useState(13);
   const [b, setB] = useState(16);
 
@@ -107,8 +107,6 @@ export function Ranks() {
     getBoard(region).then(bd => {
       if (!on) return; // another region was picked meanwhile
       setLive(bd);
-      const rad = bd && bd.tiers[27];
-      if (rad && Number.isFinite(rad.rr)) setRadFact({ region, rr: rad.rr });
     });
     return () => { on = false; };
   }, [region]);
@@ -145,28 +143,7 @@ export function Ranks() {
 
   return (
     <>
-      <header className="cb" aria-labelledby="cbTitle">
-        <span className="cb-art" aria-hidden="true" />
-        {' '}
-        <span className="cb-ico" aria-hidden="true"><img id="cbIco" src={u('/icons/valorant-nav/ranks.webp')} alt="" width="128" height="128" decoding="async" /></span>
-        {' '}
-        <div className="cb-copy">
-          <p className="cb-kicker">Valorant</p>
-          <h1 className="cb-title" id="cbTitle">Ranks</h1>
-          <p className="cb-text">Every rank from Iron to Radiant: how RR works, who can queue together and the live top of the ladder.</p>
-          <div className="cb-strip">
-            <span className="cb-fact"><small>Ranks</small><b>9</b><em>25 divisions</em></span>
-            {' '}
-            <span className="cb-fact"><small>Move up</small><b>100 RR</b><em>Per division</em></span>
-            {' '}
-            <span className="cb-fact" id="vrRadFact" hidden={!radFact}>
-              <small>{radFact ? 'Radiant · ' + REGION[radFact.region] : 'Radiant'}</small>
-              <b>{radFact ? num(radFact.rr) + ' RR' : ' '}</b>
-              <em>{radFact ? 'Live cutoff' : ' '}</em>
-            </span>
-          </div>
-        </div>
-      </header>
+      <Banner agent="iso" color="#30336e" title="Ranks">How RR works, who can queue together and the live top of the ladder.</Banner>
 
       {/* Tiers and icons: valorant-api /competitivetiers (baked to /images/valorant/ranks/<tier>.webp); rules: Riot's
           support pages (Oct 2026); live numbers: the Worker's type=leaderboard (HenrikDev). */}

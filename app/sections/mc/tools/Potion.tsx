@@ -287,7 +287,7 @@ export function Potion() {
   const loreLines = s.lore.split('\n').filter(l => l.trim());
 
   return (
-    <ToolPage title="Potion" sub="Generator.">
+    <ToolPage title="Potion Generator">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Potion maker">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

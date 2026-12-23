@@ -1,0 +1,298 @@
+/* The Lobby sections redone in this repo (Dec 22 2026): Character builds, Live events, Redeem codes, Farm today. The rest of
+   the lobby's styles are still today's public/genshin-lobby.css, which git ignores and `npm run import-old`
+   writes again from today's site; no class here is named in it. */
+
+/* ---- CHARACTER BUILDS (Dec 22 2026, Adrian's pick "Showcase"): the pointed-at character's wish art beside
+   the nations and their faces, on the nation's namecard. Sizes follow the column (container ginat), not the
+   window: the sidebar takes ~300px of it. The band fades out with a mask, so the page's grain shows at both
+   ends and there is no seam. */
+.gi-cb { position: relative; isolation: isolate; margin-top: 56px; padding: 64px 0 72px; }
+.gi-cb-bg { position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(10, 10, 11, 0.76), rgba(10, 10, 11, 0.8)), var(--nat-img, none) center / cover; -webkit-mask: linear-gradient(transparent, #000 26%, #000 70%, transparent); mask: linear-gradient(transparent, #000 26%, #000 70%, transparent); }
+.gi-cb > .gi-frame { container: ginat / inline-size; }
+.gi-cb a { color: inherit; text-decoration: none; }
+.gi-cb :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gi-cb-body { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; }
+
+.gi-cb-show { position: relative; isolation: isolate; min-height: 420px; border: 2px solid var(--lb-edge); border-radius: 10px; background: radial-gradient(90% 60% at 50% 32%, color-mix(in srgb, var(--gi-el) 46%, #17181c), #17181c); box-shadow: var(--lb-shadow); overflow: clip; }
+.gi-cb-show > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.gi-cb-show > img:not([src]) { visibility: hidden; }
+.gi-cb-show::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 46%, rgba(13, 14, 16, 0.86) 74%, #0d0e10); }
+.gi-cb-txt { position: absolute; inset: auto 18px 18px; }
+.gi-cb-txt em { display: block; margin-bottom: 7px; font: 600 12.5px/1.2 'Sora', sans-serif; color: var(--lb-ivory); }
+.gi-cb-txt strong { display: block; font: 900 27px/1.05 'Orbitron Title', sans-serif; text-transform: uppercase; color: #fff; overflow-wrap: break-word; }
+.gi-cb-facts { display: flex; align-items: center; gap: 7px; margin: 9px 0 15px; font-size: 13.5px; color: #d3d6db; }
+.gi-cb-facts img { width: 20px; height: 20px; }
+.gi-cb-facts i { margin-left: auto; font-style: normal; letter-spacing: 1px; color: var(--gi-r4); }
+.gi-cb-facts i.r5 { color: var(--gi-r5); }
+.gi-cb-txt .gi-key { display: flex; height: 46px; font-size: 14px; }
+.gi-cb-show:hover .gi-key { background: var(--gi-acc-hover); }
+.gi-cb.is-wait .gi-cb-txt { visibility: hidden; }
+
+.gi-cb-tray { display: grid; grid-template-columns: repeat(9, auto); gap: 2px; padding: 5px; border: 2px solid var(--lb-edge); border-radius: 9px; background: var(--lb-well); box-shadow: var(--card-well); }
+.gi-cb-tabs { display: contents; }
+.gi-cb-tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; min-height: 58px; padding: 2px 0 4px; border: 2px solid transparent; border-radius: var(--lb-r); background: none; font: 600 11px/1 'Sora', sans-serif; color: #a4a9b1; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.gi-cb-tab :is(img, svg) { width: 20px; height: 20px; object-fit: contain; fill: #b9bec6; }
+.gi-cb-tab:hover { background: #1a1b21; color: #e6e8ec; }
+.gi-cb-tab[aria-selected='true'] { border-color: var(--lb-edge); background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+.gi-cb .gi-cb-all { display: none; color: #a4a9b1; }
+
+.gi-cb-head { display: flex; align-items: baseline; gap: 14px; margin: 20px 0 14px; }
+.gi-cb-head h3 { font: 900 26px/1.05 'Orbitron Title', sans-serif; text-transform: uppercase; color: #f2f3f5; }
+.gi-cb-head p { font-size: 13.5px; line-height: 1.4; color: #b4b9c1; }
+.gi-cb-head p::first-letter { text-transform: uppercase; }
+
+/* A face: a quiet slot, its rarity one thin line. .gi-cb-pad = an empty one (the loading state, and the fill
+   that keeps every nation as tall as the biggest). */
+.gi-cb .mch-sec-sub { color: #a4a9b1; }
+.gi-cb-chars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px 8px; }
+.gi-cb-chars .gi-empty { grid-column: 1 / -1; }
+.gi-cb-c { --rar: var(--gi-r4); display: block; min-width: 0; text-align: center; }
+.gi-cb-c.r5 { --rar: var(--gi-r5); }
+.gi-cb-c > span { position: relative; display: block; aspect-ratio: 1; border-radius: 6px; background: linear-gradient(180deg, #22242b, #2d3039); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06); overflow: clip; transition: transform 0.18s var(--gi-ease), box-shadow 0.18s; }
+.gi-cb-c:not(.gi-cb-pad) > span::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--rar); }
+.gi-cb-c img { width: 100%; height: 100%; object-fit: cover; }
+.gi-cb-c img + img { position: absolute; top: 4px; left: 4px; width: 17px; height: 17px; }
+.gi-cb-c small { display: block; margin-top: 7px; overflow: hidden; font-size: 11.5px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em; color: #c3c7ce; text-overflow: ellipsis; white-space: nowrap; transition: color 0.15s; }
+.gi-cb-c.is-on > span { transform: translateY(-2px); box-shadow: 0 0 0 2px #e6e8ec, 0 8px 16px -6px #000; }
+.gi-cb-c.is-on small { color: #fff; }
+.gi-cb-c.is-guideless img:first-child { filter: grayscale(1) brightness(0.55); }
+.gi-cb-c.is-guideless small { color: var(--gi-muted); }
+.gi-cb:not(.is-wait) .gi-cb-pad { visibility: hidden; }
+
+@container ginat (min-width: 1080px) { .gi-cb-body { grid-template-columns: 340px minmax(0, 1fr); } }
+@container ginat (max-width: 899px) {
+  .gi-cb-body { grid-template-columns: 250px minmax(0, 1fr); gap: 20px; }
+  .gi-cb-chars { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@container ginat (max-width: 760px) {
+  .gi-cb .gi-sec-head { margin-bottom: 14px; }
+  .gi-cb .gi-sec-head .gi-key { display: none; } /* "All" in the tray */
+  .gi-cb-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .gi-cb-side { display: contents; }
+  .gi-cb-tray { order: -1; grid-template-columns: repeat(5, auto); padding: 4px; }
+  .gi-cb-tab { gap: 5px; min-height: 44px; padding: 2px 0 3px; }
+  .gi-cb .gi-cb-all { display: flex; }
+  .gi-cb-show { min-height: 0; height: 196px; background: linear-gradient(90deg, color-mix(in srgb, var(--gi-el) 34%, #17181c), #141518 62%); }
+  .gi-cb-show::before { display: none; }
+  .gi-cb-show > img { width: 44%; object-position: 50% 22%; -webkit-mask: linear-gradient(90deg, #000 68%, transparent); mask: linear-gradient(90deg, #000 68%, transparent); }
+  .gi-cb-txt { inset: 0 14px 0 46%; display: flex; flex-direction: column; justify-content: center; }
+  .gi-cb-txt strong { font-size: 21px; }
+  .gi-cb-facts { margin: 8px 0 12px; font-size: 13px; }
+  .gi-cb-facts i { display: none; }
+  .gi-cb-head { margin: 4px 0 0; }
+  .gi-cb-head h3 { font-size: 20px; }
+  .gi-cb-head p { font-size: 12.5px; }
+  .gi-cb-head p span { display: none; }
+}
+@media (max-width: 970px) {
+  /* Character builds: three rows of faces you swipe, so the section never grows with the roster. The column
+     width leaves the last face half shown, which is what says "swipe". */
+  .gi-cb { padding: 28px 0 32px; }
+  .gi-cb .gi-sec-head .gi-key { height: 44px; }
+  @container ginat (max-width: 760px) {
+    .gi-cb-chars {
+      grid-template-columns: none;
+      grid-template-rows: repeat(3, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: min(88px, 22cqi - 8px);
+      margin-right: calc(-1 * var(--coc-side));
+      padding: 3px var(--coc-side) 0 0;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .gi-cb-chars::-webkit-scrollbar { display: none; }
+    .gi-cb-c { scroll-snap-align: start; }
+    .gi-cb-c small { font-size: 10.5px; }
+    .gi-cb:not(.is-wait) .gi-cb-pad { display: none; }
+  }
+}
+
+/* ---- LIVE EVENTS + REDEEM CODES (Dec 22 2026, Adrian's pick "Showcase"): the pointed-at event's banner and
+   story beside the list of what's running, then one ticket per code. Sizes follow the column (container
+   gisec), not the window: the sidebar takes ~300px of it. */
+#events, #codes, #reactions { container: gisec / inline-size; }
+#codes { padding-top: 64px; }
+:is(#events, #codes) .mch-sec-sub { color: #a4a9b1; }
+:is(#events, #codes) .mch-sec-sub b { font-weight: 600; color: var(--lb-ivory); white-space: nowrap; }
+.gi-le { display: grid; grid-template-columns: minmax(0, 1fr) 366px; gap: 20px; }
+.gi-le > .gi-empty { grid-column: 1 / -1; }
+.gi-le-stage { display: flex; flex-direction: column; min-width: 0; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); overflow: clip; }
+/* The game's banners are 1080x390 with the title baked in: show all of it. */
+.gi-le-pic { position: relative; aspect-ratio: 1080 / 390; background: #1b1c22; }
+.gi-le-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gi-le-txt { display: flex; flex: 1; flex-direction: column; align-items: flex-start; min-height: 197px; padding: 20px 22px; border-top: 2px solid var(--lb-edge); }
+.gi-le-txt h3 { font: 900 23px/1.12 'Orbitron Title', sans-serif; text-transform: uppercase; color: #f2f3f5; text-wrap: balance; }
+.gi-le-txt p { display: -webkit-box; max-width: 62ch; margin: 10px 0 14px; font-size: 14px; line-height: 1.55; color: #b4b9c1; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.gi-le-txt .gi-le-when { margin-top: auto; font-size: 13.5px; }
+.gi-le-when { font-size: 12px; line-height: 1.3; color: #969ca5; white-space: nowrap; }
+.gi-le-when.has-end { color: #c3c7ce; }
+.gi-le-when b { font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+.gi-le-when b.is-ending { color: #ffa395; } /* ends within a day */
+
+.gi-le-picks { display: grid; gap: 5px; padding: 6px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-well); box-shadow: var(--card-well); }
+.gi-le-pad { min-height: 61px; }
+.gi-le-picks button { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 60px; padding: 6px 12px 7px 8px; border: 2px solid transparent; border-radius: var(--lb-r); background: none; font-family: 'Sora', sans-serif; text-align: left; color: inherit; cursor: pointer; transition: background-color 0.15s; }
+.gi-le-picks button:hover { background: #1a1b21; }
+.gi-le-picks button[aria-pressed='true'] { border-color: var(--lb-edge); background: var(--lb-raise); box-shadow: var(--lb-btn); }
+.gi-le-picks button:focus-visible, .gi-tik-all:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gi-le-thumb { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; background: linear-gradient(180deg, #22242b, #2d3039); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06); overflow: clip; }
+.gi-le-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 56% 20%; }
+.gi-le-thumb img.is-wide { object-position: 14% 50%; }
+.gi-le-thumb img.is-art { transform: scale(1.7); transform-origin: 62% 12%; }
+.gi-le-thumb svg { width: 24px; height: 24px; fill: var(--lb-ivory); opacity: 0.8; }
+.gi-le-name { min-width: 0; }
+.gi-le-name > b { display: -webkit-box; margin-bottom: 3px; font-size: 12.5px; font-weight: 600; line-height: 1.3; color: #d3d6db; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gi-le-picks [aria-pressed='true'] .gi-le-name > b { color: #fff; }
+
+/* A ticket: two bites on the tear line between the code and its keys. The last tile takes what's left of its row. */
+#codes .gi-tix { --n: 3; --w: calc((100% - 12px * (var(--n) - 1)) / var(--n)); display: flex; flex-wrap: wrap; gap: 12px; }
+.gi-tik {
+  flex: none;
+  width: var(--w);
+  border-radius: 8px;
+  background: linear-gradient(#1d1e24, #17181c);
+  -webkit-mask: radial-gradient(circle 6px at 0 48px, #0000 96%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 48px, #0000 96%, #000) 100% 0 / 51% 100% no-repeat;
+  mask: radial-gradient(circle 6px at 0 48px, #0000 96%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 48px, #0000 96%, #000) 100% 0 / 51% 100% no-repeat;
+}
+.gi-tik-pad { height: 106px; opacity: 0.5; }
+.gi-tik p { display: flex; align-items: center; gap: 8px; height: 48px; padding-left: 16px; font: 700 14px/1 'Sora', sans-serif; letter-spacing: 0.02em; color: #fff; white-space: nowrap; }
+.gi-tik p b { font-weight: inherit; }
+.gi-tik p em { padding: 3px 6px 4px; border-radius: 4px; background: rgba(232, 220, 214, 0.14); font: 700 10.5px/1 'Sora', sans-serif; letter-spacing: 0; color: var(--lb-ivory); }
+.gi-tik > div { display: flex; align-items: center; gap: 7px; margin: 0 12px 0 14px; padding: 9px 0 11px; border-top: 2px dashed #33353f; }
+.gi-tik :is(.gi-primo, .gi-tik-rw) { margin-right: auto; font-size: 13.5px; }
+.gi-tik-rw { min-width: 0; overflow: hidden; color: #c3c7ce; text-overflow: ellipsis; white-space: nowrap; }
+.gi-tik .gi-key { flex: none; }
+.gi-tik-copy { width: 38px; padding: 0 0 2px; }
+.gi-tik-copy svg + svg, .gi-tik-copy.is-done svg:first-child { display: none; }
+.gi-tik-copy.is-done svg + svg { display: block; color: #a9dcb4; }
+.gi-tik-all { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-width: var(--w); min-height: 72px; border: 2px dashed #33353f; border-radius: 8px; font-size: 12.5px; color: #969ca5; text-decoration: none; transition: background-color 0.15s; }
+.gi-tik-all:hover { background: #17181c; }
+.gi-tik-all b { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #e6e8ec; }
+.gi-tik-all svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+@container gisec (max-width: 899px) {
+  .gi-le { grid-template-columns: minmax(0, 1fr) 280px; gap: 14px; }
+  .gi-le-pad { min-height: 68px; }
+  #codes .gi-tix { --n: 2; }
+}
+@container gisec (max-width: 760px) {
+  .gi-le { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .gi-le-txt { min-height: 179px; padding: 15px 16px 16px; }
+  .gi-le-txt h3 { font-size: 19px; }
+  .gi-le-txt p { margin: 8px 0 12px; }
+  .gi-le-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Phones: the events and the tickets are swiped, so neither section grows with its list. */
+@media (max-width: 970px) {
+  #codes { padding-top: 44px; }
+  :is(#events, #codes) .gi-key { height: 44px; }
+  .gi-tik-copy { width: 44px; }
+  .gi-tik-pad { height: 114px; }
+  @container gisec (max-width: 560px) {
+    #events .gi-sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; }
+    #events .gi-sec-head > div { display: contents; }
+    #events .gi-title { grid-column: 1 / -1; }
+    #events .mch-sec-sub { margin: 0; text-wrap: balance; }
+    :is(.gi-le-picks, .gi-tix) { margin-right: calc(-1 * var(--coc-side)); padding-right: var(--coc-side); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+    :is(.gi-le-picks, .gi-tix)::-webkit-scrollbar { display: none; }
+    :is(.gi-le-picks, .gi-tix) > * { scroll-snap-align: start; }
+    .gi-le-picks { display: flex; gap: 6px; padding-block: 0 4px; padding-left: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+    .gi-le-picks > * { flex: 0 0 218px; }
+    .gi-le-picks button { border-color: var(--lb-edge); background: var(--lb-well); }
+    #codes .gi-tix { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: 280px; gap: 10px; }
+    .gi-tik { width: auto; }
+  }
+}
+
+/* ---- FARM TODAY (Dec 22 2026, Adrian's pick "Board"): one sheet, a row per nation, over the floating city.
+   Sizes follow the column (container gifarm). */
+.gi-fd { position: relative; isolation: isolate; margin-top: 56px; padding: 64px 0 72px; }
+.gi-fd::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(10, 10, 12, 0.7), rgba(10, 10, 12, 0.82)), url('/images/genshin/art/floating-city.webp') 50% 30% / cover; -webkit-mask: linear-gradient(transparent, #000 24%, #000 72%, transparent); mask: linear-gradient(transparent, #000 24%, #000 72%, transparent); }
+.gi-fd > .gi-frame { container: gifarm / inline-size; }
+.gi-fd a { color: inherit; text-decoration: none; }
+.gi-fd :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gi-fd .mch-sec-sub { color: #b4b9c1; }
+.gi-fd .mch-sec-sub b { font-weight: 600; color: var(--lb-ivory); }
+.gi-fd-days { display: flex; flex: none; gap: 3px; padding: 4px; border: 2px solid var(--lb-edge); border-radius: 9px; background: var(--lb-well); }
+.gi-fd-days button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 13px 2px; border: 2px solid transparent; border-radius: 6px; background: none; font: 600 13px/1 'Sora', sans-serif; color: #a4a9b1; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.gi-fd-days button:hover { background: #1a1b21; color: #e6e8ec; }
+.gi-fd-days button[aria-pressed='true'] { border-color: var(--lb-edge); background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+.gi-fd-days em { display: none; padding: 3px 6px 4px; border-radius: 4px; background: rgba(232, 220, 214, 0.16); font: 700 10.5px/1 'Sora', sans-serif; color: var(--lb-ivory); }
+.gi-fd-days .is-now em { display: block; }
+
+.gi-fd-sheet { border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); overflow: clip; }
+.gi-fd-sheet ul { margin: 0; padding: 0; list-style: none; }
+.gi-fd-top, .gi-fd-sheet li { display: grid; grid-template-columns: 124px 140px minmax(0, 1fr) 230px; align-items: center; gap: 14px; padding: 0 18px; }
+.gi-fd-top { min-height: 40px; background: var(--lb-well); font-size: 12px; font-weight: 600; color: #969ca5; }
+.gi-fd-sheet li { min-height: 58px; border-top: 1px solid rgba(255, 255, 255, 0.06); transition: background-color 0.15s; }
+.gi-fd-sheet li:hover { background: #1a1b20; }
+.gi-fd-sheet li > span { min-width: 0; }
+.gi-fd-sheet img { display: block; }
+.gi-fd-n, .gi-fd-b, .gi-fd-m { display: flex; align-items: center; gap: 10px; }
+.gi-fd-n img { flex: none; width: 22px; height: 22px; object-fit: contain; }
+.gi-fd-n b { font-size: 14px; font-weight: 700; color: #fff; }
+.gi-fd-b b { font-size: 13.5px; font-weight: 600; color: #eceef1; }
+.gi-fd-m > span { font-size: 12.5px; line-height: 1.35; color: #b4b9c1; }
+:is(.gi-fd-b, .gi-fd-m) img { flex: none; width: 40px; height: 40px; object-fit: contain; }
+.gi-fd-w { display: flex; flex-wrap: wrap; gap: 5px; }
+.gi-fd-w a { position: relative; flex: none; width: 36px; height: 36px; border-radius: 6px; background: linear-gradient(180deg, #22242b, #2d3039); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07); overflow: clip; transition: transform 0.18s var(--gi-ease), box-shadow 0.18s; }
+.gi-fd-w a::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: var(--gi-r4); }
+.gi-fd-w a.r5::after { background: var(--gi-r5); }
+.gi-fd-w img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: hover) { .gi-fd-w a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px #e6e8ec, 0 8px 14px -6px #000; } }
+.gi-fd-more { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-top: 2px solid var(--lb-edge); background: var(--lb-well); font-size: 13px; font-weight: 600; transition: background-color 0.15s; }
+.gi-fd .gi-fd-more { color: #d3d6db; }
+.gi-fd .gi-fd-more:hover { background: #1c1d23; color: #fff; }
+.gi-fd-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+@container gifarm (max-width: 899px) {
+  .gi-fd-top { display: none; }
+  .gi-fd-sheet li { grid-template-columns: 170px minmax(0, 1fr); gap: 6px 14px; min-height: 100px; padding-block: 10px; }
+  .gi-fd-sheet li:first-child { border-top-color: transparent; }
+  .gi-fd-n { grid-area: 1 / 1; } .gi-fd-b { grid-area: 2 / 1; } .gi-fd-w { grid-area: 1 / 2; } .gi-fd-m { grid-area: 2 / 2; }
+  :is(.gi-fd-b, .gi-fd-m) img { width: 32px; height: 32px; }
+}
+@container gifarm (max-width: 760px) {
+  .gi-fd .gi-sec-head { flex-direction: column; align-items: stretch; gap: 14px; margin-bottom: 14px; }
+  .gi-fd-days button { flex: 1; padding-inline: 6px; }
+}
+@media (max-width: 970px) {
+  .gi-fd { margin-top: 24px; padding: 28px 0 32px; }
+  .gi-fd-days button { min-height: 44px; }
+  .gi-fd-w a { width: 44px; height: 44px; }
+  /* Phones: four nations to a column, the other four a swipe away. */
+  @container gifarm (max-width: 560px) {
+    .gi-fd-days em { display: none; }
+    .gi-fd-days .is-now em { display: block; width: 6px; height: 6px; padding: 0; border-radius: 50%; background: var(--lb-ivory); font-size: 0; }
+    .gi-fd-sheet ul { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; grid-auto-columns: calc(100% - 26px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+    .gi-fd-sheet ul::-webkit-scrollbar { display: none; }
+    .gi-fd-sheet li { scroll-snap-align: start; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 8px 10px; min-height: 145px; padding: 11px 14px 12px; }
+    .gi-fd-sheet li:nth-child(4n + 1) { border-top-color: transparent; }
+    .gi-fd-b { grid-area: 1 / 2; }
+    .gi-fd-w { grid-area: 2 / 1 / 3 / 3; }
+    .gi-fd-m { grid-area: 3 / 1 / 4 / 3; }
+    :is(.gi-fd-b, .gi-fd-m) img { width: 26px; height: 26px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .gi-fd * { transition: none; } }
+
+/* ---- THE STRIP UNDER THE BANNER: a plain title, so the server switch fits whole beside it. ---- */
+body.gi-page .gi-today-h { font-size: 13px; letter-spacing: 0; text-transform: none; color: #fff; }
+/* Between the sidebars three cells are too tight: the clock takes a row of its own. */
+@media (min-width: 971px) and (max-width: 1420px) {
+  .gi-today { flex-wrap: wrap; }
+  .gi-today .gi-today-cell:first-child { display: grid; grid-template-columns: auto 1fr auto; align-items: center; flex: 1 0 100%; gap: 0 14px; padding-block: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+  .gi-today .gi-today-cell:first-child .gi-today-top { display: contents; }
+  .gi-today .gi-today-cell:first-child :is(.gi-label, .gi-today-big) { grid-row: 1; }
+  .gi-today .gi-today-cell:first-child .gi-label { grid-column: 2; justify-self: end; }
+  .gi-today .gi-today-big { grid-column: 3; font-size: 22px; }
+  .gi-today .gi-tray { grid-row: 1; grid-column: 4; }
+  .gi-today .gi-today-cell:nth-child(2) { flex: 1.4; border-left: 0; }
+}
+
+/* The reaction wheel goes on top of its card when the two can't stand side by side. */
+@container gisec (max-width: 820px) {
+  .gi-rx { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .gi-rx .rx-wheel-col { justify-self: center; width: min(100%, 440px); }
+}

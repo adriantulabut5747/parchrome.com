@@ -160,7 +160,7 @@ export default function wire(BAG: Bag) {
       .map(
         (e) =>
           '<button type="button" class="tl-tile ' +
-          (e.rarity === 'Epic' ? 'tl-epic' : 'tl-common') +
+          'tl-' + String(e.rarity).toLowerCase() + // tl-common / tl-epic / tl-legendary (coc-tierlist.css)
           '" data-id="' +
           e.id +
           '" data-tags="' +
@@ -551,6 +551,7 @@ export default function wire(BAG: Bag) {
   var FACE = {
     Common: ['#2f5c9c', '#1b3560', '#142645'],
     Epic: ['#6e3aa6', '#3f2068', '#2c1649'],
+    Legendary: ['#b8891a', '#6e5210', '#4a370b'],
     troop: ['#2c2f36', '#1e2025', '#16171b'],
   };
   function wrap(x, text, maxW) {

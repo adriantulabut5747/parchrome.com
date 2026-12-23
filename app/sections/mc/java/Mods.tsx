@@ -7,7 +7,7 @@ const SRC = '/mc-modpacks.json';
 
 export function Mods() {
   return (
-    <JavaPage sub="Modpacks." sora>
+    <JavaPage title="Modpacks">
       <div className="mch-ch mch-ch--surface" id="ch-modpacks" role="region" aria-label="Modpacks">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-modpacks" aria-labelledby="mc-modpacks-t">

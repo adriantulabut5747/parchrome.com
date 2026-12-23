@@ -2,142 +2,143 @@
   "valorant": {
     "name": "Valorant",
     "home": "/valorant/",
-    "_groups": "Oct 29 2026 (Adrian): Lobby / Tracker / Database / Tools, on the groups engine like CODM + Minecraft. Icons are SVG markup. A group without a 'link' has no group page yet (desktop = hover menu, phones = More sheet at that section, like Minecraft's Spin-offs); give it a link when its page ships. Database data = valorant-api.com (free, no key); Tracker = HenrikDev through cloudflare/valorant-api.",
+    "_groups": "Oct 29 2026 (Adrian): Lobby / Tracker / Database / Tools, on the groups engine like CODM + Minecraft. Icons (Dec 22 2026, Adrian: the old ones were too red and too common) = one drawn set in /icons/valorant-nav/*.svg: 48px grid, sharp cuts, lit from the top left in four tones (#f4ede7 #cdc7c4 #96969c #5f646e), no red; a new page gets one in the same style. The groups' SVG markup 'icon' stays as the fallback. A group without a 'link' has no group page yet (desktop = hover menu, phones = More sheet at that section, like Minecraft's Spin-offs); give it a link when its page ships. Database data = valorant-api.com (free, no key); Tracker = HenrikDev through cloudflare/valorant-api.",
     "groups": [
       {
         "name": "Lobby",
         "link": "/valorant/",
-        "img": "/icons/valorant-nav/lobby.webp",
+        "img": "/icons/valorant-nav/lobby.svg",
         "icon": "<path d=\"M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5H15v-4.5a3 3 0 0 0-6 0v4.5H5.5A1.5 1.5 0 0 1 4 19z\"/>",
         "pages": []
       },
       {
         "name": "Tracker",
-        "img": "/icons/valorant-nav/tracker.webp",
+        "img": "/icons/valorant-nav/tracker.svg",
         "icon": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 19c0-3 2.7-5.4 6-5.4s6 2.4 6 5.4\"/><path d=\"M16 5.5a3 3 0 0 1 0 5\"/><path d=\"M17.5 14c2 .6 3.5 2.5 3.5 5\"/>",
         "pages": [
           {
             "name": "Player Tracker",
             "link": "/valorant/player/",
             "activePrefix": "/valorant/player",
-            "icon": "/icons/valorant-nav/player-tracker.webp",
+            "icon": "/icons/valorant-nav/player-tracker.svg",
             "sub": "Rank, matches, top agents"
           },
           {
             "name": "Leaderboards",
             "link": "/valorant/leaderboard",
-            "icon": "/icons/valorant-nav/leaderboards.webp",
+            "icon": "/icons/valorant-nav/leaderboards.svg",
             "sub": "Top players by region"
           },
           {
             "name": "Pro Teams",
-            "link": "",
-            "icon": "<path d=\"M12 3 4 6v5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z\"/><path d=\"M9 12l2 2 4-4\"/>",
-            "soon": true,
-            "sub": "VCT rosters and results"
+            "link": "/valorant/teams",
+            "icon": "/icons/valorant-nav/pro-teams.svg",
+            "sub": "Rosters, matches and results"
           }
         ]
       },
       {
         "name": "Database",
-        "img": "/icons/valorant-nav/database.webp",
+        "img": "/icons/valorant-nav/database.svg",
         "icon": "<rect x=\"4\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"13.5\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"4\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"13.5\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1\"/>",
         "pages": [
           {
             "name": "Agents",
             "link": "/valorant/agents/",
             "activePrefix": "/valorant/agents",
-            "icon": "/icons/valorant-nav/agents.webp",
+            "icon": "/icons/valorant-nav/agents.svg",
             "sub": "Every agent, ability and release date"
           },
           {
             "name": "Maps",
             "link": "/valorant/maps/",
             "activePrefix": "/valorant/maps",
-            "icon": "/icons/valorant-nav/maps.webp",
+            "icon": "/icons/valorant-nav/maps.svg",
             "sub": "Callouts, guides and the map pool"
           },
           {
             "name": "Weapons",
             "link": "/valorant/weapons",
-            "icon": "/icons/valorant-nav/weapons.webp",
+            "icon": "/icons/valorant-nav/weapons.svg",
             "sub": "Damage, fire rate, cost"
           },
           {
             "name": "Ranks",
             "link": "/valorant/ranks",
-            "icon": "/icons/valorant-nav/ranks.webp",
+            "icon": "/icons/valorant-nav/ranks.svg",
             "sub": "Iron to Radiant, RR and party rules"
           },
           {
             "name": "Lineups",
-            "link": "",
-            "icon": "<circle cx=\"6\" cy=\"18\" r=\"2\"/><path d=\"M8 16.5C11 9 15 6 20 5\"/><path d=\"M16 4.5 20 5l-1 4\"/>",
-            "soon": true,
-            "sub": "Utility lineups for every map"
+            "link": "/valorant/lineups",
+            "icon": "/icons/valorant-nav/lineups.svg",
+            "sub": "2,500+ to watch, by map and agent"
           },
           {
             "name": "Skins & Bundles",
-            "link": "",
-            "icon": "<path d=\"M12 3 21 8v8l-9 5-9-5V8z\"/><path d=\"M3 8l9 5 9-5M12 13v8\"/>",
-            "soon": true,
-            "sub": "Every bundle, tier and price"
+            "link": "/valorant/skins",
+            "icon": "/icons/valorant-nav/skins.svg",
+            "sub": "Every bundle, gun and tier"
           }
         ]
       },
       {
         "name": "Tools",
-        "img": "/icons/valorant-nav/tools.webp",
+        "img": "/icons/valorant-nav/tools.svg",
         "icon": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z\"/>",
         "pages": [
           {
             "name": "Crosshair Maker",
             "link": "/valorant/crosshairs",
-            "icon": "/icons/valorant-nav/crosshairs.webp",
+            "icon": "/icons/valorant-nav/crosshairs.svg",
             "sub": "Make, test and copy codes"
           },
           {
             "name": "Crosshair Gallery",
             "link": "/valorant/crosshair-gallery",
-            "icon": "/icons/valorant-nav/crosshair-gallery.webp",
+            "icon": "/icons/valorant-nav/crosshair-gallery.svg",
             "sub": "Ready-made codes to copy"
+          },
+          {
+            "name": "Lineup Builder",
+            "link": "/valorant/lineup-builder",
+            "icon": "/icons/valorant-nav/lineup-builder.svg",
+            "sub": "Mark, save and share your own"
           },
           {
             "name": "Chat Art Maker",
             "link": "/valorant/chat-art",
-            "icon": "/icons/valorant-nav/chat-art.webp",
+            "icon": "/icons/valorant-nav/chat-art.svg",
             "sub": "Draw it, type it, paste it in chat"
           },
           {
             "name": "Chat Art Gallery",
             "link": "/valorant/chat-art-gallery",
-            "icon": "/icons/valorant-nav/chat-art-gallery.webp",
+            "icon": "/icons/valorant-nav/chat-art-gallery.svg",
             "sub": "Ready-made drawings to copy"
           },
           {
             "name": "Instalock Roulette",
             "link": "/valorant/instalock-roulette",
-            "icon": "/icons/valorant-nav/instalock-roulette.webp",
+            "icon": "/icons/valorant-nav/instalock-roulette.svg",
             "sub": "Random agent, gun and challenge"
           },
           {
-            "name": "Sensitivity Converter",
+            "name": "Sensitivity",
             "link": "/valorant/sensitivity",
-            "icon": "<path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"8\" cy=\"17\" r=\"2\"/>",
+            "icon": "/icons/valorant-nav/sensitivity.svg",
             "sub": "From other games to Valorant"
           },
           {
-            "name": "Economy Calculator",
-            "link": "",
-            "icon": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M14.8 9.2c-.5-.8-1.5-1.3-2.8-1.3-1.7 0-2.8.9-2.8 2.1 0 2.9 5.7 1.5 5.7 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.5-2.9-1.4M12 6.5v11\"/>",
-            "soon": true,
+            "name": "Economy",
+            "link": "/valorant/economy",
+            "icon": "/icons/valorant-nav/economy.svg",
             "sub": "Buy, save or force"
           },
           {
             "name": "Valo Quiz",
-            "link": "",
-            "icon": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M9.3 9.3a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.2 1-1.2 1.9\"/><path d=\"M12 16.8h.01\"/>",
-            "soon": true,
+            "link": "/valorant/quiz",
+            "icon": "/icons/valorant-nav/quiz.svg",
             "sub": "How well do you know the game?"
           }
         ]
@@ -296,7 +297,7 @@
     "name": "Genshin Impact",
     "short": "Genshin",
     "home": "/genshin-impact/",
-    "_groups": "Oct 24 2026: Lobby (a plain link, no menu) + Events / Database / Tools. A group with \"link\" goes to that page (its group page: banner + one card per page, genshin-discover.js; hover = the menu on desktop); \"pages\" = its menu rows and More-sheet tiles, the group page first (\"All events\" / \"Full database\" / \"All tools\"); \"desc\" = its card line there. Page icons = real in-game art in /images/genshin/nav/ (Nations hotlinks the wiki's Mondstadt emblem: Fandom blocks bots, so no local copy). Group icons stay white (seelie traces; Lobby = a drawn Mondstadt windmill, its sails .gi-mill spin on hover: genshin.css). \"pages\" below the groups is only the home page's Featured tiles (11layout.js buildGroups).",
+    "_groups": "Oct 24 2026: Lobby (a plain link, no menu) + Events / Database / Tools. A group with \"link\" goes to that page (its group page: banner + one card per page, genshin-discover.js; hover = the menu on desktop); \"pages\" = its menu rows and More-sheet tiles, the group page first (\"All events\" / \"Full database\" / \"All tools\"); \"desc\" = its card line there. Page icons = real in-game art in /images/genshin/nav/ (Nations = the Mondstadt emblem, saved from the wiki Dec 21 2026: the hotlink stopped loading). Group icons stay white (seelie traces; Lobby = a drawn Mondstadt windmill, its sails .gi-mill spin on hover: genshin.css). \"pages\" below the groups is only the home page's Featured tiles (11layout.js buildGroups).",
     "groups": [
       {
         "name": "Lobby",
@@ -318,19 +319,19 @@
             "name": "All events",
             "link": "/genshin-impact/all-events",
             "icon": "/images/genshin/nav/timeline.webp",
-            "desc": "Timeline of this version’s events, plus the Abyss and Theater."
+            "desc": "Everything running this version, and when it ends."
           },
           {
             "name": "Banners",
             "link": "/genshin-impact/banners",
             "icon": "/images/genshin/nav/banners.webp",
-            "desc": "Live wishes: featured characters, rates, end times."
+            "desc": "Who’s on the live wishes, and when they end."
           },
           {
             "name": "Rerun tracker",
             "link": "/genshin-impact/reruns",
             "icon": "/images/genshin/nav/reruns.webp",
-            "desc": "Rerun wait for every 5★: days since their last banner."
+            "desc": "How long every 5★ has waited for a rerun."
           },
           {
             "name": "Daily domains",
@@ -342,13 +343,13 @@
             "name": "Redeem codes",
             "link": "/genshin-impact/codes",
             "icon": "/images/genshin/nav/codes.webp",
-            "desc": "Redeem codes that still work, one tap to copy."
+            "desc": "Codes that still work, one tap to copy."
           },
           {
             "name": "Spiral Abyss",
             "link": "/genshin-impact/abyss",
             "icon": "/images/genshin/nav/abyss.webp",
-            "desc": "Abyss floors 9 to 12: pick one for its chambers and enemies."
+            "desc": "Floors 9 to 12: every chamber and its enemies."
           }
         ]
       },
@@ -368,61 +369,61 @@
             "link": "/genshin-impact/characters",
             "activePrefix": "/genshin-impact/characters",
             "icon": "/images/genshin/nav/characters.webp",
-            "desc": "Characters by nation, element, weapon and rarity."
+            "desc": "Everyone you can play, by nation, element or weapon."
           },
           {
             "name": "Weapons",
             "link": "/genshin-impact/weapons",
             "icon": "/images/genshin/nav/weapons.webp",
-            "desc": "Weapon passives by refinement, stats by level, materials."
+            "desc": "Passives, stats by level and materials."
           },
           {
             "name": "Artifacts",
             "link": "/genshin-impact/artifacts",
             "icon": "/images/genshin/nav/artifacts.webp",
-            "desc": "Artifact sets: bonuses, where they drop, who they suit."
+            "desc": "Set bonuses, where they drop and who they suit."
           },
           {
             "name": "Enemies",
             "link": "/genshin-impact/enemies",
             "icon": "/images/genshin/nav/enemies.webp",
-            "desc": "Enemy resistances, HP by level, drops and attacks."
+            "desc": "Resistances, HP by level and what they drop."
           },
           {
             "name": "Nations",
             "link": "/genshin-impact/nations",
-            "icon": "https://static.wikia.nocookie.net/gensin-impact/images/8/80/Emblem_Mondstadt.png/revision/latest/scale-to-width-down/64?cb=20201116194623",
-            "desc": "Nations of Teyvat: people, bosses, farms, specialties."
+            "icon": "/images/genshin/nav/nations.webp",
+            "desc": "Each nation’s people, bosses and specialties."
           },
           {
             "name": "Achievements",
             "link": "/genshin-impact/achievements",
             "icon": "/images/genshin/nav/achievements.webp",
-            "desc": "Achievement checklist, saved in your browser, UIAF import."
+            "desc": "A checklist that remembers what you’ve done."
           },
           {
             "name": "Birthdays",
             "link": "/genshin-impact/birthdays",
             "icon": "/images/genshin/nav/birthdays.webp",
-            "desc": "Birthdays and letters of every character, plus a calendar."
+            "desc": "Every birthday, and the letters they send you."
           },
           {
             "name": "Reactions chart",
             "link": "/genshin-impact/reactions",
             "icon": "/images/genshin/nav/reactions.webp",
-            "desc": "Reactions: every element pair, Lunar and Stellar ones explained."
+            "desc": "What every pair of elements does, with numbers."
           },
           {
             "name": "Glossary",
             "link": "/genshin-impact/glossary",
             "icon": "/images/genshin/nav/glossary.webp",
-            "desc": "Glossary: C6R5, CV, soft pity and every term players use."
+            "desc": "C6R5, CV, soft pity: every word players use."
           },
           {
             "name": "Beginner path",
             "link": "/genshin-impact/beginner",
             "icon": "/images/genshin/nav/beginner.webp",
-            "desc": "Beginner plan for your first 30 days: pulls, farming, resin.",
+            "desc": "A plan for your first 30 days.",
             "soon": true
           }
         ]
@@ -441,32 +442,32 @@
             "name": "Player lookup",
             "link": "/genshin-impact/player",
             "icon": "/images/genshin/nav/player.webp",
-            "desc": "Player builds and stats from any UID’s showcase.",
+            "desc": "Any player’s builds and stats, from their UID.",
             "activePrefix": "/genshin-impact/player"
           },
           {
             "name": "Wish simulator",
             "link": "/genshin-impact/wish-simulator",
             "icon": "/images/genshin/nav/wish-simulator.webp",
-            "desc": "Wish simulator on the live banners, with the real rates."
+            "desc": "Wish on the live banners with the real odds, for free."
           },
           {
             "name": "Resin & timers",
             "link": "/genshin-impact/timers",
             "icon": "/images/genshin/nav/timers.webp",
-            "desc": "Timers: when your resin caps, the Transformer, expeditions and resets."
+            "desc": "When your resin is full, plus your own timers."
           },
           {
             "name": "Artifact scorer",
             "link": "/genshin-impact/artifact-scorer",
             "icon": "/images/genshin/nav/artifact-scorer.webp",
-            "desc": "Scorer: crit value, roll count and upgrade odds for any 5★ artifact."
+            "desc": "How lucky your artifact is: crit value, rolls, upgrades."
           },
           {
             "name": "Tier list",
             "link": "/genshin-impact/tier-list",
             "icon": "/images/genshin/nav/tier-list.webp",
-            "desc": "Tier list maker: rank characters, weapons or artifacts, share the link."
+            "desc": "Rank characters, weapons or artifacts, then share it."
           }
         ]
       }
@@ -500,16 +501,35 @@
     ]
   },
   "tekken": {
-    "name": "Tekken",
-    "home": "/tekken/",
-    "pages": [
-      { "name": "Lobby", "link": "/tekken/", "bottomNav": true, "icon": "<path d=\"M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5H15v-4.5a3 3 0 0 0-6 0v4.5H5.5A1.5 1.5 0 0 1 4 19z\"/>", "activeIcon": "<path d=\"M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5H15v-4.5a3 3 0 0 0-6 0v4.5H5.5A1.5 1.5 0 0 1 4 19z\" fill=\"currentColor\"/>" },
-      { "name": "Combos", "link": "/tekken/combos", "soon": true, "bottomNav": true, "icon": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7l1-8z\"/>" },
-      { "name": "Frame Data", "link": "/tekken/frame-data", "soon": true, "bottomNav": true, "icon": "<path d=\"M5 20V10M11 20V4M17 20v-7M3 20h18\"/>" },
-      { "name": "Tools", "link": "/tekken/tools", "soon": true, "bottomNav": true, "icon": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z\"/>" },
-      { "name": "Guides", "link": "/tekken/guides", "soon": true, "icon": "<path d=\"M12 3l7.5 3v5.2c0 4.4-3 8.1-7.5 9.8-4.5-1.7-7.5-5.4-7.5-9.8V6l7.5-3z\"/><path d=\"M9 12l2 2 4.5-4.5\"/>" }
+    "name": "Tekken", "home": "/tekken/",
+    "_groups": "Dec 22 2026 (Adrian): Lobby / Study / Train / Fight. Only the lobby is built; a tool that already works on it links to its section with noActive (it isn't a page of its own yet), every other row is 'soon' and gets its link when its page ships. both = it works for Tekken 7 too. Icons are drawn by scripts/tekken-icons.mjs.",
+    "groups": [
+      { "name": "Lobby", "link": "/tekken/", "img": "/icons/tekken-nav/lobby.svg", "pages": [] },
+      { "name": "Study", "img": "/icons/tekken-nav/study.svg", "pages": [
+        { "name": "Fighters", "link": "/tekken/#fighters", "noActive": true, "activePrefix": "/tekken/fighters", "icon": "/icons/tekken-nav/fighters.svg", "sub": "All 43 fighters and everything they can do." },
+        { "name": "Frame Data", "link": "/tekken/#fighters", "noActive": true, "icon": "/icons/tekken-nav/frames.svg", "sub": "Every move: how fast it is and how safe." },
+        { "name": "Ranks", "link": "/tekken/#ranks", "noActive": true, "icon": "/icons/tekken-nav/ranks.svg", "sub": "Every rank and the points it takes." },
+        { "name": "Stages", "link": "", "soon": true, "icon": "/icons/tekken-nav/stages.svg", "sub": "Where the walls are and which floors break." },
+        { "name": "Glossary", "link": "", "soon": true, "icon": "/icons/tekken-nav/glossary.svg", "sub": "Fighting game words in plain English." }
+      ] },
+      { "name": "Train", "img": "/icons/tekken-nav/train.svg", "pages": [
+        { "name": "Combo Maker", "link": "/tekken/#combo", "noActive": true, "both": true, "icon": "/icons/tekken-nav/maker.svg", "sub": "Tap the buttons, copy the combo." },
+        { "name": "Notation Converter", "link": "/tekken/#combo", "noActive": true, "both": true, "icon": "/icons/tekken-nav/notation.svg", "sub": "Turn df+2 into the buttons on your pad." },
+        { "name": "Punish Finder", "link": "", "soon": true, "icon": "/icons/tekken-nav/punish.svg", "sub": "They did something unsafe. Here is your answer." },
+        { "name": "Combo Library", "link": "", "soon": true, "icon": "/icons/tekken-nav/library.svg", "sub": "Combos by fighter, damage and difficulty." },
+        { "name": "Frame Quiz", "link": "", "soon": true, "icon": "/icons/tekken-nav/quiz.svg", "sub": "Blocked it. Can you punish it? Decide fast." },
+        { "name": "Electric Trainer", "link": "", "soon": true, "icon": "/icons/tekken-nav/electric.svg", "sub": "Hit the one-frame Electric, slow at first." }
+      ] },
+      { "name": "Fight", "img": "/icons/tekken-nav/fight.svg", "pages": [
+        { "name": "Random Select", "link": "/tekken/#fighters", "noActive": true, "icon": "/icons/tekken-nav/random.svg", "sub": "Let the game pick your next main." },
+        { "name": "Matchup", "link": "", "soon": true, "icon": "/icons/tekken-nav/matchup.svg", "sub": "Put two fighters side by side on real numbers." },
+        { "name": "Player Tracker", "link": "", "soon": true, "icon": "/icons/tekken-nav/tracker.svg", "sub": "Look up a Tekken ID for rank and last matches." },
+        { "name": "Leaderboards", "link": "", "soon": true, "icon": "/icons/tekken-nav/board.svg", "sub": "The best players in your region." },
+        { "name": "Tier List Maker", "link": "", "soon": true, "icon": "/icons/tekken-nav/tiers.svg", "sub": "Rank the cast from S to F, then share it." }
+      ] }
     ]
   },
+
   "minecraft": {
     "name": "Minecraft", "short": "Minecraft", "home": "/minecraft/",
     "_groups": "Oct 27 2026: Minecraft moved onto the groups engine (was its own copy in mc-java.js). Lobby / Java / Tools / Spin-offs. Every Minecraft page has <body data-game-nav=\"minecraft\">. Group icons = 16px item sprites (\"img\", drawn pixelated: mc-hero.css \"NAV SPRITES\"). A group with no \"link\" (Spin-offs: nothing built yet) opens its menu on desktop hover and the More sheet at its section on phones. Java / Tools \"pages\" also fill the banner tabs tray (mc-java.js renderMobileNav; \"tab\" = its shorter tray label; the tray skips \"All tools\"). \"sub\" = the menu row line. A new tool = one row here + its card on /minecraft/tools/.",
@@ -592,6 +612,25 @@
       { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" }
     ]
   },
+  "articles-valorant": {
+    "_note": "Articles section, Valorant pages. Copy of articles-coc with the middle two entries swapped: this game (Valorant) and its related game (Call of Duty).",
+    "name": "Articles",
+    "home": "/articles/",
+    "pages": [
+      { "name": "All", "link": "/articles/", "bottomNav": true, "icon": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\"/><path d=\"M8 9h8M8 13h8M8 17h5\"/>", "activeIcon": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\" fill=\"currentColor\"/><path d=\"M8 9h8M8 13h8M8 17h5\" stroke=\"#0f0f10\"/>" },
+      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/", "bottomNav": true },
+      { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "noActive": true, "bottomNav": true },
+      { "name": "Search", "link": "/articles/?search", "noActive": true, "bottomNav": true, "icon": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M20 20l-4.2-4.2\"/>" }
+    ],
+    "more": [
+      { "name": "Clash of Clans", "link": "/articles/?game=coc", "img": "/icons/cocicon.jpg", "activePrefix": "/articles/coc/" },
+      { "name": "Minecraft", "link": "/articles/?game=minecraft", "img": "/icons/minecraft.png", "activePrefix": "/articles/minecraft/" },
+      { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
+      { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
+      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
+      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" }
+    ]
+  },
   "clash-royale": {
     "name": "Clash Royale",
     "home": "/clash-royale/",
@@ -663,6 +702,165 @@
             "icon": "/images/clash-royale/nav/for-you.webp",
             "soon": true,
             "sub": "Meta decks that fit your levels"
+          }
+        ]
+      }
+    ]
+  },
+  "mobile-legends": {
+    "name": "Mobile Legends",
+    "short": "MLBB",
+    "home": "/mobile-legends/",
+    "_groups": "Dec 22 2026 (Adrian): Lobby / Meta / Database / Tools. Only the lobby is built; a tool that already works on it links to its section with noActive (it isn't a page of its own yet), every other row is 'soon' and gets its link when its page ships. Icons are drawn by scripts/ml-icons.mjs.",
+    "groups": [
+      {
+        "name": "Lobby",
+        "link": "/mobile-legends/",
+        "img": "/icons/ml/g-lobby.svg",
+        "pages": []
+      },
+      {
+        "name": "Meta",
+        "img": "/icons/ml/g-meta.svg",
+        "pages": [
+          {
+            "name": "Hero Stats",
+            "link": "/mobile-legends/hero-stats",
+            "icon": "/icons/ml/stats.svg",
+            "sub": "Win, ban and pick rate for every hero at every rank."
+          },
+          {
+            "name": "Tier List",
+            "link": "/mobile-legends/tier-list",
+            "icon": "/icons/ml/tier.svg",
+            "sub": "All 134 heroes in tiers by wins, picks or bans."
+          },
+          {
+            "name": "Counter Picks",
+            "link": "/mobile-legends/counter-picks",
+            "icon": "/icons/ml/counter.svg",
+            "sub": "Pick an enemy hero and see who beats them."
+          },
+          {
+            "name": "Draft Helper",
+            "link": "/mobile-legends/draft-helper",
+            "icon": "/icons/ml/draft.svg",
+            "sub": "Fill both teams and get the best next pick."
+          },
+          {
+            "name": "Hero Builds",
+            "link": "/mobile-legends/hero-builds",
+            "icon": "/icons/ml/builds.svg",
+            "sub": "Items, emblem and spell for every hero and lane."
+          },
+          {
+            "name": "M8 Worlds",
+            "link": "/mobile-legends/m8",
+            "icon": "/icons/ml/m8.svg",
+            "sub": "Teams, matches and results from Istanbul."
+          }
+        ]
+      },
+      {
+        "name": "Database",
+        "img": "/icons/ml/g-data.svg",
+        "pages": [
+          {
+            "name": "Heroes",
+            "link": "",
+            "soon": true,
+            "icon": "/icons/ml/heroes.svg",
+            "sub": "Skills, lanes, roles and story of all 134 heroes."
+          },
+          {
+            "name": "Items",
+            "link": "",
+            "soon": true,
+            "icon": "/icons/ml/items.svg",
+            "sub": "Every item, what it costs and what it builds into."
+          },
+          {
+            "name": "Emblems",
+            "link": "",
+            "soon": true,
+            "icon": "/icons/ml/emblems.svg",
+            "sub": "Every emblem and talent, and who they suit."
+          },
+          {
+            "name": "Battle Spells",
+            "link": "",
+            "soon": true,
+            "icon": "/icons/ml/spells.svg",
+            "sub": "Cooldowns, unlock levels and the best users."
+          },
+          {
+            "name": "Ranks",
+            "link": "",
+            "soon": true,
+            "icon": "/icons/ml/ranks.svg",
+            "sub": "Warrior to Mythical Immortal, star by star."
+          },
+          {
+            "name": "Skins",
+            "link": "",
+            "soon": true,
+            "icon": "/icons/ml/skins.svg",
+            "sub": "Every skin, its tier and how to get it."
+          }
+        ]
+      },
+      {
+        "name": "Tools",
+        "img": "/icons/ml/g-tools.svg",
+        "pages": [
+          {
+            "name": "Win Rate Calc.",
+            "link": "/mobile-legends/#try",
+            "noActive": true,
+            "icon": "/icons/ml/winrate.svg",
+            "sub": "How many wins in a row your goal takes."
+          },
+          {
+            "name": "Star Calc.",
+            "link": "/mobile-legends/#try",
+            "noActive": true,
+            "icon": "/icons/ml/stars.svg",
+            "sub": "Matches left between you and the next rank."
+          },
+          {
+            "name": "Tier List Maker",
+            "link": "",
+            "soon": true,
+            "icon": "/icons/ml/maker.svg",
+            "sub": "Drag heroes from S to F, then share your list."
+          },
+          {
+            "name": "Hero Roulette",
+            "link": "/mobile-legends/#try",
+            "noActive": true,
+            "icon": "/icons/ml/roulette.svg",
+            "sub": "Let it pick your hero, lane and build."
+          },
+          {
+            "name": "Objective Timer",
+            "link": "",
+            "soon": true,
+            "icon": "/icons/ml/timer.svg",
+            "sub": "Turtle, Lord and buffs on one clock."
+          },
+          {
+            "name": "Name Maker",
+            "link": "",
+            "soon": true,
+            "icon": "/icons/ml/names.svg",
+            "sub": "Symbols and fonts the game accepts in a name."
+          },
+          {
+            "name": "Redeem Codes",
+            "link": "",
+            "soon": true,
+            "icon": "/icons/ml/codes.svg",
+            "sub": "Codes that still work, checked and dated."
           }
         ]
       }

@@ -1,0 +1,111 @@
+/* Every Genshin page (Dec 22 2026, Adrian: clearer, not cheap, easy to read): the shared pieces of
+   public/genshin.css, which git ignores, tuned here. Words in sentence case at a readable size, greys that pass
+   AA, thumb-sized keys on phones. "body.gi-page" keeps these a step above the old file whichever loads last. */
+body.gi-page { --gi-dim: #8d929a; --gi-muted: #a8adb5; }
+body.gi-page .gi-label { font: 600 12px/1.25 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #a8adb5; }
+body.gi-page .gi-tab { font: 600 13px/1 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #a8adb5; }
+body.gi-page .gi-tab.active { color: #fff; }
+body.gi-page .gi-tray--sm .gi-tab { min-height: 34px; padding: 0 12px 1px; }
+body.gi-page .mch-sec-sub { font-size: 14px; line-height: 1.5; color: #a8adb5; }
+body.gi-page .gi-note { font-size: 12.5px; }
+body.gi-page .gi-credit { font-size: 12px; color: #7f858e; }
+/* Data that takes over 7 s: the page opens without it (skeleton.tsx CAP), so its stand-in words must not read as real. */
+body.gi-page:not(.gk) [data-gk] { filter: blur(7px); opacity: 0.4; pointer-events: none; user-select: none; }
+
+/* ---- PAGE HEADER: the site's banner (~/shell/PageBanner). Art made of separate pieces (sets, bosses, medals) stands whole at
+   its right edge. ---- */
+body.gi-page :is(.af-slots, .en-cards, .ac-shelf) { width: 46%; padding-right: 32px; -webkit-mask: linear-gradient(90deg, transparent, #000 22%); mask: linear-gradient(90deg, transparent, #000 22%); }
+/* Klee under the header leads straight into the first section. */
+body.gi-page .gi-klee[hidden] { display: none; }
+body.gi-page .pb + .gi-klee { margin: 20px 0 0; }
+body.gi-page .pb + .gi-klee + * { margin-top: 24px; }
+body.gi-page .pb + .gi-sec, body.gi-page .pb + .gi-klee + .gi-sec { margin-top: 0; padding-top: 40px; }
+@media (max-width: 970px) {
+  body.gi-page :is(.af-slots, .en-cards, .ac-shelf) { display: flex; width: 100%; padding-right: 14px; }
+  body.gi-page .pb + .gi-klee { margin-top: 14px; }
+  body.gi-page .pb + .gi-klee + * { margin-top: 20px; }
+  body.gi-page .pb + .gi-sec, body.gi-page .pb + .gi-klee + .gi-sec { margin-top: 0; padding-top: 32px; }
+}
+
+/* ---- THE BOARD: one sheet, a row per thing (the Lobby's Farm today, All events...). ---- */
+.gi-sheet { border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); overflow: clip; container: gisheet / inline-size; }
+.gi-sheet ul { margin: 0; padding: 0; list-style: none; }
+
+/* A row opens at its own pace where the browser can (Chrome, Edge); elsewhere it just opens. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.gc, .rk) details { interpolate-size: allow-keywords; }
+  :is(.gc, .rk) details::details-content { height: 0; overflow: clip; transition: height 0.28s var(--gi-ease), content-visibility 0.28s allow-discrete; }
+  :is(.gc, .rk) details[open]::details-content { height: auto; }
+}
+
+/* Ask Klee on a narrow PC window: half a column is too tight for the feedback box, so the questions go first, then it. */
+@media (min-width: 971px) and (max-width: 1180px) {
+  body.gi-page .gi-qa { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  body.gi-page .gi-qa-side { display: contents; }
+  body.gi-page .gi-qa-list, body.gi-page .gi-qa [data-feedback] { grid-column: 1; grid-row: auto; }
+  body.gi-page .gi-qa [data-feedback] { order: 1; margin-top: 20px; }
+}
+@media (max-width: 970px) {
+  body.gi-page .gi-tab, body.gi-page .gi-tray--sm .gi-tab { min-height: 44px; }
+  body.gi-page .gi-key { min-height: 44px; }
+  body.gi-page .gi-key.gi-all { font-size: 13px; color: #a8adb5; }
+  body.gi-page .gi-klee p { font-size: 13px; }
+  body.gi-page .gi-klee p > b { font-size: 12px; }
+  body.gi-page .fb-send { min-height: 44px; }
+}
+
+/* ---- THE FINDER: how every list page is searched. Search and order on the first line, the filters on the second. ---- */
+.gi-finder { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 36px 0 22px; }
+.gi-finder .gi-tray { flex: none; }
+.gi-find { flex: 1 1 320px; min-width: 0; padding-block: 4px; }
+.gi-find .lb-search-input { font-size: 14px; }
+.gi-find .lb-search-btn { width: 36px; height: 36px; }
+.gi-finder-br { flex: 0 0 100%; height: 0; margin-top: -10px; }
+.gi-els .gi-tab { padding: 0 9px 1px; }
+.gi-els .gi-tab img { width: 22px; height: 22px; border-radius: 0; object-fit: contain; }
+.gi-sel { height: 46px; padding: 0 34px 1px 14px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-well) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23a8adb5' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 11px center / 15px no-repeat; font: 600 13px/1.2 'Sora', sans-serif; text-overflow: ellipsis; color: #a8adb5; appearance: none; cursor: pointer; }
+.gi-finder .gi-sel { max-width: 168px; }
+.gi-sel:hover { color: #fff; }
+/* Red is the main action's: a slider fills in ivory. */
+body.gi-page .gi-range { background: linear-gradient(90deg, var(--lb-ivory) var(--p, 0%), #26282f var(--p, 0%)); }
+.gi-sel.is-on { border-color: rgba(232, 220, 214, 0.5); color: var(--lb-ivory); }
+.gi-sel:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gi-sel option { background: #16171b; color: #e6e8ec; }
+.gi-count { display: flex; align-items: center; gap: 12px; margin-left: auto; font: 500 13px/1.3 'Sora', sans-serif; white-space: nowrap; color: #a8adb5; }
+.gi-count:empty { position: absolute; }
+.gi-clear { min-height: 32px; padding: 0; border: 0; background: none; font: 600 13px/1.3 'Sora', sans-serif; color: #fff; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.gi-clear:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gi-showall { display: block; width: 100%; min-height: 50px; margin-top: 16px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); font: 600 14px/1 'Sora', sans-serif; color: #eceef1; cursor: pointer; }
+.gi-showall:hover { background: #1a1b20; }
+.gi-showall:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gi-none { padding: 30px 18px; font-size: 14px; line-height: 1.5; color: #a8adb5; }
+/* A small ivory word on a picture: New, On banner. */
+.gi-flag { display: inline-block; padding: 3px 7px 4px; border-radius: 4px; background: var(--lb-ivory); font: 700 12px/1.2 'Sora', sans-serif; font-style: normal; white-space: nowrap; color: #17181c; }
+@media (max-width: 970px) {
+  .gi-finder { gap: 8px; margin: 22px 0 18px; }
+  .gi-find { flex-basis: 100%; }
+  .gi-finder-br { display: none; }
+  .gi-finder .gi-tray { display: flex; flex: 1 1 100%; }
+  .gi-finder .gi-tab { flex: 1 1 auto; min-width: 0; padding-inline: 6px; }
+  .gi-finder .gi-els .gi-tab { flex: 1 1 0; padding: 0; }
+  .gi-finder .gi-sel { max-width: none; }
+  .gi-sel { flex: 1 1 0; min-width: 0; height: 48px; padding: 0 20px 1px 8px; background-position: right 5px center; background-size: 13px; font-size: 12.5px; }
+  .gi-count { flex: 1 0 100%; justify-content: space-between; margin-left: 0; }
+  .gi-clear { min-height: 44px; margin-block: -12px; }
+}
+
+/* ---- In a board's row: a material's tiers, and who needs it (or drops it). Narrow boards say which row is which. ---- */
+.gi-tiers, .gi-who { display: flex; align-items: center; gap: 6px; }
+.gi-tiers .gi-tile { width: 40px; height: 40px; }
+.gi-who > span:first-child { display: none; }
+.gi-who small { font: 500 13px/1.35 'Sora', sans-serif; color: #a8adb5; }
+.gi-who button, .gi-who a { flex: none; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+.gi-who a > .gi-tile, .gi-who button > span { display: block; width: 100%; height: 100%; }
+.gi-who a.is-mine { box-shadow: 0 0 0 2px var(--lb-ivory); }
+.gi-who button:hover, .gi-who a:hover { filter: brightness(1.2); }
+.gi-who button:focus-visible, .gi-who a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@container gisheet (max-width: 900px) {
+  .gi-who { flex-wrap: wrap; }
+  .gi-who > span:first-child { display: block; flex: 0 0 100%; font: 600 12.5px/1.35 'Sora', sans-serif; color: #a8adb5; }
+}
+@media (max-width: 970px) { .gi-who button, .gi-who a { width: 44px; height: 44px; } }

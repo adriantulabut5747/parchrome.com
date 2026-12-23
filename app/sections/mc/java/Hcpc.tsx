@@ -1,95 +1,16 @@
-// /minecraft/java/hcpc: our Hardcore world, Parcrop Village, on the older Java page layout (photo
+// /minecraft/java/hcpc: our Hardcore world, Parcrop Village, on the older Java page layout (the
 // banner, a strip of category slots, the world's slider card, and a side column with the live
 // versions, the other categories and Mojang's news).
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { Hero } from '../Hero';
 import { copyText, u } from '../core';
-import { useVersions, longAgo, shortAgo, type Vers } from '../hub/versions';
+import { useVersions, shortAgo, type Vers } from '../hub/versions';
 import { useJson } from '../hub/parts';
 import { List, NewsModal, useNews } from '../hub/News';
 import { Gallery, openGallery } from '../hub/Gallery';
 import { normalizePage } from '~/shell/paths';
 
 const PATH = '/minecraft/java/hcpc';
-
-// ── banner ──
-
-/** On phones the tagline keeps to two lines: it starts at 13px and steps down to 9.5px, then clips. */
-function useTaglineFit(ref: React.RefObject<HTMLParagraphElement | null>) {
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const fit = () => {
-      if (innerWidth > 970) { el.style.fontSize = ''; el.style.maxHeight = ''; return; }
-      let size = 13;
-      el.style.maxHeight = '';
-      el.style.fontSize = size + 'px';
-      while (size > 9.5) {
-        const lh = parseFloat(getComputedStyle(el).lineHeight);
-        if (!lh || el.scrollHeight <= lh * 2 + 1) break;
-        size -= 0.25;
-        el.style.fontSize = size + 'px';
-      }
-      const lh = parseFloat(getComputedStyle(el).lineHeight);
-      if (lh) el.style.maxHeight = lh * 2 + 'px';
-      el.style.overflow = 'hidden';
-    };
-    fit();
-    let on = true;
-    document.fonts?.ready.then(() => on && fit());
-    let t = 0;
-    const resize = () => { clearTimeout(t); t = window.setTimeout(fit, 120); };
-    const turn = () => setTimeout(fit, 160);
-    addEventListener('resize', resize);
-    addEventListener('orientationchange', turn);
-    return () => { on = false; clearTimeout(t); removeEventListener('resize', resize); removeEventListener('orientationchange', turn); };
-  }, [ref]);
-}
-
-function HeroLive({ label, which, v }: { label: string; which: 'release' | 'snapshot'; v: Vers }) {
-  const ver = v && v[which];
-  return (
-    <span className="hero-live-item">
-      <span className="hero-live-dot" />
-      {' '}
-      <span className="hero-live-label">{label}</span>
-      {' '}
-      <span className="hero-live-version" id={`hvs-${which}-version`}>{v === null ? '—' : ver ? ver.id : 'N/A'}</span>
-      {' '}
-      <span className="hero-live-updated" id={`hvs-${which}-updated`}>
-        {v === null ? 'loading…' : ver && ver.days !== null && <><span className="hlu-long">updated {longAgo(ver.days)}</span><span className="hlu-short">{shortAgo(ver.days)}</span></>}
-      </span>
-    </span>
-  );
-}
-
-function Hero({ v }: { v: Vers }) {
-  const tag = useRef<HTMLParagraphElement>(null);
-  useTaglineFit(tag);
-  return (
-    <div className="hero-section hero-v2">
-      <img className="hero-video" src="/minecrafticons/minecraft-hcpc/hcpc3-compresso.jpg" alt="" fetchPriority="high" decoding="async" />
-      {' '}
-      <div className="hero-overlay">
-        <div className="hero-content">
-          <div className="hero-eyebrow">
-            <span className="hero-eyebrow-lead">Play more</span>
-            <span className="hero-eyebrow-sep">·</span>
-            <span className="hero-eyebrow-em">Search less</span>
-          </div>
-          <h1 className="hero-title">
-            <img src="/minecrafticons/Minecraft-Vanilla-Logo-removebg-preview.png" className="hero-minecraft" alt="Minecraft" />
-          </h1>
-          <p className="hero-tagline" ref={tag}>3,000 days. One life. Zero deaths. Walk through the world that survived it.</p>
-          <div className="hero-live" id="hero-version-strip">
-            <HeroLive label="Release" which="release" v={v} />
-            {' '}
-            <HeroLive label="Snapshot" which="snapshot" v={v} />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 // ── the strip of category slots (phones) ──
 
@@ -424,7 +345,9 @@ export function Hcpc() {
   const v = useVersions();
   return (
     <>
-      <Hero v={v} />
+      <Hero title="Hardcore world" icon="/minecrafticons/nav/worlds.webp" art="/minecrafticons/minecraft-hcpc/hcpc3-compresso.jpg">
+        3,000 days. One life. Zero deaths. Walk through the world that survived it.
+      </Hero>
       <div className="coc-content">
         <div className="top-vignette" />
         <MobileNav />

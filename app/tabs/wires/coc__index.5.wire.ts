@@ -15,7 +15,7 @@ export default function wire(BAG: Bag) {
   if (!form || !screen) return;
 
   var ON_PAGES = location.hostname.endsWith('github.io');
-  var API = 'https://parchrome-coc.adriantulabut5747.workers.dev/api/coc'; // Cloudflare Worker: cloudflare/coc-api/worker.js
+  var API = import.meta.env.DEV ? '/api/coc' : 'https://parchrome-coc.adriantulabut5747.workers.dev/api/coc'; // Cloudflare Worker: cloudflare/coc-api/worker.js
   var input = document.getElementById('clTrackInput');
   var hint = document.getElementById('clTrackHint');
   // Each mode has its own help line + example; clan's is the one in the markup.

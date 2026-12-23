@@ -776,45 +776,7 @@ export function mcRuns({ fullSig, pix }) {
         ['reset', async () => { await tap(page, '#mtReset'); await tap(page, '#mtReset'); }],
       ]);
     },
-    mcLobby: async (page, base) => {
-      // still motion and a seeded Math.random, so the Piglin's picks are the same on both sites
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.addInitScript(() => {
-        // a constant until reseeded, so the article order doesn't hang on how many numbers each site drew at load
-        let s = 0;
-        window.__reseed = n => { s = n; };
-        Math.random = () => (s ? (s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296 : 0.5);
-      });
-      const reseed = n => page.evaluate(n => window.__reseed(n), n);
-      await go(page, base, '/minecraft/', 2500);
-      const t = sel => () => tap(page, sel);
-      const wait = ms => () => page.waitForTimeout(ms);
-      const hover = sel => async () => { await page.$eval(sel, el => el.scrollIntoView({ block: 'center' })); await page.hover(sel); await page.waitForTimeout(300); };
-      return steps(page, [
-        ['start', async () => {}],
-        ['face', async () => { await tap(page, '#mlFace'); await page.waitForTimeout(400); }],
-        ['throw', async () => { await reseed(7); await tap(page, '#mlThrow'); await page.waitForTimeout(4500); }],
-        ['world4', t('.sw-list .sw-row:nth-child(4)')],
-        ['warped', wait(2000)],
-        ['search', async () => { await page.fill('.mcs-search input', 'parkour'); await page.waitForTimeout(2000); }],
-        ['none', async () => { await page.fill('.mcs-search input', 'zzzz'); }],
-        ['clear', async () => { await page.fill('.mcs-search input', ''); await page.waitForTimeout(2000); }],
-        ['down', async () => { await page.focus('.sw-row.is-on'); await page.keyboard.press('ArrowDown'); await page.waitForTimeout(2000); }],
-        ['random', async () => { await reseed(9); await tap(page, '.sw-random'); await page.waitForTimeout(2000); }],
-        ['keyRow', hover('#mlMap .mkg-row[href]')],
-        ['mark', hover('#mlMarks .mk:nth-child(3)')],
-        ['off', async () => { await page.mouse.move(2, 2); }],
-        ['year', async () => { await page.$eval('#tlChart', el => el.scrollIntoView({ block: 'center' })); await tap(page, '#tlChart .mch-tl-blk[data-i="3"]'); }],
-        ['home', async () => { await page.focus('#tlChart'); await page.keyboard.press('Home'); }],
-        ['right', async () => { await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight'); }],
-        ['end', async () => { await page.keyboard.press('End'); }],
-        ['cmd', t('#homeCmdList li:first-child')],
-        ['cmdClose', async () => { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }],
-        ['faq', t('.qa-item:nth-child(2) summary')],
-        ['faq2', t('.qa-item:nth-child(3) summary')],
-        ['notes', async () => { await tap(page, '.ml-ver-notes'); await page.waitForTimeout(500); }],
-      ]);
-    },
+    // no mcLobby: /minecraft/ was redesigned on Dec 21 2026, so it no longer matches the old site
     mcCommands: listRun('/minecraft/java/commands', 'cmdFind', 'cmdChips', 'cmd', (page, t) => [
       ['open', t('#cmdGroups .mch-term-name')],
       ['close', async () => { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }],

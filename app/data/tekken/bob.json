@@ -1,0 +1,42 @@
+{
+  "glow": "#c9872f",
+  "art": [0.819, 0.5],
+  "line": "Big and surprisingly quick. He pokes like a small fighter and dashes like a Mishima.",
+  "facts": [["10", "frames", "Fastest punish"], ["14", "frames", "Fastest launch, after a low"], ["-8", "on block", "His long Heat starter is safe, even blocked"], ["83", "damage", "Best combo on this page"]],
+  "good": [
+    ["Strong pokes", "His quick hits reach far, and his lows are some of the best around."],
+    ["Punishes well", "From -12 up, a blocked mistake puts you on the floor or in a combo."],
+    ["Dangerous in Heat", "He gets a low that launches on a counter hit and a Heat Smash that hits much harder."]
+  ],
+  "bad": [
+    ["Easy to hit", "He is wide, so moves that miss others still clip him."],
+    ["Slow launcher", "Without a perfect crouch dash, his first standing launcher needs -17."],
+    ["Fiddly combos", "The best ones need small dashes and exact timing."]
+  ],
+  "learn": [
+    ["1,1,2", "Your first punish", "For anything that is -10 or worse."],
+    ["f+2,3", "The real punish", "At -12 this is much better: big damage, and it sticks them to a wall."],
+    ["f,F+2", "The Heat starter", "Long, quick and safe. Use it to walk in."],
+    ["ws2,1", "After you block a low", "Launches anything that is -14 or worse. Very unsafe if they block, so never guess with it."],
+    ["df+2", "The trap", "Safe, and on a counter hit it launches. Good when they won’t stop pressing."],
+    ["d+3,4", "The low", "A low, then a second hit. It is safe and leaves you ahead."]
+  ],
+  "punish": {
+    "stand": [[10, "1,1,2"], [10, "1,4"], [12, "f+2,3"], [13, "df+4,4"], [13, "b+2,1"], [14, "d+1+2,2,1"], [16, "f,n,d,df+1", 73]],
+    "crouch": [[11, "ws4"], [13, "ws1,2"], [14, "ws2,1", 83]]
+  },
+  "combos": [
+    {"name": "Abats Snipe", "from": ["db+1+2"], "list": [["Easy", 72, "db+2 d+2,3 b+4,3 f,F+3~DF CD.3,4"], ["Main", 79, "CD.1 db+2 d+2,3 dash b+4,3 T! f,F+3~DF CD.3,4"]]},
+    {"name": "Spinach Upper", "from": ["ws2,1"], "list": [["Easy", 76, "db+2 d+2,3 b+4,3 f,F+3~DF CD.3,4"], ["Main", 83, "CD.1 db+2 d+2,3 dash b+4,3 T! f,F+3~DF CD.3,4"]]},
+    {"name": "Langue Washer", "from": ["f,n,d,df+1"], "list": [["Main", 73, "T! BAL.2 uf+3+4,4 dash b+4,3~F BAL.1,2"]]},
+    {"name": "Counter hit", "from": ["df+2"], "counter": true, "list": [["Main", 79, "CD.1 db+2 d+2,3 dash b+4,3 T! f,F+3~DF CD.3,4"]]},
+    {"name": "At the wall", "from": [], "list": [["Main", 0, "b+2,2 d+3+4"]]}
+  ],
+  "versus": [
+    ["Hit him from range", "He is a big target. Long moves that miss others will catch him."],
+    ["Block the whole string", "`f+2,3` is -15 and `1,2,2` is -14. Wait for the last hit, then answer."],
+    ["Low block the crouch dash", "The sweep `f,n,d,DF+4` is a free launch when you block it."]
+  ],
+  "stances": [["BAL", "", "f+3+4"], ["CD", "crouch dash", "f,n,d,df"]],
+  "taken": "2026-12-22"
+}

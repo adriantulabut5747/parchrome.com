@@ -1,0 +1,43 @@
+{
+  "glow": "#b8433a",
+  "art": [1.567, 0.57],
+  "line": "A sword from Final Fantasy XVI in a fist fight. He hits you from where you can’t hit back.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+1", "on block", "His turn, even if they block Firewheel"], ["83", "damage", "Best combo on this page"]],
+  "good": [
+    ["Reach", "His sword hits from places where your fists miss."],
+    ["Hard to parry", "Most parries and reversals don’t work on a weapon."],
+    ["Zantetsuken", "It charges during the fight. At full power one swing does about as much as a whole combo."]
+  ],
+  "bad": [
+    ["Weak to sidesteps", "His quick mid barely follows you."],
+    ["Risky lows", "Every one of them can be punished, some with a launch."],
+    ["Unsafe launchers", "Nearly all of them are -13 or worse when you block."]
+  ],
+  "learn": [
+    ["1,2", "Your first punish", "For anything that is -10 or worse. It throws them into the air, but it is unsafe if blocked."],
+    ["f+2,1", "Keep your turn", "They block both hits and it is still your move."],
+    ["df+2", "The launcher", "For moves that are -15 or worse."],
+    ["ws2", "After you block a low", "Do it as you stand up. It launches at -15."],
+    ["f+1+2", "The long one", "Hits from far away and starts Heat. Great when they push you back and think they are safe."],
+    ["db+4", "The low", "Leaves you ahead, but blocked, it gets you launched. Use it rarely."]
+  ],
+  "punish": {
+    "stand": [[10, "1,1"], [10, "1,2"], [12, "2,1"], [12, "2,2"], [12, "4,2"], [12, "4,4"], [13, "1+2"], [14, "df+1,2,1"], [15, "df+2", 77], [15, "f+2,1"]],
+    "crouch": [[11, "ws4"], [13, "ws1,2"], [15, "ws2", 75]]
+  },
+  "combos": [
+    {"name": "Wyrm Killer", "from": ["df+2"], "list": [["Easy", 0, "db+1+2,1 GAR.2,2 T! dash b+2,F PHX.2,2"], ["Main", 77, "d+1 ws4 db+1+2,1 GAR.2,2 T! dash b+2,F PHX.1+4"]]},
+    {"name": "Echo Breaker", "from": ["ws2"], "list": [["Main", 75, "SSL b+2 db+1+2,1 GAR.2,2 T! dash b+2,F PHX.2,2"]]},
+    {"name": "Stone Smite", "from": ["SS.1+2"], "list": [["Main", 83, "d+1 ws4 db+1+2,1 GAR.2,2 T! dash b+2,F PHX.1+4"]]},
+    {"name": "Knight's Gambit", "from": ["f+3"], "list": [["Easy", 73, "d+1 ws4 1 3,3 T! WOL.2"], ["Main", 81, "db+1+2,1 GAR.3 dash df+1,4,3 T! WOL.2"]]},
+    {"name": "Counter hits", "from": ["b+1", "db+1,1", "d+1+2", "db+4"], "list": [["b+1", 0, "d+1 ws4 db+1+2,1 GAR.2,2 T! dash b+2,F PHX.2,2"], ["db+1,1", 0, "dash db+1+2,1 GAR.2,2"], ["d+1+2", 0, "dash b+2 db+1+2,1 GAR.2,2"], ["db+4", 0, "dash b+2 db+1+2,1 GAR.2,2"]]},
+    {"name": "At the wall", "from": [], "list": [["Main", 16, "1 df+1 1+2"]]}
+  ],
+  "versus": [
+    ["Step when he walks in", "`df+1` is his quick mid, and it goes straight."],
+    ["Make the lows cost him", "`db+4` is -18 and `df+3` is -26. Block low and launch him."],
+    ["Stop Phoenix Shift early", "Many of his ways into the stance start with a high. Crouch and hit him first."]
+  ],
+  "stances": [["PHX", "Phoenix Shift", "f+4"], ["WOL", "Wings of Light", "3+4"], ["GAR", "Updraft", "uf"]],
+  "taken": "2026-12-22"
+}

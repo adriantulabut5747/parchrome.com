@@ -1,15 +1,16 @@
 // /coc/player/: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import '~/sections/coc/tracker.css';
+import '~/sections/coc/tracker/record.css';
+
 export function Body() {
   return (
     <>
       <div className="coc-content">
-        {/* PLAYER PROFILE (Oct 2026): every /coc/player/<TAG> address is
-                   served by this one file (rewrite in _redirects). coc-tracker.js
-                   reads the tag from the address, loads the player from /api/coc
-                   and builds the profile into #ptProfile. Styles: coc-tracker.css. */}
-        <div id="ptProfile" />
+        {/* Every /coc/player/<TAG> address is served by this one page. coc-tracker.wire.ts reads the tag from the address and
+            sections/coc/tracker/player.ts draws it here. */}
+        <div id="ptProfile" className="tk" />
         {/* Lower sections: the clan card and the FAQ, on the page's own flat
                      background (no panel or divider since Oct 2026; the live events moved
                      to the red band above the footer). Styles: .t18-lower in th-layouts.css. */}

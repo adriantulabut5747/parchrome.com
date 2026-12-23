@@ -1,0 +1,37 @@
+/* /genshin-impact/characters (Dec 23 2026): art cards you can read at a glance. The finder is in shared.css.
+   Names start with cl-: the site's chat owns ch-, and its .ch-list squeezed this page into a 260px box. */
+.cl-fan { display: flex; justify-content: flex-end; padding-right: 3%; }
+.cl-fan img { flex: none; width: auto; height: 100%; margin-left: -16px; object-fit: cover; clip-path: polygon(18% 0, 100% 0, 82% 100%, 0 100%); filter: brightness(0.8) saturate(0.9); }
+
+.cl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(130px, calc((100% - 84px) / 7)), 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.cl-card { position: relative; isolation: isolate; display: block; aspect-ratio: 5 / 7; border: 2px solid var(--lb-edge); border-radius: 10px; background: linear-gradient(160deg, #4a3c68, #211b30); box-shadow: var(--lb-shadow); font-family: 'Sora', sans-serif; text-decoration: none; color: #fff; overflow: clip; transition: transform 0.25s var(--gi-ease), border-color 0.25s; }
+.cl-card.r5 { background: linear-gradient(160deg, #6a4c2a, #2b2014); }
+.cl-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform 0.6s var(--gi-ease); }
+.cl-el { position: absolute; top: 6px; left: 6px; display: flex; align-items: center; gap: 4px; padding: 3px; border-radius: 99px; background: rgba(12, 12, 15, 0.72); font-size: 12px; font-weight: 700; line-height: 1; }
+.cl-el:empty { display: none; }
+.cl-el img { width: 22px; height: 22px; }
+.cl-foot { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; align-items: flex-start; padding: 44px 11px 11px; background: linear-gradient(180deg, rgba(12, 12, 15, 0), rgba(12, 12, 15, 0.78) 42%, rgba(12, 12, 15, 0.95)); }
+.cl-foot b { font-size: 14px; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.cl-foot small { margin-top: 3px; font-size: 12px; line-height: 1.35; color: #c9ccd2; }
+.cl-foot .gi-flag { margin-bottom: 6px; }
+a.cl-card:hover { border-color: rgba(232, 220, 214, 0.55); }
+.cl-card:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  a.cl-card:hover { transform: translateY(-3px); }
+  a.cl-card:hover .cl-art { transform: scale(1.04); }
+}
+
+.cl-nat + .cl-nat { margin-top: 40px; }
+.cl-nat header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.cl-nat header img { width: 28px; height: 28px; object-fit: contain; }
+.cl-nat h2 { font: 700 19px/1.2 'Sora', sans-serif; color: #fff; }
+.cl-nat header span { margin-left: auto; font-size: 13px; color: #a8adb5; }
+
+@media (max-width: 970px) {
+  .cl-fan img { margin-left: -12px; }
+  .cl-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+  .cl-foot { padding: 34px 8px 9px; }
+  .cl-foot b { font-size: 13px; }
+  .cl-foot .gi-flag { padding: 2px 6px 3px; }
+}
+@media (min-width: 561px) and (max-width: 970px) { .cl-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; } }

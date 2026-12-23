@@ -92,7 +92,7 @@ export function Repair() {
   const title = s.item.kind ? nice(s.mat + ' ' + s.item.id) : nameOf(s.item);
 
   return (
-    <ToolPage title="Tool" sub="Repair.">
+    <ToolPage title="Tool Repair">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Tool repair calculator">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 // Turns the old page bodies of the tab sections (Clash of Clans, the articles, About, Tekken, the home
 // page) into React components, one file per page in app/tabs/pages/, and gives each page its own route
 // module in app/routes/tabs/pages/ (so each page's markup is its own chunk). Run once; the files it
@@ -11,7 +12,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { JSDOM } from 'jsdom';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const groupsSrc = fs.readFileSync(path.join(root, 'app/routes/tabs/groups.ts'), 'utf8');
 const TAB_GROUPS = JSON.parse('{' + groupsSrc.match(/TAB_GROUPS[^=]*= \{([\s\S]*?)\n\};/)[1].replace(/(\w+):/g, '"$1":').replace(/,\s*$/, '') + '}');
 const keyOf = p => (p === '/' ? 'index' : p.slice(1).replace(/\/$/, '/index').replace(/\//g, '__'));

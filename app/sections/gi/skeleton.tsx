@@ -61,8 +61,8 @@ function draw(root: HTMLElement, layer: HTMLElement) {
   const visit = (el: Element, clip: Clip, top: boolean): void => {
     const tag = el.localName;
     if (SKIP.has(tag) || el === layer) return;
-    if (el.getAttribute('aria-hidden') === 'true' && !el.classList.contains('gi-tb-icon')) return;
-    if (el.classList.contains('gi-vh') || el.classList.contains('gi-tb-art')) return;
+    if (el.getAttribute('aria-hidden') === 'true' && !el.classList.contains('pb-icon')) return;
+    if (el.classList.contains('gi-vh') || el.classList.contains('pb-art')) return;
     const cs = getComputedStyle(el);
     if (cs.display === 'none') return;
     if (cs.display !== 'contents') {
@@ -128,25 +128,12 @@ let firstLoad = true;
 /** The Genshin layout calls this once it's up: from then on a page is opened from another one. */
 export const pageShown = () => void (firstLoad = false);
 
-/** main.gi with its skeleton layer. `waiting`: the page still has data to come (its lists show blank cards). */
-/**
- * The page's <main>, with the loading layer over it until the page has drawn. A page written ahead of
- * time (a character page) passes its markup as `html` instead of children; its layer is then part of
- * that markup and is taken out by hand, so React never rewrites the page under the live parts.
- */
-const MEMO = new Map<string, { __html: string }>();
-export function GiMain({ className = 'gi', style, html, mainRef, children }: { className?: string; style?: React.CSSProperties; html?: string; mainRef?: React.RefObject<HTMLElement | null>; children?: ReactNode }) {
+/** The page's <main>, with the loading layer over it until the page has drawn. */
+export function GiMain({ className = 'gi', style, children }: { className?: string; style?: React.CSSProperties; children?: ReactNode }) {
   const layerRef = useRef<HTMLDivElement>(null);
-  const ownMain = useRef<HTMLElement>(null);
-  const [onState, setOnState] = useState(true);
-  const on = onState;
-  const setOn = (v: boolean) => {
-    if (html != null && !v) layerRef.current?.remove();
-    setOnState(v);
-  };
+  const [on, setOn] = useState(true);
   useLayoutEffect(() => {
     const body = document.body;
-    if (html != null) layerRef.current = ownMain.current!.querySelector<HTMLDivElement>(':scope > .gk-layer');
     const root = layerRef.current?.parentElement;
     const first = firstLoad && body.classList.contains('gk');
     firstLoad = false;
@@ -235,11 +222,9 @@ export function GiMain({ className = 'gi', style, html, mainRef, children }: { c
     };
   }, []);
   return (
-    html != null
-      ? <main ref={el => { ownMain.current = el; if (mainRef) mainRef.current = el; }} className={className} style={style} dangerouslySetInnerHTML={MEMO.get(html) || MEMO.set(html, { __html: '<div class="gk-layer" aria-hidden="true"></div>' + html }).get(html)} />
-      : <main className={className} style={style}>
-        {on && <div ref={layerRef} className="gk-layer" aria-hidden="true" />}
-        {children}
-      </main>
+    <main className={className} style={style}>
+      {on && <div ref={layerRef} className="gk-layer" aria-hidden="true" />}
+      {children}
+    </main>
   );
 }

@@ -4,7 +4,7 @@
 // points at the official patch notes until the file is updated.
 import { useEffect, useState } from 'react';
 import { Banner, Icon } from './Banner';
-import { liveSeason, officialUrl, GGS, type SeasonEvent } from './season';
+import { liveSeason, officialUrl, GGS, type SeasonEvent } from './seasonData';
 import { DAY, json, pad } from './util';
 
 export interface SeasonFile {

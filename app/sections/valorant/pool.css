@@ -1,0 +1,362 @@
+/* The lobby's map pool when the live queue fails (Lobby.tsx). Here, not public/valorant-lobby.css: public/ is rebuilt by import-old. */
+/* ---- MAP POOL when the live queue fails (Dec 21 2026): the last pool seen, dated, with Try again; nothing saved =
+   an empty-slots panel the size of the pool ---- */
+.vl-pool-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 10px;
+  padding: 8px 8px 8px 14px;
+  border: 2px solid var(--lb-edge);
+  border-left: 3px solid var(--lb-red);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  font-size: 13px;
+  color: #a3a5ab;
+}
+.vl-pool-note b {
+  color: #e6e8ec;
+  font-weight: 600;
+}
+.vl-pool-retry {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  font:
+    700 10.5px 'Oxanium',
+    sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.vl-pool-retry:hover:not(:disabled) {
+  background: var(--lb-raise-hover);
+}
+.vl-pool-down {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: radial-gradient(60% 80% at 50% 50%, rgba(194, 59, 59, 0.09), transparent 70%), var(--lb-well);
+  box-shadow: var(--lb-shadow);
+}
+.vl-pool-ghost {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  gap: 8px;
+}
+.vl-pool-ghost i {
+  flex: 1;
+  border: 2px dashed rgba(255, 255, 255, 0.06);
+  border-radius: var(--lb-r);
+}
+.vl-pool-msg {
+  position: relative;
+  max-width: 440px;
+  padding: 24px;
+  text-align: center;
+}
+.vl-pool-tag {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 8px;
+  border: 2px solid var(--lb-red-edge);
+  border-radius: 4px;
+  background: #2a1214;
+  font:
+    800 9.5px/1 'Oxanium',
+    sans-serif;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--lb-red-text);
+}
+.vl-pool-msg h3 {
+  margin: 0 0 8px;
+  font:
+    700 20px/1.2 'Oxanium',
+    sans-serif;
+  color: #fff;
+}
+.vl-pool-msg > p:not(.vl-pool-tag) {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #9a9da1;
+}
+.vl-pool-acts {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.vl-key--red {
+  border-color: var(--lb-red-edge);
+  background: var(--lb-red);
+  box-shadow: var(--lb-btn-red);
+  color: #fff;
+  cursor: pointer;
+}
+.vl-key--red:hover:not(:disabled) {
+  background: var(--lb-red-hover);
+}
+.vl-key:disabled,
+.vl-pool-retry:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+@media (max-width: 970px) {
+  /* the phone pool is a grid of 54px rows; the panel needs its own height */
+  .vl-pool:has(> .vl-pool-down) {
+    display: flex;
+  }
+  .vl-pool-down {
+    min-height: 300px;
+  }
+  .vl-pool-ghost {
+    flex-direction: column;
+  }
+  .vl-pool-note {
+    flex-wrap: wrap;
+  }
+}
+
+/* Hero card: the bio stops at 3 lines (Adrian, Dec 22 2026). Here, not public/valorant-lobby.css, for the same reason. */
+.vh-card .vh-card-bio { -webkit-line-clamp: 3; } /* beats public/'s 4 whichever sheet loads last */
+
+/* ---- TOOLS: /coc/'s and /minecraft/'s list (names set big, two to a row, a hairline between rows) ---- */
+.vl-tl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; margin: 0; padding: 0; list-style: none; }
+.vl-tl-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 18px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  align-content: center;
+  column-gap: 18px;
+  row-gap: 3px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 15px 14px 15px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  text-decoration: none;
+  transition: background-color 0.25s ease;
+}
+.vl-tl li:nth-last-child(-n + 2) .vl-tl-row { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.vl-tl-row img { grid-row: 1 / 3; width: 40px; height: 40px; object-fit: contain; opacity: 0.8; filter: saturate(0.7); transition: filter 0.25s ease, opacity 0.25s ease, transform 0.35s var(--lb-ease); }
+.vl-tl-row b { font: 900 22px/1.15 'Orbitron Title', sans-serif; letter-spacing: -0.3px; text-transform: uppercase; text-wrap: balance; color: #d4d6da; transition: color 0.2s ease, transform 0.4s var(--lb-ease); }
+.vl-tl-row > span { grid-column: 2; font: 400 13px/1.45 'Sora', sans-serif; text-wrap: pretty; color: #8b9099; transition: color 0.2s ease, transform 0.4s var(--lb-ease); }
+.vl-tl-row svg { grid-column: 3; grid-row: 1 / 3; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: #4b4f56; transition: color 0.2s ease, transform 0.3s var(--lb-ease); }
+.vl-tl-row:is(:hover, :focus-visible) { background: linear-gradient(90deg, rgba(194, 59, 59, 0.1), rgba(194, 59, 59, 0) 80%); }
+.vl-tl-row:is(:hover, :focus-visible) img { opacity: 1; filter: none; transform: scale(1.12) rotate(-4deg); }
+.vl-tl-row:is(:hover, :focus-visible) b, .vl-tl-row:is(:hover, :focus-visible) > span { transform: translateX(6px); }
+.vl-tl-row:is(:hover, :focus-visible) b { color: #fff; }
+.vl-tl-row:is(:hover, :focus-visible) > span { color: #c9ccd2; }
+.vl-tl-row:is(:hover, :focus-visible) svg { color: var(--lb-red-text); transform: translateX(3px); }
+.vl-tl-row:focus-visible { outline: 2px solid #f2f3f5; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+  .vl-tl-row, .vl-tl-row b, .vl-tl-row img, .vl-tl-row > span, .vl-tl-row svg { transition: none; }
+}
+@media (max-width: 970px) {
+  /* TOOLS: smaller names, no hover slide on touch */
+  .vl-tl-row b { font-size: 16px; }
+  .vl-tl-row img { opacity: 1; filter: none; }
+  .vl-tl-row svg { color: #6f747c; }
+  .vl-tl-row:is(:hover, :focus-visible) b, .vl-tl-row:is(:hover, :focus-visible) img, .vl-tl-row:is(:hover, :focus-visible) > span { transform: none; }
+}
+@media (max-width: 600px) {
+  /* one to a row, or the names break mid-word */
+  .vl-tl { grid-template-columns: minmax(0, 1fr); }
+  .vl-tl li:nth-last-child(2) .vl-tl-row { border-bottom: 0; }
+}
+
+/* ============ Adrian's picks from the canvas (Dec 22 2026): act card 4, agents 2, ranked 1, pro scene 2 ============ */
+.vq-live { display: inline-flex; align-items: center; gap: 7px; font: 600 13px/1 'Sora', sans-serif; color: var(--lb-red-text); }
+.vq-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px rgba(232, 106, 106, 0.18); }
+
+/* ---- ACT CARD: a line of weeks with today on it, NA's top 3 under it ---- */
+.vh-live.vq { container-type: inline-size; flex-direction: column; gap: 16px; padding: 18px 20px; }
+.vh-live.vq[hidden] { display: none; }
+/* min-heights = the loaded heights, held while the feeds answer */
+.vq-act { min-height: 127px; }
+.vq-top { min-height: 65px; }
+.vq-act header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.vq-act p { margin: 0; font: 400 13px/1.4 'Sora', sans-serif; color: #9a9da1; }
+.vq-act h2 { margin: 2px 0 0; font: 700 24px/1.2 'Sora', sans-serif; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #f2f3f5; }
+.vq-act .vq-live { padding-bottom: 6px; }
+.vq-line { position: relative; height: 40px; margin: 12px 0 8px; overflow: hidden; border-radius: var(--lb-r); background: #0c0d10; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.vq-line > span { position: absolute; inset: 0 auto 0 0; border-right: 2px solid var(--lb-red-text); background: linear-gradient(90deg, rgba(194, 59, 59, 0.12), rgba(194, 59, 59, 0.42)); }
+.vq-line b { position: absolute; top: 50%; right: 12px; translate: 0 -50%; font: 600 13px/1 'Sora', sans-serif; white-space: nowrap; color: #fff; }
+.vq-line .is-early b { right: auto; left: calc(100% + 12px); }
+.vq-line::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(100% / var(--w) - 1px), rgba(255, 255, 255, 0.09) calc(100% / var(--w) - 1px) calc(100% / var(--w))); -webkit-mask: linear-gradient(#000 0 9px, transparent 9px calc(100% - 9px), #000 calc(100% - 9px)); mask: linear-gradient(#000 0 9px, transparent 9px calc(100% - 9px), #000 calc(100% - 9px)); }
+.vq-ends { display: flex; justify-content: space-between; gap: 12px; }
+.vq-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; }
+.vq-act + .vq-top { padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.vq-top h3 { margin: 0; font: 600 14px/1.2 'Sora', sans-serif; white-space: nowrap; color: #e6e7ea; }
+.vq-top ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.vq-top li > * { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-radius: var(--lb-r); color: inherit; text-decoration: none; transition: background-color 0.2s ease; }
+.vq-top li i { font: 700 15px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #9a9da1; }
+.vq-top li:first-child i { color: #ffffaa; }
+.vq-pic { flex: none; width: 38px; height: 38px; overflow: hidden; border-radius: 5px; background: #1c1d21; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.vq-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vq-top li span:last-child { min-width: 0; }
+.vq-top li b, .vq-top li small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vq-top li b { font: 600 14px/1.35 'Sora', sans-serif; color: #f2f3f5; }
+.vq-top li small { font: 400 12.5px/1.4 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #9a9da1; }
+.vq-top li a:hover { background: rgba(255, 255, 255, 0.06); }
+.vq-top li a:active { background: rgba(255, 255, 255, 0.03); }
+.vq-top li a:focus-visible { outline: 2px solid #f2f3f5; outline-offset: -2px; }
+
+/* ---- AGENTS: a role filter over one grid ---- */
+.va, .vk, .vn { container-type: inline-size; }
+.va-f { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.va-f button { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-raise); box-shadow: var(--lb-btn); font: 600 13px/1 'Sora', sans-serif; color: #e6e7ea; cursor: pointer; transition: background-color 0.2s ease; }
+.va-f button:hover { background: var(--lb-raise-hover); }
+.va-f button:active { box-shadow: var(--lb-btn-down); translate: 0 1px; }
+.va-f button[aria-pressed='true'] { background: var(--lb-pick); box-shadow: var(--lb-pick-shadow); color: var(--lb-pick-ink); }
+.va-f button[aria-pressed='true'] img { filter: invert(1); }
+.va-f button:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.va-f small { font: 500 12.5px/1 'Sora', sans-serif; opacity: 0.65; }
+.vl-roster { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; animation: va-in 0.3s var(--lb-ease); }
+.vl-roster[aria-busy='true'] { min-height: 420px; }
+@keyframes va-in { from { opacity: 0; translate: 0 6px; } }
+.vl-roster a { min-width: 0; overflow: hidden; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-box); box-shadow: var(--lb-shadow); color: #e6e7ea; text-decoration: none; transition: background-color 0.2s ease; }
+.vl-roster a > span { position: relative; display: block; aspect-ratio: 1; overflow: hidden; background: linear-gradient(160deg, var(--ac), #15161a 92%); }
+.vl-roster span > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s var(--lb-ease); }
+.vl-roster i { position: absolute; bottom: 5px; left: 5px; padding: 3px 6px; border-radius: 4px; background: var(--lb-red); font: 700 11px/1 'Sora', sans-serif; color: #fff; }
+.vl-role { position: absolute; top: 5px; right: 5px; box-sizing: border-box; width: 22px; height: 22px; padding: 4px; border-radius: 4px; background: rgba(12, 13, 16, 0.78); }
+.vl-roster b { display: block; padding: 8px 4px; text-align: center; font: 600 12.5px/1.3 'Sora', sans-serif; white-space: nowrap; }
+.vl-roster a:is(:hover, :focus-visible) { background: var(--lb-box-hover); }
+.vl-roster a:is(:hover, :focus-visible) span > img:first-child { transform: scale(1.08); }
+.vl-roster a:active span > img:first-child { transform: scale(1.02); }
+
+/* ---- RANKED: a card per rank, the live board as one split bar ---- */
+.vk-ranks { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; padding: 0; list-style: none; }
+.vk-ranks a { align-items: center; gap: 4px; padding: 18px 4px 14px; text-decoration: none; transition: background-color 0.2s ease; }
+.vk-ranks img { width: 56px; height: 56px; margin-bottom: 8px; transition: transform 0.35s var(--lb-ease); }
+.vk-ranks b { font: 600 13px/1.3 'Sora', sans-serif; color: var(--rc); }
+.vk-ranks small { font: 400 12.5px/1.3 'Sora', sans-serif; color: #9a9da1; }
+.vk-ranks a:is(:hover, :focus-visible) { background: var(--lb-box-hover); }
+.vk-ranks a:is(:hover, :focus-visible) img { transform: translateY(-3px) scale(1.06); }
+.vk-ranks a:active img { transform: none; }
+.vk-board { gap: 16px; padding: 18px 20px 20px; }
+.vk-board header, .vn-head { display: flex; align-items: center; gap: 8px 16px; }
+.vk-board h3, .vn-head h3 { margin: 0; font: 900 16px/1.1 'Orbitron Title', sans-serif; text-transform: uppercase; color: #f2f3f5; }
+.vk-board p { margin: 0; font: 400 13px/1.4 'Sora', sans-serif; color: #9a9da1; }
+.vk-board p .vq-live { margin-right: 8px; }
+.vk-board p b { font-weight: 600; font-variant-numeric: tabular-nums; color: #e6e7ea; }
+.vk-board header .vl-key { margin-left: auto; }
+.vk-split { display: flex; gap: 3px; height: 14px; overflow: hidden; border-radius: 4px; background: #0c0d10; }
+.vk-split i { min-width: 6px; background: #a83e5e; }
+.vk-split i[data-t='27'] { background: #ffffaa; }
+.vk-split i[data-t='26'] { background: #f0739a; }
+.vk-split i[data-t='25'] { background: #cf4f78; }
+.vk-split i[data-t='24'] { background: #8f3450; }
+.vk-board .vk-tiers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.vk-tiers li { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.vk-tiers img { flex: none; width: 36px; height: 36px; }
+.vk-tiers em { font-style: normal; }
+.vk-tiers b, .vk-tiers small { display: block; }
+.vk-tiers b { font: 600 14px/1.4 'Sora', sans-serif; color: #f2f3f5; }
+.vk-tiers small { font: 400 12.5px/1.45 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #9a9da1; }
+
+/* ---- PRO SCENE: the events as a table, three headlines under it ---- */
+.vl-box.ve { padding: 0; overflow: hidden; }
+.vl-box.ve > ol { display: block; margin: 0; }
+.vl-box.ve > ol[aria-busy='true'] { min-height: 300px; }
+.ve .vl-empty { padding: 18px 20px; }
+.ve-row { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.8fr) 96px; gap: 16px; align-items: center; padding: 10px 20px; font: 400 13.5px/1.4 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #c9ccd2; text-decoration: none; transition: background-color 0.2s ease; }
+.vl-box.ve > .vl-key { margin: 14px 20px 16px; }
+.ve li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.ve-head { padding-block: 12px; font-size: 13px; color: #9a9da1; }
+.ve:has(.vl-empty) .ve-head { display: none; }
+.ve li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.ve-name { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.ve-name > span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 5px; background: #202229; }
+.ve-name img { width: 32px; height: 32px; object-fit: contain; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.75)); } /* some logos are black on clear */
+.ve-name b { font: 600 14px/1.4 'Sora', sans-serif; text-wrap: pretty; color: #f2f3f5; }
+.ve-status em { display: inline-block; padding: 6px 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); font: 600 12px/1 'Sora', sans-serif; white-space: nowrap; color: #d4d6da; }
+.ve-status em[data-on] { background: rgba(194, 59, 59, 0.22); color: #ff9a9a; }
+.ve li a:is(:hover, :focus-visible) { background: var(--lb-box-hover); }
+.ve li a:focus-visible { outline-offset: -2px; }
+.vn-head { margin: 24px 0 12px; }
+.vn-head h3 { margin-right: auto; }
+.vn-news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.vn-news[aria-busy='true'] { min-height: 110px; }
+.vn-news a.vl-box { justify-content: space-between; gap: 14px; text-decoration: none; transition: background-color 0.2s ease; }
+.vn-news a.vl-box:is(:hover, :focus-visible) { background: var(--lb-box-hover); }
+.vn-news a b { font: 600 15px/1.45 'Sora', sans-serif; text-wrap: pretty; color: #f2f3f5; }
+.vn-news a small { font: 400 13px/1.3 'Sora', sans-serif; color: #9a9da1; }
+.vn-news .vl-empty { grid-column: 1 / -1; }
+
+@container (max-width: 900px) {
+  .vq-top { grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; min-height: 113px; }
+  .vq-top ol { grid-area: 2 / 1 / 3 / -1; }
+}
+@container (max-width: 780px) {
+  .vq-top { min-height: 217px; }
+  .vq-top ol { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .vl-roster { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .vl-roster[aria-busy='true'] { min-height: 560px; }
+  .vk-ranks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vk-board .vk-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* the table folds: name, then dates and prize under it, the status on the right */
+  .ve-head { display: none; }
+  .ve li:first-child { border-top: 0; }
+  .ve-row { grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 14px; padding: 12px 14px; }
+  .ve-name { display: contents; }
+  .ve-name b { grid-area: 1 / 2 / 2 / 3; }
+  .ve-where { display: none; }
+  .ve-prize[data-tba] { display: none; }
+  .vl-box.ve > .vl-key { margin: 14px; }
+  .ve-when { grid-area: 2 / 2 / 3 / 3; font-size: 12.5px; color: #9a9da1; }
+  .ve-prize { grid-area: 3 / 2 / 4 / 3; font-size: 12.5px; color: #9a9da1; }
+  .ve-status { grid-area: 1 / 3 / 4 / 4; }
+  .ve-name > span { grid-row: 1 / 4; }
+}
+@container (max-width: 560px) {
+  .vn-news { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .vl-roster { gap: 6px; }
+  .vl-role { top: 4px; right: 4px; width: 18px; height: 18px; padding: 3px; }
+  .vl-roster b { padding: 6px 0; font-size: 11px; letter-spacing: -0.02em; }
+  .vk-ranks { gap: 8px; }
+  .vk-board { padding: 14px; }
+  .vk-board header { flex-wrap: wrap; }
+  .vk-board p { order: 1; width: 100%; }
+  .vk-board .vk-tiers { gap: 14px 8px; }
+  .vk-tiers li { align-items: flex-start; gap: 8px; }
+  .vk-tiers img { width: 28px; height: 28px; }
+  .vk-tiers small { font-size: 12px; }
+  .vk-tiers em { display: none; }
+  .va-f { gap: 6px; }
+  .va-f button { gap: 6px; padding: 0 10px; font-size: 12.5px; }
+}
+/* 360px phones: "Brimstone" and the ladder's title each need a little more room */
+@container (max-width: 350px) {
+  .vl-roster { gap: 4px; }
+  .vl-roster b { letter-spacing: -0.045em; }
+  .vk-board header { column-gap: 8px; }
+  .vk-board h3 { font-size: 14px; }
+}
+/* the agent card sits in the hero's flow here: hold its height (402-430px) until the roster lands */
+@media (min-width: 971px) and (max-width: 1499px) {
+  .vh:not(.is-bare) .vh-card[hidden] { display: flex; visibility: hidden; height: 415px; }
+}
+/* phones: the act only, as before (Adrian, Nov 1 2026: "the act clock only") */
+@media (max-width: 970px) {
+  .vh-live.vq { padding: 14px; }
+  .vq-act { min-height: 122px; }
+  .vq-act h2 { font-size: 20px; }
+  .vq-act + .vq-top { display: none; }
+  .vl-sec .vl-key, .va-f button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-roster { animation: none; }
+  .vl-roster a, .vl-roster img, .vk-ranks a, .vk-ranks img { transition: none; }
+}

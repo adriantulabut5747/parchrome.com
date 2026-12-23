@@ -4,8 +4,10 @@
 
 import { useLocation, useNavigate } from 'react-router';
 import { useHydrated } from '~/shell/useHydrated';
-import { MapBanner, MapCard } from './MapBits';
-import { mapPic, maps, modes, useRankedPool, when } from './maps';
+import { Banner } from './Banner';
+import { u } from './format';
+import { MapCard } from './MapBits';
+import { mapPic, maps, modes, useRankedPool } from './maps';
 import { Section } from './Section';
 
 const comp = maps.filter(m => m.mode === 'competitive');
@@ -29,13 +31,7 @@ export function MapsIndex() {
 
   return (
     <>
-      <MapBanner kicker="Valorant" title="Maps" text="Every map in the game: callouts on the minimap, attack and defend tips, and the live ranked pool."
-        art={mapPic(`${newest.slug}.webp`)} icon="/icons/valorant-nav/maps.webp"
-        facts={[
-          { label: 'Maps', value: String(maps.length), sub: `${comp.length} ranked` },
-          { label: 'Ranked pool', value: live ? `${live.size} maps` : ' ', sub: live ? [...live].sort().join(', ') : 'Live from the game', attrs: { id: 'vmPoolN', hidden: !live } },
-          { label: 'Newest', value: newest.name, sub: when(newest) },
-        ]} />
+      <Banner photo={mapPic(`${newest.slug}.webp`)} title="Maps">Callouts on the minimap, attack and defend tips, and the live ranked pool.</Banner>
       <Section id="vmAllTitle" title="Every map" last
         jett="Pick a mode to see only its maps, or open any map for its callouts and site tips. I could run them all blindfolded.">
         <div className="cb-tabs" id="vmTabs" role="tablist" aria-label="Map modes">

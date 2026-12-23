@@ -2,7 +2,7 @@
 // Its count fact comes from the page, which has the data; its season fact is the live season.
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
-import { liveSeason, type SeasonEvent } from './season';
+import { liveSeason, type SeasonEvent } from './seasonData';
 import { u } from './util';
 
 const NBSP = ' ';

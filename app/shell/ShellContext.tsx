@@ -9,6 +9,8 @@ export interface ShellState {
   current: string; // normalized address, e.g. "/valorant/agents"
   nav: SectionNav | null;
   sub: SubNav | null; // the PC second bar (trail + the section's pages)
+  panelHidden: boolean; // PCs: the section's panel is folded away
+  togglePanel: () => void;
   sidebarOpen: boolean;
   setSidebarOpen: (open: boolean) => void;
   moreOpen: boolean;

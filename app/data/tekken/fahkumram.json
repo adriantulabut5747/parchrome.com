@@ -1,0 +1,39 @@
+{
+  "glow": "#b0762f",
+  "art": [0.711, 0.52],
+  "line": "The tallest man in the room. His kicks reach you in places where you can only watch.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing"], ["+6", "on block", "His turn, even if they block the long kick"], ["90", "damage", "Best combo on this page"]],
+  "good": [
+    ["Reach", "Some of the longest kicks in the game."],
+    ["Every hit hurts", "Single kicks and combos both do a lot."],
+    ["Garuda Force", "Once it is on, his charged kicks break your guard and leave you guessing."]
+  ],
+  "bad": [
+    ["Slow", "Even his main pokes are slower than most. Up close, press first."],
+    ["A big target", "Longer combos work on him, and moves that miss others hit him."],
+    ["Gives up his turn", "The safe ends of his strings leave the next move to you."]
+  ],
+  "learn": [
+    ["2,1", "The punish", "For moves that are -12 or worse. Two heavy elbows that stick them to a wall."],
+    ["3", "The long mid", "Your most used move. It stops people from walking in, and it leads into strings."],
+    ["df+2,3", "The launcher", "For moves that are -15 or worse."],
+    ["ws1,2", "After you block a low", "Punishes at -13, starts Heat and is safe."],
+    ["b,f+4", "The long kick", "It launches, and blocked, you are ahead. It is high and not fast, so use it from far away."],
+    ["d+4", "The low", "Quick and strong for a low. Blocked, it is -15."]
+  ],
+  "punish": {
+    "stand": [[10, "1,2"], [10, "1,4"], [12, "2,1"], [12, "4,3"], [12, "4,4"], [14, "uf+3"], [14, "b+1"], [14, "b+2,1"], [15, "df+2,3", 86], [15, "df+1,4"], [15, "df+1,2"]],
+    "crouch": [[11, "ws4"], [13, "ws1,2"], [14, "ws2,4"], [15, "ws3"]]
+  },
+  "combos": [
+    {"name": "Searing High Switch", "from": ["df+2,3"], "list": [["Easy", 75, "f+3,2,1 f+3,2,4~3 T! dash db+4 df+4,3"], ["Main", 86, "SSL df+3:4 3,4:4 dash b+4 f+3,2,4~3 T! dash db+4 df+4,3"]]},
+    {"name": "Lashing Squall", "from": ["b,f+4"], "list": [["Easy", 79, "f+3,2,1 f+3,2,4~3 T! dash db+4 df+4,3"], ["Main", 90, "SSL df+3:4 3,4:4 dash b+4 f+3,2,4~3 T! dash db+4 df+4,3"]]}
+  ],
+  "versus": [
+    ["Don’t stand at his range", "He wins from far away. Get inside, where quick jabs beat him."],
+    ["Step left, then crouch", "It beats a lot of what he does next. The timing is tight, so practise it."],
+    ["Punish the low", "`d+4` is -15. Block it and hit back hard."]
+  ],
+  "stances": [["RAM", "Rama Stance, after some Garuda Force hits", ""], ["GRF", "Garuda Force", ""]],
+  "taken": "2026-12-22"
+}

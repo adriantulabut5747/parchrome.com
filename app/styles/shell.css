@@ -19,18 +19,20 @@
 }
 /* PARCHROME LOADER */
 body { visibility: hidden; }
-#page-loader { position: fixed; inset: 0; background: radial-gradient(circle at center, #1a1a1c 0%, #0f0f10 70%); display: flex; flex-direction: column; align-items: center;
+/* :root / #page-loader prefixes: old per-game sheets (mc-java.css, inline page styles) carry stale copies
+   of these rules that load later; the extra specificity keeps this one copy in charge on every game. */
+:root #page-loader { position: fixed; inset: 0; background: radial-gradient(circle at center, #1a1a1c 0%, #0f0f10 70%); display: flex; flex-direction: column; align-items: center;
     justify-content: center; z-index: 999999; gap: 16px; visibility: visible; opacity: 1; transition: opacity 0.4s ease;}
-#page-loader.hidden { opacity: 0; pointer-events: none; }
-.parchrome-fade { opacity: 0; animation: parchrome-fadein 0.5s ease 0.1s forwards; }
-.parchrome-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #555; font-family: sans-serif;
+:root #page-loader.hidden { opacity: 0; pointer-events: none; }
+#page-loader .parchrome-fade { opacity: 0; animation: parchrome-fadein 0.5s ease 0.1s forwards; }
+#page-loader .parchrome-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #555; font-family: 'Oxanium', sans-serif;
   opacity: 0; animation: parchrome-fadein 0.5s ease 0.1s forwards; }
   @keyframes parchrome-fadein { to { opacity: 1; } }
 
 /* Label word swap (11layout.js cycleLoaderLabel): both words sit in the same
    grid cell; the old one slides up and out while the new one slides up from
    below. overflow: hidden clips them to one line. */
-.parchrome-label { display: inline-grid; justify-items: center; overflow: hidden; }
+#page-loader .parchrome-label { display: inline-grid; justify-items: center; overflow: hidden; }
 .parchrome-label > span { grid-area: 1 / 1; white-space: nowrap; }
 .parchrome-word-in { animation: parchrome-word-in 0.35s ease both; }
 .parchrome-word-out { animation: parchrome-word-out 0.35s ease both; }
@@ -58,10 +60,10 @@ body { visibility: hidden; }
   .parchrome-loader {
     transform: scale(1.4);
   }
-  #page-loader {
+  :root #page-loader {
     gap: 32px;
   }
-  .parchrome-label {
+  #page-loader .parchrome-label {
     font-size: 14px;
   }
 }
@@ -320,6 +322,12 @@ body { visibility: hidden; }
   --lb-red-hover: #d04545;
   --lb-red-edge: #320b0d;
   --lb-red-text: #e86a6a;
+  /* SECONDARY PALETTE (Dec 21 2026, Adrian: "this will be our secondary color palette"): the warm ivory of the
+     Genshin hero's "Klee's guide to". For eyebrows that lead into a big title: the title face, 0.24em tracking,
+     tight over the title. --lb-ivory-dim is the second, quieter eyebrow; --lb-ivory-glow is its text-shadow. */
+  --lb-ivory: #e8dcd6;
+  --lb-ivory-dim: rgba(232, 220, 214, 0.62);
+  --lb-ivory-glow: 0 2px 14px rgba(0, 0, 0, 0.55), 2px 1px 18px rgba(255, 128, 56, 0.22);
   --lb-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --lb-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 10px 24px -12px rgba(0, 0, 0, 0.85);
   --lb-shadow-hover: inset 0 0 0 1px rgba(255, 255, 255, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 30px -14px rgba(0, 0, 0, 0.9);
@@ -366,7 +374,7 @@ body { visibility: hidden; }
   --fs-title: clamp(1.75rem, 2.45vw, 2.25rem); /* section titles: 28-36px */
   /* TITLE SIZES: every section reads these (see "ORBITRON TITLES" below). Nov 1 2026, Adrian: +2px on desktop. */
   --fs-title-orb: calc(var(--fs-title) + 4px);                  /* section titles: 32-40px */
-  --fs-banner-orb: calc(clamp(26px, 2.5vw, 38px) + 4px);        /* page banners (CoC .tb, Minecraft tool, Genshin .gi-tb) */
+  --fs-banner-orb: calc(clamp(26px, 2.5vw, 38px) + 4px);        /* page banners (shell/PageBanner.tsx) */
   --fs-banner-orb-lg: clamp(42px, calc(3.8vw + 2px), 58px);     /* CODM / Valorant / Clash Royale .cb banner */
   --fs-sub: 0.9375rem;                         /* text under a section title: 15px */
   --fs-card: 1.125rem;                         /* card titles: 18px */
@@ -1116,7 +1124,7 @@ body.search-modal-open .coc-main {
   display: flex; flex-direction: column; height: 100%; padding: 12px 16px 0; box-sizing: border-box;
 }
 @media (min-width: 971px) {
-  #search-overlay { top: 64px; height: calc(100% - 64px); background: rgba(0, 0, 0, 0.5); }
+  #search-overlay { top: calc(var(--strip-h, 0px) + var(--bar-h, 64px)); height: calc(100% - var(--strip-h, 0px) - var(--bar-h, 64px)); background: rgba(0, 0, 0, 0.5); }
   #search-panel {
     position: absolute; top: 8px; right: var(--sp-right, 24px);
     width: min(var(--sp-w, 560px), calc(100% - 32px)); height: auto; max-height: min(640px, calc(100% - 32px));
@@ -1549,6 +1557,12 @@ body {
   }
   @container (max-width: 1079.98px) {
     .pf-top {
+      grid-template-columns: 1fr;
+    }
+  }
+  /* WEBSITE + GAMES need ~570px side by side; below that GAMES ran off the right edge (971-1100px windows) */
+  @container (max-width: 569.98px) {
+    .pf-cols {
       grid-template-columns: 1fr;
     }
   }
@@ -3719,12 +3733,12 @@ html body .stb-search-wrap { display: none; }      /* desktop-only search button
    keep their own 5% / 10px. */
 @media (min-width: 971px) {
   :root {
-    --coc-side: clamp(24px, 8.5vw, 168px);
+    --coc-side: calc(clamp(24px, 8.5vw, 168px) + var(--side-more, 0px)); /* --side-more: set while a section's panel is hidden */
     --col-w: calc(100vw - max(245px, 16vw) - var(--scrollbar-w, 0px));
   }
 }
 @media (min-width: 971px) and (max-width: 1500px) {
-  :root { --coc-side: clamp(24px, 6.5vw, 96px); }
+  :root { --coc-side: calc(clamp(24px, 6.5vw, 96px) + var(--side-more, 0px)); }
 }
 
 @media (min-width: 971px) {
@@ -3955,7 +3969,7 @@ cursor: pointer; transition: background .2s ease, border-color .2s ease, color .
 /* The bar 11layout.js builds for pages that have none (the site home):
    desktop only, and the page's content starts below it (64px). */
 @media (max-width: 970px) { .stb-generated { display: none !important; } }
-@media (min-width: 971px) { body:has(.stb-generated) .coc-main { padding-top: 64px; } }
+@media (min-width: 971px) { body:has(.stb-generated) .coc-main { padding-top: 64px; } } /* 86px since DESKTOP NAV, below */
 
 /* =======================================================================
    HUB MENUS -- the lists that open under the top bar's menu links
@@ -4578,67 +4592,399 @@ html:root body .ct-title {
 }
 
 /* =======================================================================
-   DESKTOP BARS (Dec 15 2026, Adrian: "a second layer top bar" with the
-   trail and every page of the section; then "make them look professional,
-   match our theme"). PC only, 971px and wider. Phones are untouched.
+   DESKTOP NAV (Dec 20 2026, Adrian picked "V3a" with Triple A option A on
+   the design canvas). PC only, 971px and wider; phones keep the drawer.
 
-   Both bars, their tabs and their menus are built from the site's own
-   RAISED UI recipes (the :root --lb-* tokens), the same ones the page's
-   cards, Copy Layout and Download buttons use:
-     box   solid fill, 2px --lb-edge, faint light ring + top line, soft drop
-     well  sunken: darker fill, shadow inside the top, 2px --lb-edge
-     key   raised grey button: --lb-raise, 2px --lb-edge, 3px darker ledge
-   and the Clash tabs' rule for "you are here": everything else sits in a
-   well, the page you're on is the one raised grey key. No colour, no glow.
+     strip  30px, full width: the Parchrome mark, centred (.brand-strip)
+     rail   72px: Parchrome, Articles, the featured games, every Triple A
+            game; the game you're in carries the site's red and a bar
+            at the rail's edge. Scrolls, with a fade while there's more.
+     panel  264px, on a section's pages: the section's name, then every
+            page of it: plain links, and groups with their pages under a
+            guide line (short names like TH17 as a 2-wide grid).
+     bar    56px, right of them (.secondary-top-bar): the page trail on the
+            left, search and the page's own buttons on the right, on the
+            page column's insets (--coc-side).
 
-   Layer 1 (.secondary-top-bar, 64px): the section's picture and the page
-   trail on the left (.stb-id), search in the middle, the page's own buttons
-   and icons on the right. Its old title and links are hidden here; phones
-   still use them.
-   Layer 2 (.stb2, 48px, right under it): every page of the section as
-   small text in one sunken track, group by group, centred, scrolling
-   sideways with arrow keys when it doesn't fit (no menus).
-
-   The page scroller (.coc-main) moves down by layer 2's height, so every
-   page keeps its own gap under the bars without touching its stylesheet;
-   things that stick inside it (sticky toolbars) move with it.
-   Every selector here is .stb2*, .stb-id* or the top bar on a page that has
-   the second bar (body:has(#stb2) .secondary-top-bar); nothing else.
+   Every page already clears the bars by var(--topbar-height) + 48px, so the
+   variable becomes 30 + 56 - 48 = 38px and no page stylesheet changes.
+   --sidebar-width is the rail (and panel), which the bar and --col-w read.
    ======================================================================= */
-.stb2, .stb-id { display: none; }
+.dnav, .brand-strip, .stb-id, .stb-panel, .skip-link { display: none; }
+
+/* Room between the top bar and the first thing in a page's header. Every
+   header uses this for its padding-top; see CLAUDE.md. */
+:root { --head-top: 44px; }
 
 @media (min-width: 971px) {
-  :root { --stb2-h: 48px; }
+  :root {
+    --head-top: 88px;
+    --strip-h: 30px;
+    --bar-h: 56px;
+    --topbar-height: 38px;
+    --sidebar-width: 72px;
+    --col-w: calc(100vw - var(--sidebar-width) - var(--scrollbar-w, 0px));
+  }
+  :root:has(.spanel:not(.is-peek)) { --sidebar-width: 299px; } /* 72px rail + 227px panel; DeskNav still measures it */
+  :root:has(.dnav:not(.is-wide)):not(:has(.spanel:not(.is-peek))) { --side-more: 1vw; } /* panel hidden: the wider page gets slightly wider sides */
+  /* the Call of Duty lobby and the articles carry their own copy of --coc-side (codm-lobby.css and the banner's own styles, articles.css) */
+  html body .coc-main { --cl-side: var(--coc-side); }
+  html body section.li { padding-inline: var(--coc-side); }
+  html body :is(.ah, .ah-band) { --ah-side: var(--coc-side); }
+  body:has(.stb-generated) .coc-main { padding-top: calc(var(--strip-h) + var(--bar-h)); }
 
-  /* ---- Layer 1: one box, closed by the theme's 2px edge ---- */
-  html body:has(#stb2) .secondary-top-bar,
-  html body:has(#stb2) .secondary-top-bar.stb-raised {
-    justify-content: flex-start;
-    background: var(--lb-box);
-    border-bottom: 2px solid var(--lb-edge);
-    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
-  }
-  html body:has(#stb2) .secondary-top-bar .secondary-left,
-  html body:has(#stb2) .secondary-top-bar .stb-hub-nav { display: none !important; }
+  html body .main > .sidebar { display: none; }
 
-  /* the section's picture (framed like the page's icons, 2px edge), then
-     the trail: grey steps, the page you're on in white */
-  html body .stb-id {
-    display: flex; align-items: center; gap: 4px; min-width: 0; flex: 0 1 auto;
-    margin-right: auto; max-width: calc(50% - clamp(120px, 18%, 240px) - 16px);
-    height: 44px; margin-left: -6px; box-sizing: border-box;
+  /* ---- Strip */
+  html body .brand-strip {
+    position: fixed; z-index: 21; top: 0; left: 0; right: var(--scrollbar-w, 0px);
+    height: var(--strip-h); box-sizing: border-box;
+    display: flex; align-items: center; justify-content: center;
+    background: #08090b; border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
-  html body .stb-id-pic-link {
-    flex: none; display: flex; padding: 6px; border-radius: var(--lb-r);
-    transition: background-color 0.15s ease;
+  html body .brand-strip a {
+    display: flex; align-items: center; gap: 8px; padding: 2px 8px; border-radius: 6px;
+    font: 600 13px/1 'Sora', sans-serif; letter-spacing: 0.02em; color: #e6e8ec; text-decoration: none;
   }
-  html body .stb-id-pic-link:hover { background: rgba(255, 255, 255, 0.05); }
-  html body .stb-id-pic-link:focus-visible { outline: 2px solid #e6e8ec; outline-offset: 0; }
-  html body .stb-id-pic {
-    flex: none; width: 32px; height: 32px; border-radius: var(--lb-r); object-fit: cover;
-    box-shadow: 0 0 0 2px var(--lb-edge), 0 2px 6px -2px rgba(0, 0, 0, 0.7);
+  html body .brand-strip img { width: 17px; height: 17px; }
+  html body .brand-strip a:focus-visible { outline: 2px solid #e6e8ec; }
+
+  /* ---- Rail + panel column */
+  html body .dnav {
+    display: flex; flex: none; position: relative; z-index: 16;
+    height: 100vh; padding: var(--strip-h) 0 0 72px; box-sizing: border-box;
+    font-family: 'Sora', sans-serif;
   }
-  html body .stb-id-pic.is-svg { padding: 6px; box-sizing: border-box; background: var(--lb-raise); color: #e6e8ec; }
+  /* game stylesheets set * { font-family: Oxanium }; :where keeps this below the panel's own font rules */
+  html body .dnav :where(*) { font-family: inherit; }
+  body:has(.stb-dd-overlay.open) .dnav { z-index: 99990; }
+  /* One layout for both widths: every row is its icon and its name, and the closed rail just cuts the
+     names off, so an icon never moves. --open is 0 or 1. It waits before opening, so a pointer that
+     only passes over the rail doesn't open it, and slides out slowly; it closes at once, and quicker. */
+  html body .rail-wrap {
+    --open: 0; --wait: 0s; --time: 0.2s; --slide: cubic-bezier(0.4, 0, 0.1, 1);
+    position: absolute; z-index: 1; top: var(--strip-h); bottom: 0; left: 0; box-sizing: border-box;
+    width: calc(72px + 227px * var(--open));
+    display: flex; flex-direction: column; overflow: hidden; contain: layout paint;
+    background: #0d0e11; border-right: 1px solid var(--sb-line);
+    transition: width var(--time) var(--slide) var(--wait);
+  }
+  /* open: over the panel, so nothing on the page moves */
+  html body .rail-wrap:not(.is-shut):is(:hover, :has(:focus-visible)) { --open: 1; --wait: 0.2s; --time: 0.42s; }
+  /* the home page has no section to list, so there the rail takes the panel's room and stays open */
+  @media (min-width: 1341px) {
+    :root:has(.dnav.is-wide) { --sidebar-width: 299px; }
+    html body .dnav.is-wide { padding-left: 299px; }
+    html body .is-wide:not(.is-peeking) .rail-wrap { --open: 1; --wait: 0s; --time: 0.42s; }
+  }
+  html body .rail-home {
+    height: var(--bar-h); flex: none; box-sizing: border-box; padding: 0 22px;
+    display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--sb-line);
+    font: 700 16px/1 'Sora', sans-serif; color: #eff2f5; text-decoration: none;
+  }
+  html body .rail-home img { width: 28px; height: 28px; flex: none; transition: transform 0.15s ease; }
+  html body .rail-home:hover img { transform: scale(1.06); }
+  html body .rail {
+    flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+    scrollbar-width: none;
+    display: flex; flex-direction: column; gap: 9px; padding: 14px 13px 28px 14px;
+  }
+  html body .rail::-webkit-scrollbar { display: none; }
+  html body .rail-i {
+    position: relative; flex: none; height: 44px; box-sizing: border-box; padding: 0 6px; border-radius: 11px;
+    display: flex; align-items: center; gap: 13px; cursor: pointer;
+    font: 600 14.5px/1 'Sora', sans-serif; color: #d6d9dd; text-decoration: none;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+  }
+  html body .rail-i img { width: 32px; height: 32px; flex: none; border-radius: 9px; object-fit: cover; transition: transform 0.15s ease; }
+  html body .rail-doc img { width: 28px; height: 28px; margin: 0 2px; border-radius: 7px; }
+  html body .rail-aaa { height: 40px; font-weight: 500; font-size: 13px; }
+  html body .rail-aaa img { width: 28px; height: 28px; margin: 0 2px; border-radius: 8px; }
+  html body .rail-i:hover img, html body .rail-row:hover img { transform: scale(1.05); }
+  html body .rail-i:hover, html body .rail-row:hover .rail-i { background: rgba(255, 255, 255, 0.06); color: #fff; }
+  html body .rail-i:active img { transform: scale(0.96); }
+  html body .rail-i:focus-visible, html body .rail-home:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+  html body .rail-i.is-soon { cursor: default; color: #9a9ea6; }
+  html body .rail-i.is-here {
+    background: color-mix(in srgb, var(--lb-red) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lb-red) 55%, transparent);
+  }
+  /* the edge marker: a short pill under the pointer, the tall red bar where you are */
+  html body .rail-i::before {
+    content: ''; position: absolute; left: -14px; top: 50%; width: 4px; height: 0;
+    border-radius: 0 3px 3px 0; background: #e6e8ec; transform: translateY(-50%);
+    transition: height 0.22s var(--lb-ease), background-color 0.2s ease;
+  }
+  html body .rail-i:hover::before, html body .rail-row:hover .rail-i::before, html body .rail-i:focus-visible::before { height: 12px; }
+  html body .rail-i.is-here::before { height: 24px; background: var(--lb-red); }
+  /* the game being looked at: marked in white, where the one you're in is red */
+  html body .rail-i.is-peeked { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); }
+  html body .rail-i.is-peeked::before { height: 24px; }
+  /* the arrow that shows a game's pages; placed from the left, so an opening rail uncovers it */
+  html body .rail-row { position: relative; flex: none; }
+  html body .rail-go {
+    position: absolute; top: 6px; left: 233px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; cursor: pointer;
+    display: grid; place-items: center; background: none; color: #7d818a;
+    transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+  }
+  /* the home page's list is always open, so there only the row you're on has its arrow; a touch screen keeps them all */
+  @media (hover: hover) {
+    html body .is-wide .rail-row:not(:hover, :has(:focus-visible)) .rail-go { opacity: 0; }
+  }
+  html body .rail-row:hover .rail-go { color: #d6d9dd; }
+  html body .rail-row .rail-go:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  html body .rail-go:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+  html body .rail-go svg, html body .sp-back svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  html body .rail-go svg { transform: rotate(-90deg); }
+  /* the names glide in once the rail is on its way, and are gone before it has shut */
+  html body .rail-name {
+    flex: none; max-width: 211px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4;
+    opacity: var(--open); transform: translateX(calc(-10px * (1 - var(--open))));
+    transition: opacity calc(var(--time) * 0.6) ease calc(var(--wait) + 0.1s * var(--open)), transform var(--time) var(--slide) var(--wait);
+  }
+  /* "Soon" is placed from the left, so an opening rail uncovers it like the names */
+  html body .rail-soon {
+    opacity: 0; position: absolute; left: 219px;
+    padding: 3px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.07);
+    font: 700 9.5px/1 'Sora', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #a2a6ae;
+  }
+  html body .rail-i:hover .rail-soon { opacity: 1; }
+  html body .rail-i.is-soon:hover .rail-name { max-width: 160px; }
+  html body .rail-div { flex: none; height: 1px; margin: 4px 8px; background: var(--sb-line); }
+  /* the Triple A games: one row that opens the list; "AAA" stands where a game has its icon */
+  html body summary.rail-i { list-style: none; user-select: none; }
+  html body .rail-label {
+    flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+    background: rgba(255, 255, 255, 0.07); font: 700 10px/1 'Sora', sans-serif; letter-spacing: 0.04em; color: #a2a6ae;
+  }
+  html body .rail-count {
+    position: absolute; left: 186px; width: 78px; display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+    font: 500 12px/1 'Sora', sans-serif; color: #8b8e96;
+  }
+  html body :is(.rail-count, .sp-soon > summary) svg {
+    width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+    transition: transform 0.26s var(--lb-ease);
+  }
+  html body :is(.rail-more, .sp-soon):not([open]) > summary svg { transform: rotate(-90deg); }
+  html body .rail-more .rail-aaa { margin-top: 9px; }
+  /* both folds glide open where the browser can animate to an unknown height, and just open elsewhere */
+  html body :is(.rail-more, .sp-soon) { flex: none; interpolate-size: allow-keywords; }
+  html body :is(.rail-more, .sp-soon)::details-content {
+    height: 0; overflow: clip; opacity: 0;
+    transition: height 0.32s var(--lb-ease), opacity 0.26s ease, content-visibility 0.32s allow-discrete;
+  }
+  html body :is(.rail-more, .sp-soon)[open]::details-content { height: auto; opacity: 1; }
+  html body .rail-fade {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 64px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(13, 14, 17, 0), #0d0e11 85%);
+    opacity: 0; transition: opacity 0.2s ease;
+  }
+  html body .rail-fade.is-on { opacity: 1; }
+
+  /* ---- Panel */
+  /* one width for every game, the Clash of Clans panel's; longer names end in an ellipsis */
+  html body .spanel {
+    isolation: isolate; /* keeps the peek title's z-index in here, or it shows through the open rail */
+    width: 227px; flex: none; display: flex; flex-direction: column;
+    background: var(--sb-base); border-right: 1px solid var(--sb-line);
+  }
+  /* a peek lies over the panel, or over the page where there is none, and leaves under the rail; it needs
+     no entrance, since the closing rail uncovers it */
+  html body .spanel.is-peek { position: absolute; top: var(--strip-h); bottom: 0; left: 72px; box-sizing: border-box; }
+  html body .spanel.is-peek[inert] {
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform 0.36s cubic-bezier(0.4, 0, 0.1, 1), visibility 0s 0.36s;
+  }
+  @media (min-width: 1341px) {
+    /* the home page's rail opens over it instead */
+    html body .is-wide > .spanel.is-peek[inert] { transform: none; transition: visibility 0s 0.42s; }
+  }
+  /* the page you're still on steps back while you browse; a click on it goes back */
+  html body .peek-dim {
+    position: fixed; top: var(--strip-h); right: 0; bottom: 0; left: var(--sidebar-width); background: rgba(6, 7, 9, 0.5);
+    opacity: 0; visibility: hidden; transition: opacity 0.36s ease, visibility 0s 0.36s;
+  }
+  html body .is-peeking > .peek-dim { opacity: 1; visibility: visible; transition-delay: 0s; }
+  /* the game's own art says whose pages these are, and the line under it where you still are */
+  html body .sp-art {
+    position: relative; height: 84px; flex: none; box-sizing: border-box; padding: 0 16px; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center; gap: 7px; color: #fff; text-decoration: none;
+  }
+  html body .sp-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; transition: transform 0.4s var(--lb-ease); }
+  html body .sp-art:hover img { transform: scale(1.04); }
+  html body .sp-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--sb-base) 12%, transparent 78%); }
+  html body .sp-art small, html body .sp-art b { position: relative; z-index: 1; }
+  html body .sp-art small { font: 700 10px/1 'Sora', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lb-ivory); }
+  html body .sp-art b { font: 700 17px/1.1 'Sora', sans-serif; }
+  html body .sp-art:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+  html body .sp-still {
+    flex: none; margin: 0; padding: 11px 16px 12px; border-block: 1px solid var(--sb-line); background: rgba(232, 220, 214, 0.05);
+    font: 400 12px/1.5 'Sora', sans-serif; color: #a2a6ae;
+  }
+  html body .sp-still b { font-weight: 600; color: var(--lb-ivory); }
+  html body .sp-back {
+    height: var(--bar-h); flex: none; box-sizing: border-box; padding: 0 16px; border: 0; border-bottom: 1px solid var(--sb-line);
+    display: flex; align-items: center; gap: 8px; background: none; cursor: pointer; text-align: left;
+    font: 600 13px/1 'Sora', sans-serif; color: #c8cbcd; transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  html body .sp-back span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.4; }
+  html body .sp-back svg { transform: rotate(90deg); }
+  html body .sp-back:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+  html body .sp-back:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+  html body .sp-id {
+    height: var(--bar-h); flex: none; box-sizing: border-box; padding: 0 16px;
+    display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--sb-line);
+    font: 600 15px/1 'Sora', sans-serif; color: #eff2f5; text-decoration: none;
+  }
+  html body .sp-id span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body .sp-id-pic { width: 26px; height: 26px; flex: none; border-radius: 7px; object-fit: cover; }
+  html body .sp-id-pic.is-svg { padding: 4px; box-sizing: border-box; background: var(--lb-raise); }
+  html body .sp-id:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+  html body .sp-nav {
+    flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: 12px 10px 24px; display: flex; flex-direction: column; gap: 4px;
+    scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+  }
+  html body .sp-row, html body .sp-cell, html body .sp-kid {
+    display: flex; align-items: center; min-width: 0; box-sizing: border-box;
+    border: 2px solid transparent; border-radius: var(--lb-r); text-decoration: none; color: #c8cbcd;
+    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.1s ease;
+  }
+  html body .sp-row span, html body .sp-cell span, html body .sp-kid span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body .sp-row { flex: none; height: 38px; padding: 0 10px; gap: 11px; font: 500 14px/1 'Sora', sans-serif; }
+  html body .sp-row.is-in { color: #eff2f5; font-weight: 600; }
+  html body .sp-pic { width: 22px; height: 22px; flex: none; object-fit: contain; }
+  html body .sp-pic.is-svg, html body .sp-kpic.is-svg { color: #a2a6ae; }
+  html body .sp-head { display: flex; align-items: center; gap: 2px; }
+  html body .sp-head > .sp-row { flex: 1; }
+  html body .sp-toggle { border: 0; background: none; cursor: pointer; text-align: left; padding-right: 0; }
+  html body .sp-toggle > span:nth-child(2) { flex: 1; }
+  html body .sp-toggle:hover { background: rgba(255, 255, 255, 0.05); color: #eff2f5; }
+  html body .sp-toggle[aria-expanded="false"] .sp-chev svg { transform: rotate(-90deg); }
+  html body .sp-chev {
+    flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; cursor: pointer;
+    display: grid; place-items: center; background: none; color: var(--sb-label);
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  html body .sp-chev svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.18s var(--lb-ease); }
+  html body .sp-chev[aria-expanded="false"] svg { transform: rotate(-90deg); }
+  html body button.sp-chev:hover { background: rgba(255, 255, 255, 0.05); color: #eff2f5; }
+  html body .sp-kids {
+    margin: 2px 4px 8px 17px; padding-left: 9px; box-shadow: inset 1px 0 0 var(--sb-line);
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  html body .sp-kids.is-shut { height: 0; margin-bottom: 0; overflow: hidden; visibility: hidden; }
+  html body .sp-kids.is-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; } /* Adrian, Dec 20 2026: two per row */
+  html body .sp-cell { height: 33px; padding: 0 6px; gap: 5px; font: 500 12.5px/1 'Sora', sans-serif; }
+  html body .sp-kid { height: 32px; padding: 0 8px 0 6px; gap: 9px; font: 500 13px/1 'Sora', sans-serif; }
+  html body .sp-kpic { width: 18px; height: 18px; flex: none; object-fit: contain; }
+  /* article titles: two lines rather than cut mid-word at the panel's edge */
+  html body .sp-kid.is-text { height: auto; min-height: 32px; padding-block: 6px; }
+  html body .sp-kid.is-text span { white-space: normal; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  html body .sp-cell .sp-kpic { width: 18px; height: 18px; }
+  html body a.sp-row:hover, html body a.sp-cell:hover, html body a.sp-kid:hover { background: rgba(255, 255, 255, 0.05); color: #eff2f5; }
+  html body .sp-row:focus-visible, html body .sp-cell:focus-visible, html body .sp-kid:focus-visible, html body .sp-chev:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+  html body .sp-row.is-here, html body .sp-cell.is-here, html body .sp-kid.is-here,
+  html body a.sp-row.is-here:hover, html body a.sp-cell.is-here:hover, html body a.sp-kid.is-here:hover {
+    /* the site's raised grey key, as the CoC first and second layer tabs (th-layouts.css), not the
+       game's colour (Adrian, Dec 21); the rail's marker is the site's red for every game (Dec 23) */
+    border-color: var(--lb-edge); background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; font-weight: 600;
+  }
+  html body a.sp-row.is-here:hover, html body a.sp-cell.is-here:hover, html body a.sp-kid.is-here:hover { background: var(--lb-raise-hover); }
+  html body a.sp-row.is-here:active, html body a.sp-cell.is-here:active, html body a.sp-kid.is-here:active { box-shadow: var(--lb-btn-down); }
+  /* a group's own page (Tools, a Town Hall's hub): the whole row is the key, its chevron inside it */
+  html body .sp-head { border: 2px solid transparent; border-radius: var(--lb-r); transition: background-color 0.14s ease; }
+  html body .sp-head > .sp-row { border: 0; }
+  html body .sp-head:has(> .is-here) { border-color: var(--lb-edge); background: var(--lb-raise); box-shadow: var(--lb-btn); }
+  html body .sp-head:has(> .is-here):hover { background: var(--lb-raise-hover); }
+  html body .sp-head > .sp-row.is-here, html body .sp-head > a.sp-row.is-here:hover { border-color: transparent; background: none; box-shadow: none; }
+  html body .sp-head:has(> .is-here) .sp-chev { color: #c8cbcd; }
+  html body .sp-head:has(> .is-here) button.sp-chev:hover { background: rgba(255, 255, 255, 0.08); }
+  html body .sp-row.is-soon, html body .sp-cell.is-soon, html body .sp-kid.is-soon { color: #868a93; opacity: 1; cursor: default; }
+  html body .sp-soon { grid-column: 1 / -1; }
+  html body .sp-soon > summary {
+    display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border-radius: var(--lb-r); cursor: pointer; list-style: none; user-select: none;
+    font: 500 12.5px/1 'Sora', sans-serif; color: #8b8e96; transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  html body .sp-soon > summary:hover { background: rgba(255, 255, 255, 0.05); color: #eff2f5; }
+  html body .sp-soon > summary:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+
+  /* ---- Pins: a row's pin covers the end of its name rather than pushing it, so nothing shifts on hover */
+  html body .sp-item { position: relative; min-width: 0; flex: none; }
+  html body .sp-pin {
+    --row: color-mix(in srgb, #fff 5%, var(--sb-base));
+    position: absolute; top: 50%; right: 4px; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; cursor: pointer;
+    transform: translateY(-50%); display: grid; place-items: center;
+    background: var(--row); box-shadow: -8px 0 8px var(--row); color: #8b8e96; opacity: 0;
+    transition: opacity 0.14s ease, color 0.14s ease;
+  }
+  html body .is-here + .sp-pin { --row: var(--lb-raise); }
+  html body .is-here:hover + .sp-pin { --row: var(--lb-raise-hover); }
+  html body .sp-cell + .sp-pin { right: 2px; width: 20px; box-shadow: none; }
+  html body .sp-item:hover .sp-pin, html body a:focus-visible + .sp-pin, html body .sp-pin:focus-visible { opacity: 1; }
+  @media (hover: none) { html body .sp-pin { opacity: 0.6; } }
+  html body .sp-pin:hover { color: #eff2f5; }
+  html body .sp-pin.is-on, html body .sp-pin.is-on:hover { color: var(--lb-red-text); }
+  html body .sp-pin:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+  html body .sp-pin svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  html body .sp-pin.is-on svg { fill: currentColor; }
+  html body .sp-pinned { flex: none; display: flex; flex-direction: column; gap: 3px; margin-bottom: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--sb-line); }
+  html body .sp-cap { padding: 2px 12px 6px; font: 700 11px/13px 'Sora', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #8b8e96; }
+  /* in line with the panel's own rows */
+  html body .sp-pinned .sp-kid { padding-left: 10px; gap: 11px; min-height: 34px; }
+  html body .sp-pinned .sp-kpic { width: 22px; height: 22px; }
+  html body .sp-item.is-new { overflow: hidden; interpolate-size: allow-keywords; animation: sp-pin-in 0.3s var(--lb-ease); }
+  @keyframes sp-pin-in { from { height: 0; opacity: 0; } }
+
+  /* ---- Hiding the panel (the button left of the trail). The names below exist only while it moves:
+     a lasting one on the page area would trap its popups under the bars. */
+  html body .stb-panel {
+    display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin-left: -6px; padding: 0; border: 0; border-radius: 8px;
+    background: none; color: #8b9099; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  html body .stb-panel:hover { background: rgba(255, 255, 255, 0.06); color: #eff2f5; }
+  html body .stb-panel:focus-visible { outline: 2px solid #e6e8ec; outline-offset: 0; }
+  html body .stb-panel svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .panel-moving .brand-strip { view-transition-name: nav-strip; }
+  .panel-moving .rail-wrap { view-transition-name: nav-rail; }
+  .panel-moving .spanel:not(.is-peek) { view-transition-name: nav-panel; }
+  .panel-moving .coc-main { view-transition-name: nav-page; }
+  .panel-moving .secondary-top-bar { view-transition-name: nav-bar; }
+  ::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.4, 0, 0.1, 1); }
+  /* the panel stays put and the page slides over it, so no gap can open between them */
+  ::view-transition-old(nav-panel), ::view-transition-new(nav-panel) { animation: none; }
+  ::view-transition-group(nav-page) { z-index: 1; }
+  ::view-transition-group(nav-bar) { z-index: 2; }
+  ::view-transition-group(nav-rail), ::view-transition-group(nav-strip) { z-index: 3; }
+  /* never stretched; the old layout is gone early in the slide, before it reads as a double */
+  ::view-transition-group(nav-page), ::view-transition-group(nav-bar) { overflow: clip; }
+  ::view-transition-old(nav-page), ::view-transition-new(nav-page),
+  ::view-transition-old(nav-bar), ::view-transition-new(nav-bar) {
+    width: auto; height: 100%; object-fit: none; object-position: left top; animation-duration: 0.14s;
+  }
+
+  /* ---- The first Tab stop, seen only while it has the keyboard */
+  html body .skip-link {
+    display: block; position: fixed; z-index: 99999; top: 8px; left: 12px; padding: 11px 16px; border: 0; border-radius: 8px;
+    background: #eff2f5; color: #121317; font: 600 14px/1 'Sora', sans-serif; cursor: pointer; transform: translateY(-60px);
+  }
+  html body .skip-link:focus-visible { transform: none; outline: 2px solid var(--lb-red); outline-offset: 2px; }
+  html body .coc-main:focus { outline: none; }
+
+  /* ---- Bar: right of the rail and panel, under the strip */
+  html body .secondary-top-bar,
+  html body .secondary-top-bar.stb-raised {
+    top: var(--strip-h); height: var(--bar-h);
+    background: #16171a; border-bottom: 1px solid var(--sb-line);
+    box-shadow: none;
+  }
+  /* the site home's bar says "Lobby" without a third Parchrome mark */
+  html body .stb-generated .th-icon { display: none; }
+  html body:has(.stb-id) .secondary-top-bar .secondary-left,
+  html body:has(.stb-id) .secondary-top-bar .stb-hub-nav { display: none !important; }
+
+  /* the trail: grey steps, the page you're on in white */
+  html body .stb-id { display: flex; align-items: center; min-width: 0; flex: 0 1 auto; margin-right: auto; margin-left: -7px; }
   html body .stb-id-trail { flex: 0 1 auto; min-width: 0; }
   html body .stb-id-trail ol {
     display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; min-width: 0;
@@ -4646,10 +4992,9 @@ html:root body .ct-title {
   }
   html body .stb-id-trail li { display: flex; align-items: center; gap: 2px; min-width: 0; flex: 0 1 auto; }
   html body .stb-id-trail li:not(.is-here) { flex-shrink: 4; }
-  html body .stb-id-trail li.is-here { flex-shrink: 1; }
   html body .stb-id-trail a,
   html body .stb-id-trail span {
-    display: block; min-width: 2.6em; padding: 8px 7px; border-radius: var(--lb-r);
+    display: block; min-width: 2.6em; padding: 8px 7px; border-radius: 6px;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     color: #8b9099; text-decoration: none;
     transition: background-color 0.15s ease, color 0.15s ease;
@@ -4657,175 +5002,237 @@ html:root body .ct-title {
   html body .stb-id-trail a:hover { color: #e6e8ec; background: rgba(255, 255, 255, 0.05); }
   html body .stb-id-trail a:focus-visible { outline: 2px solid #e6e8ec; outline-offset: 0; }
   html body .stb-id-trail [aria-current] { color: #eef0f3; font-weight: 600; min-width: 0; }
+  html body .stb2-sep { flex: none; width: 12px; height: 12px; fill: none; stroke: #4e525a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   html body .stb-id[data-drop="1"] .stb-id-trail li:nth-child(-n+1),
   html body .stb-id[data-drop="2"] .stb-id-trail li:nth-child(-n+2),
-  html body .stb-id[data-drop="3"] .stb-id-trail li:nth-child(-n+3),
-  html body .stb-id[data-drop="4"] .stb-id-trail li:nth-child(-n+4) { display: none; }
+  html body .stb-id[data-drop="3"] .stb-id-trail li:nth-child(-n+3) { display: none; }
   html body .stb-id[data-drop="1"] .stb-id-trail li:nth-child(2) > .stb2-sep,
   html body .stb-id[data-drop="2"] .stb-id-trail li:nth-child(3) > .stb2-sep,
-  html body .stb-id[data-drop="3"] .stb-id-trail li:nth-child(4) > .stb2-sep,
-  html body .stb-id[data-drop="4"] .stb-id-trail li:nth-child(5) > .stb2-sep { display: none; }
+  html body .stb-id[data-drop="3"] .stb-id-trail li:nth-child(4) > .stb2-sep { display: none; }
 
-  /* search: centred; it keeps the site's sunken search well (ONE DESKTOP BAR) */
-  html body:has(#stb2) .stb-search-wrap {
-    position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: auto;
-    height: 40px; flex: none; min-width: 0; max-width: none;
-    width: clamp(240px, 36%, 480px);
+  /* search and the page's buttons: one bordered field recipe, 36px */
+  html body .stb-search-wrap,
+  html body .secondary-top-bar.stb-tight .stb-search-wrap { flex: 0 1 300px; min-width: 200px; max-width: none; height: 36px; }
+  html body .stb-search,
+  html body .secondary-top-bar.stb-tight .stb-search {
+    height: 36px; padding: 0 7px 0 11px; gap: 9px; justify-content: flex-start;
+    border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 8px; box-sizing: border-box;
+    background: #101114; box-shadow: none; color: #a2a6ae;
   }
-  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search-wrap { width: clamp(240px, 36%, 480px); }
-  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search { justify-content: flex-start; padding: 0 8px 0 14px; }
-  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search span,
-  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search kbd { display: revert; }
-  html body:has(#stb2) .secondary-top-bar > .stb-mobile-actions,
-  html body:has(#stb2) .secondary-top-bar > .help-container { margin-left: auto; }
-
-  /* the page area starts under both bars */
-  html body:has(#stb2) .main > .coc-main {
-    margin-top: var(--stb2-h);
-    height: auto; max-height: calc(100vh - var(--stb2-h)); align-self: stretch;
+  html body .secondary-top-bar.stb-tight .stb-search span,
+  html body .secondary-top-bar.stb-tight .stb-search kbd { display: revert; }
+  html body .stb-search:hover { border: 1px solid rgba(255, 255, 255, 0.18); background: #15161a; box-shadow: none; color: #eff2f5; }
+  html body .stb-search svg { width: 16px; height: 16px; stroke-width: 1.9; }
+  html body .stb-search kbd {
+    min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; display: inline-grid; place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.12); border-bottom-width: 2px; border-radius: 5px;
+    background: #1a1b1f; box-shadow: none; color: #8b8e96;
   }
-
-  /* ---- Layer 2: a second box under the first, a step lighter, with the
-     theme's top light line and 2px edge; a soft drop once the page moves */
-  html body .stb2 {
-    position: fixed; z-index: 14;
-    top: 64px; height: var(--stb2-h);
-    left: var(--sidebar-width); right: var(--scrollbar-w, 0px);
-    display: flex; align-items: center; gap: 20px; box-sizing: border-box;
-    padding: 0 var(--bar-side, var(--coc-side));
-    background: var(--lb-box2);
-    border-bottom: 2px solid var(--lb-edge);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    transition: box-shadow 0.2s ease;
+  html body .secondary-top-bar .stb-icon-btn {
+    width: 36px; height: 36px; box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 8px;
+    background: #101114; box-shadow: none; color: #8b8e96;
   }
-  html body .stb2.is-scrolled {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 22px -12px rgba(0, 0, 0, 0.9);
-  }
-  /* same lift as layer 1 while a page's (i) panel dims the page */
-  body:not(.sidebar-open):has(.stb-dd-overlay.open) .stb2 { z-index: 99989; }
-  body.search-modal-open .stb2 { z-index: 14; }
-
-  html body .stb2-sep { flex: none; width: 12px; height: 12px; fill: none; stroke: #4e525a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-
-  /* ---- The row: every page of the section, small text in one sunken
-     track (the Clash tabs' well). Each group starts with its name in the
-     panels' Oxanium caps; a hairline sits between groups. The page you're
-     on is the one raised grey key. When the row is wider than its space it
-     scrolls sideways under soft edge fades, with a grey key at each end. */
-  html body .stb2-rail {
-    flex: 1 1 0; min-width: 0; height: 34px;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-  }
-  html body .stb2-scroll {
-    position: relative; flex: 0 1 auto; min-width: 0; max-width: 100%; height: 34px;
-    box-sizing: border-box; padding: 3px;
-    border-radius: calc(var(--lb-r) + 2px);
-    background: var(--lb-well);
-    box-shadow: var(--lb-ring-well), 0 1px 0 rgba(255, 255, 255, 0.05);
-    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    --fl: 0px; --fr: 0px;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0, #000 var(--fl), #000 calc(100% - var(--fr)), transparent 100%);
-  }
-  html body .stb2-scroll::-webkit-scrollbar { display: none; }
-  html body .stb2-scroll.fade-l { --fl: 28px; }
-  html body .stb2-scroll.fade-r { --fr: 28px; }
-  html body .stb2-rail.is-over .stb2-scroll { flex: 1 1 0; }
-  @media (scripting: enabled) {
-    html body .stb2-scroll:not(.is-ready) .stb2-row { opacity: 0; }
-    html body .stb2-row { transition: opacity 0.14s ease; }
-  }
-
-  html body .stb2-row { display: flex; align-items: stretch; width: max-content; height: 100%; }
-  html body .stb2-group { display: flex; align-items: stretch; gap: 1px; }
-  html body .stb2-group + .stb2-group { margin-left: 9px; padding-left: 9px; position: relative; }
-  html body .stb2-group + .stb2-group::before {
-    content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 1px;
-    background: #2b2d35; box-shadow: 1px 0 0 rgba(0, 0, 0, 0.45);
-  }
-
-  html body .stb2-item,
-  html body .stb2-label {
-    flex: none; display: flex; align-items: center; height: 100%;
-    padding: 0 10px; box-sizing: border-box; border-radius: var(--lb-r);
-    white-space: nowrap; text-decoration: none; cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
-  }
-  html body .stb2-item { color: #969aa3; font: 500 12.5px/1 'Sora', sans-serif; letter-spacing: -0.004em; }
-  html body .stb2-label {
-    padding: 0 8px 0 7px; color: #636770;
-    font: 800 10.5px/1 'Oxanium', sans-serif; letter-spacing: 1.2px; text-transform: uppercase;
-  }
-  html body .stb2-group.is-active > .stb2-label { color: #b9bcc3; }
-  html body a.stb2-item:hover,
-  html body a.stb2-label:hover { background: rgba(255, 255, 255, 0.055); color: #eef0f3; }
-  html body a.stb2-item:active,
-  html body a.stb2-label:active { transform: translateY(1px); }
-  html body a.stb2-item:focus-visible,
-  html body a.stb2-label:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
-  html body span.stb2-label { cursor: default; }
-  html body .stb2-item.is-soon { cursor: default; color: #555961; }
-  html body .stb2-item.is-here,
-  html body .stb2-label.is-here {
-    background: var(--lb-raise);
-    box-shadow: inset 0 0 0 1px var(--lb-edge), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 0 rgba(0, 0, 0, 0.32), 0 2px 5px -2px rgba(0, 0, 0, 0.7);
-    color: #fff; font-weight: 600;
-  }
-  html body a.stb2-item.is-here:hover,
-  html body a.stb2-label.is-here:hover { background: var(--lb-raise-hover); color: #fff; }
-
-  /* While the row scrolls, each group's name holds at the left edge until
-     its group has passed, so a run of TH numbers always says whose it is.
-     It sits on the well's own colour with a short fade on its right, which
-     stands in for the left edge fade. */
-  html body .stb2-rail.is-over .stb2-scroll.fade-l[data-held] { --fl: 0px; }
-  html body .stb2-rail.is-over .stb2-label { position: sticky; left: 0; z-index: 1; }
-  html body .stb2-rail.is-over .stb2-label.is-stuck {
-    background-color: var(--lb-well);
-    /* covers the well's own 3px edge beside it, ring included */
-    box-shadow: -1px 0 0 var(--lb-well), -3px 0 0 var(--lb-edge);
-  }
-  html body .stb2-rail.is-over .stb2-label.is-stuck::after {
-    content: ''; position: absolute; top: 0; bottom: 0; left: 100%; width: 34px;
-    background: linear-gradient(to right, var(--lb-well) 55%, rgba(18, 19, 23, 0));
-    pointer-events: none;
-  }
-  html body .stb2-rail.is-over a.stb2-label.is-stuck:hover {
-    background: linear-gradient(rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.055)), var(--lb-well);
-  }
-  html body .stb2-rail.is-over .stb2-label.is-stuck.is-here {
-    background: var(--lb-raise);
-    box-shadow: inset 0 0 0 1px var(--lb-edge), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 0 rgba(0, 0, 0, 0.32), -1px 0 0 var(--lb-well), -3px 0 0 var(--lb-edge);
-  }
-  html body .stb2-rail.is-over a.stb2-label.is-stuck.is-here:hover { background: var(--lb-raise-hover); }
-
-  /* arrow keys: the theme's small grey key; only while the row overflows,
-     fading out at their own end */
-  html body .stb2-arrow {
-    flex: none; display: none; place-items: center;
-    width: 30px; height: 30px; padding: 0; border: 0; cursor: pointer;
-    border-radius: var(--lb-r);
-    background: var(--lb-raise);
-    box-shadow: inset 0 0 0 1px var(--lb-edge), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -3px 0 rgba(0, 0, 0, 0.32), 0 2px 5px -2px rgba(0, 0, 0, 0.7);
-    color: #d4d6da;
-    transition: background-color 0.15s ease, color 0.15s ease, opacity 0.18s ease, transform 0.1s ease;
-  }
-  html body .stb2-rail.is-over .stb2-arrow { display: grid; }
-  html body .stb2-arrow svg { width: 14px; height: 14px; margin-top: -1px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-  html body .stb2-arrow:hover { background: var(--lb-raise-hover); color: #fff; }
-  html body .stb2-arrow:active { transform: translateY(1px); }
-  html body .stb2-arrow.is-off { opacity: 0.28; pointer-events: none; }
+  html body .secondary-top-bar .stb-icon-btn:hover,
+  html body .secondary-top-bar .stb-icon-btn[aria-expanded="true"],
+  html body .secondary-top-bar .stb-icon-btn.is-active { filter: none; border-color: rgba(255, 255, 255, 0.18); background: #15161a; color: #eff2f5; }
+  html body .secondary-top-bar .stb-icon-btn svg { width: 17px; height: 17px; stroke-width: 1.8; }
 
   @media (prefers-reduced-motion: reduce) {
-    html body .stb2-item, html body .stb2-label, html body .stb2-arrow, html body .stb2-row { transition: none; }
+    html body .rail-i, html body .rail-i img, html body .rail-i::before, html body .rail-home img, html body .rail-wrap, html body .rail-name, html body .rail-count svg, html body .sp-soon svg, html body .sp-chev svg { transition: none; }
+    html body :is(.rail-more, .sp-soon)::details-content { transition: none; }
+    html body .sp-item.is-new { animation: none; }
+    html body .spanel.is-peek[inert], html body .peek-dim, html body .sp-art img { transition: none; }
   }
 }
 
-/* narrow PC windows: a slimmer search leaves the trail more room */
-@media (min-width: 971px) and (max-width: 1120px) {
-  html body:has(#stb2) .stb-search-wrap,
-  html body:has(#stb2) .secondary-top-bar.stb-tight .stb-search-wrap { width: 236px; }
-  html body .stb-id { max-width: calc(50% - 134px); }
+/* =======================================================================
+   TOP BAR 4 (Dec 21 2026, Adrian: "lets try top bar 4"): edge to edge
+   (16px in from each side, no page-column insets), the trail on the left
+   with up to 30% of the bar (Trail.tsx TRAIL_SHARE), the search filling
+   the middle (up to 560px, centred in what's left), then the page's own
+   buttons, Global chat, What's new (the bell) and the account button
+   (BarTools.tsx; Dec 21: "go put number 2, no backend yet, global chat").
+   ======================================================================= */
+.bt { display: none; }
+
+@media (min-width: 971px) {
+  html body .secondary-top-bar,
+  html body .secondary-top-bar.stb-raised { padding: 0 16px; gap: 6px; }
+  html body .stb-id { margin: 0 0 0 -7px; max-width: 30%; }
+  html body .secondary-top-bar .secondary-left { margin-right: 0; max-width: 30%; }
+
+  html body .stb-search-wrap,
+  html body .secondary-top-bar.stb-tight .stb-search-wrap {
+    order: 2; flex: 1 1 0; min-width: 220px; max-width: none; height: 36px;
+    display: flex; justify-content: center; padding: 0 12px;
+  }
+  html body .stb-search,
+  html body .secondary-top-bar.stb-tight .stb-search { width: min(100%, 560px); flex: none; }
+  html body .secondary-top-bar > .stb-mobile-actions,
+  html body .secondary-top-bar > .help-container { order: 3; margin-left: 0; }
+
+  html body .bt { order: 4; flex: none; display: flex; align-items: center; gap: 4px; font-family: 'Sora', sans-serif; }
+  html body .bt-menu { position: relative; display: flex; }
+  html body .bt-btn, html body .bt-icon, html body .bt-account {
+    height: 36px; box-sizing: border-box; border: 0; border-radius: 8px; background: none; cursor: pointer;
+    display: flex; align-items: center; color: #a2a6ae;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  html body .bt-btn { gap: 7px; padding: 0 10px; font: 500 13px/1 'Sora', sans-serif; color: #c8cbcd; white-space: nowrap; }
+  html body .bt-icon { width: 36px; justify-content: center; }
+  html body .bt-account { gap: 4px; padding: 0 6px 0 2px; border-radius: 99px; }
+  html body .bt-btn:hover, html body .bt-icon:hover, html body .bt-account:hover,
+  html body .bt-menu button[aria-expanded="true"] { background: rgba(255, 255, 255, 0.06); color: #eff2f5; }
+  html body .bt-btn:focus-visible, html body .bt-icon:focus-visible, html body .bt-account:focus-visible { outline: 2px solid #e6e8ec; outline-offset: 1px; }
+  html body .bt-new { position: relative; }
+  html body .bt-badge {
+    position: absolute; top: 3px; right: 2px; min-width: 16px; height: 16px; box-sizing: border-box; padding: 0 4px;
+    border-radius: 99px; display: grid; place-items: center; background: #e5484d; color: #fff;
+    font: 700 9.5px/1 'Sora', sans-serif; box-shadow: 0 0 0 2px #16171a;
+    animation: bt-pop-in 0.3s var(--lb-ease);
+  }
+  html body .bt-sep { height: 1px; margin: 4px 2px; background: var(--sb-line); }
+
+  /* Global chat: three game faces and its name; the panel is a dialog with a text field */
+  html body .bt-chat { gap: 9px; padding: 0 12px 0 8px; }
+  html body .bt-faces { display: flex; }
+  html body .bt-faces img {
+    width: 22px; height: 22px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #16171a;
+    transition: box-shadow 0.15s ease;
+  }
+  html body .bt-faces img + img { margin-left: -7px; }
+  html body .bt-chat:hover .bt-faces img, html body .bt-chat[aria-expanded="true"] .bt-faces img { box-shadow: 0 0 0 2px #26272b; }
+  html body .bt-chat + .bt-pop { width: 380px; padding: 0; gap: 0; overflow: hidden; }
+  html body .ch-head { height: 46px; padding: 0 14px 0 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--sb-line); }
+  html body .ch-head b { flex: 1; font: 600 14px/1 'Sora', sans-serif; color: #eff2f5; }
+  html body .ch-soon {
+    padding: 4px 8px; border-radius: 99px; background: rgba(242, 178, 48, 0.12); box-shadow: inset 0 0 0 1px rgba(242, 178, 48, 0.32);
+    font: 600 11px/1 'Sora', sans-serif; color: #f7c75a;
+  }
+  html body .ch-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px 4px; }
+  html body .ch-tab {
+    height: 28px; flex: none; padding: 0 11px; border: 0; border-radius: 99px; background: none; cursor: pointer; white-space: nowrap;
+    font: 600 12px/1 'Sora', sans-serif; color: #a2a6ae; transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  html body .ch-tab:hover { background: rgba(255, 255, 255, 0.05); color: #eff2f5; }
+  html body .ch-tab[aria-selected="true"] { background: rgba(255, 255, 255, 0.1); color: #eff2f5; }
+  html body .ch-tab:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+  html body .ch-pin {
+    margin: 8px 12px 4px; padding: 9px 12px; border-radius: 8px; display: flex; gap: 9px; align-items: flex-start;
+    background: rgba(194, 59, 59, 0.1); box-shadow: inset 0 0 0 1px rgba(194, 59, 59, 0.28);
+    font: 500 12px/1.45 'Sora', sans-serif; color: #c8cbcd;
+  }
+  html body .ch-pin svg { flex: none; margin-top: 1px; color: #e05252; }
+  html body .ch-pin b { font-weight: 600; color: #eff2f5; }
+  html body .ch-list { height: 260px; overflow-y: auto; padding: 4px 0; overscroll-behavior: contain; }
+  html body .ch-empty { height: 100%; margin: 0; display: grid; place-items: center; font: 400 13px/1.4 'Sora', sans-serif; color: #8b8e96; }
+  html body .ch-msg { padding: 8px 16px; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; }
+  html body .ch-msg .bt-avatar { width: 30px; height: 30px; }
+  html body .ch-msg-body { display: flex; flex-direction: column; gap: 3px; }
+  html body .ch-msg-top { display: flex; align-items: baseline; gap: 8px; font: 600 12.5px/1.2 'Sora', sans-serif; color: #eff2f5; }
+  html body .ch-msg-top span { margin-left: auto; font: 500 11px/1 'Sora', sans-serif; color: #8b8e96; }
+  html body .ch-msg-text { font: 400 13px/1.45 'Sora', sans-serif; color: #c8cbcd; overflow-wrap: anywhere; }
+  html body .ch-form { padding: 10px 12px 12px; border-top: 1px solid var(--sb-line); display: flex; flex-direction: column; gap: 7px; }
+  html body .ch-field {
+    height: 38px; box-sizing: border-box; padding: 0 5px 0 12px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 9px;
+    background: #16171a; display: flex; align-items: center; gap: 8px; transition: border-color 0.15s ease;
+  }
+  html body .ch-field:focus-within { border-color: rgba(255, 255, 255, 0.28); }
+  html body .ch-field input {
+    flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; padding: 0;
+    font: 400 13px/1 'Sora', sans-serif; color: #eff2f5;
+  }
+  html body .ch-field input::placeholder { color: #8b8e96; }
+  html body .ch-field button {
+    width: 28px; height: 28px; flex: none; border: 0; border-radius: 7px; display: grid; place-items: center; cursor: pointer;
+    background: #c23b3b; color: #fff; transition: background-color 0.15s ease, opacity 0.15s ease;
+  }
+  html body .ch-field button:hover { background: #d04545; }
+  html body .ch-field button:disabled { opacity: 0.4; cursor: default; background: #c23b3b; }
+  html body .ch-field button:focus-visible { outline: 2px solid #e6e8ec; outline-offset: 1px; }
+  html body .ch-foot { font: 500 11px/1.3 'Sora', sans-serif; color: #8b8e96; }
+  html body .ch-foot b { font-weight: 600; color: #c8cbcd; }
+  html body .bt-div { width: 1px; height: 22px; margin: 0 6px; background: var(--sb-line); }
+  html body .bt-avatar {
+    width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center;
+    background: linear-gradient(140deg, #3a3d46, #23252b); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); color: #dfe2e7;
+  }
+
+  /* the panels under the buttons */
+  html body .bt-pop {
+    position: absolute; z-index: 40; top: calc(100% + 10px); right: 0; min-width: 240px; box-sizing: border-box;
+    padding: 6px; border-radius: 10px; background: #1d1f24; border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.9);
+    display: flex; flex-direction: column; gap: 2px;
+    transform-origin: top right; animation: bt-drop 0.18s var(--lb-ease);
+  }
+  html body .bt-new + .bt-pop { width: 340px; }
+  html body .bt-account + .bt-pop { width: 290px; }
+  html body .bt-pop-head { margin: 4px 8px 6px; font: 700 10.5px/1.4 'Sora', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sb-label); }
+  html body .bt-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding: 6px 10px;
+    box-sizing: border-box; border: 0; border-radius: 7px; background: none; cursor: pointer; text-align: left; text-decoration: none;
+    font: 500 13.5px/1.3 'Sora', sans-serif; color: #dfe2e7; transition: background-color 0.14s ease;
+  }
+  html body .bt-row-sub { font-size: 12px; font-weight: 400; color: #8b8e96; }
+  html body .bt-row:hover, html body .bt-new-row:hover { background: rgba(255, 255, 255, 0.06); }
+  html body .bt-row:focus-visible, html body .bt-new-row:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+  html body .bt-kbd {
+    min-width: 20px; height: 20px; box-sizing: border-box; padding: 0 5px; display: inline-grid; place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.12); border-bottom-width: 2px; border-radius: 5px; background: #16171a;
+    font: 600 11px/1 'Sora', sans-serif; color: #8b8e96;
+  }
+  html body .bt-new-row {
+    display: flex; align-items: center; gap: 12px; padding: 6px; border-radius: 8px; text-decoration: none; color: #8b8e96;
+    transition: background-color 0.14s ease;
+  }
+  html body .bt-new-pic { width: 88px; aspect-ratio: 16 / 9; flex: none; border-radius: 6px; object-fit: cover; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+  html body .bt-new-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  html body .bt-new-title { font: 600 13.5px/1.25 'Sora', sans-serif; color: #eff2f5; }
+  html body .bt-new-game { display: flex; align-items: center; gap: 6px; font: 400 12px/1 'Sora', sans-serif; color: #8b8e96; }
+  html body .bt-new-game img { width: 14px; height: 14px; border-radius: 4px; }
+  html body .bt-guest { display: flex; align-items: center; gap: 10px; padding: 8px 10px 10px; margin-bottom: 4px; border-bottom: 1px solid var(--sb-line); }
+  html body .bt-guest > span:last-child { display: flex; flex-direction: column; gap: 3px; font: 400 12px/1.2 'Sora', sans-serif; color: #8b8e96; }
+  html body .bt-guest b { font: 600 14px/1.2 'Sora', sans-serif; color: #eff2f5; }
+
+  /* the page's own buttons ((i) on Clash pages) match the bar's other icon buttons */
+  html body .secondary-top-bar .stb-icon-btn { border-color: transparent; background: none; }
+  html body .secondary-top-bar .stb-icon-btn:hover,
+  html body .secondary-top-bar .stb-icon-btn[aria-expanded="true"],
+  html body .secondary-top-bar .stb-icon-btn.is-active { border-color: transparent; background: rgba(255, 255, 255, 0.06); }
+  html body .secondary-top-bar .stb-icon-btn svg { width: 18px; height: 18px; }
+
+  @keyframes bt-drop { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+  @keyframes bt-pop-in { from { transform: scale(0.4); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    html body .bt-pop, html body .bt-badge { animation: none; }
+  }
+}
+/* Wide windows: the search sits under the Parchrome mark in the strip above, on the
+   window's centre (Adrian, Dec 21: centred in the leftover space it floated off, and
+   centred on the bar it sat 168px off the mark). Narrower windows keep it filling
+   the space between the trail and the buttons (above). */
+@media (min-width: 1600px) {
+  html body .stb-search-wrap,
+  html body .secondary-top-bar.stb-tight .stb-search-wrap {
+    position: absolute; top: 0; bottom: 0; margin: auto 0; padding: 0;
+    left: calc(50vw - var(--sidebar-width)); transform: translateX(-50%);
+    width: min(600px, 100vw - 1100px); min-width: 0;
+  }
+  html body .stb-search, html body .secondary-top-bar.stb-tight .stb-search { width: 100%; }
+  html body .stb-id, html body .secondary-top-bar .secondary-left { margin-right: auto; }
+}
+@media (min-width: 971px) {
+  /* one step lighter than the bar, not a dark hole in it */
+  html body .stb-search,
+  html body .secondary-top-bar.stb-tight .stb-search { background: #1c1d21; border-color: rgba(255, 255, 255, 0.1); }
+  html body .stb-search:hover { background: #202126; border-color: rgba(255, 255, 255, 0.18); }
+}
+/* narrower PC windows: Global chat keeps its faces, the search keeps the room */
+@media (min-width: 971px) and (max-width: 1240px) {
+  html body .bt-chat-label, html body .bt .bt-div { display: none; }
+  html body .bt-chat { padding: 0 8px; }
+  html body .stb-search-wrap,
+  html body .secondary-top-bar.stb-tight .stb-search-wrap { min-width: 170px; padding: 0 8px; }
 }

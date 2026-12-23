@@ -1,7 +1,0 @@
-{
-  "index.0.js": [
-    ["const shown = phone.matches ? 10 : mid.matches ? 15 : 16;",
-     "const shown = phone.matches ? 3 : mid.matches ? 3 : 4; // Dec 12 2026 (Adrian): one row per game, the rest behind Show more"],
-    ["if (tiles.length > 10) clamp(grid);", "clamp(grid);"]
-  ]
-}

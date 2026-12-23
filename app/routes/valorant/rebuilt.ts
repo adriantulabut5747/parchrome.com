@@ -2,7 +2,7 @@
 // their own routes).
 
 /** The lobby (/valorant/) and the single pages, drawn by routes/valorant/tool.tsx. */
-export const VALORANT_TOOLS = ['/valorant/sensitivity', '/valorant/ranks', '/valorant/weapons', '/valorant/leaderboard', '/valorant/instalock-roulette', '/valorant/crosshairs', '/valorant/crosshair-gallery', '/valorant/chat-art', '/valorant/chat-art-gallery', '/valorant/player'];
+export const VALORANT_TOOLS = ['/valorant/sensitivity', '/valorant/ranks', '/valorant/weapons', '/valorant/leaderboard', '/valorant/instalock-roulette', '/valorant/crosshairs', '/valorant/crosshair-gallery', '/valorant/chat-art', '/valorant/chat-art-gallery', '/valorant/player', '/valorant/economy', '/valorant/quiz', '/valorant/skins', '/valorant/teams', '/valorant/lineups', '/valorant/lineup-builder'];
 
 /** The old pages whose stylesheets the Valorant layout loads (once, for all its tabs). */
 export const VALORANT_STYLES = ['/valorant/', '/valorant/agents', '/valorant/maps', ...VALORANT_TOOLS];

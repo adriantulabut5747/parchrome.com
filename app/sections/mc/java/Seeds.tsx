@@ -217,7 +217,7 @@ function Tools({ children }: { children: React.ReactNode }) {
 
 export function Seeds() {
   return (
-    <JavaPage sub="Seeds.">
+    <JavaPage title="Seeds">
       <div className="mch-ch mch-ch--surface" id="ch-seeds" role="region" aria-label="Seeds">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-featured" aria-labelledby="mc-featured-t">

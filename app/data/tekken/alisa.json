@@ -1,0 +1,43 @@
+{
+  "glow": "#c0568f",
+  "art": [0.946, 0.6],
+  "line": "Fast, hard to catch, and her arms turn into chainsaws. She chips away at you until you panic.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing"], ["-2", "on block", "Her Heat starter is safe, even blocked"], ["86", "damage", "Best combo on this page"]],
+  "good": [
+    ["Hard to hit", "Her sidestep and backdash are among the best in the game, so big swings miss her."],
+    ["Safe pokes", "Her quick hits reach far, and most of them can’t be punished."],
+    ["The chainsaws", "In Destructive Form she keeps swinging, and in Heat the saws eat your health through a block."]
+  ],
+  "bad": [
+    ["Small damage", "Her pokes hit lightly, so coming back from behind takes her a long time."],
+    ["Strings you can duck", "Many of them go high on the second hit. Crouch, then launch her."],
+    ["Weak to a step right", "Sidestep right and most of her attacks miss."]
+  ],
+  "learn": [
+    ["1,2,2", "Your first punish", "For anything that is -10 or worse. Three quick hits and they are on the floor."],
+    ["3,2", "The Heat starter", "Quick, safe, and it follows a sidestep. The second hit is high, so stop after the first now and then."],
+    ["df+2", "The safe launcher", "It starts a full combo and they can’t punish it. Your best friend up close."],
+    ["uf+4,4", "The fast launcher", "One frame quicker, for moves that are -15. Don’t throw it out: blocked, it is unsafe."],
+    ["ws1,2", "After you block a low", "Do it as you stand up, and keep your turn."],
+    ["db+4", "The low", "Leaves you ahead when it hits. Use it once they stand still and block."]
+  ],
+  "punish": {
+    "stand": [[10, "1,1"], [10, "1,2,2"], [12, "2,2"], [12, "df+4"], [13, "4"], [13, "3,2"], [14, "f+1+2"], [14, "f+3,2"], [14, "f+3,1+2"], [15, "b+4,4"], [15, "uf+4,4", 0], [16, "uf+2"], [16, "f+4,1,4"], [16, "df+2", 69]],
+    "crouch": [[11, "ws4"], [13, "ws1,2"]]
+  },
+  "combos": [
+    {"name": "Inbound Kick", "from": ["uf+4,4"], "list": [["Main", 0, "ws1,2,3 u+1,f+3 T! DBT.f+1"]]},
+    {"name": "Pickup", "from": ["df+2"], "list": [["Main", 69, "ws1,2,3 u+1,f+3 T! DBT.f+1"]]},
+    {"name": "Gigabyte Hammer", "from": ["u+1+2"], "list": [["Main", 74, "ws1,2,3 u+1,f+3 T! DBT.f+1"]]},
+    {"name": "Upstream", "from": ["SBT.4"], "list": [["Main", 86, "ws1+2** ws1,2 u+1,f+3 T! DBT.f+1"]]},
+    {"name": "Counter hit", "from": ["b+4"], "counter": true, "list": [["Main", 73, "ws1,2,3 u+1,f+3 T! DBT.f+1"]]},
+    {"name": "At the wall", "from": [], "list": [["Main", 34, "b+2,3 T! 2,3,3"]]}
+  ],
+  "versus": [
+    ["Sidestep right", "Her pokes and flying moves go straight. Step right and hit her from the side."],
+    ["Duck the second hit", "`3,2` ends high, like many of her strings. Crouch after the first hit and launch her."],
+    ["Don’t just block the saws", "Every blocked swing costs you health. Step or jab when she pulls them out, before the flurry starts."]
+  ],
+  "stances": [["DES", "Destructive Form", "d+1+2"], ["SBT", "Boot", "f+3+4"], ["DBT", "Dual Boot", "DES.f+3"], ["BKP", "Backup", "db+1"]],
+  "taken": "2026-12-22"
+}

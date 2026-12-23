@@ -127,7 +127,7 @@ export function Book() {
   };
 
   return (
-    <ToolPage title="Book" sub="Editor.">
+    <ToolPage title="Book Editor">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Book editor">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

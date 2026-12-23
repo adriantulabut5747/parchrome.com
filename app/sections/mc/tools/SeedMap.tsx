@@ -291,7 +291,7 @@ export function SeedMap() {
   const rows: [string, string, string][] = STRUCTS.filter(x => x.dim === d).map(x => [x.dim + ':' + x.t, x.name, ICON(x)]);
   if (d === 0) rows.push(['slime', 'Slime chunks', u('/minecrafticons/items/slime_ball.png')]);
   return (
-    <ToolPage title="Seed" sub="Map.">
+    <ToolPage title="Seed Map">
       <div className="mch-frame mt-wrap">
         <section className="mt-app sm-app" id="mc-tool" aria-label="Seed map">
           <div className="mt-box sm-ctl">

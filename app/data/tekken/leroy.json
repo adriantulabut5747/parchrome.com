@@ -1,0 +1,44 @@
+{
+  "glow": "#5f8f86",
+  "art": [0.905, 0.47],
+  "line": "Calm, old and very fast. He throws a wall of punches, and he catches yours.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+9", "on block", "His turn, even if they block the back kick"], ["72", "damage", "Best combo on this page"]],
+  "good": [
+    ["Quick counter hits", "Swing at the wrong moment and one of his fast strings launches you."],
+    ["Takes your turn", "With parries and moves that duck, he hits back when he should be blocking."],
+    ["Hurts through a block", "The chain punches take health even if you block all of them."]
+  ],
+  "bad": [
+    ["Weak lows", "Most only bring him into his stance, so he needs two good guesses in a row."],
+    ["Moves like an old man", "Slow steps, and few good ways to get in."],
+    ["You can bait him", "Wait, and a wrong parry leaves him wide open."]
+  ],
+  "learn": [
+    ["1,2,4", "Your first punish", "For anything that is -10. Safe, and it leaves you ahead."],
+    ["1+2,1+2,1", "The Heat starter", "Chain punches. If you see them hit, finish with 1. Don’t finish if they block: it is -16."],
+    ["df+2,1+2", "The launcher", "For moves that are -15 or worse. Blocked, it is a free launch for them."],
+    ["ws2", "After you block a low", "Do it as you stand up. It launches at -15."],
+    ["b+1+2", "The trap", "Very fast mid. On a counter hit it launches."],
+    ["b+3", "Keep your turn", "A big spinning kick that follows sidesteps. Blocked, you are far ahead."]
+  ],
+  "punish": {
+    "stand": [[10, "1,2,4"], [12, "2,2"], [13, "df+1,4"], [14, "1+2,1+2,1"], [14, "uf+3+4,1+2"], [15, "df+2,1+2", 0]],
+    "crouch": [[11, "ws4"], [13, "ws1,4"], [14, "uf+3+4,1+2"], [15, "ws2", 61]]
+  },
+  "combos": [
+    {"name": "Rising Dragons", "from": ["df+2,1+2"], "list": [["Easy", 0, "f+4,4 f+3,1+2,4 T! dash 3+4 HRM.1,2 f,F+3 f,F+4,2"], ["Main", 0, "d,df,f+2 2,2 f+3,1+2,4 T! dash 3+4 HRM.1,2 dash uf+3+4,1+2"]]},
+    {"name": "Arrow Shower", "from": ["ws2"], "list": [["Easy", 53, "d,df,f+2 df+4,3 db+1,2 dash b+3 HRM.2,3"], ["Main", 61, "f,F+3 2,2 f+3,1+2,4 T! dash 3+4 HRM.1,2 dash uf+3+4,1+2"]]},
+    {"name": "Cleansing Arrow", "from": ["f,F+2,2"], "list": [["Easy", 53, "d,df,f+2 df+4,3 db+1,2 dash b+3 HRM.2,3"], ["Main", 61, "f,F+3 2,2 f+3,1+2,4 T! dash 3+4 HRM.1,2 dash uf+3+4,1+2"]]},
+    {"name": "Floating Axe Drop", "from": ["uf+4"], "list": [["Main", 0, "df+4,3 d+3,2 HRM.2,3 T! b+3+4"]]},
+    {"name": "Chakra Elbow", "from": ["qcf+2"], "list": [["Main", 0, "df+4,3 d+3,2 HRM.2,3 T! b+3+4"]]},
+    {"name": "Counter hits", "from": ["HRM.b+4", "HRM.b+1", "db+1,3", "db+1,1+2"], "list": [["HRM.b+4", 0, "d,df,f+2 f+3,1+2,4 T! b+3 HRM.2,3"], ["HRM.b+1", 0, "d,df,f+2 2,2 f+3,1+2,4 T! b+3 HRM.2,3"], ["db+1,3", 0, "ws1 3 d+3,2 HRM.2,3 T! b+3+4"], ["db+1,1+2", 72, "3 d+3,2 HRM.2,3 T! SSR b+3 HRM.2,3"]]},
+    {"name": "At the wall", "from": [], "list": [["Easy", 22, "1+2,1+2 1"], ["Main", 41, "f,F+4,2 T! 1+2,1+2,1~H.F df+3,1,1+2"]]}
+  ],
+  "versus": [
+    ["Wait, then hit", "He wants you to swing into his parry. Change your timing."],
+    ["Punish `df+2,1+2`", "His launcher is -18. Block it and launch him back."],
+    ["Duck in front of Hermit", "It beats most of what he does from that stance. Watch out for `HRM.f+4`, which catches it."]
+  ],
+  "stances": [["HRM", "Hermit", ""]],
+  "taken": "2026-12-22"
+}

@@ -4,6 +4,7 @@
 import { useEffect } from 'react';
 import { GiHelp } from '~/sections/gi/Help';
 import { pageShown } from '~/sections/gi/skeleton';
+import '~/sections/gi/shared.css';
 import { GameLayout } from '~/shell/GameLayout';
 import type { Route } from './+types/layout';
 import { GI_STYLES, isRebuiltGi } from './rebuilt';

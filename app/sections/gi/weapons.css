@@ -1,0 +1,63 @@
+/* /genshin-impact/weapons (Dec 23 2026): the board, a row per weapon with what you compare them by. The finder is in
+   shared.css; the details panel (wp-*) keeps the old file's styles. */
+.wl-fan { display: flex; justify-content: flex-end; gap: 0; padding-right: 3%; }
+.wl-fan span { flex: none; aspect-ratio: 1 / 1.6; height: 100%; margin-left: -16px; background: linear-gradient(200deg, #5a4023, #1d1711); clip-path: polygon(18% 0, 100% 0, 82% 100%, 0 100%); }
+.wl-fan img { width: 100%; height: 100%; padding: 12px 10px; object-fit: contain; }
+
+.wl-head, .wl-row { display: grid; grid-template-columns: 52px minmax(0, 210px) 76px 140px minmax(0, 1fr) 18px; align-items: center; gap: 0 16px; width: 100%; padding: 0 16px; font-family: 'Sora', sans-serif; text-align: left; }
+.wl-head { height: 42px; background: var(--lb-well); font-size: 12.5px; font-weight: 600; color: #a8adb5; }
+.wl-head > :first-child { grid-column: 1 / 3; margin: 0; font-weight: 600; }
+#wlList li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.wl-row { min-height: 76px; padding-block: 11px; border: 0; background: none; color: #c9ccd2; cursor: pointer; transition: background-color 0.15s; }
+/* Rows off screen are skipped, or opening a weapon restyles all of them (twice the wait). */
+.wl-row { content-visibility: auto; contain-intrinsic-size: auto 90px; }
+.wl-row:hover { background: #1a1b20; }
+.wl-row:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.wl-row .gi-tile { width: 52px; height: 52px; }
+.wl-name { min-width: 0; }
+.wl-name b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; color: #fff; }
+.wl-name small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #a8adb5; }
+.wl-name .gi-flag { margin-bottom: 5px; }
+.wl-atk { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: #fff; }
+.wl-atk small, .wl-sub small { font-size: 12.5px; font-weight: 500; line-height: 1.35; color: #a8adb5; }
+.wl-atk small { display: none; }
+.wl-sub b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--lb-ivory); }
+.wl-pas { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 12.5px; line-height: 1.5; color: #b4b9c1; }
+.wl-row > svg { width: 18px; height: 18px; fill: none; stroke: #8d929a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.wl-more { width: 100%; min-height: 50px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.06); background: none; font: 600 14px/1 'Sora', sans-serif; color: #eceef1; cursor: pointer; }
+.wl-more:hover { background: #1a1b20; }
+.wl-more:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+@container gisheet (max-width: 760px) {
+  .wl-head { display: flex; padding: 0 12px; }
+  .wl-head > :nth-child(n + 2) { display: none; }
+  .wl-head .gi-clear { margin-block: 0; }
+  .wl-row { grid-template: 'pic name name go' auto 'pic atk sub go' auto / 52px auto minmax(0, 1fr) 16px; gap: 3px 12px; padding: 12px; }
+  .wl-row .gi-tile { grid-area: pic; }
+  .wl-name { grid-area: name; }
+  .wl-atk { grid-area: atk; font-size: 13px; }
+  .wl-atk small { display: inline; }
+  .wl-sub { grid-area: sub; font-size: 13px; line-height: 1.35; }
+  .wl-sub b, .wl-sub small { display: inline; font-size: 13px; }
+  .wl-pas { display: none; }
+  .wl-row > svg { grid-area: go; width: 16px; }
+}
+@media (max-width: 970px) { .wl-fan span { margin-left: -12px; } .wl-fan img { padding: 10px 6px; } }
+
+/* The details panel: plain names over its parts, no red capitals; its marks are ivory, red is for the main action. */
+.wp-drawer { --gi-acc: var(--lb-ivory); --gi-acc-rgb: 232, 220, 214; --gi-acc-text: var(--lb-ivory); }
+.wp-drawer .wp-passive .wp-v { background: rgba(232, 220, 214, 0.14); color: #fff; }
+.wp-drawer .gi-eyebrow, .wp-drawer .wp-label { font: 600 12.5px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #a8adb5; }
+.wp-drawer .gi-eyebrow::before, .wp-drawer .wp-label::before { display: none; }
+.wp-drawer .wp-d-ttl b { font: 600 13.5px/1.3 'Sora', sans-serif; letter-spacing: 0; text-transform: none; }
+.wp-drawer .wp-plates dt { font: 600 12px/1.3 'Sora', sans-serif; letter-spacing: 0; text-transform: none; }
+.wp-drawer .wp-levels th { font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+.wp-drawer .wp-quiet { font-size: 12.5px; color: #a8adb5; }
+.wp-drawer .wp-pips { display: none; }
+.wp-drawer .wp-week li { font: 600 12px/1 'Sora', sans-serif; letter-spacing: 0; text-transform: none; }
+.wp-drawer .wp-dom-st { font: 600 12.5px/1.2 'Sora', sans-serif; letter-spacing: 0; text-transform: none; }
+.wp-drawer h2, .wp-drawer h3, .wp-drawer .wp-dom-name { text-transform: none; }
+.wp-drawer .wp-d-ttl > span, .wp-drawer .wp-phase, .wp-drawer .wp-phase b, .wp-drawer .wp-chips b, .wp-drawer li > b { font-size: 12px; }
+.wp-drawer .wp-desc footer { font: 400 12px/1.4 'Sora', sans-serif; letter-spacing: 0; text-transform: none; }
+@media (max-width: 970px) { .wp-drawer .wp-d-ico { display: none; } .wp-drawer .wp-d-keys { gap: 4px; } .wp-drawer .wp-d-keys .gi-key { width: 44px; min-width: 44px; padding-inline: 0; } }
+@media (min-width: 971px) { .wp-drawer .wp-d-id .gi-eyebrow { justify-content: center; text-align: center; } }

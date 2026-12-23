@@ -1,5 +1,5 @@
 // One page of a section that is a tab of its section's layout (Clash of Clans, the articles, About,
-// Tekken, the home page). The body is the page's React markup (pages/<page>.tsx), drawn once; once it
+// the home page). The body is the page's React markup (pages/<page>.tsx), drawn once; once it
 // has shown, the page's own code runs in today's order, each from its module in wires/ (registry.ts).
 // Everything they start (listeners, timers, frames, observers, things added to <body>) stops when the
 // page goes, so moving to the next tab starts clean, with no page load.

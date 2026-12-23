@@ -1,34 +1,15 @@
 // /coc/tools/leaderboards: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import { ToolBanner } from '~/sections/coc/Banner';
+
 export function Body() {
   return (
     <>
       <div className="coc-content">
-        {/* TOOL BANNER -- same block as every Tools page (coc-tools.css).
-                Art: clashofclans/tools-header.webp. */}
-        <div className="tb">
-          <img className="tb-art" src="/clashofclans/tools-header.webp" alt="" decoding="async" fetchPriority="high" />
-          {' '}
-          <div className="tb-body">
-            <a className="tb-back" href="/coc/tools/">
-              <span className="tb-back-text">Back to tools</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-            {' '}
-            <img className="tb-icon" src="/icons/leaderboards.webp" alt="" />
-            {' '}
-            <div className="tb-copy">
-              <h1 className="tb-title">
-                Leader
-                <em>boards</em>
-              </h1>
-              <p className="tb-desc">The world’s and the Philippines’ top 200, and what the best players equip.</p>
-            </div>
-          </div>
-        </div>
+        <ToolBanner title="Leaderboards" icon="/icons/leaderboards.webp" about="Top 200">
+          The world’s and the Philippines’ top 200, and what the best players equip.
+        </ToolBanner>
         {/* LEADERBOARDS + EQUIPMENT (Oct 2026). Built by coc-stats.js from
                    /coc-lobby-stats.json, which a GitHub Action rebuilds every morning
                    (scripts/lobby-stats.mjs). Plan: docs/coc-lobby-plan.md. */}

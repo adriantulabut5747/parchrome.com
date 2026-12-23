@@ -172,7 +172,7 @@ export function Enchant() {
   const mv = s.matView;
 
   return (
-    <ToolPage title="Enchant" sub="Generator.">
+    <ToolPage title="Enchant Generator">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Enchanted item generator">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

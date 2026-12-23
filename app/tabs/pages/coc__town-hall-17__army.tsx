@@ -1,37 +1,13 @@
 // /coc/town-hall-17/army: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import { TownHallBanner } from '~/sections/coc/Banner';
+
 export function Body() {
   return (
     <>
       <div className="coc-content">
-        {/* BANNER -- same block as the Tools pages (styles: .tb in th-layouts.css).
-                Icon, one-line title, then "Did you know?" (facts in coc-dyk.json).
-                #t18Page: "Page 1 of 2" after the title, desktop only; th-layouts.js
-                fills it and leaves it hidden when the TH has one page. */}
-        <div className="tb">
-          <img className="tb-art" src="/clashofclans/tools-header.webp" alt="" decoding="async" fetchPriority="high" />
-          {' '}
-          <div className="tb-body">
-            <img className="tb-icon" src="/clashofclans/th17army/th17-troops.webp" alt="" />
-            {' '}
-            <div className="tb-copy">
-              <div className="tb-head">
-                <h1 className="tb-title">
-                  TH17{' '}
-                  <em>armies</em>
-                </h1>
-                {' '}
-                <span className="tb-page" id="t18Page" hidden />
-              </div>
-              <div className="t18-dyk" id="t18-dyk" role="button" tabIndex={0} hidden>
-                <span className="t18-dyk-label">Did you know?</span>
-                {' '}
-                <div className="t18-dyk-stage" />
-              </div>
-            </div>
-          </div>
-        </div>
+        <TownHallBanner th={17} kind="armies" icon="/clashofclans/th17army/th17-troops.webp" />
         {/* First Layer */}
         <div className="first-layer" data-role="first-layer" />
         {/* Second Layer */}

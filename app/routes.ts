@@ -3,6 +3,7 @@ import { CODM_PAGES } from './routes/codm/rebuilt';
 import { CR_PAGES } from './routes/cr/rebuilt';
 import { MC_PAGES } from './routes/mc/rebuilt';
 import { GI_PAGES } from './routes/gi/rebuilt';
+import { ML_PAGES } from './routes/ml/rebuilt';
 import { VALORANT_TOOLS } from './routes/valorant/rebuilt';
 import { TAB_GROUPS } from './routes/tabs/groups';
 
@@ -30,12 +31,20 @@ export default [
     route('minecraft', 'routes/mc/tool.tsx', { id: 'mc-lobby' }),
     ...MC_PAGES.map(p => route(p.slice(1), 'routes/mc/tool.tsx', { id: 'mc' + p.slice('/minecraft'.length).replace(/\//g, '-') })),
   ]),
+  layout('routes/ml/layout.tsx', [
+    route('mobile-legends', 'routes/ml/lobby.tsx', { id: 'ml-lobby' }),
+    ...ML_PAGES.map(p => route(p.slice(1), 'routes/ml/tool.tsx', { id: 'ml' + p.slice('/mobile-legends'.length).replace(/\//g, '-') })),
+  ]),
+  layout('routes/tekken/layout.tsx', [
+    route('tekken', 'routes/tekken/lobby.tsx', { id: 'tekken-lobby' }),
+    route('tekken/fighters/:slug', 'routes/tekken/fighter.tsx'),
+  ]),
   layout('routes/gi/layout.tsx', [
     route('genshin-impact', 'routes/gi/tool.tsx', { id: 'gi-lobby' }),
     ...GI_PAGES.map(p => route(p.slice(1), 'routes/gi/tool.tsx', { id: 'gi' + p.slice('/genshin-impact'.length).replace(/\//g, '-') })),
     route('genshin-impact/characters/:slug', 'routes/gi/character.tsx', { id: 'gi-character' }),
   ]),
-  // Clash of Clans, the articles, About, Tekken and the home page: each section's pages are tabs of
+  // Clash of Clans, the articles, About and the home page: each section's pages are tabs of
   // its own layout, each page with its own route module (routes/tabs/pages, ~/tabs/TabPage.tsx).
   ...Object.entries(TAB_GROUPS).map(([g, paths]) =>
     layout('routes/tabs/layout.tsx', { id: 'tabs-' + g }, paths.map(p =>

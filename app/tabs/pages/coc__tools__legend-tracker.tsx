@@ -1,34 +1,15 @@
 // /coc/tools/legend-tracker: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import { ToolBanner } from '~/sections/coc/Banner';
+
 export function Body() {
   return (
     <>
       <div className="coc-content">
-        {/* TOOL BANNER -- same block as every Tools page (coc-tools.css).
-                Art: clashofclans/tools-header.webp. */}
-        <div className="tb">
-          <img className="tb-art" src="/clashofclans/tools-header.webp" alt="" decoding="async" fetchPriority="high" />
-          {' '}
-          <div className="tb-body">
-            <a className="tb-back" href="/coc/tools/">
-              <span className="tb-back-text">Back to tools</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-            {' '}
-            <img className="tb-icon" src="/icons/legend-tracker.webp" alt="" />
-            {' '}
-            <div className="tb-copy">
-              <h1 className="tb-title">
-                Legend{' '}
-                <em>tracker</em>
-              </h1>
-              <p className="tb-desc">Every Legend League attack and defense of the day, with the trophies each one won or lost.</p>
-            </div>
-          </div>
-        </div>
+        <ToolBanner title="Legend tracker" icon="/icons/legend-tracker.webp" about="Legend League">
+          Every Legend League attack and defense of the day, with the trophies each one won or lost.
+        </ToolBanner>
         {/* LEGEND TRACKER (Oct 25 2026): the search, then #lgView -- the
                    world's top 10 + your watch list with no tag, a player's Legend
                    day with ?tag=. Built by coc-legends.js; data from our Worker

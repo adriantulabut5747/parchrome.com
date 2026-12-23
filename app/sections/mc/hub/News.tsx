@@ -135,42 +135,26 @@ export function NewsModal({ open, onClose, list }: { open: boolean; onClose: () 
   );
 }
 
-/** True on phone widths, following the window as it changes. */
-function usePhone() {
-  const [phone, setPhone] = useState(false);
-  useEffect(() => {
-    const mq = matchMedia('(max-width: 970px)');
-    const sync = () => setPhone(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
-  return phone;
-}
-
-/** The "From Mojang" card. `where` says which of its two places this one is: the banner on wide
- *  screens, the page end on phones. Only the one in the right place draws. */
-export function MojangNews({ where, count = 2 }: { where: 'hero' | 'end'; count?: number }) {
-  const phone = usePhone();
+/** The "From Mojang" card at the end of a page. */
+export function MojangNews({ count = 2 }: { count?: number }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const list = useNews();
   const [open, setOpen] = useState(false);
   const close = useState(() => () => setOpen(false))[0];
-  // Before the first paint the width isn't known, so the banner holds the card, as on the old page.
-  const here = where === 'hero' ? !(mounted && phone) : mounted && phone;
-  const card = (
-    <aside className="mch-hero-news" aria-labelledby="mc-wire-t">
-      <div className="mch-hero-news-head">
-        <h2 id="mc-wire-t"><i className="mch-live" aria-hidden="true" />From Mojang</h2>
-        <button type="button" className="mch-more" onClick={() => setOpen(true)}>
-          All updates
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-        </button>
-      </div>
-      <div className="vt-sb-latest mch-wire-list" id="vt-sb-latest" data-count={count}><List list={list} count={count} short /></div>
-    </aside>
+  return (
+    <div className="mch-frame mct-news">
+      <aside className="mch-hero-news" aria-labelledby="mc-wire-t">
+        <div className="mch-hero-news-head">
+          <h2 id="mc-wire-t"><i className="mch-live" aria-hidden="true" />From Mojang</h2>
+          <button type="button" className="mch-more" onClick={() => setOpen(true)}>
+            All updates
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+        <div className="vt-sb-latest mch-wire-list" id="vt-sb-latest" data-count={count}><List list={list} count={count} short /></div>
+      </aside>
+      {mounted && <NewsModal open={open} onClose={close} list={list} />}
+    </div>
   );
-  const body = here && <>{card}{mounted && <NewsModal open={open} onClose={close} list={list} />}</>;
-  return where === 'end' ? <div className="mch-frame mct-news">{body}</div> : body;
 }

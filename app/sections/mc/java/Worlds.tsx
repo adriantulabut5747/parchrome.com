@@ -7,7 +7,7 @@ import { Mcf, useSwirl } from '../hub/Mcf';
 import { guessOs, pathFor, startInstall } from './worldInstall';
 import { JavaPage } from './JavaPage';
 
-const NETHER: [string, number, number] = ['/images/minecraft/lobby/nether.webp', 1920, 1080];
+const NETHER = '/images/minecraft/lobby/nether.webp';
 
 interface World { id: number; name: string; by?: string; url: string; img: string; desc: string; src: string; version?: string; players?: string; schematic?: boolean; tags: string[] }
 interface Data { tags: Record<string, string>; worlds: World[] }
@@ -220,7 +220,7 @@ function Install() {
 
 export function Worlds() {
   return (
-    <JavaPage sub="Worlds." bg={NETHER}>
+    <JavaPage title="Worlds" art={NETHER}>
       <div className="mch-ch wl-feat" id="ch-feat">
         <div className="mch-frame wl-feat-body" role="region" aria-label="Featured world">
           <section className="mch-sec" id="mc-featured" aria-labelledby="mc-featured-t">

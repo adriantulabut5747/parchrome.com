@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { fileURLToPath } from 'node:url';
 // Valorant data for the rebuilt Valorant pages (app/routes/valorant/).
 //
 // Today the Valorant pages are written by Python scripts in parcore.com
@@ -16,7 +17,7 @@ import { JSDOM } from 'jsdom';
 
 const repo = path.resolve(process.argv[2] || '../adriantulabut5747/parcore.com');
 const site = path.join(repo, 'site');
-const appRoot = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(appRoot, 'app/data/valorant');
 fs.mkdirSync(outDir, { recursive: true });
 

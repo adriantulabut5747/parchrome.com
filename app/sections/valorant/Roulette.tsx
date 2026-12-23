@@ -9,6 +9,9 @@
 // Device: localStorage vl-rl-out-a / vl-rl-out-w (ids taken off), vl-rl-cost,
 // vl-rl-sound, vl-rl-hist (last 10).
 //
+// Redesigned Dec 22 2026: the wheel keeps its rl- styles (public/valorant-roulette.css), the page around it is on the
+// tools' bench (crosshairs.css, tools.css).
+//
 // How it's built: the spin is a timed sequence (draw, ease, lock, next pick), so
 // the page keeps one plain model object, as the old script did, and draws from
 // it; draw() asks React to redraw. The parts that move every frame (the disc's
@@ -17,6 +20,8 @@
 
 import { useEffect, useReducer, useRef } from 'react';
 import type { ReactNode } from 'react';
+import { Banner } from './Banner';
+import { Icon, Seg, useToast } from './Bench';
 import { u, vars } from './format';
 import { JettSays } from './Section';
 
@@ -100,7 +105,7 @@ interface Item {
 }
 interface Roll { m: Mode; r: string[]; c: string | null }
 interface Hist extends Roll { t: number }
-type Out = null | { k: 'idle'; team: boolean } | { k: 'team'; m: Mode; picks: string[] } | { k: 'card'; m: Mode; id: string } | { k: 'fail' };
+type Out = null | { k: 'idle' } | { k: 'team'; m: Mode; picks: string[] } | { k: 'card'; m: Mode; id: string } | { k: 'fail' };
 
 /* ---- the wheel's shapes. Angles = degrees clockwise from the top, where the pointer is. ---- */
 const pt = (a: number, r: number) => [+(r * Math.sin((a * Math.PI) / 180)).toFixed(2), +(-r * Math.cos((a * Math.PI) / 180)).toFixed(2)];
@@ -139,19 +144,14 @@ function model() {
     // what the page shows, until something redraws it (the old page's DOM)
     ready: false,
     say: SAY.start,
-    facts: { agents: ' ', guns: ' ', pool: ' ', poolOf: 'Your pool' },
     hub: { disabled: true, txt: 'Spin', sub: ' ' },
     stamp: 'Locked in',
     costMax: 5000,
-    costShown: false,
     costOut: ' ',
-    costRow: false,
-    modeOff: { a: false, w: false },
     drawn: false, // the pool has been drawn
     outView: null as Out,
     chalBox: { hidden: true, id: '', rolling: false },
     share: false,
-    msg: '',
     hist: null as null | Array<Hist & { ago: string }>,
     dead: false,
     ac: null as AudioContext | null,
@@ -166,6 +166,8 @@ export function Roulette() {
   const spinG = useRef<SVGGElement>(null);
   const pointer = useRef<HTMLSpanElement>(null);
   const now = useRef<HTMLParagraphElement>(null);
+  const bench = useRef<HTMLDivElement>(null);
+  const { toast, say: notify, copy, done } = useToast();
 
   const byId = (m: Mode, id: string) => S.DATA[m].find(x => x.id === id);
   const pool = (m: Mode = S.mode) => S.DATA[m].filter(x => !S.out[m].has(x.id) && (m === 'a' || x.cost! <= S.cost));
@@ -207,10 +209,11 @@ export function Roulette() {
     S.under = -1;
     S.win = -1;
     const n = items.length;
-    if (!n) now.current!.textContent = 'Nothing on the wheel';
     setRot(S.rot);
+    S.under = -1;
+    now.current!.textContent = n ? '\u00a0' : 'Nothing on the wheel'; // no name before it is spun
     S.hub.disabled = !n || S.spinning;
-    S.hub.sub = n ? `${n} on the wheel` : 'Empty';
+    S.hub.sub = n ? `${n} ${S.mode === 'a' ? 'agent' : 'gun'}${n > 1 ? 's' : ''}` : 'Empty';
     redraw();
   }
   // every frame of a spin: the disc, the pointer's kick, the name under it
@@ -280,7 +283,6 @@ export function Roulette() {
     st().classList.remove('is-locked');
     S.chalBox.hidden = true;
     S.share = false;
-    S.msg = '';
     S.hub.disabled = true;
     st().classList.add('is-spinning');
     if (S.team) drawTeam();
@@ -292,6 +294,8 @@ export function Roulette() {
       S.hub.txt = S.team ? `${S.picks.length + 1} of ${want}` : 'Spin';
       st().classList.remove('is-locked');
       const w = rand(items.length);
+      // the winner's pictures load while the wheel turns, so the card is whole when it stops
+      if (S.mode === 'a' && !S.team) ['', ...items[w].ab!.map(([k]) => `-${k.toLowerCase()}`)].forEach(f => { new Image().src = u(`${AG}${items[w].id}${f}.webp`); });
       await spinTo(w);
       if (S.dead) return;
       S.picks.push(items[w].id);
@@ -330,7 +334,7 @@ export function Roulette() {
 
   /* ---- RESULT ---- */
   const drawTeam = () => { S.outView = { k: 'team', m: S.mode, picks: S.picks.slice() }; redraw(); };
-  const idle = () => { S.outView = { k: 'idle', team: S.team }; redraw(); };
+  const idle = () => { S.outView = S.team ? { k: 'team', m: S.mode, picks: [] } : { k: 'idle' }; redraw(); };
 
   // fresh = a roll just made here (history + Jett); otherwise it came from a link
   function show(r: Roll, fresh: boolean) {
@@ -393,9 +397,6 @@ export function Roulette() {
   /* ---- POOL ---- */
   function drawPool() {
     S.drawn = true;
-    const n = pool().length;
-    S.facts.pool = String(n);
-    S.facts.poolOf = S.mode === 'a' ? 'Agents in your pool' : 'Guns in your pool';
     if (!S.spinning) drawWheel(pool());
     redraw();
   }
@@ -403,27 +404,10 @@ export function Roulette() {
     save(`vl-rl-out-${S.mode}`, [...S.out[S.mode]]);
     drawPool();
   }
-  function poolClick(e: React.MouseEvent) {
-    if (S.spinning) return;
-    const t = e.target as Element;
-    const it = t.closest<HTMLElement>('.rl-item');
-    const g = t.closest<HTMLElement>('.rl-gname');
-    const only = t.closest<HTMLElement>('.rl-only');
-    const set = S.out[S.mode];
-    if (it) set.has(it.dataset.id!) ? set.delete(it.dataset.id!) : set.add(it.dataset.id!);
-    else if (g) {
-      const ids = S.DATA[S.mode].filter(x => x.group === g.dataset.g).map(x => x.id);
-      const anyOn = ids.some(id => !set.has(id));
-      ids.forEach(id => (anyOn ? set.add(id) : set.delete(id)));
-    } else if (only) S.DATA[S.mode].forEach(x => (x.group === only.dataset.only ? set.delete(x.id) : set.add(x.id)));
-    else return;
-    changed();
-  }
   const maxCost = () => Math.max(0, ...S.DATA.w.map(x => x.cost!));
   function setCost(v: number) {
     S.cost = v;
-    S.costShown = true;
-    S.costOut = v >= maxCost() ? 'Any price' : v ? `${fmt(v)} credits` : 'Free only';
+    S.costOut = v >= maxCost() ? 'Any' : v ? fmt(v) : 'Free';
     save('vl-rl-cost', v);
     redraw();
   }
@@ -441,16 +425,12 @@ export function Roulette() {
     redraw();
   }
   // a history row opens in place (no reload)
-  function histClick(e: React.MouseEvent) {
-    const a = (e.target as Element).closest('a');
-    if (!a || S.spinning) return;
-    e.preventDefault();
-    const r = parseRoll(new URLSearchParams(a.getAttribute('href')!.slice(1)));
-    if (!r) return;
+  function reopen(r: Roll) {
+    if (S.spinning) return;
     setMode(r.m, false);
     setTeam(r.r.length > 1, false);
     showAt(r);
-    document.getElementById('rlTitle')!.scrollIntoView({ behavior: S.reduce ? 'auto' : 'smooth', block: 'start' });
+    bench.current!.scrollIntoView({ behavior: S.reduce ? 'auto' : 'smooth', block: 'start' });
   }
 
   /* ---- CONTROLS ---- */
@@ -460,24 +440,29 @@ export function Roulette() {
     const el = st();
     el.classList.toggle('is-gun', m === 'w');
     if (m === 'w') el.style.setProperty('--ac', '#c23b3b');
-    S.costRow = m === 'w';
     el.classList.remove('is-locked');
     drawPool();
-    if (reset) {
-      S.roll = null;
-      S.picks = [];
-      S.chalBox.hidden = true;
-      S.share = false;
-      S.say = SAY.start;
-      setAddress(null);
-      idle();
-    }
+    if (reset) clearRoll();
     redraw();
   }
   function setTeam(on: boolean, reset = true) {
     S.team = on;
-    if (reset && !S.roll) idle();
+    if (reset) {
+      st().classList.remove('is-locked');
+      drawPool();
+      clearRoll();
+    }
     redraw();
+  }
+  // nothing rolled yet
+  function clearRoll() {
+    S.roll = null;
+    S.picks = [];
+    S.chalBox.hidden = true;
+    S.share = false;
+    S.say = SAY.start;
+    setAddress(null);
+    idle();
   }
 
   // ?mode=&r=&c= -> a roll, or null if anything in it is unknown
@@ -517,14 +502,12 @@ export function Roulette() {
         S.DATA.a = (ro.value as Array<{ slug: string; name: string; role: string; ac?: string; ac2?: string; ab?: Array<[string, string]> }>)
           .map(a => ({ id: a.slug, name: a.name, group: a.role, ac: a.ac || '#2a2c35', ac2: a.ac2 || '#141518', ab: a.ab || [], icon: u(`${AG}${a.slug}-icon.webp`) }))
           .sort((x, y) => x.name.localeCompare(y.name));
-        S.facts.agents = String(S.DATA.a.length);
-      } else S.facts.agents = 'Not loaded';
+      }
       if (we.status === 'fulfilled' && Array.isArray(we.value?.guns)) {
         S.DATA.w = (we.value.guns as Array<{ id: string; name: string; shop: string; cost?: number; icon: string; mag?: number; fire?: number; pen?: string; type?: string }>).map(g => ({ id: g.id, name: g.name, group: g.shop, cost: g.cost || 0, icon: g.icon, raw: g }));
-        S.facts.guns = String(S.DATA.w.length);
         S.costMax = maxCost();
         setCost(Math.min(S.cost, maxCost()));
-      } else S.facts.guns = 'Not loaded';
+      }
       S.ready = true;
       const r = parseRoll(new URLSearchParams(location.search));
       if (!S.DATA[S.mode].length) S.mode = S.DATA.a.length ? 'a' : 'w';
@@ -536,7 +519,6 @@ export function Roulette() {
         S.outView = { k: 'fail' };
         return redraw();
       }
-      S.modeOff = { a: !S.DATA.a.length, w: !S.DATA.w.length };
       if (r) showAt(r);
       redraw();
     });
@@ -562,201 +544,145 @@ export function Roulette() {
     drawChal(S.roll.c, true);
     setAddress(S.roll);
   };
-  const share = () => {
-    navigator.clipboard?.writeText(location.href)
-      .then(() => { S.msg = 'Link copied. Send it to your team.'; redraw(); })
-      .catch(() => { S.msg = 'Copy failed: copy the address bar instead.'; redraw(); });
-  };
-  const pressed = (on: boolean) => String(on) as 'true' | 'false';
+  const guns = S.mode === 'w';
   const c = CHALLENGES.find(x => x.id === S.chalBox.id);
+  const n = pool().length;
+  const all = S.DATA[S.mode].length;
+  const flip = (ids: string[], on: boolean) => {
+    if (S.spinning) return;
+    ids.forEach(id => (on ? S.out[S.mode].delete(id) : S.out[S.mode].add(id)));
+    changed();
+  };
+  const sw = (label: string, small: string, on: boolean, go: () => void) => (
+    <label className="xm-row xm-row--sw"><span>{label}<small>{small}</small></span><input type="checkbox" role="switch" checked={on} onChange={go} /></label>
+  );
 
   return (
     <>
-      <header className="cb" aria-labelledby="cbTitle">
-        <span className="cb-art" aria-hidden="true" />
-        {' '}
-        <span className="cb-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="13" r="8" />
-            <path d="M12 5v16M4 13h16M6.3 7.3l11.4 11.4M17.7 7.3 6.3 18.7" />
-            <path d="M10 2h4l-2 3z" />
-          </svg>
-        </span>
-        {' '}
-        <div className="cb-copy">
-          <p className="cb-kicker">Valorant</p>
-          <h1 className="cb-title" id="cbTitle">Instalock Roulette</h1>
-          <p className="cb-text">Spin for your agent or your gun, roll a whole team, add a challenge, and play whatever lands. No rerolls.</p>
-          <div className="cb-strip">
-            <span className="cb-fact"><small>Agents</small><b id="cbAgents">{S.facts.agents}</b><em>In the game</em></span>
-            {' '}
-            <span className="cb-fact"><small>Guns</small><b id="cbGuns">{S.facts.guns}</b><em>In the shop</em></span>
-            {' '}
-            <span className="cb-fact"><small>On the wheel</small><b id="cbPool">{S.facts.pool}</b><em id="cbPoolOf">{S.facts.poolOf}</em></span>
-          </div>
-        </div>
-      </header>
-      {/* THE WHEEL: left = the wheel (the hub is the spin key), right = roll options + what you got. */}
-      <section className="ct-sec" aria-labelledby="rlTitle">
-        <header className="ct-head">
-          <h2 className="ct-title" id="rlTitle">Spin the wheel</h2>
-          <JettSays><span id="rlSay">{S.say}</span></JettSays>
-        </header>
-        <div className="gs-seg rl-modes" id="rlModes" role="group" aria-label="Wheel">
-          <button type="button" data-mode="a" aria-pressed={pressed(S.modeShown === 'a')} disabled={S.modeOff.a} onClick={() => !S.spinning && S.mode !== 'a' && setMode('a')}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6" /></svg>
-            Agents
-          </button>
-          {' '}
-          <button type="button" data-mode="w" aria-pressed={pressed(S.modeShown === 'w')} disabled={S.modeOff.w} onClick={() => !S.spinning && S.mode !== 'w' && setMode('w')}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h15l3 2v2h-9l-1 2H8l-1 4H4l1-6H3z" /></svg>
-            Weapons
-          </button>
-        </div>
-        <div className="rl-grid">
-          <div className="rl-stage" id="rlStage" ref={stage}>
-            <div className="rl-wheel" id="rlWheel">
-              <svg className="rl-bulbs" id="rlBulbs" viewBox="-250 -250 500 500" aria-hidden="true">{BULBS}</svg>
-              {' '}
-              <svg className="rl-disc" viewBox="-250 -250 500 500" aria-hidden="true">
-                <defs>
-                  <radialGradient id="rlShade">
-                    <stop offset="0.25" stopColor="#000" stopOpacity="0.4" />
-                    <stop offset="0.7" stopColor="#000" stopOpacity="0.1" />
-                    <stop offset="1" stopColor="#000" stopOpacity="0.35" />
-                  </radialGradient>
-                </defs>
-                <circle className="rl-rim" r="240" />
-                <g id="rlSpin" ref={spinG}><Slices items={S.onWheel} mode={S.wheelMode} win={S.win} groupsW={groups('w')} /></g>
-                <circle r="228" fill="url(#rlShade)" pointerEvents="none" />
-                <circle className="rl-rim-line" r="229" />
-              </svg>
-              {' '}
-              <span className="rl-pointer" id="rlPointer" aria-hidden="true" ref={pointer} />
-              {' '}
-              <button type="button" className="rl-hub" id="rlHub" disabled={S.hub.disabled} onClick={spin}>
-                <b id="rlHubTxt">{S.hub.txt}</b>
-                <small id="rlHubSub">{S.hub.sub}</small>
-              </button>
-              {' '}
-              <span className="rl-stamp" id="rlStamp" aria-hidden="true">{S.stamp}</span>
-            </div>
-            {/* written by the spin, never redrawn by React */}
-            <p className="rl-now" id="rlNow" ref={now}>{' '}</p>
-          </div>
-          <div className="rl-side">
-            <div className="rl-ctrl">
-              <div className="gs-seg rl-roll" id="rlRoll" role="group" aria-label="Roll">
-                <button type="button" data-team="0" aria-pressed={pressed(!S.team)} onClick={() => !S.spinning && setTeam(false)}>One pick</button>
-                {' '}
-                <button type="button" data-team="1" aria-pressed={pressed(S.team)} onClick={() => !S.spinning && setTeam(true)}>Team of 5</button>
-              </div>
-              <div className="rl-toggles">
-                <button type="button" className="rl-tog" id="rlRule" aria-pressed={pressed(S.rule)} hidden={!(S.team && S.mode === 'a')} onClick={() => toggle('rule')}>
-                  <i aria-hidden="true" />
-                  Every role
-                </button>
-                {' '}
-                <button type="button" className="rl-tog" id="rlChal" aria-pressed={pressed(S.chal)} onClick={() => toggle('chal')}>
-                  <i aria-hidden="true" />
-                  Challenge
-                </button>
-                {' '}
-                <button type="button" className="rl-tog rl-tog--snd" id="rlSound" aria-pressed={pressed(S.sound)} onClick={() => toggle('sound')}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" />
-                    <path className="rl-snd-on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
-                    <path className="rl-snd-off" d="m16 9.5 5 5m0-5-5 5" />
-                  </svg>
-                  Sound
+      <Banner agent="clove" color="#4b1d80" title="Instalock Roulette">Spin for an agent, a gun or the whole team.</Banner>
+
+      <div className="xm">
+        <div className="xm-bench xr-bench" ref={bench}>
+          <section className="xm-view" aria-label="The wheel">
+            <div className="rl-stage xr-stage" ref={stage}>
+              <div className="xr-over">
+                <Seg label="Wheel" items={[['a', 'Agents'], ['w', 'Weapons']] as const} value={S.modeShown} pick={m => !S.spinning && S.mode !== m && S.DATA[m].length && setMode(m)} />
+                <button type="button" className="xr-sound" aria-pressed={S.sound} aria-label="Sound" title={S.sound ? 'Sound is on' : 'Sound is off'} onClick={() => toggle('sound')}>
+                  <svg className="xm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" /><path d={S.sound ? 'M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11' : 'm16 9.5 5 5m0-5-5 5'} /></svg>
                 </button>
               </div>
+              <div className="rl-wheel">
+                <svg className="rl-bulbs" viewBox="-250 -250 500 500" aria-hidden="true">{BULBS}</svg>
+                <svg className="rl-disc" viewBox="-250 -250 500 500" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="rlShade">
+                      <stop offset="0.25" stopColor="#000" stopOpacity="0.4" />
+                      <stop offset="0.7" stopColor="#000" stopOpacity="0.1" />
+                      <stop offset="1" stopColor="#000" stopOpacity="0.35" />
+                    </radialGradient>
+                  </defs>
+                  <circle className="rl-rim" r="240" />
+                  <g ref={spinG}><Slices items={S.onWheel} mode={S.wheelMode} win={S.win} groupsW={groups('w')} /></g>
+                  <circle r="228" fill="url(#rlShade)" pointerEvents="none" />
+                  <circle className="rl-rim-line" r="229" />
+                </svg>
+                <span className="rl-pointer" aria-hidden="true" ref={pointer} />
+                <button type="button" className="rl-hub" disabled={S.hub.disabled} onClick={spin}><b>{S.hub.txt}</b><small>{S.hub.sub}</small></button>
+                <span className="rl-stamp" aria-hidden="true">{S.stamp}</span>
+              </div>
+              {/* written by the spin, never redrawn by React */}
+              <p className="rl-now" ref={now}>{' '}</p>
             </div>
-            <div className="rl-out" id="rlOut" aria-live="polite"><Result view={S.outView} byId={byId} /></div>
-            <div className={'rl-chal' + (S.chalBox.rolling ? ' is-rolling' : '')} id="rlChalBox" hidden={S.chalBox.hidden}>
-              {c && (
-                <>
-                  <span className="rl-chal-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><circle cx="8.5" cy="8.5" r="1.3" /><circle cx="15.5" cy="15.5" r="1.3" /><circle cx="12" cy="12" r="1.3" /></svg></span>
-                  {' '}
-                  <div><small>Challenge</small><b>{c.name}</b><p>{c.rule}</p></div>
-                  {' '}
-                  <button type="button" className="rl-key" id="rlReChal" onClick={reChal}>New challenge</button>
-                </>
-              )}
+          </section>
+
+          <section className="xm-panel" aria-label="Your roll">
+            <Seg label="Roll" cls="xt-seg" items={[[0, 'One pick'], [1, 'Team of 5']] as const} value={S.team ? 1 : 0} pick={v => !S.spinning && S.team !== !!v && setTeam(!!v)} />
+            <div className="xr-out" aria-live="polite"><Result view={S.outView} byId={byId} /></div>
+            <JettSays>{S.say}</JettSays>
+            {guns ? (
+              <label className="xm-row xc-slide">
+                <span>Price up to<small>For save rounds</small></span>
+                <input type="range" min="0" max={S.costMax} step="50" value={S.cost} disabled={S.spinning} style={vars({ '--fill': (S.cost / (S.costMax || 1)) * 100 + '%' })} onChange={e => { setCost(+e.currentTarget.value); drawPool(); }} />
+                <output>{S.costOut}</output>
+              </label>
+            ) : sw('Every role', S.team ? 'The team gets at least one of each' : 'Rolls a team of 5', S.team && S.rule, () => { if (S.team) toggle('rule'); else if (!S.spinning) { S.rule = true; setTeam(true); } })}
+            {sw('Add a challenge', 'One extra rule to play by', S.chal, () => toggle('chal'))}
+            {(S.chal || !S.chalBox.hidden) && (
+              <div className={'xr-chal' + (S.chalBox.rolling ? ' is-rolling' : '')}>
+                {S.chalBox.hidden || !c ? <p>Yours shows up here after the spin.</p> : <><p><b>{c.name}</b>{c.rule}</p><button type="button" className="xl-link" onClick={reChal}>New one</button></>}
+              </div>
+            )}
+            <div className="xm-keys xt-keys1">
+              <button type="button" className={done === 'link' ? 'is-done' : undefined} disabled={!S.share} onClick={() => copy(location.href, 'link', 'Link copied. It opens this exact roll.', 'Copy failed. Copy the address of this page instead.')}><Icon name="link" />{done === 'link' ? 'Copied' : 'Share this roll'}</button>
             </div>
-            <div className="rl-acts">
-              <button type="button" className="rl-key" id="rlShare" disabled={!S.share} onClick={share}>Copy link</button>
-              {' '}
-              <p className="rl-msg" id="rlMsg" role="status">{S.msg}</p>
-            </div>
+          </section>
+        </div>
+      </div>
+
+      {toast}
+
+      <section className={'ct-sec xm-starts' + (S.hist?.length ? '' : ' ct-sec--last')} aria-labelledby="xrPool">
+        <div className="xm-bar">
+          <h2 className="ct-title" id="xrPool">On the wheel</h2>
+          <button type="button" className="xl-link xr-all" disabled={n === all} onClick={() => { if (S.spinning) return; S.out[S.mode].clear(); if (guns) setCost(maxCost()); changed(); }}>Put all back</button>
+        </div>
+        <p className="xm-none xr-lead"><b>{n} of {all}</b> {guns ? 'guns' : 'agents'} are in. Tap one to take it off, or put it back.</p>
+        <div className="xr-groups">
+          {S.drawn && groups(S.mode).map(g => {
+            const items = S.DATA[S.mode].filter(x => x.group === g);
+            const ids = items.map(x => x.id);
+            const on = items.filter(x => !S.out[S.mode].has(x.id)).length;
+            return (
+              <div key={g} className="xr-group" role="group" aria-label={plural(g)}>
+                <div className="xr-ghead">
+                  <h3>{plural(g)}<small>{on} of {items.length}</small></h3>
+                  <button type="button" onClick={() => { if (S.spinning) return; S.DATA[S.mode].forEach(x => (x.group === g ? S.out[S.mode].delete(x.id) : S.out[S.mode].add(x.id))); changed(); }}>Only these</button>
+                  <button type="button" onClick={() => flip(ids, !on)}>{on ? 'Take off' : 'Put back'}</button>
+                </div>
+                <div className={'xr-items' + (guns ? ' xr-items--gun' : '')}>
+                  {items.map(x => {
+                    const pricey = guns && x.cost! > S.cost;
+                    const isOn = !S.out[S.mode].has(x.id);
+                    return (
+                      <button key={x.id} type="button" aria-pressed={isOn} data-pricey={pricey || undefined} title={pricey ? 'Over your price limit' : undefined} onClick={() => flip([x.id], !isOn)}>
+                        <img src={x.icon} alt="" loading="lazy" decoding="async" /><span>{x.name}</span>{guns && <small>{x.cost ? fmt(x.cost) : 'Free'}</small>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {!!S.hist?.length && (
+        <section className="ct-sec ct-sec--last xm-starts" aria-labelledby="xrHist">
+          <div className="xm-bar">
+            <h2 className="ct-title" id="xrHist">Recent spins</h2>
+            <button type="button" className="xl-link xr-all" onClick={() => { const old = load<Hist[]>('vl-rl-hist', []); save('vl-rl-hist', []); drawHist(); notify({ text: 'Recent spins cleared.', undo: () => { save('vl-rl-hist', old); drawHist(); } }); }}>Clear</button>
           </div>
-        </div>
-      </section>
-      {/* POOL: what's on the wheel. A tap takes one off; a group's head switches the group; weapons also get a price cap. */}
-      <section className="ct-sec" aria-labelledby="rlPoolTitle">
-        <header className="ct-head">
-          <h2 className="ct-title" id="rlPoolTitle">Your pool</h2>
-          <JettSays>Tap an agent or gun to take it off the wheel, or a group's name to switch the whole group. Leave me on, though.</JettSays>
-        </header>
-        <div className="rl-pbar">
-          <p className="rl-pcount" id="rlPCount">
-            {S.drawn ? <><b>{pool().length}</b> of {S.DATA[S.mode].length} {S.mode === 'a' ? 'agents' : 'guns'} on the wheel</> : ' '}
-          </p>
-          <div className="gs-dist rl-cost" id="rlCostRow" hidden={!S.costRow}>
-            <label htmlFor="rlCost">Up to</label>
-            {' '}
-            <input type="range" id="rlCost" min="0" max={S.costMax} step="50" value={S.costShown ? S.cost : 5000}
-              style={S.costShown ? vars({ '--fill': (S.cost / (maxCost() || 1)) * 100 + '%' }) : undefined}
-              onChange={e => { if (S.spinning) return; setCost(+e.currentTarget.value); drawPool(); }} />
-            {' '}
-            <output id="rlCostOut" htmlFor="rlCost">{S.costOut}</output>
-          </div>
-          {' '}
-          <button type="button" className="rl-key" id="rlAll" onClick={() => { if (S.spinning) return; S.out[S.mode].clear(); if (S.mode === 'w') setCost(maxCost()); changed(); }}>Put all back</button>
-        </div>
-        <div className={'rl-pool' + (S.drawn && S.mode === 'w' ? ' rl-pool--gun' : '')} id="rlPool" onClick={poolClick}>
-          {S.drawn && <Pool m={S.mode} data={S.DATA[S.mode]} out={S.out[S.mode]} cost={S.cost} groups={groups(S.mode)} />}
-        </div>
-      </section>
-      <section className="ct-sec" aria-labelledby="rlHistTitle">
-        <header className="ct-head">
-          <h2 className="ct-title" id="rlHistTitle">Recent spins</h2>
-          <JettSays>Your last 10 spins stay on this device. Open one to share it, or to prove you really did roll Sage.</JettSays>
-        </header>
-        <ol className="rl-hist" id="rlHist" onClick={histClick}>{S.hist && <History hist={S.hist} byId={byId} />}</ol>
-        {' '}
-        <button type="button" className="rl-key rl-hist-clear" id="rlHistClear" hidden={!S.hist?.length} onClick={() => { save('vl-rl-hist', []); drawHist(); }}>Clear spins</button>
-      </section>
-      <section className="ct-sec ct-sec--last" aria-labelledby="rlHowTitle">
-        <header className="ct-head">
-          <h2 className="ct-title" id="rlHowTitle">How it works</h2>
-          <JettSays>Every slice is the same size and the pick is made before the wheel moves, so nobody can rig it. Not even me.</JettSays>
-        </header>
-        <ol className="ct-steps">
-          <li>
-            Every agent or gun in your pool gets{' '}
-            <b>one slice of the same size</b>
-            . The winner is drawn with your browser's secure random numbers before the wheel starts turning; the spin just shows you where it landed.
-          </li>
-          <li>
-            <b>Team of 5</b>
-            {' '}spins five times and takes each pick off the wheel, so nobody gets the same agent. With{' '}
-            <b>Every role</b>
-            {' '}on, the last spins only offer the roles the team is still missing.
-          </li>
-          <li>
-            <b>Challenge</b>
-            {' '}adds one rule to play by, written by us. On the Weapons wheel you never get a challenge that changes your gun.
-          </li>
-          <li>
-            <b>Copy link</b>
-            {' '}saves the whole roll in the address, so a friend opens exactly what you got. Your pool, sound and last 10 spins stay on this device.
-          </li>
-        </ol>
-      </section>
+          <ol className="xr-hist">
+            {S.hist.map((h, i) => {
+              const items = h.r.map(id => byId(h.m, id)!);
+              const rule = CHALLENGES.find(x => x.id === h.c);
+              return (
+                <li key={h.t + '-' + i}>
+                  <button type="button" onClick={() => reopen(h)}>
+                    <span className="xr-pics" data-gun={h.m === 'w' || undefined}>{items.map((x, j) => <img key={j} src={x.icon} alt="" loading="lazy" decoding="async" />)}</span>
+                    <span className="xr-who"><b>{items.map(x => x.name).join(', ')}</b><small>{h.r.length > 1 ? 'Team of 5' : h.m === 'a' ? 'Agent' : 'Weapon'}{rule && `, ${rule.name}`}</small></span>
+                    <time dateTime={new Date(h.t).toISOString()}>{h.ago}</time>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      )}
     </>
   );
 }
+const plural = (g: string) => (ROLES.includes(g) ? `${g}s` : g);
 
 /* ---- the slices: agents in their own colour, guns one grey per shop ---- */
 function Slices({ items, mode, win, groupsW }: { items: Item[]; mode: Mode; win: number; groupsW: string[] }) {
@@ -793,135 +719,43 @@ function Slices({ items, mode, win, groupsW }: { items: Item[]; mode: Mode; win:
   );
 }
 
-/* ---- what you got ---- */
+/* ---- what you got: one card, or five rows that fill one spin at a time ---- */
 function Result({ view, byId }: { view: Out; byId: (m: Mode, id: string) => Item | undefined }) {
   if (!view) return null;
-  if (view.k === 'fail') return <div className="rl-idle"><b>The wheel could not load</b><span>Neither the agent list nor the gun list answered.</span></div>;
-  if (view.k === 'idle') {
+  if (view.k === 'fail') return <div className="xr-idle"><b>The wheel did not load</b><span>Refresh the page to try again.</span></div>;
+  if (view.k === 'idle') return <div className="xr-idle"><i aria-hidden="true">?</i><b>Press Spin</b><span>Your pick shows up here.</span></div>;
+  const gun = view.m === 'w';
+  const page = (x: Item) => u(gun ? `/valorant/weapons?w=${x.id}` : `/valorant/agents/${x.id}`);
+  if (view.k === 'team') {
     return (
-      <div className="rl-idle">
-        <b>{view.team ? 'Five slots, five spins' : 'Nobody locked in yet'}</b>
-        <span>{view.team ? 'Press Spin and the wheel fills your team one pick at a time.' : 'Press Spin in the middle of the wheel.'}</span>
-      </div>
+      <ol className="xr-team">
+        {Array.from({ length: TEAM }, (_, i) => {
+          const x = byId(view.m, view.picks[i]);
+          return <li key={i} data-gun={gun || undefined}>{x ? <a href={page(x)}><img src={x.icon} alt="" decoding="async" /><b>{x.name}</b><small>{gun ? (x.cost ? `${fmt(x.cost)} credits` : 'Free') : x.group}</small></a> : <span>Player {i + 1}</span>}</li>;
+        })}
+      </ol>
     );
   }
-  if (view.k === 'team') {
-    return <ol className="rl-team">{Array.from({ length: TEAM }, (_, i) => <Slot key={i} m={view.m} x={byId(view.m, view.picks[i])} i={i} />)}</ol>;
-  }
   const x = byId(view.m, view.id)!;
-  if (view.m === 'a') {
+  if (gun) {
     return (
-      <article className="rl-card" style={vars({ '--ac': x.ac!, '--ac2': x.ac2! })}>
-        <span className="rl-card-name" style={vars({ '--bg': `url('${u(`${AG}${x.id}-bg.webp`)}')` })} aria-hidden="true" />
-        {' '}
-        <img className="rl-card-art" src={u(`${AG}${x.id}.webp`)} alt="" decoding="async" />
-        {' '}
-        <div className="rl-card-copy">
-          <small>Locked in · {x.group}</small>
-          {' '}
-          <h3>{x.name}</h3>
-          {' '}
-          <ul className="rl-kit">
-            {x.ab!.map(([k, name]) => <li key={k}><img src={u(`${AG}${x.id}-${k.toLowerCase()}.webp`)} alt="" loading="lazy" decoding="async" /><i>{k}</i><span>{name}</span></li>)}
-          </ul>
-          {' '}
-          <a className="rl-key" href={u(`/valorant/agents/${x.id}`)}>Open {x.name}'s file</a>
-        </div>
+      <article className="xr-card xr-card--gun">
+        <img src={x.icon} alt="" decoding="async" />
+        <h3>{x.name}</h3>
+        <dl>
+          {[['Cost', x.cost ? fmt(x.cost) : 'Free'], ['Magazine', x.raw!.mag ?? '-'], ['Fire rate', x.raw!.fire ? `${x.raw!.fire}/s` : '-'], ['Wallbang', x.raw!.pen || '-']].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <a href={page(x)}>All its stats</a>
       </article>
     );
   }
   return (
-    <article className="rl-card rl-card--gun">
-      <img className="rl-card-gun" src={x.icon} alt="" decoding="async" />
-      {' '}
-      <div className="rl-card-copy">
-        <small>Locked in · {x.group}</small>
-        {' '}
-        <h3>{x.name}</h3>
-        {' '}
-        <dl className="rl-facts">
-          <div><dt>Cost</dt><dd>{x.cost ? fmt(x.cost) : 'Free'}</dd></div>
-          {' '}
-          <div><dt>Magazine</dt><dd>{x.raw!.mag ?? '-'}</dd></div>
-          {' '}
-          <div><dt>Fire rate</dt><dd>{x.raw!.fire ?? '-'}<small>/s</small></dd></div>
-          {' '}
-          <div><dt>Wall pen</dt><dd>{x.raw!.pen || '-'}</dd></div>
-        </dl>
-        {' '}
-        <a className="rl-key" href={u(`/valorant/weapons?w=${x.id}`)}>Open its stats</a>
-      </div>
+    <article className="xr-card" style={vars({ '--ac': x.ac!, '--ac2': x.ac2! })}>
+      <img className="xr-art" src={u(`${AG}${x.id}.webp`)} alt="" decoding="async" />
+      <small>{x.group}</small>
+      <h3>{x.name}</h3>
+      <ul>{x.ab!.map(([k, name]) => <li key={k}><img src={u(`${AG}${x.id}-${k.toLowerCase()}.webp`)} alt={name} title={name} decoding="async" /></li>)}</ul>
+      <a href={page(x)}>How to play {x.name}</a>
     </article>
   );
 }
-function Slot({ m, x, i }: { m: Mode; x: Item | undefined; i: number }) {
-  if (!x) return <li className="rl-slot is-empty"><span>{i + 1}</span></li>;
-  return (
-    <li className="rl-slot" style={vars({ '--ac': m === 'a' ? x.ac! : '#3a3c44' })}>
-      <a href={u(m === 'a' ? `/valorant/agents/${x.id}` : `/valorant/weapons?w=${x.id}`)}>
-        {m === 'a' ? <img src={u(`${AG}${x.id}-card.webp`)} alt="" decoding="async" /> : <img className="rl-slot-gun" src={x.icon} alt="" decoding="async" />}
-        <b>{x.name}</b>
-        <small>{m === 'a' ? x.group : x.cost ? `${fmt(x.cost)} credits` : 'Free'}</small>
-      </a>
-    </li>
-  );
-}
-
-/* ---- the pool: a group per role or shop ---- */
-const plural = (g: string) => (ROLES.includes(g) ? `${g}s` : g);
-function Pool({ m, data, out, cost, groups }: { m: Mode; data: Item[]; out: Set<string>; cost: number; groups: string[] }) {
-  return groups.map(g => {
-    const all = data.filter(x => x.group === g);
-    const on = all.filter(x => !out.has(x.id)).length;
-    return (
-      <div key={g} className="rl-group">
-        {' '}
-        <div className="rl-ghead">
-          {' '}
-          <button type="button" className="rl-gname" data-g={g} aria-pressed={String(on > 0) as 'true' | 'false'}><b>{plural(g)}</b><span>{on} of {all.length}</span></button>
-          {' '}
-          <button type="button" className="rl-only" data-only={g}>Only these</button>
-          {' '}
-        </div>
-        {' '}
-        <div className="rl-items">
-          {all.map(x => {
-            const pricey = m === 'w' && x.cost! > cost;
-            return (
-              <button key={x.id} type="button" className={'rl-item' + (pricey ? ' is-pricey' : '')} data-id={x.id} aria-pressed={String(!out.has(x.id)) as 'true' | 'false'}
-                title={pricey ? 'Over your price cap' : undefined} style={vars({ '--ac': m === 'a' ? x.ac! : '#3a3c44' })}>
-                <img src={x.icon} alt="" loading="lazy" decoding="async" /><span>{x.name}</span>{m === 'w' && <small>{x.cost ? fmt(x.cost) : 'Free'}</small>}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    );
-  });
-}
-
-/* ---- recent spins ---- */
-function History({ hist, byId }: { hist: Array<Hist & { ago: string }>; byId: (m: Mode, id: string) => Item | undefined }) {
-  if (!hist.length) return <li className="rl-hist-empty">No spins yet. Your first one shows up here.</li>;
-  return hist.map((h, n) => {
-    const items = h.r.map(id => byId(h.m, id)!);
-    const c = CHALLENGES.find(x => x.id === h.c);
-    const q = new URLSearchParams();
-    if (h.m === 'w') q.set('mode', 'w');
-    q.set('r', h.r.join(','));
-    if (h.c) q.set('c', h.c);
-    return (
-      <li key={h.t + '-' + n}>
-        <a href={`?${q}`}>
-          {' '}
-          <span className={'rl-hpics' + (h.m === 'w' ? ' rl-hpics--gun' : '')}>{items.map((x, i) => <img key={i} src={x.icon} alt="" loading="lazy" decoding="async" />)}</span>
-          {' '}
-          <span className="rl-htxt"><b>{items.map(x => x.name).join(', ')}</b><small>{h.r.length > 1 ? 'Team of 5' : h.m === 'a' ? 'Agent' : 'Weapon'}{c ? ` · ${c.name}` : ''}</small></span>
-          {' '}
-          <time dateTime={new Date(h.t).toISOString()}>{h.ago}</time>
-        </a>
-      </li>
-    );
-  });
-}
-

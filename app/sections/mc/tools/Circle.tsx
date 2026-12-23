@@ -214,7 +214,7 @@ export function Circle() {
   }
 
   return (
-    <ToolPage title="Pixel" sub="Circle.">
+    <ToolPage title="Pixel Circle">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Pixel circle generator">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

@@ -1,0 +1,43 @@
+{
+  "glow": "#2f9a86",
+  "art": [0.95, 0.48],
+  "line": "A dancer from Madagascar with simple commands and a long reach. A great first fighter.",
+  "facts": [["10", "frames", "Fastest punish"], ["15", "frames", "Fastest launch, standing or crouched"], ["+4", "on block", "Her turn, even if they block the slam"], ["81", "damage", "Best combo on this page"]],
+  "good": [
+    ["Easy to start", "Short commands and clear strings."],
+    ["Long pokes", "`d+3` and `df+3` hit from further away than you expect."],
+    ["Loves a stage", "She bounces off walls, and her best combo ender breaks the floor."]
+  ],
+  "bad": [
+    ["Poor backdash", "One of the worst in the game, so she has to block a lot."],
+    ["Hard to get in", "Her ways forward are risky or slow."],
+    ["Smaller combos", "Her damage is a bit below average, even in Heat."]
+  ],
+  "learn": [
+    ["2,2", "The punish", "For moves that are -11 or worse. Safe, and it knocks them down."],
+    ["3,2", "The Heat starter", "For moves that are -13. A mid, then a high, and safe."],
+    ["df+2", "The launcher", "For moves that are -15 or worse, and it is safe when blocked."],
+    ["ws2", "After you block a low", "Do it as you stand up. It launches at -15."],
+    ["df+4", "The trap", "A safe mid. On a counter hit it launches."],
+    ["db+4", "The low", "Quick and annoying, with little risk."]
+  ],
+  "punish": {
+    "stand": [[10, "1,1,2"], [11, "2,2"], [12, "4,4"], [12, "b+1,4"], [13, "3,2"], [13, "df+1,1"], [15, "df+2", 59], [15, "uf+4,4", 66]],
+    "crouch": [[11, "ws4"], [13, "ws1,4"], [15, "ws2", 71], [15, "uf+4,4", 66]]
+  },
+  "combos": [
+    {"name": "Sifaka An'ala", "from": ["df+2"], "list": [["Main", 59, "4,4,F BAO.4 T! F+4,4,4"]]},
+    {"name": "Varika Roa", "from": ["uf+4,4"], "list": [["Main", 66, "T! SSR df+4,F MOR.u+1+2 b+3,4,2,F MOR.1,2"]]},
+    {"name": "Daroka Henjana", "from": ["ws2"], "list": [["Main", 71, "u+3 df+4,F MOR.u+1+2 db+2,4 BAO.2 T! f,f,F+4,4,4"]]},
+    {"name": "Fanasin'ny Mpamsavy", "from": ["f+3+4,2"], "list": [["Easy", 76, "T! f,F+3 b+3,4,2,F MOR.1,4,F BAO.2"], ["Main", 77, "T! SSR f,F+3 df+4,F MOR.u+1+2 b+3,4,2,F MOR.1,2"]]},
+    {"name": "Counter hits", "from": ["b+1,4", "d+2", "db+3", "ws3"], "list": [["b+1,4", 66, "T! SSR df+4,F MOR.u+1+2 b+3,4,2,F MOR.1,2"], ["d+2", 80, "u+3 df+4,F MOR.u+1+2 db+2,4 BAO.2 T! f,f,F+4,4,4"], ["db+3", 81, "u+3 df+4,F MOR.u+1+2 db+2,4 BAO.2 T! f,f,F+4,4,4"], ["ws3", 80, "u+3 df+4,F MOR.u+1+2 db+2,4 BAO.2 T! f,f,F+4,4,4"]]},
+    {"name": "At the wall", "from": [], "list": [["Easy", 0, "1 df+1 qcf+1"], ["Main", 0, "df+1,1,1+2 T! qcf+1"]]}
+  ],
+  "versus": [
+    ["Duck the second hit", "`2,2` and `3,2` both end high. Crouch and launch her."],
+    ["Challenge the tree", "After `3+4` a quick hit stops most of what she does, even if the move before it landed."],
+    ["Chase her", "She can’t back away well, so your long moves reach."]
+  ],
+  "stances": [["BAO", "Baobab", "3+4"], ["MOR", "Moraingy", "f+3"], ["WAL", "against a wall", "b+3+4"]],
+  "taken": "2026-12-22"
+}

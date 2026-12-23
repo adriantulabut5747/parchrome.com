@@ -1,6 +1,10 @@
 // Valorant: one shared layout (~/shell/GameLayout) that stays on screen while you move between its pages.
 
 import { GameLayout } from '~/shell/GameLayout';
+import '~/sections/valorant/banner.css';
+import '~/sections/valorant/newtools.css';
+import '~/sections/valorant/crosshairs.css';
+import '~/sections/valorant/tools.css';
 import type { Route } from './+types/layout';
 import { isRebuiltValorant, VALORANT_STYLES } from './rebuilt';
 

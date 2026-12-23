@@ -167,7 +167,7 @@ export function Tellraw() {
   };
 
   return (
-    <ToolPage title="Tellraw" sub="Editor.">
+    <ToolPage title="Tellraw Editor">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Tellraw editor">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

@@ -1,0 +1,156 @@
+/* Clash Royale lobby: the hero ("Spread", Adrian's pick Dec 22 2026), the clocks, Top 10 and the slots. The other sections keep cr-lobby.css. Colours and keys from shell.css (--lb-*); PC 971+, phones 970 and under. */
+
+/* ---------- the hero: title left, the deck fanned on the right over idea 6's battle art ---------- */
+.crv {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0; /* the page column is a fixed-height flex box: an overflow: hidden item would shrink to its padding */
+  overflow: clip;
+  padding: 128px var(--codm-side) 76px; /* the top 48px sits under the fixed bars */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  container: crv / inline-size;
+}
+.crv-bg { position: absolute; inset: 0; z-index: -2; }
+.crv-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; filter: saturate(0.45) brightness(0.6); }
+/* dark behind the words, lighter behind the fan */
+.crv-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(270deg, rgba(17, 18, 20, 0.35), rgba(17, 18, 20, 0.6) 40%, rgba(17, 18, 20, 0.94) 62%), linear-gradient(180deg, transparent 70%, rgba(17, 18, 20, 0.7)); }
+.crv-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: center; gap: 40px; } /* the page column's edges, like the sections under it (Adrian, Dec 22) */
+.crv-eye {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  margin: 0 0 14px;
+  font: 600 11px/1 'Oxanium', sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a9adb6;
+}
+.crv-eye::before { content: ''; width: 6px; height: 6px; background: var(--lb-red); }
+.crv-eye span { white-space: nowrap; }
+.crv-eye span + span::before { content: '·'; margin-right: 18px; color: #6b6f78; } /* one red square, then dots: the Valorant label */
+html body .crv-title {
+  margin: 0;
+  font: 900 clamp(34px, 7cqi, 68px)/1.02 'Orbitron Title', 'Oxanium', sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.crv-title em { font-style: normal; color: var(--lb-red-text); }
+.crv-desc { margin: 18px 0 0; max-width: 480px; font: 400 16px/1.6 'Sora', sans-serif; color: #cdd0d6; }
+.crv-keys { display: flex; gap: 10px; margin-top: 28px; }
+.crv-keys .cr-key { height: 44px; padding: 0 18px; }
+
+/* the deck: a fanned hand, its name and win rate, then Copy deck, the arrows and View all */
+.crv-deck { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.crv-fan { --cw: 112px; position: relative; width: 100%; height: 226px; margin: 0; padding: 0; list-style: none; }
+.crv-fan li {
+  position: absolute;
+  left: 50%;
+  bottom: 22px; /* the outer cards dip below their slot: keep them off the label */
+  width: var(--cw);
+  margin-left: calc(var(--cw) / -2);
+  transform-origin: 50% 250%;
+  transform: rotate(calc(-24deg + var(--i) * 6.857deg)); /* 8 cards over 48 degrees */
+  animation: crv-fan 0.6s var(--lb-ease) both;
+  animation-delay: calc(var(--i) * 30ms);
+}
+.crv-fan .crd-card { display: block; border-radius: 9px; box-shadow: 0 14px 24px rgba(0, 0, 0, 0.55); transition: transform 0.2s var(--lb-ease); }
+.crv-fan .crd-card img { display: block; width: 100%; height: auto; --glow: transparent; }
+.crv-fan .crd-card::before { display: none; } /* no evo / hero halo: eight overlapping glows read as a colour band (Adrian: "touch of reds only") */
+.crv-fan .crd-card:hover, .crv-fan .crd-card:focus-visible { transform: translateY(-14px); }
+.crv-fan .crd-card:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.crv-fan:empty { width: 300px; max-width: 100%; border-radius: 14px; background: rgba(255, 255, 255, 0.04); } /* loading: holds the space */
+@keyframes crv-fan { from { opacity: 0; transform: rotate(0deg); } }
+.crv-deck small { margin-top: 14px; font: 700 11px/1.3 'Oxanium', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lb-red-text); }
+.crv-deck h2 { margin: 8px 0 0; font: 700 26px/1.15 'Oxanium', sans-serif; color: #fff; }
+.crv-deck p { margin: 6px 0 0; font: 400 13.5px/1.4 'Sora', sans-serif; color: #a9adb6; }
+.crv-deck p b { color: #fff; font-weight: 600; }
+.crv-act { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; }
+.crv-copy { height: 36px; padding: 0 16px; }
+/* the arrows: the sunken pair from the Minecraft rows */
+.crv-nav { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.crv-nav button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; background: none; color: #c9ccd2; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+.crv-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.crv-nav button:hover:not(:disabled) { background: var(--lb-raise); color: #fff; }
+.crv-nav button:disabled { color: rgba(255, 255, 255, 0.2); cursor: default; }
+.crv-nav button:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: -2px; }
+
+/* narrow column (at 971 the sidebar leaves ~500px): one column, the deck under the words */
+@container crv (max-width: 759px) {
+  .crv-in { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .crv-keys { max-width: 460px; }
+  .crv-keys .cr-key { flex: 1; }
+  .crv-fan { --cw: 82px; height: 172px; }
+}
+
+/* ---------- clocks ---------- */
+.crk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 28px var(--codm-side) 0; }
+.crk-c { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.crk-c img { width: 56px; height: 42px; object-fit: contain; flex: none; }
+.crk-c p { margin: 0; display: grid; gap: 6px; }
+.crk-c small { font: 700 10px/1 'Oxanium', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #a9adb6; }
+.crk-c b { font: 900 26px/1 'Orbitron Title', 'Oxanium', sans-serif; color: #fff; }
+.crk-t { font-variant-numeric: tabular-nums; }
+.crk-c span { font: 400 12px/1.4 'Sora', sans-serif; color: #8d9199; }
+
+/* ---------- Top 10 ---------- */
+.crt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.crt-row { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 8px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.crt-who { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.crt-rank { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-btn); font: 800 15px/1 'Oxanium', sans-serif; }
+.crt-row.is-podium .crt-rank { background: var(--lb-red); color: #fff; }
+.crt-name { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.crt-name b { font: 700 15px/1.15 'Oxanium', sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crt-name small { font: 400 12px/1.2 'Sora', sans-serif; color: #8d9199; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crt-elo { font: 900 18px/1 'Orbitron Title', 'Oxanium', sans-serif; color: #fff; }
+.crt-who:hover .crt-name b { color: var(--lb-red-text); }
+.crt-deck { display: flex; align-items: center; gap: 10px; padding-left: 46px; }
+.crt-hand { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; max-width: 300px; }
+.crt-hand img { width: 100%; height: auto; }
+.crt-copy { height: 34px; padding: 0 14px; }
+.crt-none { margin: 0; padding-left: 46px; font: 400 12px/1.4 'Sora', sans-serif; color: #8d9199; }
+
+/* ---------- the slots ---------- */
+.crs { display: grid; gap: 16px; }
+.crs-col { padding: 18px; border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.crs-col h3 { margin: 0 0 14px; font: 700 12px/1 'Oxanium', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #a9adb6; }
+.crs-col ol { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+
+/* the sections under the hero */
+.crt-sec, .crx { container-type: inline-size; }
+@container (max-width: 760px) {
+  .crt { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  .crt-deck, .crt-none { padding-left: 0; }
+}
+@container (max-width: 560px) {
+  /* six bars, not eight: eight names don't fit their columns without breaking mid-word */
+  .crx-bars { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .crx-bars > li:nth-child(n + 7) { display: none; }
+  .crx-name { overflow-wrap: normal; font: 700 10px/1.15 'Oxanium', sans-serif; }
+}
+.crs { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+html body .crp-live { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); } /* four pages: 2 x 2, not 3 + 1 */
+
+/* ---------- phones: the shell's padding and bars ---------- */
+@media (max-width: 970px) {
+  .crv { padding: 62px 16px 32px; } /* the top 30px sits under the phone's section bar */
+  .crv-eye { gap: 6px 14px; margin-bottom: 12px; font-size: 9.5px; letter-spacing: 0.16em; }
+  .crv-desc { margin-top: 12px; font-size: 13.5px; }
+  .crv-copy { height: 44px; }
+  .crv-nav button { width: 44px; height: 40px; } /* thumb-sized */
+  .crv-bg::after { background: linear-gradient(180deg, rgba(17, 18, 20, 0.84), rgba(17, 18, 20, 0.6) 50%, #111214); }
+
+  .crk { gap: 8px; margin: 20px var(--codm-side) 0; }
+  .crk-c { padding: 12px; }
+  .crk-c img { display: none; }
+  .crk-c b { font-size: 20px; }
+  .crk-c span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crv-fan li { animation: none; }
+  .crv-fan .crd-card { transition: none; }
+}
+
+/* Crown decks by the column's width too (cr-lobby.css splits by the window, which squeezed two decks into ~500px at 971) */
+html body .crl-decks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }

@@ -1,0 +1,96 @@
+/* /genshin-impact/nations (Dec 23 2026): pick a nation, then it on one page: who rules it, who comes from it, and boards of
+   what you farm there. Faces and tiers in the rows are shared.css's. (The drawn map, the release list and the comparison
+   table went: four ways to pick a nation.) */
+.nt-keys { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); margin: 36px 0 14px; }
+body.gi-page .nt-keys .gi-tab { min-height: 74px; padding: 9px 4px 10px; flex-direction: column; justify-content: center; gap: 8px; }
+.nt-keys img { width: 28px; height: 28px; object-fit: contain; }
+
+.nt-hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 190px; align-items: center; gap: 20px 36px; min-height: 380px; padding: 30px 40px 32px 32px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); overflow: clip; font-family: 'Sora', sans-serif; }
+.nt-hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #131418 34%, rgba(19, 20, 24, 0.45) 74%, rgba(19, 20, 24, 0.15)), var(--art) 100% 50% / auto 100% no-repeat; }
+.nt-hero h2 { display: flex; text-transform: uppercase; align-items: center; gap: 14px; font: 700 34px/1.15 'Orbitron Title', 'Sora', sans-serif !important; color: #fff; }
+.nt-hero h2 img { width: 40px; height: 40px; object-fit: contain; }
+.nt-hero h2 + p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #c9ccd2; text-wrap: pretty; }
+.nt-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; margin: 26px 0 0; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.nt-facts dt { font-size: 12.5px; font-weight: 600; color: #a8adb5; }
+.nt-facts dd { margin: 5px 0 0; font-size: 14.5px; font-weight: 600; line-height: 1.4; color: #fff; }
+.nt-facts dd small { font-size: 13px; font-weight: 400; color: #c9ccd2; }
+.nt-face { margin: 0; text-align: center; }
+.nt-face > a, .nt-face > span { position: relative; display: block; aspect-ratio: 5 / 8; border: 2px solid var(--lb-edge); border-radius: 10px; background: linear-gradient(160deg, #6a4c2a, #2b2014); box-shadow: var(--lb-shadow); overflow: clip; }
+.nt-face > span { display: grid; place-items: center; background: linear-gradient(160deg, #26394a, #14181f); }
+.nt-face a img { width: 100%; height: 100%; object-fit: cover; }
+.nt-face a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.nt-face span img { width: 72px; height: 72px; opacity: 0.7; }
+.nt-face figcaption { margin-top: 10px; font-size: 12.5px; line-height: 1.4; color: #dfe2e6; text-shadow: 0 1px 4px #000; }
+
+/* ---- PEOPLE: a face and a name, each opens the build. ---- */
+.nt-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; margin: 0; padding: 12px; list-style: none; }
+.nt-people a { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; padding: 9px 4px; border-radius: 8px; font: 600 12.5px/1.3 'Sora', sans-serif; text-align: center; text-decoration: none; color: #d3d6db; transition: background-color 0.15s; }
+.nt-people a:hover { background: #1f2026; color: #fff; }
+.nt-people a:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.nt-people .gi-tile { width: 60px; height: 60px; border-radius: 8px; }
+
+/* ---- THE BOARDS ---- */
+.nt-head, .nt-row { display: grid; grid-template-columns: var(--pics) minmax(0, 1fr) 190px 262px; align-items: center; gap: 0 18px; padding: 0 16px; font-family: 'Sora', sans-serif; }
+.nt-head { height: 42px; background: var(--lb-well); font-size: 12.5px; font-weight: 600; color: #a8adb5; }
+.nt-head > :first-child { grid-column: 1 / 3; }
+.nt-row { min-height: 72px; padding-block: 11px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.nt-name { min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.35; color: #fff; }
+.nt-name a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.28); text-underline-offset: 4px; }
+.nt-name a:hover { text-decoration-color: currentColor; }
+.nt-name a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 2px; }
+.nt-name small { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 400; color: #a8adb5; }
+.nt-mid { font-size: 13.5px; line-height: 1.4; color: #c9ccd2; }
+.nt-mid .gi-flag { margin-right: 8px; }
+.nt-specs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -1px !important; }
+.nt-specs li { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 0 14px; min-height: 64px; padding: 10px 16px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.nt-specs li:nth-child(even) { border-left: 1px solid rgba(255, 255, 255, 0.06); }
+.nt-specs .gi-tile { width: 40px; height: 40px; }
+.nt-dom { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); }
+.nt-sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 18px; }
+.nt-sets a { display: flex; align-items: center; gap: 12px; min-height: 46px; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: #e6e8ec; text-decoration: none; }
+.nt-sets a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.nt-sets a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 6px; }
+.nt-sets .gi-tile { width: 40px; height: 40px; }
+
+@container gisheet (max-width: 900px) {
+  .nt-head { display: flex; }
+  .nt-head > :nth-child(n + 2) { display: none; }
+  .nt-row { grid-template: 'pics name mid' auto 'who who who' auto / auto minmax(0, 1fr) auto; gap: 11px 14px; padding-block: 14px; }
+  .nt-row > .gi-tiers { grid-area: pics; }
+  .nt-row > .nt-name { grid-area: name; }
+  .nt-row > .nt-mid { grid-area: mid; }
+  .nt-row > .gi-who { grid-area: who; }
+  .nt-row.nt-dom { grid-template: 'name' auto 'sets' auto / minmax(0, 1fr); gap: 10px; }
+}
+@container gisheet (max-width: 620px) {
+  .nt-row { grid-template: 'pics name' auto 'mid mid' auto 'who who' auto / auto minmax(0, 1fr); padding-inline: 12px; }
+  .nt-head { padding-inline: 12px; }
+  .nt-specs { grid-template-columns: minmax(0, 1fr); }
+  .nt-specs li { padding-inline: 12px; }
+  .nt-specs li:nth-child(even) { border-left: 0; }
+  .nt-people { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 2px; padding: 8px; }
+}
+@media (min-width: 971px) and (max-width: 1240px) { .nt-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); } .nt-hero { grid-template-columns: minmax(0, 1fr) 150px; padding: 26px; gap: 24px; } .nt-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 970px) {
+  .nt-keys { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 22px; }
+  body.gi-page .nt-keys .gi-tab { min-height: 66px; font-size: 12.5px; }
+  .nt-hero { grid-template-columns: minmax(0, 1fr) 104px; align-items: start; gap: 18px 16px; min-height: 0; padding: 20px 16px; }
+  .nt-hero::before { background: linear-gradient(180deg, rgba(19, 20, 24, 0.35), #131418 250px), var(--art) 50% 0 / auto 250px no-repeat; }
+  .nt-hero h2 { gap: 9px; font-size: clamp(17px, 5vw, 23px) !important; }
+  .nt-hero h2 img { width: 28px; height: 28px; }
+  .nt-hero h2 + p { font-size: 14px; }
+  .nt-facts { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 4px; padding-top: 18px; }
+  .nt-hero > div { display: contents; }
+  .nt-say { grid-area: 1 / 1; align-self: center; }
+  .nt-face { grid-area: 1 / 2; }
+  .nt-face figcaption { font-size: 12px; }
+}
+/* A new nation: its archon steps in from the right as the words settle. */
+@media (prefers-reduced-motion: no-preference) {
+  .nt-hero::before { animation: nt-in 0.5s ease-out; }
+  .nt-hero .nt-face { animation: nt-step 0.5s var(--gi-ease); }
+  .nt-hero :is(.nt-say, .nt-facts) { animation: nt-rise 0.4s var(--gi-ease); }
+  @keyframes nt-in { from { opacity: 0; } }
+  @keyframes nt-step { from { opacity: 0; transform: translateX(28px); } }
+  @keyframes nt-rise { from { opacity: 0; transform: translateY(10px); } }
+}

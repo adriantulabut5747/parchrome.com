@@ -142,7 +142,7 @@ export function ColorCodes() {
   const use = (code: string, scroll?: boolean) => { insert(code); if (scroll) input.current!.scrollIntoView({ block: 'center' }); };
 
   return (
-    <ToolPage title="Colour" sub="Codes.">
+    <ToolPage title="Colour Codes">
       <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Colour codes">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">

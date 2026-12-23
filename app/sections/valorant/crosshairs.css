@@ -1,0 +1,192 @@
+/* /valorant/crosshairs, the maker, and /valorant/crosshair-gallery, at the end (Dec 22 2026). One bench: preview + code, backgrounds, controls; the crosshairs to start from sit below it.
+   Red is Copy's alone; sliders, switches and picked things are the neutral --lb-pick, whatever colour the crosshair is.
+   The layout follows the bench's own width (container xm), since the sidebars change how wide the page really is. */
+
+.xm { container: xm / inline-size; margin: 16px var(--codm-side) 0; font-family: 'Sora', sans-serif; }
+.xm-bench { display: flex; flex-direction: column; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.xm-bench > section { min-width: 0; }
+.xm-panel, .xm-walls { padding: 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.xm-bench { scroll-margin-top: 100px; /* clear of the top bar */ }
+.xm-starts, .xm-toast { font-family: 'Sora', sans-serif; }
+:is(.xm, .xm-starts, .xm-toast) :is(button, input) { font-family: inherit; }
+:is(.xm, .xm-starts, .xm-toast) button, .xm-sw { cursor: pointer; }
+:is(.xm, .xm-starts, .xm-toast) :is(button, a, input, .xm-sw):focus-visible, .xm-sw:focus-within:has(:focus-visible) { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+
+/* ---- the preview, and the code right under it ---- */
+.xm-view { position: sticky; z-index: 3; top: calc(var(--topbar-height, 52px) + 8px); border-radius: 8px 8px 0 0; background: var(--lb-box); }
+.xm-stage { position: relative; height: clamp(220px, 40vh, 420px); overflow: hidden; border-radius: 8px 8px 0 0; background: #0b0c0e; }
+.xm-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: none; touch-action: pan-y; }
+.xm-where, .xm-hint { position: absolute; top: 12px; margin: 0; padding: 7px 11px; border-radius: 6px; background: rgba(10, 11, 13, 0.84); color: #e6e7ea; font-size: 12.5px; font-weight: 600; line-height: 1.35; pointer-events: none; }
+.xm-where { left: 12px; }
+.xm-hint { right: 12px; max-width: 60%; color: #c9ccd2; font-weight: 500; }
+/* messages float over the page, so they show wherever the button was */
+.xm-toast { position: fixed; z-index: 60; bottom: 28px; left: 50%; display: flex; align-items: center; gap: 6px; box-sizing: border-box; width: max-content; max-width: min(520px, 100vw - 24px); margin: 0; padding: 13px 18px; transform: translateX(-50%); border: 2px solid var(--lb-edge); border-radius: 8px; background: #2a2c35; box-shadow: var(--lb-shadow), 0 18px 40px rgba(0, 0, 0, 0.6); color: #f2f3f5; font-size: 14px; font-weight: 500; line-height: 1.4; }
+.xm-toast:empty { display: none; }
+.cv-say p { text-wrap: pretty; }
+.xm-toast.is-bad { background: #4a1719; }
+.xm-toast button { margin: -10px -10px -10px 0; padding: 12px 10px; border: 0; background: none; color: #fff; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.xm-test, .xm-zoom { position: absolute; bottom: 12px; }
+.xm-test { left: 12px; }
+.xm-zoom { right: 12px; }
+.xm-code { display: flex; gap: 10px; margin: 0; padding: 16px 20px; }
+.xm-codebox { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; height: 52px; box-sizing: border-box; padding: 0 14px; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); cursor: text; }
+.xm-codebox:focus-within { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.xm-codebox span { overflow: hidden; font-size: 11.5px; font-weight: 600; line-height: 1.4; color: #a3a5ab; text-overflow: ellipsis; white-space: nowrap; }
+.xm-codebox small { margin-left: 4px; font-size: inherit; font-weight: 500; color: #8b9099; }
+.xm .xm-codebox input { width: 100%; padding: 0; border: 0; outline: 0; background: none; color: #f2f3f5; font: 600 14px/1.4 ui-monospace, 'Cascadia Mono', Consolas, monospace; text-overflow: ellipsis; }
+.xm-copy { flex: none; min-width: 148px; height: 52px; padding: 0 20px; border: 2px solid var(--lb-red-edge); border-radius: 6px; background: var(--lb-red); box-shadow: var(--lb-btn-red); color: #fff; font-size: 15px; font-weight: 700; transition: background-color 0.15s ease; }
+.xm-copy:hover { background: var(--lb-red-hover); }
+.xm-copy:active, .xm-keys button:active { transform: translateY(1px); }
+.xm-copy.is-done { border-color: #0d2416; background: #2f6b46; }
+
+/* ---- shared: segmented keys, a section's top bar ---- */
+.xm-seg { display: flex; gap: 2px; padding: 3px; border-radius: 8px; background: rgba(10, 11, 13, 0.84); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.xm-seg button { min-width: 40px; height: 34px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: #a9acb4; font-size: 13px; font-weight: 600; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease; }
+.xm-seg button:hover { color: #fff; }
+.xm-seg button[aria-pressed='true'] { background: #363944; color: #fff; }
+.xm-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.xm-bar .ct-title { white-space: nowrap; }
+.xm-bar h2 { margin: 0; font: 600 14px/1.3 'Sora', sans-serif; color: #e6e7ea; }
+.xm-i { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.xm-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.xm-keys button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 8px; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-btn); color: #e6e7ea; font-size: 13px; font-weight: 600; transition: background-color 0.15s ease; }
+.xm-keys button:hover { background: var(--lb-raise-hover); color: #fff; }
+.xm-keys button.is-done { background: #2f6b46; }
+.xm-none { margin: 0; max-width: 46ch; font-size: 13.5px; line-height: 1.55; color: #a3a5ab; }
+.xm-none b { color: #e6e7ea; }
+
+/* ---- crosshairs to start from, under the bench: eight cards in even rows ---- */
+.xm-starts .xm-bar { margin-bottom: 18px; }
+.xm-starts .xm-seg { background: var(--lb-well); }
+.xm-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; }
+.xm-cards > .xm-none { grid-column: 1 / -1; }
+.xm-card { position: relative; min-width: 0; }
+.xm-pic { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 1; padding: 0; overflow: hidden; border: 0; border-radius: 8px; background: #0b0c0e; color: #c9ccd2; }
+.xm-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xm-card > .xm-pic { transition: filter 0.15s ease; }
+.xm-card:hover > .xm-pic { filter: brightness(1.08); }
+.xm-pic[aria-pressed='true'], .xm-bg[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--lb-box), 0 0 0 4px var(--lb-pick); }
+.xm-card > b, .xm-starts .xm-card > input { display: block; box-sizing: border-box; width: 100%; margin-top: 10px; padding: 2px 0; overflow: hidden; color: #e6e7ea; font-size: 14px; font-weight: 600; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+.xm-starts .xm-card > input { border: 0; border-radius: 3px; background: none; }
+.xm-card > input:hover { background: rgba(255, 255, 255, 0.06); }
+.xm-more { color: #c9ccd2; text-decoration: none; }
+.xm-more .xm-pic { background: var(--lb-raise); box-shadow: var(--lb-btn); }
+.xm-more .xm-i { width: 24px; height: 24px; }
+.xm-del { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 0 8px 0 8px; background: rgba(10, 11, 13, 0.8); color: #c9ccd2; }
+.xm-del:hover { color: #fff; }
+.xm-del .xm-i { width: 14px; }
+
+/* ---- the controls ---- */
+.xm-colorhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 14px; font-weight: 600; color: #e6e7ea; }
+.xm-colorhead label { display: flex; align-items: center; gap: 2px; padding: 0 10px; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); color: #8b9099; font-size: 13px; }
+.xm .xm-colorhead input { width: 7ch; height: 34px; padding: 0; border: 0; outline-offset: 6px; background: none; color: #f2f3f5; font: 600 13px ui-monospace, 'Cascadia Mono', Consolas, monospace; text-transform: uppercase; }
+.xm-sws { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; max-width: 460px; }
+.xm-sw { position: relative; height: 36px; padding: 0; border: 0; border-radius: 6px; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3); transition: transform 0.15s var(--lb-ease); }
+.xm-sw:hover { transform: translateY(-2px); }
+.xm-sw[aria-pressed='true'], .xm-sw[data-on] { box-shadow: 0 0 0 2px var(--lb-box), 0 0 0 4px #fff; }
+.xm-sw--own { background: conic-gradient(#ff4655, #ffd84d, #6cff7a, #4dd8ff, #8f6bff, #ff4dd2, #ff4655); }
+.xm-sw--own::after { content: ''; position: absolute; inset: 7px; border-radius: 3px; background: var(--c); box-shadow: 0 0 0 2px var(--lb-box); }
+.xm-sw--own input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.xm-parts { margin: 24px 0 10px; background: var(--lb-well); }
+.xm-parts button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; height: 40px; padding: 0 4px; }
+.xm-parts [data-off]:not([aria-pressed='true']) { color: #8b9099; }
+/* holds the tallest part (lines, with the height set apart), so picking another part or switching one off moves nothing */
+.xm-rows { min-height: 397px; }
+.xm-rows h3 { margin: 0; padding: 14px 0 4px; font: 500 13px/1.4 'Sora', sans-serif; color: #a3a5ab; }
+.xm-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) 58px; align-items: center; gap: 14px; min-height: 56px; font-size: 14px; font-weight: 600; color: #e6e7ea; }
+.xm-row--sw { grid-template-columns: minmax(0, 1fr) auto; cursor: pointer; }
+.xm-row small { display: block; font-size: 11.5px; font-weight: 500; line-height: 1.3; color: #8b9099; }
+.xm-rows > .xm-row--sw:first-child { margin-bottom: 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.xm-rows > .xm-none { padding-top: 12px; }
+.xm input[type='range'] { width: 100%; height: 32px; margin: 0; background: none; cursor: pointer; appearance: none; }
+.xm input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--lb-pick) var(--fill), #363944 var(--fill)); }
+.xm input[type='range']::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--lb-pick) var(--fill), #363944 var(--fill)); }
+.xm input[type='range']::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -7px; border: 0; border-radius: 50%; background: #f2f3f5; box-shadow: 0 0 0 4px var(--lb-box), 0 2px 5px 3px rgba(0, 0, 0, 0.3); appearance: none; }
+.xm input[type='range']::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #f2f3f5; box-shadow: 0 0 0 4px var(--lb-box); }
+.xm .xm-num { box-sizing: border-box; width: 58px; height: 36px; padding: 0 4px; border: 0; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); color: #f2f3f5; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; appearance: textfield; }
+.xm-num::-webkit-inner-spin-button, .xm-num::-webkit-outer-spin-button { margin: 0; appearance: none; }
+.xm input[role='switch'] { position: relative; flex: none; width: 44px; height: 26px; margin: 0; border: 0; border-radius: 26px; background: #363944; cursor: pointer; appearance: none; transition: background-color 0.18s ease; }
+.xm input[role='switch']::before { content: ''; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #c9ccd2; transition: transform 0.18s var(--lb-ease), background-color 0.18s ease; }
+.xm input[role='switch']:checked { background: var(--lb-pick); }
+.xm input[role='switch']:checked::before { transform: translateX(18px); background: #14151a; }
+
+/* ---- backgrounds: a small strip under the code ---- */
+.xm-walls { padding: 14px 20px 16px; }
+.xm-bgs { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 8px; /* two even rows */ }
+.xm-bg { position: relative; aspect-ratio: 16 / 9; padding: 0; overflow: hidden; border: 0; border-radius: 5px; background: var(--flat, #0b0c0e); transition: filter 0.15s ease; }
+.xm-bg[style] { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.xm-bg:hover { filter: brightness(1.2); }
+.xm-bg img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- wide enough: controls beside the preview, everything on one screen ---- */
+@container xm (min-width: 820px) {
+  .xm-bench { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 33cqw, 440px); grid-template-rows: 1fr auto; }
+  /* the stage takes what height the controls leave it, so both columns end level; on a short screen it stops where Copy still shows */
+  .xm-view { position: static; display: flex; flex-direction: column; border-radius: 8px 0 0 0; }
+  .xm-stage { flex: 1; height: auto; min-height: 260px; max-height: calc(100vh - 308px - var(--head-top)); border-radius: 8px 0 0 0; }
+  .xm-panel { grid-area: 1 / 2 / span 2; border-top: 0; border-left: 1px solid rgba(255, 255, 255, 0.07); }
+  .xm-bg { width: 100%; height: 32px; aspect-ratio: auto; }
+}
+@container xm (min-width: 1100px) {
+  .xm-walls { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; }
+  .xm-walls .xm-bar { flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; }
+}
+/* ---- the gallery: the walls strip alone in the bench, and cards with their own keys ---- */
+.xm-bench--strip { display: block; }
+.xm-bench--strip .xm-walls { border-top: 0; }
+.xm-cards--gal { grid-template-columns: repeat(auto-fill, minmax(min(255px, 45%), 1fr)); gap: 28px 16px; }
+.xm-act { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 10px; }
+.xm-act b { flex: 1; min-width: 0; overflow: hidden; color: #f2f3f5; font-size: 14.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.xm-act :is(a, button) { display: grid; place-items: center; box-sizing: border-box; height: 40px; padding: 0 14px; border: 0; border-radius: 6px; font-size: 13.5px; font-weight: 600; transition: background-color 0.15s ease, color 0.15s ease; }
+.xm-act a { color: #a9acb4; text-decoration: none; }
+.xm-act a:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.xm-act button { min-width: 78px; background: var(--lb-raise); box-shadow: var(--lb-btn); color: #f2f3f5; }
+.xm-act button:hover { background: var(--lb-raise-hover); }
+.xm-act button:active { transform: translateY(1px); }
+.xm-act button.is-done { background: #2f6b46; color: #fff; }
+.xm-hot { position: absolute; top: 10px; left: 10px; padding: 4px 9px; border-radius: 5px; background: var(--lb-pick); color: var(--lb-pick-ink); font-size: 12px; font-style: normal; font-weight: 700; line-height: 1.3; }
+.xm-foot { margin-top: 16px; max-width: none; }
+/* between the sidebars at 971 px there is no room for the title and its tabs on one line */
+@media (min-width: 971px) and (max-width: 1100px) { .xm-starts .xm-bar { flex-direction: column; align-items: flex-start; } }
+@media (hover: none) { .xm-hint { display: none; } }
+
+/* ---- phone: edge to edge; the preview and Copy stay in view while the controls scroll under them ---- */
+@media (max-width: 970px) {
+  .xm { margin: 12px 0 0; }
+  .xm-bench { border-width: 2px 0; border-radius: 0; }
+  .xm-bench { scroll-margin-top: 84px; }
+  .xm-view, .xm-stage { border-radius: 0; }
+  .xm-view { top: 84px; /* the top bar (52) + the crumb bar (32) */ box-shadow: 0 12px 16px -12px #000; }
+  .xm-stage { height: clamp(204px, 27vh, 300px); }
+  .xm-code { padding: 10px 12px; gap: 8px; }
+  .xm-codebox { height: 48px; padding: 0 12px; }
+  .xm-copy { min-width: 124px; height: 48px; padding: 0 14px; }
+  .xm-panel { padding: 20px 12px; }
+  .xm-walls { padding: 12px; }
+  .xm-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .xm-cards--gal { gap: 22px 12px; }
+  .xm-act { flex-wrap: wrap; gap: 8px 4px; }
+  .xm-act b { flex: 1 0 100%; font-size: 14px; }
+  .xm-act button { flex: 1; order: -1; }
+  .xm-act b { order: -2; }
+  .xm-act :is(a, button) { height: 44px; }
+  .xm-starts .xm-bar { flex-direction: column; align-items: stretch; }
+  .xm-starts .xm-seg button { flex: 1; min-width: auto; padding: 0 8px; }
+  .xm-toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .xm-seg button, .xm input[type='range'], .xm .xm-colorhead label { height: 44px; }
+  .xm-parts button { height: 44px; }
+  .xm-zoom button { min-width: 44px; padding: 0 6px; }
+  .xm .xm-num, .xm-sw { height: 44px; }
+  .xm-bgs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84px; margin: -5px -12px -5px -5px; padding: 5px; overflow-x: auto; scrollbar-width: none; }
+  /* iOS zooms the page into any box under 16px */
+  .xm .xm-codebox input, .xm .xm-num, .xm .xm-colorhead input, .xm-starts .xm-card > input { font-size: 16px; }
+}
+@media (max-width: 480px) {
+  .xm-codebox small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .xm-row { grid-template-columns: 92px minmax(0, 1fr) 54px; gap: 10px; }
+  .xm-row--sw { grid-template-columns: minmax(0, 1fr) auto; }
+  .xm .xm-num { width: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xm *, .xm *::before, .xm-starts * { transition: none !important; }
+}

@@ -1,12 +1,12 @@
-// The banner every Minecraft page under /minecraft/java and /minecraft/tools opens with:
-// the picture, the eyebrow, the two-part title, Mojang's current Release and Snapshot
-// (piston-meta), and under it the row of section tabs from game-nav.json (Java pages: the
-// Resources group; tool pages: the Tools group without "All tools", plus the "All tools" key).
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+// The header of every Minecraft page but the lobby: the site's banner and under it the row of section tabs from
+// game-nav.json (Java pages: the Resources group; tool pages: the Tools group without "All tools").
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import gameNav from '~/data/game-nav.json';
 import { normalizePage, stripBase } from '~/shell/paths';
-import { daysSince, manifest, u } from './core';
+import { PageBanner, useNavRow } from '~/shell/PageBanner';
+import { u } from './core';
+import { useVersions } from './hub/versions';
 
 interface NavPage { name: string; tab?: string; link?: string; icon?: string; soon?: boolean }
 const groups = (gameNav as unknown as { minecraft: { groups: { name: string; pages: NavPage[] }[] } }).minecraft.groups;
@@ -14,55 +14,9 @@ const pagesOf = (name: string) => (groups.find(g => g.name === name)?.pages || [
 const RESOURCES = pagesOf('Resources');
 const TOOLS = pagesOf('Tools').slice(1);
 
+export const TOOL_ART = '/minecrafticons/mc-tools-banner.webp';
+
 const onTools = (page: string) => page === '/minecraft/tools' || page.startsWith('/minecraft/tools/');
-
-/** "updated 3 days ago" on wide screens, "3d" on phones: both are there and the stylesheet shows one. */
-function Age({ iso }: { iso?: string }) {
-  if (!iso) return null;
-  const days = daysSince(iso);
-  if (isNaN(days)) return null;
-  const long = days <= 0 ? 'today' : days === 1 ? '1 day ago' : days + ' days ago';
-  const short = days <= 0 ? 'today' : days + 'd';
-  return <><span className="hlu-long">updated {long}</span><span className="hlu-short">{short}</span></>;
-}
-
-interface Ver { rel: string; relAt?: string; snap: string; snapAt?: string }
-
-/** Mojang's latest Release and Snapshot, with how long ago each came out ("N/A" when the list won't load). */
-export function useVersions(): Ver | null | false {
-  const [v, setV] = useState<Ver | null | false>(null);
-  useEffect(() => {
-    let on = true;
-    manifest().then(d => {
-      if (!on) return;
-      const at = (id: string) => d.versions.find(x => x.id === id)?.releaseTime;
-      setV({ rel: d.latest.release, relAt: at(d.latest.release), snap: d.latest.snapshot, snapAt: at(d.latest.snapshot) });
-    }, () => on && setV(false));
-    return () => { on = false; };
-  }, []);
-  return v;
-}
-
-export function Versions() {
-  const v = useVersions();
-  const show = (s?: string) => (v === null ? '—' : v === false ? 'N/A' : s);
-  return (
-    <dl className="mch-hero-stats mch-hero-ver" id="hero-version-strip" aria-label="Current Java versions">
-      <div>
-        <dt>Release</dt>
-        <dd id="hvs-release-version">{show(v ? v.rel : '')}</dd>
-        <dd className="mch-hero-age" id="hvs-release-updated">{v ? <Age iso={v.relAt} /> : null}</dd>
-      </div>
-      <div>
-        <dt>Snapshot</dt>
-        <dd id="hvs-snapshot-version">{show(v ? v.snap : '')}</dd>
-        <dd className="mch-hero-age" id="hvs-snapshot-updated">{v ? <Age iso={v.snapAt} /> : null}</dd>
-      </div>
-    </dl>
-  );
-}
-
-const BACK = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9" /></svg>;
 
 /** The banner's tabs: one row that scrolls, the current page brought to the middle, arrows while more sit off a side. */
 export function HeroTabs({ label }: { label: string }) {
@@ -105,42 +59,32 @@ export function HeroTabs({ label }: { label: string }) {
   );
 }
 
-/** The banner and its tabs (`tabs` is their label; none on the tools hub). `bg` is the background picture; `back` adds the "All tools" key (tool pages and the tools hub). */
-export function Hero({ title, sub, bg, sora, tabs, back, className = 'mch-hero mch-hero--page mch-hero--tool', aside }: {
-  title: ReactNode; sub: ReactNode; bg: [string, number, number]; sora?: boolean; tabs?: string; back?: boolean; className?: string; aside?: ReactNode;
+/** The site's banner (~/shell/PageBanner) with Mojang's current versions over the title, and its tabs (`tabs` is their label; none on the
+ *  tools hub). The line under the title is the menu's unless given; `back` adds the way back to the tools. */
+export function Hero({ title, icon, art = '/minecrafticons/mc-java-banner.jpg', tabs, back, children }: {
+  title: string; icon?: string; art?: string; tabs?: string; back?: boolean; children?: ReactNode;
 }) {
+  const v = useVersions();
+  const row = useNavRow();
+  const ver = (k: 'release' | 'snapshot') => (v === null ? '—' : v ? v[k].id : 'N/A');
   return (
     <>
-      <header className={className}>
-        <img className="mch-hero-bg" src={u(bg[0])} alt="" width={bg[1]} height={bg[2]} fetchPriority="high" />{' '}
-        <div className="mch-frame mch-hero-inner">
-          <div className="mch-hero-main">
-            {back && <a className="mch-back" href={u('/minecraft/tools/')}><span className="mch-back-text">All tools</span>{BACK}</a>}
-            <p className="mch-hero-eyebrow">Curated Minecraft resources</p>
-            <h1 className={'mch-hero-title' + (sora ? ' mch-hero-title--sora' : '')}>
-              {title}
-              <span>{sub}</span>
-            </h1>
-            <div className="mch-hero-foot">
-              <Versions />
-            </div>
-          </div>
-          {aside}
-        </div>
-      </header>
+      {/* the class is for the tabs' own styles (mc-hero.css: ".mch-hero--tool + .mch-hero-tabs") */}
+      <PageBanner className="mch-hero--tool" title={title} icon={icon} art={art} back={back ? '/minecraft/tools/' : undefined}
+        kicker={[<>Release <b>{ver('release')}</b></>, <>Snapshot <b>{ver('snapshot')}</b></>]}>
+        {children ?? (row?.sub && row.sub + '.')}
+      </PageBanner>
       {tabs && <HeroTabs label={tabs} />}
     </>
   );
 }
 
-const TOOL_BG: [string, number, number] = ['/minecrafticons/mc-tools-banner.webp', 1200, 675];
-
-/** A tool page: the shared banner over the tool's own band. */
-export function ToolPage({ title, sub, children }: { title: string; sub: string; children: ReactNode }) {
+/** A tool page: the banner over the tool's own band. */
+export function ToolPage({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="coc-content">
       <div className="mch">
-        <Hero title={title} sub={sub} bg={TOOL_BG} tabs="Tools" back />
+        <Hero title={title} art={TOOL_ART} tabs="Tools" back />
         {children}
       </div>
     </div>

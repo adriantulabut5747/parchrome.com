@@ -1,16 +1,15 @@
-// /genshin-impact/all-events (ported from genshin-events.js + genshin-endgame.js). Top: everything running this
-// version on one chart: wishes (this version's phases from /genshin-history.json + the live weapon wish), events
-// and endgame (the feed), in three lanes on a shared date axis with a red "today" line. Hover / tap a bar for its
-// details. Phones get a list, ending soonest first. Under it: this period's Spiral Abyss floors 9 to 12, the
-// Imaginarium Theater season and Stygian Onslaught. #abyss or ?go=abyss in the address jumps there once filled.
-import { Fragment, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
-import { MONTHS, SERVERS, elIcon, feed as getFeed, fresh, now, pad, srvEnd, charHref, useServer, getServer, type Feed } from './core';
-import { AbyssFloor, Cd, More, Primo, Tile, useSrv, type Floor } from './parts';
+// /genshin-impact/all-events (redone Dec 22 2026, Adrian: informative like the Lobby's Farm board). One board: every
+// wish, event and endgame mode running now, soonest to end first, each with its span on a shared date line; a row
+// opens its details. Under it, this month's Imaginarium Theater. The Abyss floors have their own page.
+// #abyss, #stygian, #theater (or ?go=...: old /endgame links) jump to the row or section once it's filled.
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { MONTHS, SERVERS, charHref, elIcon, feed as getFeed, fresh, getServer, now, pad, srvEnd, u, useServer, type Feed } from './core';
+import { Head, Cd, More, Primo, Tile, useSrv } from './parts';
 import { GiMain } from './skeleton';
+import './allevents.css';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const DAY = 86400;
-const ROW = 48; // px per bar row, matches .ev-bar's height + gap in genshin-events.css
 // seelie.me's traces of the in-game menu icons: planner = Events, tracker = Wishes, weapons = Endgame.
 const ICON: Record<string, string> = {
   planner:
@@ -26,12 +25,10 @@ const LANES = [
   { id: 'event', name: 'Events', icon: 'planner' },
   { id: 'end', name: 'Endgame', icon: 'weapons' },
 ];
-const LANE_NAME: Record<string, string> = Object.fromEntries(LANES.map(l => [l.id, l.name]));
 const LANE_ICON: Record<string, string> = Object.fromEntries(LANES.map(l => [l.id, l.icon]));
-const ENDGAME_ART: Record<string, string> = { ActTypeTower: '/images/genshin/endgame/abyss.webp', ActTypeRoleCombat: '/images/genshin/endgame/theater.webp' };
 
 interface Face { icon: string; rarity: number; name: string }
-interface Item { lane: string; name: string; s: number; e: number; art?: string; faces?: Face[]; desc?: string; primos?: number; weapon?: boolean }
+interface Item { id: string; lane: string; kind: string; name: string; s: number; e: number; art?: string; faces?: Face[]; desc?: string; four?: string[]; primos?: number; href?: string; go?: string }
 interface Phase { start: number; end: number; kind: string; version: string; five: string[]; four: string[] }
 
 // Feed and history times are the Asia server's clock (UTC+8). Most things start and end at the same *server*
@@ -40,321 +37,198 @@ interface Phase { start: number; end: number; kind: string; version: string; fiv
 const isUpdate = (t: number) => [6, 7].includes(new Date((t + 8 * 3600) * 1000).getUTCHours());
 const local = (t: number) => (isUpdate(t) ? +t : srvEnd(t));
 const clock = (t: number) => new Date((t + SERVERS[getServer()] * 3600) * 1000);
-const when = (t: number) => {
-  const d = clock(t);
-  return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
-};
 const dayOf = (t: number) => {
   const d = clock(t);
   return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate();
 };
-// Endgame dates: a reset is 04:00 server time everywhere, so they read the same on every server.
-const asiaDay = (t: number) => {
-  const d = new Date((t + 8 * 3600) * 1000);
-  return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate();
-};
-const lastDay = (t: number) => asiaDay(t - 4 * 3600); // modes end at 03:59, which still belongs to the day before
+const when = (t: number) => dayOf(t) + ', ' + pad(clock(t).getUTCHours()) + ':' + pad(clock(t).getUTCMinutes());
 
-/** Everything dated, as one list (Asia times). */
+/** Everything the feed has, as one list (Asia times; 0 = no date given). */
 function collect(feed: Feed, hist: { banners?: Phase[] }) {
-  const roster = Object.fromEntries((feed.characters || []).map(c => [c.name, c]));
   const live = feed.banners || [];
-  const splash: Record<string, string> = {};
-  live.forEach((b: any) => (b.characters || []).forEach((c: any) => c.splash && (splash[c.name] = c.splash)));
+  // The live banners first: a brand-new character isn't in the list yet.
+  const roster = Object.fromEntries([...live.flatMap((b: any) => b.characters || []), ...(feed.characters || [])].map((c: any) => [c.name, c]));
   const out: Item[] = [];
-  (feed.events || []).filter((e: any) => e.start && e.end).forEach((e: any) =>
-    out.push({ lane: e.type === 'ActTypeHardChallenge' ? 'end' : 'event', name: e.name, s: e.start, e: e.end, art: e.image, desc: e.description }));
-  (feed.challenges || []).forEach(c => out.push({ lane: 'end', name: c.name, s: c.start, e: c.end, art: ENDGAME_ART[c.type] || '', primos: c.primos }));
-  // The version's window = what the feed knows about; wish phases from the history that overlap it.
-  const start = Math.min(...out.map(x => x.s), ...live.map((b: any) => b.start));
-  const phases = (hist.banners || []).filter(b => b.end > start);
-  phases.forEach(b => {
-    const five = b.five.map(n => roster[n]).filter(Boolean);
-    out.push({
-      lane: 'wish', name: (b.kind === 'chronicled' ? 'Chronicled Wish: ' : '') + b.five.join(' & '), s: b.start, e: b.end,
-      art: b.five.map(n => splash[n]).find(Boolean) || '', faces: five.map(c => ({ icon: c.icon, rarity: 5, name: c.name })),
-      desc: `5★ ${b.five.join(', ')}${b.four.length ? ' · 4★ ' + b.four.join(', ') : ''}`,
-    });
+  (feed.events || []).forEach((e: any, i: number) => {
+    const hard = e.type === 'ActTypeHardChallenge';
+    const dated = e.start && e.end;
+    out.push({ id: hard ? 'on-stygian' : 'on-event' + i, lane: hard ? 'end' : 'event', kind: hard ? 'Endgame' : 'Event', name: e.name, s: dated ? e.start : 0, e: dated ? e.end : 0, art: e.image, desc: (e.description || '').replace(/\\n/g, '\n') });
   });
+  (feed.challenges || []).forEach(c => {
+    const tower = c.type === 'ActTypeTower';
+    out.push({ id: tower ? 'on-abyss' : 'on-' + c.type, lane: 'end', kind: 'Endgame', name: tower ? 'Spiral Abyss' : c.name, s: c.start, e: c.end, primos: c.primos,
+      art: tower ? '/images/genshin/endgame/abyss.webp' : c.type === 'ActTypeRoleCombat' ? '/images/genshin/endgame/theater.webp' : '',
+      desc: tower ? 'Floors 9 to 12, two teams, a time limit in every chamber. Claim the star rewards before the reset: nothing is mailed after.' : 'Clear acts with a cast of characters from this season\u2019s elements.',
+      href: tower ? '/genshin-impact/abyss' : c.type === 'ActTypeRoleCombat' ? '#theater' : undefined, go: tower ? 'See every floor' : 'See this season' });
+  });
+  (hist.banners || []).forEach((b, i) => out.push({
+    id: 'wish' + i, lane: 'wish', kind: b.kind === 'chronicled' ? 'Chronicled Wish' : 'Character wish', name: b.five.join(' & '), s: b.start, e: b.end,
+    faces: b.five.map(n => roster[n]).filter(Boolean).map(c => ({ icon: c.icon, rarity: 5, name: c.name })), four: b.four, href: '/genshin-impact/banners', go: 'See the banners',
+  }));
   // History has no weapon wishes: the live one only.
-  live.filter((b: any) => (b.weapons || []).length && !(b.characters || []).length).forEach((b: any) => {
+  live.filter((b: any) => (b.weapons || []).length && !(b.characters || []).length).forEach((b: any, i: number) => {
     const five = b.weapons.filter((w: any) => w.rarity === 5);
-    out.push({
-      lane: 'wish', name: 'Weapon Wish: ' + five.map((w: any) => w.name).join(' & '), s: b.start, e: b.end,
-      art: (five.find((w: any) => w.splash) || {}).splash || '', weapon: true, faces: five.map((w: any) => ({ icon: w.icon, rarity: 5, name: w.name })),
-      desc: `5★ ${five.map((w: any) => w.name).join(', ')} · 4★ ${b.weapons.filter((w: any) => w.rarity === 4).map((w: any) => w.name).join(', ')}`,
-    });
+    out.push({ id: 'weapon' + i, lane: 'wish', kind: 'Weapon wish', name: five.map((w: any) => w.name).join(' & '), s: b.start, e: b.end,
+      faces: five.map((w: any) => ({ icon: w.icon, rarity: 5, name: w.name })), four: b.weapons.filter((w: any) => w.rarity === 4).map((w: any) => w.name), href: '/genshin-impact/banners', go: 'See the banners' });
   });
-  return { raw: out, phases };
+  return out;
 }
 
-const Faces = ({ list }: { list: Face[] }) => <span className="ev-faces">{list.map((f, i) => <img key={i} src={f.icon} alt="" title={f.name} loading="lazy" />)}</span>;
-/** The item's picture; it goes away if it fails to load. */
-function Art({ x, cls, eager }: { x: Item; cls: string; eager?: boolean }) {
-  const [bad, setBad] = useState('');
-  if (!x.art || bad === x.art) return null;
-  return <img className={cls || undefined} src={x.art} alt="" loading={eager ? undefined : 'lazy'} decoding="async" onError={() => setBad(x.art!)} />;
+/** The row's small picture: the event's art, else the wish's faces, else its kind's icon on a namecard. */
+function Pic({ x }: { x: Item }) {
+  const [bad, setBad] = useState(false);
+  if (x.faces?.length) return <span className="ae-pic ae-pic--faces">{x.faces.slice(0, 2).map(f => <img key={f.name} src={f.icon} alt="" loading="lazy" decoding="async" />)}</span>;
+  if (x.art && !bad) return <span className="ae-pic"><img src={x.art} alt="" loading="lazy" decoding="async" onError={() => setBad(true)} /></span>;
+  return <span className="ae-pic ae-pic--none" style={{ '--card': `url('${u('/images/genshin/namecard/live.webp')}')` } as CSSProperties}><Ico k={LANE_ICON[x.lane]} /></span>;
 }
-const state = (x: Item, t: number) => (t < x.s ? 'next' : t >= x.e ? 'ended' : 'live');
-// "Ends in 3d 4h" / "Starts in ..." / "Ended".
-const Left = ({ x, t }: { x: Item; t: number }) => (state(x, t) === 'next'
-  ? <><span className="ev-in">Starts in</span><Cd className="gi-ends" end={x.s} /></>
-  : <Cd className="gi-ends" end={x.e} />);
 
-function useTimeline(raw: Item[], phases: Phase[]) {
+function Board({ items }: { items: Item[] }) {
   const server = useServer();
+  const [lane, setLane] = useState('all');
+  const [open, setOpen] = useState('');
   const v = useMemo(() => {
-    if (!raw.length) return null;
     const t = now();
-    const items = raw.map(x => ({ ...x, s: local(x.s), e: local(x.e) }));
-    const T0 = Math.min(...items.map(x => x.s)) - DAY / 2;
-    const T1 = Math.max(...items.map(x => x.e)) + DAY / 2;
-    const pct = (tt: number) => (((tt - T0) / (T1 - T0)) * 100).toFixed(3) + '%';
-    const order = items.map((_, i) => i).sort((a, b) => items[a].s - items[b].s || items[a].e - items[b].e);
-    const running = items.filter(x => state(x, t) === 'live');
-    const first = [...running].sort((a, b) => a.e - b.e)[0];
-    return { t, items, T0, T1, pct, order, running, week: running.filter(x => x.e - t < 7 * DAY), first: first ? items.indexOf(first) : order[0] };
-  }, [raw, server]); // eslint-disable-line react-hooks/exhaustive-deps
-  const [pick, setPick] = useState<{ i: number; v: unknown } | null>(null);
-  if (!v) return null;
-  const shown = pick && pick.v === v ? pick.i : v.first; // a server change starts over on what ends soonest
-  return { ...v, phases, shown, show: (i: number) => { if (i !== shown) setPick({ i, v }); } };
-}
-
-type TL = NonNullable<ReturnType<typeof useTimeline>>;
-/** The chart: the axis (a tick per server day, a date every Monday, the version / phase starts) and three lanes. */
-function TimelineChart({ tl }: { tl: TL }) {
-  const { t, items, T0, T1, pct, order, phases } = tl;
+    const all = items.map(x => (x.e ? { ...x, s: local(x.s), e: local(x.e) } : x)).filter(x => !x.e || x.e > t)
+      .sort((a, b) => (a.e ? 0 : 1) - (b.e ? 0 : 1) || a.e - b.e);
+    // The date line: two weeks back at most, on to the last end.
+    const dated = all.filter(x => x.e);
+    const T0 = Math.max(Math.min(...dated.map(x => x.s)), t - 14 * DAY) - DAY / 2;
+    const T1 = Math.max(...dated.map(x => x.e)) + DAY;
+    return { t, all, T0, T1 };
+  }, [items, server]);
+  useEffect(() => {
+    const go = new URLSearchParams(location.search).get('go') || location.hash.slice(1);
+    if (!go) return;
+    // The row ids start with "on-": today's genshin-endgame.css still dresses #abyss as a whole section.
+    const row = items.some(x => x.id === 'on-' + go);
+    if (row) setOpen('on-' + go);
+    document.getElementById(row ? 'on-' + go : go)?.scrollIntoView(row ? { block: 'center' } : undefined);
+    if (location.search) history.replaceState(history.state, '', location.pathname + '#' + go);
+  }, [items]);
+  const { t, all, T0, T1 } = v;
+  const pct = (x: number) => (Math.min(1, Math.max(0, (x - T0) / (T1 - T0))) * 100).toFixed(2) + '%';
   const off = SERVERS[getServer()] * 3600;
-  const scale: ReactNode[] = [];
-  for (let d = Math.ceil((T0 + off) / DAY) * DAY - off; d < T1; d += DAY) {
-    const mon = clock(d).getUTCDay() === 1 && d < T1 - 3 * DAY; // no date squeezed against the right edge
-    scale.push(<i key={'d' + d} className={'ev-day' + (mon ? ' is-mon' : '')} style={{ left: pct(d) }} />);
-    if (mon) scale.push(<span key={'n' + d} className="ev-date" style={{ left: pct(d) }}>{dayOf(d)}</span>);
-  }
-  const marks = phases.filter(b => local(b.start) > T0).map(b => {
-    const first = !phases.some(p => p.version === b.version && p.start < b.start);
-    return { t: local(b.start), label: first ? 'v' + b.version : 'Phase 2' };
-  });
-  marks.forEach((m, i) => scale.push(<span key={'v' + i} className="ev-ver" style={{ left: pct(m.t) }}>{m.label}</span>));
-  if (t > T0 && t < T1) scale.push(<span key="today" className="ev-today" style={{ left: pct(t) }}>Today</span>);
-  const lines = marks.map((m, i) => <i key={'m' + i} className="ev-mark" style={{ left: pct(m.t) }} />);
+  const weeks: number[] = [];
+  for (let d = Math.ceil((T0 + off) / DAY) * DAY - off; d < T1 - 6 * DAY; d += DAY) if (clock(d).getUTCDay() === 1 && (d - t > 2 * DAY || t - d > 9 * DAY)) weeks.push(d);
+  const shown = lane === 'all' ? all : all.filter(x => x.lane === lane);
+  const noDate = shown.findIndex(x => !x.e);
   return (
     <>
-      <div className="ev-row ev-axis"><span className="ev-lane-h" /><div className="ev-track">{scale}</div></div>
-      {LANES.map(lane => {
-        // Pack bars into rows: each goes in the first row it doesn't overlap.
-        const ends: number[] = [];
-        const bars = order.filter(i => items[i].lane === lane.id).map(i => {
-          const x = items[i];
-          let r = ends.findIndex(end => end <= x.s);
-          if (r < 0) r = ends.push(0) - 1;
-          ends[r] = x.e;
-          const st = state(x, t);
-          const done = st === 'live' ? ((t - x.s) / (x.e - x.s)) * 100 : st === 'ended' ? 100 : 0;
-          return (
-            <button key={i} type="button" className={`ev-bar is-${st}${x.art ? ' has-art' : ''}${i === tl.shown ? ' is-picked' : ''}`} data-i={i} style={{ left: pct(x.s), width: `calc(${pct(x.e)} - ${pct(x.s)})`, top: r * ROW + 'px' }}>
-              <Art x={x} cls="ev-bar-art" /><i className="ev-bar-done" style={{ width: done.toFixed(1) + '%' }} />
-              {x.faces ? <Faces list={x.faces} /> : null}<span className="ev-bar-name">{x.name}</span><span className="ev-bar-left"><Left x={x} t={t} /></span>
-            </button>
-          );
-        });
-        return (
-          <div key={lane.id} className="ev-row ev-lane"><div className="ev-lane-h"><Ico k={lane.icon} /><span>{lane.name}</span></div>
-            <div className="ev-track" style={{ height: Math.max(1, ends.length) * ROW + 8 + 'px' }}>{lines}{bars}</div></div>
-        );
-      })}
+      <div className="gi-tray ae-lanes" role="tablist" aria-label="Show">
+        {[{ id: 'all', name: 'All' }, ...LANES].map(l => (
+          <button key={l.id} type="button" role="tab" aria-selected={lane === l.id} className={'gi-tab' + (lane === l.id ? ' active' : '')} onClick={() => setLane(l.id)}>
+            {l.name}<small>{l.id === 'all' ? all.length : all.filter(x => x.lane === l.id).length}</small>
+          </button>
+        ))}
+      </div>
+      <div className="gi-sheet ae-sheet" style={{ '--now': pct(t) } as CSSProperties}>
+        <div className="ae-top" aria-hidden="true">
+          <span>Name</span>
+          <span className="ae-axis">{weeks.map(d => <i key={d} style={{ left: pct(d) }}>{dayOf(d)}</i>)}<b>Today</b></span>
+          <span>Time left</span>
+        </div>
+        <ul>
+          {shown.map((x, i) => {
+            const on = open === x.id;
+            const next = x.e > 0 && x.s > t;
+            const done = x.e && !next ? (t - x.s) / (x.e - x.s) : 0;
+            const from = Math.max(x.s, T0); // the bar is cut at the board's left edge, so its shaded part is measured from there
+            return (
+              <li key={x.id} id={x.id} className={i === noDate ? 'is-first-open' : undefined}>
+                <button type="button" className="ae-row" aria-expanded={on} aria-controls={x.id + '-more'} onClick={() => setOpen(on ? '' : x.id)}>
+                  <Pic x={x} />
+                  <span className="ae-name"><b>{x.name}</b><small>{x.kind}{x.e ? <> · <span><span className="ae-from">{dayOf(x.s)} to </span><span className="ae-until">until </span>{dayOf(x.e)}</span></> : null}</small></span>
+                  <span className="ae-track">
+                    {x.e ? <i className={next ? 'is-next' : undefined} style={{ left: pct(x.s), right: `calc(100% - ${pct(x.e)})`, '--done': (done * 100).toFixed(1) + '%', '--seen': (((t - from) / (x.e - from)) * 100).toFixed(1) + '%' } as CSSProperties} /> : null}
+                  </span>
+                  <span className="ae-left">{next ? <><small>Starts in</small><Cd as="b" end={x.s} /></> : x.e ? <Cd as="b" end={x.e} /> : <small>No end date yet</small>}</span>
+                  <svg className="ae-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                <div className="ae-more" id={x.id + '-more'} hidden={!on}>
+                  {on ? <>
+                    {x.art && x.lane === 'event' || x.id === 'on-stygian' ? <img className="ae-more-art" src={x.art} alt="" /> : null}
+                    <div>
+                      {x.desc ? <p>{x.desc}</p> : null}
+                      {x.faces ? <div className="ae-more-faces">{x.faces.map(f => x.kind === 'Weapon wish'
+                        ? <span key={f.name}><Tile icon={f.icon} rarity={5} />{f.name}</span>
+                        : <a key={f.name} href={charHref(f.name)}><Tile icon={f.icon} rarity={5} />{f.name}</a>)}</div> : null}
+                      <dl>
+                        {x.four?.length ? <div><dt>Featured 4★</dt><dd>{x.four.join(', ')}</dd></div> : null}
+                        {x.e ? <><div><dt>{next ? 'Starts' : 'Started'}</dt><dd>{when(x.s)}</dd></div><div><dt>Ends</dt><dd>{when(x.e)}, server time</dd></div></>
+                          : <div><dt>Ends</dt><dd>HoYoverse hasn’t given a date. Check the in-game Events menu.</dd></div>}
+                        {x.primos ? <div><dt>Reward</dt><dd className="ae-primo">Up to <Primo size={16} />{x.primos.toLocaleString()}</dd></div> : null}
+                      </dl>
+                      {x.href ? <a className="gi-key" href={x.href}>{x.go}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a> : null}
+                    </div>
+                  </> : null}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        {shown.length ? null : <p className="gi-empty">Nothing here right now.</p>}
+      </div>
     </>
   );
 }
 
+const Wait = ({ n }: { n: number }) => <div className="gi-sheet ae-sheet"><ul>{Array.from({ length: n }, (_, i) => <li key={i} data-gk="" className="ae-row"><span className="ae-pic" /></li>)}</ul></div>;
+const Failed = () => <p className="gi-box gi-empty">Couldn't load this right now. Try again in a bit.</p>;
+
+function Theater({ feed }: { feed: Feed }) {
+  const roster = Object.fromEntries((feed.characters || []).map(c => [c.name, c]));
+  const th = feed.endgame?.theater;
+  const icons: Record<string, string> = feed.endgame?.icons || {};
+  // The wiki can lag a season behind: never show an old cast as this month's.
+  if (!th?.characters || Date.parse(th.end.replace(' ', 'T') + '+08:00') / 1000 < now()) return <p className="gi-box gi-empty">This month's season isn't listed yet. It shows up here once the wiki has it.</p>;
+  const who = (list: string[]) => <div className="ae-who">{list.map(n => {
+    const c = roster[n];
+    return c ? <a key={n} href={charHref(n)}><Tile icon={c.icon} rarity={c.rarity} /><span>{n}</span></a> : <span key={n}><span className="gi-tile" /><span>{n}</span></span>;
+  })}</div>;
+  return (
+    <div className="gi-sheet ae-th">
+      <div><h3>Elements</h3><div className="ae-els">{th.elements.map((e: string) => <span key={e}><img src={elIcon(e.toLowerCase())} alt="" />{e}</span>)}</div></div>
+      <div><h3>Opening characters</h3><div>{who(th.characters)}{th.blessing ? <p>{th.blessing}</p> : null}</div></div>
+      {th.guests?.length ? <div><h3>Special guest stars</h3>{who(th.guests)}</div> : null}
+      <div><h3>Featured enemies</h3><ul className="ae-foes">{th.enemies.map((e: any) => <li key={e.name}>{icons[e.name] ? <img src={icons[e.name]} alt="" loading="lazy" /> : <i />}<span><b>{e.name}</b><small>Lv. {e.level}</small></span></li>)}</ul></div>
+    </div>
+  );
+}
+
 export function AllEvents() {
-  const [data, setData] = useState<{ feed: Feed; raw: Item[]; phases: Phase[] } | null | false>(null);
-  const [egFloor, setEgFloor] = useState(0);
+  const [data, setData] = useState<{ feed: Feed; items: Item[] } | null | false>(null); // false = failed
   const srv = useSrv();
   useEffect(() => {
-    Promise.all([getFeed(), fresh<{ banners?: Phase[] }>('/genshin-history.json')]).then(([feed, hist]) => {
-      const { raw, phases } = collect(feed, hist);
-      setData({ feed, raw, phases });
-    }, err => { console.error('Events timeline failed to load:', err); setData(false); });
+    Promise.all([getFeed(), fresh<{ banners?: Phase[] }>('/genshin-history.json').catch(() => ({}))]).then(
+      ([feed, hist]) => setData({ feed, items: collect(feed, hist) }),
+      err => { console.error('All events failed to load:', err); setData(false); });
   }, []);
-  const wait = data === null;
-  const feed = data ? data.feed : null;
-  const tl = useTimeline(data ? data.raw : [], data ? data.phases : []);
-  const t0 = now();
-  const eg = (feed && feed.endgame) || {};
-  const icons: Record<string, string> = eg.icons || {};
-  const roster = Object.fromEntries(((feed && feed.characters) || []).map(c => [c.name, c]));
-  const ch = (type: string) => feed ? (feed.challenges || []).find(c => c.type === type && c.end > t0) : undefined;
-  const tower = ch('ActTypeTower');
-  const role = ch('ActTypeRoleCombat');
-  const sty = feed ? (feed.events || []).find((e: any) => e.type === 'ActTypeHardChallenge' && (!e.end || e.end > t0)) : undefined;
-  const abyss = eg.abyss as { floors?: Floor[]; version?: string } | undefined;
-  const floors = (abyss && abyss.floors) || [];
-  const th = eg.theater;
-  const extra = feed ? (feed.events || []).filter((e: any) => !e.start || !e.end) : [];
-  const failed = data === false || (!!data && !data.raw.length);
-  useEffect(() => {
-    if (!floors.length) return;
-    setEgFloor((floors.find(f => f.floor === 9) || floors[0]).floor); // Floor 9 first (Adrian's call)
-    // A #section or ?go=section in the address (old /endgame links arrive as ?go=abyss): jump now that it's filled.
-    const go = new URLSearchParams(location.search).get('go') || location.hash.slice(1);
-    const el = go ? document.getElementById(go) : null;
-    if (el) el.scrollIntoView();
-    if (location.search) history.replaceState(history.state, '', location.pathname + (go ? '#' + go : ''));
-  }, [data]); // eslint-disable-line react-hooks/exhaustive-deps
-  const reset = (c: { end: number; primos?: number }) => <>
-    <div><span className="gi-label">Resets in</span><Cd className="gi-ends" srv end={+c.end} /></div>
-    {c.primos ? <div><span className="gi-label">Reward</span><span className="gi-primo"><Primo />{c.primos.toLocaleString()}</span></div> : null}
-  </>;
-  const who = (n: string, i: number) => {
-    const c = roster[n];
-    const fig = <figure className="eg-who">{c ? <Tile icon={c.icon} rarity={c.rarity} name={n} /> : <span className="gi-tile" />}<figcaption>{n}</figcaption></figure>;
-    return c ? <a key={i} className="eg-who-a" href={charHref(n)}>{fig}</a> : <Fragment key={i}>{fig}</Fragment>;
-  };
-  const x = tl && tl.items[tl.shown];
-  const pickBar = (e: React.SyntheticEvent) => {
-    const b = (e.target as Element).closest<HTMLElement>('.ev-bar');
-    if (b && tl) tl.show(+b.dataset.i!);
-  };
-  const label = x && state(x, now()) === 'next' ? 'Starts in' : 'Ends in';
+  const t = now();
+  const role = data ? (data.feed.challenges || []).find(c => c.type === 'ActTypeRoleCombat' && c.end > t) : undefined;
   return (
     <div className="coc-content">
       <GiMain className="gi gi--klee">
         <div className="gi-frame">
-          {/* ALL EVENTS (Oct 27 2026, Adrian: the Events timeline renamed + the Endgame page put inside it;
-               was /genshin-impact/timeline and /genshin-impact/endgame, both 301 here). The timeline =
-               genshin-events.js/.css, the three mode sections = genshin-endgame.js/.css (unchanged layouts).
-               HEADER: the shared .gi-tb (genshin.css). Facts filled by genshin-events.js. */}
-          <header className="gi-tb">
-            <img className="gi-tb-art" src="/images/genshin/namecard/live.webp" alt="" fetchPriority="high" />
-            {' '}
-            <div className="gi-tb-body">
-              <img className="gi-tb-icon" src="/images/genshin/nav/timeline.webp" alt="" width="76" height="76" />
-              {' '}
-              <div className="gi-tb-copy">
-                <h1 className="gi-title">
-                  <span className="gi-vh">Genshin Impact </span>
-                  All{' '}
-                  <em>events</em>
-                </h1>
-                <p className="gi-tb-desc">Every wish, event and endgame mode this version, the Abyss floors and the Theater season, and when each ends on your server.</p>
-                <ul className="gi-tb-facts" id="evFacts">
-                  {wait ? GK1 : tl ? <>
-                    <li><b>{tl.running.length}</b>running now</li><li><b>{tl.week.length}</b>end this week</li>
-                    {tl.phases.length ? <li>version <b>{tl.phases[tl.phases.length - 1].version}</b></li> : null}
-                  </> : null}
-                </ul>
-              </div>
-            </div>
-          </header>
-          {/* The one server switch: every countdown on the page follows it. (The jump keys went Oct 29 2026, Adrian.) */}
-          <div className="gi-bar">
-            <div className="gi-tray gi-tray--sm" id="evServer" role="tablist" aria-label="Server">
-              <button {...srv('asia')} role="tab">Asia</button>
-              {' '}
-              <button {...srv('america')} role="tab">NA</button>
-              {' '}
-              <button {...srv('europe')} role="tab">EU</button>
-            </div>
-          </div>
-          {/* THIS VERSION: the timeline. Desktop: the chart (lanes, date axis, today line) + the picked bar's
-               details. Phones: the list, ending soonest first. Undated extras (double rewards) above it. */}
-          <section className="gi-sec ev-first" id="timeline" aria-labelledby="evTimeT">
+          <Head title="All events" art="/images/genshin/namecard/live.webp">Everything running now, and when it ends on your server.</Head>
+          <section className="gi-sec ae-first" id="timeline" aria-labelledby="evTimeT">
             <header className="gi-sec-head">
               <div>
                 <h2 className="gi-title" id="evTimeT">
-                  This{' '}
-                  <em>version.</em>
+                  Ending{' '}
+                  <em>soonest.</em>
                 </h2>
+                <p className="mch-sec-sub">Open a row for its details and rewards.</p>
+              </div>
+              <div className="gi-tray gi-tray--sm" role="tablist" aria-label="Server">
+                <button {...srv('asia')} role="tab">Asia</button>
+                {' '}
+                <button {...srv('america')} role="tab">NA</button>
+                {' '}
+                <button {...srv('europe')} role="tab">EU</button>
               </div>
             </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span id="evKlee">
-                  {wait ? GK2 : tl ? `Klee counted ${tl.running.length} things running right now! ` + (tl.week.length ? `${tl.week.length} of them end this week, so hurry.` : 'None of them end this week.') : 'Klee is lining up this version\u2019s events…'}
-                </span>
-              </p>
-            </div>
-            <p className="ev-extra" id="evExtra" hidden={!wait && !extra.length} data-gk-show="">
-              {wait ? GK3 : extra.length ? <><span className="gi-label">Also running</span>{extra.map((e: any, i: number) => <b key={i}>{e.name}</b>)}<small>no end date given</small></> : null}
-            </p>
-            <div className="gi-box ev-chart" id="evChart" data-gk-style="--now: 50.079%" style={wait ? ({ '--now': '50.079%' } as CSSProperties) : tl ? ({ '--now': tl.t > tl.T0 && tl.t < tl.T1 ? tl.pct(tl.t) : '-10%' } as CSSProperties) : undefined} onMouseOver={pickBar} onFocus={pickBar} onClick={pickBar}>
-              {wait ? GK4 : failed ? <p className="gi-empty">Couldn't load this version's events right now. Try again in a bit.</p> : tl ? <TimelineChart tl={tl} /> : null}
-            </div>
-            <div className="gi-box ev-detail" id="evDetail" aria-live="polite" hidden={!wait && !x} data-gk-show="">
-              {wait ? GK5 : x ? <>
-                <div className={'ev-d-art' + (x.lane === 'wish' ? ' is-wish' : '') + (x.weapon ? ' is-weapon' : '')}>
-                  {/* The lane icon always rides along: CSS shows it (on a namecard) only when there's no picture, or it failed to load. */}
-                  {x.art ? <Art x={x} cls="ev-d-img" eager /> : x.faces ? <Faces list={x.faces} /> : null}<Ico k={LANE_ICON[x.lane]} />
-                </div>
-                <div className="ev-d-body"><span className="gi-label">{LANE_NAME[x.lane]}</span><h2 className="ev-d-name">{x.name}</h2>
-                  <p className="ev-d-when">{when(x.s)} – {when(x.e)} <small>server time</small></p>
-                  {x.desc ? <p className="ev-d-desc">{x.desc}</p> : null}
-                  <div className="ev-d-foot"><div><span className="gi-label">{label}</span><Cd className="gi-ends" end={label === 'Ends in' ? x.e : x.s} /></div>
-                    {x.primos ? <div><span className="gi-label">Reward</span><span className="gi-primo"><Primo />{x.primos.toLocaleString()}</span></div> : null}</div>
-                </div>
-              </> : null}
-            </div>
-            <div className="ev-list" id="evList">
-              {tl ? tl.order.filter(i => state(tl.items[i], tl.t) !== 'ended').sort((a, b) => tl.items[a].e - tl.items[b].e).map(i => {
-                const it = tl.items[i];
-                const done = state(it, tl.t) === 'live' ? ((tl.t - it.s) / (it.e - it.s)) * 100 : 0;
-                return (
-                  <article key={i} className="gi-box ev-item">
-                    <div className={'ev-item-art' + (it.weapon ? ' is-weapon' : '')}>{it.faces ? <Faces list={it.faces} /> : <><Art x={it} cls="" /><Ico k={LANE_ICON[it.lane]} /></>}</div>
-                    <div className="ev-item-body"><b>{it.name}</b><small>{LANE_NAME[it.lane]} · {dayOf(it.s)} – {dayOf(it.e)}</small></div>
-                    <div className="ev-item-left"><Left x={it} t={tl.t} /></div><i className="ev-item-bar" style={{ width: done.toFixed(1) + '%' }} />
-                  </article>
-                );
-              }) : null}
-            </div>
+            {data === null ? <><div className="gi-tray ae-lanes" data-gk=""><span className="gi-tab">All</span></div><Wait n={9} /></> : data && data.items.length ? <Board items={data.items} /> : <Failed />}
           </section>
-          {/* SPIRAL ABYSS: floors 9-12 of this period (feed endgame.abyss, from the wiki). One tab
-               per floor; every floor sits in the same grid cell, so switching never moves the page. */}
-          <section className="gi-sec" id="abyss" aria-labelledby="egAbyssT">
-            <header className="gi-sec-head">
-              <div>
-                <h2 className="gi-title" id="egAbyssT">
-                  Spiral{' '}
-                  <em>Abyss.</em>
-                </h2>
-                <p className="mch-sec-sub" id="egAbyssSub">
-                  {wait ? GK6 : tower && floors.length ? `The Abyssal Moon Spire, floors 9 to 12, ${asiaDay(tower.start)} to ${lastDay(tower.end)}${abyss!.version ? ' (version ' + abyss!.version + ')' : ''}.` : 'The Abyssal Moon Spire, floors 9 to 12.'}
-                </p>
-              </div>
-              <div className="eg-reset" id="egAbyssReset">
-                {wait ? GK7 : tower ? reset(tower) : null}
-              </div>
-            </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span>Claim your star Primogems before the reset. Nothing gets mailed after!</span>
-              </p>
-            </div>
-            <div className="gi-tray eg-floor-tabs" id="egFloors" role="tablist" aria-label="Floor">
-              {wait ? GK8 : floors.map(f => <button key={f.floor} type="button" className={'gi-tab' + (f.floor === egFloor ? ' active' : '')} role="tab" data-floor={f.floor} aria-selected={f.floor === egFloor} onClick={() => setEgFloor(f.floor)}>Floor {f.floor}</button>)}
-            </div>
-            <div className="eg-floors" id="egAbyss">
-              {wait ? GK9 : !feed ? <p className="gi-empty">Couldn't load this right now. Try again in a bit.</p>
-                : !floors.length ? <p className="gi-box gi-empty">This period's floors aren't listed yet.</p>
-                : floors.map(f => <AbyssFloor key={f.floor} f={f} icons={icons} on={f.floor === egFloor} />)}
-            </div>
-            <p className="eg-more">
-              <a className="gi-key gi-all" href="/genshin-impact/abyss">
-                Spiral Abyss page
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
-            </p>
-          </section>
-          {/* IMAGINARIUM THEATER: the season's elements, opening and guest characters, blessing and
-               featured enemies (feed endgame.theater, from the wiki). */}
           <section className="gi-sec" id="theater" aria-labelledby="egTheaterT">
             <header className="gi-sec-head">
               <div>
@@ -362,142 +236,12 @@ export function AllEvents() {
                   Imaginarium{' '}
                   <em>Theater.</em>
                 </h2>
-                <p className="mch-sec-sub" id="egTheaterSub">
-                  {wait ? GK10 : th && th.characters && role ? `Season ${th.season}, ${asiaDay(role.start)} to ${lastDay(role.end)}${th.version ? ' (version ' + th.version + ')' : ''}.` : 'This month\u2019s season.'}
+                <p className="mch-sec-sub">
+                  Who and what you need this month.{role ? <> Resets in <Cd as="b" className="ae-nowrap" srv end={role.end} />{role.primos ? <>, up to <b>{role.primos.toLocaleString()}</b> Primogems.</> : '.'}</> : null}
                 </p>
-              </div>
-              <div className="eg-reset" id="egTheaterReset">
-                {wait ? GK11 : role ? reset(role) : null}
               </div>
             </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span>Bring more friends than you need: every extra one makes the whole team stronger!</span>
-              </p>
-            </div>
-            <div className="gi-box eg-theater" id="egTheater">
-              {wait ? GK12 : !feed ? <p className="gi-empty">Couldn't load this right now. Try again in a bit.</p>
-                : !th || !th.characters ? <p className="gi-empty">This season isn't listed yet.</p>
-                : <>
-                  <div className="eg-th-main">
-                    <div><span className="gi-label">Elements</span><div className="eg-els">{th.elements.map((e: string, i: number) => <span key={i} className="eg-el"><img src={elIcon(e.toLowerCase())} alt="" />{e}</span>)}</div></div>
-                    <div><span className="gi-label">Opening characters</span><div className="eg-whos">{th.characters.map(who)}</div>{th.blessing ? <p className="eg-bless">{th.blessing}</p> : null}</div>
-                    {th.guests.length ? <div><span className="gi-label">Special guest stars</span><div className="eg-whos">{th.guests.map(who)}</div></div> : null}
-                  </div>
-                  <div className="eg-th-foes"><span className="gi-label">Featured enemies</span><ul>{th.enemies.map((e: any, i: number) => <li key={i}>{icons[e.name] ? <img src={icons[e.name]} alt="" loading="lazy" /> : <i />}<b>{e.name}</b><span>Lv. {e.level}</span></li>)}</ul></div>
-                </>}
-            </div>
-          </section>
-          {/* STYGIAN ONSLAUGHT: period, art and description from the feed's events (no boss list:
-               no reliable source yet). */}
-          <section className="gi-sec" id="stygian" aria-labelledby="egStyT">
-            <header className="gi-sec-head">
-              <div>
-                <h2 className="gi-title" id="egStyT">
-                  Stygian{' '}
-                  <em>Onslaught.</em>
-                </h2>
-                <p className="mch-sec-sub" id="egStySub">
-                  {wait ? GK13 : sty && sty.start ? `The boss challenge domain in Liyue's Sal Terrae, ${asiaDay(sty.start)} to ${lastDay(sty.end)}.` : 'The boss challenge domain in Liyue\u2019s Sal Terrae.'}
-                </p>
-              </div>
-              <div className="eg-reset" id="egStyReset">
-                {wait ? GK14 : sty && sty.end ? reset(sty) : null}
-              </div>
-            </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span>Bosses against the clock! Klee says bring a team that blows things up fast.</span>
-              </p>
-            </div>
-            <div id="egSty">
-              {wait ? GK15 : !feed ? <p className="gi-empty">Couldn't load this right now. Try again in a bit.</p>
-                : !sty ? <p className="gi-box gi-empty">Stygian Onslaught isn't running right now.</p>
-                : <article className="gi-box eg-sty">{sty.image ? <div className="eg-sty-art"><img src={sty.image} alt="" loading="lazy" /></div> : null}
-                  <div className="eg-sty-body">{sty.description ? <p>{sty.description}</p> : null}</div></article>}
-            </div>
-          </section>
-          {/* ASK KLEE (Oct 27 2026): the short FAQ (.gi-qa--short, genshin.css "KLEE PIECES") + the shared
-               feedback box (11layout.js). */}
-          <section className="gi-sec gi-qa gi-qa--short" id="faq" aria-labelledby="evQaT">
-            <div className="gi-qa-side">
-              <header className="gi-sec-head">
-                <div>
-                  <h2 className="gi-title" id="evQaT">
-                    Ask{' '}
-                    <em>Klee.</em>
-                  </h2>
-                </div>
-              </header>
-              <div className="gi-klee">
-                <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-                <p>
-                  <b>Klee</b>
-                  <span>Klee keeps a calendar of all of these! Tell Klee what else you want to know.</span>
-                </p>
-              </div>
-              <div data-feedback="" />
-            </div>
-            <div className="gi-qa-list">
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/abyss.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">When do the Abyss and the Theater reset?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>The Spiral Abyss resets on the 16th of every month and the Imaginarium Theater on the 1st, both at 04:00 server time. Each section above counts down to its own reset.</p>
-                </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/codes.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">How many Primogems do they give?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>
-                    Up to{' '}
-                    <b>800</b>
-                    {' '}a month from the Spiral Abyss and{' '}
-                    <b>1,000</b>
-                    {' '}from the Imaginarium Theater, so 1,800 for clearing both.
-                  </p>
-                </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/timers.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">Why does everything end later on my server?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>Wishes and events end at the same clock time on every server, so America's end 13 hours after Asia's and Europe's 7. A new version is different: it starts at the same moment worldwide.</p>
-                </div>
-              </details>
-              <details className="gi-qa-item" name="qa">
-                <summary>
-                  <span className="gi-qa-ico">
-                    <img src="/images/genshin/nav/timeline.webp" alt="" width="28" height="28" loading="lazy" decoding="async" />
-                  </span>
-                  <span className="gi-qa-q">Why isn't the next version here?</span>
-                  <i className="gi-qa-tog" aria-hidden="true" />
-                </summary>
-                <div className="gi-qa-a">
-                  <p>HoYoverse doesn't list events before they're announced, so this page only shows what's running this version. New ones show up within three hours of going live.</p>
-                </div>
-              </details>
-            </div>
+            {data === null ? <Wait n={4} /> : data ? <Theater feed={data.feed} /> : <Failed />}
           </section>
           <More here="/genshin-impact/all-events">
             <a className="gi-box gi-card" href="/genshin-impact/banners">
@@ -522,703 +266,10 @@ export function AllEvents() {
               </svg>
             </a>
           </More>
-          <p className="gi-note">Times are your server's. Resets are at 04:00 server time, so they move with the server you pick. Enemy counts are only shown where they're known; "×3" means three of that enemy in that wave.</p>
-          <p className="gi-credit">Game assets © HoYoverse. Parchrome is a fan site and isn't affiliated with HoYoverse. Live data: ennead.cc and Project Amber (yatta.moe), refreshed every three hours. Banner history: paimon.moe (MIT License, © 2021 Made Baruna). Abyss floors, the Abyss emblem, Theater seasons, enemy pictures and the tips: the Genshin Impact Fandom wiki (CC BY-SA).</p>
+          <p className="gi-note">Times are your server's. Resets are at 04:00 server time, so they move with the server you pick.</p>
+          <p className="gi-credit">Game assets © HoYoverse. Parchrome is a fan site and isn't affiliated with HoYoverse. Live data: ennead.cc and Project Amber (yatta.moe), refreshed every three hours. Banner history: paimon.moe (MIT License, © 2021 Made Baruna). Theater seasons, enemy pictures and the tips: the Genshin Impact Fandom wiki (CC BY-SA).</p>
         </div>
       </GiMain>
     </div>
   );
 }
-
-// Placeholders shown while the data loads (the old page's <template data-gk>).
-const GK1 = (
-<>
-  <li data-gk="" inert>
-    <b>8</b>
-    running now
-  </li>
-  <li data-gk="" inert>
-    <b>1</b>
-    end this week
-  </li>
-  <li data-gk="" inert>
-    version{' '}
-    <b>7.2</b>
-  </li>
-</>
-);
-const GK2 = (
-<>
-  <span>Klee counted 8 things running right now! 1 of them end this week, so hurry.</span>
-</>
-);
-const GK3 = (
-<>
-  <span className="gi-label" data-gk="" inert>Also running</span>
-  <b data-gk="" inert>Frames of Fierce Splendor</b>
-  <b data-gk="" inert>Stress Block Smashing Project</b>
-  <b data-gk="" inert>Ley Line Overflow</b>
-  <b data-gk="" inert>Heated Battle Mode: Sprinting Stratagems</b>
-  <small data-gk="" inert>no end date given</small>
-</>
-);
-const GK4 = (
-<>
-  <div className="ev-row ev-axis" data-gk="" inert>
-    <span className="ev-lane-h" />
-    <div className="ev-track">
-      <i className="ev-day" style={{ left: "1.162%" }} />
-      <i className="ev-day" style={{ left: "2.711%" }} />
-      <i className="ev-day" style={{ left: "4.261%" }} />
-      <i className="ev-day" style={{ left: "5.810%" }} />
-      <i className="ev-day" style={{ left: "7.360%" }} />
-      <i className="ev-day is-mon" style={{ left: "8.909%" }} />
-      <span className="ev-date" style={{ left: "8.909%" }}>Oct 19</span>
-      <i className="ev-day" style={{ left: "10.458%" }} />
-      <i className="ev-day" style={{ left: "12.008%" }} />
-      <i className="ev-day" style={{ left: "13.557%" }} />
-      <i className="ev-day" style={{ left: "15.107%" }} />
-      <i className="ev-day" style={{ left: "16.656%" }} />
-      <i className="ev-day" style={{ left: "18.205%" }} />
-      <i className="ev-day is-mon" style={{ left: "19.755%" }} />
-      <span className="ev-date" style={{ left: "19.755%" }}>Oct 26</span>
-      <i className="ev-day" style={{ left: "21.304%" }} />
-      <i className="ev-day" style={{ left: "22.853%" }} />
-      <i className="ev-day" style={{ left: "24.403%" }} />
-      <i className="ev-day" style={{ left: "25.952%" }} />
-      <i className="ev-day" style={{ left: "27.502%" }} />
-      <i className="ev-day" style={{ left: "29.051%" }} />
-      <i className="ev-day is-mon" style={{ left: "30.600%" }} />
-      <span className="ev-date" style={{ left: "30.600%" }}>Nov 2</span>
-      <i className="ev-day" style={{ left: "32.150%" }} />
-      <i className="ev-day" style={{ left: "33.699%" }} />
-      <i className="ev-day" style={{ left: "35.249%" }} />
-      <i className="ev-day" style={{ left: "36.798%" }} />
-      <i className="ev-day" style={{ left: "38.347%" }} />
-      <i className="ev-day" style={{ left: "39.897%" }} />
-      <i className="ev-day is-mon" style={{ left: "41.446%" }} />
-      <span className="ev-date" style={{ left: "41.446%" }}>Nov 9</span>
-      <i className="ev-day" style={{ left: "42.995%" }} />
-      <i className="ev-day" style={{ left: "44.545%" }} />
-      <i className="ev-day" style={{ left: "46.094%" }} />
-      <i className="ev-day" style={{ left: "47.644%" }} />
-      <i className="ev-day" style={{ left: "49.193%" }} />
-      <i className="ev-day" style={{ left: "50.742%" }} />
-      <i className="ev-day is-mon" style={{ left: "52.292%" }} />
-      <span className="ev-date" style={{ left: "52.292%" }}>Nov 16</span>
-      <i className="ev-day" style={{ left: "53.841%" }} />
-      <i className="ev-day" style={{ left: "55.391%" }} />
-      <i className="ev-day" style={{ left: "56.940%" }} />
-      <i className="ev-day" style={{ left: "58.489%" }} />
-      <i className="ev-day" style={{ left: "60.039%" }} />
-      <i className="ev-day" style={{ left: "61.588%" }} />
-      <i className="ev-day is-mon" style={{ left: "63.138%" }} />
-      <span className="ev-date" style={{ left: "63.138%" }}>Nov 23</span>
-      <i className="ev-day" style={{ left: "64.687%" }} />
-      <i className="ev-day" style={{ left: "66.236%" }} />
-      <i className="ev-day" style={{ left: "67.786%" }} />
-      <i className="ev-day" style={{ left: "69.335%" }} />
-      <i className="ev-day" style={{ left: "70.884%" }} />
-      <i className="ev-day" style={{ left: "72.434%" }} />
-      <i className="ev-day is-mon" style={{ left: "73.983%" }} />
-      <span className="ev-date" style={{ left: "73.983%" }}>Nov 30</span>
-      <i className="ev-day" style={{ left: "75.533%" }} />
-      <i className="ev-day" style={{ left: "77.082%" }} />
-      <i className="ev-day" style={{ left: "78.631%" }} />
-      <i className="ev-day" style={{ left: "80.181%" }} />
-      <i className="ev-day" style={{ left: "81.730%" }} />
-      <i className="ev-day" style={{ left: "83.280%" }} />
-      <i className="ev-day is-mon" style={{ left: "84.829%" }} />
-      <span className="ev-date" style={{ left: "84.829%" }}>Dec 7</span>
-      <i className="ev-day" style={{ left: "86.378%" }} />
-      <i className="ev-day" style={{ left: "87.928%" }} />
-      <i className="ev-day" style={{ left: "89.477%" }} />
-      <i className="ev-day" style={{ left: "91.026%" }} />
-      <i className="ev-day" style={{ left: "92.576%" }} />
-      <i className="ev-day" style={{ left: "94.125%" }} />
-      <i className="ev-day" style={{ left: "95.675%" }} />
-      <i className="ev-day" style={{ left: "97.224%" }} />
-      <i className="ev-day" style={{ left: "98.773%" }} />
-      <span className="ev-ver" style={{ left: "0.775%" }}>v7.1</span>
-      <span className="ev-ver" style={{ left: "34.087%" }}>v7.2</span>
-      <span className="ev-ver" style={{ left: "34.151%" }}>Phase 2</span>
-      <span className="ev-today" style={{ left: "50.079%" }}>Today</span>
-    </div>
-  </div>
-  <div className="ev-row ev-lane" data-gk="" inert>
-    <div className="ev-lane-h">
-      <svg viewBox="0 0 24 24" aria-hidden="true" />
-      <span>Wishes</span>
-    </div>
-    <div className="ev-track" style={{ height: "152px" }}>
-      <i className="ev-mark" style={{ left: "0.775%" }} />
-      <i className="ev-mark" style={{ left: "34.087%" }} />
-      <i className="ev-mark" style={{ left: "34.151%" }} />
-      <button type="button" className="ev-bar is-ended" data-i="5" style={{ left: "0.775%", width: "calc(33.118% - 0.775%)", top: "0px" }}>
-        <i className="ev-bar-done" style={{ width: "100.0%" }} />
-        {' '}
-        <span className="ev-faces">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-        </span>
-        <span className="ev-bar-name">Skirk & Escoffier</span>
-        <span className="ev-bar-left">
-          <span className="gi-ends" data-end="1793689199">Ended</span>
-        </span>
-      </button>
-      <button type="button" className="ev-bar is-live has-art" data-i="6" style={{ left: "34.087%", width: "calc(65.849% - 34.087%)", top: "0px" }}>
-        <img className="ev-bar-art" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='800'/%3E" alt="" />
-        <i className="ev-bar-done" style={{ width: "50.4%" }} />
-        {' '}
-        <span className="ev-faces">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-        </span>
-        <span className="ev-bar-name">Furina</span>
-        <span className="ev-bar-left">
-          <span className="gi-ends" data-end="1795514399">10d 4h</span>
-        </span>
-      </button>
-      <button type="button" className="ev-bar is-live has-art" data-i="7" style={{ left: "34.151%", width: "calc(65.848% - 34.151%)", top: "48px" }}>
-        <img className="ev-bar-art" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='800'/%3E" alt="" />
-        <i className="ev-bar-done" style={{ width: "50.3%" }} />
-        {' '}
-        <span className="ev-faces">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-        </span>
-        <span className="ev-bar-name">Mitya & Furina</span>
-        <span className="ev-bar-left">
-          <span className="gi-ends" data-end="1795514340">10d 4h</span>
-        </span>
-      </button>
-      <button type="button" className="ev-bar is-live has-art" data-i="8" style={{ left: "34.151%", width: "calc(65.848% - 34.151%)", top: "96px" }}>
-        <img className="ev-bar-art" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='800'/%3E" alt="" />
-        <i className="ev-bar-done" style={{ width: "50.3%" }} />
-        {' '}
-        <span className="ev-faces">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-        </span>
-        <span className="ev-bar-name">Weapon Wish: Starsealed Edict & Splendor of Tranquil Waters</span>
-        <span className="ev-bar-left">
-          <span className="gi-ends" data-end="1795514340">10d 4h</span>
-        </span>
-      </button>
-    </div>
-  </div>
-  <div className="ev-row ev-lane" data-gk="" inert>
-    <div className="ev-lane-h">
-      <svg viewBox="0 0 24 24" aria-hidden="true" />
-      <span>Events</span>
-    </div>
-    <div className="ev-track" style={{ height: "104px" }}>
-      <i className="ev-mark" style={{ left: "0.775%" }} />
-      <i className="ev-mark" style={{ left: "34.087%" }} />
-      <i className="ev-mark" style={{ left: "34.151%" }} />
-      <button type="button" className="ev-bar is-live" data-i="1" style={{ left: "34.151%", width: "calc(99.225% - 34.151%)", top: "0px" }}>
-        <i className="ev-bar-done" style={{ width: "24.5%" }} />
-        {' '}
-        <span className="ev-bar-name">The Grand Defense: Defy the Unjust Judgment</span>
-        <span className="ev-bar-left">
-          <span className="gi-ends" data-end="1797375600">31d 17h</span>
-        </span>
-      </button>
-      <button type="button" className="ev-bar is-live" data-i="2" style={{ left: "34.151%", width: "calc(99.225% - 34.151%)", top: "48px" }}>
-        <i className="ev-bar-done" style={{ width: "24.5%" }} />
-        {' '}
-        <span className="ev-bar-name">The Forge Realm's Temper: Endless Swarm</span>
-        <span className="ev-bar-left">
-          <span className="gi-ends" data-end="1797375600">31d 17h</span>
-        </span>
-      </button>
-    </div>
-  </div>
-  <div className="ev-row ev-lane" data-gk="" inert>
-    <div className="ev-lane-h">
-      <svg viewBox="0 0 24 24" aria-hidden="true" />
-      <span>Endgame</span>
-    </div>
-    <div className="ev-track" style={{ height: "152px" }}>
-      <i className="ev-mark" style={{ left: "0.775%" }} />
-      <i className="ev-mark" style={{ left: "34.087%" }} />
-      <i className="ev-mark" style={{ left: "34.151%" }} />
-      <button type="button" className="ev-bar is-live has-art is-picked" data-i="4" style={{ left: "4.519%", width: "calc(52.550% - 4.519%)", top: "0px" }}>
-        <img className="ev-bar-art" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='444'/%3E" alt="" />
-        <i className="ev-bar-done" style={{ width: "94.9%" }} />
-        {' '}
-        <span className="ev-bar-name">Abyssal Moon Spire</span>
-        <span className="ev-bar-left">
-          <span className="gi-ends" data-end="1794772799">1d 14h</span>
-        </span>
-      </button>
-      <button type="button" className="ev-bar is-live has-art" data-i="3" style={{ left: "29.309%", width: "calc(75.791% - 29.309%)", top: "48px" }}>
-        <img className="ev-bar-art" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='820' height='304'/%3E" alt="" />
-        <i className="ev-bar-done" style={{ width: "44.7%" }} />
-        {' '}
-        <span className="ev-bar-name">Imaginarium Theater</span>
-        <span className="ev-bar-left">
-          <span className="gi-ends" data-end="1796068799">16d 14h</span>
-        </span>
-      </button>
-      <button type="button" className="ev-bar is-live has-art" data-i="0" style={{ left: "45.190%", width: "calc(97.482% - 45.190%)", top: "96px" }}>
-        <img className="ev-bar-art" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='390'/%3E" alt="" />
-        <i className="ev-bar-done" style={{ width: "9.3%" }} />
-        {' '}
-        <span className="ev-bar-name">Stygian Onslaught</span>
-        <span className="ev-bar-left">
-          <span className="gi-ends" data-end="1797278399">30d 14h</span>
-        </span>
-      </button>
-    </div>
-  </div>
-</>
-);
-const GK5 = (
-<>
-  <div className="ev-d-art" data-gk="" inert>
-    <img className="ev-d-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='444'/%3E" alt="" />
-  </div>
-  <div className="ev-d-body" data-gk="" inert>
-    <span className="gi-label">Endgame</span>
-    <h2 className="ev-d-name">Abyssal Moon Spire</h2>
-    <p className="ev-d-when">
-      Oct 16, 04:00 – Nov 16, 03:59{' '}
-      <small>server time</small>
-    </p>
-    <div className="ev-d-foot">
-      <div>
-        <span className="gi-label">Ends in</span>
-        <span className="gi-ends" data-end="1794772799">1d 14h</span>
-      </div>
-      <div>
-        <span className="gi-label">Reward</span>
-        <span className="gi-primo">
-          <img width="18" height="18" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-          800
-        </span>
-      </div>
-    </div>
-  </div>
-</>
-);
-const GK6 = (
-<>
-  <span>The Abyssal Moon Spire, floors 9 to 12, Oct 16 to Nov 15 (version 7.1).</span>
-</>
-);
-const GK7 = (
-<>
-  <div data-gk="" inert>
-    <span className="gi-label">Resets in</span>
-    <span className="gi-ends" data-end-srv="1794772799">1d 14h</span>
-  </div>
-  <div data-gk="" inert>
-    <span className="gi-label">Reward</span>
-    <span className="gi-primo">
-      <img width="18" height="18" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-      800
-    </span>
-  </div>
-</>
-);
-const GK8 = (
-<>
-  <button type="button" className="gi-tab active" role="tab" data-floor="9" aria-selected="true" data-gk="" inert>Floor 9</button>
-  <button type="button" className="gi-tab" role="tab" data-floor="10" aria-selected="false" data-gk="" inert>Floor 10</button>
-  <button type="button" className="gi-tab" role="tab" data-floor="11" aria-selected="false" data-gk="" inert>Floor 11</button>
-  <button type="button" className="gi-tab" role="tab" data-floor="12" aria-selected="false" data-gk="" inert>Floor 12</button>
-</>
-);
-const GK9 = (
-<>
-  <div className="eg-floor is-on" data-floor="9" role="tabpanel" data-gk="" inert>
-    <div className="gi-box eg-dis">
-      <span className="gi-label">Ley line disorder</span>
-      <ul>
-        <li>Stellar Swirl DMG dealt by all characters increased by 50%.</li>
-      </ul>
-    </div>
-    <div className="eg-chambers">
-      <article className="gi-box eg-ch" data-n="I">
-        <header>
-          <b>Chamber 1</b>
-          <span>Lv. 72</span>
-        </header>
-        <div className="eg-stars">
-          <span className="gi-label">Time left</span>
-          <ul>
-            <li>
-              <span aria-hidden="true">★</span>
-              60s
-            </li>
-            <li>
-              <span aria-hidden="true">★★</span>
-              180s
-            </li>
-            <li>
-              <span aria-hidden="true">★★★</span>
-              300s
-            </li>
-          </ul>
-        </div>
-        <div className="eg-half">
-          <span className="gi-label">First half</span>
-          <div className="eg-waves">
-            <div className="eg-wave">
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                  <b>×5</b>
-                </span>
-                <figcaption>Winged Halberd-Knight</figcaption>
-              </figure>
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                  <b>×10</b>
-                </span>
-                <figcaption>Winged Soarer Knight</figcaption>
-              </figure>
-            </div>
-          </div>
-          <p className="eg-spawn">Initially spawns Winged Halberd-Knight ×1 and Winged Soarer Knight ×2; more spawn as the previous are defeated.</p>
-        </div>
-        <div className="eg-half">
-          <span className="gi-label">Second half</span>
-          <div className="eg-waves">
-            <div className="eg-wave">
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                </span>
-                <figcaption>Cutting Edge All-Purpose Storm Landcruiser</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article className="gi-box eg-ch" data-n="II">
-        <header>
-          <b>Chamber 2</b>
-          <span>Lv. 74</span>
-        </header>
-        <div className="eg-stars">
-          <span className="gi-label">Time left</span>
-          <ul>
-            <li>
-              <span aria-hidden="true">★</span>
-              60s
-            </li>
-            <li>
-              <span aria-hidden="true">★★</span>
-              180s
-            </li>
-            <li>
-              <span aria-hidden="true">★★★</span>
-              300s
-            </li>
-          </ul>
-        </div>
-        <div className="eg-half">
-          <span className="gi-label">First half</span>
-          <div className="eg-waves">
-            <div className="eg-wave">
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                  <b>×4</b>
-                </span>
-                <figcaption>Winged Halberd-Knight</figcaption>
-              </figure>
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                  <b>×8</b>
-                </span>
-                <figcaption>Volkodlak Basher</figcaption>
-              </figure>
-            </div>
-          </div>
-          <p className="eg-spawn">Initially spawns Winged Halberd-Knight ×1 and Volkodlak Basher ×2; more spawn as the previous are defeated.</p>
-        </div>
-        <div className="eg-half">
-          <span className="gi-label">Second half</span>
-          <div className="eg-waves">
-            <div className="eg-wave">
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                </span>
-                <figcaption>Cutting Edge Fire Support Ground Effect Landcruiser</figcaption>
-              </figure>
-            </div>
-            <i className="eg-then" aria-hidden="true" />
-            <div className="eg-wave">
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                </span>
-                <figcaption>Cutting Edge Fire Support Ground Effect Landcruiser</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article className="gi-box eg-ch" data-n="III">
-        <header>
-          <b>Chamber 3</b>
-          <span>Lv. 76</span>
-        </header>
-        <div className="eg-stars">
-          <span className="gi-label">Time left</span>
-          <ul>
-            <li>
-              <span aria-hidden="true">★</span>
-              180s
-            </li>
-            <li>
-              <span aria-hidden="true">★★</span>
-              300s
-            </li>
-            <li>
-              <span aria-hidden="true">★★★</span>
-              420s
-            </li>
-          </ul>
-        </div>
-        <div className="eg-half">
-          <span className="gi-label">First half</span>
-          <div className="eg-waves">
-            <div className="eg-wave">
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                  <b>×2</b>
-                </span>
-                <figcaption>Juvenile Tree Segment</figcaption>
-              </figure>
-            </div>
-            <i className="eg-then" aria-hidden="true" />
-            <div className="eg-wave">
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                  <b>×2</b>
-                </span>
-                <figcaption>Juvenile Tree Segment</figcaption>
-              </figure>
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                </span>
-                <figcaption>Rugged Elder Leshy</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-        <div className="eg-half">
-          <span className="gi-label">Second half</span>
-          <div className="eg-waves">
-            <div className="eg-wave">
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                </span>
-                <figcaption>Cutting Edge Fire Support Ground Effect Landcruiser</figcaption>
-              </figure>
-              <figure className="eg-foe">
-                <span className="eg-foe-pic">
-                  <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-                </span>
-                <figcaption>Cutting Edge All-Purpose Storm Landcruiser</figcaption>
-              </figure>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-  <div className="eg-floor" data-floor="10" role="tabpanel" data-gk="" inert />
-  <div className="eg-floor" data-floor="11" role="tabpanel" data-gk="" inert />
-  <div className="eg-floor" data-floor="12" role="tabpanel" data-gk="" inert />
-</>
-);
-const GK10 = (
-<>
-  <span>Season 29, Nov 1 to Nov 30 (version 7.1).</span>
-</>
-);
-const GK11 = (
-<>
-  <div data-gk="" inert>
-    <span className="gi-label">Resets in</span>
-    <span className="gi-ends" data-end-srv="1796068799">16d 14h</span>
-  </div>
-  <div data-gk="" inert>
-    <span className="gi-label">Reward</span>
-    <span className="gi-primo">
-      <img width="18" height="18" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-      1,000
-    </span>
-  </div>
-</>
-);
-const GK12 = (
-<>
-  <div className="eg-th-main" data-gk="" inert>
-    <div>
-      <span className="gi-label">Elements</span>
-      <div className="eg-els">
-        <span className="eg-el">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-          Hydro
-        </span>
-        <span className="eg-el">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-          Electro
-        </span>
-        <span className="eg-el">
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'/%3E" alt="" />
-          Geo
-        </span>
-      </div>
-    </div>
-    <div>
-      <span className="gi-label">Opening characters</span>
-      <div className="eg-whos">
-        <a className="eg-who-a">
-          <figure className="eg-who">
-            <span className="gi-tile r5">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-            <figcaption>Yelan</figcaption>
-          </figure>
-        </a>
-        <a className="eg-who-a">
-          <figure className="eg-who">
-            <span className="gi-tile r4">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-            <figcaption>Aino</figcaption>
-          </figure>
-        </a>
-        <a className="eg-who-a">
-          <figure className="eg-who">
-            <span className="gi-tile r5">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-            <figcaption>Flins</figcaption>
-          </figure>
-        </a>
-        <a className="eg-who-a">
-          <figure className="eg-who">
-            <span className="gi-tile r4">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-            <figcaption>Fischl</figcaption>
-          </figure>
-        </a>
-        <a className="eg-who-a">
-          <figure className="eg-who">
-            <span className="gi-tile r5">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-            <figcaption>Zhongli</figcaption>
-          </figure>
-        </a>
-        <a className="eg-who-a">
-          <figure className="eg-who">
-            <span className="gi-tile r4">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-            <figcaption>Kachina</figcaption>
-          </figure>
-        </a>
-      </div>
-      <p className="eg-bless">After the above characters join your party, Max HP, ATK, and DEF are increased by 20%.</p>
-    </div>
-    <div>
-      <span className="gi-label">Special guest stars</span>
-      <div className="eg-whos">
-        <a className="eg-who-a">
-          <figure className="eg-who">
-            <span className="gi-tile r5">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-          </figure>
-        </a>
-        <a className="eg-who-a">
-          <figure className="eg-who">
-            <span className="gi-tile r5">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-          </figure>
-        </a>
-        <a className="eg-who-a">
-          <figure className="eg-who">
-            <span className="gi-tile r5">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-          </figure>
-        </a>
-        <a className="eg-who-a">
-          <figure className="eg-who">
-            <span className="gi-tile r4">
-              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'/%3E" alt="" />
-            </span>
-          </figure>
-        </a>
-      </div>
-    </div>
-  </div>
-  <div className="eg-th-foes" data-gk="" inert>
-    <span className="gi-label">Featured enemies</span>
-    <ul>
-      <li>
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-        <b>Jadeplume Terrorshroom</b>
-        <span>Lv. 90</span>
-      </li>
-      <li>
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-        <b>Lord of the Hidden Depths: Whisperer of Nightmares</b>
-        <span>Lv. 92</span>
-      </li>
-      <li>
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-        <b>Battle-Hardened Samachurl</b>
-        <span>Lv. 95</span>
-      </li>
-      <li>
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'/%3E" alt="" />
-        <b>Radiant Moonfly</b>
-        <span>Lv. 100</span>
-      </li>
-    </ul>
-  </div>
-</>
-);
-const GK13 = (
-<>
-  <span>The boss challenge domain in Liyue's Sal Terrae, Nov 11 to Dec 14.</span>
-</>
-);
-const GK14 = (
-<>
-  <div data-gk="" inert>
-    <span className="gi-label">Resets in</span>
-    <span className="gi-ends" data-end-srv="1797278399">30d 14h</span>
-  </div>
-</>
-);
-const GK15 = (
-<>
-  <article className="gi-box eg-sty" data-gk="" inert>
-    <div className="eg-sty-art">
-      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1080' height='390'/%3E" alt="" />
-    </div>
-    <div className="eg-sty-body">
-      <p>A strange Ley Line Disturbance has once again appeared, this time in Liyue's Sal Terrae. You must breach the depths of this unpredictable Domain, for only by defeating powerful foes can the turmoil be quelled... Of course, where danger awaits, so too do extraordinary treasures...</p>
-    </div>
-  </article>
-</>
-);

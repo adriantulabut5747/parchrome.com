@@ -5,10 +5,14 @@
 // of the 8 most played (share of games, win rate under each bar). 5. The Card Wall: every card, brighter = more played
 // (?wall= keeps the sort). Every Golden Knight line with a window gets the data's dates + how long ago ("Oct 29–30, 2 weeks ago").
 // Data = cr-decks.json + cr-cards.json (scripts/cr-meta.mjs, daily). Real numbers only: a failed file says so.
+// Dec 22 2026: the hero is "Spread" (Adrian's pick off the header canvas, mirrored): the title on the left, the five best
+// crown decks on the right, one at a time, fanned like a hand. Under the hero: the two clocks we could verify, then Every page, Top 10, Crown decks, Win conditions, the slots
+// (evos, heroes, tower troops) and the Card Wall. Styles: ./lobby.css.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import gameNav from '~/data/game-nav.json';
 import * as CR from './core';
 import { CardImg, CopyKey, updated, verdict, when } from './parts';
+import './lobby.css';
 
 const POOL = 12; // Steal another deals from the 12 most played
 const CROWN_POOL = 30; // Crown decks = the best win rates among this many most played (a big sample each, so no lucky streak tops it)
@@ -21,7 +25,8 @@ const NOTES: Record<string, string> = { usage: 'Share of decks that run it', wr:
 const FAIL = <p className="crl-fail">This didn't load. Refresh the page to try again.</p>;
 
 type Lobbied = CR.DeckRow & CR.DeckName & { avg: number; verdict: string; rank: number };
-interface Data { decks: CR.DecksFile; cards: CR.CardsFile; list: Lobbied[]; byGames: Lobbied[] }
+interface TopPlayer { rank: number; tag: string; name: string; elo?: number; clan?: string; deck?: CR.Deck | null; tower?: number }
+interface Data { decks: CR.DecksFile; cards: CR.CardsFile; list: Lobbied[]; byGames: Lobbied[]; top: TopPlayer[] | null }
 
 interface NavPage { name: string; link?: string; icon?: string; sub?: string; soon?: boolean }
 const PAGES = ((gameNav as unknown as Record<string, { groups: Array<{ name: string; pages?: NavPage[] }> }>)['clash-royale']?.groups || [])
@@ -29,6 +34,9 @@ const PAGES = ((gameNav as unknown as Record<string, { groups: Array<{ name: str
 const isLive = (p: NavPage) => !!p.link && !p.soon;
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
+const pct = (n: number) => n.toFixed(1) + '%';
+const crowns = (data: Data, n = 6) => [...data.byGames.slice(0, CROWN_POOL)].sort((a, b) => b.winRate - a.winRate).slice(0, n);
+const art = (p: string) => CR.u('/images/clash-royale/' + p);
 
 export function Lobby() {
   const [data, setData] = useState<Data | null>(null);
@@ -36,8 +44,8 @@ export function Lobby() {
 
   useEffect(() => {
     let on = true;
-    Promise.all([CR.json<CR.DecksFile>('/cr-decks.json'), CR.cards()])
-      .then(([decks, cards]) => {
+    Promise.all([CR.json<CR.DecksFile>('/cr-decks.json'), CR.cards(), CR.json<{ players?: TopPlayer[] }>('/cr-top.json').catch(() => null)])
+      .then(([decks, cards, top]) => {
         if (!on) return;
         const { byId } = cards;
         const list = decks.decks.map(d0 => {
@@ -46,12 +54,12 @@ export function Lobby() {
         });
         const byGames = [...list].sort((a, b) => b.games - a.games);
         byGames.forEach((d, i) => (d.rank = i + 1));
-        setData({ decks, cards, list, byGames });
+        const players = top?.players ? top.players.filter(p => p && p.tag).sort((a, b) => a.rank - b.rank) : null;
+        setData({ decks, cards, list, byGames, top: players });
       })
       .catch(e => { console.error(e); if (on) setFailed(true); });
     return () => { on = false; };
   }, []);
-
   const deckWhen = data?.decks.from && data.decks.to ? when(data.decks.from, data.decks.to) : '';
   const cardsWhen = data?.cards.from && data.cards.to ? when(data.cards.from, data.cards.to) : '';
   const soon = PAGES.filter(p => !isLive(p));
@@ -59,13 +67,14 @@ export function Lobby() {
   return (
     <>
       <Hero data={data} failed={failed} />
+      <Clocks />
       {/* EVERY PAGE (moved under the hero, Nov 13 2026): live pages as cards, the "soon" ones as one quiet line.
           From game-nav.json, so a page that ships moves from the line to the cards by itself. */}
       <section className="ct-sec crp-sec" aria-labelledby="crpT">
         <header className="ct-head">
           <h2 className="ct-title" id="crpT">Every page</h2>
           <div className="cv-say">
-            <img className="cv-face cr-knight" src={CR.u('/images/clash-royale/knight/face-mew.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
+            <img className="cv-face cr-knight" src={art('knight/face-mew.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
             <p><b>Goldie</b>Oh hi! Pick a page and dash in. More are on the way while I fix my hair.</p>
           </div>
         </header>
@@ -87,13 +96,28 @@ export function Lobby() {
           )}
         </div>
       </section>
+      {/* TOP 10 (Dec 21 2026): the ten best right now with the deck each last played (cr-top.json); a row = their drawer on the Leaderboard */}
+      <section className="ct-sec crt-sec" aria-labelledby="crtT">
+        <header className="ct-head crl-head">
+          <div>
+            <h2 className="ct-title" id="crtT">Top 10 right now</h2>
+            <div className="cv-say">
+              <img className="cv-face cr-knight" src={art('knight/face-shock.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
+              <p><b>Goldie</b>The ten best players in the world and the deck each one last played. Tap a name for their page, or copy the deck.</p>
+            </div>
+          </div>
+          {' '}
+          <a className="cr-key crl-all" href={CR.u('/clash-royale/leaderboard')}>Leaderboard{GO}</a>
+        </header>
+        {failed ? FAIL : data && <Top10 data={data} />}
+      </section>
       {/* CROWN DECKS: the 6 best win rates among the 30 most played (phones: 3). Nov 2 2026, Adrian */}
       <section className="ct-sec" aria-labelledby="crlDecksT">
         <header className="ct-head crl-head">
           <div>
             <h2 className="ct-title" id="crlDecksT">Crown decks</h2>
             <div className="cv-say">
-              <img className="cv-face cr-knight" src={CR.u('/images/clash-royale/knight/face.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
+              <img className="cv-face cr-knight" src={art('knight/face.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
               <p><b>Goldie</b>The six best win rates among the 30 decks the top 1,000 players use most<span className="cr-when" data-when="">{deckWhen}</span>. Copy one and climb.</p>
             </div>
           </div>
@@ -109,18 +133,29 @@ export function Lobby() {
         <header className="ct-head">
           <h2 className="ct-title" id="crxT">Win conditions</h2>
           <div className="cv-say">
-            <img className="cv-face cr-knight" src={CR.u('/images/clash-royale/knight/face-laugh.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
+            <img className="cv-face cr-knight" src={art('knight/face-laugh.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
             <p><b>Goldie</b>What the top 1,000 players took towers with<span className="cr-when" data-when="">{deckWhen}</span>. The taller the bar, the more games it was in. Tap one for its decks.</p>
           </div>
         </header>
         <div className="crx" id="crxChart">{failed ? FAIL : data && <WinCons data={data} />}</div>
+      </section>
+      {/* THE SLOTS (Dec 21 2026): which evolution, hero and tower troop the top 1,000 put in, from cr-cards.json */}
+      <section className="ct-sec" aria-labelledby="crsT">
+        <header className="ct-head">
+          <h2 className="ct-title" id="crsT">Evos, heroes and towers</h2>
+          <div className="cv-say">
+            <img className="cv-face cr-knight" src={art('knight/face.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
+            <p><b>Goldie</b>The special slots: which evolutions, heroes and tower troops the top 1,000 picked<span className="cr-when" data-when="cards">{cardsWhen}</span>. I'd pick me, but I'm not on the list.</p>
+          </div>
+        </header>
+        {failed ? FAIL : data && <Slots cards={data.cards} />}
       </section>
       {/* THE CARD WALL: every card, brighter = more played by the top 1,000; tap = every deck with it */}
       <section className="ct-sec ct-sec--last" aria-labelledby="crwT">
         <header className="ct-head">
           <h2 className="ct-title" id="crwT">The Card Wall</h2>
           <div className="cv-say">
-            <img className="cv-face cr-knight" src={CR.u('/images/clash-royale/knight/face.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
+            <img className="cv-face cr-knight" src={art('knight/face.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
             <p><b>Goldie</b>Every card in the game, brighter the more the top 1,000 players used it<span className="cr-when" data-when="cards">{cardsWhen}</span>. Tap one to see every deck with it. I'm the shiny one.</p>
           </div>
         </header>
@@ -130,14 +165,14 @@ export function Lobby() {
   );
 }
 
-// a hand: 8 card pictures, each a link to "every deck with it" (cost drops only where the cards are big enough)
+// a hand: 8 card pictures, each a link to "every deck with it" (cost drops only where the cards are big enough).
 function Hand({ deck, byId, cost = true }: { deck: CR.Deck; byId: Map<number, CR.Card>; cost?: boolean }) {
   return (
     <>
       {deck.map(([id, e], i) => {
         const n = (e === 1 ? 'Evo ' : e === 2 ? 'Hero ' : '') + (byId.get(id)?.name || id);
         return (
-          <li key={i} style={vars({ '--i': i })}>
+          <li key={id + '-' + i} style={vars({ '--i': i })}>
             <a className="crd-card" href={CR.u('/clash-royale/decks?with=' + id)} title={n + ': every deck with it'}>
               <CardImg id={id} evo={e} alt={n} w={150} h={200} />
               {cost && <span className="crd-cost">{byId.get(id)?.elixir ?? '?'}</span>}
@@ -149,77 +184,169 @@ function Hand({ deck, byId, cost = true }: { deck: CR.Deck; byId: Map<number, CR
   );
 }
 const variants = (deck: CR.Deck, byId: Map<number, CR.Card>) => CR.specials(deck, byId).join(' · ') || 'No evolutions';
+// win conditions: every listed deck's games go to its win condition (decks without one only count in the total)
+function winCons(data: Data) {
+  const total = data.list.reduce((s, d) => s + d.games, 0) || 1;
+  const wcs = new Map<number, { id: number; games: number; wins: number; decks: number }>();
+  for (const d of data.list) {
+    if (!d.hasWin || d.wincon == null) continue;
+    const w = wcs.get(d.wincon) || { id: d.wincon, games: 0, wins: 0, decks: 0 };
+    w.games += d.games;
+    w.wins += d.wins ?? (d.winRate * d.games) / 100;
+    w.decks++;
+    wcs.set(d.wincon, w);
+  }
+  return { total, top: [...wcs.values()].sort((a, b) => b.games - a.games).slice(0, 8) };
+}
 
-// ---- 1. hero: the battle count in the copy, the day in the kicker, and Steal the crown ----
+// ---- the hero (Dec 22 2026, "Spread"): the title on the left; on the right the five best win rates of the 30 most played
+// (the Crown decks' first five), one at a time, its eight cards fanned like a hand. Shorter than the canvas board (Adrian). ----
+const BACK = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" /></svg>;
 function Hero({ data, failed }: { data: Data | null; failed: boolean }) {
-  const [at, setAt] = useState(-1);
-  const crown = useRef<HTMLImageElement>(null);
-  const pool = data ? data.byGames.slice(0, POOL) : [];
-  const steal = () => {
-    const n = Math.floor(Math.random() * pool.length);
-    setAt(was => (pool.length > 1 && n === was ? (n + 1) % pool.length : n));
-  };
-  // the first deal as soon as the decks are in
-  useEffect(() => { if (data) steal(); }, [data]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    const c = crown.current;
-    if (at < 0 || !c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    c.classList.remove('is-grab');
-    void c.offsetWidth;
-    c.classList.add('is-grab');
-  }, [at]);
-  const d = at >= 0 ? pool[at] : undefined;
+  const decks = useMemo(() => (data ? crowns(data, 5) : []), [data]);
+  const [at, setAt] = useState(0);
+  const n = decks.length;
+  const d = decks[at];
   const byId = data?.cards.byId;
-
+  const step = (by: number) => setAt(i => (i + by + n) % n);
   return (
-    <section className="crh" aria-labelledby="crhTitle">
-      <div className="crh-art" aria-hidden="true">
-        <img src={CR.u('/images/clash-royale/lobby/throne.webp')} alt="" width="1000" height="502" fetchPriority="high" decoding="async" />
-      </div>
-      <div className="crh-copy">
-        <p className="crh-eye">
-          <span>Clash Royale</span>
-          <span>Path of Legends top 1,000</span>
-          <span id="crhDate">{data ? updated(data.decks.updated) : 'Updated daily'}</span>
-        </p>
-        <h1 className="crh-title" id="crhTitle"><span className="crh-title-line">The crown is</span> <em>up for grabs.</em></h1>
-        <p className="crh-desc">
-          The decks winning at the very top, counted from <b id="crhBattles">{data ? CR.num(data.decks.battles) : 'thousands of'}</b> ranked battles. Steal one and copy it straight into your game.
-        </p>
-        {/* STEAL THE CROWN: a random deck of the 12 most played, dealt as a hand ("Steal another" deals the next) */}
-        <aside className="crh-steal" aria-labelledby="crhDeck" data-v={d?.verdict}>
-          <header className="crh-steal-head">
-            <img className="crh-crown" id="crhCrown" ref={crown} src={CR.u('/images/clash-royale/lobby/crown-red.webp')} alt="" width="52" height="39" decoding="async" />
-            {' '}
-            <div className="crh-steal-id" aria-live="polite">
-              <small id="crhRank">{d ? 'Most played #' + d.rank : 'Stolen from the top'}</small>
-              {' '}
-              <h2 className="crh-deck" id="crhDeck">{d ? d.name : failed ? "The decks didn't load" : ' '}</h2>
-              <p className="crh-var" id="crhVar">{d && byId ? variants(d.cards, byId) + ' · ' + d.avg.toFixed(1) + ' elixir' : failed ? 'Refresh the page to try again.' : ' '}</p>
-            </div>
-            <div className="crh-wr">
-              <b id="crhWr">{d ? d.winRate.toFixed(1) + '%' : '–'}</b>
-              <small id="crhGames">{d ? CR.num(d.games) + ' games' : 'win rate'}</small>
-            </div>
-          </header>
-          <ol className="crh-hand" id="crhHand" aria-label="Cards">{d && byId && <Hand deck={d.cards} byId={byId} />}</ol>
-          <div className="crh-steal-keys">
-            <button type="button" className="cr-key cr-key--red" id="crhSteal" disabled={failed} onClick={() => data && steal()}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 7 11l5-6.5 5 6.5 4-3.5-1.5 11h-15z" /></svg>
-              Steal another
-            </button>
-            {' '}
-            {d ? (
-              <CopyKey className="cr-key" id="crhCopy" copyKey="steal" deck={d.cards} tower={d.tower} title={null}>Copy deck</CopyKey>
-            ) : (
-              <a className="cr-key" id="crhCopy" href={CR.u('/clash-royale/decks')} rel="noopener">Copy deck</a>
-            )}
-            {' '}
-            <a className="cr-key crh-pen" id="crhEdit" href={d ? CR.builderLink(d.cards, d.tower) : CR.u('/clash-royale/deck-builder')} aria-label="Edit in the Deck Builder" title="Edit in the Deck Builder">{PEN}</a>
+    <section className="crv" aria-labelledby="crhTitle">
+      <div className="crv-bg" aria-hidden="true"><img src={art('banner-battle.webp')} alt="" width="1800" height="1013" fetchPriority="high" decoding="async" /></div>
+      <div className="crv-in">
+        <header className="crv-head">
+          <p className="crv-eye"><span>Ranked top 1,000</span><span>{data ? updated(data.decks.updated) : 'Updated daily'}</span></p>
+          <h1 className="crv-title" id="crhTitle">Clash<br /><em>Royale</em></h1>
+          <p className="crv-desc">Decks the top 1,000 win with, the #1 player in the world, and a deck builder that copies straight into the game.</p>
+          <div className="crv-keys">
+            <a className="cr-key" href={CR.u('/clash-royale/decks')}>All decks</a>
+            <a className="cr-key" href={CR.u('/clash-royale/deck-builder')}>Deck builder</a>
           </div>
-        </aside>
+        </header>
+        <div className="crv-deck" aria-live="polite">
+          <ol className="crv-fan" aria-label="Cards" key={d ? CR.key(d.cards) : 'none'}>{d && byId && <Hand deck={d.cards} byId={byId} cost={false} />}</ol>
+          <small>Deck {n ? at + 1 : 1} of {n || 5} · wins most</small>
+          <h2>{d ? d.name : failed ? "The decks didn't load" : ' '}</h2>
+          <p>{d ? <><b>{pct(d.winRate)}</b> win · {CR.num(d.games)} games</> : failed ? 'Refresh the page to try again.' : ' '}</p>
+          <div className="crv-act">
+            {d ? <CopyKey className="cr-key cr-key--red crv-copy" copyKey={'hero-' + at} deck={d.cards} tower={d.tower} title={null}>Copy deck</CopyKey> : <a className="cr-key cr-key--red crv-copy" href={CR.u('/clash-royale/decks')}>Copy deck</a>}
+            <div className="crv-nav">
+              <button type="button" aria-label="Previous deck" disabled={n < 2} onClick={() => step(-1)}>{BACK}</button>
+              <button type="button" aria-label="Next deck" disabled={n < 2} onClick={() => step(1)}>{GO}</button>
+            </div>
+            <a className="art-all crv-all" href={CR.u('/clash-royale/decks')}>View all{GO}</a>
+          </div>
+        </div>
       </div>
     </section>
+  );
+}
+
+// ---- the clocks we could verify (Dec 21 2026): the season ends on the first Monday of each month (Supercell gives no hour,
+// so it's counted in days), and war decks refresh at 10:00 UTC every day (Supercell, Clan Wars 2 notes). Drawn after
+// hydration: the time is the visitor's. ----
+function Clocks() {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    setNow(new Date());
+    const t = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  const day = now && new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const firstMonday = (y: number, m: number) => { const d = new Date(y, m, 1); d.setDate(1 + ((8 - d.getDay()) % 7)); return d; };
+  let end = day && firstMonday(day.getFullYear(), day.getMonth());
+  if (day && end && end <= day) end = firstMonday(day.getFullYear(), day.getMonth() + 1);
+  const days = day && end ? Math.round((+end - +day) / 864e5) : null;
+  const isNew = day && +firstMonday(day.getFullYear(), day.getMonth()) === +day;
+  const war = now && new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + (now.getUTCHours() >= 10 ? 1 : 0), 10));
+  const left = now && war ? Math.max(0, Math.floor((+war - +now) / 1000)) : null;
+  const hms = (s: number) => [Math.floor(s / 3600), Math.floor((s % 3600) / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':');
+  return (
+    <section className="crk" aria-label="Clocks">
+      <div className="crk-c">
+        <img src={art('lobby/crown-blue.webp')} alt="" width="400" height="300" loading="lazy" decoding="async" />
+        <p><small>{isNew ? 'New season' : 'Season ends'}</small><b>{isNew ? 'Today' : days != null ? `${days} day${days === 1 ? '' : 's'}` : '–'}</b><span>{end ? end.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) : 'First Monday of the month'}</span></p>
+      </div>
+      <div className="crk-c">
+        <img src={art('nav/river-race.webp')} alt="" width="96" height="96" loading="lazy" decoding="async" />
+        <p><small>War decks refresh</small><b className="crk-t">{left != null ? hms(left) : '–'}</b><span>Every day at 10:00 UTC{war ? ` (${war.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} your time)` : ''}</span></p>
+      </div>
+    </section>
+  );
+}
+
+// ---- Top 10: the ten best, each with the deck they last played; a row opens their drawer on the Leaderboard ----
+function Top10({ data }: { data: Data }) {
+  const { byId } = data.cards;
+  const list = (data.top || []).slice(0, 10);
+  if (!list.length) return <p className="crl-fail">The leaderboard didn't load. Refresh the page to try again.</p>;
+  return (
+    <ol className="crt">
+      {list.map(p => {
+        const deck = p.deck ? CR.order(p.deck, byId) : null;
+        return (
+          <li key={p.tag} className={'crt-row' + (p.rank <= 3 ? ' is-podium' : '')}>
+            <a className="crt-who" href={CR.u('/clash-royale/leaderboard?player=' + p.tag.replace('#', ''))}>
+              <span className="crt-rank">{p.rank}</span>
+              <span className="crt-name"><b>{p.name}</b><small>{p.clan || 'No clan'}</small></span>
+              <span className="crt-elo">{p.elo != null ? CR.num(p.elo) : ''}</span>
+            </a>
+            {deck ? (
+              <div className="crt-deck">
+                <span className="crt-hand" aria-label={CR.name(deck, byId).name}>{deck.map(([id, e], i) => <CardImg key={i} id={id} evo={e} w={150} h={200} alt={byId.get(id)?.name || ''} />)}</span>
+                <CopyKey className="cr-key crt-copy" copyKey={'t-' + p.tag} deck={deck} tower={p.tower} title={'Copy ' + p.name + "'s deck"}>Copy</CopyKey>
+              </div>
+            ) : <p className="crt-none">No ranked deck in their last 30 battles.</p>}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+// ---- The slots: evolutions and heroes by share of decks, tower troops by pick rate with their win rate ----
+function Slots({ cards }: { cards: CR.CardsFile }) {
+  const games = cards.games || cards.cards.reduce((s, c) => s + (c.games || 0), 0) || 1;
+  const evo = cards.cards.filter(c => c.evoGames).sort((a, b) => b.evoGames! - a.evoGames!).slice(0, 5);
+  const hero = cards.cards.filter(c => c.heroGames).sort((a, b) => b.heroGames! - a.heroGames!).slice(0, 5);
+  const towers = [...cards.towers].sort((a, b) => (b.usage || 0) - (a.usage || 0));
+  const col = (title: string, list: CR.Card[], e: 1 | 2, n: (c: CR.Card) => number) => {
+    const top = n(list[0]) || 1;
+    return (
+      <div className={'crs-col crs-col--' + (e === 1 ? 'evo' : 'hero')}>
+        <h3>{title}</h3>
+        <ol>
+          {list.map(c => (
+            <li key={c.id}>
+              <a href={CR.u('/clash-royale/decks?with=' + c.id)} title={`${e === 1 ? 'Evo' : 'Hero'} ${c.name}: every deck with ${c.name}`}>
+                <CardImg id={c.id} evo={e} w={150} h={200} />
+                <span className="crs-bar"><b>{c.name}</b><i style={vars({ '--w': n(c) / top })} /></span>
+                <span className="crs-v">{pct((n(c) / games) * 100)}<small>of decks</small></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  };
+  return (
+    <div className="crs">
+      {col('Evolutions', evo, 1, c => c.evoGames!)}
+      {col('Heroes', hero, 2, c => c.heroGames!)}
+      <div className="crs-col crs-col--tower">
+        <h3>Tower troops</h3>
+        <ol>
+          {towers.map(t => (
+            <li key={t.id}>
+              <span className="crs-tw">
+                <CardImg id={t.id} w={150} h={200} />
+                <span className="crs-bar"><b>{t.name}</b><i style={vars({ '--w': (t.usage || 0) / (towers[0].usage || 1) })} /></span>
+                <span className="crs-v">{pct(t.usage || 0)}<small className={(t.winRate || 0) >= 50 ? 'is-up' : undefined}>{t.games ? pct(t.winRate || 0) + ' win' : 'no games'}</small></span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
 
@@ -253,17 +380,7 @@ function CrownDecks({ data }: { data: Data }) {
 // in the total). Most played first, so the tallest bar (the peak, brightest) is on the left; y axis = % of games. ----
 function WinCons({ data }: { data: Data }) {
   const { byId } = data.cards;
-  const total = data.list.reduce((s, d) => s + d.games, 0) || 1;
-  const wcs = new Map<number, { id: number; games: number; wins: number; decks: number }>();
-  for (const d of data.list) {
-    if (!d.hasWin || d.wincon == null) continue;
-    const w = wcs.get(d.wincon) || { id: d.wincon, games: 0, wins: 0, decks: 0 };
-    w.games += d.games;
-    w.wins += d.wins ?? (d.winRate * d.games) / 100;
-    w.decks++;
-    wcs.set(d.wincon, w);
-  }
-  const top = [...wcs.values()].sort((a, b) => b.games - a.games).slice(0, 8);
+  const { total, top } = winCons(data);
   if (!top.length) return <p className="crl-fail">No win condition has enough games yet. Check back tomorrow.</p>;
   const share = (w: { games: number }) => (w.games / total) * 100;
   const peak = share(top[0]);

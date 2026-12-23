@@ -104,7 +104,7 @@ function DpCommands() {
 
 export function DataPacks() {
   return (
-    <JavaPage sub="Data Packs." sora>
+    <JavaPage title="Data Packs">
       <div className="mch-ch mch-ch--surface" id="ch-datapacks" role="region" aria-label="Data packs">
         <div className="mch-frame">
           <section className="mch-sec" id="mc-datapacks" aria-labelledby="mc-datapacks-t">

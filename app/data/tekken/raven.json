@@ -1,0 +1,44 @@
+{
+  "glow": "#4a5fa8",
+  "art": [0.879, 0.49],
+  "line": "A ninja who brings his own copies. Look left, and he is already on your right.",
+  "facts": [["10", "frames", "Fastest punish"], ["14", "frames", "Fastest launch, after a low"], ["+7", "on block", "His turn, even if they block the elbow"], ["83", "damage", "Best combo on this page"]],
+  "good": [
+    ["Gets in", "His sprint and crouch dash bring him to you in a moment, and he can stop either one."],
+    ["Owns the middle", "A great backdash and long moves. Every miss costs you."],
+    ["Clones", "In Heat his shadow attacks are only -3, so you can’t punish them."]
+  ],
+  "bad": [
+    ["Weak lows", "Slow enough to see, or too small to matter."],
+    ["Small quick punishes", "His jab punishes do little or end his turn."],
+    ["A lot of homework", "Three stances and many teleports, all with their own timing."]
+  ],
+  "learn": [
+    ["2,4", "Your first punish", "For anything that is -10. Safe, and it leaves you ahead."],
+    ["1+2", "The Heat starter", "Fast enough for -14, and safe. Use it a lot."],
+    ["f+4", "The launcher", "A long kick for moves that are -15 or worse. It is high, so they can duck it."],
+    ["ws1", "After you block a low", "Launches at -14. Only a few fighters can do that."],
+    ["b+1", "Keep your turn", "They block the elbow and you are far ahead. It is high, so mix in a mid."],
+    ["db+4", "The low", "Leaves you ahead. On a counter hit it launches."]
+  ],
+  "punish": {
+    "stand": [[10, "2,4"], [10, "1,2"], [12, "4,1"], [13, "db+2,1"], [14, "df+1,4"], [15, "f+4", 0], [15, "df+4,4,3"], [16, "df+2", 78]],
+    "crouch": [[11, "ws4"], [13, "ws2"], [14, "ws1", 77]]
+  },
+  "combos": [
+    {"name": "Uppercut", "from": ["df+2"], "list": [["Easy", 67, "BT.f+3 db+2,1 f,F+3 1 b+2,4,2 T! ws3,2"], ["Main", 78, "BT.d+2~D ws4 db+2 BT.3+4 f,F+3 d,df,f+1,2 T! 3+4 SZN.1+2 f,F+2"]]},
+    {"name": "Lance Kick", "from": ["f+4"], "list": [["Easy", 0, "BT.f+3 db+2,1 f,F+3 1 b+2,4,2 T! ws3,2"], ["Main", 0, "BT.d+2~D ws4 db+2 BT.3+4 f,F+3 d,df,f+1,2 T! 3+4 SZN.1+2 f,F+2"]]},
+    {"name": "Rising Uppercut", "from": ["ws1"], "list": [["Easy", 67, "f,F+3 f,F+4 db+2,1~D SZN.3,2 T! d,df,f+1,2"], ["Main", 77, "f,F+3 f,F+4 4,1 BT.2,1~F CD 1,2 T! dash b+3+4 BT.2,1~F+3"]]},
+    {"name": "Black Hole", "from": ["qcf+4"], "list": [["Easy", 67, "BT.f+3 db+2,1 f,F+3 1 b+2,4,2 T! ws3,2"], ["Main", 78, "BT.d+2~D ws4 db+2 BT.3+4 f,F+3 d,df,f+1,2 T! 3+4 SZN.1+2 f,F+2"]]},
+    {"name": "Hydra Bite", "from": ["4~3"], "list": [["Easy", 71, "f,F+3 f,F+4 db+2,1~D SZN.3,2 T! d,df,f+1,2"], ["Main", 81, "f,F+3 f,F+4 4,1 BT.2,1~F CD 1,2 T! dash b+3+4 BT.2,1~F+3"]]},
+    {"name": "Counter hits", "from": ["ws2", "df+3", "3,3,4", "SZN.4"], "list": [["ws2", 83, "f,F+3 f,F+4 4,1 BT.2,1~F CD 1,2 T! dash b+3+4 BT.2,1~F+3"], ["df+3", 83, "f,F+3 f,F+4 4,1 BT.2,1~F CD 1,2 T! dash b+3+4 BT.2,1~F+3"], ["3,3,4", 0, "T! 3+4 SZN.1+2 f,F+4 db+2,1~D SZN.3,2"], ["SZN.4", 0, "f,F+4 db+2,1 b+2,4,2 T! d,df,f+1,2"]]},
+    {"name": "At the wall", "from": [], "list": [["Easy", 19, "1 db+2,1,1"], ["Main", 38, "b+3+4 BT f+2,4,2 T! b+2,2,3"]]}
+  ],
+  "versus": [
+    ["Punish the clones", "Outside Heat every clone attack is -13. Block it and hit back."],
+    ["Step the Heat Smash", "It is the easiest one in the game to walk around."],
+    ["Stand and wait", "His lows are weak. Block standing, and let him take the risk."]
+  ],
+  "stances": [["BT", "Labyrinth, back turned", "b+3+4"], ["SZN", "Soulzone", "3+4"], ["CD", "crouch dash", "qcf"]],
+  "taken": "2026-12-22"
+}

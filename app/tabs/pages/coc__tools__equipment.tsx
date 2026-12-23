@@ -1,61 +1,22 @@
 // /coc/tools/equipment: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import { ToolBanner } from '~/sections/coc/Banner';
+import '~/sections/coc/tools.css';
+
 export function Body() {
   return (
     <>
       <div className="coc-content">
-        {/* TOOL BANNER -- same block as every Tools page (coc-tools.css).
-                Art: clashofclans/tools-header.webp. */}
-        <div className="tb">
-          <img className="tb-art" src="/clashofclans/tools-header.webp" alt="" decoding="async" fetchPriority="high" />
-          {' '}
-          <div className="tb-body">
-            <a className="tb-back" href="/coc/tools/">
-              <span className="tb-back-text">Back to tools</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-            {' '}
-            <img className="tb-icon" src="/icons/fireball.webp" alt="" />
-            {' '}
-            <div className="tb-copy">
-              <h1 className="tb-title">
-                Hero{' '}
-                <em>equipment</em>
-              </h1>
-              <p className="tb-desc">Every hero equipment’s stats at each level, the ore it costs, and how to use it.</p>
-            </div>
-          </div>
-        </div>
-        {/* GUIDE -- one box holding this page's content (the army maker's box
-           look). Built by coc-guides.js from its JSON file; the markup here is
-           only the frame. */}
-        <section className="am gd" id="guide" aria-labelledby="gd-title">
-          <header className="am-head">
-            <div>
-              <h2 className="am-title" id="gd-title">All hero equipment</h2>
-              <div className="cv-say">
-                <img className="cv-face" src="/images/coc/villager/face-flat.webp" alt="" width="44" height="44" decoding="async" />
-                <p>
-                  <b>Villager</b>
-                  Tap any piece for its stats at every level, the ore it costs, what to pair it with and how to use it.
-                </p>
-              </div>
-            </div>
-          </header>
-          <div className="am-part gd-part">
-            <div className="gd-eq-tools">
-              <div className="gd-chips gd-eq-heroes" id="eqHero" role="group" aria-label="Show one hero's equipment" />
-              <div className="gd-eq-sortrow">
-                <span className="gd-eq-count" id="eqCount" />
-                {' '}
-                <div className="gd-chips" id="eqSort" role="group" aria-label="Sort equipment" />
-              </div>
-            </div>
-            <div className="gd-eq-grid" id="eqGrid" data-src="/coc-equipment.json" />
-          </div>
+        <ToolBanner title="Hero equipment" icon="/icons/fireball.webp" about="Every level">
+          Every piece and what it does at each level. Pick a hero, or tap a piece.
+        </ToolBanner>
+        {/* The six heroes are the filter; under them each hero's pieces, the most used by the world's top 200 first.
+           Built by coc-guides.wire.ts from coc-equipment.json. */}
+        <section className="gd ct ct-eq" id="guide" aria-label="Hero equipment">
+          <div className="eqh" id="eqHero" role="group" aria-label="Show one hero's equipment" />
+          <p className="ct-note" id="eqNote" />
+          <div id="eqGrid" data-src="/coc-equipment.json" />
         </section>
         {/* INSPECT (Oct 25 2026, the Genshin Artifacts panel in CoC dress; coc-guides.css "EQUIPMENT PANEL"):
                    a <dialog> holding one panel, centred on desktop, a sheet from the bottom on phones (drag the
@@ -120,11 +81,11 @@ export function Body() {
             <div className="t18-faq-list">
               <details className="t18-faq-item">
                 <summary>Where do the numbers come from?</summary>
-                <p>The Clash of Clans wiki’s level tables, checked on September 30, 2026. Supercell changes equipment in balance updates, so a number can be out of date for a few days after one.</p>
+                <p>The Clash of Clans wiki’s level tables, checked on December 22, 2026. Supercell changes equipment in balance updates, so a number can be out of date for a few days after one.</p>
               </details>
               <details className="t18-faq-item">
-                <summary>What’s the difference between common and epic?</summary>
-                <p>Common equipment goes up to level 18 and costs Shiny and Glowy Ore. Epic equipment goes up to level 27, also needs Starry Ore, and comes from event shops or the Trader.</p>
+                <summary>What’s the difference between common, epic and legendary?</summary>
+                <p>Common equipment goes up to level 18 and costs Shiny and Glowy Ore. Epic goes up to level 27 and also needs Starry Ore. Legendary, new in December 2026 with the Blizzard Axe, goes up to level 33.</p>
               </details>
               <details className="t18-faq-item">
                 <summary>Why does my equipment need a higher Blacksmith?</summary>

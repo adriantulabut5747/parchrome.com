@@ -4,7 +4,7 @@
 // data as the rest of the shell, so the answer is the same at build time
 // (prerendered HTML) and in the browser.
 //
-// Sources: game-nav.json (game sections with groups, About, Tekken),
+// Sources: game-nav.json (game sections with groups, About),
 // coc-nav-data.json (Clash of Clans), articles.json (articles by game).
 
 import articlesJson from '~/data/articles.json';
@@ -49,16 +49,15 @@ export interface SubStep { name: string; href: string | null }
 export interface SubNav {
   /** The section itself, shown on the left of the top bar. */
   id: { name: string; href: string; img?: string; svg?: string };
-  accent: string; // the game's colour: underline, current tile, focus
   trail: SubStep[];
   tabs: SubTab[];
   label: string; // the tabs' accessible name
 }
 
-interface SidebarGame { name: string; icon?: string; link: string; activePrefix?: string; activeOn?: string[]; card?: { glow?: string } }
+interface SidebarGame { name: string; icon?: string; link: string; activePrefix?: string; activeOn?: string[] }
 const sidebar = sidebarJson as unknown as { topBox: SidebarGame[]; games: SidebarGame[] };
 const articles = articlesJson as unknown as {
-  games: Record<string, { name: string; link?: string; icon?: string; glow?: string }>;
+  games: Record<string, { name: string; link?: string; icon?: string }>;
   articles: { id: string; game: string; category?: string; title: string; image?: string; status?: string }[];
 };
 interface CocTh { id: string; label: string; layoutHref: string; armyHref: string; navIcon: string; navArmyIcon: string }
@@ -68,9 +67,6 @@ const coc = cocJson as unknown as {
   guides: CocGuide[];
   primaryNav: Record<string, { href: string; label: string; icon?: string }>;
 };
-
-/** The site's own red: About, the articles hub and anything without a game. */
-const SITE_ACCENT = '#ff5a4f';
 
 const isSvg = (icon?: string) => !!icon && icon.charAt(0) === '<';
 // A few nav entries point at pictures on other sites, which can fail to load.
@@ -113,11 +109,17 @@ export function buildSubNav(current: string, gameKey: string | null | undefined,
   return game.groups ? groupsSubNav(gameKey, game, current, title, search) : pagesSubNav(gameKey, game, current, title);
 }
 
+/** Another game's pages, looked at from elsewhere: built as on its home, with nothing marked as the page you're on. */
+export function peekSubNav(link: string): SubNav | null {
+  const home = normalizePage(link);
+  const nav = buildSubNav(home, Object.keys(gameNav).find(k => normalizePage(gameNav[k].home) === home), '');
+  return nav && { ...nav, tabs: nav.tabs.map(t => ({ ...t, active: false })) };
+}
+
 function identity(current: string, fallback: { name: string; href: string }) {
   const g = sidebarGame(current);
   return {
     id: g ? { name: g.name, href: g.link, img: g.icon } : { name: fallback.name, href: fallback.href, img: '/icons/parchrome-logo.svg' },
-    accent: g?.card?.glow || SITE_ACCENT,
   };
 }
 
@@ -137,7 +139,7 @@ function groupsSubNav(key: string, game: NavSection, current: string, title: str
     for (const [k, v] of u.searchParams) if ((query.get(k) || defaults[k] || '').toLowerCase() !== v.toLowerCase()) return false;
     return true;
   };
-  const exact = (p: NavPage) => !p.soon && !!p.link && (isView(p) ? viewMatches(p.link) : normalizePage(p.link) === current);
+  const exact = (p: NavPage) => !p.soon && !p.noActive && !!p.link && (isView(p) ? viewMatches(p.link) : normalizePage(p.link) === current);
   const here = (p: NavPage) => exact(p) || (!p.soon && !isView(p) && !!p.activePrefix && underPrefix(current, p.activePrefix));
   // A view row ("SMGs") is the page you're on; its plain page row then isn't.
   const lit = (g: NavGroup, p: NavPage) => here(p) && !(!isView(p) && g.pages.some(o => o !== p && isView(o) && exact(o)));
@@ -168,7 +170,7 @@ function groupsSubNav(key: string, game: NavSection, current: string, title: str
   });
 
   // Trail: Game > Group > Page (> the item a page shows, like one character).
-  const { id, accent } = identity(current, { name: game.name, href: game.home });
+  const { id } = identity(current, { name: game.name, href: game.home });
   const trail: SubStep[] = [{ name: id.name, href: game.home }];
   for (const g of game.groups || []) {
     const page = g.pages.find(p => lit(g, p)) || g.pages.find(here);
@@ -187,10 +189,10 @@ function groupsSubNav(key: string, game: NavSection, current: string, title: str
   }
   // A page the nav doesn't list (Minecraft's HCPC): the game, then the page's own name.
   if (trail.length === 1 && current !== normalizePage(game.home)) trail.push({ name: pageNameFromTitle(title), href: current });
-  return { id, accent, trail, tabs, label: game.name + ' pages' };
+  return { id, trail, tabs, label: game.name + ' pages' };
 }
 
-// ---------- Sections with plain pages (About, Tekken): each page is a tab
+// ---------- Sections with plain pages (About): each page is a tab
 
 function pagesSubNav(key: string, game: NavSection, current: string, title: string): SubNav {
   const pages = game.pages || [];
@@ -202,14 +204,14 @@ function pagesSubNav(key: string, game: NavSection, current: string, title: stri
     active: !p.soon && !!p.link && normalizePage(p.link) === current,
     soon: !!p.soon,
   }));
-  const { id, accent } = key === 'about'
-    ? { id: { name: game.name, href: game.home, img: '/icons/parchrome-logo.svg' }, accent: SITE_ACCENT }
+  const { id } = key === 'about'
+    ? { id: { name: game.name, href: game.home, img: '/icons/parchrome-logo.svg' } }
     : identity(current, { name: game.name, href: game.home });
   const trail: SubStep[] = [{ name: id.name, href: game.home }];
   const here = pages.find(p => !p.soon && p.link && normalizePage(p.link) === current);
   if (here && normalizePage(here.link) !== normalizePage(game.home)) trail.push({ name: here.name, href: here.link! });
   else if (!here && current !== normalizePage(game.home)) trail.push({ name: pageNameFromTitle(title), href: current });
-  return { id, accent, trail, tabs, label: game.name + ' pages' };
+  return { id, trail, tabs, label: game.name + ' pages' };
 }
 
 // ---------- Clash of Clans (its own nav data)
@@ -249,13 +251,14 @@ function cocSubNav(current: string, title: string): SubNav {
       panel: {
         title: 'Tools', allHref: prim.guides.href, allLabel: 'All tools',
         tiles: coc.guides.map(g => ({
-          name: g.name || g.label || '', sub: tidySub(g.desc, g.name || g.label || ''), href: g.soon ? null : g.href, img: g.icon, on: guideOn(g),
+          name: g.name || g.label || '', sub: tidySub(g.desc, g.name || g.label || ''), href: g.soon ? null : g.href, img: g.icon,
+          on: guideOn(g),
         })),
       },
     },
   ];
 
-  const { id, accent } = identity(current, { name: 'Clash of Clans', href: '/coc/' });
+  const { id } = identity(current, { name: 'Clash of Clans', href: '/coc/' });
   const trail: SubStep[] = [{ name: id.name, href: prim.home.href }];
   const th = coc.townhalls.find(t => layoutOn(t) || armyOn(t));
   if (th) {
@@ -270,7 +273,7 @@ function cocSubNav(current: string, title: string): SubNav {
       if (normalizePage(g.href) !== current) trail.push({ name: pageNameFromTitle(title), href: current });
     }
   }
-  return { id, accent, trail, tabs, label: 'Clash of Clans pages' };
+  return { id, trail, tabs, label: 'Clash of Clans pages' };
 }
 
 // ---------- Articles: one tab per game that has articles
@@ -309,7 +312,6 @@ function articlesSubNav(current: string, title: string): SubNav {
   void title;
   return {
     id: { name: 'Articles', href: '/articles/', img: '/icons/articles.svg' },
-    accent: g?.glow || SITE_ACCENT,
     trail, tabs, label: 'Articles by game',
   };
 }

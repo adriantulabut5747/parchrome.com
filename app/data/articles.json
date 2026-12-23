@@ -248,6 +248,9 @@
       "title": "Fabric or Forge: Picking Your Mod Loader",
       "image": "/minecrafticons/modpackbanner.jpg",
       "status": "soon"
-    }
+    },
+    {"id": "economy", "game": "valorant", "category": "Guide", "title": "When to Buy, Save or Force", "image": "/images/valorant/maps/split.webp", "date": "2026-12-22", "status": "live", "read": 4},
+    {"id": "ranked", "game": "valorant", "category": "Guide", "title": "How Ranked Works: RR, Shields and Parties", "image": "/images/valorant/maps/ascent.webp", "date": "2026-12-22", "status": "live", "read": 5},
+    {"id": "first-agent", "game": "valorant", "category": "Guide", "title": "Your First Agent: Which of the Free Five?", "image": "/images/valorant/maps/the-range.webp", "date": "2026-12-22", "status": "live", "read": 4}
   ]
 }

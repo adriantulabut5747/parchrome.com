@@ -5,7 +5,7 @@
 
 import { makeGI, type Bag } from './dom';
 
-export function wire(root: HTMLElement, BAG: Bag) {
+export function wire(root: HTMLElement, BAG: Bag, go: (search: string) => void) {
   const GI = makeGI(BAG);
 
   const { esc } = GI;
@@ -17,8 +17,8 @@ export function wire(root: HTMLElement, BAG: Bag) {
   const ROWS = 5; // S to D
   const ELS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'];
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
-  const chip = (f, label, on, extra) =>
-    `<button type="button" class="tl-chip${extra ? ' ' + extra.cls : ''}" data-filter="${esc(f)}" aria-pressed="${on}"${extra ? ` title="${esc(label)}" aria-label="${esc(label)}"` : ''}>${extra ? extra.html : ''}<span>${esc(label)}</span></button>`;
+  const chip = (f, label, on, icon) =>
+    `<button type="button" class="gi-tab${on ? ' active' : ''}" data-filter="${esc(f)}" aria-pressed="${on}"${icon ? ` title="${esc(label)}" aria-label="${esc(label)}"` : ''}>${icon ? `<img src="${icon}" alt="" width="64" height="64">` : esc(label)}</button>`;
 
   const q0 = new URLSearchParams(location.search);
   const TYPE = ['weapons', 'artifacts'].includes(q0.get('type')) ? q0.get('type') : 'characters';
@@ -31,9 +31,9 @@ export function wire(root: HTMLElement, BAG: Bag) {
           .sort((a, b) => (b.release || 0) - (a.release || 0))
           .map((c) => ({ id: String(c.id - 10000000), name: c.name, img: c.icon, r: c.rarity, tag: (c.element || 'none').toLowerCase(), badge: c.element ? GI.elIcon(c.element.toLowerCase()) : '' })),
       filters: ['', ...ELS],
-      chips: (f) => chip('', 'All', !f) + ELS.map((e) => chip(e, cap(e), f === e, { cls: 'tl-el', html: `<img src="${GI.elIcon(e)}" alt="" width="64" height="64">` })).join(''),
+      chips: (f) => chip('', 'All', !f) + ELS.map((e) => chip(e, cap(e), f === e, GI.elIcon(e))).join(''),
       what: 'character',
-      title: (f) => (f ? cap(f) + ' characters ' : 'Characters ').toUpperCase(),
+      title: 'CHARACTERS ',
       file: 'genshin-character-tier-list.png',
     },
     weapons: {
@@ -46,7 +46,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
       filters: ['', 'Sword', 'Claymore', 'Polearm', 'Bow', 'Catalyst'],
       chips: (f) => ['', 'Sword', 'Claymore', 'Polearm', 'Bow', 'Catalyst'].map((t) => chip(t, t || 'All', f === t)).join(''),
       what: 'weapon',
-      title: (f) => (f ? f + 's ' : 'Weapons ').toUpperCase(),
+      title: 'WEAPONS ',
       file: 'genshin-weapon-tier-list.png',
     },
     artifacts: {
@@ -57,13 +57,21 @@ export function wire(root: HTMLElement, BAG: Bag) {
           .sort((a, b) => b.top - a.top || a.s.name.localeCompare(b.s.name))
           .map(({ s, top }) => ({ id: String(s.id), name: s.name, img: (s.pieces.find((p) => p.slot === 'Flower of Life') || s.pieces[0] || {}).art || '', r: top, tag: top >= 5 ? 'five' : 'four' })),
       filters: ['', 'five', 'four'],
-      chips: (f) => chip('', 'All sets', !f) + chip('five', '5★ sets', f === 'five') + chip('four', '4★ and below', f === 'four'),
+      chips: (f) => chip('', 'All sets', !f) + chip('five', '5★ sets', f === 'five') + chip('four', '4★ and lower', f === 'four'),
       what: 'set',
-      title: (f) => (f === 'five' ? '5★ artifact sets ' : f === 'four' ? '4★ artifact sets ' : 'Artifact sets ').toUpperCase(),
+      title: 'ARTIFACT SETS ',
       file: 'genshin-artifact-tier-list.png',
     },
   }[TYPE];
   const LAST = NAMES[ROWS - 1];
+  // Your own lists stay in this browser, one per type. A list opened from someone's link is left out, so it never
+  // takes the place of yours.
+  const KEY = 'gi-tier';
+  let kept = {};
+  try {
+    kept = JSON.parse(localStorage.getItem(KEY)) || {};
+  } catch (e) {}
+  const own = !q0.has('r') || location.search === '?' + kept[TYPE];
 
   const $ = (id) => document.getElementById(id);
   const box = $('tierlist');
@@ -80,34 +88,30 @@ export function wire(root: HTMLElement, BAG: Bag) {
   const tileEl = (id) => box.querySelector('.tl-tile[data-id="' + id + '"]');
   const ranked = () => rows().some((r) => r.querySelector('.tl-zone').children.length);
 
-  // This list's copy and keys; the other lists' [data-mode] blocks hide.
-  box.dataset.type = TYPE;
-  document.querySelectorAll('[data-mode]').forEach((el) => (el.hidden = el.dataset.mode !== TYPE));
+  // Another list: yours is kept (or, for one from a link, it's a Back away).
   document.querySelectorAll('#tlModes [data-type]').forEach((b) => {
-    b.classList.toggle('active', b.dataset.type === TYPE);
-    b.setAttribute('aria-selected', b.dataset.type === TYPE);
-    BAG.on(b, 'click', async () => {
-      if (b.dataset.type === TYPE) return;
-      const other = b.dataset.type;
-      if (ranked() && !(await ask('Switch to ' + other + '?', 'One list at a time: your ' + TYPE + ' tier list will be cleared. Copy its link first if you want to keep it.', 'Switch'))) return;
-      location.href = location.pathname + (other === 'characters' ? '' : '?type=' + other);
-    });
+    const on = b.dataset.type === TYPE;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on);
+    BAG.on(b, 'click', () => on || go(b.dataset.type === 'characters' ? '' : '?type=' + b.dataset.type));
   });
+  chipBox.innerHTML = LIST.chips('');
+  chipBox.classList.toggle('gi-els', TYPE === 'characters');
 
   LIST.load()
     .then((d) => {
       items = LIST.items(d);
       items.forEach((e) => (byId[e.id] = e));
       build();
-      load(q0);
+      load(own ? new URLSearchParams(kept[TYPE] || q0) : q0);
     })
     .catch((err) => {
       console.error('tier list data failed to load:', err);
-      pool.innerHTML = '<p class="gi-empty">Couldn’t load the list right now. Try again in a bit.</p>';
+      $('tlSheet').hidden = editBtn.hidden = importBtn.hidden = true;
+      box.querySelector('.tlb-pool').innerHTML = '<p class="gi-none">Couldn’t load the pictures right now. Try again in a bit.</p>';
     });
 
   function build() {
-    chipBox.innerHTML = LIST.chips('');
     pool.innerHTML = items
       .map(
         (e) =>
@@ -119,6 +123,15 @@ export function wire(root: HTMLElement, BAG: Bag) {
   }
 
   // ---- rows ---------------------------------------------------------------
+  // A tier's name can be written on only while "Edit tiers" is on.
+  function writable(n) {
+    if (!box.classList.contains('is-editing')) return (n.contentEditable = 'false');
+    try {
+      n.contentEditable = 'plaintext-only';
+    } catch (e) {
+      n.contentEditable = 'true'; // older Firefox; paste is cleaned below
+    }
+  }
   function addRow(name) {
     const row = document.createElement('div');
     row.className = 'tl-row';
@@ -133,8 +146,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
       '<button type="button" class="tl-key tl-del" aria-label="Remove this tier" title="Remove tier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>' +
       '</div>';
     const n = row.querySelector('.tl-name');
-    n.contentEditable = 'plaintext-only';
-    if (n.contentEditable !== 'plaintext-only') n.contentEditable = 'true'; // older Firefox; paste is cleaned below
+    writable(n);
     n.textContent = name;
     board.insertBefore(row, addBtn);
     return row;
@@ -162,6 +174,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
     refresh();
     save();
     r.querySelector('.tl-name').focus();
+    getSelection().selectAllChildren(r.querySelector('.tl-name')); // typing replaces the letter
   });
   BAG.on(board, 'click', (e) => {
     const del = e.target.closest('.tl-del');
@@ -180,6 +193,8 @@ export function wire(root: HTMLElement, BAG: Bag) {
     const on = box.classList.toggle('is-editing');
     editBtn.setAttribute('aria-pressed', on);
     editBtn.lastElementChild.textContent = on ? 'Done' : 'Edit tiers';
+    pick(null);
+    rows().forEach((r) => writable(r.querySelector('.tl-name')));
   });
   // "r, g, b" <-> "#rrggbb" (the colour key is an <input type="color">)
   const toHex = (rgb) => '#' + rgb.split(',').map((n) => (+n).toString(16).padStart(2, '0')).join('');
@@ -238,6 +253,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
   // ---- state <-> address --------------------------------------------------
   // q: the address's query, or an imported link's (see Import list below).
   function load(q) {
+    rows().forEach((r) => r.remove());
     const rs = q.getAll('r').slice(0, MAX);
     const cs = (q.get('c') || '').split(',');
     if (!rs.length) defaultRows();
@@ -255,6 +271,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
     refresh();
     const f = q.get('f');
     setFilter(f && LIST.filters.includes(f) ? f : '');
+    save();
   }
   function save() {
     const q = new URLSearchParams();
@@ -267,23 +284,43 @@ export function wire(root: HTMLElement, BAG: Bag) {
     const pristine = list.length === ROWS && list.every((r, i) => r.name === NAMES[i] && !r.ids) && !cs.replace(/,/g, '');
     if (!pristine) list.forEach((r) => q.append('r', r.name + ':' + r.ids));
     if (cs.replace(/,/g, '')) q.set('c', cs);
-    if (filter) q.set('f', filter);
     const qs = q.toString().replace(/%2C/g, ',').replace(/%3A/g, ':'); // readable share link
     history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
-    const left = [...pool.children].filter((x) => !x.hidden && x.classList.contains('tl-tile')).length;
-    $('tlLeft').textContent = left ? '(' + left + ')' : '';
+    if (own) {
+      kept[TYPE] = qs.includes('r=') ? qs : '';
+      try {
+        localStorage.setItem(KEY, JSON.stringify(kept));
+      } catch (e) {}
+    }
+    box.classList.toggle('is-new', pristine);
+    box.classList.toggle('no-tiles', !ranked());
+    sift();
   }
 
+  // What is still to rank: the filter and the search only hide pictures down there, never on your board.
+  const find = $('tlFind');
+  find.placeholder = 'Find a ' + LIST.what;
+  function sift() {
+    const q = find.value.trim().toLowerCase();
+    const all = [...pool.children];
+    box.querySelectorAll('.tl-row .tl-tile').forEach((t) => (t.hidden = false));
+    all.forEach((t) => (t.hidden = !!(filter && t.dataset.tags !== filter) || !t.title.toLowerCase().includes(q)));
+    const n = all.filter((t) => !t.hidden).length;
+    $('tlLeft').textContent = n === all.length ? n : n + ' of ' + all.length;
+    $('tlNone').textContent = all.length ? 'Nothing here matches. Try another name or filter.' : 'That’s everyone! Your list is complete.';
+    if (!all.length && TYPE !== 'characters') $('tlNone').textContent = 'That’s all of them! Your list is complete.';
+    $('tlNone').hidden = !!n;
+    pool.hidden = !n && !!all.length;
+    if (picked && picked.hidden) pick(null);
+  }
+  BAG.on(find, 'input', sift);
   function setFilter(f) {
     filter = f;
     chipBox.innerHTML = LIST.chips(f);
-    box.querySelectorAll('.tl-tile').forEach((t) => (t.hidden = !!f && t.dataset.tags !== f));
-    box.classList.toggle('tl-one-filter', !!f);
-    if (picked && picked.hidden) pick(null);
-    save();
+    sift();
   }
   BAG.on(chipBox, 'click', (e) => {
-    const b = e.target.closest('.tl-chip');
+    const b = e.target.closest('[data-filter]');
     if (b) setFilter(b.dataset.filter);
   });
 
@@ -293,7 +330,24 @@ export function wire(root: HTMLElement, BAG: Bag) {
     picked = tile === picked ? null : tile;
     if (picked) picked.classList.add('is-picked');
     box.classList.toggle('tl-picking', !!picked);
+    const bar = $('tlBar');
+    bar.hidden = !picked;
+    if (!picked) return;
+    const it = byId[picked.dataset.id];
+    $('tlBarPic').className = 'gi-tile r' + it.r;
+    $('tlBarPic').innerHTML = `<img src="${esc(it.img)}" alt="">`;
+    $('tlBarName').textContent = it.name;
+    const at = picked.closest('.tl-row');
+    $('tlBarTo').innerHTML =
+      rows().map((r, i) => (r === at ? '' : `<button type="button" data-to="${i}" style="--tl-rgb:${r.dataset.rgb || PAL[i]}">${esc(r.querySelector('.tl-name').textContent)}</button>`)).join('') +
+      (at ? '<button type="button" data-to="-1">Take it off</button>' : '');
   }
+  const zoneOf = (i) => (i < 0 ? pool : rows()[i] && rows()[i].querySelector('.tl-zone'));
+  BAG.on($('tlBar'), 'click', (e) => {
+    const b = e.target.closest('[data-to]');
+    if (b) place(picked, zoneOf(+b.dataset.to));
+    if (b || e.target.closest('.tlb-x')) pick(null);
+  });
   // Drop `tile` into `zone`, before the tile whose centre is past (x, y).
   function place(tile, zone, x, y) {
     let before = null;
@@ -377,7 +431,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
   // (A tap on another piece picks that one instead -- handled by pointerup.)
   BAG.on(box, 'click', (e) => {
     if (e.detail === 0 && e.target.closest('.tl-tile')) return pick(e.target.closest('.tl-tile')); // keyboard Enter/Space
-    if (!picked || e.target.closest('.tl-tile, .tl-name, .tl-tools, button')) return;
+    if (!picked || e.target.closest('.tl-tile, .tl-tools, .tlb-bar, button')) return;
     const row = e.target.closest('.tl-row');
     const z = row ? row.querySelector('.tl-zone') : e.target.closest('.tl-zone');
     if (z) {
@@ -389,7 +443,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
   BAG.on(document, 'keydown', (e) => {
     if (e.key === 'Escape') return pick(null);
     if (!picked || e.target.isContentEditable || !/^[0-9]$/.test(e.key)) return;
-    const zone = e.key === '0' ? pool : rows()[e.key - 1] && rows()[e.key - 1].querySelector('.tl-zone');
+    const zone = zoneOf(e.key - 1);
     if (!zone) return;
     const tile = picked;
     place(tile, zone);
@@ -426,10 +480,10 @@ export function wire(root: HTMLElement, BAG: Bag) {
     try {
       q = new URL(/^r=/.test(text) ? '?' + text : text, location.href).searchParams;
     } catch (err) {}
-    if (!q || !q.getAll('r').length) return toast('That doesn’t look like a tier list link');
+    if (!q || !q.getAll('r').length) return toast('That isn’t a tier list link');
     const type = ['weapons', 'artifacts'].includes(q.get('type')) ? q.get('type') : 'characters';
-    (ranked() ? ask('Replace your tier list?', 'The link’s list takes the place of the one on the board now.', 'Replace') : Promise.resolve(true)).then(
-      (ok) => ok && (type !== TYPE ? (location.href = location.pathname + '?' + q) : importList(q, input))
+    (ranked() ? ask('Open this list?', 'It takes the place of the one on your board now. Copy your link first if you want to keep it.', 'Open it') : Promise.resolve(true)).then(
+      (ok) => ok && (type !== TYPE ? go('?' + q) : importList(q, input))
     );
   });
   function importList(q, input) {
@@ -439,7 +493,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
     load(q);
     input.value = '';
     importBox(false);
-    toast('Tier list loaded');
+    toast('Tier list opened');
   }
 
   // Confirm box (.tl-dlg). Resolves true on the red key; Cancel, Escape or a backdrop click = false.
@@ -466,7 +520,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
 
   // ---- buttons ------------------------------------------------------------
   BAG.on($('tlReset'), 'click', async () => {
-    const ok = await ask('Reset your tier list?', 'Every ' + LIST.what + ' goes back to Unranked and the tiers go back to S to ' + LAST + '. This can’t be undone.', 'Reset');
+    const ok = await ask('Start over?', 'Every ' + LIST.what + ' comes off the board and the tiers go back to S to ' + LAST + '. This can’t be undone.', 'Start over');
     if (!ok) return;
     items.forEach((it) => pool.appendChild(tileEl(it.id)));
     defaultRows();
@@ -531,9 +585,9 @@ export function wire(root: HTMLElement, BAG: Bag) {
     const list = rows().map((r, i) => ({
       rgb: r.dataset.rgb || PAL[i],
       name: r.querySelector('.tl-name').textContent.trim().toUpperCase(),
-      tiles: [...r.querySelector('.tl-zone').children].filter((t) => !t.hidden).map((t) => byId[t.dataset.id]),
+      tiles: [...r.querySelector('.tl-zone').children].map((t) => byId[t.dataset.id]),
     }));
-    const badge = (e) => (e.badge && !filter ? e.badge : '');
+    const badge = (e) => e.badge || '';
     const srcs = new Set();
     list.forEach((r) =>
       r.tiles.forEach((e) => {
@@ -544,7 +598,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
     const imgs = {};
     btn.disabled = true;
     Promise.all(
-      [document.fonts.load('900 40px Cinzel'), document.fonts.load('800 14px Sora')].concat(
+      [document.fonts.load('900 36px "Orbitron Title"'), document.fonts.load('900 44px Orbitron'), document.fonts.load('800 14px Sora')].concat(
         [...srcs].map(
           (s) =>
             new Promise((ok) => {
@@ -561,7 +615,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
       // Name font + lines first: a long name can make its row taller than its pieces.
       list.forEach((r) => {
         r.long = r.name.length > 2;
-        r.font = r.long ? '800 15px Sora' : '900 46px Cinzel';
+        r.font = r.long ? '800 15px Sora' : '900 44px Orbitron';
         x.font = r.font;
         x.letterSpacing = r.long ? '1.5px' : '0px'; // measure with the spacing it's drawn with
         r.lines = r.long ? wrap(x, r.name, LABEL - 24) : [r.name];
@@ -583,9 +637,9 @@ export function wire(root: HTMLElement, BAG: Bag) {
       x.fillStyle = glow;
       x.fillRect(0, 0, W, H);
       x.textBaseline = 'middle';
-      // Title: the section titles' Cinzel caps, "TIER LIST" in the accent red.
-      x.font = '900 40px Cinzel';
-      const t1 = LIST.title(filter);
+      // Title: the section titles' caps.
+      x.font = '900 36px "Orbitron Title"';
+      const t1 = LIST.title;
       x.fillStyle = '#eceef1';
       x.fillText(t1, PAD, TOP / 2);
       x.fillStyle = '#d68a8d';

@@ -9,7 +9,8 @@ import { withBase } from './paths';
 import { LineIcon, Raw } from './Raw';
 import { useShell } from './ShellContext';
 import { HubMenus, useHubMenus } from './HubMenus';
-import { SectionId } from './SubBar';
+import { Trail } from './Trail';
+import { BarTools } from './BarTools';
 
 const esc = (t: string) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -31,7 +32,7 @@ export function HubIcon({ item }: { item: HubItem }) {
 }
 
 export function DesktopBar({ onSearch }: { onSearch: () => void }) {
-  const { page, parts, nav, sub } = useShell();
+  const { page, parts, nav, sub, panelHidden, togglePanel } = useShell();
   const barRef = useRef<HTMLDivElement>(null);
   const menus = useHubMenus(nav?.menus || []);
   const sec = page.secondary;
@@ -53,7 +54,15 @@ export function DesktopBar({ onSearch }: { onSearch: () => void }) {
         if ((e.target as HTMLElement).closest('a, button, input, .stb-dd')) return;
         document.querySelector('.coc-main')?.scrollTo({ top: 0, behavior: 'smooth' });
       }}>
-      {sub && <SectionId nav={sub} />}
+      {sub && (
+        <button type="button" className="stb-panel" aria-label={sub.id.name + ' menu'} aria-expanded={!panelHidden}
+          title={panelHidden ? 'Show the menu' : 'Hide the menu'} onClick={togglePanel}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" /><path d="M8.5 4v16" />
+            {/* points the way the menu will go */}
+            <path d={panelHidden ? 'M13.5 9l3 3-3 3' : 'M16.5 9l-3 3 3 3'} /></svg>
+        </button>
+      )}
+      {sub && <Trail nav={sub} />}
       <Raw className={(generated ? 'secondary-left' : sec.leftClass) + (crumbs ? ' has-crumbs' : '')} html={leftHtml} />
       {sec?.hasDivider && <div className="stb-divider" aria-hidden="true" />}
       {hub && (hub.off
@@ -74,9 +83,10 @@ export function DesktopBar({ onSearch }: { onSearch: () => void }) {
       <div className="stb-search-wrap">
         <button type="button" className="stb-search" aria-label="Search Parchrome" onClick={onSearch}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 20 20" /></svg>
-          <span>Search Parchrome</span><kbd>/</kbd>
+          <span>Search layouts, armies, tools and guides</span><kbd>/</kbd>
         </button>
       </div>
+      <BarTools onSearch={onSearch} />
       <HubMenus menus={menus} />
     </div>
   );
@@ -98,7 +108,7 @@ function useFitBar(ref: React.RefObject<HTMLDivElement | null>) {
     const id = bar.querySelector<HTMLElement>('.stb-id'); // PC section name, left of everything
     const rightItems = () => Array.from(bar.children)
       .flatMap(c => (getComputedStyle(c).display === 'contents' ? Array.from(c.children) : [c]))
-      .filter((c): c is HTMLElement => c !== hub && c !== left && c !== id && (c as HTMLElement).offsetWidth > 0);
+      .filter((c): c is HTMLElement => c !== hub && c !== left && c !== id && !c.classList.contains('stb-panel') && (c as HTMLElement).offsetWidth > 0);
     const setHubWidth = () => {
       const gap = parseFloat(getComputedStyle(bar).columnGap) || 0;
       const act = rightItems().filter(c => !c.classList.contains('stb-search-wrap')).reduce((w, c) => w + c.offsetWidth + gap, 0);

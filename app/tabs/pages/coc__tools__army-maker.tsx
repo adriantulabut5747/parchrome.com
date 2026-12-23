@@ -1,72 +1,27 @@
 // /coc/tools/army-maker: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import { ToolBanner } from '~/sections/coc/Banner';
+import '~/sections/coc/tools.css';
+
 export function Body() {
   return (
     <>
       <div className="coc-content">
-        {/* TOOL BANNER -- same block as every Tools page (coc-tools.css).
-                Art: clashofclans/tools-header.webp. */}
-        <div className="tb">
-          <img className="tb-art" src="/clashofclans/tools-header.webp" alt="" decoding="async" fetchPriority="high" />
-          {' '}
-          <div className="tb-body">
-            <a className="tb-back" href="/coc/tools/">
-              <span className="tb-back-text">Back to tools</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+        <ToolBanner title="Army maker" icon="/clashofclans/coctools/army-camp.webp" about="Build &amp; share">
+          Tap a row to add units, then open the finished army in Clash of Clans.
+        </ToolBanner>
+        {/* The two things that set an army up (Town Hall, an army link), the sheet, then armies to start from (#amTop).
+           The Town Hall menu, sheet, tray, pickers and army list are built by coc-armymaker.wire.ts from
+           coc-army-data.json (Town Hall 19 comes from scripts/coc-th19.mjs). */}
+        <section className="am ct" id="armyMaker" aria-label="Army maker">
+          <div className="am-head-tools">
+            <div className="am-ths" id="amThs" />
             {' '}
-            <img className="tb-icon" src="/clashofclans/coctools/army-camp.webp" alt="" />
-            {' '}
-            <div className="tb-copy">
-              <h1 className="tb-title">
-                Army{' '}
-                <em>maker</em>
-              </h1>
-              <p className="tb-desc">Build an army for TH8 to TH18, then open it straight in Clash of Clans or share the link.</p>
-            </div>
+            <button type="button" className="am-btn am-paste-btn" data-act="paste" aria-expanded="false" aria-controls="amImport">
+              <span className="am-btn-text">Paste an army link</span>
+            </button>
           </div>
-        </div>
-        {/* ARMY MAKER -- one box (.am) holding the whole tool:
-           - Header: title, then the two things that set the army up -- the Town
-             Hall picker and "Paste link" (opens a field to load an army link).
-           - Your army (.am-army): the army sheet (same as the army cards) and
-             what to do with it: Open in game, Copy army link, Share, Clear.
-             Tap a unit row (Troops / Spells / Siege / Clan Castle) to open its
-             tray of units along the bottom of the screen; tap a hero slot,
-             portrait, pet or equipment box to pick in a modal. The tray, the
-             modal and everything in the sheet are built by coc-armymaker.js
-             from coc-army-data.json; the markup here is only the frame. */}
-        <section className="am" id="armyMaker" aria-labelledby="am-title">
-          <header className="am-head">
-            <div className="am-head-text">
-              <h2 className="am-title" id="am-title">Build your army</h2>
-              <div className="cv-say">
-                <img className="cv-face" src="/images/coc/villager/face-flat.webp" alt="" width="44" height="44" decoding="async" />
-                <p>
-                  <b>Villager</b>
-                  Tap a row to add units, Chief, then open the army right in Clash of Clans.
-                </p>
-              </div>
-            </div>
-            <div className="am-head-tools">
-              {/* Town Hall picker: the current TH as a chip with a ▾; tapping
-                   it drops down every Town Hall (built by coc-armymaker.js). */}
-              <div className="am-ths" id="amThs" />
-              {' '}
-              <button type="button" className="am-btn am-paste-btn" data-act="paste" aria-expanded="false" aria-controls="amImport">
-                <svg className="am-ico" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M9 4h6v3H9z" />
-                  <path d="M15 5.5h2a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V7A1.5 1.5 0 0 1 7 5.5h2" />
-                  <path d="M9 12h6M9 15.5h4" />
-                </svg>
-                {' '}
-                <span className="am-btn-text">Import army</span>
-              </button>
-            </div>
-          </header>
           {/* Load an army someone shared: hidden until "Import army". */}
           <form className="am-import" id="amImport" autoComplete="off" hidden>
             <label className="am-vh" htmlFor="amImportInput">Army link</label>
@@ -83,12 +38,7 @@ export function Body() {
           </form>
           <div className="am-work">
             {/* Your army */}
-            <aside className="am-part am-army" id="amBar" aria-labelledby="am-army-title">
-              <div className="am-part-head">
-                <h3 className="am-part-title" id="am-army-title">Your army</h3>
-                {' '}
-                <span className="am-part-note" id="amListNote">Tap a row to edit it</span>
-              </div>
+            <div className="am-army" id="amBar">
               {/* The army sheet: same as the army cards (army-sheet.js ArmySheet). */}
               <div className="am-list has-sheet" id="amList" aria-label="Your army" />
               <div className="am-actions">
@@ -133,8 +83,9 @@ export function Body() {
                   <span className="am-btn-text">Clear</span>
                 </button>
               </div>
-            </aside>
+            </div>
           </div>
+          <section className="am-top" id="amTop" aria-live="polite" hidden />
           {/* Messages ("Only 2 super troops at a time", "Copied"): pinned to
              the bottom of the screen, so they show wherever you've scrolled. */}
           <p className="am-toast" id="amToast" role="status" aria-live="polite" />

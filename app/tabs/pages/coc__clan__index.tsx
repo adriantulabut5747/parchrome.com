@@ -1,15 +1,16 @@
 // /coc/clan/: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import '~/sections/coc/tracker.css';
+import '~/sections/coc/tracker/record.css';
+
 export function Body() {
   return (
     <>
       <div className="coc-content">
-        {/* CLAN PAGE (Oct 2026): every /coc/clan/<TAG> address is served by
-                   this one file (rewrite in _redirects). coc-tracker.js reads the
-                   tag from the address, loads the clan and its war log from
-                   /api/coc and builds the page into #ptClan. Styles: coc-tracker.css. */}
-        <div id="ptClan" />
+        {/* Every /coc/clan/<TAG> address is served by this one page. coc-tracker.wire.ts reads the tag from the address and
+            sections/coc/tracker/clan.ts draws it here. */}
+        <div id="ptClan" className="tk" />
         {/* Lower sections: the clan card and the FAQ, on the page's own flat
                      background (no panel or divider since Oct 2026; the live events moved
                      to the red band above the footer). Styles: .t18-lower in th-layouts.css. */}

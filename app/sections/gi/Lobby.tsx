@@ -1,6 +1,8 @@
+import { NATIONS, elIcon, u } from './core';
 import { Wired } from './Wired';
 import { RxBox } from './rx';
 import { wire } from './Lobby.wire';
+import './lobby.css';
 
 export function Lobby() {
   return (
@@ -251,77 +253,107 @@ export function Lobby() {
             </div>
           </section>
         </div>
-        {/* CHARACTER BUILD GUIDES (was Nations, Oct 22 2026; renamed by Adrian): full-bleed band on the picked
-             nation's official namecard, every playable character from there. Every face opens
-             that character's page (/genshin-impact/characters/<slug>): Adrian is building them all. */}
-        <section className="gi-nat" id="nations" aria-labelledby="giNatT">
-          <div className="gi-nat-bg" id="giNatBg" aria-hidden="true" />
+        {/* CHARACTER BUILDS (Dec 22 2026, Adrian's pick of three, "Showcase"): the nations, the picked one's
+             characters, and the pointed-at character's wish art. Every face opens that character's page. The
+             24 empty tiles hold the biggest nation's height until the feed is in (genshin-lobby.css
+             "CHARACTER BUILDS", Lobby.wire.ts builds()). */}
+        <section className="gi-cb is-wait" id="nations" aria-labelledby="giNatT">
+          <div className="gi-cb-bg" id="giNatBg" aria-hidden="true" />
           <div className="gi-frame">
             <header className="gi-sec-head">
               <div>
                 <h2 className="gi-title" id="giNatT">
                   Character{' '}
-                  <em>Builds</em>
+                  <em>Builds.</em>
                 </h2>
-                <p className="mch-sec-sub">A build guide for every playable character. Pick a nation, then a face.</p>
+                <p className="mch-sec-sub">Weapons, artifacts and teams for each character.</p>
               </div>
+              <a className="gi-key" href="/genshin-impact/characters">
+                All characters
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
             </header>
-            <div className="gi-tray" id="giNatTabs" role="tablist" aria-label="Nations" />
-            <div className="gi-nat-body">
-              <div className="gi-nat-info">
-                <h3 className="gi-nat-name" id="giNatName">Mondstadt</h3>
-                <p className="gi-nat-ideal" id="giNatIdeal" />
-                <p className="gi-nat-count">
-                  <b id="giNatCount">--</b>
-                  <span>character builds</span>
-                </p>
-                {' '}
-                <a className="gi-key gi-key--red gi-nat-all gi-all" id="giNatAll" href="/genshin-impact/characters">
-                  View all characters
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </a>
+            <div className="gi-cb-body">
+              <a className="gi-cb-show" id="giNatShow" href="/genshin-impact/characters">
+                <img alt="" />
+                <span className="gi-cb-txt">
+                  <em />
+                  <strong>Every character</strong>
+                  <span className="gi-cb-facts" />
+                  <span className="gi-key gi-key--red">
+                    <span>View all</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </span>
+                </span>
+              </a>
+              <div className="gi-cb-side">
+                <div className="gi-cb-tray">
+                  <div className="gi-cb-tabs" id="giNatTabs" role="tablist" aria-label="Nations">
+                    {[...NATIONS, null].map((n, i) => (
+                      <button key={i} type="button" className="gi-cb-tab" role="tab" aria-selected={!i} aria-controls="giNatChars" tabIndex={i ? -1 : 0}>
+                        {n ? <img src={n.icon ? u(n.icon) : elIcon(n.el)} alt="" width="20" height="20" loading="lazy" decoding="async" /> : (
+                          <svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0l2.8 7L16 10l-5.2 3L8 20l-2.8-7L0 10l5.2-3z" /></svg>
+                        )}
+                        {n ? n.name : 'Other'}
+                      </button>
+                    ))}
+                  </div>
+                  <a className="gi-cb-tab gi-cb-all" href="/genshin-impact/characters" aria-label="All characters">
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" /></svg>
+                    All
+                  </a>
+                </div>
+                <div className="gi-cb-head" aria-live="polite">
+                  <h3 id="giNatName">Mondstadt</h3>
+                  <p id="giNatIdeal">
+                    <span>Anemo Archon, </span>
+                    ideal of Freedom
+                  </p>
+                </div>
+                <div className="gi-cb-chars" id="giNatChars" role="tabpanel" aria-labelledby="giNatName">
+                  {Array.from({ length: 24 }, (_, i) => (
+                    <span key={i} className="gi-cb-c gi-cb-pad" aria-hidden="true"><span /><small>&nbsp;</small></span>
+                  ))}
+                </div>
               </div>
-              <div className="gi-nat-chars" id="giNatChars" />
             </div>
           </div>
         </section>
         <div className="gi-frame">
-          <section className="gi-sec" id="events" aria-labelledby="giEvT">
+          {/* LIVE EVENTS + REDEEM CODES (Dec 22 2026, Adrian's pick of three, "Showcase"): the pointed-at event
+               fills the big card; every code with Primogems is a ticket. The empty rows and tickets hold the
+               height until the feed is in (genshin-lobby.css, Lobby.wire.ts events() + codes()). */}
+          <section className="gi-sec is-wait" id="events" aria-labelledby="giEvT">
             <header className="gi-sec-head">
               <div>
                 <h2 className="gi-title" id="giEvT">
                   Live{' '}
                   <em>events.</em>
                 </h2>
+                <p className="mch-sec-sub" id="giEvSub">Everything running in the game right now.</p>
               </div>
-              <div className="gi-acts">
-                <button type="button" className="gi-key gi-arrow" data-row="giEvents" data-dir="-1" aria-label="Scroll back">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 12H5M11 6l-6 6 6 6" />
-                  </svg>
-                </button>
-                {' '}
-                <button type="button" className="gi-key gi-arrow" data-row="giEvents" data-dir="1" aria-label="Scroll on">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </button>
-              </div>
+              <a className="gi-key" href="/genshin-impact/all-events">
+                All events
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
             </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span>Events hand out Primogems too. Klee never skips one!</span>
-              </p>
-            </div>
-            <div className="gi-row" id="giEvents">
-              <p className="gi-empty">Loading events…</p>
+            <div className="gi-le" id="giEvents">
+              <article className="gi-le-stage" aria-live="polite">
+                <div className="gi-le-pic" />
+                <div className="gi-le-txt" />
+              </article>
+              <div className="gi-le-picks" role="group" aria-label="Events">
+                {Array.from({ length: 6 }, (_, i) => <span key={i} className="gi-le-pad" aria-hidden="true" />)}
+              </div>
             </div>
           </section>
-          <section className="gi-sec" id="codes" aria-labelledby="giCodesT">
+          <section className="gi-sec is-wait" id="codes" aria-labelledby="giCodesT">
             <header className="gi-sec-head">
               <div>
                 <h2 className="gi-title" id="giCodesT">
@@ -331,32 +363,14 @@ export function Lobby() {
                 <p className="mch-sec-sub" id="giCodesSub">Every live code with Primogems in it.</p>
               </div>
             </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span>Codes run out fast. Klee redeems them the second she finds one!</span>
-              </p>
-            </div>
-            <div className="gi-codes" id="giCodes">
-              <p className="gi-empty">Loading codes…</p>
-            </div>
-            <div className="gi-foot">
-              <a className="gi-key gi-foot-key" href="/genshin-impact/codes" id="giCodesAll">
-                All codes
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
+            <div className="gi-tix" id="giCodes">
+              {Array.from({ length: 12 }, (_, i) => <span key={i} className="gi-tik gi-tik-pad" aria-hidden="true" />)}
             </div>
           </section>
         </div>
-        {/* FARM TODAY (Oct 22 2026): its own band on the floating city -- the same art and
-             size as "Coming to Parchrome" (.gi-city). One card per nation (that nation's
-             namecard on top): its talent book(s) with who uses them, then its weapon material.
-             The cards scroll sideways (eight nations). */}
-        <section className="gi-city gi-farm-band" id="farm" aria-labelledby="giFarmT">
-          <div className="gi-city-bg" aria-hidden="true" />
+        {/* FARM TODAY (Dec 22 2026, Adrian's pick "Board"): one sheet, a row per nation: its talent book, who uses
+             it, its weapon material. The buttons look at the other days. Styles: lobby.css. */}
+        <section className="gi-fd" id="farm" aria-labelledby="giFarmT">
           <div className="gi-frame">
             <header className="gi-sec-head">
               <div>
@@ -364,34 +378,18 @@ export function Lobby() {
                   Farm{' '}
                   <em>today.</em>
                 </h2>
-                <p className="mch-sec-sub" id="giFarmSub">Today's talent books and weapon materials, by nation.</p>
+                <p className="mch-sec-sub" id="giFarmSub" aria-live="polite">Today's talent books and weapon materials, by nation.</p>
               </div>
-              <div className="gi-acts">
-                <button type="button" className="gi-key gi-arrow" data-row="giFarm" data-dir="-1" aria-label="Scroll back">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M19 12H5M11 6l-6 6 6 6" />
-                  </svg>
-                </button>
-                {' '}
-                <button type="button" className="gi-key gi-arrow" data-row="giFarm" data-dir="1" aria-label="Scroll on">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </button>
+              <div className="gi-fd-days" id="giFarmDays" role="group" aria-label="Days">
+                {['Mon / Thu', 'Tue / Fri', 'Wed / Sat'].map(d => <button key={d} type="button" aria-pressed="false"><em>Today</em>{d}</button>)}
               </div>
             </header>
-            <div className="gi-klee">
-              <img className="gi-klee-face" src="/images/genshin/klee/face.webp" alt="" width="44" height="44" loading="lazy" decoding="async" />
-              <p>
-                <b>Klee</b>
-                <span id="giFarmKlee">Domains switch at the daily reset. On Sunday every one of them is open!</span>
-              </p>
-            </div>
-            <div className="gi-row gi-farm" id="giFarm">
-              <p className="gi-empty">Loading…</p>
-            </div>
-            <div className="gi-foot">
-              <a className="gi-key gi-foot-key" href="/genshin-impact/farm">
+            <div className="gi-fd-sheet">
+              <div className="gi-fd-top" aria-hidden="true"><span>Nation</span><span>Talent book</span><span>Who needs it</span><span>Weapon material</span></div>
+              <div id="giFarm">
+                <ul aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <li key={i} />)}</ul>
+              </div>
+              <a className="gi-fd-more" href="/genshin-impact/farm">
                 Full schedule
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 12h14M13 6l6 6-6 6" />
@@ -524,7 +522,7 @@ export function Lobby() {
                 <div className="gi-qa-a">
                   <p>
                     Parchrome does, and every build is checked before it goes up. Pick any character in{' '}
-                    <b>Character Build Guides</b>
+                    <b>Character Builds</b>
                     {' '}to open theirs.
                   </p>
                 </div>
@@ -555,7 +553,7 @@ export function Lobby() {
                 </h2>
                 <p className="mch-sec-sub">The current period of each challenge and its Primogem reward.</p>
                 {' '}
-                <a className="gi-key gi-all gi-eg-more" href="/genshin-impact/all-events#abyss">
+                <a className="gi-key gi-all gi-eg-more" href="/genshin-impact/abyss">
                   Floors and seasons
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14M13 6l6 6-6 6" />

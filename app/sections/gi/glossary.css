@@ -1,0 +1,67 @@
+/* /genshin-impact/glossary (Dec 23 2026): a dictionary. Topics down the side, the words of one topic beside them (the six
+   most asked first), one search over all of them; then a line of player talk to read. */
+.gi.gy .gi-finder { margin: 0 0 14px; }
+.gy-dict { container: gydict / inline-size; }
+.gy-sel { display: none; }
+.gy-book { display: grid; grid-template-columns: 236px minmax(0, 1fr); align-items: start; font-family: 'Sora', sans-serif; }
+.gy-topics { display: grid; gap: 2px; padding: 10px; }
+.gy-topics button { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 11px; min-height: 46px; padding: 6px 12px 6px 10px; border: 0; border-radius: 7px; background: none; font: 600 13.5px/1.3 'Sora', sans-serif; text-align: left; color: #c9ccd2; cursor: pointer; }
+.gy-topics button:hover { background: #1f2026; color: #fff; }
+.gy-topics button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+.gy-topics button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.gy-topics img { width: 26px; height: 26px; object-fit: contain; }
+.gy-topics small { font: 500 12.5px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #a8adb5; }
+.gy-words { min-height: 100%; border-left: 1px solid rgba(255, 255, 255, 0.07); }
+.gy-words h3 { padding: 13px 22px 14px; background: var(--lb-well); font: 700 14px/1.3 'Sora', sans-serif; color: #fff; }
+.gy-word { display: grid; grid-template-columns: 178px minmax(0, 1fr); gap: 0 22px; padding: 18px 22px 19px; scroll-margin-top: 110px; }
+.gy-word + .gy-word { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.gy-word dt { font-size: 15.5px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; color: #fff; }
+.gy-word dt small { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 500; line-height: 1.45; overflow-wrap: normal; color: #a8adb5; }
+.gy-word dd { margin: 0; font-size: 14px; line-height: 1.6; color: #dfe2e6; text-wrap: pretty; }
+.gy-word q { display: block; margin-top: 7px; font-size: 13.5px; line-height: 1.55; color: #b9a79e; }
+.gy-more { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 9px; font-size: 13px; line-height: 1.5; color: #a8adb5; }
+.gy-more a, .gy-more button { padding: 0; border: 0; background: none; font: 600 13px/1.5 'Sora', sans-serif; color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 4px; cursor: pointer; }
+.gy-more a:hover, .gy-more button:hover { text-decoration-color: currentColor; }
+.gy-more a:focus-visible, .gy-more button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 2px; }
+.gy-word.is-flash { animation: gy-flash 1.8s ease-out; }
+@keyframes gy-flash { 0%, 45% { background: rgba(232, 220, 214, 0.14); } }
+
+/* ---- READ IT LIKE A PLAYER: a line somebody would type, and the word you tapped. ---- */
+.gi.gy .gy-lines { margin-bottom: 14px; }
+.gy-talk { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); font-family: 'Sora', sans-serif; }
+.gy-line { padding: 30px 28px; font-size: 20px; font-weight: 500; line-height: 1.85; color: #a8adb5; text-wrap: pretty; }
+.gy-line button { padding: 1px 3px 2px; border: 0; border-radius: 4px; background: none; font: 700 20px/1.35 'Sora', sans-serif; color: #fff; text-decoration: underline; text-decoration-color: rgba(232, 220, 214, 0.55); text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
+.gy-line button:hover { background: #25262d; }
+.gy-line button[aria-pressed='true'] { background: var(--lb-ivory); color: #17181c; text-decoration: none; }
+.gy-line button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.gy-means { padding: 28px; border-left: 1px solid rgba(255, 255, 255, 0.07); background: var(--lb-well); min-height: 212px; }
+.gy-means h3 { font: 700 18px/1.3 'Sora', sans-serif; color: #fff; }
+.gy-means p { margin: 8px 0 14px; font-size: 14px; line-height: 1.6; color: #dfe2e6; }
+
+@container gisheet (max-width: 760px) {
+  .gy-book { grid-template-columns: minmax(0, 1fr); }
+  .gy-topics { display: none; }
+  .gy-words { border-left: 0; }
+  .gy-words h3 { padding-inline: 16px; }
+  .gy-word { grid-template-columns: 138px minmax(0, 1fr); padding-inline: 16px; }
+  .gy-talk { grid-template-columns: minmax(0, 1fr); }
+  .gy-means { min-height: 190px; padding: 20px 16px 22px; border-top: 1px solid rgba(255, 255, 255, 0.07); border-left: 0; }
+  .gy-line { padding: 22px 16px; font-size: 18px; }
+  .gy-line button { font-size: 18px; }
+}
+@container gisheet (max-width: 480px) {
+  .gy-word { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .gy-word dt small { margin-top: 2px; }
+}
+/* Where the topics don't fit beside the words, they're a menu next to the search. */
+@container gydict (max-width: 764px) { .gy-sel { display: block; } .gi.gy .gi-find { flex-basis: 220px; } }
+@media (max-width: 970px) {
+  .gi.gy .gi-finder .gi-find, .gi.gy .gi-finder .gy-sel { flex: 1 1 100%; }
+  .gi.gy .gi-finder .gy-sel { padding-left: 14px; font-size: 14px; color: #fff; }
+  .gy-more { gap: 0 18px; margin-top: 4px; }
+  .gy-more a, .gy-more button { padding-block: 12.5px; }
+  .gy-line { line-height: 2.35; }
+  .gy-line button { padding-block: 7px; }
+  .gi.gy .gy-lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .gy-word.is-flash { animation-timing-function: steps(1); } }

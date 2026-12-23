@@ -212,7 +212,13 @@ export function wire(root: HTMLElement, BAG: Bag) {
         continue;
       }
       const five = (b.characters || []).find((c) => c.rarity === 5);
-      if (!five || !POOL.chars[five.name]) continue;
+      if (!five) continue;
+      // A brand-new character isn't in the art list yet: the banner carries its own picture.
+      if (!POOL.chars[five.name]) {
+        if (!five.splash) continue;
+        POOL.chars[five.name] = { r: 5, el: five.element, wp: five.weapon, splash: five.splash, strip: five.splash.replace('/splash/', '/strip/') };
+      }
+      FACE[five.name] ||= five.icon;
       const code = out.some((x) => x.code === 'c1') ? 'c2' : 'c1';
       if (code === 'c2' && out.some((x) => x.code === 'c2')) continue;
       out.push({
@@ -269,16 +275,14 @@ export function wire(root: HTMLElement, BAG: Bag) {
     });
     banner.style.setProperty('--gi-el', cur.el);
     banner.dataset.kind = cur.kind;
-    const old = $('wsArt').firstElementChild;
+    const old = [...$('wsArt').children]; // every layer: quick taps leave more than one on its way out
     const next = document.createElement('div');
     next.className = 'wsb-layer';
     next.innerHTML = art(cur);
     $('wsArt').append(next);
     requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add('is-in')));
-    if (old) {
-      old.classList.add('is-out');
-      setTimeout(() => old.remove(), 500);
-    }
+    old.forEach((o) => o.classList.add('is-out'));
+    setTimeout(() => old.forEach((o) => o.remove()), 500);
     const fate = cur.kind === 'std' ? ICON.acq : ICON.fate;
     document.querySelectorAll('[data-fate]').forEach((i) => (i.src = fate));
 
@@ -287,22 +291,22 @@ export function wire(root: HTMLElement, BAG: Bag) {
       $('wsType').textContent = cur.code === 'c2' ? 'Character Event Wish-2' : 'Character Event Wish';
       $('wsName').textContent = c.name;
       $('wsSub').innerHTML = `${c.title ? `<span>${esc(c.title)}</span><i>·</i>` : ''}<span class="wsb-el"><img src="${GI.elIcon(c.element.toLowerCase())}" alt="">${esc(c.element)}</span><i>·</i><span>${esc(c.weapon || '')}</span>`;
-      $('wsFeat').innerHTML = `<span class="gi-label">Featured 4★ · 50% of every 4★</span><div class="wsb-fours">${cur.f4.map((n) => four(item(n, 'c'))).join('')}</div>`;
+      $('wsFeat').innerHTML = `<span class="gi-label">Featured 4★, half of every 4★</span><div class="wsb-fours">${cur.f4.map((n) => four(item(n, 'c'))).join('')}</div>`;
     } else if (cur.kind === 'weapon') {
       $('wsType').textContent = 'Weapon Event Wish';
       $('wsName').textContent = 'Epitome Invocation';
       $('wsSub').innerHTML = `<span>${cur.f5.map(esc).join(' &amp; ')}</span>`;
       paintPath();
     } else {
-      $('wsType').textContent = 'Standard Wish · always open';
+      $('wsType').textContent = 'Standard Wish, always open';
       $('wsName').textContent = 'Wanderlust Invocation';
       const P = POOL.pool;
-      $('wsSub').innerHTML = `<span>No featured items: any of ${P['5c'].length} 5★ characters or ${P['5w'].length} 5★ weapons</span>`;
+      $('wsSub').innerHTML = `<span>${P['5c'].length} characters and ${P['5w'].length} weapons at 5★</span>`;
       $('wsFeat').innerHTML = `<span class="gi-label">The 5★ characters in this wish</span><div class="wsb-fours">${P['5c'].map((n) => four(item(n, 'c'))).join('')}</div>`;
     }
     $('wsEndRow').innerHTML = cur.end
-      ? `<span class="gi-label">Version ${esc(cur.version || '')} · ends in</span><b data-end-srv="${cur.end}">${short(srvEnd(cur.end) - Date.now() / 1000)}</b>`
-      : `<span class="gi-label">Permanent wish ·</span><b>Never ends</b>`;
+      ? `<span class="gi-label">Version ${esc(cur.version || '')} ends in</span><b data-end-srv="${cur.end}">${short(srvEnd(cur.end) - Date.now() / 1000)}</b>`
+      : `<span class="gi-label">This wish never ends</span>`;
     fit($('wsName'));
     hud();
   }
@@ -312,7 +316,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
   // Epitomized Path: pick one of the two weapons (or none). Changing it resets the Fate Point (the wiki).
   function paintPath() {
     const ws = S.k.weapon;
-    $('wsFeat').innerHTML = `<span class="gi-label">Epitomized Path · Fate Points ${ws.path ? ws.fp + ' / 1' : 'off'}</span>
+    $('wsFeat').innerHTML = `<span class="gi-label">${ws.path ? `Epitomized Path, Fate Point ${ws.fp} of 1` : 'Epitomized Path: tap the weapon you want'}</span>
       <div class="wsb-path">${cur.f5
         .map((n) => {
           const w = POOL.weapons[n];
@@ -344,16 +348,17 @@ export function wire(root: HTMLElement, BAG: Bag) {
     let third;
     if (cur.kind === 'char') {
       const pips = [0, 1, 2].map((i) => `<i class="${i < s.cr ? 'on' : ''}"></i>`).join('');
-      third = well('Next 5★', s.g5 ? 'Guaranteed' : '50/50', '', `<span class="wsb-pips" title="Capturing Radiance">${pips}</span>Radiance ${Math.min(s.cr, 3)}/3`);
+      third = well('Next 5★', s.g5 ? 'Guaranteed' : '50/50', '', `<span class="wsb-pips" role="img" aria-label="${Math.min(s.cr, 3)} of 3">${pips}</span>Radiance`);
     } else if (cur.kind === 'weapon') {
-      third = well('Next 5★', s.path && s.fp ? 'Your pick' : s.g5 ? 'Guaranteed' : '75/25', '', s.path ? `Path: ${esc(s.path)}` : 'No path set');
-    } else third = well('Next 5★', 'Any', '', `${POOL.pool['5c'].length + POOL.pool['5w'].length} in the pool`);
+      third = well('Next 5★', s.path && s.fp ? 'Your pick' : s.g5 ? 'Guaranteed' : '75/25', '', s.path ? esc(s.path) : 'Either weapon');
+    } else third = well('Next 5★', 'Any', '', 'None featured');
     $('wsHud').innerHTML =
       well('5★ pity', s.p5, ' / ' + HARD[cur.kind], `This wish: <b>${pct(next)}</b>`, s.p5 / HARD[cur.kind]) +
       well('4★ pity', s.p4, ' / 10', s.g4 ? 'Next 4★ is featured' : cur.kind === 'std' ? 'One every 10' : cur.kind === 'weapon' ? '75% featured' : '50% featured', s.p4 / 10) +
       third;
     const T = S.tot[cur.kind];
-    $('wsSpent').innerHTML = `<img src="/images/genshin/primogem.webp" alt="" width="18" height="18"><b>${fmt(T.n * COST)}</b> spent here · ${fmt(T.n)} wishes`;
+    $('wsSpent').hidden = $('wsReset').hidden = !T.n;
+    $('wsSpent').innerHTML = `<img src="/images/genshin/primogem.webp" alt="" width="18" height="18"><b>${fmt(T.n * COST)}</b> in ${fmt(T.n)} ${T.n === 1 ? 'wish' : 'wishes'}`;
   }
 
   // ---- STAGE ----
@@ -638,7 +643,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
     const elc = it.el ? EL[it.el] : '';
     let tag = '';
     if (!it.before) tag = '<b class="is-new">New</b>';
-    else if (it.t === 'c') tag = it.before <= 6 ? `Stella Fortuna · <b>C${it.before}</b>` : 'Every Constellation unlocked';
+    else if (it.t === 'c') tag = it.before <= 6 ? `Constellation <b>C${it.before}</b>` : 'Every Constellation unlocked';
     else if (it.r > 3) tag = `Refinement <b>R${Math.min(5, it.before + 1)}</b>`;
     const gain = it.glit ? `<span><img src="${ICON.glit}" alt="">Masterless Starglitter ×${it.glit}</span>` : it.dust ? `<span><img src="${ICON.dust}" alt="">Masterless Stardust ×${it.dust}</span>` : '';
     reveal.innerHTML = `<div class="wr r${it.r} is-${it.t}" style="--rc:${RC[it.r]};${elc ? `--el:${elc};` : ''}">
@@ -850,17 +855,18 @@ export function wire(root: HTMLElement, BAG: Bag) {
     const T = blankTot();
     for (const k of ks) for (const f in T) T[f] += S.tot[k][f];
     const avg = T.five ? (T.p5sum / T.five).toFixed(1) : '–';
-    const model = haulK ? AVG[haulK].toFixed(1) : null;
-    const cell = (label, big, small, icon) => `<div class="ws-stat">${icon ? `<img src="${icon}" alt="">` : ''}<span class="gi-label">${label}</span><b>${big}</b><small>${small}</small></div>`;
+    $('haul').classList.toggle('is-on', !!S.log.length);
+    $('wsNone').hidden = !!S.log.length;
+    $('wsBoard').hidden = !S.log.length;
+    const cell = (label, big, small) => `<div class="ws-stat"><span class="gi-label">${label}</span><b>${big}</b><small>${small}</small></div>`;
     $('wsStats').innerHTML =
-      cell('Wishes', fmt(T.n), `${fmt(T.n * COST)} Primogems`, '/images/genshin/primogem.webp') +
-      cell('5★', fmt(T.five), T.n ? `1 in ${(T.n / Math.max(1, T.five)).toFixed(0)} wishes` : 'None yet') +
-      cell('4★', fmt(T.four), T.n ? `${((T.four / T.n) * 100).toFixed(1)}% of wishes` : 'None yet') +
-      cell('Average 5★ pity', avg, model ? `Model: ${model}` : `Model: ${AVG.char.toFixed(1)}, weapon ${AVG.weapon.toFixed(1)}`) +
-      cell('50/50', `${T.won}<i>–</i>${T.lost}`, T.rad ? `Won – lost · ${T.rad} by Radiance` : 'Won – lost') +
-      cell('Starglitter', fmt(T.glit), `${fmt(T.dust)} Stardust`, ICON.glit);
+      cell('Wishes', fmt(T.n), `${fmt(T.n * COST)} Primogems`) +
+      cell('5★', fmt(T.five), T.five ? `1 in ${(T.n / T.five).toFixed(0)} wishes` : 'None yet') +
+      cell('4★', fmt(T.four), T.four ? `1 in ${(T.n / T.four).toFixed(0)} wishes` : 'None yet') +
+      cell('Average 5★ pity', avg, `Most people: ${AVG[haulK || 'char'].toFixed(0)}`) +
+      cell(haulK === 'weapon' ? '75/25s won' : '50/50s won', T.won + T.lost ? `${T.won} of ${T.won + T.lost}` : '–', T.rad ? `${T.rad} by Radiance` : T.won + T.lost ? `${T.lost} lost` : 'None played yet');
     // Every 5-star: a bar as tall as its pity, its face, how it went.
-    const HOW = { win: ['Won 50/50', 'W'], lose: ['Lost 50/50', 'L'], guar: ['Guaranteed', 'G'], rad: ['Capturing Radiance', 'R'], path: ['Epitomized Path', 'P'] };
+    const HOW = { win: 'won', lose: 'lost', guar: 'guaranteed', rad: 'won by Capturing Radiance', path: 'your Epitomized Path pick' };
     const fives = S.log.filter((l) => l[3] === 5 && (!haulK || kOf(l[1]) === haulK)).slice(-80);
     $('wsRoad').innerHTML = fives.length
       ? fives
@@ -868,17 +874,22 @@ export function wire(root: HTMLElement, BAG: Bag) {
             const it = item(l[2], l[6]);
             const hard = HARD[kOf(l[1])];
             const h = HOW[l[5]];
-            return `<div class="ws-rd${l[4] >= 74 || (kOf(l[1]) === 'weapon' && l[4] >= 63) ? ' is-soft' : ''}" title="${esc(it.name)}: wish ${l[4]}${h ? ', ' + h[0] : ''}">
+            return `<div class="ws-rd is-${l[5] || 'any'}" title="${esc(it.name)}: wish ${l[4]}${h ? ', ' + h : ''}">
               <b>${l[4]}</b><i class="ws-rd-bar" style="--h:${Math.max(4, (l[4] / hard) * 100).toFixed(1)}"></i>
-              <span class="gi-tile r5"><img src="${esc(it.face)}" alt="${esc(it.name)}" loading="lazy"></span>${h ? `<small class="is-${l[5]}">${h[1]}</small>` : '<small></small>'}</div>`;
+              <span class="gi-tile r5"><img src="${esc(it.face)}" alt="${esc(it.name)}${h ? ', ' + h : ''}" loading="lazy"></span></div>`;
           })
           .join('')
       : `<p class="ws-empty">No 5★ yet. ${haulK ? `On average one lands on wish ${AVG[haulK].toFixed(0)} here.` : `On average one lands on wish ${AVG.char.toFixed(0)} (${AVG.weapon.toFixed(0)} on the weapon wish).`}</p>`;
-    $('wsRoadKey').innerHTML = fives.length ? '<span><i class="is-win"></i>W won</span><span><i class="is-lose"></i>L lost</span><span><i class="is-guar"></i>G guaranteed</span><span><i class="is-rad"></i>R Radiance</span>' : '';
+    const met = [['win', 'Won'], ['lose', 'Lost'], ['guar', 'Guaranteed or picked'], ['rad', 'Radiance']].filter(([k]) => fives.some((l) => l[5] === k || (k === 'guar' && l[5] === 'path')));
+    $('wsRoadKey').innerHTML = met.map(([k, t]) => `<span><i class="is-${k}"></i>${t}</span>`).join('');
     const road = $('wsRoad');
     road.scrollLeft = road.scrollWidth;
-    // Collection: every item owned, best first, with its Constellation / Refinement.
-    const names = Object.keys(S.own).filter((n) => (ownT === 'c' ? POOL.chars[n] : POOL.weapons[n] && !POOL.chars[n]));
+    // Everything you own, or the history: every item owned, best first, with its Constellation / Refinement.
+    $('wsOwn').hidden = ownT === 'h';
+    $('wsHist').hidden = ownT !== 'h';
+    if (ownT === 'h') return history();
+    const all = haulK ? [...new Set(S.log.filter((l) => kOf(l[1]) === haulK).map((l) => l[2]))] : Object.keys(S.own);
+    const names = all.filter((n) => (ownT === 'c' ? POOL.chars[n] : POOL.weapons[n] && !POOL.chars[n]));
     const list = names.map((n) => item(n, ownT)).sort((a, b) => b.r - a.r || S.own[b.name] - S.own[a.name] || a.name.localeCompare(b.name));
     $('wsOwn').innerHTML = list.length
       ? list
@@ -889,7 +900,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
             return `<div class="ws-it" title="${esc(it.name)}: ${n} cop${n === 1 ? 'y' : 'ies'}">${GI.tile(it.face, it.r, it.name)}<b>${lv}${over > 0 ? `<small>+${over}</small>` : ''}</b><span>${esc(it.name)}</span></div>`;
           })
           .join('')
-      : `<p class="ws-empty">Nothing here yet. Make a wish.</p>`;
+      : `<p class="ws-empty">No ${ownT === 'c' ? 'characters' : 'weapons'} yet.</p>`;
   }
   const tray = (el, attr, get, set) => {
     const paint = () =>
@@ -909,14 +920,10 @@ export function wire(root: HTMLElement, BAG: Bag) {
   };
 
   // ---- HISTORY: the game's own table, 10 a page. Pity = the wish count that item took (4 and 5-stars). ----
-  let histK = 'char';
   let page = 0;
-  const ago = (t) => {
-    const d = new Date(t * 1000);
-    return `${d.getFullYear()}-${GI.pad(d.getMonth() + 1)}-${GI.pad(d.getDate())} ${GI.pad(d.getHours())}:${GI.pad(d.getMinutes())}:${GI.pad(d.getSeconds())}`;
-  };
+  const ago = (t) => new Date(t * 1000).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   function history() {
-    const rows = S.log.filter((l) => kOf(l[1]) === histK);
+    const rows = S.log.filter((l) => !haulK || kOf(l[1]) === haulK);
     const pages = Math.max(1, Math.ceil(rows.length / 10));
     page = Math.min(page, pages - 1);
     const slice = rows.slice().reverse().slice(page * 10, page * 10 + 10);
@@ -924,10 +931,10 @@ export function wire(root: HTMLElement, BAG: Bag) {
       ? slice
           .map(
             (l) =>
-              `<tr class="r${l[3]}"><td>${l[6] === 'c' ? 'Character' : 'Weapon'}</td><td><b>${esc(l[2])}</b>${l[3] > 3 ? ` <small>(${l[3]}★)</small>` : ''}</td><td>${l[1] === 'c2' ? 'Character Event Wish-2' : TYPE[kOf(l[1])]}</td><td>${l[3] > 3 ? l[4] : ''}</td><td>${ago(l[0])}</td></tr>`
+              `<tr class="r${l[3]}"><td><b>${esc(l[2])}</b>${l[3] > 3 ? ` ${l[3]}★` : ''}</td><td>${TYPE[kOf(l[1])]}</td><td>${l[3] > 3 ? l[4] : ''}</td><td>${ago(l[0])}</td></tr>`
           )
           .join('')
-      : `<tr><td colspan="5" class="ws-empty">No wishes on this type yet.</td></tr>`;
+      : `<tr><td colspan="4">No wishes here yet.</td></tr>`;
     $('wsPage').textContent = `${page + 1} / ${pages}`;
     $('wsPrev').disabled = page === 0;
     $('wsNext').disabled = page >= pages - 1;
@@ -935,49 +942,31 @@ export function wire(root: HTMLElement, BAG: Bag) {
   BAG.on($('wsPrev'), 'click', () => (page--, history()));
   BAG.on($('wsNext'), 'click', () => (page++, history()));
 
-  // ---- ODDS: a card per wish type with its chance-per-wish drawn as bars (soft pity shaded). ----
+  // ---- ODDS: one table, a column per wish; its chance on each wish drawn as bars on top. ----
   function odds() {
-    const card = (k, title, lines) => {
-      const N = k === 'weapon' ? 80 : 90;
-      const W = 2;
-      const bars = Array.from({ length: N }, (_, i) => {
+    const bars = (k) => {
+      const N = HARD[k];
+      return `<svg viewBox="0 0 ${N * 2} 60" preserveAspectRatio="none" aria-hidden="true">${Array.from({ length: N }, (_, i) => {
         const p = P5[k](i + 1);
-        const hgt = Math.max(1.5, p * 56);
-        return `<rect x="${i * W}" y="${60 - hgt}" width="${W - 0.5}" height="${hgt}"${p > 0.01 ? ' class="is-up"' : ''}/>`;
-      }).join('');
-      return `<article class="gi-box ws-odd"><h3>${title}</h3>
-        <svg viewBox="0 0 ${N * W} 62" preserveAspectRatio="none" aria-hidden="true">${bars}</svg>
-        <p class="ws-odd-axis"><span>Wish 1</span><span>${k === 'weapon' ? 'Soft pity 63' : 'Soft pity 74'}</span><span>${N}</span></p>
-        <ul>${lines.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul></article>`;
+        const hgt = Math.max(2, p * 58);
+        return `<rect x="${i * 2}" y="${60 - hgt}" width="1.5" height="${hgt}"${p > 0.01 ? ' class="is-up"' : ''}/>`;
+      }).join('')}</svg>`;
     };
-    $('wsOdds').innerHTML =
-      card('char', 'Character Event Wish', [
-        ['5★ base / average', '0.6% / 1.6%'],
-        ['Hard pity', '90'],
-        ['Featured 5★', '50/50, ~55% with Radiance'],
-        ['After a loss', 'Next 5★ featured'],
-        ['4★ (featured 50%)', '5.1%, one every 10'],
-      ]) +
-      card('weapon', 'Weapon Event Wish', [
-        ['5★ base / average', '0.7% / 1.85%'],
-        ['Hard pity', '80 (model: 77)'],
-        ['Featured 5★', '75%, either weapon'],
-        ['Epitomized Path', '1 Fate Point = your pick'],
-        ['4★ (featured 75%)', '6%, one every 10'],
-      ]) +
-      card('std', 'Standard Wish', [
-        ['5★ base / average', '0.6% / 1.6%'],
-        ['Hard pity', '90'],
-        ['5★ pool', `${POOL.pool['5c'].length} characters, ${POOL.pool['5w'].length} weapons`],
-        ['4★ pool', `${POOL.pool['4c'].length} characters, ${POOL.pool['4w'].length} weapons`],
-        ['Costs', 'Acquaint Fate'],
-      ]);
+    const n = (k) => POOL.pool[k].length;
+    const rows = [
+      ['A 5★ on each wish', '<b>0.6%</b>', '<b>0.7%</b>', '<b>0.6%</b>'],
+      ['The chance climbs from', '<b>Wish 74</b>', '<b>Wish 63</b>', '<b>Wish 74</b>'],
+      ['A sure 5★ by', '<b>Wish 90</b>', '<b>Wish 80</b>', '<b>Wish 90</b>'],
+      ['It is the featured one', '<b>50%</b><small>About 55% with Capturing Radiance. Lose, and the next one is sure.</small>', '<b>75%</b><small>One of the two. With Epitomized Path, miss once and the next is your pick.</small>', `<b>None featured</b><small>${n('5c')} characters and ${n('5w')} weapons.</small>`],
+      ['A sure 4★ by', '<b>Wish 10</b><small>Half are featured.</small>', '<b>Wish 10</b><small>Three in four are featured.</small>', '<b>Wish 10</b>'],
+    ];
+    $('wsOdds').innerHTML = `<table><thead><tr><td>Chance on each wish</td><th scope="col">Character${bars('char')}</th><th scope="col">Weapon${bars('weapon')}</th><th scope="col">Standard${bars('std')}</th></tr></thead>
+      <tbody>${rows.map(([h, ...c]) => `<tr><th scope="row">${h}</th>${c.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
 
   function renderAll() {
     if (!POOL) return;
     stats();
-    history();
     if (cur) hud();
   }
 
@@ -997,9 +986,8 @@ export function wire(root: HTMLElement, BAG: Bag) {
       } catch (e) {}
       show(BANNERS.some((b) => b.code === first) ? first : BANNERS[0].code);
       $('wsOne').disabled = $('wsTen').disabled = false;
-      tray($('wsHaulTabs'), 'k', () => haulK, (v) => ((haulK = v), stats()));
+      tray($('wsHaulTabs'), 'k', () => haulK, (v) => ((haulK = v), (page = 0), stats()));
       tray($('wsOwnTabs'), 't', () => ownT, (v) => ((ownT = v), stats()));
-      tray($('wsHistTabs'), 'k', () => histK, (v) => ((histK = v), (page = 0), history()));
       odds();
       renderAll();
       BAG.interval(countdowns, 1000);
@@ -1007,6 +995,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
     })
     .catch((err) => {
       console.error('wish simulator data failed to load:', err);
-      $('wsHud').innerHTML = '<p class="gi-empty">Couldn’t load the wishes right now. Try again in a bit.</p>';
+      $('wish').innerHTML = '<div class="gi-sheet"><p class="gi-none">Couldn’t load the wishes right now. Try again in a bit.</p></div>';
+      $('haul').hidden = $('odds').hidden = true;
     });
 }

@@ -1,24 +1,25 @@
-// /valorant/crosshairs: the crosshair maker. Ported from valorant-crosshairs.js (Oct 30 2026).
-// The stage (left) draws the code on a texture or map shot; the panel (right) edits the primary
-// crosshair the way the game's Crosshair tab does. The address holds ?c=<code>, the device keeps
-// the background (vl-xh-bg) and up to 48 saved crosshairs (vl-xh-saved).
-//
-// Like the roulette, the page keeps one model object and draws again on request: the canvases
-// are painted straight from it, and the panel's rows are drawn from a copy taken when the panel
-// is redrawn (a toggle, a colour, a tab, a load), so a slider being dragged keeps its place and
-// its twin box is set by hand, as on the old page.
-import { Fragment, memo, useEffect, useLayoutEffect, useReducer, useRef } from 'react';
-import type { FormEvent, ReactNode } from 'react';
+// /valorant/crosshairs: the crosshair maker, one workbench (Dec 22 2026 redesign; styles: crosshairs.css).
+// The preview and the code sit together: Copy takes the code out, pasting into the same box brings one in.
+// Under them the walls and maps to try it on, beside them the controls, one part at a time; ready-made and
+// saved crosshairs have their own section below the bench. The address holds ?c=<code>; the device keeps the background
+// (vl-xh-bg) and up to 48 saved crosshairs (vl-xh-saved).
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { PointerEvent } from 'react';
+import { Banner } from './Banner';
+import { Icon, useToast } from './Bench';
 import { u, vars } from './format';
-import { JettSays, Section } from './Section';
+import { Section } from './Section';
+import { Walls } from './Walls';
 import {
-  BGS, COLORS, COPY_FAIL, build, carries, clone, colorOf, copyText, dpr, drawBg, drawCards, drawCross, drawIcon, ok, on, parse, rank, savedBg, store, val, whenPictureLoads,
+  BGS, COLORS, COPY_FAIL, build, clone, colorOf, dpr, drawBg, drawCards, drawCross, ok, on, parse, savedBg, store, val, whenPictureLoads,
 } from './crosshair';
-import type { Bg, Cross } from './crosshair';
+import type { Cross } from './crosshair';
+
+interface Saved { n: string; c: string }
+type Test = 'still' | 'move' | 'shoot';
 
 // Parchrome's own starters (made in this maker, nobody's settings)
-const STARTERS: Array<[string, string]> = [
-  ['Default', '0'],
+const STARTERS: Saved[] = ([
   ['Small cross', '0;P;h;0;0l;4;0o;2;0a;1;0f;0;1b;0'],
   ['Cyan cross', '0;P;c;5;h;0;0l;4;0o;2;0a;1;0f;0;1b;0'],
   ['Dot', '0;P;c;5;h;0;d;1;z;4;0b;0;1b;0'],
@@ -26,598 +27,361 @@ const STARTERS: Array<[string, string]> = [
   ['Wide gap', '0;P;o;1;0l;5;0o;6;0a;1;0f;0;1b;0'],
   ['Pink plus', '0;P;c;8;u;FF66CCFF;h;0;0l;3;0o;1;0a;1;0f;0;1b;0'],
   ['Two rings', '0;P;c;4;h;0;f;0;0l;3;0o;2;0a;1;0f;0;1l;2;1o;6;1a;0.5;1m;0;1f;0'],
-];
+] as const).map(([n, c]) => ({ n, c: build(parse(c)) }));
 
+// `game` = what the game's own Crosshair tab calls it, where our word is plainer
 type Row =
-  | { head: string }
-  | { color: true }
-  | { tog: string; label: string; when?: string[] }
-  | { num: string; label: string; min: number; max: number; step: number; when?: string[] };
-type NumRow = Extract<Row, { num: string }>;
-
-const ROWS_LINE = (p: string, name: string): Row[] => [
-  { tog: p + 'b', label: 'Show ' + name },
-  { num: p + 'a', label: 'Opacity', min: 0, max: 1, step: 0.01, when: [p + 'b'] },
-  { num: p + 'l', label: 'Length', min: 0, max: 20, step: 1, when: [p + 'b'] },
-  { tog: p + 'g', label: 'Separate vertical length', when: [p + 'b'] },
-  { num: p + 'v', label: 'Vertical length', min: 0, max: 20, step: 1, when: [p + 'b', p + 'g'] },
-  { num: p + 't', label: 'Thickness', min: 0, max: 10, step: 1, when: [p + 'b'] },
-  { num: p + 'o', label: 'Offset', min: 0, max: 20, step: 1, when: [p + 'b'] },
-  { head: 'Error' },
-  { tog: p + 'm', label: 'Movement error', when: [p + 'b'] },
-  { tog: p + 'f', label: 'Firing error', when: [p + 'b'] },
+  | { num: string; label: string; game?: string; min: number; max: number; pct?: boolean; when?: string }
+  | { tog: string; label: string; game?: string; shows?: Test }
+  | { head: string };
+const line = (p: string): Row[] => [
+  { num: p + 'l', label: 'Length', min: 0, max: 20 },
+  { num: p + 'v', label: 'Height', game: 'Vertical length', min: 0, max: 20, when: p + 'g' },
+  { num: p + 't', label: 'Thickness', min: 0, max: 10 },
+  { num: p + 'o', label: 'Gap', game: 'Offset', min: 0, max: 20 },
+  { num: p + 'a', label: 'Opacity', min: 0, max: 100, pct: true },
+  { tog: p + 'g', label: 'Separate height', game: 'Vertical length' },
 ];
-const TABS: Array<[string, Row[]]> = [
-  [
-    'Crosshair',
-    [
-      { color: true },
-      { head: 'Outlines' },
-      { tog: 'h', label: 'Outlines' },
-      { num: 'o', label: 'Opacity', min: 0, max: 1, step: 0.01, when: ['h'] },
-      { num: 't', label: 'Thickness', min: 1, max: 6, step: 1, when: ['h'] },
-      { head: 'Center dot' },
-      { tog: 'd', label: 'Center dot' },
-      { num: 'a', label: 'Opacity', min: 0, max: 1, step: 0.01, when: ['d'] },
-      { num: 'z', label: 'Thickness', min: 1, max: 6, step: 1, when: ['d'] },
-      { head: 'Firing' },
-      { tog: 'f', label: 'Fade with firing error' },
-    ],
-  ],
-  ['Inner lines', ROWS_LINE('0', 'inner lines')],
-  ['Outer lines', ROWS_LINE('1', 'outer lines')],
+const PARTS: Array<{ sw?: string; tab: string; name: string; off?: string; rows: Row[] }> = [
+  { sw: '0b', tab: 'Inner', name: 'Inner lines', off: 'The four lines closest to the middle.', rows: line('0') },
+  { sw: '1b', tab: 'Outer', name: 'Outer lines', off: 'A second set of lines around the inner ones. Most small crosshairs leave them off.', rows: line('1') },
+  { sw: 'd', tab: 'Dot', name: 'Center dot', off: 'A dot in the exact middle, where your bullet goes.', rows: [
+    { num: 'z', label: 'Size', game: 'Thickness', min: 1, max: 6 },
+    { num: 'a', label: 'Opacity', min: 0, max: 100, pct: true },
+  ] },
+  { sw: 'h', tab: 'Outline', name: 'Outline', off: 'A black edge that keeps the crosshair readable on bright walls.', rows: [
+    { num: 't', label: 'Thickness', min: 1, max: 6 },
+    { num: 'o', label: 'Opacity', min: 0, max: 100, pct: true },
+  ] },
+  { tab: 'Motion', name: 'Motion', rows: [
+    { head: 'When you move, spread the' },
+    { tog: '0m', label: 'Inner lines', game: 'Movement error', shows: 'move' },
+    { tog: '1m', label: 'Outer lines', game: 'Movement error', shows: 'move' },
+    { head: 'When you shoot, spread the' },
+    { tog: '0f', label: 'Inner lines', game: 'Firing error', shows: 'shoot' },
+    { tog: '1f', label: 'Outer lines', game: 'Firing error', shows: 'shoot' },
+    { tog: 'f', label: 'Fade the lines too', game: 'Fade with firing error', shows: 'shoot' },
+  ] },
 ];
 
-// "Inside the code": names for every key we can name; the rest say "kept as is"
-const NAMES: Record<string, string> = {
-  c: 'Colour', u: 'Custom colour', h: 'Outlines', t: 'Outline thickness', o: 'Outline opacity',
-  d: 'Center dot', z: 'Center dot thickness', a: 'Center dot opacity', f: 'Fade with firing error',
-};
-const LNAMES: Record<string, string> = {
-  b: 'Show', t: 'Thickness', l: 'Length', v: 'Vertical length', g: 'Separate vertical length',
-  o: 'Offset', a: 'Opacity', m: 'Movement error', f: 'Firing error',
-};
-const SNAMES: Record<string, string> = { c: 'Dot colour', s: 'Dot size', o: 'Dot opacity', t: 'Custom dot colour' };
-const TOGS = new Set(['h', 'd', 'f', '0b', '0g', '0m', '0f', '1b', '1g', '1m', '1f']);
-
-// the game writes opacities with up to 3 decimals; whole numbers stay whole
-const fmt = (v: number, step: number) => (step < 1 ? String(Math.round(v * 1000) / 1000) : String(Math.round(v)));
-const rowOf = (k: string) => TABS.flatMap(t => t[1]).find((r): r is NumRow => 'num' in r && r.num === k);
-const fillOf = (v: number, r: NumRow) => ((v - r.min) / (r.max - r.min)) * 100;
-const dot = (hex: string) => <i className="xh-dot" style={vars({ '--c': '#' + hex })} />;
-
-interface Saved { n: string; c: string }
-interface Model {
-  x: Cross;
-  tab: number;
-  zoom: number;
-  zoomTag: string;
-  test: string;
-  testTag: string;
-  err: { move: number; fire: number };
-  bg: Bg;
-  bgGroup: Bg['group'];
-  saved: Saved[];
-  panel: { x: Cross; tab: number; gen: number };
-  msg: string;
-  bad: boolean;
-  patch: string | null;
-  flash: Record<string, string>;
-  raf: number;
-  urlTimer: number;
-}
-function model(): Model {
-  const x = parse('0');
-  return {
-    x, tab: 0, zoom: 2, zoomTag: '2x zoom', test: 'still', testTag: '', err: { move: 0, fire: 0 },
-    bg: BGS[0], bgGroup: BGS[0].group, saved: [], panel: { x: clone(x), tab: 0, gen: 0 },
-    msg: '', bad: false, patch: null, flash: {}, raf: 0, urlTimer: 0,
-  };
-}
+const TESTS: Array<[Test, string]> = [['still', 'Still'], ['move', 'Move'], ['shoot', 'Shoot']];
+const ERR = { still: { move: 0, fire: 0 }, move: { move: 1, fire: 0 }, shoot: { move: 0, fire: 1 } };
 
 // ?c=<code> with its semicolons left readable (they're legal in a query)
-const linkTo = (code: string, hash?: boolean) => location.pathname + (code === '0' ? '' : '?c=' + code) + (hash ? location.hash : '');
+const linkTo = (code: string) => location.pathname + (code === '0' ? '' : '?c=' + code);
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+
+/** A text box that takes what you type at once if it's valid, and shows the real value again when you leave it. */
+function Box({ value, take, ...rest }: { value: string; take: (v: string) => void } & Omit<React.ComponentProps<'input'>, 'value' | 'onChange' | 'onBlur'>) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return <input {...rest} value={draft ?? value} onChange={e => { setDraft(e.target.value); take(e.target.value); }} onBlur={() => setDraft(null)} />;
+}
 
 export function Crosshairs() {
-  const mRef = useRef<Model | null>(null);
-  if (!mRef.current) mRef.current = model();
-  const m = mRef.current;
-  const [, redraw] = useReducer((n: number) => n + 1, 0);
-  const stageRef = useRef<HTMLDivElement>(null);
+  const [x, setX] = useState(() => parse('0'));
+  const [part, setPart] = useState(0);
+  const [zoom, setZoom] = useState(2);
+  const [test, setTest] = useState<Test>('still');
+  const [bg, setBg] = useState(BGS[0]);
+  const [saved, setSavedState] = useState<Saved[]>([]);
+  const [mine, setMine] = useState(false);
+  const [typed, setTyped] = useState<string | null>(null);
+  const { toast, say, copy, done } = useToast();
+  const [looked, setLooked] = useState(false);
   const cvRef = useRef<HTMLCanvasElement>(null);
-  const icoRef = useRef<HTMLCanvasElement>(null);
-  const rowsRef = useRef<HTMLDivElement>(null);
-  const startersRef = useRef<HTMLDivElement>(null);
-  const savedRef = useRef<HTMLDivElement>(null);
-  const pasteRef = useRef<HTMLInputElement>(null);
-  const nameRef = useRef<HTMLInputElement>(null);
-  const timers = useRef<Record<string, number>>({});
-  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const benchRef = useRef<HTMLDivElement>(null);
+  // what the drawing loop reads: the page as last drawn, and the moving parts that never redraw the page
+  const now = useRef({ x, zoom, bg, test });
+  now.current = { x, zoom, bg, test };
+  const view = useRef({ err: ERR.still, look: [0, 0], to: [0, 0], hold: false, drag: null as null | [number, number], raf: 0 });
+
+  const code = build(x);
+  const p = PARTS[part];
+  const list = mine ? saved : STARTERS;
 
   /* ---- drawing ---- */
-  function drawStage() {
+  function draw() {
     const cv = cvRef.current;
-    if (!cv) return;
-    const W = cv.width;
-    const H = cv.height;
-    if (!W) return;
-    // 1x = real size: one game pixel per screen pixel and the map at a 1080p screen's scale,
-    // so the box shows the middle of your monitor; 2x-8x magnify both
-    const k = dpr() * m.zoom;
+    if (!cv?.width) return;
+    const { x, zoom, bg } = now.current;
+    const { look, err } = view.current;
+    // 1x = real size: one game pixel per screen pixel and the map at a 1080p screen's scale
+    const k = dpr() * zoom;
     const ctx = cv.getContext('2d')!;
-    drawBg(ctx, m.bg, W, H, 1080 * k, k);
-    drawCross(ctx, m.x, Math.floor(W / 2), Math.floor(H / 2), k, m.err);
+    drawBg(ctx, bg, cv.width, cv.height, 1080 * k, k, look);
+    drawCross(ctx, x, Math.floor(cv.width / 2), Math.floor(cv.height / 2), k, err);
   }
-  const allCards = () => {
-    drawCards(startersRef.current, m.bg);
-    drawCards(savedRef.current, m.bg);
-  };
-  const drawAll = () => {
-    drawStage();
-    allCards();
-  };
+  const cards = () => drawCards(cardsRef.current, now.current.bg, 3);
 
-  // walk = the lines push out and bob; spray = they kick out per shot and settle back
-  function loop(t: number) {
+  // move = the lines push out and bob; shoot = they kick out per shot and settle back; the view eases after the mouse
+  function tick(t: number) {
+    const v = view.current;
+    const mode = v.hold ? 'shoot' : now.current.test;
     const s = t / 1000;
-    if (m.test === 'walk') m.err = { move: 0.85 + 0.15 * Math.sin(s * 9), fire: 0 };
-    else if (m.test === 'spray') m.err = { move: 0, fire: Math.min(1, 0.35 + 0.65 * (1 - ((s * 10) % 1))) };
-    drawStage();
-    m.raf = m.test !== 'still' && !still() ? requestAnimationFrame(loop) : 0;
+    v.err = mode === 'move' ? { move: 0.85 + 0.15 * Math.sin(s * 9), fire: 0 }
+      : mode === 'shoot' ? { move: 0, fire: Math.min(1, 0.35 + 0.65 * (1 - ((s * 10) % 1))) } : ERR.still;
+    v.look = v.look.map((a, i) => a + (v.to[i] - a) * 0.2);
+    draw();
+    v.raf = mode !== 'still' || v.look.some((a, i) => Math.abs(v.to[i] - a) > 0.002) ? requestAnimationFrame(tick) : 0;
   }
-  function setTest(v: string) {
-    m.test = v;
-    cancelAnimationFrame(m.raf);
-    m.err = v === 'walk' ? { move: 1, fire: 0 } : v === 'spray' ? { move: 0, fire: 1 } : { move: 0, fire: 0 };
-    m.testTag = v === 'walk' ? 'Walking' : 'Spraying';
-    redraw();
-    if (v !== 'still' && !still()) m.raf = requestAnimationFrame(loop);
-    else drawStage();
-  }
-  function setZoom(z: number) {
-    m.zoom = z;
-    m.zoomTag = z === 1 ? 'Real size' : z + 'x zoom';
-    redraw();
-    drawStage();
-  }
-
-  /* ---- panel and code ---- */
-  function renderRows() {
-    m.panel = { x: clone(m.x), tab: m.tab, gen: m.panel.gen + 1 };
-  }
-  function changed(redrawPanel: boolean) {
-    if (redrawPanel) renderRows();
-    redraw();
-    drawStage();
-    if (icoRef.current) drawIcon(icoRef.current, m.x);
-    // the address always holds the crosshair: reload keeps it, Link shares it
-    clearTimeout(m.urlTimer);
-    m.urlTimer = window.setTimeout(() => history.replaceState(history.state, '', linkTo(build(m.x), true)), 250);
-  }
-  function say(msg: string, bad?: boolean) {
-    m.msg = msg;
-    m.bad = !!bad;
-    redraw();
-  }
-  function copy(text: string, id: string, done = 'Copied') {
-    copyText(
-      text,
-      () => {
-        m.flash = { ...m.flash, [id]: done };
-        redraw();
-        clearTimeout(timers.current[id]);
-        timers.current[id] = window.setTimeout(() => {
-          m.flash = { ...m.flash };
-          delete m.flash[id];
-          redraw();
-        }, 1400);
-      },
-      () => say(COPY_FAIL, true),
-    );
-  }
-  const flashed = (id: string, label: string) => m.flash[id] ?? label;
-  const doneClass = (id: string, cls: string) => (m.flash[id] ? cls + ' is-done' : cls);
-  function load(code: string, from?: string) {
-    try {
-      m.x = parse(code);
-    } catch (e) {
-      say((e as Error).message, true);
-      return false;
-    }
-    changed(true);
-    say(from ? from + ' loaded.' : '');
-    return true;
-  }
-
-  function onRowsInput(e: FormEvent<HTMLDivElement>) {
-    const el = e.target as HTMLInputElement;
-    if (el.id === 'xhPick') {
-      setCustom(el.value.slice(1));
+  function run() {
+    const v = view.current;
+    if (!reduced()) {
+      if (!v.raf) v.raf = requestAnimationFrame(tick);
       return;
     }
-    if (el.id === 'xhHex') {
-      const h = el.value.replace(/[^0-9a-f]/gi, '');
-      if (h.length === 6) setCustom(h);
-      return;
-    }
-    const k = el.dataset.k;
-    const r = k && rowOf(k);
-    if (!k || !r) return;
-    let v = parseFloat(el.value);
-    if (isNaN(v)) return;
-    v = Math.max(r.min, Math.min(r.max, v));
-    m.x.P[k] = fmt(v, r.step);
-    // keep the twin control (slider <-> number) in step without redrawing the panel
-    el.closest('.xh-row')!
-      .querySelectorAll<HTMLInputElement>('[data-k]')
-      .forEach(t => {
-        if (t !== el) t.value = String(v);
-        if (t.type === 'range') t.style.setProperty('--fill', fillOf(v, r) + '%');
-      });
-    changed(false);
-  }
-  function onRowsClick(e: React.MouseEvent<HTMLDivElement>) {
-    const t0 = e.target as Element;
-    const sw = t0.closest<HTMLElement>('[data-color]');
-    if (sw) {
-      m.x.P.c = sw.dataset.color!;
-      changed(true);
-      return;
-    }
-    const t = t0.closest<HTMLButtonElement>('.xh-tog');
-    if (!t) return;
-    const k = t.dataset.k!;
-    m.x.P[k] = on(m.x, k) ? '0' : '1';
-    // first time the vertical length is split off, start it at the current length
-    if (/^[01]g$/.test(k) && m.x.P[k] === '1' && m.x.P[k[0] + 'v'] === undefined) m.x.P[k[0] + 'v'] = fmt(val(m.x, k[0] + 'l'), 1);
-    changed(true);
-  }
-  // a hand-picked colour: the swatches and boxes are set in place (the rows don't draw again
-  // until the panel is redrawn, so these stay), as on the old page
-  function setCustom(hex: string) {
-    m.x.P.c = '8';
-    m.x.P.u = hex.toUpperCase() + 'FF';
-    const rows = rowsRef.current!;
-    const lab = rows.querySelector<HTMLElement>('.xh-sw--custom');
-    if (lab) lab.style.setProperty('--c', '#' + hex);
-    rows.querySelectorAll('.xh-sw').forEach(s => s.setAttribute('aria-pressed', String(s === lab)));
-    const pick = rows.querySelector<HTMLInputElement>('#xhPick');
-    const box = rows.querySelector<HTMLInputElement>('#xhHex');
-    if (pick && document.activeElement !== pick) pick.value = '#' + hex.toLowerCase();
-    if (box && document.activeElement !== box) box.value = hex.toUpperCase();
-    changed(false);
+    v.err = ERR[v.hold ? 'shoot' : now.current.test];
+    v.look = v.to;
+    draw();
   }
 
-  /* ---- backgrounds ---- */
-  function setBg(id: string) {
-    m.bg = BGS.find(b => b.id === id) || m.bg;
-    store.set('vl-xh-bg', m.bg.id);
-    redraw();
-    drawAll();
+  // like the game: the crosshair stays put, the view moves. A mouse looks around and shoots while held; a finger drags sideways
+  function look(e: PointerEvent) {
+    const v = view.current;
+    const r = e.currentTarget.getBoundingClientRect();
+    if (e.pointerType === 'mouse') v.to = [((e.clientX - r.left) / r.width) * 2 - 1, ((e.clientY - r.top) / r.height) * 2 - 1].map(a => clamp(a, -1, 1));
+    else if (v.drag) {
+      v.to = [clamp(v.to[0] - ((e.clientX - v.drag[0]) / r.width) * 2, -1, 1), v.to[1]];
+      v.drag = [e.clientX, e.clientY];
+    } else return;
+    run();
   }
-
-  /* ---- starters and saved ---- */
-  function setSaved(list: Saved[]) {
-    m.saved = list;
-    store.set('vl-xh-saved', list);
-    redraw();
-  }
-  function loadCard(name: string, code: string) {
-    if (load(code, name)) document.getElementById('xhTitle')?.scrollIntoView({ behavior: still() ? 'auto' : 'smooth', block: 'start' });
-  }
-  function save(e: FormEvent) {
-    e.preventDefault();
-    const box = nameRef.current!;
-    const name = box.value.trim().slice(0, 24) || 'Crosshair ' + (m.saved.length + 1);
-    const code = build(m.x);
-    const list = m.saved.filter(s => s.n.toLowerCase() !== name.toLowerCase());
-    list.unshift({ n: name, c: code });
-    box.value = '';
-    setSaved(list.slice(0, 48));
-  }
-  function paste(e: FormEvent) {
-    e.preventDefault();
-    const box = pasteRef.current!;
-    const v = box.value.trim();
-    if (!v) {
-      say('Paste a code first.', true);
-      return;
+  function press(e: PointerEvent) {
+    const v = view.current;
+    if (e.pointerType !== 'mouse') v.drag = [e.clientX, e.clientY];
+    else if (e.button === 0) {
+      v.hold = true;
+      setLooked(true);
+      run();
     }
-    if (load(v, 'Your code')) box.value = '';
   }
-  function picture() {
-    const cv = cvRef.current;
-    cv?.toBlob(b => {
-      if (!b) return;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(b);
-      a.download = 'valorant-crosshair-' + m.bg.id + '.png';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    });
+  function release() {
+    const v = view.current;
+    v.drag = null;
+    if (!v.hold) return;
+    v.hold = false;
+    run();
   }
 
-  // the saved cards draw once they're on the page
-  useLayoutEffect(() => drawCards(savedRef.current, m.bg), [m.saved]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(draw);
+  useEffect(run, [test]); // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(cards, [list, bg]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* ---- go ---- */
   useEffect(() => {
-    let live = true;
     const q = new URLSearchParams(location.search).get('c');
-    if (q && ok(q)) m.x = parse(q);
-    m.bg = savedBg();
-    m.bgGroup = m.bg.group;
-    m.saved = store
-      .get<Saved[]>('vl-xh-saved', [])
-      .filter(s => s && typeof s.n === 'string' && ok(s.c))
-      .slice(0, 48);
-    whenPictureLoads(drawAll);
-    const stage = stageRef.current!;
+    if (q && ok(q)) setX(parse(q));
+    setBg(savedBg());
+    const kept = store.get<Saved[]>('vl-xh-saved', []);
+    if (Array.isArray(kept)) setSavedState(kept.filter(s => s && typeof s.n === 'string' && ok(s.c)).slice(0, 48));
+    whenPictureLoads(() => {
+      draw();
+      cards();
+    });
     const cv = cvRef.current!;
-    const fit = () => {
-      const r = stage.getBoundingClientRect();
+    const fit = new ResizeObserver(() => {
+      const r = cv.getBoundingClientRect();
       cv.width = Math.round(r.width * dpr());
       cv.height = Math.round(r.height * dpr());
-      drawStage();
-    };
-    const ro = new ResizeObserver(fit);
-    ro.observe(stage);
-    // card canvases are sized by CSS: draw again once the layout has settled
-    const cards = new ResizeObserver(allCards);
-    cards.observe(startersRef.current!);
-    // the live patch, from the daily weapons feed (scripts/valorant-feed.mjs)
-    fetch(u('/valorant-weapons.json'))
-      .then(r => (r.ok ? r.json() : null))
-      .then(d => {
-        if (!live || !d || !d.patch) return;
-        m.patch = d.patch.branch;
-        redraw();
-      })
-      .catch(() => {});
-    setBg(m.bg.id);
-    changed(true);
-    const flashes = timers.current;
+      draw();
+    });
+    fit.observe(cv);
+    const strip = new ResizeObserver(cards);
+    strip.observe(cardsRef.current!);
+    const v = view.current;
     return () => {
-      live = false;
-      ro.disconnect();
-      cards.disconnect();
+      fit.disconnect();
+      strip.disconnect();
       whenPictureLoads(null);
-      cancelAnimationFrame(m.raf);
-      clearTimeout(m.urlTimer);
-      Object.values(flashes).forEach(clearTimeout);
+      cancelAnimationFrame(v.raf);
+      v.raf = 0;
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const code = build(m.x);
-  const extra = [m.x.A.length && 'ADS', m.x.S.length && 'Sniper'].filter(Boolean);
-  const card = (name: string, cd: string, i: number, mine: boolean) => {
-    const id = (mine ? 'm' : 's') + i;
-    return (
-      <article className="xh-card" key={id + cd + name}>
-        <button type="button" className="xh-card-pic" data-load={i} data-mine={mine ? 1 : ''} aria-label={`Load ${name} into the maker`} onClick={() => loadCard(name, cd)}>
-          <canvas data-code={cd} />
-        </button>
-        <div className="xh-card-txt"><b>{name}</b><code>{cd}</code></div>
-        <div className="xh-card-keys">
-          <button type="button" className={doneClass(id, 'xh-key')} data-copy={i} data-mine={mine ? 1 : ''} onClick={() => copy(cd, id)}>{flashed(id, 'Copy')}</button>
-          <button type="button" className="xh-key" data-load={i} data-mine={mine ? 1 : ''} onClick={() => loadCard(name, cd)}>Edit</button>
-          {mine && (
-            <button type="button" className="xh-key xh-key--x" data-del={i} aria-label={`Delete ${name}`} onClick={() => setSaved(m.saved.filter((_, j) => j !== i))}>×</button>
-          )}
-        </div>
-      </article>
-    );
+  // the address always holds the crosshair: reload keeps it, Share copies it
+  useEffect(() => {
+    const t = setTimeout(() => history.replaceState(history.state, '', linkTo(code) + location.hash), 250);
+    return () => clearTimeout(t);
+  }, [code]);
+
+  /* ---- changes ---- */
+  const set = (keys: Record<string, string>) => setX(o => {
+    const n = clone(o);
+    Object.assign(n.P, keys);
+    return n;
+  });
+  const toggle = (k: string) => {
+    const lit = !on(x, k);
+    // first time the height is set apart, start it at the current length
+    const first = lit && /^[01]g$/.test(k) && x.P[k[0] + 'v'] === undefined;
+    set({ [k]: lit ? '1' : '0', ...(first && { [k[0] + 'v']: String(val(x, k[0] + 'l')) }) });
   };
+  function load(c: string, said: string) {
+    try {
+      const n = parse(c);
+      const old = x;
+      setX(n);
+      say({ text: said + (n.A.length || n.S.length ? ' Its ADS and sniper settings are kept.' : ''), undo: build(n) === code ? undefined : () => setX(old) });
+    } catch (e) {
+      say({ text: (e as Error).message, bad: true });
+    }
+  }
+  // a card sits below the bench: bring the preview back into view
+  function loadCard(s: Saved) {
+    load(s.c, `${s.n} is loaded.`);
+    benchRef.current!.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+  }
+  function leaveCode() {
+    if (typed !== null && typed.trim() && typed.trim() !== code) load(typed, 'Your code is loaded.');
+    setTyped(null);
+  }
+  const setSaved = (l: Saved[]) => {
+    setSavedState(l);
+    store.set('vl-xh-saved', l);
+  };
+  function save() {
+    setMine(true);
+    const twin = saved.find(s => build(parse(s.c)) === code);
+    if (twin) return say({ text: `Already saved as ${twin.n}.` });
+    let i = saved.length + 1;
+    while (saved.some(s => s.n === 'Crosshair ' + i)) i++;
+    setSaved([{ n: 'Crosshair ' + i, c: code }, ...saved].slice(0, 48));
+    say({ text: 'Saved on this device. Find it below, under Your crosshairs.' });
+  }
+
+  const hex = colorOf(x).slice(1).toUpperCase();
+  const custom = /^[0-9A-Fa-f]{6}/.test(x.P.u || '') ? x.P.u.slice(0, 6) : 'FF4655';
+  const setHex = (h: string) => /^#?[0-9a-f]{6}$/i.test(h.trim()) && set({ c: '8', u: h.trim().replace('#', '').toUpperCase() + 'FF' });
+  // a test that shows nothing says so, instead of looking broken
+  const errKey = test === 'move' ? 'm' : 'f';
+  const steady = test !== 'still' && !['0', '1'].some(l => on(x, l + 'b') && on(x, l + errKey));
+
+  const Switch = ({ k, label, game, shows }: { k: string; label: string; game?: string; shows?: Test }) => (
+    <label className="xm-row xm-row--sw">
+      <span>{label}{game && <small>{game}</small>}</span>
+      <input type="checkbox" role="switch" checked={on(x, k)} onChange={() => { toggle(k); if (shows) setTest(shows); }} />
+    </label>
+  );
 
   return (
     <>
-      <header className="cb" aria-labelledby="cbTitle">
-        <span className="cb-art" aria-hidden="true" />{' '}
-        {/* the well draws YOUR crosshair, live */}
-        <span className="cb-ico" aria-hidden="true"><canvas id="cbIco" ref={icoRef} width="104" height="104" /></span>{' '}
-        <div className="cb-copy">
-          <p className="cb-kicker">Valorant</p>
-          <h1 className="cb-title" id="cbTitle">Crosshair Maker</h1>
-          <p className="cb-text">Make a crosshair on real map shots, test it, then copy the code into the game.</p>
-          <div className="cb-strip">
-            <span className="cb-fact"><small>Backgrounds</small><b id="cbBgCount">{BGS.length}</b><em>Textures and maps</em></span>{' '}
-            <span className="cb-fact"><small>Saved</small><b id="cbSaved">{m.saved.length}</b><em>On this device</em></span>{' '}
-            <span className="cb-fact" id="cbPatch" hidden={!m.patch}><small>Patch</small><b>{m.patch}</b><em>Live game version</em></span>
+      <Banner agent="sova" color="#355285" title="Crosshair Maker">Shape it, try it on real Valorant walls, copy the code into the game.</Banner>
+
+      <div className="xm">
+        <div className="xm-bench" ref={benchRef}>
+          <section className="xm-view" aria-label="Preview and code">
+            <div className="xm-stage">
+              <canvas ref={cvRef} role="img" aria-label={`Your crosshair on ${bg.name}`} onPointerMove={look} onPointerDown={press} onPointerUp={release} onPointerLeave={release} onPointerCancel={release} />
+              <span className="xm-where">{bg.name}</span>
+              {steady ? <p className="xm-hint is-note">This one stays still when you {test}.</p> : !looked && <p className="xm-hint" aria-hidden="true">Move to look around, hold to shoot</p>}
+              <div className="xm-seg xm-test" role="group" aria-label="Try it">
+                {TESTS.map(([t, label]) => <button key={t} type="button" aria-pressed={test === t} onClick={() => setTest(t)}>{label}</button>)}
+              </div>
+              <div className="xm-seg xm-zoom" role="group" aria-label="Zoom">
+                {[1, 2, 4].map(z => <button key={z} type="button" aria-pressed={zoom === z} title={z === 1 ? 'Real size on a 1080p screen' : undefined} onClick={() => setZoom(z)}>{z}x</button>)}
+              </div>
+            </div>
+            <form className="xm-code" autoComplete="off" onSubmit={e => { e.preventDefault(); leaveCode(); }}>
+              <label className="xm-codebox">
+                <span>Code <small>paste one here to load it</small></span>
+                <input
+                  type="text" spellCheck="false" maxLength={600} value={typed ?? code}
+                  onFocus={e => e.target.select()} onChange={e => setTyped(e.target.value)} onBlur={leaveCode}
+                  onPaste={e => { e.preventDefault(); setTyped(null); load(e.clipboardData.getData('text'), 'Your code is loaded.'); }}
+                />
+              </label>
+              <button type="button" className={'xm-copy' + (done === 'copy' ? ' is-done' : '')} onClick={() => copy(code, 'copy', 'Copied. In Valorant: Settings, Crosshair, Import Profile Code.', COPY_FAIL)}>{done === 'copy' ? 'Copied' : 'Copy code'}</button>
+            </form>
+          </section>
+
+          <Walls title="Try it on" bg={bg} pick={setBg} />
+
+          <section className="xm-panel" aria-label="Shape your crosshair">
+            <div className="xm-color">
+              <div className="xm-colorhead"><span>Colour</span><label>#<Box value={hex} take={setHex} maxLength={7} spellCheck="false" aria-label="Colour as a hex code" /></label></div>
+              <div className="xm-sws">
+                {COLORS.map(([name, h], i) => <button key={name} type="button" className="xm-sw" style={vars({ '--c': '#' + h })} aria-label={name} title={name} aria-pressed={val(x, 'c') === i} onClick={() => set({ c: String(i) })} />)}
+                <label className="xm-sw xm-sw--own" style={vars({ '--c': '#' + custom })} data-on={val(x, 'c') === 8 || undefined} title="Any colour"><input type="color" value={'#' + custom.toLowerCase()} aria-label="Any colour" onChange={e => setHex(e.target.value)} /></label>
+              </div>
+            </div>
+            <div className="xm-seg xm-parts" role="group" aria-label="Part to change">
+              {PARTS.map((q, i) => <button key={q.tab} type="button" aria-pressed={i === part} aria-label={q.sw ? `${q.name}, ${on(x, q.sw) ? 'on' : 'off'}` : q.name} data-off={(q.sw && !on(x, q.sw)) || undefined} onClick={() => { setPart(i); if (!p.sw && i !== part) setTest('still'); }}>{q.tab}</button>)}
+            </div>
+            <div className="xm-rows">
+              {p.sw && Switch({ k: p.sw, label: 'Show ' + p.name.toLowerCase() })}
+              {p.sw && !on(x, p.sw) ? <p className="xm-none">{p.off}</p> : p.rows.map(r => {
+                if ('head' in r) return <h3 key={r.head}>{r.head}</h3>;
+                if ('tog' in r) return <div key={r.tog}>{Switch({ k: r.tog, label: r.label, game: r.game, shows: r.shows })}</div>;
+                if (r.when && !on(x, r.when)) return null;
+                const v = Math.round(val(x, r.num) * (r.pct ? 100 : 1));
+                const take = (s: string) => {
+                  const n = parseFloat(s);
+                  if (!isNaN(n)) set({ [r.num]: String(Math.round(clamp(n, r.min, r.max)) / (r.pct ? 100 : 1)) });
+                };
+                const id = 'xm-' + r.num;
+                return (
+                  <div className="xm-row" key={r.num}>
+                    <label htmlFor={id}>{r.label}{r.game && <small>{r.game}</small>}</label>
+                    <input id={id} type="range" min={r.min} max={r.max} value={v} aria-valuetext={r.pct ? v + '%' : undefined} style={vars({ '--fill': clamp(((v - r.min) / (r.max - r.min)) * 100, 0, 100) + '%' })} onChange={e => take(e.target.value)} />
+                    <Box key={part} className="xm-num" type="number" inputMode="numeric" min={r.min} max={r.max} value={String(v)} take={take} aria-label={r.label + (r.pct ? ', percent' : '')} />
+                  </div>
+                );
+              })}
+            </div>
+            <div className="xm-keys">
+              <button type="button" onClick={save}><Icon name="save" />Save</button>
+              <button type="button" className={done === 'link' ? 'is-done' : undefined} onClick={() => copy(location.origin + linkTo(code), 'link', 'Link copied. It opens this crosshair here.', COPY_FAIL)}><Icon name="link" />Share</button>
+              <button type="button" onClick={() => load('0', "Back to the game's default.")}><Icon name="reset" />Reset</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+      <section className="ct-sec xm-starts" aria-labelledby="xmStarts">
+        <div className="xm-bar">
+          <h2 className="ct-title" id="xmStarts">{mine ? 'Your crosshairs' : 'Start from one of these'}</h2>
+          <div className="xm-seg" role="group" aria-label="Which crosshairs">
+            <button type="button" aria-pressed={!mine} onClick={() => setMine(false)}>Ready-made</button>
+            <button type="button" aria-pressed={mine} onClick={() => setMine(true)}>Saved{saved.length > 0 && ' ' + saved.length}</button>
           </div>
         </div>
-      </header>
-      <section className="ct-sec xh" aria-labelledby="xhTitle">
-        <header className="ct-head">
-          <h2 className="ct-title" id="xhTitle">Crosshair maker</h2>
-          <JettSays>Pick a wall or crate under the preview, shape your crosshair, then copy the code into the game. Keep it small: big ones are for people who miss!</JettSays>
-        </header>
-        <div className="xh-grid">
-          <div className="xh-left">
-            <div className={m.bg.id === 'flat-light' ? 'xh-stage is-light' : 'xh-stage'} id="xhStage" ref={stageRef}>
-              <canvas id="xhCanvas" ref={cvRef} aria-label="Crosshair preview" />{' '}
-              <span className="xh-hud xh-hud--tl" id="xhMapName">{m.bg.name}</span>{' '}
-              <span className="xh-hud xh-hud--tr" id="xhZoomTag">{m.zoomTag}</span>{' '}
-              <span className="xh-hud xh-hud--bl" id="xhTestTag" hidden={m.test === 'still'}>{m.testTag}</span>
+        <div className="xm-cards" ref={cardsRef}>
+          {list.map((s, i) => (
+            <div className="xm-card" key={s.n + s.c}>
+              <button type="button" className="xm-pic" aria-label={`Load ${s.n}`} aria-pressed={s.c === code} onClick={() => loadCard(s)}><canvas data-code={s.c} /></button>
+              {mine ? (
+                <>
+                  <input
+                    defaultValue={s.n} maxLength={24} spellCheck="false" aria-label={`Name of ${s.n}`}
+                    onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
+                    onBlur={e => {
+                      const n = e.target.value.trim();
+                      if (n && n !== s.n) setSaved(saved.map((o, j) => (j === i ? { ...o, n } : o)));
+                      else e.target.value = s.n;
+                    }}
+                  />
+                  <button type="button" className="xm-del" aria-label={`Delete ${s.n}`} onClick={() => { const all = saved; setSaved(saved.filter((_, j) => j !== i)); say({ text: `${s.n} deleted.`, undo: () => setSaved(all) }); }}><Icon name="x" /></button>
+                </>
+              ) : <b aria-hidden="true">{s.n}</b>}
             </div>
-            <div className="xh-tools">
-              <div className="gs-seg xh-seg" id="xhZoom" role="group" aria-label="Zoom">
-                {[1, 2, 4, 8].map((z, i) => (
-                  <Fragment key={z}>
-                    {i > 0 && ' '}
-                    <button type="button" data-zoom={z} aria-pressed={m.zoom === z} title={z === 1 ? 'Real size on a 1080p screen' : undefined} onClick={() => setZoom(z)}>{z}x</button>
-                  </Fragment>
-                ))}
-              </div>
-              <div className="gs-seg xh-seg" id="xhTest" role="group" aria-label="Test it">
-                {[['still', 'Still'], ['walk', 'Walk'], ['spray', 'Spray']].map(([v, label], i) => (
-                  <Fragment key={v}>
-                    {i > 0 && ' '}
-                    <button type="button" data-test={v} aria-pressed={m.test === v} onClick={() => setTest(v)}>{label}</button>
-                  </Fragment>
-                ))}
-              </div>
-            </div>
-            <div className="xh-bgbox">
-              <div className="xh-bghead">
-                <span>Background</span>{' '}
-                <div className="gs-seg xh-seg xh-bgtabs" id="xhBgTabs" role="group" aria-label="Background type">
-                  {([['tex', 'Textures'], ['map', 'Maps']] as const).map(([g, label], i) => (
-                    <Fragment key={g}>
-                      {i > 0 && ' '}
-                      <button type="button" data-group={g} aria-pressed={m.bgGroup === g} onClick={() => { if (m.bgGroup !== g) { m.bgGroup = g; redraw(); } }}>{label}</button>
-                    </Fragment>
-                  ))}
-                </div>
-              </div>
-              <div className="xh-bgs" id="xhBgs" role="radiogroup" aria-label="Background">
-                {BGS.filter(b => b.group === m.bgGroup).map(b => (
-                  <button key={b.id} type="button" className="xh-bg" role="radio" data-bg={b.id} aria-checked={b === m.bg} style={b.flat ? vars({ '--flat': b.flat }) : undefined} onClick={() => setBg(b.id)}>
-                    {b.flat ? <span className="xh-bg-pic xh-bg-pic--flat" /> : <span className="xh-bg-pic"><img src={b.tile} alt="" width={240} height={135} decoding="async" /></span>}
-                    <b>{b.name}</b>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="xh-panel">
-            <div className="gs-seg xh-tabs" id="xhTabs" role="tablist" aria-label="Crosshair parts">
-              {TABS.map((t, i) => (
-                <button key={t[0]} type="button" role="tab" data-tab={i} aria-pressed={i === m.tab} onClick={() => { m.tab = i; renderRows(); redraw(); }}>{t[0]}</button>
-              ))}
-            </div>
-            <div className="xh-rows" id="xhRows" ref={rowsRef} onInput={onRowsInput} onClick={onRowsClick}>
-              <Rows key={m.panel.gen} panel={m.panel} />
-            </div>
-            <div className="xh-dock">
-              <div className="xh-dock-head">
-                <span>Profile code</span>
-                <small id="xhExtra" hidden={!extra.length}>{extra.length ? '+ ' + extra.join(' and ') + ' settings kept' : ''}</small>
-              </div>{' '}
-              <output className="xh-code" id="xhCode" htmlFor="xhRows">{code}</output>{' '}
-              <button type="button" className={doneClass('copy', 'ct-key xh-copy')} id="xhCopy" onClick={() => copy(code, 'copy')}>{flashed('copy', 'Copy code')}</button>{' '}
-              <div className="xh-keys">
-                <button type="button" className={doneClass('share', 'xh-key')} id="xhShare" title="Copy a link to this crosshair" onClick={() => copy(location.origin + linkTo(code), 'share', 'Link copied')}>{flashed('share', 'Link')}</button>{' '}
-                <button type="button" className="xh-key" id="xhPng" title="Download the preview as a picture" onClick={picture}>Picture</button>{' '}
-                <button type="button" className="xh-key" id="xhReset" title="Back to the game's default" onClick={() => load('0', 'The default crosshair')}>Reset</button>
-              </div>
-              <form className="xh-import" id="xhImport" autoComplete="off" onSubmit={paste}>
-                <label className="xh-sr" htmlFor="xhPaste">Paste a crosshair code</label>{' '}
-                <input className="xh-paste" id="xhPaste" ref={pasteRef} type="text" placeholder="Paste any crosshair code" spellCheck="false" maxLength={600} />{' '}
-                <button type="submit" className="xh-key">Load</button>
-              </form>
-              <p className={m.bad ? 'xh-msg is-bad' : 'xh-msg'} id="xhMsg" role="status">{m.msg}</p>
-            </div>
-          </div>
+          ))}
+          {mine && !saved.length && <p className="xm-none">Nothing saved yet. Press <b>Save</b> to keep the crosshair you're making on this device.</p>}
+          {!mine && <a className="xm-card xm-more" href={u('/valorant/crosshair-gallery')}><span className="xm-pic"><Icon name="next" /></span><b>See them all</b></a>}
         </div>
       </section>
-      <Section id="xhStartTitle" title="Starter crosshairs" jett="Tap one to load it into the maker, then tweak it until it feels right. Can't decide? Take the dot. That's what I'd do.">
-        <div className="xh-cards" id="xhStarters" ref={startersRef}>{STARTERS.map((s, i) => card(s[0], s[1], i, false))}</div>
-      </Section>
-      <Section id="xhSaveTitle" title="Your crosshairs" jett="Give your crosshair a name and save it here to load it later. It stays on this device only, so no clearing it mid-match.">
-        <form className="xh-saveform" id="xhSaveForm" autoComplete="off" onSubmit={save}>
-          <label className="xh-sr" htmlFor="xhName">Name this crosshair</label>{' '}
-          <input className="xh-paste" id="xhName" ref={nameRef} type="text" placeholder="Name this crosshair" maxLength={24} spellCheck="false" />{' '}
-          <button type="submit" className="ct-key">Save</button>
-        </form>
-        <div className="xh-cards" id="xhSaved" ref={savedRef}>
-          {m.saved.length ? m.saved.map((s, i) => card(s.n, s.c, i, true)) : <p className="xh-empty">Nothing saved yet. Make a crosshair, give it a name above and press Save.</p>}
-        </div>
-      </Section>
-      <Section id="xhReadTitle" title="Inside the code" jett="Every setting in your code, in plain words. Paste a pro's code into the maker and see exactly how it's built. No secrets from me!">
-        <Read x={m.x} />
-      </Section>
+
+      {toast}
+
       <Section id="xhHowTitle" title="Put it in your game" last jett="Three steps and it's in your game. Faster than my dash? Nothing is, but this comes close.">
         <ol className="ct-steps">
-          <li>Press <b>Copy code</b> under the maker, or <b>Copy</b> on any starter or saved crosshair.</li>
+          <li>Press <b>Copy code</b> under the preview.</li>
           <li>In Valorant, open <b>Settings</b>, go to the <b>Crosshair</b> tab and pick the profile you want to replace.</li>
-          <li>Press <b>Import Profile Code</b> next to the profile name, paste the code and import it. A pasted pro code keeps its ADS and Sniper parts too.</li>
+          <li>Press <b>Import Profile Code</b> next to the profile name, paste the code and import it.</li>
         </ol>
       </Section>
     </>
-  );
-}
-
-/** The panel's rows, drawn from the copy taken when the panel was last redrawn. */
-const Rows = memo(function Rows({ panel }: { panel: Model['panel'] }) {
-  const x = panel.x;
-  return (
-    <>
-      {TABS[panel.tab][1].map((r, i) => {
-        if ('head' in r) return <p key={i} className="xh-head">{r.head}</p>;
-        if ('color' in r) {
-          const c = val(x, 'c');
-          const custom = /^[0-9A-Fa-f]{6}/.test(x.P.u || '') ? x.P.u.slice(0, 6) : 'FF4655';
-          return (
-            <div key={i} className="xh-row xh-row--color">
-              <span className="xh-lab">Colour</span>
-              <div className="xh-swatches">
-                {COLORS.map((cc, j) => (
-                  <button key={j} type="button" className="xh-sw" style={vars({ '--c': '#' + cc[1] })} data-color={j} aria-pressed={c === j} title={cc[0]}><span className="xh-sr">{cc[0]}</span></button>
-                ))}
-                <label className="xh-sw xh-sw--custom" style={vars({ '--c': '#' + custom })} aria-pressed={c === 8} title="Custom colour">
-                  <input type="color" id="xhPick" defaultValue={'#' + custom.toLowerCase()} />
-                  <span className="xh-sr">Custom colour</span>
-                </label>
-                <input className="xh-hex" id="xhHex" type="text" defaultValue={(c === 8 ? custom : colorOf(x).slice(1)).toUpperCase()} maxLength={6} spellCheck="false" aria-label="Custom colour hex" />
-              </div>
-            </div>
-          );
-        }
-        const off = (r.when || []).some(k => !on(x, k));
-        if ('tog' in r) {
-          return (
-            <div key={i} className={'xh-row' + (off ? ' is-off' : '')}>
-              <span className="xh-lab" id={'xl-' + r.tog}>{r.label}</span>
-              <button type="button" className="xh-tog" role="switch" data-k={r.tog} aria-checked={on(x, r.tog)} aria-labelledby={'xl-' + r.tog} disabled={off}><i /></button>
-            </div>
-          );
-        }
-        const v = val(x, r.num);
-        const fill = Math.max(0, Math.min(100, fillOf(v, r)));
-        return (
-          <div key={i} className={'xh-row xh-row--num' + (off ? ' is-off' : '')}>
-            <label className="xh-lab" htmlFor={'xr-' + r.num}>{r.label}</label>
-            <input className="xh-range" type="range" id={'xr-' + r.num} data-k={r.num} min={r.min} max={r.max} step={r.step} defaultValue={v} style={vars({ '--fill': fill + '%' })} disabled={off} />
-            <input className="xh-num" type="number" data-k={r.num} min={r.min} max={r.max} step={r.step} defaultValue={v} aria-label={r.label} disabled={off} />
-          </div>
-        );
-      })}
-    </>
-  );
-});
-
-/* ---- inside the code ---- */
-function words(k: string, v: string, sec: string): ReactNode {
-  const n = parseFloat(v);
-  if (sec === 'P' && TOGS.has(k)) return n === 1 ? 'On' : 'Off';
-  if (k === 'c' && sec !== 'G' && COLORS[n]) return <>{dot(COLORS[n][1])}{COLORS[n][0]}</>;
-  if (k === 'c' && n === 8 && sec !== 'G') return 'Custom';
-  if ((sec === 'P' && k === 'u') || (sec === 'S' && k === 't')) return <>{dot(v.slice(0, 6))}{'#' + v.slice(0, 6).toUpperCase()}</>;
-  return v;
-}
-const Li = ({ k, v, name, sec }: { k: string; v: string; name?: string; sec: string }) => (
-  <li className={name ? undefined : 'is-unk'}><code>{k}</code><span>{name || 'Not documented, kept as is'}</span><b>{words(k, v, sec)}</b></li>
-);
-function Read({ x }: { x: Cross }) {
-  const P = Object.keys(x.P).filter(k => carries(x.P, k)).sort((a, b) => rank(a) - rank(b));
-  const groups: Array<[string, ReactNode[]]> = [];
-  const top = P.filter(k => !/^[01]/.test(k));
-  if (top.length) groups.push(['Crosshair', top.map(k => <Li key={k} k={k} v={x.P[k]} name={NAMES[k]} sec="P" />)]);
-  [['0', 'Inner lines'], ['1', 'Outer lines']].forEach(([p, title]) => {
-    const ks = P.filter(k => k[0] === p);
-    if (ks.length) groups.push([title, ks.map(k => <Li key={k} k={k} v={x.P[k]} name={LNAMES[k.slice(1)]} sec="P" />)]);
-  });
-  const list = (kv: Array<[string, string]>, names: Record<string, string>, sec: string) => kv.map(([k, v], i) => <Li key={i} k={k} v={v} name={names[k]} sec={sec} />);
-  if (x.A.length) groups.push(['Aim down sights', list(x.A, {}, 'A')]);
-  if (x.S.length) groups.push(['Sniper dot', list(x.S, SNAMES, 'S')]);
-  if (x.G.length) groups.push(['General', list(x.G, {}, 'G')]);
-  return (
-    <div className="xh-read" id="xhRead">
-      {groups.length ? (
-        groups.map(([t, rows]) => <div key={t} className="xh-read-box"><h3>{t}</h3><ul>{rows}</ul></div>)
-      ) : (
-        <p className="xh-empty">This is code <code>0</code>: the game's default crosshair. Change anything in the maker and every setting it writes shows up here.</p>
-      )}
-    </div>
   );
 }

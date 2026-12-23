@@ -12,6 +12,7 @@
 
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { Banner } from './Banner';
 import { u, vars } from './format';
 import { JettSays } from './Section';
 
@@ -165,7 +166,7 @@ export function Weapons() {
 
   return (
     <>
-      <Top data={data} />
+      <Banner agent="chamber" color="#20435b" title="Weapons">Every gun: cost, damage by range, shots to kill and time to kill.</Banner>
       <section className="ct-sec" aria-labelledby="vwBuyTitle">
         <header className="ct-head">
           <h2 className="ct-title" id="vwBuyTitle">Buy menu</h2>
@@ -197,7 +198,7 @@ export function Weapons() {
             ))}
           </div>
           <div className="gs-seg" id="vwArm" role="group" aria-label="Their shields">
-            {([[0, 'No shields'], [25, 'Light'], [50, 'Heavy']] as const).map(([a, label], i) => (
+            {([[0, 'None'], [25, 'Light'], [50, 'Heavy']] as const).map(([a, label], i) => (
               <Fragment key={a}>{i > 0 && ' '}<button type="button" data-arm={a} aria-pressed={String(st.arm === a) as 'true' | 'false'} onClick={() => data && set({ arm: a })}>{label}</button></Fragment>
             ))}
           </div>
@@ -268,56 +269,6 @@ export function Weapons() {
       {/* one gun: desktop = a centred panel, phones = a bottom sheet (?w=<id>) */}
       <Panel data={data} gun={byId[st.w]} st={st} close={() => set({ w: '' })} pickVs={pickVs} />
     </>
-  );
-}
-
-/* ---- banner: count, patch, the running act ---- */
-function Top({ data }: { data: Data | null | undefined }) {
-  const guns = data?.guns || [];
-  const costs = guns.map(g => g.cost);
-  const now = Date.now();
-  const act = data ? (data.acts || []).find(a => Date.parse(a.start) <= now && now < Date.parse(a.end)) : undefined;
-  const end = act && new Date(act.end);
-  return (
-    <header className="cb" aria-labelledby="cbTitle">
-      <span className="cb-art" aria-hidden="true" />
-      {' '}
-      <span className="cb-ico" aria-hidden="true">
-        <img id="cbIco" src={u('/icons/valorant-nav/weapons.webp')} alt="" width="128" height="128" decoding="async" />
-      </span>
-      {' '}
-      <div className="cb-copy">
-        <p className="cb-kicker">Valorant</p>
-        <h1 className="cb-title" id="cbTitle">Weapons</h1>
-        <p className="cb-text">Every gun: cost, damage by range, shots to kill and time to kill.</p>
-        <div className="cb-strip">
-          <span className="cb-fact">
-            <small>Guns</small>
-            <b id="cbCount">{data ? guns.length : ' '}</b>
-            <em id="cbCountSub">{data ? `${TYPES.length} types · ${Math.min(...costs)}–${num(Math.max(...costs))} credits` : ' '}</em>
-          </span>
-          {' '}
-          <span className="cb-fact" id="cbPatch" hidden={!data?.patch}>
-            <small>Patch</small>
-            <b>{data?.patch?.branch}</b>
-            <em>From the game files</em>
-          </span>
-          {' '}
-          <span className="cb-fact" id="cbAct" hidden={!act}>
-            <small>Act</small>
-            <b>{act && (act.ep ? act.ep + ' ' : '') + act.name}</b>
-            <em>
-              {act && end && (
-                <>
-                  <i>{Math.ceil((+end - now) / 864e5)}d left</i>
-                  <span className="cb-end"> · ends {end.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span>
-                </>
-              )}
-            </em>
-          </span>
-        </div>
-      </div>
-    </header>
   );
 }
 

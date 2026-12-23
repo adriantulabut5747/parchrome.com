@@ -4,6 +4,11 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   base: process.env.BASE_PATH || '/',
   plugins: [reactRouter()],
-  server: { port: 5173 },
+  resolve: { tsconfigPaths: true }, // the ~/ imports come from tsconfig "paths"
+  server: {
+    port: 5173,
+    // the Clash API only answers the live site's own pages, so in dev it's reached through here
+    proxy: { '/api/coc': { target: 'https://parchrome-coc.adriantulabut5747.workers.dev', changeOrigin: true } },
+  },
   preview: { port: 4173 },
 });

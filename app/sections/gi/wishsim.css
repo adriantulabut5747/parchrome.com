@@ -1,0 +1,145 @@
+/* Wish simulator (Dec 23 2026): the wish screen, one board for everything you pulled, one table for the odds. The wish
+   screen's ground and the falling-star stage are public/genshin-wishsim.css, which git ignores: ".gi.ws" keeps these a
+   step above it. */
+.gi.ws .ws-first { padding-top: 36px; }
+
+/* ---- THE WISH SCREEN ---- */
+@container wsb (min-width: 760.02px) { .gi.ws .wsb-art { -webkit-mask-image: linear-gradient(90deg, transparent 4%, rgba(0, 0, 0, 0.35) 24%, #000 44%); mask-image: linear-gradient(90deg, transparent 4%, rgba(0, 0, 0, 0.35) 24%, #000 44%); } }
+.gi.ws .wsb-tag { font: 600 14px/1.2 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #c9ccd2; }
+.gi.ws .wsb-sub { height: 24px; font-size: 14.5px; }
+.gi.ws .wsb-feat .gi-label, .gi.ws .wsb-end .gi-label { font-size: 13px; color: #c9ccd2; }
+.gi.ws .wsb-end { align-items: baseline; }
+.gi.ws .wsb-end b { font-size: 17px; font-weight: 700; }
+.gi.ws .wsb-well { gap: 8px; border-radius: 8px; background: rgba(8, 9, 12, 0.78); }
+.gi.ws .wsb-well .gi-label { font-size: 13px; }
+.gi.ws .wsb-well > b { font-weight: 700; }
+.gi.ws .wsb-well > b small { font-size: 13px; color: #a8adb5; }
+.gi.ws .wsb-well > small { font-size: 12.5px; color: #c9ccd2; }
+.gi.ws .wsb-bar { background: rgba(255, 255, 255, 0.14); }
+.gi.ws .wsb-bar i { background: var(--lb-ivory); }
+.gi.ws .wsb-pips { margin-right: 7px; }
+.gi.ws .wsb-pathkey { color: #dfe2e7; }
+.gi.ws .wsb-pathkey.is-on { color: #fff; }
+.gi.ws .wsb-pips i.on { border-color: var(--lb-ivory); background: var(--lb-ivory); }
+.gi.ws .wsb-spent { font-size: 13px; color: #c9ccd2; }
+.gi.ws .ws-wish { flex-direction: row; gap: 14px; height: 58px; border-radius: 8px; }
+.gi.ws .ws-wish small { padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, 0.22); font-size: 14px; color: #fff; }
+.gi.ws .ws-opts { gap: 8px 22px; margin-top: 12px; }
+.gi.ws .ws-opt { height: 44px; gap: 11px; padding: 0 4px; border: 0; background: none; box-shadow: none; font: 500 14px/1.2 'Sora', sans-serif; color: #c9ccd2; }
+.gi.ws .ws-opt:hover { color: #fff; }
+.gi.ws .ws-opt i { flex: none; width: 20px; height: 20px; border: 2px solid #8d929a; border-radius: 5px; background: none center / 14px no-repeat; }
+.gi.ws .ws-opt[aria-pressed='true'] { background: none; box-shadow: none; }
+.gi.ws .ws-opt[aria-pressed='true'] i { border-color: var(--lb-ivory); background: var(--lb-ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%2317181c' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat; box-shadow: none; }
+.gi.ws .ws-reset { height: 44px; font-size: 13.5px; }
+.gi.ws #haul:not(.is-on) .gi-tray { display: none; }
+
+/* ---- YOUR WISHES ---- */
+.gi.ws .wz-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.gi.ws .ws-stat { gap: 5px; padding: 18px 20px; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: 'Sora', sans-serif; }
+.gi.ws .ws-stat + .ws-stat { border-left: 1px solid rgba(255, 255, 255, 0.08); }
+.gi.ws .ws-stat .gi-label { font-size: 13px; }
+.gi.ws .ws-stat b { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.gi.ws .ws-stat small { font-size: 13px; line-height: 1.45; color: #a8adb5; }
+.wz-part { padding: 18px 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.gi.ws .ws-box-head { margin-bottom: 14px; }
+.gi.ws .ws-box-head h3 { font: 700 15px/1.35 'Sora', sans-serif; color: #fff; }
+.gi.ws .ws-road-key { font-size: 13px; color: #c9ccd2; }
+.gi.ws .ws-road-key i { width: 11px; height: 11px; border-radius: 3px; }
+.gi.ws .ws-road-row { min-height: 0; gap: 4px; padding: 2px 0 10px; }
+.gi.ws .ws-rd { gap: 7px; width: 52px; }
+.gi.ws .ws-rd > b { font-size: 13px; }
+.gi.ws .ws-rd-bar { width: 12px; height: calc(var(--h) * 0.9px); }
+.gi.ws .ws-rd-bar, .gi.ws .ws-rd.is-soft .ws-rd-bar { background: #cfd3da; }
+.gi.ws .ws-rd.is-lose .ws-rd-bar, .gi.ws .ws-road-key .is-lose { background: #d9625f; }
+.gi.ws .ws-rd:is(.is-guar, .is-path) .ws-rd-bar, .gi.ws .ws-road-key .is-guar { background: #d9a957; }
+.gi.ws .ws-rd.is-rad .ws-rd-bar, .gi.ws .ws-road-key .is-rad { background: #a98be0; }
+.gi.ws .ws-rd .gi-tile { width: 44px; height: 44px; border-radius: 8px; }
+.gi.ws .ws-own-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 18px 8px; }
+.gi.ws .ws-it > b { padding: 4px 8px; font-size: 12px; }
+.gi.ws .ws-it > b small { font-size: 12px; color: var(--lb-ivory); }
+.gi.ws .ws-it > span { font-size: 12.5px; line-height: 1.3; text-align: center; white-space: normal; color: #c9ccd2; }
+.gi.ws .ws-empty { padding: 8px 0; font-size: 14px; color: #a8adb5; }
+.wz-hist table, .wz-odds table { width: 100%; border-collapse: collapse; font: 500 13.5px/1.4 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #c9ccd2; }
+.wz-hist :is(th, td) { padding: 11px 12px 11px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); text-align: left; }
+.wz-hist thead th { padding-top: 0; border: 0; font-size: 13px; font-weight: 600; color: #a8adb5; }
+.wz-hist td b { font-weight: 600; color: #e6e8ec; }
+.wz-hist .r4 td b { color: #c4a6f2; }
+.wz-hist .r5 td b { color: #e9bd70; }
+.wz-hist :is(th, td):nth-child(3) { font-weight: 700; color: #fff; }
+.wz-hist :is(th, td):last-child { padding-right: 0; text-align: right; white-space: nowrap; }
+.gi.ws .ws-pager { gap: 16px; padding: 14px 0 0; font-size: 13.5px; color: #c9ccd2; }
+.gi.ws .ws-pager .gi-arrow { display: grid; place-items: center; width: 44px; height: 44px; } /* arrows are hidden on phones elsewhere */
+.wz-none { display: grid; justify-items: center; gap: 12px; padding: 30px 20px 34px; font-size: 14.5px; line-height: 1.5; text-align: center; color: #a8adb5; }
+.wz-none img { width: 84px; height: 84px; object-fit: contain; }
+
+/* ---- THE ODDS ---- */
+.wz-odds { overflow-x: auto; }
+.wz-odds table { min-width: 640px; }
+.wz-odds :is(th, td) { padding: 13px 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); text-align: left; vertical-align: top; }
+.wz-odds :is(th, td) + :is(th, td) { border-left: 1px solid rgba(255, 255, 255, 0.07); }
+.wz-odds thead th { width: 27%; padding-block: 18px 16px; border-top: 0; font-size: 15px; font-weight: 700; color: #fff; }
+.wz-odds thead td { width: 19%; border: 0; vertical-align: bottom; color: #a8adb5; }
+.wz-odds tbody th { font-weight: 600; color: #fff; }
+.wz-odds td b { font-weight: 700; color: #fff; }
+.wz-odds td small { display: block; margin-top: 2px; font-size: 13px; color: #a8adb5; }
+.wz-odds svg { display: block; width: 100%; height: 54px; margin-top: 12px; }
+.wz-odds rect { fill: #4a4e58; }
+.wz-odds rect.is-up { fill: var(--lb-ivory); }
+
+@container gisheet (max-width: 760px) {
+  .gi.ws .wz-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .gi.ws .ws-stat { grid-column: span 2; padding: 15px 14px; }
+  .gi.ws .ws-stat:nth-child(n + 4) { grid-column: span 3; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .gi.ws .ws-stat:nth-child(4) { border-left: 0; }
+  .gi.ws .ws-stat b { font-size: 21px; }
+}
+@container gisheet (max-width: 560px) {
+  .wz-part { padding: 16px; }
+  .gi.ws .ws-box-head .gi-tray { width: 100%; }
+  .gi.ws .ws-box-head .gi-tab { flex: 1; padding-inline: 6px; }
+  .gi.ws .ws-own-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 4px; }
+  .wz-hist :is(th, td):nth-child(2) { display: none; }
+  /* The odds stack: the question over its three answers, so nothing slides sideways. */
+  .wz-odds table { display: block; min-width: 0; }
+  .wz-odds :is(thead, tbody) { display: block; }
+  .wz-odds tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .wz-odds thead tr { border-top: 0; }
+  .wz-odds :is(th, td) { padding: 4px 12px 14px 16px; border-top: 0; }
+  .wz-odds thead :is(th, td) { width: auto; padding-block: 14px; }
+  .wz-odds thead th { font-size: 14px; }
+  .wz-odds thead td { grid-column: 1 / -1; padding-bottom: 0; }
+  .wz-odds tbody th { grid-column: 1 / -1; padding: 14px 16px 4px; font-weight: 500; color: #a8adb5; }
+  .wz-odds :is(tbody td:nth-child(2), thead th:nth-child(2)) { border-left: 0; }
+  .wz-odds td b { font-size: 14.5px; }
+}
+/* The wish screen on a narrow page: bigger words, two rows of wells. */
+@container wsb (max-width: 760px) {
+  /* All four wishes in sight: the picture over the name. */
+  .gi.ws .wsb-tray { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .gi.ws .wsb-tray .gi-tab { flex-direction: column; justify-content: center; gap: 5px; min-height: 60px; padding: 6px 2px 7px; font-size: 12.5px; line-height: 1.2; white-space: normal; text-align: center; }
+  .gi.ws .wsb-sub { height: auto; min-height: 22px; flex-wrap: wrap; font-size: 13.5px; line-height: 1.4; white-space: normal; }
+  .gi.ws .wsb-feat { height: auto; min-height: 104px; }
+  .gi.ws .wsb-pathkey { font-size: 13px; }
+  .gi.ws .wsb-well { padding: 11px 10px; }
+  .gi.ws .wsb-well > b { font-size: 17px; }
+  .gi.ws .wsb-well > small { display: block; white-space: normal; line-height: 1.4; }
+  .gi.ws .wsb-art { -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%, #000 62%, transparent 92%); mask-image: linear-gradient(180deg, transparent, #000 18%, #000 62%, transparent 92%); }
+  .gi.ws .ws-wish { padding: 0 10px 3px; gap: 10px; }
+  .gi.ws .ws-wish small { padding-left: 10px; }
+}
+@media (max-width: 970px) {
+  .gi.ws .ws-first { padding-top: 22px; }
+  .gi.ws .ws-opts { display: grid; gap: 0; }
+  .gi.ws .ws-reset { justify-self: start; margin-top: 8px; }
+}
+
+/* ---- THE STAGE: the same words, big enough to read ---- */
+.ws-stage .ws-hint { font: 500 14px/1.3 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, 0.8); }
+.ws-stage :is(.wr-tag .is-new, .wc-new) { letter-spacing: 0; text-transform: none; font-size: 12px; }
+@media (max-width: 760px) {
+  .ws-stage .ws-cards { gap: 5px 4px; width: 98vw; }
+  .ws-stage .wc figcaption { padding-inline: 0; }
+  .ws-stage .wc figcaption b { font-size: min(10px, 2.55vw); letter-spacing: -0.04em; }
+  .ws-stage .wc-stars { font-size: 11px; }
+  .ws-stage .wc-new { bottom: 52px; padding: 3px 6px; font-size: 11px; }
+}

@@ -11,7 +11,7 @@ import { mountMob } from './engine';
 export function Mob() {
   useEffect(() => mountMob(), []);
   return (
-    <ToolPage title="Mob" sub="Generator.">
+    <ToolPage title="Mob Generator">
         <div className="mch-frame mt-wrap">
           {/* MOB SUMMON (Oct 13 2026): mc-mob.js + mc-mobs.json (mobs, default attributes and effects
                read from the 26.3 game files). 3D preview: mc-mob3d.js. */}

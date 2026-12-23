@@ -1,34 +1,15 @@
 // /coc/tools/war-planner: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import { ToolBanner } from '~/sections/coc/Banner';
+
 export function Body() {
   return (
     <>
       <div className="coc-content">
-        {/* TOOL BANNER -- same block as every Tools page (coc-tools.css).
-                Art: clashofclans/tools-header.webp. */}
-        <div className="tb">
-          <img className="tb-art" src="/clashofclans/tools-header.webp" alt="" decoding="async" fetchPriority="high" />
-          {' '}
-          <div className="tb-body">
-            <a className="tb-back" href="/coc/tools/">
-              <span className="tb-back-text">Back to tools</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-            {' '}
-            <img className="tb-icon" src="/icons/war-planner.webp" alt="" />
-            {' '}
-            <div className="tb-copy">
-              <h1 className="tb-title">
-                War{' '}
-                <em>planner</em>
-              </h1>
-              <p className="tb-desc">Give every attacker a target in your clan’s war, then send the plan to the clan.</p>
-            </div>
-          </div>
-        </div>
+        <ToolBanner title="War planner" icon="/icons/war-planner.webp" about="Clan war">
+          Give every attacker a target in your clan’s war, then send the plan to the clan.
+        </ToolBanner>
         {/* WAR PLANNER (Oct 25 2026): find a clan, then #wpView -- its
                    war header, the plan board (attackers left, bases right, lines
                    between), warnings, send keys and the line-up. Built by

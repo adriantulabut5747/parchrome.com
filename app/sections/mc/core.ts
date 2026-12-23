@@ -16,8 +16,6 @@ export interface Manifest { latest: { release: string; snapshot: string }; versi
 /** Mojang's version list (piston-meta): the banners' versions and the lobby's release timeline. */
 export const manifest = () => json<Manifest>('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json');
 
-/** Whole days since a time, as the banners count them. */
-export const daysSince = (iso: string) => Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
 
 /** Copies text. Resolves when it worked, rejects when it didn't. */
 export function copyText(text: string): Promise<void> {

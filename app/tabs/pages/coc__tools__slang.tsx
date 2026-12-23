@@ -1,34 +1,15 @@
 // /coc/tools/slang: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import { ToolBanner } from '~/sections/coc/Banner';
+
 export function Body() {
   return (
     <>
       <div className="coc-content">
-        {/* TOOL BANNER -- same block as every Tools page (coc-tools.css).
-                Art: clashofclans/tools-header.webp. */}
-        <div className="tb">
-          <img className="tb-art" src="/clashofclans/tools-header.webp" alt="" decoding="async" fetchPriority="high" />
-          {' '}
-          <div className="tb-body">
-            <a className="tb-back" href="/coc/tools/">
-              <span className="tb-back-text">Back to tools</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-            {' '}
-            <img className="tb-icon" src="/icons/Book_of_Everything.webp" alt="" />
-            {' '}
-            <div className="tb-copy">
-              <h1 className="tb-title">
-                CoC{' '}
-                <em>glossary</em>
-              </h1>
-              <p className="tb-desc">Slang and terms from clan chat and war, and what they mean.</p>
-            </div>
-          </div>
-        </div>
+        <ToolBanner title="CoC glossary" icon="/icons/Book_of_Everything.webp" about="Clan chat &amp; war">
+          Slang and terms from clan chat and war, and what they mean.
+        </ToolBanner>
         {/* GUIDE -- one box holding this page's content (the army maker's box
            look). Built by coc-guides.js from its JSON file; the markup here is
            only the frame. */}
