@@ -1,5 +1,5 @@
 // Small pieces the Tekken lobby is made of.
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import law from './art/law.webp';
 import { tokens, type Dir } from './moves';
 
@@ -21,6 +21,12 @@ export const Section = ({ id, title, say, children }: { id: string; title: strin
     {children}
   </section>
 );
+
+/** Phones: put it right after a long list and the styles cut that list short, until it is tapped. */
+export function Rest({ children }: { children: ReactNode }) {
+  const [all, setAll] = useState(false);
+  return all ? null : <button type="button" className="tk-key tk-rest" onClick={() => setAll(true)}>{children}</button>;
+}
 
 const TURN: Record<Exclude<Dir, 'n'>, number> = { u: 0, uf: 45, f: 90, df: 135, d: 180, db: 225, b: 270, ub: 315 };
 export const Stick = ({ d }: { d: Dir }) => (

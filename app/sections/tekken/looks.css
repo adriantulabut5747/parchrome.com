@@ -1,0 +1,95 @@
+/* Two phone layouts to pick from: useLook.ts. a: everything on one page, tighter. b: one part at a time, its keys stay under the top bar. */
+@media (max-width: 760px) {
+  :is(.main, .coc-main):has(.tk[data-look]) { overflow: clip; } /* their own overflow would hold the sticky keys still */
+  .tk[data-look] .tk-sec { margin-top: 40px; }
+  .tk[data-look] .tk-say { margin: 10px 0 12px; } .tk[data-look] .tk-say p { padding: 7px 12px 8px; font-size: 13px; }
+  .tk[data-look] .tk-rest { display: flex; width: 100%; margin-top: 10px; }
+
+  /* ---------- the keys of the parts ---------- */
+  .tk .tk-at { height: 0; margin-top: 8px; scroll-margin-top: 84px; }
+  .tk .tk-parts { position: sticky; z-index: 5; top: 84px; display: flex; gap: 2px; padding: 6px var(--side); background: #0a0a0b; }
+  .tk .tk-parts button { flex: 1 1 auto; height: 44px; padding: 0 2px; border-radius: 6px; font: 600 12.5px/1 'Sora', sans-serif; color: #a2a7b0; }
+  .tk .tk-parts [aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+  .tk[data-look='b'] .tk-sec { display: none; margin-top: 22px; }
+  .tk[data-part='Plan'] #plan, .tk[data-part='Learn'] #learn, .tk[data-part='Punish'] #punish, .tk[data-part='Combos'] #combos, .tk[data-part='Beat'] #versus, .tk[data-part='Moves'] #moves,
+  .tk[data-part='Fighters'] :is(#fighters, #new), .tk[data-part='Combo'] #combo, .tk[data-part='Ranks'] #ranks, .tk[data-part='Icons'] #icons, .tk[data-part='Watch'] #highlights, .tk[data-part='Tools'] #tools, .tk[data-part='Changed'] #changed { display: block; }
+  .tk[data-look='b'] #new { margin-top: 40px; }
+
+  .tk[data-look] .tk-cmd s { font-size: max(11px, calc(var(--k) * 0.46 + 1px)); padding: 0 6px; }
+
+  /* ---------- fighter: banner, game plan ---------- */
+  .tk[data-look] .tf { --h: 350px; padding-bottom: 22px; }
+  .tk[data-look] .tf h1 { margin: 10px 0 12px; } .tk[data-look] .tf-who > p:not(.tf-style) { font-size: 15px; line-height: 1.5; } .tk[data-look] .tf .lu-keys { margin-top: 16px; }
+  .tk[data-look] .tf-facts { gap: 14px 12px; margin-top: 20px; } .tk[data-look] .tf-facts > div { gap: 5px; padding-left: 11px; } .tk[data-look] .tf-facts b { font-size: 25px; } .tk[data-look] .tf-facts dt { font-size: 12px; line-height: 1.35; }
+  .tk[data-look] .tf-plan { gap: 8px; } .tk[data-look] .tf-side { padding: 14px; } .tk[data-look] .tf-side h3 { padding-bottom: 9px; font-size: 15px; }
+  .tk[data-look] .tf-side li { margin-top: 11px; } .tk[data-look] .tf-side li b { font-size: 14px; } .tk[data-look] .tf-side li p { margin-top: 3px; font-size: 13px; line-height: 1.5; }
+
+  .tk[data-look] .tf-facts dt { text-wrap: balance; }
+  .tk[data-look='b'] .tf { --h: 262px; padding-bottom: 14px; } .tk[data-look='b'] .tf .lu-keys { display: none; } .tk[data-look='b'] .tf-facts { margin-top: 16px; } /* the keys of the parts do what these did */
+
+  /* ---------- fighter: learn first. a: one box of rows. b: the same with what each is for ---------- */
+  .tk[data-look] .tf-learn { gap: 0; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+  .tk[data-look] .tf-learn li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 12px; padding: 12px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .tk[data-look] .tf-learn li + li { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .tk[data-look] .tf-learn .tk-cmd.is-big { --k: 26px; grid-area: 1 / 2 / 3 / 3; justify-content: flex-end; max-width: 150px; min-height: 0; gap: 4px; } .tk[data-look] .tf-learn .is-big .tk-limb { gap: 2px; padding: 4px; }
+  .tk[data-look] .tf-learn h3 { margin: 0; font-size: 15px; } .tk[data-look] .tf-learn small { grid-row: 2; margin: 0; font-size: 12.5px; }
+  .tk[data-look] .tf-learn p { grid-column: 1 / -1; margin: 5px 0 0; font-size: 13px; line-height: 1.5; }
+  .tk[data-look] .tf-st { display: flex; grid-column: 1 / -1; gap: 18px; margin: 7px 0 0; padding: 0; border: 0; } .tk[data-look] .tf-st > div { display: flex; align-items: baseline; gap: 6px; } .tk[data-look] .tf-st dd { margin: 0; font-size: 15px; }
+  .tk[data-look='a'] .tf-learn p { display: none; }
+
+  /* ---------- fighter: punish ---------- */
+  .tk[data-look] .tf-pu-gap { grid-template-columns: repeat(6, 1fr) 1.15fr; gap: 2px; padding: 4px; } .tk[data-look] .tf-pu-gap button { min-height: 44px; font-size: 16px; } .tk[data-look] .tf-pu-gap button:last-child { grid-column: auto; }
+  .tk[data-look] .tf-pu-gap span { font-size: 0; } .tk[data-look] .tf-pu-gap span::after { content: '+'; font: 800 16px/1 var(--ox); }
+  .tk[data-look] .tf-pu-gap button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); }
+  .tk[data-look] .tf-pu-out { gap: 8px; margin-top: 8px; } .tk[data-look] .tf-pu-a { padding: 13px 12px; } .tk[data-look] .tf-pu-a h3 { font-size: 15px; }
+  .tk[data-look] .tf-pu-a small { margin: 3px 0 10px; font-size: 12.5px; } .tk[data-look] .tf-pu-a .tk-cmd.is-big { --k: 28px; gap: 4px; } .tk[data-look] .tf-pu-a .is-big .tk-limb { gap: 2px; padding: 5px; }
+  .tk[data-look] .tf-pu-a > b { margin-top: 10px; font-size: 14px; } .tk[data-look] .tf-pu-a p { margin-top: 4px; font-size: 13px; } .tk[data-look] .tf-pu-a .tf-pu-easy { gap: 6px; margin-top: 10px; padding-top: 10px; }
+  .tk[data-look='a'] .tf-pu-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tk[data-look='b'] .tf-pu-a { grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; } .tk[data-look='b'] .tf-pu-a > small { margin-bottom: 8px; } .tk[data-look='b'] .tf-pu-a > .tk-cmd { grid-area: 1 / 2 / 3 / 3; justify-content: flex-end; max-width: 180px; } .tk[data-look='b'] .tf-pu-a > :is(b, p) { grid-column: 1 / -1; margin-top: 3px; }
+
+  /* ---------- fighter: combos ---------- */
+  .tk[data-look] .tf-cb { padding: 10px 12px 12px; }
+  .tk[data-look] :is(.tf-cb-tabs, .tf-mv-by) { flex-wrap: wrap; gap: 5px; margin-inline: 0; padding: 0; overflow: visible; } .tk[data-look] :is(.tf-cb-tabs, .tf-mv-by) button { flex: 1 0 auto; justify-content: center; min-height: 42px; padding: 0 11px; font-size: 12.5px; }
+  .tk[data-look] :is(.tf-cb-tabs, .tf-mv-by) button[aria-pressed='true'] { box-shadow: var(--lb-btn); }
+  .tk[data-look] .tf-cb-from { gap: 6px; min-height: 0; margin: 12px 0 2px; font-size: 13px; }
+  .tk[data-look] .tf-cb li { grid-template-columns: minmax(0, 1fr) auto 84px; gap: 9px 12px; padding: 11px 0; } .tk[data-look] .tf-cb-d { font-size: 23px; }
+  .tk[data-look] .tf-cb-c { gap: 7px 10px; } .tk[data-look] .tf-key { gap: 7px 14px; font-size: 12.5px; }
+
+  /* ---------- fighter: how to beat them ---------- */
+  .tk[data-look] .tk-h3 { margin: 22px 0 10px; font-size: 15px; }
+  .tk[data-look] .tf-vs { gap: 0; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); } .tk[data-look] .tf-vs li { padding: 12px 14px; border: 0; border-radius: 0; background: none; box-shadow: none; } .tk[data-look] .tf-vs li + li { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .tk[data-look] .tf-vs b { font-size: 14px; } .tk[data-look] .tf-vs p { margin-top: 3px; font-size: 13px; line-height: 1.5; }
+  .tk[data-look] .tf-un { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .tk[data-look] .tf-un li { align-items: flex-start; gap: 6px; padding: 10px; } .tk[data-look] .tf-un strong { width: auto; min-width: 38px; font-size: 21px; } .tk[data-look] .tf-un small { margin-top: 5px; font-size: 12px; } .tk[data-look] .tf-un li > div { min-width: 0; }
+
+  /* ---------- fighter: every move, the first fifteen until the key is tapped ---------- */
+  .tk[data-look] .tk-find { margin-bottom: 8px; } .tk[data-look] .tk-find input { min-height: 48px; } .tk[data-look] .tk-find svg { top: 14px; }
+  .tk[data-look] .tf-mv-by { margin-bottom: 8px; }
+  .tk[data-look] .tf-mv td { padding-block: 7px; } .tk[data-look] .tf-mv th { padding-block: 8px; } .tk[data-look] .tf-mv small { margin-top: 4px; font-size: 12.5px; }
+  .tk[data-look] .tf-mv table:has(+ .tk-rest) tr:nth-child(n + 16) { display: none; } .tk[data-look] .tf-mv > .tk-rest { width: calc(100% - 12px); margin: 8px 6px 0; } .tk[data-look] .tf-mv > .tk-rest + p { display: none; }
+
+  /* ---------- lobby: banner, videos ---------- */
+  .tk[data-look] .lu { --h: 285px; padding-bottom: 18px; } .tk[data-look] .lu-in { margin-top: 8px; } .tk[data-look] .lu h1 { margin-top: 6px; } .tk[data-look] .lu p { margin: 14px 0; } .tk[data-look] .lu p b { margin-bottom: 5px; font-size: 24px; }
+  .tk[data-look='b'] .lu { --h: 215px; padding-bottom: 12px; }
+  .tk[data-look] .vd { gap: 8px; } .tk[data-look] .vd-big { padding: 6px; } .tk[data-look] .vd-big .vd-t { padding: 11px 8px 8px; } .tk[data-look] .vd-big .vd-t b { font-size: 15px; } .tk[data-look] .vd-big .vd-t small { margin-top: 5px; font-size: 12.5px; }
+  .tk[data-look] .vd-list { display: grid; grid: none / minmax(0, 1fr); gap: 6px; margin: 0; padding: 0; overflow: visible; }
+  .tk[data-look] .vd-c { display: grid; grid-template-columns: 96px minmax(0, 1fr); padding: 5px; } .tk[data-look] .vd-c .vd-t { padding: 0 6px 0 0; } .tk[data-look] .vd-c .vd-t b { min-height: 0; } .tk[data-look] .vd-c .vd-p i { width: 30px; height: 22px; } .tk[data-look] .vd-c .vd-p svg { width: 14px; }
+  .tk[data-look] .vd .tk-rest { margin: 0; } .tk[data-look='a'] .vd-list:has(+ .tk-rest) > :nth-child(n + 4) { display: none; } .tk[data-look='b'] .vd .tk-rest { display: none; }
+
+  /* ---------- lobby: tools ---------- */
+  .tk[data-look] .pg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .tk[data-look] .pg a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 82px; padding: 10px 4px; text-align: center; } .tk[data-look] .pg b { margin: 0; font-size: 12.5px; } .tk[data-look] .pg :is(small, span) { display: none; } .tk[data-look] .pg img { width: 30px; height: 30px; }
+  .tk[data-look] .pg-soon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; margin-top: 14px; font-size: 13px; } .tk[data-look] .pg-soon b { grid-column: 1 / -1; }
+
+  /* ---------- lobby: fighters, new ones ---------- */
+  .tk[data-look] .tk-cast { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; } .tk[data-look] .tk-cast b { padding: 20px 0 7px; font-size: 11px; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; }
+  .tk[data-look] .nw { gap: 6px; } .tk[data-look] .nw article { min-height: 172px; } .tk[data-look] .nw p { margin-top: 4px; font-size: 12px; text-wrap: balance; }
+
+  /* ---------- lobby: combo maker, icons, ranks ---------- */
+  .tk[data-look] .cm-out { min-height: 84px; padding: 12px; gap: 8px; } .tk[data-look] .cm-out .is-big { --k: 30px; gap: 5px; } .tk[data-look] .cm .tk-seg { width: 100%; } .tk[data-look] .cm .tk-seg button { flex: 1 1 auto; min-height: 40px; padding: 0 6px; }
+  .tk[data-look] .ic { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .tk[data-look] .ic li { display: block; padding: 10px; } .tk[data-look] .ic img { float: left; width: 26px; height: 26px; margin-right: 9px; border-radius: 5px; }
+  .tk[data-look] .ic p { font-size: 12.5px; line-height: 1.45; } .tk[data-look] .ic b { margin-bottom: 6px; font-size: 13px; line-height: 26px; white-space: nowrap; }
+  .tk[data-look] .lad-top { gap: 6px; padding: 12px 14px; } .tk[data-look] .lad-top img { width: 170px; height: 85px; }
+  /* the ladder never swipes. a: your rank and the ones beside it. b: every rank */
+  .tk[data-look] .lad-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 6px; overflow: visible; } .tk[data-look] .lad-row button { width: 100%; padding: 7px 0; } .tk[data-look] .lad-row img { width: 100%; height: auto; } .tk[data-look] .lad-row span { font-size: 11.5px; }
+  .tk[data-look='a'] .lad-row li:not(:has([aria-pressed='true']), :has(+ li [aria-pressed='true']), :has(+ li + li [aria-pressed='true']), li:has([aria-pressed='true']) + li, li:has([aria-pressed='true']) + li + li) { display: none; }
+}
+@media (max-width: 380px) { .tk[data-look] .tk-cast b { letter-spacing: -0.075em; } }

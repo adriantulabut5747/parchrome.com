@@ -5,8 +5,10 @@ import './fighter.css';
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { withBase } from '~/shell/paths';
 import { MOVES_DAY } from './data';
+import { useParts, type Part } from './PartKeys';
+import { useLook } from './useLook';
 import { levels, search, total, type Fighter, type Move } from './moves';
-import { Cmd, first, Frames, pic, Section } from './parts';
+import { Cmd, first, Frames, pic, Rest, Section } from './parts';
 
 type Line = [title: string, text: string];
 /** With a third number the move launches: the damage of its combo, or 0 when nobody has written it down. */
@@ -40,7 +42,8 @@ function Banner({ f, guide }: { f: Fighter; guide: Guide }) {
 }
 
 /** Guide text; a command in `backticks` is drawn as arrows and buttons. */
-const Text = ({ children }: { children: string }) => <p>{children.split('`').map((s, i) => (i % 2 ? <Cmd key={i} cmd={s} /> : s))}</p>;
+const drawn = (text: string) => text.split('`').map((s, i) => (i % 2 ? <Cmd key={i} cmd={s} /> : s));
+const Text = ({ children }: { children: string }) => <p>{drawn(children)}</p>;
 const Lines = ({ title, list, bad }: { title: string; list: Line[]; bad?: boolean }) => (
   <article className={'tk-box tf-side' + (bad ? ' is-bad' : '')}><h3>{title}</h3><ul>{list.map(([t, d]) => <li key={t}><b>{t}</b><Text>{d}</Text></li>)}</ul></article>
 );
@@ -129,7 +132,7 @@ function Versus({ f, guide, moves }: { f: Fighter; guide: Guide; moves: Move[] }
     .filter(m => { const k = m[0].split(/,(?=[1-4])/)[0]; return !seen.has(k) && seen.add(k); }).slice(0, 6);
   return (
     <Section id="versus" title={`Beat ${f.name}`} say="Fighting one online? Remember these three things.">
-      <ol className="tf-vs">{guide.versus.map(([t, d]) => <li key={t} className="tk-box"><b>{t}</b><Text>{d}</Text></li>)}</ol>
+      <ol className="tf-vs">{guide.versus.map(([t, d]) => <li key={t} className="tk-box"><b>{drawn(t)}</b><Text>{d}</Text></li>)}</ol>
       <h3 className="tk-h3">Block these, then hit back</h3>
       <ul className="tf-un">{unsafe.map(m => <li key={m[0]} className="tk-box"><strong>{first(m[5])}</strong><div><Cmd cmd={m[0]} /><small>{m[1]}</small></div></li>)}</ul>
     </Section>
@@ -160,6 +163,7 @@ function Moves({ f, moves, guide }: { f: Fighter; moves: Move[]; guide: Guide })
           <thead><tr><th scope="col">Move</th><th scope="col">Hits</th><th scope="col">Damage</th><th scope="col">Speed</th><th scope="col">On block</th><th scope="col">On hit</th></tr></thead>
           <tbody>{hits.map((m, i) => <tr key={m[0] + i}><td><Cmd cmd={m[0]} />{m[1] && <small>{m[1]}</small>}</td><td>{levels(m[2])}</td><td>{m[3] || '–'}</td><td><b>{first(m[4])}</b></td><td><Frames v={m[5]} /></td><td><Frames v={m[6]} /></td></tr>)}</tbody>
         </table>
+        {hits.length > 15 && <Rest key={by + q}>All {hits.length} moves</Rest>}
         <p className="tf-mv-n" aria-live="polite">{hits.length ? `${hits.length} ${hits.length === 1 ? 'move' : 'moves'}` : `Nothing called “${q.trim()}” here.`}</p>
       </div>
       <p className="tk-note">Moves from wavu.wiki through TekkenDocs, {MOVES_DAY}. Combos and punishes from wavu.wiki. After a number, a: in the air or knocked down, d: on the ground, c: crouching, g: can still block. <a href={withBase('/tekken/#fighters')}>See the other fighters</a></p>
@@ -167,11 +171,14 @@ function Moves({ f, moves, guide }: { f: Fighter; moves: Move[]; guide: Guide })
   );
 }
 
+const PARTS: Part[] = [['Plan', 'plan'], ['Learn', 'learn'], ['Punish', 'punish'], ['Combos', 'combos'], ['Beat', 'versus'], ['Moves', 'moves']];
+
 export function FighterPage({ f, guide, moves }: { f: Fighter; guide: Guide; moves: Move[] }) {
-  const move = (cmd: string) => moves.find(m => m[0] === cmd)!;
+  const move = (cmd: string) => moves.find(m => m[0] === cmd)!, look = useLook(), { at, keys } = useParts(PARTS, look === 'b');
   return (
-    <div className="tk">
+    <div className="tk" data-look={look} data-part={at}>
       <Banner f={f} guide={guide} />
+      {keys}
       <Section id="plan" title="Game plan" say="What this fighter is great at, and what will get you hit.">
         <div className="tf-plan"><Lines title="Strong" list={guide.good} /><Lines title="Weak" list={guide.bad} bad /></div>
       </Section>

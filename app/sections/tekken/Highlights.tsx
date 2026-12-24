@@ -1,7 +1,7 @@
 // Match videos: a picture until you press play, then YouTube's own player in its place (as on the Genshin pages).
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { VIDEOS, type Game, type Video } from './data';
-import { pic, Section, show } from './parts';
+import { pic, Rest, Section, show } from './parts';
 
 const Words = ({ v }: { v: Video }) => <span className="vd-t"><b>{v.title}</b><small>{v.from}</small></span>;
 const Card = ({ v, big, on }: { v: Video; big?: boolean; on: () => void }) => {
@@ -31,6 +31,7 @@ export function Highlights({ game }: { game: Game }) {
           </div>
         ) : <Card v={v} big on={() => start(at)} />}
         <div className="vd-list">{list.map((x, i) => i !== at && <Card key={x.id} v={x} on={() => start(i)} />)}</div>
+        <Rest>All {list.length} videos</Rest>
       </div>
     </Section>
   );

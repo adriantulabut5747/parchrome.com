@@ -104,7 +104,6 @@
 .tf-mv td b { font: 700 17px/1 var(--ox); font-variant-numeric: tabular-nums; color: #fff; }
 .tf-mv td b.is-plus { color: #7fd0a0; }
 .tf-mv-n { padding: 16px 12px 12px; font-size: 14px; }
-.tf-mv > .tk-key { margin-left: 12px; }
 .tk-note a { color: #d6d8dd; text-decoration: underline; text-underline-offset: 3px; }
 .tk-note a:hover { color: #fff; }
 
@@ -154,5 +153,4 @@
   .tf-mv th { font-size: 11px; }
   .tf-mv td:first-child { width: 58%; }
   .tf-mv td b { font-size: 15px; }
-  .tf-mv > .tk-key { display: flex; width: calc(100% - 12px); margin: 0 6px; }
 }
