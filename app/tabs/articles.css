@@ -33,6 +33,56 @@
   .ap .ap-more-list a img { grid-row: 1 / 3; margin: 0; }
 }
 
+/* A video in a guide (guideVideo.tsx): its picture with a play button, then the player in the same place. */
+.ap .ap-body .ap-video { margin: 26px 0 0; overflow: clip; border-radius: 6px; background: var(--lb-well); box-shadow: 0 0 0 2px var(--lb-edge); }
+.ap .ap-body .ap-video button { position: relative; display: block; width: 100%; padding: 0; border: 0; aspect-ratio: 16 / 9; background: var(--lb-well); cursor: pointer; }
+.ap .ap-body .ap-video :is(img, iframe) { display: block; width: 100%; max-width: none; height: auto; margin: 0; aspect-ratio: 16 / 9; border: 0; border-radius: 0; object-fit: cover; background: #000 center / cover; }
+.ap .ap-body .ap-video button b { position: absolute; inset: 18px 18px auto; font: 700 16px/1.35 'Sora', sans-serif; text-align: left; color: #e6e7ea; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ap .ap-body .ap-video svg { box-sizing: border-box; position: absolute; inset: 50% auto auto 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; padding: 14px; border-radius: 50%; background: var(--lb-red); fill: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); transition: transform 0.15s ease-out, filter 0.15s ease-out; }
+.ap .ap-body .ap-video button b + svg { margin-top: -14px; }
+.ap .ap-body .ap-video button:hover svg { filter: brightness(1.15); transform: scale(1.06); }
+.ap .ap-body .ap-video button:active svg { transform: scale(0.94); }
+@media (prefers-reduced-motion: reduce) { .ap .ap-body .ap-video svg { transition: none; } }
+.ap .ap-body .ap-video figcaption i { font-style: normal; white-space: nowrap; }
+.ap .ap-body .ap-video button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.ap .ap-body .ap-video figcaption { margin: 0; padding: 14px 18px 16px; font-size: 15px; line-height: 1.5; text-align: left; color: #fff; }
+.ap .ap-body .ap-video figcaption span { display: block; margin-top: 4px; font-size: 13.5px; color: #aeb4bd; }
+.ap .ap-body .ap-video a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 970px) { .ap .ap-body .ap-video a { display: inline-block; padding-block: 12px; margin-block: -12px; } }
+
+/* The resin guide's cost table: a name and a number need little room, what you get needs the rest. */
+.ap .ap-cost { margin-top: 26px; }
+.ap .ap-cost .ap-table { margin: 0; }
+.ap .ap-cost :is(td, th):first-child { white-space: nowrap; }
+.ap .ap-cost :is(td, th):nth-child(2) { width: 27%; }
+/* On a phone: the name and the number on one line, what you get under them. */
+@media (max-width: 640px) {
+  .ap .ap-cost :is(table, thead, tbody, th, td) { display: block; }
+  .ap .ap-cost tr { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; padding: 13px 16px; }
+  .ap .ap-cost thead tr { background: var(--lb-box2); box-shadow: inset 0 -2px 0 var(--lb-edge); }
+  .ap .ap-cost tr + tr { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+  .ap .ap-cost tr :is(th, td) { padding: 0; border: 0; background: none; box-shadow: none; }
+  .ap .ap-cost tr :is(th, td):nth-child(2) { width: auto; text-align: right; }
+  .ap .ap-cost td { text-wrap: balance; }
+  .ap .ap-cost td:nth-child(2) { color: #fff; }
+  .ap .ap-cost th:nth-child(3) { display: none; }
+  .ap .ap-cost td:nth-child(3) { grid-column: 1 / -1; font-size: 14px; color: #aeb4bd; }
+}
+
+/* The resin guide's week (guideWeek.tsx): keys in a tray; the ones open today stand up. */
+.ap .ap-body .ap-week { margin: 26px 0 0; }
+.ap-week > div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 6px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.ap .ap-body .ap-week a { display: block; padding: 12px 8px; border-radius: 6px; text-align: center; text-decoration: none; color: #aeb4bd; }
+.ap .ap-body .ap-week a:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
+.ap .ap-body .ap-week a.is-open { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+.ap .ap-body .ap-week a.is-open:hover { background: var(--lb-raise-hover); }
+.ap .ap-body .ap-week a:active { transform: translateY(1px); }
+.ap-week b { display: block; font: 700 15px/1.3 'Sora', sans-serif; white-space: nowrap; }
+.ap-week span { display: block; margin-top: 4px; font: 400 13px/1.3 'Sora', sans-serif; color: #9aa0a9; }
+.ap-week .is-open span { color: #f08a8a; }
+.ap .ap-body .ap-week figcaption { margin-top: 10px; font-size: 13.5px; line-height: 1.5; text-align: left; color: #9aa0a9; }
+@media (max-width: 640px) { .ap-week > div { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* The Mobile Legends map (mlGuide.tsx): numbered spots on the left, what each one means on the right. */
 /* Side by side where the article column has the room (beside the side menu it can be narrow on a PC too), else stacked. */
 .ap .lm { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr)); gap: 20px 28px; align-items: center; margin-top: 26px; padding: 20px; }

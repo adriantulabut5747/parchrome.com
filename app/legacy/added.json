@@ -281,6 +281,34 @@
   },
   {
     "from": "/articles/minecraft/returning-player",
+    "key": "articles/genshin-impact/resin",
+    "path": "/articles/genshin-impact/resin",
+    "title": "Genshin Impact Resin Guide: What to Farm First Each Day | Parchrome",
+    "description": "Where to spend resin in Genshin Impact: what each run costs, what to farm first each day, and when to start on artifacts.",
+    "gameNav": "articles-genshin-impact",
+    "canonical": "https://parchrome.netlify.app/articles/genshin-impact/resin",
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left has-crumbs",
+      "leftHtml": "<img src=\"/icons/articles.svg\" alt=\"\" class=\"th-icon\" decoding=\"async\"><div class=\"secondary-content\"><a href=\"/articles/\">Articles</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=genshin-impact\">Genshin Impact</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><span aria-current=\"page\">Resin</span></div><nav class=\"stb-crumbs\" aria-label=\"Breadcrumb\"><a href=\"/articles/\">Articles</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=genshin-impact\">Genshin Impact</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><span class=\"stb-crumb-name\" aria-current=\"page\">Resin</span></nav>",
+      "hasCrumbs": true,
+      "hasDivider": true,
+      "hub": {
+        "off": true,
+        "label": "Article pages"
+      }
+    },
+    "scripts": [
+      {
+        "inline": "articles__minecraft__returning-player.0.js"
+      },
+      {
+        "src": "/article-cards.js?v=20261031logo"
+      }
+    ]
+  },
+  {
+    "from": "/articles/minecraft/returning-player",
     "key": "articles/call-of-duty-mobile/diamond-camo",
     "path": "/articles/call-of-duty-mobile/diamond-camo",
     "title": "How to Get Diamond Camo Fast in Call of Duty: Mobile | Parchrome",
