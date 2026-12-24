@@ -1,13 +1,14 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-24T23:25Z
+Last active: 2026-12-24T23:58Z
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
 - Made the shared branch triple-a from main (it wasn't there yet).
+- Research for every page, each fact checked in two places (notes kept outside the repo; facts go in app/sections/got/data with their sources).
 
 ## Doing now
-- Reading the repo docs and the other four status files; starting research.
+- The lobby: data and page, using the shared parts in app/sections/aaa.
 
 ## Next
 1. Research and data (app/sections/got/data/*), every number checked in two places.
