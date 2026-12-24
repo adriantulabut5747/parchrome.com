@@ -32,9 +32,9 @@ export const Body = () => (
     <p>Every gun has six sets of basic camos, and each set asks for a different kind of kill. Finish all six, play one more match with the gun, and you have gold.</p>
     <Table head={['Camo', 'What it asks for']} rows={[
       ['Sand', 'Any kills with the gun'],
-      ['Dragon', 'Hip-fire kills. Snipers and marksman rifles need kills while crouching.'],
+      ['Dragon', 'Hip-fire kills. Snipers and marksman rifles need kills while\u00a0crouching.'],
       ['Splinter', 'Long-distance kills'],
-      ['Tiger', 'Kills with every attachment slot full'],
+      ['Tiger', 'Kills with every attachment slot\u00a0full'],
       ['Jungle', 'Headshots'],
       ['Reptile', 'Kills with no attachments'],
     ]} />
@@ -51,12 +51,12 @@ export const Body = () => (
 
     <h2 id="kills">Step 2: Get 10 Kills, Match After Match</h2>
     <p>Once the gun is gold, its diamond counter starts. Every match with 10 kills adds one.</p>
-    <Table head={['Your gun', 'What diamond needs']} rows={[
+    <Table head={['Your gun', 'For diamond']} rows={[
       ['Assault rifles', '150 matches'],
-      ['SMGs, LMGs, snipers and shotguns', '120 matches'],
+      ['SMGs, LMGs, snipers and\u00a0shotguns', '120 matches'],
       ['Pistols', '80 matches'],
       ['Melee', '500 kills in total'],
-      ['Launchers', '100 UAVs shot down'],
+      ['Launchers', '100 UAVs shot\u00a0down'],
     ]} />
     {/* SHOT: the diamond camo of one gun, with its match counter in view. */}
     <p>Three things decide if a match counts:</p>
@@ -102,10 +102,10 @@ export const Body = () => (
 
     <h2 id="mistakes">Mistakes That Waste a Match</h2>
     <Table head={['Mistake', 'What happens']} rows={[
-      ['Going past 10 with the first gun', 'The match ends before your second gun is done.'],
-      ['Killing with C4, a scorestreak or an operator skill', 'It brings the match closer to 20, but neither gun gets the kill.'],
-      ['Leaving after your 10 kills', 'The match does not count.'],
-      ['Starting diamond before gold', "Your matches don't count until the gun is gold."],
+      ['Going past 10 with the first gun', 'The match ends before your second gun is\u00a0done.'],
+      ['Killing with C4, a scorestreak or an operator skill', 'It brings the match closer to 20, but neither gun gets the\u00a0kill.'],
+      ['Leaving after your 10\u00a0kills', 'The match does not\u00a0count.'],
+      ['Starting diamond before gold', "Your matches don't count until the gun is\u00a0gold."],
     ]} />
 
     <h2 id="time">How Long Does Diamond Take?</h2>
