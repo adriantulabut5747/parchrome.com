@@ -2,9 +2,8 @@
 import { useEffect, useState } from 'react';
 import { H, LANES, win, type Lane } from './data';
 import { clashes, DRAFT_RANK, suggest, taken, type Draft, type Reason } from './pairs';
-import { Arrow, calm, Face, LaneIco, splash, toolLink } from './parts';
+import { Arrow, Face, LaneIco, splash, toolLink } from './parts';
 import { HeroGrid, plus, Sheet, Top } from './tools';
-import { useLook } from './useLook';
 
 type Seat = { side: 'ally' | 'enemy'; k: number };
 type At = Seat | { side: 'ban' };
@@ -24,7 +23,6 @@ export function DraftHelper() {
   const [d, setD] = useState(EMPTY), [at, setAt] = useState<At>({ side: 'ally', k: 0 }), [slot, setSlot] = useState(0), [open, setOpen] = useState(false);
   // a look at a build page and back must not empty the draft
   useEffect(() => { try { const s = JSON.parse(sessionStorage.getItem(KEY) ?? ''); if (s.ally.length === 5 && s.enemy.length === 5 && [...s.ally, ...s.enemy, ...s.ban].every((i: number | null) => i === null || H[i])) setD(s); } catch { /* nothing saved */ } }, []);
-  const look = useLook();
   const save = (n: Draft) => { setD(n); sessionStorage.setItem(KEY, JSON.stringify(n)); };
   const go = (a: At) => { setAt(a); if (a.side === 'ally') setSlot(a.k); };
   const put = (i: number, to = at) => {
@@ -34,12 +32,6 @@ export function DraftHelper() {
     save({ ...d, [to.side]: row });
     if (next >= 0) go({ side: to.side, k: next });
   };
-  /** Where the hero grid isn't on the page it opens in a sheet; on the phone layout that has it, the page moves to it. */
-  const choose = () => {
-    const grid = document.querySelector<HTMLElement>('.dr-grid');
-    if (!grid?.offsetParent) setOpen(true);
-    else if (look === 'b' && matchMedia('(max-width: 760px)').matches) document.querySelector('.dr-mid')!.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
-  };
   const drop = ({ side, k }: Seat) => { save({ ...d, [side]: d[side].map((x, j) => (j === k ? null : x)) }); go({ side, k }); };
   const held = at.side === 'ban' ? null : d[at.side][at.k];
   const lane = LANES[slot], best = suggest(d, lane.k as Lane, slot, 3), hot = clashes(d), used = taken(d), any = used.size > 0;
@@ -48,7 +40,7 @@ export function DraftHelper() {
     const i = d[side][k], on = at.side === side && at.k === k, l = LANES[k], name = side === 'ally' ? l.name : `Enemy ${k + 1}`;
     return (
       <li key={side + k} className={'dr-slot' + (on ? ' is-on' : '')}>
-        <button type="button" aria-pressed={on} aria-label={i === null ? `${name}, empty` : `${name}, ${H[i].n}`} onClick={() => { go({ side, k }); choose(); }}>
+        <button type="button" aria-pressed={on} aria-label={i === null ? `${name}, empty` : `${name}, ${H[i].n}`} onClick={() => { go({ side, k }); if (!document.querySelector<HTMLElement>('.dr-grid')?.offsetParent) setOpen(true); }}>
           {i === null ? <span className="dr-plus">{side === 'ally' ? <LaneIco n={l.k} /> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>}</span> : <img key={i} src={splash(i)} alt="" width="460" height="460" />}
           <b>{i === null ? name : H[i].n}</b>{i !== null && side === 'ally' && <small><LaneIco n={l.k} />{l.k}</small>}
         </button>
@@ -62,18 +54,18 @@ export function DraftHelper() {
     ))}</ol>
   );
   return (
-    <div className="mb" data-look={look}>
+    <div className="mb ph">
       <Top title="Draft helper" art="Tigreal" sub="Add the heroes both teams show. You get the best free pick for each lane, and why." say={<span key={advice(d)}>{advice(d)}</span>} />
       <section className="dr" aria-label="Draft board">
         <div className="dr-bans">
-          <button type="button" className="mb-key" aria-pressed={at.side === 'ban'} disabled={d.ban.length >= BANS} onClick={() => { go({ side: 'ban' }); choose(); }}>Add a ban</button>
+          <button type="button" className="mb-key" aria-pressed={at.side === 'ban'} disabled={d.ban.length >= BANS} onClick={() => { go({ side: 'ban' }); if (!document.querySelector<HTMLElement>('.dr-grid')?.offsetParent) setOpen(true); }}>Add a ban</button>
           <ul aria-label="Banned heroes">{d.ban.map(i => <li key={i}><button type="button" aria-label={`Remove the ban on ${H[i].n}`} title={H[i].n} onClick={() => save({ ...d, ban: d.ban.filter(x => x !== i) })}><Face i={i} s={40} /></button></li>)}{!d.ban.length && <li className="dr-hint">Banned heroes stay out of the list.</li>}</ul>
           <button type="button" className="mb-key" disabled={!any} onClick={() => { save(EMPTY); go({ side: 'ally', k: 0 }); }}>Start over</button>
         </div>
         <div className="dr-team"><h2>Your team</h2><ul>{LANES.map((_, k) => Slot('ally', k))}</ul></div>
         <div className="dr-mid">
           <div className="dr-box mb-box"><h2>Best for {lane.name}<LaneIco n={lane.k} /></h2>{Best}{!d.ally.includes(null) && <a className="mb-key mb-key--red dr-plan" href={toolLink('strategy-planner') + '?draft'}>Plan this match<Arrow /></a>}</div>
-          <div className="dr-grid mb-box">{look === 'b' && held !== null && <button type="button" className="mb-key dr-out" onClick={() => drop(at as Seat)}>Remove {H[held].n}</button>}<HeroGrid key={where} hint={where} lane={at.side === 'ally' ? lane.k : 'All'} on={put} off={used} /></div>
+          <div className="dr-grid mb-box"><HeroGrid key={where} hint={where} lane={at.side === 'ally' ? lane.k : 'All'} on={put} off={used} /></div>
         </div>
         <div className="dr-team dr-team--foe"><h2>Enemy team</h2><ul>{LANES.map((_, k) => Slot('enemy', k))}</ul></div>
       </section>

@@ -67,7 +67,7 @@ export function HeroTable({ list, rank, by, col, setCol, top = list, value, on }
         {list.map(i => (
           <tr key={i} className={i === value ? 'is-on' : ''} onClick={on && (() => on(i))}>
             <th scope="row"><i className="mb-num">{top.indexOf(i) + 1}</i>{on ? <button type="button" aria-label={`${H[i].n}, details`}>{name(i)}</button> : name(i)}</th>
-            {COLS.map(([t, f], c) => <td key={t} className={col === c ? 'is-by' : ''} data-t={t}><b className="mb-num">{f(i, rank).toFixed(c === 1 ? 2 : 1)}%{on && !c && few(i, rank) && <small>few games</small>}</b><u aria-hidden="true"><i style={{ width: (f(i, rank) / max[c]) * 100 + '%' }} /></u></td>)}
+            {COLS.map(([t, f], c) => <td key={t} className={col === c ? 'is-by' : ''}><b className="mb-num">{f(i, rank).toFixed(c === 1 ? 2 : 1)}%{on && !c && few(i, rank) && <small>few games</small>}</b><u aria-hidden="true"><i style={{ width: (f(i, rank) / max[c]) * 100 + '%' }} /></u></td>)}
           </tr>
         ))}
       </tbody>

@@ -2,10 +2,10 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useHydrated } from '~/shell/useHydrated';
-import { BEST, H, KINDS, LANES, pick, plays, ranked, type By } from './data';
-import { Arrow, Field, heroLink, KindTabs, LaneIco, splash, Tabs } from './parts';
+import { BEST, H, LANES, pick, plays, ranked, type By } from './data';
+import { Field, heroLink, KindTabs, LaneIco, splash, Tabs } from './parts';
 import { Top } from './tools';
-import { useBackUp, useLook } from './useLook';
+import { useBackUp } from './useBackUp';
 import './hero.css';
 
 const ALL = H.map((_, i) => i);
@@ -17,16 +17,14 @@ const Card = ({ i }: { i: number }) => (
 );
 
 export function Heroes() {
-  const look = useLook();
   const [p, setP] = useSearchParams(), on = useHydrated(), [side, setSide] = useState<By>('lane');
   const get = (k: string) => (on && p.get(k)) || '', set = (k: string, v: string) => setP(o => { if (v) o.set(k, v); else o.delete(k); return o; }, { replace: true, preventScrollReset: true });
   const q = get('q'), kind = get('kind') || 'All', order: Order = get('order') in ORDER ? (get('order') as Order) : 'new';
   const by: By = kind === 'All' ? side : LANES.some(l => l.k === kind) ? 'lane' : 'role';
   const list = ORDER[order][1].filter(i => plays(i, kind) && H[i].n.toLowerCase().includes(q.trim().toLowerCase()));
-  const up = useBackUp<HTMLElement>(look, kind);
-  const shelves = look === 'b' && kind === 'All' && !q.trim(); // phones only, phone.css shows one or the other
+  const up = useBackUp<HTMLElement>(kind);
   return (
-    <div className="mb" data-look={look}>
+    <div className="mb ph">
       <Top title="Heroes" art="Jawhead" sub={`All ${H.length} heroes. Open one for its best builds, a video guide, every skill, combos and matchups.`} />
       <section className="hl" ref={up} aria-label="Every hero">
         <div className="hl-bar">
@@ -34,10 +32,7 @@ export function Heroes() {
           <Tabs label="Order" items={(Object.keys(ORDER) as Order[]).map(k => [k, ORDER[k][0]])} value={order} on={v => set('order', v === 'new' ? '' : v)} />
           <KindTabs by={by} setBy={setSide} value={kind} on={v => set('kind', v === 'All' ? '' : v)} />
         </div>
-        {shelves && <div className="hl-shelves">{KINDS[by].map(({ k, name }) => { const mine = list.filter(i => plays(i, k)); return (
-          <section key={k}><h2><button type="button" onClick={() => set('kind', k)}>{name}<small>All {mine.length}<Arrow /></small></button></h2><ul className="hl-grid">{mine.map(i => <Card key={i} i={i} />)}</ul></section>
-        ); })}</div>}
-        <ul className={'hl-grid' + (shelves ? ' is-shelved' : '')}>
+        <ul className="hl-grid">
           {list.map(i => <Card key={i} i={i} />)}
         </ul>
         {!list.length && <p className="tl-none">No hero fits that. Clear the search or pick another lane.</p>}
