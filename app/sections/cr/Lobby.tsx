@@ -11,8 +11,10 @@ import champs from './art/champs.webp';
 import heist from './art/heist.webp';
 import party from './art/season.webp';
 import * as CR from './core';
-import { CopyKey, days } from './parts';
+import { CopyKey, days, Rest } from './parts';
+import { useParts, type Part } from './PartKeys';
 import { BALANCE, events, season, SEASON, through } from './season';
+import { useLook } from './useLook';
 import './lobby.css';
 
 const art = import.meta.glob<string>('./art/{win,paint,ico}/*.webp', { eager: true, query: '?url', import: 'default' });
@@ -285,6 +287,7 @@ function Tiers({ cards, failed }: { cards?: CR.CardsFile; failed: boolean }) {
           })}
           {on > 0 && !show.length && <li className="is-none">No card is all of that. Take one filter off.</li>}
         </ol>
+        {!on && by === 'usage' && cards && <Rest>All {list.length} cards</Rest>}
       </>)}
     </section>
   );
@@ -385,7 +388,9 @@ const Best = ({ data }: { data: Data | null }) => (
   </ol>
 );
 
+const PARTS: Part[] = [['Decks', 'played'], ['Cards', 'tiers', 'numbers'], ['Season', 'season'], ['Best', 'best'], ['Tools', 'tools']];
 export function Lobby() {
+  const look = useLook(), { at, keys } = useParts(PARTS, look === 'b');
   const [data, setData] = useState<Data | null>(null), [failed, setFailed] = useState(false);
   const now = useHydrated() ? Date.now() : null;
   useEffect(() => {
@@ -397,8 +402,9 @@ export function Lobby() {
   }, []);
   const when = data ? days(data.file) : '';
   return (
-    <div className="ry">
+    <div className="ry" data-look={look} data-part={at}>
       <Banner data={data} failed={failed} />
+      {keys}
       <Season now={now} />
       <Tools />
       <Tiers cards={data?.cards} failed={failed} />
@@ -406,11 +412,11 @@ export function Lobby() {
         <Head id="ryPlayed" title="Most played decks." sub={`What the top 1,000 players used most${when && ' on ' + when}. Pick a playstyle, then copy the deck.`} action={<More to="/clash-royale/decks">All {data?.played.length || ''} decks</More>} />
         {failed ? <Fail /> : <Played data={data} />}
       </section>
-      <section className="ry-sec" aria-labelledby="ryNumbers">
+      <section className="ry-sec" id="numbers" aria-labelledby="ryNumbers">
         <Head id="ryNumbers" title="Card numbers." sub="How often the top 1,000 play each card, and how often it wins." action={<More to="/clash-royale/cards">All {data?.cards.cards.length || ''} cards</More>} />
         {failed ? <Fail /> : <Numbers cards={data?.cards} />}
       </section>
-      <section className="ry-sec" aria-labelledby="ryBest">
+      <section className="ry-sec" id="best" aria-labelledby="ryBest">
         <Head id="ryBest" title="Best in the world." sub={<Say face="face-shock">These three led the world{data ? ' on ' + days({ updated: data.file.updated }) : ''}. I would be there too, but the helmet ruins my hair.</Say>} action={<More to="/clash-royale/leaderboard">Top 1,000</More>} />
         {failed || (data && !data.top?.length) ? <Fail /> : <Best data={data} />}
       </section>

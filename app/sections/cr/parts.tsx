@@ -7,6 +7,12 @@ export function CardImg({ id, evo, alt = '', w, h, lazy = true, async: dec = tru
   return <img {...src(id, evo)} alt={alt} width={w} height={h} loading={lazy ? 'lazy' : undefined} decoding={dec ? 'async' : undefined} />;
 }
 
+/** The key after a long list. The styles cut the list on phones while the key is there; a computer never sees it. */
+export function Rest({ children }: { children: ReactNode }) {
+  const [all, setAll] = useState(false);
+  return all ? null : <button type="button" className="ry-key ry-rest" onClick={() => setAll(true)}>{children}</button>;
+}
+
 /** "Link copied" / "Copy failed" for 1.6 s on a key, then its own label again. */
 export function useSaid(): [string | null, (s: string) => void] {
   const [said, setSaid] = useState<string | null>(null);

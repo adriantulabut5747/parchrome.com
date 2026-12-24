@@ -8,9 +8,10 @@ import war from './art/war.webp';
 import * as CR from './core';
 import { STYLES } from './core';
 import { find, flat } from './find';
-import { CopyKey, days, verdict } from './parts';
+import { CopyKey, days, Rest, verdict } from './parts';
 import { BALANCE } from './season';
 import { LikeKey, SharePanel, useLikes, useShare, type Likes } from './social';
+import { useLook } from './useLook';
 import './lobby.css';
 import './decks.css';
 
@@ -65,7 +66,7 @@ export function Decks() {
   const bar = useRef<HTMLDivElement>(null);
   const scrollTo = useRef(false);
   const likes = useLikes('cr-decks', !!data);
-  const share = useShare();
+  const share = useShare(), look = useLook();
   const [flame, setFlame] = useState(false);
   useEffect(() => setFlame(true), []);
 
@@ -115,12 +116,12 @@ export function Decks() {
   const old = data && Date.parse(data.file.to || data.file.updated) < Date.parse(BALANCE.day);
   const styles = (className: string) => (
     <div className={'ry-tabs ' + className} role="group" aria-label="Playstyle">
-      {[['', 'All'], ...STYLES].map(([k, t]) => <button key={k} type="button" aria-pressed={(st?.style ?? '') === k} onClick={() => change(() => ({ style: k }))}>{t}</button>)}
+      {[['', 'All'], ...STYLES].map(([k, t]) => <button key={k} type="button" aria-pressed={(st?.style ?? '') === k} onClick={() => { scrollTo.current = bar.current!.getBoundingClientRect().top < 0; change(() => ({ style: k })); }}>{look === 'b' ? t.split(' ')[0] : t}</button>)}
     </div>
   );
 
   return (
-    <div className="ry rd">
+    <div className="ry rd" data-look={look}>
       <div className="rd-in">
         <PageBanner title="Decks" art={<img className="pb-art" src={war} alt="" decoding="async" fetchPriority="high" />}>
           What the top 1,000 players used{data ? ` on ${days(data.file)}${old ? `, before the ${BALANCE.date.replace(' ', '\u00a0')} balance changes` : ''}` : ' in ranked battles'}.
@@ -138,6 +139,7 @@ export function Decks() {
             {picked.length > 0 && <b>{picked.length}</b>}
           </button>
         </div>
+        {look === 'b' && styles('rd-by')}
         {filters && st && (
           <section className="rd-filters ry-box" id="rdFilters" aria-label="Filters">
             {styles('ry-tabs--wrap rd-tabs-in')}
@@ -192,6 +194,7 @@ export function Decks() {
               )) : Array.from({ length: 8 }, (_, i) => <Empty key={i} />)}
             </ol>
           )}
+        {list.length > 12 && <Rest key={view}>All {list.length} decks</Rest>}
 
         <details className="rd-how ry-box">
           <summary><img src={CR.u('/images/clash-royale/knight/face-laugh.webp')} alt="Goldie the Golden Knight" width="44" height="44" loading="lazy" decoding="async" /><span><b>How this is counted</b>Every one is a real ranked battle. As real as my hair.</span><Icon d="down" /></summary>

@@ -1,0 +1,94 @@
+/* Two phone layouts to pick from: useLook.ts. a: everything on one page, tighter. b: one part at a time (lobby), decks two across (Decks). */
+@media (max-width: 760px) {
+  :is(.main, .coc-main):has(.ry[data-look]) { overflow: clip; } /* their own overflow would hold the sticky keys still */
+  .ry[data-look] .ry-sec { margin-top: 40px; }
+  .ry[data-look] .ry-head { gap: 12px; margin-bottom: 14px; } .ry[data-look] .ry-sub { margin-top: 7px; font-size: 13.5px; line-height: 1.5; }
+  .ry[data-look] .ry-say { margin-top: 10px; } .ry[data-look] .ry-say p { padding: 7px 12px 8px; font-size: 13px; }
+  .ry[data-look] .ry-rest { display: flex; width: 100%; margin-top: 10px; }
+
+  /* ---------- the keys of the parts ---------- */
+  .ry .ry-at { height: 0; margin-top: 8px; scroll-margin-top: 84px; }
+  .ry .ry-parts { position: sticky; z-index: 5; top: 84px; display: flex; gap: 2px; padding: 6px var(--side); background: #0a0a0b; }
+  .ry .ry-parts button { flex: 1 1 auto; height: 44px; padding: 0 2px; border: 0; border-radius: 6px; background: none; font: 600 13px/1 var(--so); color: #a2a7b0; }
+  .ry .ry-parts [aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+  .ry[data-look='b'] .ry-sec { display: none; margin-top: 22px; }
+  .ry[data-part='Decks'] #played, .ry[data-part='Cards'] :is(#tiers, #numbers), .ry[data-part='Season'] #season, .ry[data-part='Best'] #best, .ry[data-part='Tools'] #tools { display: block; }
+  .ry[data-look='b'] #numbers { margin-top: 40px; }
+
+  /* ---------- lobby: banner ---------- */
+  .ry[data-look] .ry-he { min-height: 0; padding-bottom: 0; }
+  .ry[data-look] .ry-he-in { margin: 110px 0 0; } .ry[data-look='b'] .ry-he-in { margin-top: 70px; }
+  .ry[data-look] .ry-lead { margin-top: 10px; font-size: 14px; line-height: 1.5; } .ry[data-look] .ry-find { margin-top: 14px; }
+  .ry[data-look] .ry-tray { margin-top: 12px; } .ry[data-look] .ry-tray-i { position: relative; display: block; padding: 12px 14px; }
+  .ry[data-look] .ry-tray-i h2 { margin-top: 5px; font-size: 20px; } .ry[data-look] .ry-tray-i p { margin-top: 3px; } .ry[data-look] .ry-tray-i > div { padding-top: 10px; }
+  .ry[data-look] .ry-tray-c { padding: 10px 14px 12px; } .ry[data-look] .ry-elx { margin-top: 8px; font-size: 12px; } .ry[data-look] .ry-elx i { height: 14px; }
+  .ry[data-look] :is(.ry-tray-c, .ry-one, .ry-po) .ry-hand { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; width: 100%; padding: 0; }
+
+  /* ---------- lobby: season ---------- */
+  .ry[data-look] .ry-ss > img { aspect-ratio: 5 / 2; } .ry[data-look] .ry-ss > div { padding: 14px; } .ry[data-look] .ry-ss > img + div { padding-top: 0; } .ry[data-look] .ry-ss h3 + p { margin-top: 8px; font-size: 13px; }
+  .ry[data-look] .ry-ev { margin-top: 12px; }
+  .ry[data-look] .ry-ev li { grid-template-columns: 142px minmax(0, 1fr) 106px; gap: 8px; height: 30px; padding: 0; } .ry[data-look] .ry-ev li i { grid-area: auto; } .ry[data-look] .ry-ev li b { font-size: 13px; } .ry[data-look] .ry-ev li small { font-size: 12.5px; text-align: right; }
+  .ry[data-look] .ry-ev > p { margin: 4px 114px 0 150px; } .ry[data-look] .ry-ev > p span { font-size: 0; } /* the first and last day are said above */
+  .ry[data-look] .ry-bal { margin-top: 8px; padding: 10px 12px 12px; } .ry[data-look] .ry-bal h3 { font-size: 14.5px; } .ry[data-look] .ry-bal header { gap: 8px; }
+  .ry[data-look] .ry-bal ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; } .ry[data-look] .ry-bal li { grid-template-columns: 38px minmax(0, 1fr); align-items: start; gap: 9px; }
+  .ry[data-look] .ry-bal li b { font-size: 13px; } .ry[data-look] .ry-bal em { margin-top: 2px; font-size: 12.5px; } .ry[data-look] .ry-bal li small { font-size: 12px; }
+
+  /* ---------- lobby: tools ---------- */
+  .ry[data-look] .ry-tc { gap: 8px; }
+  .ry[data-look] .ry-host { flex-direction: row; gap: 12px; padding: 8px 12px; } .ry[data-look] .ry-host img { height: 84px; } .ry[data-look] .ry-host p { width: auto; padding: 8px 12px 9px; font-size: 13px; line-height: 1.45; }
+  .ry[data-look] .ry-tl { grid-template-columns: minmax(0, 1fr); } .ry[data-look] .ry-tl > div { padding: 2px 8px 8px; border-left: 0; } .ry[data-look] .ry-tl ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4px; }
+  .ry[data-look] .ry-tl h3 { height: 42px; margin-bottom: 3px; font-size: 14.5px; } .ry[data-look] .ry-tl h3 img { width: 24px; height: 24px; }
+  .ry[data-look] .ry-tl li > * { min-height: 44px; padding: 3px 6px; } .ry[data-look] .ry-tl li > span { min-height: 32px; } .ry[data-look] .ry-tl li > span img { width: 22px; height: 22px; margin: 0 4px; } .ry[data-look] .ry-tl li > span b { font-size: 12.5px; font-weight: 500; }
+
+  /* ---------- lobby: card tiers. The tier is a strip over its cards, the last three wait for the key ---------- */
+  .ry[data-look] .ry-ti-bar { gap: 8px; margin-bottom: 8px; } .ry[data-look] .ry-ti-bar > .ry-tabs { display: flex; width: 100%; } .ry[data-look] .ry-ti-bar > .ry-tabs button { flex: 1 1 auto; padding: 0 4px; font-size: 11.5px; letter-spacing: 0; }
+  .ry[data-look] .ry-ti { padding: 6px; }
+  .ry[data-look] .ry-ti > li:not(.is-none) { display: block; padding: 0 0 8px; border: 0; }
+  .ry[data-look] .ry-ti-l { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; min-height: 28px; margin-bottom: 6px; padding: 0 10px; } .ry[data-look] .ry-ti-l b { font-size: 14px; }
+  .ry[data-look] .ry-ti ul { --w: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px 3px; }
+  .ry[data-look] .ry-ti:has(+ .ry-rest) > :nth-child(n + 4) { display: none; }
+
+  /* ---------- lobby: most played decks ---------- */
+  .ry[data-look] .ry-mp { gap: 8px; margin-top: 8px; padding-top: 14px; }
+  .ry[data-look] .ry-one { grid-template: 'st head' 132px 'dl dl' auto 'hand hand' auto 'act act' auto / 38% minmax(0, 1fr); gap: 10px 12px; padding-bottom: 12px; }
+  .ry[data-look] .ry-one > div:last-child { display: contents; } .ry[data-look] .ry-one .ry-st { height: auto; } .ry[data-look] .ry-one .ry-st > div { border-radius: 8px 0 0; } .ry[data-look] .ry-one .ry-st > div::after { background: linear-gradient(90deg, transparent 55%, var(--lb-box)), linear-gradient(0deg, var(--lb-box) 2%, transparent 34%); }
+  .ry[data-look] .ry-one .ry-st > b { min-width: 38px; height: 38px; font-size: 18px; }
+  .ry[data-look] .ry-one header { grid-area: head; align-self: center; padding-right: 12px; } .ry[data-look] .ry-one h3 { margin: 0; font-size: 21px; } .ry[data-look] .ry-one header p:last-child { font-size: 13px; }
+  .ry[data-look] .ry-one dl { grid-area: dl; grid-template-columns: repeat(4, auto); gap: 6px; margin: 0 12px; padding: 9px 12px !important; } .ry[data-look] .ry-one dd { margin-top: 3px; font-size: 17px; } .ry[data-look] .ry-one dd small { display: none; } .ry[data-look] .ry-one dt { font-size: 12px; }
+  .ry[data-look] .ry-one .ry-hand { grid-area: hand; width: auto; margin: 0 10px; } .ry[data-look] .ry-one .ry-act { grid-area: act; gap: 8px; margin: 0 12px; } .ry[data-look] .ry-one .ry-link { min-height: 32px; }
+  .ry[data-look] .ry-rows { gap: 8px; } .ry[data-look] .ry-rows > li { grid-template-columns: 74px minmax(0, 1fr); } .ry[data-look] .ry-rows > li > div:last-child { gap: 7px; padding: 10px 12px 11px 6px; } .ry[data-look] .ry-rows .ry-hand { gap: 2px; margin: 0 -4px 0 0; }
+  .ry[data-look] .ry-rows .ry-st > b { min-width: 28px; height: 28px; font-size: 14px; } .ry[data-look] .ry-top strong { font-size: 18px; }
+
+  /* ---------- lobby: card numbers, best in the world ---------- */
+  .ry[data-look] .ry-cn tbody :is(th, td) { height: 48px; padding-block: 3px; } .ry[data-look] .ry-cn thead :is(th, td) { padding-block: 10px; } .ry[data-look] .ry-cn .ry-c { width: 30px; } .ry[data-look] .ry-cn th b { font-size: 13px; } .ry[data-look] .ry-cn th small { display: none; } .ry[data-look] .ry-cn td > span { display: block; } .ry[data-look] .ry-cn td .ry-meter { max-width: 90px; margin-top: 6px; }
+  .ry[data-look] .ry-po { gap: 8px; } .ry[data-look] .ry-po > li { padding: 10px 12px 12px; } .ry[data-look] .ry-po > li > a:first-child { margin-bottom: 6px; } .ry[data-look] .ry-po li > .ry-key { margin-top: 8px; }
+  .ry[data-look] .ry-po li > p { min-height: 48px; padding: 8px; font-size: 13px; }
+
+  /* ---------- Decks: twelve until the key is tapped ---------- */
+  .rd[data-look] .rd-list:has(+ .ry-rest) > :nth-child(n + 13) { display: none; }
+  .rd[data-look] .rd-how { margin-top: 16px; } .rd[data-look] .rd-top { margin: 6px 0 4px; }
+  /* a: one tight row a deck */
+  .rd[data-look='a'] .rd-row { grid-template-columns: 44px minmax(0, 1fr) auto auto; padding: 9px 10px; } .rd[data-look='a'] .rd-tile { height: 44px; } .rd[data-look='a'] .rd-id h3 { font-size: 15px; } .rd[data-look='a'] .rd-id p { margin-top: 3px; font-size: 12.5px; }
+  .rd[data-look='a'] .rd-hand { gap: 2px; margin: 6px -4px 0 !important; }
+  /* b: the playstyles stay under the top bar, the decks stand two across */
+  .rd[data-look='b'] .rd-by { position: sticky; z-index: 5; top: 84px; display: flex; gap: 0; margin: 8px -4px 0; padding: 4px; }
+  .rd[data-look='b'] .rd-by button { flex: 1 1 auto; min-width: 36px; padding: 0 2px; font: 600 12px/1 var(--so); letter-spacing: 0; text-transform: none; }
+  .rd[data-look='b'] :is(.rd-tabs-in, .rd-chip--style, .rd-chips:not(:has(img))) { display: none; } .rd[data-look='b'] .rd-filters > p { margin-top: 0; }
+  .rd[data-look='b'] .rd-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 0; background: none; box-shadow: none; }
+  .rd[data-look='b'] .rd-row { grid-template: 'tile id' auto 'wr wr' auto 'hand hand' auto 'copy copy' auto '. .' 1fr / 40px minmax(0, 1fr); gap: 8px; padding: 9px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+  .rd[data-look='b'] .rd-tile { height: 40px; } .rd[data-look='b'] .rd-id h3 { font-size: 14px; } .rd[data-look='b'] .rd-id p { margin-top: 2px; font-size: 12px; } .rd[data-look='b'] .rd-id { min-height: 52px; align-content: center; }
+  .rd[data-look='b'] .rd-wr { display: flex; align-items: baseline; justify-content: space-between; } .rd[data-look='b'] .rd-wr b { margin: 0; }
+  .rd[data-look='b'] .rd-hand { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; margin: 0 !important; }
+  .rd[data-look='b'] .rd-copy { justify-self: stretch; width: auto; } .rd[data-look='b'] .rd-copy > span { display: inline; } .rd[data-look='b'] .rd-copy > .rd-i { display: none; }
+  /* open: it grows where it stands. The names read as one line of text, a card's picture finds its decks */
+  .rd[data-look='b'] .is-open > :is(.rd-hand, .rd-copy) { opacity: 1; visibility: visible; } .rd[data-look='b'] .is-open > .rd-hand { position: relative; z-index: 1; pointer-events: auto; } .rd[data-look='b'] .is-open > .rd-wr { transform: none; }
+  .rd[data-look='b'] .rd-more { grid-area: 5 / 1 / auto / -1; } .rd[data-look='b'] .rd-big { display: block; padding: 0 !important; font-size: 12px; line-height: 1.5; color: #a9adb6; pointer-events: none; }
+  .rd[data-look='b'] .rd-big :is(li, button, small) { display: inline; width: auto; margin: 0; font-size: 12px; color: inherit; } .rd[data-look='b'] .rd-big .ry-c { display: none; } .rd[data-look='b'] .rd-big li:not(:last-child)::after { content: ', '; }
+  .rd[data-look='b'] .rd-more dl { margin-top: 8px !important; } .rd[data-look='b'] .rd-more dl > div { gap: 6px; padding: 6px 0; } .rd[data-look='b'] .rd-more dt { font-size: 12px; } .rd[data-look='b'] .rd-more dd { font-size: 13px; }
+  .rd[data-look='b'] .rd-act { gap: 4px; } .rd[data-look='b'] .rd-act .rd-copy2 { display: none; } .rd[data-look='b'] .rd-act > * { flex: 1 1 0; min-width: 0; padding-inline: 0; }
+}
+/* a phone held upright: an event's line goes under its name, there is no room beside it */
+@media (max-width: 520px) {
+  .ry[data-look] .ry-ev li { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; height: auto; padding: 6px 0; } .ry[data-look] .ry-ev li i { grid-area: 2 / 1 / auto / span 2; } .ry[data-look] .ry-ev > p { margin: 4px 0 0; justify-content: center; }
+}
+@media (max-width: 380px) { .rd[data-look='b'] .rd-by button { font-size: 11.5px; } }
