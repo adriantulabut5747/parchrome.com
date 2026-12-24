@@ -127,3 +127,10 @@
   .ap .cd-guns { gap: 10px; margin-top: 16px; }
   .ap .cd-guns img { height: 56px; }
 }
+@media (max-width: 400px) { /* small phones: no table needs a side scroll */
+  .ap:has(.cd-sets) .ap-table:not(.cd-sets, .ap-tiers) :is(th, td) { padding-inline: 11px; }
+  .ap .cd-sets table { font-size: 13px; }
+  .ap .cd-sets th { font-size: 9px; }
+  .ap .cd-sets :is(th, td) { padding-inline: 2px; }
+  .ap .cd-sets :is(th, td):first-child { padding-left: 9px; }
+}
