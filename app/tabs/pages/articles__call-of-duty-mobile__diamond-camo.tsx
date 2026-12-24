@@ -176,12 +176,12 @@ export const Body = () => (
       ['Free For All', 'Diamond, with two gold\u00a0guns'],
       ['Hardpoint', 'Leveling a gun, Tiger and Jungle. It also works for diamond when Free For All is too\u00a0hard.'],
       ['Domination', 'Splinter, because players hold long\u00a0lanes'],
-      ['Battle Royale', "Nothing here. Its matches don't count for\u00a0diamond."],
+      ['Battle\u00a0Royale', "Nothing here. Its matches don't count for\u00a0diamond."],
     ]} />
 
     <h2 id="class">Which Guns Should You Start With?</h2>
     <p>An SMG and a shotgun. Free For All is fast and close, and that is where both of them win. They also need the same 120 matches, so they reach diamond on the same day.</p>
-    <div className="ap-table ap-tiers"><table>
+    <div className="ap-table ap-tiers cd-tiers"><table>
       <thead><tr><th>Tier</th><th>Class</th><th>Why</th></tr></thead>
       <tbody>{TIERS.map(([t, name, i, why]) => <tr key={name}><td><span className={`ap-tier ap-tier-${t.toLowerCase()}`}>{t}</span></td><td className="ap-def"><img src={icon(i)} alt="" loading="lazy" />{name}</td><td>{why}</td></tr>)}</tbody>
     </table></div>
@@ -257,9 +257,9 @@ export const Body = () => (
       ['Sand', 'Any kills', '50'],
       ['Dragon', 'Kills from behind', '30'],
       ['Splinter', 'Kills while crouching or\u00a0sliding', '30'],
-      ['Tiger', 'Two kills without\u00a0dying', '30 times'],
+      ['Tiger', 'Two kills without\u00a0dying', '30\u00a0times'],
       ['Jungle', 'Kills with Dead Silence\u00a0on', '50'],
-      ['Reptile', 'Three kills without\u00a0dying', '18 times'],
+      ['Reptile', 'Three kills without\u00a0dying', '18\u00a0times'],
     ]} />
     <p>After gold, melee needs 500 kills in total. It counts kills and not matches, so don't stop at 10.</p>
     <p>Launchers come in two kinds. The FHJ-18 and SMRS need 100 UAVs shot down. The Thumper and D13 Sector work like a gun, with 10 kills in 100 matches. Leave launchers for last, unless you want the whole collection.</p>

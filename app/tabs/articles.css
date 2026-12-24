@@ -109,12 +109,14 @@
 .ap .cd-guns img { width: 100%; max-width: 250px; height: 84px; margin-inline: auto; object-fit: contain; }
 .ap .cd-two { background: var(--lb-ivory); color: #17181b; }
 .ap .cd-two, .ap .cd-one { justify-content: center; text-align: center; }
+.ap .cd-guns + .ap-meter::before { bottom: 17px; } /* stops above the 10 under the bar */
 .ap .cd-bars { margin-top: 30px; }
 .ap .cd-bars .ap-bar-track::after { display: none; } /* no rule of thumb to mark here */
 /* Kills per set: six short numbers a row, so the whole table fits a phone. */
 .ap .cd-sets :is(th, td) { text-align: center; }
 .ap .cd-sets :is(th, td):first-child { text-align: left; }
-.ap .cd-sets td { font-variant-numeric: tabular-nums; }
+.ap .cd-sets td { font-variant-numeric: tabular-nums; vertical-align: middle; }
+.ap .cd-tiers td { vertical-align: middle; }
 .ap .cd-sets img { width: 28px; height: 28px; margin-right: 10px; vertical-align: middle; }
 @media (max-width: 640px) {
   .ap .cd-sets table { font-size: 14px; }
