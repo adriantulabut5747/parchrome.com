@@ -80,8 +80,8 @@
    "card": { "name": "Call of Duty: Modern Warfare III", "cover": "/icons/covers/cod-mw.webp", "soon": true }},
 
  {"name": "# Elden Ring",
-   "icon": "/icons/eldenring.jpeg",
-   "card": { "name": "Elden Ring", "cover": "/icons/covers/elden-ring.webp", "soon": true }},
+   "icon": "/aaa/elden-ring/icon.webp", "link": "/elden-ring/",
+   "card": { "name": "Elden Ring", "cover": "/aaa/elden-ring/cover.webp", "tile": "/aaa/elden-ring/tile.webp" }},
 
  {"name": "# Cyberpunk 2077",
    "icon": "/icons/cyberpunk.jpg",

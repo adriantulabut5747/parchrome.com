@@ -564,6 +564,12 @@
         {"name": "GTA 5 Lobby", "tags": "Map · Cheats · Heists · Mods", "link": "/gta-5/", "k": "gta gta5 gtav grand theft auto rockstar"},
         {"name": "GTA 5 Map", "tags": "Spaceship parts · Letter scraps · Stunt jumps", "link": "/gta-5/map", "k": "collectibles locations peyote mosaics"}
       ]
+    },
+    {
+      "name": "Elden Ring", "game": "elden-ring", "icon": "/aaa/elden-ring/icon.webp",
+      "pages": [
+        {"name": "Elden Ring Lobby", "tags": "Map · Bosses · Quests · Save check", "link": "/elden-ring/", "k": "elden ring eldenring er fromsoftware souls shadow of the erdtree sote"}
+      ]
     }
   ]
 }
