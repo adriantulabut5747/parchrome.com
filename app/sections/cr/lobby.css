@@ -385,7 +385,7 @@
 }
 
 @media (max-width: 970px) {
-  .ry { --bar: 32px; padding-bottom: 56px; }
+  .ry { --bar: 0px; padding-bottom: 56px; }
   .ry-sec { margin-top: 60px; scroll-margin-top: 96px; }
   .ry .ry-sub { font-size: 14px; }
   .ry-say { gap: 10px; margin-top: 12px; }

@@ -5,7 +5,7 @@ import type { Bag } from '../bag';
 
 export default function wire(BAG: Bag) {
 // Phones scroll the page itself (see "Phones scroll the whole page" in the
-// CSS). While the sidebar, the More sheet or the search overlay is open the
+// CSS). While the search overlay is open (the phone menus lock it themselves) the
 // page must not scroll behind it: body.overflow:hidden alone doesn't stop
 // that on iOS, so pin body in place (position:fixed at the current offset)
 // and put the scroll position back when it closes. Same technique as
@@ -16,9 +16,7 @@ export default function wire(BAG: Bag) {
   var lastY = 0;       // last real scroll position, in case a lock's CSS already reset it
   BAG.on(window, 'scroll', function(){ if (lockedY === null) lastY = window.pageYOffset; }, { passive: true });
   function wantLock(){
-    return document.body.classList.contains('sidebar-open') ||
-           document.body.classList.contains('search-modal-open') ||
-           document.documentElement.classList.contains('no-scroll');
+    return document.body.classList.contains('search-modal-open');
   }
   function sync(){
     var want = mq.matches && wantLock();

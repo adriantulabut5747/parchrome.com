@@ -192,7 +192,7 @@ function goToTH(url, btn) {
 
 // ===================================================
 // [removed for the new app: BOTTOM NAV AUTO-HIDE ON SCROLL]
-// Highlight the active bottom-nav / desktop sub-nav / mobile "More" sheet item based on current page
+// Highlight the active desktop sub-nav item based on current page
 (function highlightActiveNavItems() {
   // Treats numbered sub-pages (e.g. th18-layouts2.html, th18-layouts3.html)
   // as the same section as their base page (/coc/town-hall-18/layouts), since nav
@@ -201,19 +201,11 @@ function goToTH(url, btn) {
     return (filename || '').replace(/(\D)\d+\.html$/i, '$1.html');
   }
   var page = cocPagePath(window.location.pathname);
-  document.querySelectorAll('.bn-item').forEach(function (el) {
-    var href = cocPagePath(el.getAttribute('href'));
-    el.classList.toggle('active', href === page);
-  });
   document.querySelectorAll('.dsn-link').forEach(function (el) {
     var href = cocPagePath(el.getAttribute('href'));
     el.classList.toggle('active', href === page);
   });
   document.querySelectorAll('.dsn-mini, .dsn-guide-box, .dsn-guide-row').forEach(function (el) {
-    var href = cocPagePath(el.getAttribute('href'));
-    el.classList.toggle('active', href === page);
-  });
-  document.querySelectorAll('.th-mini, .more-row').forEach(function (el) {
     var href = cocPagePath(el.getAttribute('href'));
     el.classList.toggle('active', href === page);
   });
@@ -864,9 +856,6 @@ BAG.on(window, 'popstate', () => {
     fillByRole('guides-grid', function () {
       return buildGuidesDropdown(data.guides);
     });
-
-    // The More sheet's tiles are filled by coc-more.js (it runs on /coc/
-    // too, which doesn't load this file).
 
     fillByRole('first-layer', function () {
       return buildFirstLayer(data);

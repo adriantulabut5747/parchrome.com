@@ -12,10 +12,8 @@ export interface ShellState {
   sub: SubNav | null; // the PC second bar (trail + the section's pages)
   panelHidden: boolean; // PCs: the section's panel is folded away
   togglePanel: () => void;
-  sidebarOpen: boolean;
-  setSidebarOpen: (open: boolean) => void;
-  moreOpen: boolean;
-  setMoreOpen: (open: boolean) => void;
+  layer: string; // phones: the menu that is open (PhoneNav.tsx), '' for none
+  setLayer: (layer: string) => void;
   searchOpen: boolean;
   setSearchOpen: (open: boolean) => void;
 }

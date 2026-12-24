@@ -1,6 +1,6 @@
 // Pull down from the very top of a page on a phone to reload it. The arrow
 // follows the finger (up to 110 px) and turns ready at 70 px; letting go
-// then reloads. It never starts while a sheet, the search, the sidebar or a
+// then reloads. It never starts while a menu, the search or a
 // popup is open, or on something that uses the finger itself (a hero dragged
 // down the map reloaded the page). Touch screens at phone width only.
 // Ported from 11layout.js "PULL TO REFRESH".
@@ -34,12 +34,11 @@ export function PullToRefresh() {
       document.documentElement.classList.contains('dc-lock') ||
       document.body.classList.contains('search-modal-open') ||
       document.body.classList.contains('stb-dd-scroll-locked') ||
-      !!document.querySelector('dialog[open], .sidebar.active');
+      !!document.querySelector('dialog[open]');
     /** `touch-action` says so: up and down is not for scrolling here. */
     const taken = (el: Element | null) => { for (; el; el = el.parentElement) if (!/auto|manipulation|pan-y|pan-down/.test(getComputedStyle(el).touchAction)) return true; return false; };
     const reset = () => ind.classList.remove('ptr-visible', 'ptr-ready');
 
-    // The sidebar is "active" on PCs too, but this only runs at phone width.
     const start = (e: TouchEvent) => {
       if (refreshing || !phone() || locked() || scrollTop() > 0 || taken(e.target as Element)) return;
       startY = e.touches[0].clientY;

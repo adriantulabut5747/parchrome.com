@@ -234,7 +234,7 @@ html body .mb-list h3 { display: flex; align-items: center; gap: 12px; margin: 0
   @container mb (max-width: 719.98px) { /* one column: a tablet keeps the two */
     /* mb--pin: the picture stays under the bars while the controls scroll; mb--tall: it is too tall for that. Both go
        picture, Copy, controls, then the command's options. */
-    .mb--pin .mb-stage { position: sticky; z-index: 3; top: 84px; /* the top bar (52) + the crumb bar (32) */ min-height: 236px; box-shadow: 0 12px 16px -12px #000; }
+    .mb--pin .mb-stage { position: sticky; z-index: 3; top: var(--topbar-height); min-height: 236px; box-shadow: 0 12px 16px -12px #000; }
     :is(.mb--pin, .mb--tall) :is(.mb-left, .mb-cmd) { display: contents; }
     :is(.mb--pin, .mb--tall) .mb-cmdline { padding: 12px 16px; }
     html body :is(.mb--pin, .mb--tall) .mb-cmd > .mb-warn { margin: 0; padding: 0 16px 12px; }

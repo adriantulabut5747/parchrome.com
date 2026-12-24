@@ -1,4 +1,4 @@
-// Site search. Opens from the top bar's icon (phones), the desktop bar's box,
+// Site search. Opens from the key beside the bottom bar (phones), the desktop bar's box,
 // or "/" anywhere you aren't typing. Arrows move the highlight, Enter opens
 // it, Escape, Back or a click outside closes. On PCs the panel hangs from the
 // desktop bar's search box, right edges lined up.
@@ -55,8 +55,11 @@ export function SearchPanel() {
     <div id="search-overlay" style={{ display: searchOpen ? 'block' : 'none' }}
       onClick={e => { if (e.target === e.currentTarget) close(); }}>
       <div id="search-panel" style={place ? { '--sp-right': place.right + 'px', '--sp-w': place.width + 'px' } as React.CSSProperties : undefined}>
+        <button type="button" className="sp-x" aria-label="Close search" onClick={close}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
         <div id="search-input-wrap">
-          <input ref={inputRef} type="search" id="search-input" placeholder="Search games, tools and guides"
+          <input ref={inputRef} type="search" id="search-input" placeholder="Search Parchrome"
             autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false}
             value={query} onChange={e => setQuery(e.target.value)}
             onKeyDown={e => {

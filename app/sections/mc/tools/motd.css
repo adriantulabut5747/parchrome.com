@@ -18,7 +18,7 @@ html body .mb .md-icon input { position: absolute; inset: 0; width: 100%; height
 .md-icon .mb-key:focus-within { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
 .md-icon input::file-selector-button { cursor: pointer; }
 @media (max-width: 970px) {
-  .md .mb-top { position: sticky; z-index: 3; top: 84px; box-shadow: 0 12px 16px -12px #000; }
+  .md .mb-top { position: sticky; z-index: 3; top: var(--topbar-height); box-shadow: 0 12px 16px -12px #000; }
   .md .md-stage { min-height: 104px; border-radius: 0; }
   .md-text { padding: 20px 16px; }
   .md-grad label { height: 44px; }

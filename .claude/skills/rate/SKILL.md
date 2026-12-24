@@ -225,6 +225,10 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
   restyled the page up to `html` and laid it all out again, 167 ms a letter on a slow phone. Keep the element, change its text.
 - A meter that moves by `width`: a layout of the whole page on every frame. Use `transform: scaleX()`.
 - Text shrunk to fit that still ends in dots, being 0.2px too wide while `scrollWidth` says it fits: leave 2px, and look at the picture.
+- A menu that opens late on a slow phone with little script running: a rule like `.box:has(> .x) *` or `.box > :has(> .x)` restyles the whole page at every
+  insertion (9 to 16 ms each on a computer, on every page that loads the sheet). End the rule in a class, and time it with a trace.
+- Room left for a bar that is gone: after removing or resizing a shared bar, measure the first block, every sticky part and every floating key on all pages.
+- A box past the right edge with no sideways scroll, because the page clips it (Contact at 390): compare each box's right edge with the screen's.
 - The last screenshots and complaints he sent: compare with each, one by one.
 - A page in the wrong font: a new page with its own route can miss its section's style list, and everything is then drawn in Arial, which is
   narrower. Read `[...document.fonts].filter(f => f.status === 'loaded')` before measuring any text.

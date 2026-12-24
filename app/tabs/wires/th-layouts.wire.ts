@@ -170,11 +170,7 @@ function cocConfirm(title, text, okLabel) {
     { passive: true },
   );
   function wantLock() {
-    return (
-      document.body.classList.contains('sidebar-open') ||
-      document.body.classList.contains('search-modal-open') ||
-      document.documentElement.classList.contains('no-scroll')
-    );
+    return document.body.classList.contains('search-modal-open'); // the phone menus lock the page themselves
   }
   function sync() {
     var want = mq.matches && wantLock();

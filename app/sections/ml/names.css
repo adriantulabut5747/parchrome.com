@@ -53,7 +53,7 @@
 .nk-out { display: grid; align-content: start; gap: 12px; } .mb .nk-seen { display: flex; flex-wrap: wrap; align-content: center; gap: 0 0.3em; min-height: 96px; padding: 16px 18px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); font: 600 18px/1.5 'Sora', sans-serif; color: #8b9099; overflow-wrap: anywhere; } .mb .nk-out code { min-height: 3em; font: 500 13.5px/1.5 Consolas, 'Courier New', monospace; color: #a2a7b0; overflow-wrap: anywhere; } .nk-out > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; } .mb .nk-out small { font: 400 14px/1.4 'Sora', sans-serif; color: #a2a7b0; } .mb .nk-out small b { color: #fff; } .mb .nk-out .is-no, .mb .nk-out .is-no b { color: var(--lb-red-text); }
 
 /* on tablets the window scrolls: the wrappers' own overflow would hold the bar still */
-@media (max-width: 970px) { :is(.main, .coc-main):has(.nk) { overflow: clip; } .nk-bar { top: 84px; } }
+@media (max-width: 970px) { :is(.main, .coc-main):has(.nk) { overflow: clip; } .nk-bar { top: var(--topbar-height); } }
 @container mb (max-width: 1240px) { .nk-more > div { grid-template-columns: minmax(0, 1fr); } .mb .nk-more small { grid-column: 1; } }
 @container mb (max-width: 1040px) { .nk { grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; } .nk-main { grid-template-columns: minmax(0, 1fr); } .nk-frames { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
 @container mb (max-width: 820px) { .nk-frames { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

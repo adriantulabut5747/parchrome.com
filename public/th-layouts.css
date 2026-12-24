@@ -1,0 +1,2206 @@
+/* =======================================================================
+   TOWN HALL LAYOUTS PAGES (thNN-layouts.html) -- shared styles.
+   Loaded after 11layout.css, 1coclayouts.css and coc-clan-clock.css, so
+   the rules here win ties with theirs (several blocks below exist only to
+   override 1coclayouts.css -- their comments say so).
+   Moved out of /coc/town-hall-18/layouts's inline <style>s, Sep 2026; the four
+   blocks are kept in their original order, one after the other.
+   ======================================================================= */
+
+/* ============================================================
+   LAYOUT CARD -- one design for every card. Built from the sixth
+   exploration variant (centred action row, generous card padding)
+   with the frame/mat dropped so the screenshot runs full-bleed, and
+   the TH badge back on the image itself. The CC recommendation is
+   not printed on the card: it lives behind the clan banner toggle
+   top-left, as a popup, so the card stays quiet until asked.
+   Palette is the page's near-monochrome greys -- the card is the hero's
+   dark grey surface -- plus the muted red reserved for the liked heart
+   and the cc-popup accent border.
+   ============================================================ */
+
+.discord-card {
+  padding: 12px 12px 14px;
+  background: #121316; /* the hero's surface (--t18-surface) */
+  max-width: 850px;
+  margin: auto;
+}
+
+/* .fullscreen-image used to carry overflow:hidden and the hover zoom
+   while also containing the action row, so it clipped the buttons'
+   shadows. The clip and radius belong to the image box alone. */
+/* 6px, not 10: nested inside the card's 16px corners with 12px of
+   padding, the inner corner should be about outer minus padding so the
+   two curves run parallel. 10px read as puffy against the card edge. */
+.card-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+}
+.card-media img.zoomable {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.card-media:hover img.zoomable {
+  transform: scale(1.035);
+}
+/* While a base's screenshot downloads, its box shimmers (.sk, see LOADING
+   SKELETON) at 16:9 -- the shape of 242 of the 251 bases -- and the picture
+   fades in when it arrives. th-layouts.js cardHtml drops .sk on load/error. */
+.card-media.sk img.zoomable {
+  aspect-ratio: 16 / 9;
+  opacity: 0;
+}
+.card-media img.zoomable {
+  transition:
+    opacity 0.35s ease,
+    transform 0.15s ease;
+}
+
+/* LOADING SKELETON (.is-skel): the sheet's layout with grey blocks that
+   shimmer while the armies load. One soft highlight sweeps across each
+   block; no motion for people who ask for less. */
+.sk {
+  display: block;
+  border-radius: 0;
+  background: linear-gradient(100deg, #1a1c20 30%, #25282e 50%, #1a1c20 70%) 0 0 / 300% 100%;
+  animation: sk-sweep 1.5s ease-in-out infinite;
+}
+@keyframes sk-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+}
+.sk-line {
+  height: 11px;
+  max-width: 100%;
+  margin: 2px 0;
+  border-radius: 0;
+}
+.sk-dot {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 0;
+}
+.sk-name {
+  width: 46%;
+  height: 15px;
+}
+/* Layout cards size to their content (margin:auto); a skeleton has none,
+   so it takes the full column instead of shrinking to a sliver. */
+.discord-card.is-skel-card {
+  width: 100%;
+}
+/* a base layout's screenshot (almost all 16:9) */
+.sk-shot {
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+/* Placeholder button row: the real .card-bar grid (heart, Copy Layout,
+   share) with shimmer blocks in the cells. */
+.card-bar > .sk {
+  height: var(--bar-h);
+  border-radius: 0;
+}
+.card-bar > .sk-copy {
+  width: 170px;
+}
+@media (max-width: 970px) {
+  .card-bar > .sk-copy {
+    width: 140px;
+  }
+}
+.sk-bar {
+  height: 40px;
+  margin-top: 14px;
+  border-radius: 0;
+}
+/* Corner chrome: badge top-right, clan banner top-left. Same height,
+   radius, fill and hairline so the two read as one set. */
+.image-logo {
+  top: 10px;
+  height: 32px;
+  border-radius: 0;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+/* TH badge: a solid royal-blue chip instead of the old washed-out
+   translucent navy. Smaller (26px) so it labels the image without
+   competing with it; a vertical blue gradient with a light top edge
+   gives it a slight raised, game-UI feel, and the soft blue glow keeps
+   it readable over bright or busy screenshots. */
+.image-logo {
+  width: 32px;
+  left: 10px;
+  right: auto;
+  background: rgba(16, 16, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.image-logo:hover,
+.image-logo:focus-visible {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.image-logo img {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border-radius: 0;
+}
+.cc-popup {
+  top: 44px;
+  left: 8px;
+}
+
+/* Action bar (study 01, "Action bar", from the card studies): one row
+   under the screenshot -- like on the left, Copy Layout as the one big
+   button, share on the right. Same pill material as before for the
+   main button; like and share are quieter ghost buttons so they don't
+   compete with it.
+   - Like: heart with the count beside it (Facebook-style), nothing at 0.
+     Saves to the same Firebase counts as before.
+   - Copy Layout: the base's in-game link (opens Clash on a phone).
+   - Share: the phone's own share sheet on touch devices; on desktop a
+     small panel (Copy link + Facebook / X / Reddit / WhatsApp). It shares
+     this page with the base's id on the end (#base-th18-3), and a visitor
+     arriving on that link is scrolled to the base and sees it glow.
+   CC: the small TH icon on the image's top-left (.th-cc) opens the
+   card's .cc-popup (script under the grid). */
+
+/* TH icon, top-left of the screenshot. No chip behind it -- just the
+   icon with a stacked drop-shadow so it lifts off any artwork. It
+   doubles as the button for that base's recommended CC. */
+.th-cc {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 6;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+.th-cc img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+}
+.th-cc:hover,
+.th-cc[aria-expanded='true'] {
+  transform: scale(1.1);
+}
+.th-cc:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+
+/* A compact cluster in the middle of the card: heart, Copy Layout,
+   share, side by side. The middle column is only as wide as the
+   button (`auto`, not 1fr) and `justify-content:center` centres the
+   whole group, so heart and share sit right beside Copy instead of out
+   on the card edges. Heart and share keep equal fixed columns (68px --
+   room for the heart plus a count up to "1,204"), so Copy Layout stays
+   dead centre whatever the count is. */
+.action-row.card-bar {
+  --bar-h: 34px;
+  display: grid;
+  grid-template-columns: 68px auto 68px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+/* "Ghost" buttons (picked from 5 trial variations): no fill, no shadow,
+   no border -- the row stays out of the way of the screenshot. The
+   boxes are still there (same height and tap area), just invisible
+   until hovered, when a faint fill shows what's clickable. Hierarchy
+   comes from contrast alone: Copy Layout's label is lighter (#c9ccd2)
+   than the muted grey heart and share (#8b9099). */
+.corner-like,
+.card-share,
+.layout-link {
+  box-sizing: border-box;
+  height: var(--bar-h);
+}
+/* Heart and share: same key face + soft shadow as Copy Layout, so the
+   three read as one row of buttons. */
+.corner-like,
+.card-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 0 8px;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+.corner-like:hover,
+.card-share:hover {
+  border-color: var(--lb-edge);
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.corner-like:active,
+.card-share:active {
+  transform: translateY(1px);
+  box-shadow: var(--lb-btn-down);
+}
+.corner-like:focus-visible,
+.card-share:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.35);
+  outline-offset: 2px;
+}
+.corner-like:disabled {
+  cursor: progress;
+}
+
+.like-heart,
+.bar-ico {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.like-heart {
+  transition:
+    fill 0.15s ease,
+    stroke 0.15s ease;
+}
+/* The "like" is a flame ("this base is hot"), not a heart. Unliked: a
+   grey outline like the share icon. Liked: filled with an ember ramp
+   (amber -> orange, #heartActiveFill at the top of the body) with a
+   soft warm glow -- the one warm accent on the card, and only once the
+   visitor has lit it. Icon: Lucide "flame" (ISC licence). */
+.corner-like.is-liked .like-heart {
+  fill: url(#heartActiveFill);
+  stroke: #ffb26b;
+  filter: drop-shadow(0 0 5px rgba(255, 138, 61, 0.45));
+}
+.like-count {
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.corner-like.just-liked .like-heart {
+  animation: like-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes like-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.layout-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px; /* a fixed, comfortable width -- not stretched to the card */
+  padding: 0 24px;
+  font-family: 'Sora', sans-serif;
+  font-weight: var(--ghost-font-weight);
+  font-size: var(--ghost-font-size);
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  /* Keycap face (see --key-* tokens) but with a soft, natural shadow
+     instead of the hard 3px dark edge: a light top edge, a 1px contact
+     shadow and a faint blur under it. Hover is one step lighter; a press
+     sinks it 1px. */
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+.layout-link:hover {
+  border-color: var(--lb-edge);
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.layout-link:active {
+  transform: translateY(1px);
+  box-shadow: var(--lb-btn-down);
+}
+.layout-link:focus-visible {
+  outline: 2px solid var(--lb-red-text);
+  outline-offset: 2px;
+}
+
+/* Share panel (desktop). One panel, moved into whichever card opened it. */
+.share-panel {
+  position: absolute;
+  right: 12px;
+  bottom: 62px;
+  z-index: 20;
+  width: 220px;
+  padding: 6px;
+  border-radius: 0;
+  background: rgba(20, 21, 26, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.share-panel[hidden] {
+  display: none;
+}
+.share-panel a,
+.share-panel button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #d5d8de;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+.share-panel a:hover,
+.share-panel button:hover,
+.share-panel a:focus-visible,
+.share-panel button:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  outline: none;
+}
+.share-panel .bar-ico {
+  width: 16px;
+  height: 16px;
+}
+/* App logos (Simple Icons): filled, in each brand's colour. X is white,
+   not its official black, which would vanish on this dark panel. */
+.share-panel .sp-brand {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: none;
+}
+.sp-facebook {
+  color: #0866ff;
+}
+.sp-x {
+  color: #fff;
+}
+.sp-reddit {
+  color: #ff4500;
+}
+.sp-whatsapp {
+  color: #25d366;
+}
+.share-panel .sp-copy.copied {
+  color: #8fe0ac;
+}
+.share-panel hr {
+  border: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 4px 6px;
+}
+
+/* A visitor arriving on a shared link: the base glows twice. */
+.discord-card.is-target {
+  animation: base-glow 1.6s ease-in-out 2;
+}
+@keyframes base-glow {
+  /* keeps the well's inner shadow (--card-well) under the glow */
+  0%,
+  100% {
+    box-shadow:
+      var(--card-well, 0 6px 18px rgba(0, 0, 0, 0.35)),
+      0 0 0 0 rgba(255, 255, 255, 0);
+  }
+  50% {
+    box-shadow:
+      var(--card-well, 0 6px 18px rgba(0, 0, 0, 0.35)),
+      0 0 0 2px rgba(255, 255, 255, 0.45);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .corner-like.just-liked .like-heart,
+  .discord-card.is-target {
+    animation: none;
+  }
+}
+
+/* GHOST BUTTON TOKENS -- taken from /coc/'s .ch-btn.ch-btn-ghost
+   (font size + weight from .ch-btn, fill + border from .ch-btn-ghost),
+   WITHOUT its hard white offset shadow. Defined once here so any button
+   on this page can reuse them: var(--ghost-bg) etc. If coc-home's
+   ghost button changes, update these four (and the 10.5px phone size). */
+:root {
+  --ghost-font-size: 11.5px; /* 10.5px on phones, like coc-home */
+  --ghost-font-weight: 800;
+  --ghost-bg: #15161a;
+  --ghost-border: #3a3d44;
+  --ghost-border-hover: #5a5e66; /* coc-home's ghost hover border */
+  /* KEYCAP (button lab #6): a raised key -- a top-lit gradient face, a
+     hairline of light on its top edge, and a hard 3px dark edge under it.
+     Used for the ACTIVE tab / Town Hall chip and for every Copy Layout
+     and clan button. Inactive tabs/chips stay flat near-black. Each
+     hover is simply one step lighter than the state it's on -- never
+     white:  flat #0b0b0c -> flat hover #1e1f23 -> key -> key hover.  */
+  --key-face: linear-gradient(180deg, #26282e, #1b1c21);
+  --key-face-hover: linear-gradient(180deg, #31343b, #24262b);
+  --key-edge: 0 3px 0 #08090a, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --key-pressed: 0 0 0 #08090a, inset 0 2px 5px rgba(0, 0, 0, 0.6);
+  --flat-hover: #1e1f23;
+  /* The card buttons (heart, Copy Layout, share) use the key face with a
+     SOFT shadow instead of the hard 3px edge: light top edge, 1px contact
+     shadow, faint blur. Pressed = sunk 1px. */
+  --key-soft: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 10px -4px rgba(0, 0, 0, 0.45);
+  --key-soft-pressed: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+@media (max-width: 970px) {
+  :root {
+    --ghost-font-size: 10.5px;
+  }
+}
+
+/* Moved to coc-clan-clock.css (shared with /coc/), Sep 2026: the clan card's .download-btn pills (.clan-action-row, icon-copy, icon-globe). */
+
+@media (max-width: 970px) {
+  /* More air on phones: cards 32px apart (was 20), same inner padding
+     as desktop (was 10/10/12), 12px from screenshot to buttons. */
+  .grid-container {
+    gap: 32px;
+  }
+  .discord-card {
+    padding: 12px 12px 14px;
+    background: #121316;
+  }
+  .image-logo {
+    height: 28px;
+    top: 8px;
+  }
+  .image-logo {
+    width: 28px;
+    left: 8px;
+  }
+  .image-logo img {
+    width: 19px;
+    height: 19px;
+  }
+  .cc-popup {
+    top: 40px;
+    left: 8px;
+  }
+  .th-cc {
+    width: 26px;
+    height: 26px;
+  }
+  .action-row {
+    margin-top: 10px;
+  }
+  /* Phones: a smaller cluster so all three fit comfortably on narrow
+     screens (a 360px phone has ~316px inside the card; this row is ~264px). */
+  .action-row.card-bar {
+    --bar-h: 34px;
+    grid-template-columns: 54px auto 54px;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .corner-like,
+  .card-share {
+    padding: 0 6px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .like-heart,
+  .bar-ico {
+    width: 16px;
+    height: 16px;
+  }
+  .layout-link {
+    min-width: 140px;
+    padding: 0 16px;
+    font-size: 11.5px;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* Secondary top bar: 1coclayouts.css loads after 11layout.css, so its
+   unconditional .secondary-top-bar rule (right:0, width:calc(...),
+   plus its own >=971px background) beats both fixes 11layout.css
+   already has for this bar. Two separate problems, both re-declared
+   here since this page's own <style> loads after both files:
+
+   1) Colour -- 1coclayouts.css's >=971px media query sets the old
+      olive gradient (#1b1c18 -> #252621), overriding 11layout.css's
+      flat rgba(22,22,26,0.88) + blur that coc-home actually shows.
+      coc-home never hits this because it doesn't load 1coclayouts.css
+      at all. Re-assert 11layout.css's colour so this page matches. */
+
+/* 2) Scrollbar overlap -- 11layout.css insets the bar by --scrollbar-w
+   so it stops at .coc-main's content edge instead of running under the
+   scrollbar, but only at >=971px: real phones use overlay scrollbars
+   that reserve no width, so insetting there would leave a bare 10px
+   gap. A desktop browser window resized down to phone width still has
+   a classic, space-reserving scrollbar though (that's how this was
+   caught). No width or pointer gate any more: --scrollbar-w is MEASURED
+   by the script at the end of <head> (0 where scrollbars float over the
+   page, as on real phones), so the inset is always exactly right. The
+   old pointer:fine gate skipped Chrome's DevTools phone mode, which
+   reports a touch screen but still draws a 10px scrollbar. */
+.top-bar,
+.secondary-top-bar {
+  right: var(--scrollbar-w, 0px);
+  width: auto;
+}
+@media (min-width: 971px) {
+  .coc-main {
+    scrollbar-gutter: stable;
+  }
+} /* phones: .coc-main doesn't scroll, so no gutter */
+
+/* EXPERIMENT (th18 only): the inset above is exactly as wide as
+   --scrollbar-w (10px, matched to 11layout.css's ::-webkit-scrollbar
+   width further down that file) -- that's what makes the corner notch
+   read as "too big". Narrowing the actual scrollbar shrinks the gap
+   with it, instead of leaving the bars inset by more than the
+   scrollbar actually needs. Page-scoped since ::-webkit-scrollbar
+   isn't a class selector -- can't limit it to one element, only to
+   this page's stylesheet. */
+/* --scrollbar-w is no longer guessed here: every element also gets
+   `scrollbar-width: thin` (11layout.css), and current Chrome then IGNORES
+   ::-webkit-scrollbar, so the real bar was ~10px while this said 6px --
+   the bars covered the other 4px. The script at the end of <head>
+   measures .coc-main's actual scrollbar and sets the variable itself. */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  border-width: 1px;
+}
+
+/* ---- .whats-up spacing ----
+   Measured: on desktop the box sat 82px under the secondary bar but
+   only 44px above the tabs (24px margin + .first-layer's 20px), so it
+   floated away from the nav. .coc-main's padding-top is
+   calc(100px + topbar) in 1coclayouts.css = 140px against 88px of
+   bars; 90px here + .coc-content's 30px puts the box 32px under the
+   bar, and margin-bottom 12px + 20px makes it 32px above the tabs.
+   Inside: the 60px icon top-aligned against an 82px text block left
+   a gap beneath it -- centred now. Body text is capped so a line
+   stays around 100 characters instead of running the full 1150px. */
+@media (min-width: 971px) {
+  .coc-main {
+    padding-top: calc(var(--topbar-height, 40px) + 48px + 2px);
+  }
+  /* Desktop side insets = /coc/'s page column (--coc-side, set in
+     coc-hub-menus.css; 12% if it's missing). Phones keep 1coclayouts.css's
+     10px sides on purpose -- coc-home's 5% made the base cards too small. */
+  .coc-content {
+    padding-left: var(--coc-side, 12%);
+    padding-right: var(--coc-side, 12%);
+  }
+}
+
+/* .second-layer is the TH8-TH18 switcher strip (or the tools strip on a
+   Tools page) -- thz-script.js fills it. It used to be hidden past 970px
+   because the secondary top bar has its own copy of the TH row; since
+   Oct 2026 desktop shows both on purpose (his pick), the same as phones. */
+
+/* Town Hall strip scroll line (mobile). The native scrollbar is hidden
+   -- phones ignore scrollbar styling anyway -- and this line takes its
+   place: a hairline across the full width (the divider) plus a lighter
+   2px segment sized and placed like a scrollbar thumb. */
+.second-layer-container {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+/* A swipe that starts on the Town Hall strip only scrolls the strip
+   sideways: touch-action:pan-x hands vertical drags to nothing, so the
+   page can't move and a downward drag can't trigger pull-to-refresh;
+   overscroll-behavior stops hitting the strip's end from chaining into
+   the page or the browser's back-swipe. Same for the desktop top-bar
+   chip strips. */
+.second-layer-container,
+.dsn-categories-scroll {
+  touch-action: pan-x;
+  overscroll-behavior: contain;
+}
+.second-layer-container::-webkit-scrollbar {
+  display: none;
+}
+.th-rail {
+  position: relative;
+  height: 2px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.th-rail::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.04);
+}
+.th-rail span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 0;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.11); /* fainter than before (.18) */
+  will-change: transform;
+  transition: opacity 0.6s ease;
+}
+.th-rail.is-static span {
+  display: none;
+}
+/* Once the visitor has scrolled the strip they know it scrolls: the thumb
+   fades out and stays gone (remembered in localStorage, so it doesn't come
+   back on the next visit). The hairline stays -- it's also the divider. */
+.th-rail.is-done span {
+  opacity: 0;
+}
+
+/* Moved to coc-clan-clock.css (shared with /coc/), Sep 2026: the Live events section (.cc-section, the tags) and the official
+   clan card (.clan-card), including their phone rules. Page spacing for both is
+   in PAGE SPACING below. */
+
+/* ---- FAQ (under the clan card) ----------------------------------------
+   Look: coc-clan-clock.css (shared with /coc/). Its spacing is in
+   PAGE SPACING below, with the other sections. */
+
+/* ---- PAGE SPACING ------------------------------------------------------
+   One vertical rhythm for the whole page, three steps:
+     inside a group ........ 12 desktop / 10 mobile
+     parts of a section .... 16-32      / 12-24
+     between sections ...... 64         / 48
+   Everything that sets a vertical gap between blocks is overridden here
+   (1coclayouts.css and the older rules above had grown to 20/36/46/44/
+   16/75 with no pattern), so change spacing in this block only.
+     intro (Revenge Tower) -> tabs ........ 16 / 12
+     tabs -> TH strip (mobile) ............ 10
+     TH strip -> scroll line (mobile) ..... 12
+     nav -> first row of bases ............ 32 / 24
+     between rows of bases ................ 30 / 32 (unchanged)
+     last row -> page numbers ............. 28 / 24  (they belong to the grid)
+     page numbers -> Live events .......... 96 / 72  (section break)
+     Live events -> clan card -> FAQ ...... 96 / 72  (section breaks)
+     last section -> footer ............... 64 / 48
+   Sep 2026: the three bottom sections were 64 / 48 (phones: only 20
+   between Live events and the clan card) and read as one block, so the
+   breaks grew. No divider lines -- the space and each section's small
+   caps label do the separating. The rules don't depend on the order, so
+   the sections can be rearranged without touching this block.                          */
+.first-layer {
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+.coc-content > .grid-container {
+  margin-top: 32px;
+}
+/* Layout grids (TH layouts pages, [data-layouts]; the army grids keep
+   their own columns): two cards per row whenever both get at least
+   340px -- the room the screenshot and the heart / Copy Layout / share
+   row need -- else one. So tablets and wide windows get 2, phones and
+   narrow windows 1, decided by the grid's width, not a device list.
+   max(340px, half minus the gap) caps it at 2 on very wide screens;
+   auto-fill (not auto-fit) keeps a lone last card at half width.
+   Outranks 1coclayouts.css's one-column rules for <=1200px / <=968px. */
+.coc-content > .grid-container[data-layouts] {
+  grid-template-columns: repeat(auto-fill, minmax(max(340px, calc((100% - 32px) / 2)), 1fr));
+}
+.pagination-wrap {
+  margin: 28px 0 0;
+}
+.cc-section,
+.t18-faq {
+  margin: 96px 0 0;
+}
+/* 96 + 46: on desktop the Wall Breaker pokes 46px out of the card's top
+   edge, so the visible gap above his head matches the other breaks. */
+/* Whichever section comes last: 34 + .coc-content's 30px bottom padding
+   = 64 to the footer. last-of-type, not last-child: the clan card's
+   <script> tag comes after it, so it's never the last child. Not the
+   hero: on th18 the lower sections sit inside .t18-lower, which left the
+   hero as the last section and pushed the tabs 48px down on phones. */
+.coc-content > section:last-of-type,
+/* Tool pages (Glossary, Equipments, Wall Calculator...) end on the FAQ
+   inside .t18-lower and have no Live band, so give the wrapper the same
+   room or the FAQ sits on the footer. Pages with the band are left alone:
+   coc-clan-clock.css pads .t18-lower for the Warden there. */
+.coc-content:not(:has(+ .t18-band)) > .t18-lower:last-child {
+  margin-bottom: 34px;
+}
+/* Desktop spacing, one scale (8 / 16 / 24 / 32 / 64). Things that belong
+   together sit closer: the tabs control the grid, so tabs -> grid (16) is
+   tighter than hero -> tabs (32); cards 24 apart both ways; grid ->
+   page numbers 48 (Oct 2026: was 24 -- the numbers read as part of the
+   last row); section breaks stay 64. */
+@media (min-width: 971px) {
+  .coc-content > .grid-container {
+    margin-top: 16px;
+    gap: 24px;
+  }
+  .pagination-wrap {
+    margin-top: 48px;
+  }
+}
+@media (max-width: 970px) {
+  .first-layer {
+    margin-top: 12px;
+    margin-bottom: 10px;
+  }
+  .coc-content > .grid-container {
+    margin-top: 24px;
+  }
+  .pagination-wrap {
+    margin: 40px 0 0;
+  }
+  /* Phones: the Wall Breaker stays inside the card, so no extra room. */
+  .cc-section,
+.t18-faq {
+    margin: 72px 0 0;
+  }
+  /* mobile .coc-content has no bottom padding */
+  .coc-content > section:last-of-type,
+  .coc-content:not(:has(+ .t18-band)) > .t18-lower:last-child {
+    margin-bottom: 48px;
+  }
+}
+
+/* Hide page until fully loaded */
+html {
+  visibility: hidden;
+}
+
+html.loaded {
+  visibility: visible;
+}
+
+/* =======================================================================
+   TH18 COC-HOME THEME -- /coc/town-hall-18/layouts restyled to match
+   /coc/: its kicker (mono caps + pulsing red dots), Orbitron
+   headline with one red word, stats row, hero card with a red badge,
+   and its button materials (dark ghost with a hard offset
+   shadow; red primary with a dark-red offset shadow). Red is the one
+   accent; the old blue card gradient is replaced by a very faint red.
+   The layout cards' and their three buttons' layouts are untouched --
+   only colours, type and icons change there.
+   Scoped to .coc-content, loaded last in <head>, so the top bar,
+   secondary top bar, sidebar and bottom nav keep their own styles.
+   ======================================================================= */
+.coc-content {
+  /* --card-well (the sunken depth of cards, tabs, chips, page numbers) is
+     in coc-hub-menus.css :root, shared with the More sheet's tiles */
+  --t18-red: #c23b3b;
+  --t18-red-2: #d04747;
+  --t18-red-deep: #5a1616;
+  --t18-surface: #121316;
+  --t18-surface-2: #15161a;
+  --t18-line: rgba(255, 255, 255, 0.08);
+  --t18-line-2: #2a2c30;
+  --t18-text: #f2f3f5;
+  --t18-muted: #9ea3ab;
+  --t18-faint: #6d7178;
+  /* a whisper of red light at the top of the page, like coc-home's hero */
+  background: radial-gradient(1100px 460px at 22% 0%, rgba(194, 59, 59, 0.07), rgba(194, 59, 59, 0) 70%);
+}
+
+/* ---- Banner (.tb) ------------------------------------------------------
+   The one page header for the layouts / army pages and the Tools section
+   (Oct 2026; replaced the starfield hero and its event clock here, and
+   moved from coc-tools.css so both page sets share it):
+     - art on the right, faded into the card on the left (.tb-art);
+     - an icon, the title (Orbitron, second word red), then one line:
+       "Did you know?" on the TH pages, a sentence (.tb-desc) on Tools;
+     - "Back to tools" in the top-right corner (tool pages only).
+   Swap a banner's picture by changing .tb-art's src; if the subject sits
+   off-centre, set --tb-pos on that <img> (e.g. style="--tb-pos: 70% 20%"). */
+.tb {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 196px;
+  margin-top: 20px;
+  padding: 28px 32px;
+  background: var(--t18-surface);
+}
+.tb {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background-color: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  overflow: hidden;
+}
+
+/* The picture fills the right two-thirds and fades out to the left, so
+   the text always sits on the plain card colour. */
+.tb-art {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: 0;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--tb-pos, 50% 28%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.3) 34%, #000 78%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.3) 34%, #000 78%);
+  /* The one moment: the art settles in once, already visible. */
+  animation: tb-settle 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes tb-settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* The series' red wash from the bottom-left, and a soft floor so the
+   chips stay readable where the art reaches them. */
+.tb::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 120% at 0% 100%, rgba(194, 59, 59, 0.16), rgba(194, 59, 59, 0) 70%),
+    linear-gradient(0deg, rgba(10, 10, 12, 0.55) 0%, rgba(10, 10, 12, 0) 45%);
+}
+
+.tb-body {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+  /* Keeps the words on the plain side of the fade. */
+  max-width: min(640px, 58%);
+}
+.tb-icon {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+}
+.tb-copy {
+  min-width: 0;
+}
+
+.tb-title {
+  margin: 0;
+  font-family: 'Orbitron Title', sans-serif;
+  font-size: var(--fs-banner-orb);
+  font-weight: 900; /* = Minecraft's tool banner (.mch-hero--tool), Nov 1 2026; was 900 */
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--t18-text);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+}
+/* Secondary palette (Dec 21 2026, Adrian): the ivory eyebrow of /coc/'s hero, over a tool banner's title.
+   Two parts, a red diamond between; digits in Oxanium (the title face's 8 reads as a B). */
+.tb-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 12px;
+  font: 900 clamp(10px, 0.9vw, 13px)/1 'Orbitron Title', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lb-ivory);
+  text-shadow: var(--lb-ivory-glow);
+}
+.tb-kicker span { display: inline-flex; align-items: center; gap: 0.3em; font-family: inherit; white-space: nowrap; }
+.tb-kicker span + span { color: var(--lb-ivory-dim); }
+.tb-kicker b { font: 800 1em/1 'Oxanium', sans-serif; letter-spacing: 0.12em; }
+.tb-kicker span + span::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.4em;
+  background: var(--lb-red);
+  transform: rotate(45deg);
+}
+/* Named in full: a broader rule elsewhere sets <em> in Oxanium. */
+.tb-title em {
+  font-family: 'Orbitron Title', sans-serif;
+  font-weight: 900;
+  color: inherit; /* white, like the rest of the title (Adrian, Oct 26 2026: no red in headers) */
+}
+
+/* TH pages: "TH18 LAYOUTS" on one line, with "Page 1 of 2" after it when
+   the TH has more than one page (#t18Page, filled by th-layouts.js).
+   Desktop only: phones show the page in the secondary top bar (#stbPage). */
+.tb-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+.tb-head .tb-title {
+  white-space: nowrap;
+}
+.tb-page {
+  flex: none;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  color: var(--t18-muted);
+}
+.tb-page[hidden] {
+  display: none;
+}
+
+.tb-desc {
+  margin: 10px 0 0;
+  max-width: 54ch;
+  font-family: 'Sora', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #b9bdc4;
+  text-wrap: pretty;
+}
+
+/* "Back to tools" (tool pages): top-right corner of the banner, over the
+   art. Desktop: the words and an exit icon. Phones: the icon alone (the
+   words stay for screen readers). A dark glass pill so it reads on any
+   picture. */
+.tb-back {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px 0 14px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+.tb-back svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tb-back:hover {
+  border-color: var(--lb-edge);
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.tb-back:hover svg {
+  transform: translateX(2px);
+}
+.tb-back:focus-visible {
+  outline: 2px solid var(--t18-red);
+  outline-offset: 3px;
+}
+
+/* Narrow desktops: the banner is ~560-860px wide here, so the words get
+   more of it and the art a narrower strip on the right. */
+@media (min-width: 971px) and (max-width: 1350px) {
+  .tb-body {
+    gap: 18px;
+    max-width: 74%;
+  }
+  .tb-icon {
+    width: 60px;
+    height: 60px;
+  }
+  .tb-art {
+    width: 50%;
+  }
+}
+
+@media (max-width: 970px) {
+  .tb {
+    min-height: 0;
+    margin-top: 20px;
+    padding: 18px 16px 16px;
+  }
+  /* The art runs the full width behind the text here, dimmed on the left
+     where the words are. The ::before overlay below darkens it further so
+     the text stays readable over busy art. */
+  .tb-art {
+    width: 100%;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.5) 50%, #000 100%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.5) 50%, #000 100%);
+  }
+  .tb::before {
+    background:
+      radial-gradient(70% 120% at 0% 100%, rgba(194, 59, 59, 0.16), rgba(194, 59, 59, 0) 70%),
+      linear-gradient(90deg, rgba(18, 19, 22, 0.9) 0%, rgba(18, 19, 22, 0.65) 70%, rgba(18, 19, 22, 0.45) 100%);
+  }
+  .tb-body {
+    align-items: flex-start;
+    gap: 12px;
+    max-width: none;
+  }
+  .tb-icon {
+    width: 46px;
+    height: 46px;
+  }
+  .tb-back {
+    top: 10px;
+    right: 10px;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+  }
+  .tb-back svg {
+    width: 15px;
+    height: 15px;
+  }
+  /* hidden but still read out */
+  .tb-back-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* keep the title clear of the corner button */
+  .tb-back ~ .tb-copy {
+    padding-right: 26px;
+  }
+  .tb-title {
+    font-size: var(--fs-banner-orb);
+    letter-spacing: -0.01em;
+  }
+  .tb-page {
+    display: none;
+  }
+  .tb-desc {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #c4c7cd;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-art {
+    animation: none;
+  }
+  .tb-back,
+  .tb-back svg {
+    transition: none;
+  }
+}
+
+/* DID YOU KNOW? -- the line under the title on the TH pages. Facts live
+   in coc-dyk.json (edit that file, not the markup). The small label is
+   grey; the fact is Sora 15px / 1.65, #c9ccd2 (13px on phones). */
+.tb .t18-dyk {
+  margin-top: 10px;
+  max-width: 52ch;
+}
+/* The banner's text column is narrower than the old hero's, so a fact
+   gets three lines here before it ends in "...". */
+.tb .t18-dyk-fact {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* DID YOU KNOW? -- replaces the old intro sentence (.t18-sub) directly
+   under the title, and the fact text takes that sentence's colour and
+   type (Sora 15px / 1.65, #c9ccd2; 13.5px on phones). The small label
+   stays red (#e06363 -- the accent #c23b3b is only ~3.9:1 on this
+   background, too faint at 10px; this is ~5.4:1). No top margin: the
+   title's own bottom margin is the gap. */
+.t18-dyk {
+  margin-top: 0;
+  max-width: 52ch;
+}
+.t18-dyk[hidden] {
+  display: none;
+}
+.t18-dyk-label {
+  display: block;
+  margin-bottom: 6px;
+  /* Secondary palette (Dec 21 2026, Adrian): the ivory eyebrow, where Genshin's hero has "Klee's guide to". */
+  font: 900 10px/1 'Orbitron Title', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lb-ivory);
+  text-shadow: var(--lb-ivory-glow);
+}
+.t18-dyk-stage {
+  display: grid;
+}
+/* The fact box is a button: click / tap / Enter for another fact. */
+.t18-dyk {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 0;
+}
+.t18-dyk:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 6px;
+}
+/* Two lines at most. The facts in coc-dyk.json are written to fit in
+   two; the clamp is the safety net -- a longer one ends in "..." instead
+   of growing the card. */
+.t18-dyk-fact {
+  grid-area: 1 / 1; /* all facts stacked in one cell */
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-family: 'Sora', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #c9ccd2;
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease; /* leaving: quick */
+}
+/* Arriving: waits for the old fact to finish fading, then rises in -- the
+   two never overlap (they share one grid cell). */
+.t18-dyk-fact.is-on {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.35s ease 0.22s,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.22s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .t18-dyk-fact,
+  .t18-dyk-fact.is-on {
+    transition: none;
+    transform: none;
+  }
+}
+@media (max-width: 970px) {
+  .t18-dyk-fact {
+    font-size: 12px; /* was 13px (Nov 1 2026, Adrian: a little smaller) */
+    line-height: 1.55;
+  }
+}
+/* Narrow phones: the box is too narrow for a two-full-line fact, so allow
+   three instead of cutting it off with "...". */
+@media (max-width: 499px) {
+  .t18-dyk-fact {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+}
+
+/* Moved to coc-clan-clock.css (shared with /coc/), Sep 2026: .t18-tag, .t18-tag-time and .t18-vh. */
+
+/* Tabs, Town Hall chips, page numbers and all buttons keep the site's
+   grey materials (1coclayouts.css / the rules above) -- no red states. */
+
+/* ---- Layout cards: colours only -------------------------------------- */
+/* Card background: the hero's dark grey surface (#121316) with the same
+   8%-white hairline, so hero, cards and clan card read as one family and
+   the base screenshots are the only colour. (History: blue-grey
+   #282c53 -> #151617 until Sep 2026; a dark red #3a1d21 was tried before
+   that.) The hairline is an inset shadow, not a border, so it adds no
+   size. Set here and in the base .discord-card rule + its phone override.
+   Sep 2026: hairline halved (8% -> 4% white, hover 14% -> 8%) so the
+   card edge is quieter than the hero's and the screenshot leads. */
+.coc-content .discord-card {
+  background: #121316;
+}
+
+/* CC popover (redesigned Oct 2026): a small panel in the card material,
+   no red top stripe, no bulleted list. A header ("Clan Castle" /
+   "Recommended"), then one row per troop split by hairlines -- the same
+   divided-list pattern as the FAQ and the event board: the troop's
+   picture in a small tile, its name, and the count ("x3") in tabular
+   numbers on the right. Rows come from ccRows() in th-layouts.js. */
+.coc-content .cc-popup {
+  width: 228px;
+  padding: 0;
+  overflow: hidden;
+  background: #15161a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+  color: #dcddde;
+}
+.coc-content .ccp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.coc-content .ccp-title {
+  font-family: 'Sora', sans-serif;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #f1f2f4;
+}
+.coc-content .ccp-note {
+  font-family: 'Sora', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: #6d7178;
+}
+.coc-content .cc-popup .ccp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.coc-content .cc-popup .ccp-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 14px;
+  color: #e6e7ea;
+}
+.coc-content .cc-popup .ccp-list li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.coc-content .ccp-ico {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.coc-content .ccp-ico img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+}
+.coc-content .ccp-name {
+  flex: 1;
+  min-width: 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.coc-content .ccp-qty {
+  flex-shrink: 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #f1f2f4;
+}
+.coc-content .ccp-qty span {
+  margin-right: 1px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6d7178;
+}
+.coc-content .cc-popup .ccp-empty {
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  color: #8b9099;
+}
+
+/* Share menu in the same material */
+.coc-content .share-panel {
+  background: #15161a;
+  border: 1px solid #3a3d44;
+  border-radius: 0;
+}
+
+/* Moved to coc-clan-clock.css (shared with /coc/), Sep 2026: the Live events label and the clan card's red glow + title. */
+/* ---- Spacing for the head --------------------------------------------
+   Card -> tabs 20px (14 on phones). */
+.coc-content .first-layer {
+  margin-top: 20px;
+}
+@media (min-width: 971px) {
+  .coc-content .first-layer {
+    margin-top: 32px;
+  }
+} /* desktop: hero -> tabs on the spacing scale (see ".clan-card" block) */
+
+/* ---- Page numbers --------------------------------------------------------
+   Simplified from 1coclayouts.css's boxed pill (shared with the other TH
+   pages, so overridden here): no container, just the buttons, in the same
+   states as the tabs -- flat near-black numbers, a step lighter on hover,
+   the current page is the raised key. "Next" is plain caps text. */
+.coc-content .pagination {
+  gap: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.coc-content .pagination a {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 0;
+  background: rgba(11, 11, 12, 0.8);
+  color: var(--text-muted);
+  font-family: 'Sora', sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.coc-content .pagination a:hover {
+  background: var(--flat-hover);
+  color: var(--text-secondary);
+  transform: none;
+}
+.coc-content .pagination a.active {
+  background: var(--key-face);
+  color: var(--text-main);
+  box-shadow: var(--key-edge);
+}
+.coc-content .pagination a.active:hover {
+  background: var(--key-face-hover);
+}
+.coc-content .pagination a.next {
+  margin-left: 2px;
+  padding: 0 8px;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+/* ---- Layouts / Army / Guides tabs + Town Hall chips --------------------
+   One set of states for both rows: flat near-black at rest (1coclayouts.css's
+   own fill), a step lighter on hover, and the ACTIVE one is a raised keycap
+   (--key-* tokens) that gets a step lighter again on hover. Oxanium caps,
+   with the secondary top bar's own icons in front of each tab label --
+   outline normally, filled on the active tab, like the top bar. The icons
+   are added by the nav script at the bottom of the page (HUB_ICONS). */
+.coc-content .first-layer button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 0;
+  background: rgba(11, 11, 12, 0.8);
+  border: 0;
+  box-shadow: none;
+  font-family: 'Sora', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.coc-content .first-layer button:hover,
+.coc-content .second-layer button:hover {
+  background: var(--flat-hover);
+  color: var(--text-secondary);
+}
+.coc-content .first-layer button.active,
+.coc-content .second-layer button.active {
+  background: var(--key-face);
+  color: var(--text-main);
+  box-shadow: var(--key-edge);
+}
+.coc-content .first-layer button.active {
+  font-weight: 800;
+}
+.coc-content .first-layer button.active:hover,
+.coc-content .second-layer button.active:hover {
+  background: var(--key-face-hover);
+}
+/* Room for the active chip's 3px key edge inside the strip's scroll box
+   (overflow-x:auto clips anything that hangs below it). */
+.coc-content .second-layer {
+  padding-bottom: 4px;
+}
+.coc-content .first-layer button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.35);
+  outline-offset: 2px;
+}
+/* Moved to coc-clan-clock.css (shared with /coc/), Sep 2026: the Clash Clock tags (.t18-clock). */
+
+/* Phones: the Layouts / Army / Tools tabs, a little tighter. */
+@media (max-width: 970px) {
+  .coc-content .first-layer {
+    margin-top: 14px;
+    gap: 8px;
+  }
+  .coc-content .first-layer button {
+    min-height: 38px;
+    gap: 6px;
+    font-size: 10.5px;
+    letter-spacing: 1px;
+  }
+}
+
+/* ---- Background grain --------------------------------------------------
+   A very faint film-grain texture over the page background, so the flat
+   dark gradient doesn't read as plain digital black. The grain is a tiny
+   inline SVG (feTurbulence noise, greyscale, contrast-boosted, 220px tile)
+   laid over .coc-main's own gradient at 8% -- a background LAYER, not an
+   element, so nothing is added to the page and stacking is untouched.
+   Solid surfaces (hero, cards) cover it; it shows only around them.
+   The gradient under it was darkened (23 -> 16 top, 12 -> 4 bottom) to
+   cancel the lift the 8% grain adds, so the page is as dark as before:
+   measured 16.8 vs 16.9 near the top, 13.2 vs 13.5 lower down.
+   Strength: the rect's opacity in the SVG (0.08). */
+.coc-main {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-0.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
+    linear-gradient(rgb(16, 16, 16), rgb(4, 4, 4));
+  background-size:
+    220px 220px,
+    auto;
+  background-blend-mode: normal, normal;
+}
+
+/* ---- Space above the hero = space below it ---------------------------
+   .coc-main's top padding now equals the fixed bars exactly, .coc-content
+   adds nothing on top, and the hero's own margin is the whole gap -- the
+   same as hero -> tabs: 32px on desktop, 14px on phones. */
+@media (min-width: 971px) {
+  .coc-main {
+    padding-top: calc(var(--topbar-height, 40px) + 48px);
+  } /* top bar + secondary bar */
+  .coc-content {
+    padding-top: 0;
+  }
+}
+@media (max-width: 970px) {
+  .coc-main {
+    padding-top: var(--topbar-height, 52px);
+  }
+  .coc-content {
+    padding-top: 0;
+  }
+}
+
+/* ---- Phones scroll the whole page, like homewebresources ----------------
+   The bug: below 971px .coc-main was the scroll container (body is
+   height:100vh + overflow:hidden), and the fixed top bars sit over any
+   scrollbar INSIDE the page -- so its top was always covered. homewebres
+   lets body grow and scroll instead: then the scrollbar is the browser
+   window's own, which fixed bars can never cover (they stop at its edge on
+   their own). Same here. The scroll lock that used to rely on .coc-main
+   (sidebar / More sheet / search) is replaced by the script below, which
+   pins the page in place while one of those is open. Desktop unchanged. */
+@media (max-width: 970px) {
+  body {
+    height: auto;
+    overflow: auto;
+  }
+  /* The More sheet's lock (html.no-scroll) also sets body height:100%,
+     which shrinks the page to one screen and snaps the scroll position to
+     0 before it can be saved -- closing the sheet then jumped to the top.
+     Keep the real height; the script pins the page instead. (:root only
+     raises specificity over the older rule.) */
+  html.no-scroll:root body {
+    height: auto;
+  }
+}
+
+/* ---- Pages (one HTML file per Town Hall, Sep 2026) ---------------------
+   th-layouts.js shows 10 bases at a time and hides the rest ([hidden]);
+   the page numbers under the grid (#layout-pages) are built by it too, and
+   the whole row stays hidden when a TH has only one page. "Prev" mirrors
+   the existing "Next" styling above. */
+.discord-card[hidden],
+.pagination-wrap[hidden] {
+  display: none;
+}
+.coc-content .pagination a.prev {
+  margin-right: 2px;
+  padding: 0 8px;
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+.pagination a.prev svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  transition: transform 0.18s ease;
+}
+.pagination a.prev:hover svg {
+  transform: translateX(-2px);
+}
+.pagination .page.active {
+  border-color: var(--lb-pick-edge);
+  background: var(--lb-pick);
+  box-shadow: var(--lb-pick-shadow);
+  color: var(--lb-pick-ink);
+}
+.pagination .page:hover {
+  border-color: var(--lb-edge);
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.pagination .page {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+.pagination .prev:hover {
+  border-color: var(--lb-edge);
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.pagination .prev {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+/* Phone breadcrumb: "Townhall 18 Layouts / Page 1/2" in the secondary top
+   bar -- the same treatment as the HWR pages' #scMobileGroup (hwr-css.css):
+   0.9em, regular weight after the title's 500, and a grey "/" drawn by
+   ::before so the script only sets the text. Empty (one-page TH) = hidden.
+   Desktop: not shown. */
+.stb-page {
+  display: none;
+}
+@media (max-width: 970px) {
+  .stb-page {
+    display: inline;
+    font-size: 0.9em;
+    font-weight: 400;
+  }
+  .stb-page:empty {
+    display: none;
+  }
+  .stb-page::before {
+    content: '/';
+    margin: 0 6px;
+    color: #6f6f6f;
+    font-weight: 400;
+  }
+}
+
+/* BREADCRUMB (.stb-crumbs): moved to 11layout.css in Oct 2026 so Web
+   Resources shares it. thz-script.js buildCrumbs still builds the CoC trail. */
+
+/* ---- Coming soon (a Town Hall with no bases yet, e.g. TH8) ----------------
+   Takes the place of the bases grid and page numbers. Clan-card material
+   (#121316, faint red glow, hairline border); construction icon in the
+   event-icon tile; Orbitron title with one red phrase; two buttons -- the
+   keycap for the main way on (the next Town Hall's layouts) and the ghost
+   style for the army page. */
+.th-soon {
+  margin-top: 16px;
+  padding: 48px 32px;
+  background: radial-gradient(60% 90% at 50% 0%, rgba(194, 59, 59, 0.12), rgba(194, 59, 59, 0) 70%), #121316;
+  text-align: center;
+}
+.th-soon {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background-color: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+.th-soon-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border-radius: 0;
+  background: #1a1b1f;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e06363;
+}
+.th-soon-icon svg {
+  width: 28px;
+  height: 28px;
+}
+.th-soon-title {
+  margin: 0 0 12px;
+  font-family: 'Orbitron Title', sans-serif;
+  font-size: calc(22px + 2px);
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  text-transform: uppercase;
+  color: #f1f2f4;
+}
+.th-soon-title em {
+  font-family: 'Orbitron Title', sans-serif; font-weight: 900;
+  color: #c23b3b;
+  text-shadow: 0 0 18px rgba(194, 59, 59, 0.4);
+}
+.th-soon-text {
+  max-width: 52ch;
+  margin: 0 auto;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #a9aeb6;
+}
+.th-soon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.th-soon-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 18px;
+  font-family: 'Sora', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+.th-soon-btn:hover {
+  border-color: var(--lb-edge);
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.th-soon-btn--primary {
+  border: 2px solid var(--lb-red-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-red);
+  box-shadow: var(--lb-btn-red);
+  color: #fff;
+}
+.th-soon-btn--primary:hover {
+  border-color: var(--lb-red-edge);
+  background: var(--lb-red-hover);
+}
+.th-soon-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.35);
+  outline-offset: 2px;
+}
+@media (max-width: 970px) {
+  .th-soon {
+    margin-top: 24px;
+    padding: 32px 20px;
+  }
+  .th-soon-title {
+    font-size: calc(18px + 2px);
+  }
+  .th-soon-text {
+    font-size: 13px;
+  }
+}
+
+/* BASE TAGS (Oct 25 2026): top-right of a base image, set per base in
+   thNN-layouts.json. "hot": true = HOT, /coc/'s .ch-card-hot recipe (a small
+   red key, a white flame that flickers); it wins over "new". "new": true =
+   NEW, deliberately quieter (Adrian: HOT must stand out more): a pale steel
+   key, dark ink, a sparkle on the left, no motion. */
+.base-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px 5px 7px;
+  border-radius: 4px;
+  font: 800 10.5px/1 'Sora', sans-serif;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.base-tag::before {
+  content: '';
+  flex: none;
+}
+.base-tag--hot {
+  border: 2px solid var(--lb-red-edge);
+  background: var(--lb-red);
+  box-shadow: var(--lb-btn-red), 0 4px 12px -2px rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+.base-tag--hot::before {
+  width: 9px;
+  height: 11px;
+  background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 0c1 3.5 6 6 6 11.5A6 6 0 0 1 2 11.5c0-2.6 1.3-4.3 2.6-5.6.2 1.9 1 3 2.2 3.6C6.4 6.2 6.9 3 8 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 0c1 3.5 6 6 6 11.5A6 6 0 0 1 2 11.5c0-2.6 1.3-4.3 2.6-5.6.2 1.9 1 3 2.2 3.6C6.4 6.2 6.9 3 8 0z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform-origin: 50% 100%;
+  animation: base-hot-flicker 1.8s ease-in-out infinite alternate;
+}
+@keyframes base-hot-flicker {
+  0%   { transform: scale(1, 1); }
+  40%  { transform: scale(0.92, 1.08); }
+  70%  { transform: scale(1.06, 0.94); }
+  100% { transform: scale(0.96, 1.05); }
+}
+/* NEW: a four-point sparkle in the tag's ink */
+.base-tag--new {
+  border: 2px solid var(--lb-edge);
+  background: #c4c8cf;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 4px 12px -2px rgba(0, 0, 0, 0.55);
+  color: #2a2c33;
+}
+.base-tag--new::before {
+  width: 12px;
+  height: 12px;
+  background: #2a2c33;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 18'%3E%3Cpath d='M10 0c.9 5.6 3.4 8.1 9 9-5.6.9-8.1 3.4-9 9-.9-5.6-3.4-8.1-9-9 5.6-.9 8.1-3.4 9-9z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 18'%3E%3Cpath d='M10 0c.9 5.6 3.4 8.1 9 9-5.6.9-8.1 3.4-9 9-.9-5.6-3.4-8.1-9-9 5.6-.9 8.1-3.4 9-9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+@media (prefers-reduced-motion: reduce) {
+  .base-tag--hot::before {
+    animation: none;
+  }
+}
+
+/* ---- Lower sections (TH layouts / army / tools pages) ---------------------------------
+   The clan card and FAQ, in a plain wrapper on the page's own background.
+   It used to be a full-width stone panel with a hairline top edge and the
+   live events at its top; flattened Oct 2026 when the events moved to the
+   red band. Its bottom padding (room for the Warden's head) is set in the
+   Live band block below. */
+.t18-lower {
+  position: relative;
+}
+
+/* The Live band (.t18-band, the red events band above the footer) moved to
+   coc-clan-clock.css, Oct 2026, so /coc/ (which does not load this
+   file) can use it too. */
+
+/* =======================================================================
+   SPACING + CARD ALIGNMENT (Oct 2026) -- one rhythm for the head of every
+   Town Hall page, same on desktop and phones:
+     tabs (Layouts / Army / Tools) --10px--> Town Hall strip --12px--> rail
+     --24px--> cards
+   8px between tabs and between strip chips. Placed last so it settles the
+   older per-breakpoint rules above.
+   ======================================================================= */
+.coc-content .first-layer {
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.first-layer > button.active {
+  border-color: var(--lb-pick-edge);
+  background: var(--lb-pick);
+  box-shadow: var(--lb-pick-shadow);
+  color: var(--lb-pick-ink);
+}
+.first-layer > button:focus-visible {
+  outline: 2px solid var(--lb-red-text);
+  outline-offset: 2px;
+}
+.first-layer > button:active {
+  transform: translateY(1px);
+  box-shadow: var(--lb-btn-down);
+}
+.first-layer > button:hover {
+  border-color: var(--lb-edge);
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.first-layer > button {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+.coc-content .second-layer {
+  gap: 8px;
+}
+.th-btn.active {
+  border-color: var(--lb-pick-edge);
+  background: var(--lb-pick);
+  box-shadow: var(--lb-pick-shadow);
+  color: var(--lb-pick-ink);
+}
+.th-btn:focus-visible {
+  outline: 2px solid var(--lb-red-text);
+  outline-offset: 2px;
+}
+.th-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--lb-btn-down);
+}
+.th-btn:hover {
+  border-color: var(--lb-edge);
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.th-btn {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+.coc-content .th-rail {
+  margin-top: 12px;
+}
+.coc-content > .grid-container {
+  margin-top: 24px;
+}
+
+/* Cards in a row are the same height and line up at the top. The base
+   .discord-card rule centres a card with margin:auto -- in this grid that
+   also centred it vertically, so a shorter card floated down instead of
+   stretching to its neighbour. margin-block:0 lets the row stretch it; the
+   button bar is pushed to the bottom, so the buttons line up too. */
+.coc-content .grid-container > .discord-card {
+  margin-top: 0;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* Pagination hides the other pages' cards with [hidden]. The display:flex
+   above outranks the plain .discord-card[hidden] rule, so without this
+   every page showed all the cards at once. */
+.coc-content .grid-container > .discord-card[hidden] {
+  display: none;
+}
+.discord-card:hover {
+  border-color: var(--lb-edge);
+  background-color: var(--lb-box-hover);
+  box-shadow: var(--lb-shadow-hover);
+}
+/* Cards are wells (Oct 2026): Web Resources' submit-field recipe
+   (.stb-form-input in hwr-css.css) -- black edge, a shadow under the top
+   lip, a faint light line below the bottom edge -- so a base sits in a
+   hole cut into the page instead of on it. A hole can't lift, so hover
+   drops 1coclayouts.css's translateY and only lights the floor a touch. */
+.coc-content .grid-container > .discord-card {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+}
+.coc-content .grid-container > .discord-card:hover {
+  transform: none;
+  border-color: var(--lb-edge);
+  background: #15161b;
+  box-shadow: var(--card-well);
+}
+.coc-content .grid-container > .discord-card > .card-bar,
+.coc-content .grid-container > .discord-card > .sk-bar {
+  margin-top: auto;
+}
+.coc-content .grid-container > .discord-card > .card-media {
+  flex: none;
+}
+/* ...and the gap above the buttons, now that margin-top is "auto": the
+   12px the bar used to have, kept as padding on the picture. */
+.coc-content .grid-container > .discord-card > .card-media {
+  margin-bottom: 12px;
+}
+.discord-card .card-media > img {
+  border-radius: 4px 4px 0 0;
+}
+
+/* ---- Clash guides band (Oct 2026) ----------------------------------------
+   Above the FAQ on the TH layouts / army pages: /coc/'s articles band, its
+   styles shared from coc-hub-menus.css "CLASH GUIDES BAND". Here it sits
+   inside .coc-content, so a negative margin as wide as the column's side
+   padding (--coc-side on desktop, 10px on phones) takes it to full width;
+   its own --coc-side insets then line the title and slides back up with
+   the column. Breaks: 64px above and below on desktop, 56px on phones. */
+.coc-content .as-band {
+  margin: 64px calc(-1 * var(--coc-side, 12%)) 0;
+}
+.as-band + .t18-faq {
+  margin-top: 64px;
+}
+@media (max-width: 970px) {
+  .coc-content .as-band {
+    margin: 56px -10px 0;
+  }
+  .as-band + .t18-faq {
+    margin-top: 56px;
+  }
+}
+
+/* =======================================================================
+   TABS + CARD ACTIONS (Oct 20 2026) -- placed last on purpose: the
+   ".coc-content .first-layer button" rules further up are stronger than the
+   plain ".first-layer > button" ones, so these repeat the .coc-content
+   prefix and win by coming later.
+   Tabs, TH chips and the page numbers under the grid (Prev / 1 2 3 / Next):
+   sunk into the page at rest (the cards' well, --card-well); the picked one
+   is the only raised grey key. No red, so the hero title and NEW badges keep red to
+   themselves. Taller than before (48px tabs, 46px chips; phones 44/42).
+   Card row: the centred cluster (like, Copy, share) as three grey keys,
+   40px tall (phones 38px).
+   Every filter chip on the CoC tools wears the same two states (Oct 21
+   2026; they were grey keys at rest and a white key when picked): tier
+   list categories + heroes (.gd-chip / .tl-hero), glossary and leaderboard
+   filters (.gd-chip), damage calculator categories + sort (.am-tab,
+   .dc-sort), wall counts (.wl-chip). (A drop-down's button, like the army
+   maker's Town Hall .am-th, stays a raised key: it opens a menu.) The
+   trackers' tabs follow it in coc-tracker.css. Add a new chip here.
+   ======================================================================= */
+.coc-content .first-layer > button,
+.coc-content .second-layer button,
+.coc-content .pagination a,
+.coc-content .gd-chip,
+.coc-content .am-tab,
+.coc-content .dc-sort,
+.coc-content .wl-chip {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--card-well);
+  color: #8b9099;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+.coc-content .first-layer > button {
+  min-height: 48px;
+}
+.coc-content .second-layer button {
+  min-height: 46px;
+}
+.coc-content .first-layer > button:hover,
+.coc-content .second-layer button:hover,
+.coc-content .pagination a:hover,
+.coc-content .gd-chip:hover,
+.coc-content .am-tab:hover,
+.coc-content .dc-sort:hover:not(:disabled),
+.coc-content .wl-chip:hover {
+  border-color: var(--lb-edge);
+  background: #17181d;
+  box-shadow: var(--card-well);
+  color: #c9ccd2;
+}
+.coc-content .first-layer > button.active,
+.coc-content .second-layer button.active,
+.coc-content .pagination a.active,
+.coc-content .gd-chip[aria-pressed='true'],
+.coc-content .am-tab.active,
+.coc-content .dc-sort[aria-pressed='true'],
+.coc-content .wl-chip[aria-pressed='true'] {
+  border-color: var(--lb-edge);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #fff;
+}
+.coc-content .first-layer > button.active:hover,
+.coc-content .second-layer button.active:hover,
+.coc-content .pagination a.active:hover,
+.coc-content .gd-chip[aria-pressed='true']:hover,
+.coc-content .am-tab.active:hover,
+.coc-content .dc-sort[aria-pressed='true']:hover,
+.coc-content .wl-chip[aria-pressed='true']:hover {
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.coc-content .first-layer > button:active,
+.coc-content .second-layer button:active,
+.coc-content .pagination a:active,
+.coc-content .gd-chip:active,
+.coc-content .am-tab:active,
+.coc-content .dc-sort:active:not(:disabled),
+.coc-content .wl-chip:active {
+  transform: translateY(1px);
+}
+.coc-content .first-layer > button.active:active,
+.coc-content .second-layer button.active:active,
+.coc-content .pagination a.active:active,
+.coc-content .gd-chip[aria-pressed='true']:active,
+.coc-content .am-tab.active:active,
+.coc-content .dc-sort[aria-pressed='true']:active,
+.coc-content .wl-chip[aria-pressed='true']:active {
+  box-shadow: var(--lb-btn-down);
+}
+.coc-content .first-layer > button:focus-visible,
+.coc-content .second-layer button:focus-visible,
+.coc-content .pagination a:focus-visible,
+.coc-content .gd-chip:focus-visible,
+.coc-content .am-tab:focus-visible,
+.coc-content .dc-sort:focus-visible,
+.coc-content .wl-chip:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+}
+
+.coc-content .action-row.card-bar {
+  --bar-h: 40px;
+}
+.coc-content .card-bar .corner-like,
+.coc-content .card-bar .card-share,
+.coc-content .card-bar .layout-link {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+.coc-content .card-bar .corner-like:hover,
+.coc-content .card-bar .card-share:hover,
+.coc-content .card-bar .card-share[aria-expanded='true'],
+.coc-content .card-bar .layout-link:hover {
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.coc-content .card-bar .corner-like:active,
+.coc-content .card-bar .card-share:active,
+.coc-content .card-bar .layout-link:active {
+  transform: translateY(1px);
+  box-shadow: var(--lb-btn-down);
+}
+.coc-content .card-bar .corner-like:focus-visible,
+.coc-content .card-bar .card-share:focus-visible,
+.coc-content .card-bar .layout-link:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+}
+/* The share panel opens just above the row: card padding + the 40px row. */
+.coc-content .share-panel {
+  bottom: 68px;
+}
+@media (max-width: 970px) {
+  .coc-content .first-layer > button {
+    min-height: 44px;
+  }
+  .coc-content .second-layer button {
+    min-height: 42px;
+  }
+  .coc-content .action-row.card-bar {
+    --bar-h: 38px;
+  }
+}
+
+/* Bottom sheets' grab handle (phones; Oct 25 2026: the Equipment panel and the
+   Damage Calculator's attack sheet, cocSheetDrag in th-layouts.js). Same as
+   Genshin's .gi-grip and the More sheet's handle, with a wider invisible hit area. */
+.sheet-grip {
+  display: none;
+}
+@media (max-width: 970px) {
+  .sheet-grip {
+    display: block;
+    flex: none;
+    position: relative;
+    width: 36px;
+    height: 4px;
+    margin: 8px auto 0;
+    border-radius: 4px;
+    background: #3a3a3e;
+    touch-action: none;
+    cursor: grab;
+  }
+  .sheet-grip::before {
+    content: '';
+    position: absolute;
+    inset: -14px -40px;
+  }
+}
+
+/* Dec 21 2026, Adrian: desktop no longer needs the Layouts / Army / Tools tabs (the sidebar and the top bar's trail
+   cover it); phones keep them. */
+@media (min-width: 971px) {
+  /* data-role: only the section tabs; the tier list's Troops / Equipment switch is a .first-layer too. */
+  .coc-content .first-layer[data-role="first-layer"],
+  .coc-content .first-layer[data-role="first-layer"] + .tl-rule { display: none; }
+  /* Hero -> Town Hall row: the 32px the tabs used to take (the desktop spacing scale). */
+  .coc-content .first-layer[data-role="first-layer"] + .second-layer-container { margin-top: 32px; }
+}

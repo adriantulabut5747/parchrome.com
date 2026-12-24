@@ -42,7 +42,7 @@ export function TabPage({ page, Body, Extras }: { page: LegacyPage; Body: Compon
   useEffect(() => {
     const b = bag();
     (async () => {
-      const list = page.scripts.filter(s => !('src' in s && s.src.split('?')[0] === '/11layout.js'));
+      const list = page.scripts.filter(s => !('src' in s && /^\/(11layout|coc-more)\.js/.test(s.src))); // the old shared layout and More sheet
       for (const s of list) if ('src' in s && /^https?:/.test(s.src) && !s.src.includes('/firebasejs/')) loadOnce(s.src);
       const mods = await Promise.all(list.filter(s => !('src' in s && /^https?:/.test(s.src))).map(s => {
         const load = WIRES[wireId(s)];

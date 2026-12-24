@@ -307,12 +307,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -644,12 +638,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -680,12 +668,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -716,12 +698,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -752,12 +728,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -1747,12 +1717,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -1783,12 +1747,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -1819,12 +1777,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -1855,12 +1807,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -1891,12 +1837,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -1927,12 +1867,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -1963,12 +1897,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -1999,12 +1927,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -2035,12 +1957,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -2071,12 +1987,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -2107,12 +2017,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -2143,12 +2047,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -2179,12 +2077,6 @@
         "off": false,
         "label": "Mobile Legends pages"
       }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
     }
   },
   {
@@ -2270,9 +2162,6 @@
         "src": "/coc-help.js?v=20261211cl"
       },
       {
-        "src": "/coc-more.js?v=20261028my"
-      },
-      {
         "src": "/legacy-js/stb-hub-menus.js"
       },
       {
@@ -2355,9 +2244,6 @@
       },
       {
         "src": "/coc-help.js?v=20261211cl"
-      },
-      {
-        "src": "/coc-more.js?v=20261028my"
       },
       {
         "src": "/legacy-js/stb-hub-menus.js"

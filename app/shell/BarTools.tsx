@@ -20,7 +20,7 @@ import { withBase } from './paths';
 import { read, write } from './saved';
 
 interface NewItem { id: string; title: string; game: string; link: string; img?: string; icon?: string }
-const ITEMS = (whatsNew as unknown as { items: NewItem[] }).items;
+export const NEWS = (whatsNew as unknown as { items: NewItem[] }).items;
 const SEEN_KEY = 'pc-seen-new';
 
 const Ico = ({ d, size = 18 }: { d: ReactNode; size?: number }) => (
@@ -66,22 +66,28 @@ function Menu({ label, button, className, children, onOpen, dialog = false }: {
   );
 }
 
-function WhatsNew() {
+/** How many entries this browser hasn't opened yet, and how to mark them all as seen. */
+export function useUnseen() {
   const [unseen, setUnseen] = useState(0); // 0 until the browser has read what this visitor saw
   useEffect(() => {
     let seen: string[] = [];
     try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch { /* private mode */ }
-    setUnseen(ITEMS.filter(i => !seen.includes(i.id)).length);
+    setUnseen(NEWS.filter(i => !seen.includes(i.id)).length);
   }, []);
   const markSeen = () => {
-    try { localStorage.setItem(SEEN_KEY, JSON.stringify(ITEMS.map(i => i.id))); } catch { /* private mode */ }
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(NEWS.map(i => i.id))); } catch { /* private mode */ }
     setUnseen(0);
   };
+  return [unseen, markSeen] as const;
+}
+
+function WhatsNew() {
+  const [unseen, markSeen] = useUnseen();
   return (
     <Menu label="What's new" className="bt-icon bt-new" onOpen={markSeen}
       button={<><Ico d={BELL} />{unseen > 0 && <b className="bt-badge" aria-label={`${unseen} new`}>{unseen}</b>}</>}>
       <p className="bt-pop-head">New on Parchrome</p>
-      {ITEMS.map(i => (
+      {NEWS.map(i => (
         <a key={i.id} className="bt-new-row" role="menuitem" href={withBase(i.link)}>
           {i.img && <img className="bt-new-pic" src={withBase(i.img)} alt="" loading="lazy" decoding="async" />}
           <span className="bt-new-text">

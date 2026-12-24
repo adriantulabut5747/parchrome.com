@@ -1,0 +1,94 @@
+/* ============================================================
+   THE VILLAGER (Oct 27 2026, Adrian: "do Klee on the Clash of Clans pages too").
+   CoC's guide, like Klee on the Genshin pages: one line in a title block, her
+   face + a dialogue bubble. It takes the subtitle's place, so a section keeps
+   its spacing. Face = images/coc/villager/face.webp (her WWE announcer look).
+   Faces: -flat (the intimidating look) almost everywhere, Adrian's pick; -shock for a "Whoa" line.
+   Never -cheer or the plain smile (Adrian: "looks like a clown"). Text = Sora (Adrian; Orbitron and Oxanium were tried Nov 1 2026
+   and turned down: "so bad"). Sizes Nov 1 2026: desktop 14.5px (label 12), phones 11px (label 9);
+   Klee (genshin.css .gi-klee) and the Piglin (mc-nether.css .ml-guide) match: change all three together.
+   Voice: the in-game tutorial's -- calls you "Chief", polite, a little
+   dramatic. Mostly plain help; a joke only where a short one fits.
+
+   LINE RULES for every .cv-say, on every section (Oct 29 2026, Adrian). Model = Klee's lines on the Genshin
+   pages (.gi-klee), "the perfect ones": they explain it well and have some humour.
+     1. 1-2 full sentences (~80-140 characters). Too long ("3 sentences + a joke") and too short ("Red = one
+        shot kills") both failed: no shorthand, no "X = Y" notes.
+     2. Say what to DO and what you GET: "Click any gun box to open its stats...", "Tick up to three guns...".
+     3. Plain words, read in one go. No feature lists, no repeating the section title.
+     4. Then a short joke in the guide's voice at the end, where one fits.
+     5. Useful or gone: a line that says nothing new is cut. Script-written lines (a <span id>) follow the same rules.
+   Other guides wearing this bubble: Jett on Valorant (images/valorant/jett/face.webp, label "Jett").
+
+   <div class="cv-say"><img class="cv-face" src="/images/coc/villager/face.webp" alt="" width="44" height="44"
+     loading="lazy" decoding="async"><p><b>Villager</b>Her line.</p></div>
+   ============================================================ */
+
+.cv-say[hidden] { display: none; } /* Tier list hides the other list's line */
+.cv-say { display: flex; align-items: center; gap: 12px; max-width: 600px; margin-top: 16px; text-align: left; }
+.cv-face {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #3a2420, #121317 75%);
+  box-shadow: 0 0 0 2px var(--lb-edge), 0 0 0 3px rgba(255, 255, 255, 0.08), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+/* The bubble = the raised "box" recipe, with a tail pointing at her. */
+.cv-say p {
+  position: relative;
+  margin: 0;
+  padding: 9px 14px 10px;
+  border: 2px solid var(--lb-edge);
+  border-radius: 8px;
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  font-family: 'Sora', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #d4d6da;
+}
+.cv-say p::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: -7px;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border: solid var(--lb-edge);
+  border-width: 0 0 2px 2px;
+  background: var(--lb-box);
+  transform: rotate(45deg);
+  clip-path: polygon(0 0, 0 100%, 100% 100%); /* only the half outside the bubble */
+}
+/* p > b: one step past a section's own `b` colour. */
+/* script-written <span>s + links keep the line's font (pages' `* { font-family }` resets beat inheritance) */
+.cv-say p > span:not([class]), .cv-say p > a { font-family: inherit; }
+.cv-say p > b { margin-right: 8px; font: 800 12px/1 'Sora', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lb-red-text); }
+
+/* Damage Calculator's "Your attack" is a narrow box on desktop too: title + TH chip keep their row, the bubble
+   drops under them (squeezed beside the chip, it pushed the chip out of the box). */
+.dc-attack .dc-head:has(.cv-say) { flex-wrap: wrap; align-items: center; }
+.dc-attack .dc-head:has(.cv-say) > div:first-child { display: contents; }
+.dc-attack .dc-head > div > .cv-say { order: 2; flex: 1 0 100%; max-width: none; margin-top: 0; }
+.dc-attack .dc-head .cv-say p { flex: 1 1 auto; }
+
+@media (max-width: 970px) {
+  .cv-say { gap: 10px; margin-top: 12px; }
+  .cv-face { width: 38px; height: 38px; }
+  /* Full width (Adrian: the Walls bubble stopped short beside Share). The title + any side key keep their row,
+     the bubble drops under them. Army Maker's head (.am-head-tools) already stacks, so it only fills. */
+  .cv-say { max-width: none; }
+  .cv-say p { flex: 1 1 auto; }
+  :is(.am-head, .dc-head):not(:has(.am-head-tools)):has(.cv-say) { flex-wrap: wrap; align-items: center; }
+  :is(.am-head, .dc-head):not(:has(.am-head-tools)):has(.cv-say) > div:first-child { display: contents; }
+  :is(.am-head, .dc-head):not(:has(.am-head-tools)) > div > .cv-say { order: 2; flex: 1 0 100%; margin-top: 0; }
+  .cv-say p { padding: 8px 12px 9px; font-size: 11px; }
+  .cv-say p > b { font-size: 9px; }
+}
+/* Narrow box (coc-armymaker.css stacks .am-head into a column): stretch, or the
+   row's align-items: center above centers the title (Adrian: keep it left). */
+@container (max-width: 560px) {
+  :is(.am-head, .dc-head):not(:has(.am-head-tools)):has(.cv-say) { align-items: stretch; }
+}

@@ -23,9 +23,9 @@ inside a section never loads a page (loading only happens when switching games).
 Phase 1 (done):
 
 - The shared layout is React: top bar, desktop bar (breadcrumb, section
-  links, hover menus, search box), sidebar, phone bottom bar, More sheet,
-  search, footer, page loader and pull to refresh. Same markup, same rules and
-  the same stylesheet as `11layout.js` / `11layout.css` today.
+  links, hover menus, search box), sidebar, phone menus,
+  search, footer, page loader and pull to refresh. The PC side follows `11layout.js` / `11layout.css`;
+  the phone side is our own since Dec 24 2026 ("Phone menus" below).
 - One page banner: every Clash of Clans, Valorant, Minecraft and Genshin page except the lobbies (and the clan and
   player profiles) uses `app/shell/PageBanner.tsx` with `page-banner.css`. Change it there, never per game.
 - Loading (Dec 24 2026, Clash of Clans first): the cube screen (`PageLoader.tsx`) shows when a visit starts or the game
@@ -37,8 +37,7 @@ Phase 1 (done):
   layout's route in the trimming step of `after-build.mjs`.
 - Every address of today's site is built to its own HTML file (good for search engines and a fast
   first paint).
-- Back now closes the search, the phone sidebar and the More sheet (agreed
-  change), newest first.
+- Back closes the search and the phone menus (agreed change), newest first.
 
 ## Run it
 
@@ -52,10 +51,10 @@ npm run typecheck
 ```
 
 `import-old` copies today's pictures, stylesheets and data files into
-`public/` (390 MB, not committed) and each page's body into `.legacy/` (not
+`public/` (390 MB, only its stylesheets are committed) and each page's body into `.legacy/` (not
 committed). The nav data (`app/data/*.json`) and the page list
 (`app/legacy/pages.json`) are committed. The nav data is edited here now, so a
-re-import only writes the data files that are missing. Pages that are new in
+re-import only writes the data files that are missing, and never writes over a stylesheet in `public/`. Pages that are new in
 React (not on today's site) go in `app/legacy/added.json`: each borrows the
 layout settings of a page in its section and gets its own address, title and
 description. `app/legacy/allPages.ts` puts both lists together.
@@ -100,9 +99,9 @@ npm run test:parity -- all             # or look | markup | gestures, --only=val
   the page body. Pictures of any difference go to `test-results/parity/`.
 - **markup**: compares the shared parts element by element (tag, classes,
   link, text).
-- **gestures**: on the new build, checks the sidebar, More sheet (handle drag,
+- **gestures**: on the new build, checks the phone menus (menu, lists, profile: drag,
   pull to close, snap back), search, Back closing each of them, bottom bar
-  hiding, pull to refresh, the side menu and the "/" shortcut.
+  hiding, pull to refresh, the PC side menu and the "/" shortcut.
 
 `CHROMIUM_PATH` picks the browser; otherwise Playwright's own
 (`npx playwright install chromium`).
@@ -157,7 +156,7 @@ app/
   legacy/fixes/       our own fixes to an old page: <key>.css loads after its styles, and
                       <key>.patch.json swaps exact text in its inline files (the build stops if
                       the text is gone); the parity tester shows these as differences
-  styles/shell.css    the shared stylesheet (today's 11layout.css, unchanged)
+  styles/shell.css    the shared stylesheet (from 11layout.css)
 scripts/
   import-old-site.mjs reads today's site
   import-valorant.mjs turns today's Valorant data into app/data/valorant/*.json
@@ -446,6 +445,19 @@ are committed.
 - The menu icons are drawn into the uncommitted `public/icons/tekken-nav/`: after a fresh import run
   `node scripts/tekken-icons.mjs`.
 - `node --test tests/tekken.test.mjs` checks the commands, the search, the ladder and that every picture exists.
+
+## Phone menus
+
+970px and under, all in `app/shell/PhoneNav.tsx` with `phone-nav.css`. The pages come from `app/data/game-nav.json`, as in the PC sidebar.
+
+- Top bar: the menu key, the logo, the profile key. `--topbar-height` is 52px and there is no second bar under it.
+- Floating bar: a game's groups, each opening a card with its pages, and the search. It hides while you scroll down.
+  Its room is `--bn-bar-h` (86px); anything fixed to the bottom adds `env(safe-area-inset-bottom)` to that itself.
+- Menu: the games on the left, the open game's pages on the right. Profile card: news, pins, help pages. There are no accounts yet, so it says so;
+  account settings go in this card.
+- One thing is open at a time (`layer` in `ShellContext.tsx`) and Back closes it.
+- Keep it quick: a CSS rule that ends in a plain tag or `*` after `:has()` (`.box > :has(> .x)`, `.box:has(> .x) *`) makes the browser restyle the
+  whole page each time a menu opens. Name a class instead.
 
 ## PC sidebar
 

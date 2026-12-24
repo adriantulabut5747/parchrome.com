@@ -69,5 +69,5 @@ html body .mb.av .av-jump { display: none; }
   .av .mb-left { padding: 20px 16px; }
   .av-books li { min-height: 52px; }
   html body .mb .av-books button { width: 40px; height: 44px; }
-  html body .mb.av .av-jump { bottom: calc(76px + env(safe-area-inset-bottom)); /* clear of the bottom bar (60) and its round key */ height: 52px; }
+  html body .mb.av .av-jump { bottom: calc(var(--bn-bar-h) + env(safe-area-inset-bottom)); /* clear of the bottom bar */ height: 52px; }
 }

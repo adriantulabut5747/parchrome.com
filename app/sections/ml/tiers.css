@@ -26,7 +26,7 @@
 @container mb (min-width: 1040.02px) { .tt:not(.tt--small) li > [aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); } }
 @media (hover: hover) { .tt li > :not(:disabled):hover { background: rgba(255, 255, 255, 0.06); } }
 /* there the window scrolls: the whole top bar is over the letter, and the wrappers' own overflow would hold it still */
-@media (max-width: 970px) { .tt .tt-t { top: 100px; } :is(.main, .coc-main):has(.tt) { overflow: clip; } }
+@media (max-width: 970px) { .tt .tt-t { top: calc(var(--topbar-height) + 16px); } :is(.main, .coc-main):has(.tt) { overflow: clip; } }
 @container tt (max-width: 620px) {
   .tt-row { --face: 46px; grid-template-columns: 58px minmax(0, 1fr); }
   .tt--small .tt-row { --face: 40px; }

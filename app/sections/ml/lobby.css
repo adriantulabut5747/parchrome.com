@@ -157,7 +157,6 @@
 .mb-c .mb-note { margin-top: 14px; font: 400 12.500px/1.5 'Sora', sans-serif; color: #8b9099; }
 
 /* ---------- narrower page columns ---------- */
-@media (max-width: 970px) { .da { --bar: 32px; } }
 /* a short laptop keeps the cards on its first screen */
 @media (min-width: 971px) and (max-height: 800px) { .mb .da-strip { padding-bottom: 40px; } .da-strip a { min-height: 96px; } }
 @container mb (max-width: 1240px) { .da-strip dt i { display: none; } } /* "in Glory" would run over the picture */
@@ -207,3 +206,5 @@
   .mb .dm-box li { grid-template-columns: 42px minmax(0, 1fr) 22% 40px; }
 }
 @container mb (max-width: 560px) { .mb .dc { --n: 2; gap: 14px; } }
+/* only a PC has a second bar over the art */
+@media (max-width: 970px) { .da { --bar: 0px; } }

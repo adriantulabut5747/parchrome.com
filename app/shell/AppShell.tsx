@@ -1,38 +1,30 @@
-// The shared layout every page sits in: top bar, desktop bar, sidebar, page
-// area with the footer, More sheet, bottom bar, search, loader and pull to
-// refresh. Which parts a page shows comes from its entry in the page list.
+// The shared layout every page sits in: the phone menus, desktop bar, side
+// menu, page area with the footer, search, loader and pull to refresh. Which parts a page shows comes from its entry in the page list.
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { mountFeedback } from './feedback';
 import { flushSync } from 'react-dom';
 import { useLocation } from 'react-router';
 import type { LegacyPage, LegacyParts } from '~/legacy/types';
-import { BottomBar } from './BottomBar';
 import { countFiles } from './busy';
 import { DesktopBar } from './DesktopBar';
 import { Footer } from './Footer';
-import { MoreSheet } from './MoreSheet';
 import { buildSectionNav } from './nav';
 import { BrandStrip, DeskNav } from './DeskNav';
 import { buildSubNav } from './subnav';
 import { PageLoader } from './PageLoader';
 import { PageSkeleton, useOpening } from './PageSkeleton';
 import { normalizePage, underPrefix } from './paths';
+import { PhoneNav } from './PhoneNav';
 import { PullToRefresh } from './PullToRefresh';
 import { SearchPanel } from './SearchPanel';
 import { useSaved } from './saved';
 import { whenSettled } from './skeleton';
-import { DESKTOP, ShellContext, type ShellState } from './ShellContext';
-import { Sidebar, SidebarBackdrop } from './Sidebar';
-import { TopBar } from './TopBar';
+import { ShellContext, type ShellState } from './ShellContext';
+import { closeAllOverlays, overlayOpen } from './useBackClose';
 
 declare global {
   interface Window {
-    toggleMoreMenu?: () => void;
-    closeMoreMenu?: () => void;
-    toggleSidebar?: () => void;
-    toggleSearch?: () => void;
-    toggleTripleA?: () => void;
     toggleHelp?: (e?: Event) => void;
     pcJSON?: (url: string) => Promise<unknown>;
     pcView?: () => void;
@@ -54,8 +46,7 @@ function usePageHere(own: LegacyPage): LegacyPage {
 
 export function AppShell({ page: own, parts, skeleton, children }: { page: LegacyPage; parts: LegacyParts; skeleton: boolean; children: ReactNode }) {
   const page = usePageHere(own);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [moreOpen, setMoreOpenState] = useState(false);
+  const [layer, setLayer] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   // The query string only counts after the first paint, so the built HTML and the browser agree.
   // Inside a rebuilt game the address changes without a page load, so follow the router.
@@ -71,8 +62,6 @@ export function AppShell({ page: own, parts, skeleton, children }: { page: Legac
   const nav = useMemo(() => (navKey ? buildSectionNav(navKey, current, search) : null), [navKey, current, search]);
   // The PC second bar: trail and every page of the section (null on the home page).
   const sub = useMemo(() => (page.topBar ? buildSubNav(current, page.gameNav, page.title, search) : null), [page.topBar, current, page.gameNav, page.title, search]);
-  // The More sheet is a phone thing: on PCs the button isn't there.
-  const setMoreOpen = useCallback((open: boolean) => setMoreOpenState(open), []);
 
   // Hiding the panel moves the whole page: it is laid out once, and the browser slides the old picture to the new one.
   const [panelHidden, setPanelHidden] = useSaved('pc-nav-hidden', false);
@@ -86,13 +75,12 @@ export function AppShell({ page: own, parts, skeleton, children }: { page: Legac
   const shell: ShellState = {
     page, parts, current, section, nav, sub,
     panelHidden, togglePanel,
-    sidebarOpen, setSidebarOpen,
-    moreOpen, setMoreOpen,
+    layer, setLayer,
     searchOpen, setSearchOpen,
   };
 
-  useLegacyHooks(shell);
-  useViewLinks(setSearch, setMoreOpen);
+  useHelpPopup();
+  useViewLinks(setSearch);
   const open = useOpen();
   useDesktopScrollRestore(page.path);
   useEffect(() => mountFeedback(), [page.path]);
@@ -102,13 +90,12 @@ export function AppShell({ page: own, parts, skeleton, children }: { page: Legac
     <ShellContext.Provider value={shell}>
       {page.loader && <PageLoader path={page.path} open={open} />}
       {hasShell && <SkipLink />}
-      {hasShell && <TopBar />}
+      {hasShell && <PhoneNav />}
       {hasShell && <DesktopBar onSearch={() => setSearchOpen(!searchOpen)} />}
       {hasShell && <BrandStrip />}
       {page.sidebar || page.mainClass ? (
         <div className="main">
           {page.sidebar && <DeskNav />}
-          {page.sidebar && <Sidebar />}
           <div className={page.mainClass || 'coc-main'}>
             {children}
             {page.footer && <Footer path={page.path} />}
@@ -121,10 +108,7 @@ export function AppShell({ page: own, parts, skeleton, children }: { page: Legac
           {page.footer && <Footer path={page.path} />}
         </>
       )}
-      <MoreSheet />
-      <BottomBar />
       {hasShell && <SearchPanel />}
-      {page.sidebar && <SidebarBackdrop />}
       {hasShell && <PullToRefresh />}
     </ShellContext.Provider>
   );
@@ -140,33 +124,8 @@ function SkipLink() {
   );
 }
 
-/** Today's page markup calls a few global functions from onclick; point them at the shell. */
-function useLegacyHooks(s: ShellState) {
-  const { setMoreOpen, moreOpen, setSidebarOpen, sidebarOpen, setSearchOpen, searchOpen } = s;
-  useEffect(() => {
-    window.toggleMoreMenu = () => setMoreOpen(!moreOpen);
-    window.closeMoreMenu = () => setMoreOpen(false);
-    window.toggleSidebar = () => setSidebarOpen(!sidebarOpen);
-    window.toggleSearch = () => setSearchOpen(!searchOpen);
-  }, [setMoreOpen, moreOpen, setSidebarOpen, sidebarOpen, setSearchOpen, searchOpen]);
-
-  // A link to a More-sheet section ("#gn-sec-1", a group with no page yet)
-  // opens the sheet there on phones and never changes the address.
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element).closest?.('a[href^="#gn-sec-"]');
-      if (!a) return;
-      e.preventDefault();
-      if (window.matchMedia(DESKTOP).matches || !document.getElementById('moreOverlay')) return;
-      setMoreOpen(true);
-      const id = a.getAttribute('href')!.slice(1);
-      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }));
-    };
-    document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
-  }, [setMoreOpen]);
-
-  // The help popup (CoC pages): its button toggles it, any other click closes it.
+/** The help popup (CoC pages): its button toggles it, any other click closes it. */
+function useHelpPopup() {
   useEffect(() => {
     window.toggleHelp = (e?: Event) => {
       e?.stopPropagation();
@@ -191,16 +150,16 @@ if (typeof window !== 'undefined') {
 
 /**
  * Views of one page (CODM loadouts "?type=smg"): a page that defines
- * window.pcView switches in place when a view link in the hub menus or the
- * More sheet points at itself, instead of reloading (11layout.js "VIEW
+ * window.pcView switches in place when a view link in the PC or phone menus
+ * points at itself, instead of reloading (11layout.js "VIEW
  * LINKS"). The nav lights the view that matches the address.
  */
-function useViewLinks(setSearch: (s: string) => void, setMoreOpen: (o: boolean) => void) {
+function useViewLinks(setSearch: (s: string) => void) {
   useEffect(() => {
     window.pcMarkViews = () => setSearch(location.search);
     const onClick = (e: MouseEvent) => {
       if (typeof window.pcView !== 'function' || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as Element).closest?.('.stb-dd a[href*="?"], .sp-nav a[href*="?"], #moreOverlay a[href*="?"]');
+      const a = (e.target as Element).closest?.('.stb-dd a[href*="?"], .sp-nav a[href*="?"], .pn a[href*="?"]');
       if (!a) return;
       const u = new URL(a.getAttribute('href')!, location.href);
       if (u.origin !== location.origin || normalizePage(u.pathname) !== normalizePage(location.pathname)) return;
@@ -213,27 +172,22 @@ function useViewLinks(setSearch: (s: string) => void, setMoreOpen: (o: boolean) 
         window.pcView?.();
         setSearch(location.search);
       };
-      // Closing the More sheet takes its own Back step first; switch after it.
-      if (document.getElementById('moreOverlay')?.classList.contains('open')) {
-        setMoreOpen(false);
-        let done = false;
-        const once = () => { if (done) return; done = true; window.removeEventListener('popstate', once); go(); };
-        window.addEventListener('popstate', once);
-        setTimeout(once, 400);
-      } else go();
+      // Closing a phone menu takes its own Back step first; switch after it.
+      if (overlayOpen()) closeAllOverlays().then(go);
+      else go();
     };
     const onPop = () => {
       if (typeof window.pcView !== 'function') return;
       window.pcView();
       setSearch(location.search);
     };
-    document.addEventListener('click', onClick, true); // capture: the More sheet stops clicks bubbling
+    document.addEventListener('click', onClick, true); // before the menus' own handler for the page you are on
     window.addEventListener('popstate', onPop);
     return () => {
       document.removeEventListener('click', onClick, true);
       window.removeEventListener('popstate', onPop);
     };
-  }, [setSearch, setMoreOpen]);
+  }, [setSearch]);
 }
 
 /**

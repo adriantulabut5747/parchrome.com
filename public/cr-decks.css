@@ -1,0 +1,1110 @@
+/* ============================================================
+   /clash-royale/decks (Oct 30 2026; v2 Oct 31 2026, Adrian: "it should look like a real deck").
+   On top of codm-banner.css + codm-tools.css (banner, tray, .ct-sec rhythm, --codm-side inset)
+   and cr.css (titles, the Golden Knight, keys).
+   A deck = one raised box: rank + name (CR.name) + the evo/hero line + the edit pen; the 8 cards
+   4 x 2 in a sunken well (the game's own art, cost on an elixir drop), tower + avg + cycle under them;
+   win rate (its 95% range on hover), games / wins / usage; then the CoC card bar (flame like, grey Copy deck, share).
+   2 decks a row on desktop, 1 on phones; each deck lays itself out by its own width (container query),
+   so the stats sit beside the cards only when there's room.
+   Oct 31 2026 cleanup (Adrian: "doing too much"): the surest winner, the meta map, the elixir curve and the Speed
+   filter are gone; sort moved into the finder. The rest of the deck card is his v3 card, kept on purpose.
+   ============================================================ */
+
+/* ---- the finder console's foot: the picked cards as chips + the count (console: "v3" at the end) ---- */
+.crd-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: #8d8f95;
+  font-variant-numeric: tabular-nums;
+}
+#crdPickN:not(:empty) {
+  min-width: 20px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--lb-red);
+  color: #fff;
+  font-size: 10px;
+}
+.crd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px 0 5px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  font: 600 12px/1 'Oxanium', sans-serif;
+  cursor: pointer;
+}
+.crd-chip img {
+  width: 20px;
+  height: auto;
+}
+.crd-chip span {
+  margin-left: 2px;
+  color: #8d8f95;
+  font-size: 15px;
+}
+.crd-chip--without {
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+  color: #a3a5ab;
+}
+.crd-chip--without img {
+  filter: grayscale(1) brightness(0.6);
+}
+
+/* ---- playstyle chips: the CoC recipe (a well at rest, the grey raised key when picked) ---- */
+.crd-styles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px var(--codm-side) 0;
+}
+.crd-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+  color: #a3a5ab;
+  font: 700 11px/1 'Oxanium', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.crd-st span {
+  color: #6b6e76;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.crd-st:hover {
+  color: #e6e8ec;
+}
+.crd-st[aria-pressed='true'] {
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #fff;
+}
+.crd-st[aria-pressed='true'] span {
+  color: #a3a5ab;
+}
+.crd-st:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+}
+
+/* the picker: every card that was played, most used first; picked = red ring, excluded = grey + slash */
+.crd-pick {
+  margin: 12px var(--codm-side) 0;
+  padding: 16px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+.crd-pick[hidden] {
+  display: none;
+}
+.crd-pick .cv-say {
+  margin: 0 0 14px;
+}
+.crd-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 6px;
+  max-height: 340px;
+  padding: 8px;
+  overflow-y: auto;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.crd-pc {
+  position: relative;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+.crd-pc img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.crd-pc:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.crd-pc[data-s='with'] {
+  border-color: var(--lb-red);
+  background: rgba(194, 59, 59, 0.18);
+}
+.crd-pc[data-s='without'] img {
+  filter: grayscale(1) brightness(0.45);
+}
+.crd-pc[data-s='without']::after {
+  content: '';
+  position: absolute;
+  inset: 45% 8% auto;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--lb-red);
+  transform: rotate(-35deg);
+}
+.crd-pc:focus-visible {
+  outline: 2px solid var(--lb-red-text);
+  outline-offset: 1px;
+}
+
+/* ============================================================
+   THE LIST: 2 a row on desktop, 1 on phones
+   ============================================================ */
+.crd-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 970px) {
+  .crd-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+.crd-deck {
+  --win: #3a9d6a;
+  --win-text: #66cf98;
+  --loss: var(--lb-red);
+  --loss-text: var(--lb-red-text);
+  container: deck / inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  transition: box-shadow 0.2s ease;
+}
+.crd-deck:hover {
+  box-shadow: var(--lb-shadow-hover);
+}
+
+/* ---- head: rank, name + variant line, pen ---- */
+.crd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.crd-rank {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 6px;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+  color: #a3a5ab;
+  font: 900 16px/1 'Orbitron Title', 'Oxanium', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.crd-rank--top {
+  border: 2px solid var(--lb-red-edge);
+  background: var(--lb-red);
+  box-shadow: var(--lb-btn-red);
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+.crd-id {
+  flex: 1;
+  min-width: 0;
+}
+.crd-name {
+  margin: 0;
+  overflow: hidden;
+  font: 900 26px/1.1 'Orbitron Title', 'Oxanium', sans-serif; /* Nov 13 2026 (Adrian): was 21px, "so small"; phones keep 19px */
+  letter-spacing: 0.01em;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 1px #000, 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000, 0 2px 0 #000;
+}
+.crd-var {
+  margin: 5px 0 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  color: #8d8f95;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crd-edit {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #c9ccd2;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.crd-edit:hover {
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.crd-edit:active {
+  transform: translateY(1px);
+  box-shadow: var(--lb-btn-down);
+}
+.crd-edit:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+}
+
+/* ---- body: the hand + the numbers + the card bar. Wide deck: numbers top right, the bar in the
+   bottom-right corner beside the hand (Adrian: that corner was blank); narrow: all three stacked ---- */
+.crd-body {
+  display: grid;
+  gap: 12px;
+}
+@container deck (min-width: 540px) {
+  .crd-body {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'hand stats' 'hand bar';
+  }
+  .crd-hand {
+    grid-area: hand;
+  }
+  .crd-stats {
+    grid-area: stats;
+  }
+  .crd-bar {
+    grid-area: bar;
+    align-self: end;
+  }
+}
+
+/* the hand: a sunken mat with a faint red light, the 8 cards 4 x 2 like the game's deck screen */
+.crd-hand {
+  container: hand / inline-size;
+  padding: 8px 10px 0;
+  border-radius: var(--lb-r);
+  background: radial-gradient(120% 70% at 50% 0%, rgba(194, 59, 59, 0.12), rgba(194, 59, 59, 0) 65%), var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.crd-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.crd-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.18s var(--lb-ease), filter 0.18s ease;
+}
+.crd-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-user-drag: none;
+}
+.crd-card:hover {
+  z-index: 1;
+  transform: translateY(-4px) scale(1.04);
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.55));
+}
+.crd-card:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+/* the elixir drop, top-left like the game's (drawn as SVG, no image file) */
+.crd-cost {
+  position: absolute;
+  top: 9%;
+  left: -5%;
+  display: grid;
+  place-items: center;
+  width: 31%;
+  aspect-ratio: 24 / 30;
+  padding-top: 9%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.4' cy='.62' r='.6'%3E%3Cstop offset='0' stop-color='%23ffb6f8'/%3E%3Cstop offset='.5' stop-color='%23d34ed8'/%3E%3Cstop offset='1' stop-color='%237a1c84'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M12 1.5S2.2 13.2 2.2 19.6a9.8 9.8 0 0 0 19.6 0C21.8 13.2 12 1.5 12 1.5z' fill='url(%23g)' stroke='%23240629' stroke-width='2'/%3E%3Cellipse cx='8.6' cy='16' rx='2' ry='3.2' fill='%23fff' opacity='.45'/%3E%3C/svg%3E") center / contain no-repeat;
+  color: #fff;
+  /* the number: Luckiest Guy (Nov 13 2026, Adrian: "closer to the Clash Royale vibe"; Supercell's own font is licensed and
+     Lilita One is banned, so this is the nearest free face; each CR page loads it with only the digits) */
+  font: 400 clamp(11px, 4.6cqi, 19px)/1 'Luckiest Guy', 'Orbitron Title', sans-serif;
+  letter-spacing: 0.02em;
+  text-shadow: 0 0 1px #240629, 1px 1px 0 #240629, -1px 1px 0 #240629, 1px -1px 0 #240629, -1px -1px 0 #240629;
+  pointer-events: none;
+}
+/* tower troop + average elixir + 4-card cycle, a strip along the mat's foot */
+.crd-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 4px -10px 0;
+  padding: 7px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 0 0 var(--lb-r) var(--lb-r);
+}
+.crd-tower {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin-right: auto;
+  overflow: hidden;
+  color: #c4c6cc;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crd-tower img {
+  flex: none;
+  width: 22px;
+  height: auto;
+}
+.crd-fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+.crd-fact b {
+  color: #fff;
+  font: 900 16px/1 'Orbitron Title', 'Oxanium', sans-serif;
+}
+.crd-fact small {
+  color: #8d8f95;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.crd-drop {
+  align-self: center;
+  width: 10px;
+  height: 13px;
+  fill: #d34ed8;
+}
+.crd-cyc {
+  align-self: center;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #a3a5ab;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- the numbers ---- */
+.crd-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.crd-wr {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 2px 10px;
+}
+.crd-wr small {
+  grid-column: 1 / -1;
+  color: #8d8f95;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.crd-wr b {
+  color: #fff;
+  font: 900 34px/0.95 'Orbitron Title', 'Oxanium', sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 0 #000;
+}
+.crd-wr b i {
+  margin-left: 1px;
+  font-size: 0.55em;
+  font-style: normal;
+  color: #c4c6cc;
+}
+/* compact rows: label left, number right, raised rows in one well */
+.crd-rows {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 4px;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.crd-rows div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: var(--lb-row);
+  box-shadow: var(--lb-row-ring);
+}
+.crd-rows dt {
+  color: #8d8f95;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.crd-rows dd {
+  margin: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* narrow deck (phones, small desktops): the numbers sit under the hand, two columns */
+@container deck (max-width: 539px) {
+  .crd-stats {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 14px;
+    align-items: start;
+  }
+}
+@container deck (max-width: 380px) {
+  .crd-wr {
+    grid-template-columns: auto;
+  }
+  .crd-tower {
+    font-size: 0;
+  }
+}
+
+/* ---- the card bar: the CoC army cards' keys (flame like, grey Copy deck, share) ---- */
+.crd-bar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px; /* Nov 13 2026: like | Copy deck | share across the box (was a 68 / 170 / 68 cluster) */
+  align-items: center;
+  gap: 6px;
+}
+.crd-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  height: 38px;
+  padding: 0 8px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  font: 700 12px/1 'Oxanium', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+.crd-key:hover,
+.crd-share[aria-expanded='true'] {
+  background: var(--lb-raise-hover);
+  color: #fff;
+}
+.crd-key:active {
+  transform: translateY(1px);
+  box-shadow: var(--lb-btn-down);
+}
+.crd-key:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+}
+.crd-copy {
+  min-width: 0;
+  padding: 0 14px;
+  font-size: 10.5px; /* the .cr-key size (Nov 13 2026, was 12.5px) */
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* wide deck: the bar fits the 200px corner beside the hand (after the rules above, so it wins) */
+/* narrow deck: the bar is its own row under the numbers, split off by a hairline */
+@container deck (max-width: 539px) {
+  .crd-bar {
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+}
+.crd-like:disabled {
+  cursor: progress;
+}
+.crd-like span {
+  font-variant-numeric: tabular-nums;
+}
+.crd-like span:empty {
+  display: none;
+}
+.crd-flame,
+.crd-ico {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.crd-flame {
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+.crd-like.is-liked .crd-flame {
+  fill: url(#crdFlameFill);
+  stroke: #ffb26b;
+  filter: drop-shadow(0 0 5px rgba(255, 138, 61, 0.45));
+}
+.crd-like.just-liked .crd-flame {
+  animation: crd-pop 0.32s var(--lb-ease);
+}
+@keyframes crd-pop {
+  40% {
+    transform: scale(1.25);
+  }
+}
+
+/* share panel (desktop): one panel, moved into whichever deck opened it (the CoC cards' panel) */
+.crd-sp {
+  position: absolute;
+  right: 14px;
+  bottom: 62px;
+  z-index: 20;
+  width: 220px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(20, 21, 26, 0.97);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+}
+.crd-sp[hidden] {
+  display: none;
+}
+.crd-sp a,
+.crd-sp button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  background: none;
+  color: #d5d8de;
+  font: 600 13px/1.2 'Oxanium', sans-serif;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+.crd-sp a:hover,
+.crd-sp button:hover,
+.crd-sp a:focus-visible,
+.crd-sp button:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  outline: none;
+}
+.crd-sp .crd-ico {
+  width: 16px;
+  height: 16px;
+}
+.crd-sp hr {
+  height: 1px;
+  margin: 4px 6px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+}
+.crd-brand {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.crd-brand--facebook {
+  color: #0866ff;
+}
+.crd-brand--x {
+  color: #fff;
+}
+.crd-brand--reddit {
+  color: #ff4500;
+}
+.crd-brand--whatsapp {
+  color: #25d366;
+}
+
+.crd-more {
+  display: flex;
+  margin: 16px auto 0;
+}
+.crd-more[hidden],
+.crd-empty[hidden] {
+  display: none;
+}
+.crd-empty {
+  padding: 18px;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.crd-empty .cv-say {
+  margin: 0;
+}
+.crd-fail {
+  grid-column: 1 / -1;
+  color: #a3a5ab;
+}
+
+/* phones (Oct 31 2026, Adrian: "so tall"): the numbers hide behind the win-rate key in the mat's foot strip */
+.crd-stats-key {
+  display: none;
+}
+@media (max-width: 970px) {
+  .crd-deck:not(.is-open) .crd-stats {
+    display: none;
+  }
+  .crd-stats-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 6px 0 10px;
+    border: 2px solid var(--lb-edge);
+    border-radius: var(--lb-r);
+    background: var(--lb-raise);
+    box-shadow: var(--lb-btn);
+    color: #fff;
+    cursor: pointer;
+  }
+  .crd-stats-key b {
+    font: 900 15px/1 'Orbitron Title', 'Oxanium', sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .crd-stats-key--win b {
+    color: var(--win-text);
+  }
+  .crd-stats-key--loss b {
+    color: var(--loss-text);
+  }
+  .crd-stats-key svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #a3a5ab;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+  }
+  .crd-stats-key[aria-expanded='true'] {
+    background: var(--lb-well);
+    box-shadow: var(--lb-ring-well);
+  }
+  .crd-stats-key[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  /* the strip on phones: tower portrait only (its name is in the title), tighter spacing */
+  .crd-foot {
+    gap: 10px;
+    padding: 5px 8px 5px 10px;
+  }
+  .crd-tower {
+    font-size: 0;
+  }
+  .crd-deck {
+    gap: 10px;
+  }
+  .crd-body {
+    gap: 10px;
+  }
+  .crd-var {
+    margin-top: 1px;
+  }
+  .crd-rank,
+  .crd-edit {
+    min-width: 34px;
+    width: auto;
+    height: 34px;
+  }
+  .crd-edit {
+    width: 34px;
+  }
+  .crd-key {
+    height: 38px;
+  }
+}
+
+/* ---- phones ---- */
+@media (max-width: 970px) {
+  /* playstyles scroll sideways in one row */
+  .crd-styles {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .crd-styles::-webkit-scrollbar {
+    display: none;
+  }
+  .crd-deck {
+    padding: 12px;
+  }
+  .crd-name {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crd-card,
+  .crd-key {
+    transition: none;
+  }
+  .crd-like.just-liked .crd-flame {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   v3 (Oct 31 2026, Adrian: "an overall design buff"): the finder console,
+   the deck box's win-condition art + crowns + verdict edge. Ask the Golden Knight's FAQ look lives in cr.css.
+   ============================================================ */
+
+/* ---- THE FINDER CONSOLE: one raised box = search + card filter, playstyle, speed, then the active filters ---- */
+.crd-find {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+.crd-find-top {
+  display: flex;
+  gap: 8px;
+}
+.crd-search {
+  flex: 1;
+  min-width: 0;
+}
+.crd-find-top > .cr-key {
+  height: auto;
+  min-height: 52px;
+}
+.crd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.crd-find-row {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.crd-find-l {
+  color: #8d8f95;
+  font: 700 10px/1 'Oxanium', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+html body .crd-find .crd-styles {
+  margin: 0;
+}
+/* the card picker opens inside the console */
+.crd-find .crd-pick {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.crd-find-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.crd-chips {
+  display: contents;
+}
+.crd-reset {
+  height: 30px;
+  padding: 0 12px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #e6e8ec;
+  font: 700 10.5px/1 'Oxanium', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.crd-reset:hover {
+  background: var(--lb-raise-hover);
+}
+.crd-reset[hidden] {
+  display: none;
+}
+.crd-reset:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+}
+
+/* ---- the deck box: its win condition's art behind the name, a crown on the 3 most played, the verdict on its top edge ---- */
+.crd-head {
+  position: relative;
+  isolation: isolate;
+}
+.crd-head::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  right: 34px;
+  bottom: -6px;
+  z-index: -1;
+  width: 52%;
+  background: var(--art) 50% 24% / 100% auto no-repeat;
+  opacity: 0.2;
+  /* faded on every side, so the strip has no edge */
+  -webkit-mask-image: radial-gradient(farthest-side, #000 35%, transparent);
+  mask-image: radial-gradient(farthest-side, #000 35%, transparent);
+  pointer-events: none;
+}
+.crd-deck[data-v='win'] {
+  border-top-color: #3a9d6a;
+}
+.crd-deck[data-v='loss'] {
+  border-top-color: var(--lb-red);
+}
+.crd-rank--top {
+  align-content: center;
+  gap: 2px;
+  font-size: 14px;
+}
+.crd-crown {
+  display: block;
+  width: 12px;
+  height: 9px;
+  margin: 0 auto;
+  fill: #fff;
+}
+
+@media (max-width: 970px) {
+  .crd-find {
+    padding: 12px;
+  }
+  .crd-find-top > .cr-key {
+    min-height: 48px;
+    padding: 0 12px;
+  }
+  .crd-find-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+@media (max-width: 520px) {
+  .crd-find-top {
+    flex-wrap: wrap;
+  }
+  .crd-search,
+  .crd-find-top > .cr-key {
+    flex: 1 0 100%;
+  }
+}
+
+/* ============================================================
+   ROUND 3 (Nov 13 2026, Adrian): the search "feels so big"; the filters fold behind a Filters key (like the Cards page);
+   a deck "tall feels unprofessional", so its tower + avg + cycle move into a rail on the mat's right.
+   ============================================================ */
+
+/* ---- the finder's search: 46px (was 56) with 14px type; the keys beside it match. Cards + Decks share it. ---- */
+.crd-find .lb-search,
+.crb-find.lb-search {
+  padding: 3px 3px 3px 14px;
+}
+.crd-find .lb-search-input,
+.crb-find .lb-search-input {
+  font-size: 14px;
+}
+.crd-find .lb-search-btn,
+.crb-find .lb-search-btn {
+  width: 36px;
+  height: 36px;
+}
+.crd-find .lb-search-btn svg,
+.crb-find .lb-search-btn svg {
+  width: 15px;
+  height: 15px;
+}
+html body .crd-find-top > .cr-key {
+  height: 46px;
+  min-height: 46px;
+}
+.crd-filters {
+  display: grid;
+  gap: 12px;
+}
+.crd-filters[hidden],
+.crd-find-foot[hidden] {
+  display: none;
+}
+.crd-fbtn[aria-expanded='true'] {
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.crd-find-row--pick {
+  align-items: start;
+}
+.crd-find-row--pick > .crd-find-l {
+  padding-top: 4px;
+}
+.crd-pick-note {
+  margin: 0 0 8px;
+  color: #8d8f95;
+  font: 400 12.5px/1.5 'Sora', sans-serif;
+}
+.crd-find .crd-pick-grid {
+  max-height: 260px;
+}
+/* phones: the search takes the row, the keys shrink to icons (their words stay for screen readers) */
+@media (max-width: 520px) {
+  html body .crd-find-top {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  html body .crd-find .crd-search {
+    flex: 1 1 auto;
+  }
+  html body .crd-find-top > .cr-key {
+    flex: none;
+    min-width: 46px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .crd-fbtn-t,
+  .crc-fbtn-t {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .crd-find .lb-search {
+    padding-left: 12px;
+  }
+  .crd-find .lb-search-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ---- the deck's rail: on a deck 360px+ wide (content box; a phone's is ~340), tower + avg + cycle (+ the phone win-rate key) stand in a column on the
+   mat's right instead of a strip along its foot, so the box is ~40px shorter. Smaller decks (phones) keep the strip. ---- */
+@container deck (min-width: 360px) {
+  .crd-hand {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 78px;
+    padding: 8px 0 6px 10px;
+  }
+  .crd-cards {
+    align-self: center;
+  }
+  .crd-foot {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 14px;
+    margin: -8px 0 -6px 10px;
+    padding: 12px 6px;
+    border-top: 0;
+    border-left: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0 var(--lb-r) var(--lb-r) 0;
+  }
+  .crd-tower {
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+    overflow: visible;
+    font-size: 10px;
+    line-height: 1.2;
+    text-align: center;
+    white-space: normal;
+  }
+  .crd-tower img {
+    width: 28px;
+  }
+  .crd-fact {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .crd-stats-key {
+    justify-content: center;
+    padding: 0 4px 0 8px;
+  }
+}
+/* a mid-size deck (desktop's two a row): the win rate + Games / Wins / Usage in one row instead of two stacks */
+@container deck (min-width: 360px) and (max-width: 539px) {
+  .crd-stats {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+  }
+  .crd-wr {
+    grid-template-columns: auto;
+  }
+  .crd-rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .crd-rows div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+}

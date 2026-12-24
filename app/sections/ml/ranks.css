@@ -91,4 +91,4 @@
   .rs-reset { padding: 4px; } .rs-reset li { grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr); gap: 8px; padding: 5px 8px 5px 6px; } .rs-reset li > span { gap: 7px; font-size: 13px; } .rs-reset img { width: 30px; height: 30px; }
   .rs-heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .mb .rs-heroes li { grid-column: auto; } .mb .rs-heroes li:last-child { grid-column: 1 / -1; } .mb .rs-heroes li:nth-child(4) img { aspect-ratio: 4 / 5; } .mb .rs-heroes li:last-child img { aspect-ratio: 16 / 10; }
 }
-@media (max-width: 970px) { .rs-top { --bar: 32px; padding-top: 32px; } .rs-you .cx-rank select, .rs-you .cx-num { height: 44px; font-size: 16px; } }
+@media (max-width: 970px) { .rs-top { --bar: 0px; } .rs-you .cx-rank select, .rs-you .cx-num { height: 44px; font-size: 16px; } }

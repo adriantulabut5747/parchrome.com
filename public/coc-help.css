@@ -1,0 +1,217 @@
+/* =======================================================================
+   COC HELP BUTTON + MODAL -- every CoC page (coc-*, coctools*, thNN-*).
+   coc-help.js builds the markup into the secondary top bar; this file is
+   its look.
+
+   The BUTTON, the DIVIDER beside it, the dimmed backdrop and the panel
+   shell are copied from homewebresources' info button (hwr-css.css:
+   .stb-mobile-actions, .stb-icon-btn, .stb-dd-overlay, .stb-info-dropdown*;
+   11layout.css: .stb-divider) with the same values, so the two halves of
+   the site share one control. Differences, and why:
+   - The divider is .stb-help-divider (desktop only, like hwr's), kept
+     separate from .stb-divider so this file owns its spacing.
+   - The divider sits INSIDE .stb-mobile-actions: on phones the bar is
+     space-between with only the title showing, so a separate divider
+     would float in the middle instead of beside the button.
+   - CoC pages have no <header>, so the "keep both top bars sharp above
+     the backdrop" lift uses body:has(...) instead of header:has(...).
+   - The panel's CONTENT is new (help for copying bases), and the panel
+     takes the CoC card surface (#121316) instead of hwr's #181818.
+   ======================================================================= */
+
+/* The BUTTON, its backdrop and the panel SHELL moved to 11layout.css "TOP-BAR HELP BUTTON"
+   (Oct 28 2026), shared with Web Resources. This file is the panel's CoC / Genshin content. */
+
+/* ---- Content -----------------------------------------------------------
+   A title, then three fixes as rows split by hairlines (the same divided
+   list as the FAQ and the event board), each led by a small icon tile,
+   and a full-width Global Chat button at the foot. Type: Orbitron caps
+   for the title (as hwr's heading), Sora for reading, Oxanium caps for
+   the button (as Copy Layout). */
+.cch-head {
+  padding: 18px 18px 14px;
+}
+.cch-title {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #f1f2f4;
+}
+.cch-sub {
+  margin: 6px 0 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #8b9099;
+}
+.cch-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.cch-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 18px;
+}
+.cch-item + .cch-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.cch-ico {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #c9ccd2;
+}
+.cch-ico svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The main fix gets the site red, so it reads first. */
+.cch-item.is-key .cch-ico {
+  color: #ff8a80;
+  background: rgba(194, 59, 59, 0.12);
+  border-color: rgba(194, 59, 59, 0.3);
+}
+.cch-item h4 {
+  margin: 4px 0 5px;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #f1f2f4;
+}
+.cch-item p {
+  margin: 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #a7a9ac;
+}
+.cch-item p b {
+  color: #e6e7ea;
+  font-weight: 600;
+}
+/* hwr's .stb-info-dd-chip: a word + glyph kept together as one nowrap unit. */
+.cch-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #f1f2f4;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+/* "Join our clan": an optional invite, not a fix -- set apart from the
+   list on a faintly raised strip, led by the Ascendere logo. */
+.cch-clan {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 18px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+}
+.cch-logo {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #141519;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.cch-logo img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.cch-clan h4 {
+  margin: 4px 0 5px;
+  font-family: 'Sora', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #f1f2f4;
+}
+.cch-clan p {
+  margin: 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #a7a9ac;
+}
+.cch-foot {
+  padding: 2px 18px 18px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.cch-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #26282e, #1b1c21);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 4px 10px -4px rgba(0, 0, 0, 0.45);
+  color: #c9ccd2;
+  font-family: 'Oxanium', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.cch-btn:hover {
+  background: linear-gradient(180deg, #31343b, #24262b);
+  color: #fff;
+}
+.cch-btn:active {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.cch-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 2px;
+}
+.cch-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stb-dd-overlay,
+  .stb-info-dropdown {
+    transition: none;
+  }
+}

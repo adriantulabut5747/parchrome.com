@@ -14,7 +14,7 @@
 .tl .tl-row .tl-zone { min-height: calc(var(--tl-tile) + 16px); padding: 8px; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .tl :is(.tl-row .tl-zone.tl-over), .tl.tl-picking .tl-row:hover .tl-zone { background: rgba(var(--tl-rgb), 0.13); box-shadow: inset 0 0 0 2px rgba(var(--tl-rgb), 0.6); }
 /* there the window scrolls: the whole top bar is over the letter, and the wrappers' own overflow would hold it still */
-@media (max-width: 970px) { .tl .tl-name { top: 100px; } :is(.main, .coc-main):has(.tl) { overflow: clip; } }
+@media (max-width: 970px) { .tl .tl-name { top: calc(var(--topbar-height) + 16px); } :is(.main, .coc-main):has(.tl) { overflow: clip; } }
 @media (max-width: 600px) {
   .tl .tl-plate { padding-inline: 2px; }
   .tl .tl-name { font-size: 22px; }

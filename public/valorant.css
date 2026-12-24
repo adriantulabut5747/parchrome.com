@@ -1,0 +1,125 @@
+/* ============================================================
+   VALORANT -- shared by every /valorant/ page (Oct 29 2026).
+   Only the page base lives here: every bar, menu, sheet and search box is
+   11layout.css's (never re-add chrome here). The page's own sections still
+   carry their <style> blocks inside the body until the Lobby redesign.
+   ============================================================ */
+
+/* ---- BASE: reset + scroll layout (same as genshin.css / codm) ---- */
+body { visibility: hidden; }
+html.loaded body { visibility: visible; }
+html { visibility: hidden; }
+html.loaded { visibility: visible; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Oxanium', sans-serif; }
+/* page text = Sora (Oct 31 2026, Adrian); Oxanium only where a rule names it (keys, eyebrows, LABELS below),
+   and it reaches that element's children. Zero specificity, so every page rule still wins. Chrome is 11layout's. */
+.coc-main { font-family: 'Sora', sans-serif; }
+:where(.coc-main) :where(*) { font-family: inherit; }
+body { height: 100vh; height: 100dvh; background: #181a1c; color: #eff2f5; display: flex; flex-direction: column; overflow: hidden; }
+* { scrollbar-width: thin; scrollbar-color: #2f3136 #121318; -webkit-tap-highlight-color: transparent; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #121318; }
+::-webkit-scrollbar-thumb { background: #2f3136; border: 2px solid #121318; }
+::-webkit-scrollbar-thumb:hover { background: #3a3d43; }
+html, body { touch-action: pan-x pan-y; overscroll-behavior: contain; }
+.coc-main { display: flex; flex-direction: column; flex: 1 1 auto; overflow-y: auto; background: #181a1c; padding-bottom: 60px; }
+/* The scroller starts at the top of the viewport and gives the bar's height
+   back as padding, so nothing but the page shows behind the bars. */
+.main { margin-top: 0; }
+.coc-main { padding-top: var(--topbar-height, 52px); }
+@media (max-width: 970px) {
+  body { overflow: auto; height: auto; }
+  /* clears the phone bar */
+  .coc-main { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ---- TOKENS: the colours the page's sections read ---- */
+:root {
+  --accent: #c22d2d;
+  --text-secondary: #c8cbcd;
+  --text-muted: #949ba4;
+}
+
+/* ---- PAGE BANNER (Oct 29 2026): sub-pages wear CODM's .cb card (codm-banner.css, linked before
+   this file), Adrian: "as simple as possible, similar to the other pages". Only the art and the
+   gun well differ. Chamber's purple art is turned red here instead of baking a copy. ---- */
+.cb-art {
+  background: url('/images/valorant/bg-chamber.webp') 50% 30% / cover no-repeat;
+  filter: hue-rotate(95deg) saturate(0.75) brightness(0.7);
+}
+/* valorant-api's gun icons are transparent side views, not CODM's Gunsmith cut-outs */
+.cb-ico img {
+  width: 84%;
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+@media (max-width: 970px) {
+  /* phones: the act shows only its days left (CODM's #cbSeason rule) */
+  .cb-fact#cbAct em { display: inline; }
+  #cbAct b { display: none; }
+}
+
+/* ---- TITLES (Oct 29 2026, Adrian; Orbitron Title since Nov 12 2026, was Tourney italic): a free Google font (Riot's Tungsten is licensed,
+   not ours to host; Anton, League Gothic and the Valorant look were turned down), so Valorant titles
+   don't read like CODM's stencil. `html body` beats the pages' own <style> blocks, which come after
+   this file. ---- */
+html body .hero-title {
+  font-family: 'Orbitron Title', 'Oxanium', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+/* no red tab on the banner's top edge here (Adrian): that's CODM's mark. ::before carries the lobby hero's contour lines
+   instead of CODM's grid squares (Nov 1 2026, Adrian): very faint, left side only on desktop, all across on phones.
+   topo.webp = scripts/valorant-topo.py. */
+.cb {
+  background: radial-gradient(ellipse 50% 90% at 0% 0%, rgba(194, 59, 59, 0.09), transparent 60%), var(--lb-box);
+}
+.cb::before {
+  content: '';
+  inset: 0;
+  z-index: -2;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: #fff;
+  -webkit-mask: url('/images/valorant/topo.webp') 0 0 / 760px repeat, linear-gradient(90deg, #000 10%, transparent 55%);
+  -webkit-mask-composite: source-in;
+  mask: url('/images/valorant/topo.webp') 0 0 / 760px repeat, linear-gradient(90deg, #000 10%, transparent 55%);
+  mask-composite: intersect;
+  opacity: 0.035;
+  pointer-events: none;
+}
+@media (max-width: 970px) {
+  .cb::before {
+    -webkit-mask: url('/images/valorant/topo.webp') 0 0 / 640px repeat;
+    mask: url('/images/valorant/topo.webp') 0 0 / 640px repeat;
+    opacity: 0.03;
+  }
+}
+/* filters under a section's title (Adrian, Nov 1 2026: every Database page + Leaderboards = banner, title + Jett, then
+   the search / tabs): inside the section, so no banner side margins */
+.ct-sec > .cb-tabs, .ct-sec > .gs-bar, .ct-sec > .lbd-line { margin: 0 0 16px; }
+/* ---- LABELS: the small uppercase subtitles that used to get Oxanium from the `*` reset keep it ---- */
+.va-name small, .va-yr-foot small, .va-starters h3, .va-faces--big small, .va-bio cite, .va-facts dt, .va-ab-slot, .va-step small,
+.xh-hex, .vm-pool, .vm-txt small, .vm-cg h3, .vm-side h4, .vm-facts dt, .vm-pin--atk > span, .vm-pin--def > span,
+.vp-rd small, .vr-div-q em, .vr-box > b, .vr-rules dt, .vr-pick > span, .vr-verdict b, .gs-tip b { font-family: 'Oxanium', sans-serif; }
+/* Jett's bubbles (coc-villager.css .cv-say): keep the script-written <span> and the link on her line's font;
+   the key hint stays whole */
+.cv-say p > span:not([class]), .cv-say p > a { font-family: inherit; }
+.cv-say p > a { color: #e6e8ec; text-decoration: underline; text-underline-offset: 2px; }
+.cv-say p > a:hover { color: #fff; }
+
+/* ---- GROUND (Oct 29 2026, Adrian; here since Oct 30 for Weapons + Maps, opt in with <body class="vl-ground">): the TH Layouts / Armies pages' ground (th-layouts.css "Background grain"
+   + .coc-content's red light): film grain over a near-black fade, a whisper of red at the top. The red light
+   scrolls with the page (`local`, like it does inside .coc-content there); grain + fade stay put. ---- */
+body.vl-ground .coc-main {
+  background-color: #040404;
+  background-image:
+    radial-gradient(1100px 460px at 22% 0%, rgba(194, 59, 59, 0.07), rgba(194, 59, 59, 0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-0.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
+    linear-gradient(rgb(16, 16, 16), rgb(4, 4, 4));
+  background-size: auto, 220px 220px, auto;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-attachment: local, scroll, scroll;
+}

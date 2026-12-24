@@ -1,0 +1,823 @@
+/* ============================================================
+   CLASH ROYALE LOBBY = "the Throne Room" (Oct 31 2026, Adrian's pick; v2 Nov 13 2026). On top of codm-banner.css /
+   codm-tools.css (--codm-side, .ct-sec / .ct-sub), coc-villager.css (the guide bubble), cr.css (titles, keys, rarity
+   frames, FAQ) and cr-decks.css (.crd-card / .crd-cost hands, .crd-st chips). Raised boxes, sunken wells, ONE red key a
+   section, red otherwise only in the hero (kicker dots, the title's last line).
+   v2 (Nov 13 2026, Adrian: "make it belong to the other pages"): the hero hugs its content like /coc/ (no full-screen
+   floor), every hero face is Orbitron (no Oxanium), the fact tray is gone, the left column is centred vertically and
+   carries the Steal console; the throne art fills the right, crown clear. Every page moved up under the hero; The Royal
+   Court is gone (Champions' cards replaced it, then was cut too); Win conditions is a bar graph.
+   ============================================================ */
+
+/* ---- 1. HERO ---- */
+.crh {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center; /* the left column sits mid-banner */
+  min-height: 600px;
+  /* the top 48px sits under the fixed 64px bars (.coc-main starts at 16px), so 104 = 56px of visible air, like /coc/ */
+  padding: 104px var(--codm-side) 56px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.crh,
+.crh * {
+  font-family: 'Orbitron Title', 'Orbitron', sans-serif; /* Nov 13 2026 (Adrian): Orbitron only in the banner; the copy below is Sora */
+}
+/* the throne room's light: warm red from the art's side + a dark pool behind the copy */
+.crh::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 75% at 72% 40%, rgba(194, 59, 59, 0.14), transparent 70%),
+    linear-gradient(90deg, rgba(8, 8, 9, 0.92) 0%, rgba(8, 8, 9, 0.7) 32%, rgba(8, 8, 9, 0) 58%);
+  pointer-events: none;
+}
+.crh-art {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(68%, 1300px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%), linear-gradient(180deg, #000 62%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 34%), linear-gradient(180deg, #000 62%, transparent 100%);
+  mask-composite: intersect;
+}
+.crh-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 80% 38%; /* keeps the crown + the reaching hand in frame */
+  filter: brightness(0.78) saturate(1.05);
+}
+.crh-copy {
+  position: relative;
+  width: min(100%, 560px);
+}
+/* kicker: /coc/'s line with the two pulsing dots, in Orbitron */
+.crh-eye {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 0 0 20px;
+  color: #8b9099;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.crh-eye span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.crh-eye span::before {
+  content: '';
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: var(--lb-red);
+  box-shadow: 0 0 6px rgba(194, 59, 59, 0.8);
+  animation: crh-dot 2.6s ease-in-out infinite;
+}
+.crh-eye span:nth-child(2)::before { animation-delay: 0.87s; }
+.crh-eye span:nth-child(3)::before { animation-delay: 1.73s; }
+@keyframes crh-dot {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+/* title: /coc/'s .ch-title scale + finish (silver sheen on the white line, a breathing red last line) */
+html body .crh-title {
+  margin: 0 0 18px;
+  font-size: calc(clamp(33px, 3.6vw, 60px) + 5px);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: none;
+}
+.crh-title-line {
+  display: inline-block;
+  background: linear-gradient(100deg, #c7ccd4 0%, #eef0f3 30%, #fff 42%, #eef0f3 54%, #c7ccd4 100%) 100% 0 / 250% 100% no-repeat;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.55));
+  animation: crh-shine 10s cubic-bezier(0.3, 0.7, 0.3, 1) 0.5s infinite both;
+}
+.crh-title em {
+  display: block;
+  font-style: normal;
+  color: var(--lb-red);
+  text-shadow: 0 0 18px rgba(194, 59, 59, 0.4), 2px 4px 8px rgba(0, 0, 0, 0.4);
+  animation: crh-breathe 4.5s ease-in-out infinite alternate;
+}
+@keyframes crh-shine {
+  0% { background-position: 100% 0; }
+  17%, 50% { background-position: 0% 0; }
+  67%, 100% { background-position: 100% 0; }
+}
+@keyframes crh-breathe {
+  to { text-shadow: 0 0 30px rgba(194, 59, 59, 0.75), 2px 4px 8px rgba(0, 0, 0, 0.4); }
+}
+.crh .crh-desc {
+  max-width: 520px;
+  margin: 0;
+  color: #a3a7ae;
+  font: 400 15px/1.65 'Sora', sans-serif;
+  text-wrap: pretty;
+}
+.crh .crh-desc b {
+  color: #e2e5ea;
+  font: inherit;
+  font-weight: 600;
+}
+
+/* Steal the crown: a glass box on the art; its top edge = the deck's verdict (green / red / none) */
+.crh-steal {
+  margin-top: 24px;
+  padding: 12px 12px 10px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: rgba(20, 21, 24, 0.86);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--lb-shadow), 0 24px 48px -20px rgba(0, 0, 0, 0.9);
+}
+.crh-steal[data-v='win'] { border-top-color: #3a9d6a; }
+.crh-steal[data-v='loss'] { border-top-color: var(--lb-red); }
+.crh-steal-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.crh-crown {
+  width: 44px;
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+}
+/* a steal: the crown hops off its pillow and lands again (transform only) */
+.crh-crown.is-grab {
+  animation: crh-grab 0.6s var(--lb-ease);
+}
+@keyframes crh-grab {
+  35% { transform: translateY(-10px) rotate(-14deg) scale(1.08); }
+  70% { transform: translateY(1px) rotate(4deg); }
+}
+.crh-steal-id small {
+  display: block;
+  color: var(--lb-red-text);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.crh-deck {
+  margin: 6px 0 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.05;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crh .crh-var {
+  margin: 4px 0 0;
+  overflow: hidden;
+  color: #9a9da4;
+  font: 400 12px/1.3 'Sora', sans-serif;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crh-wr {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+}
+.crh-wr b {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.crh-wr small {
+  color: #8d9098;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* the hand: 8 across in a sunken mat */
+.crh-hand {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 8px 8px 6px;
+  list-style: none;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.crh-hand .crd-cost,
+.crl-hand .crd-cost,
+.crw-c .crd-cost {
+  font-size: 11px;
+}
+.crh .crd-cost {
+  font-family: 'Luckiest Guy', 'Orbitron Title', sans-serif; /* the hero's Orbitron-on-everything rule would beat cr-decks.css */
+}
+.crh-hand li {
+  animation: crh-deal 0.5s var(--lb-ease) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+@keyframes crh-deal {
+  from {
+    opacity: 0;
+    transform: translateY(-22px) rotate(-10deg) scale(0.9);
+  }
+}
+.crh-steal-keys {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 38px;
+  gap: 8px;
+  margin-top: 10px;
+}
+.crh .cr-key {
+  height: 38px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.crh-pen {
+  padding: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .crh-hand li, .crh-crown.is-grab, .crh-eye span::before, .crh-title-line, .crh-title em { animation: none; }
+}
+
+/* ---- section heads: the quiet line under a title is Sora (the * reset would make it Oxanium); a key on the right ---- */
+.ct-sec .ct-sub {
+  margin-top: 8px;
+  color: #9a9da4;
+  font: 400 13.5px/1.5 'Sora', sans-serif;
+}
+.crl-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.crl-all {
+  flex: none;
+  height: 36px;
+  padding: 0 12px 0 14px;
+}
+.crl-fail {
+  margin: 0;
+  padding: 18px;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+  color: #a3a5ab;
+  font: 400 13.5px/1.5 'Sora', sans-serif;
+}
+.crl-pen svg,
+.crh-pen svg,
+.crl-all svg,
+.crp-go svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- 2. EVERY PAGE: live pages as cards (icon well, group overline, name, line, arrow), "soon" ones as one quiet line ---- */
+.crp-live {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+}
+.crp-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px 14px 14px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.25s var(--lb-ease, ease), background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.crp-ico {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--lb-r);
+  background: radial-gradient(ellipse 60% 60% at 50% 55%, rgba(194, 59, 59, 0.16), transparent 70%), var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.crp-ico img {
+  width: 66%;
+  height: auto;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.55));
+}
+.crp-txt {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.crp-txt small {
+  color: #7d8088;
+  font: 700 9px/1 'Orbitron Title', 'Orbitron', sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.crp-txt b {
+  font: 800 16px/1.05 'Orbitron Title', 'Orbitron', sans-serif;
+}
+.crp-txt span {
+  overflow: hidden;
+  color: #a3a5ab;
+  font: 400 12.5px/1.35 'Sora', sans-serif;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crp-go {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--lb-r);
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+  color: #c9cbd0;
+  transition: transform 0.2s var(--lb-ease, ease), color 0.2s ease;
+}
+@media (hover: hover) {
+  .crp-card:hover {
+    transform: translateY(-2px);
+    background: var(--lb-box-hover);
+    box-shadow: var(--lb-shadow-hover);
+  }
+  .crp-card:hover .crp-go {
+    color: #fff;
+    transform: translateX(2px);
+  }
+}
+.crp-card:focus-visible {
+  outline: 2px solid var(--lb-red-text);
+  outline-offset: 2px;
+}
+.crp-soon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin: 14px 2px 0;
+  color: #8d9098;
+  font: 500 12.5px/1 'Sora', sans-serif;
+}
+.crp-soon-k {
+  color: #6d7078;
+  font: 700 9px/1 'Orbitron Title', 'Orbitron', sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.crp-soon-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.crp-soon-i img {
+  width: 20px;
+  height: 20px;
+  filter: grayscale(1) brightness(0.8);
+  opacity: 0.7;
+}
+
+/* ---- 3. CROWN DECKS: raised boxes, 3 a row; rank, name + win rate on one line, the hand in a well, a quiet foot.
+   The verdict stays on the top edge. ---- */
+.crl-decks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.crl-deck {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 14px 12px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+.crl-deck[data-v='win'] { border-top-color: #3a9d6a; }
+.crl-deck[data-v='loss'] { border-top-color: var(--lb-red); }
+.crl-deck-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+.crl-rank {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+  color: #c9cbd0;
+  font: 900 14px/1 'Orbitron Title', 'Oxanium', sans-serif;
+}
+.crl-id h3 {
+  margin: 0;
+  overflow: hidden;
+  color: #fff;
+  font: 900 17px/1.1 'Orbitron Title', 'Oxanium', sans-serif;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crl-id p {
+  margin: 4px 0 0;
+  overflow: hidden;
+  color: #8d9098;
+  font: 400 12px/1.3 'Sora', sans-serif;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.crl-wr {
+  display: grid;
+  justify-items: end;
+  gap: 5px;
+}
+.crl-wr b {
+  color: #fff;
+  font: 900 19px/1 'Orbitron Title', 'Oxanium', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.crl-wr small {
+  color: #7d8088;
+  font: 700 8.5px/1 'Orbitron Title', 'Oxanium', sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.crl-hand {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px 8px;
+  margin: 14px 0 0;
+  padding: 12px 12px 8px;
+  list-style: none;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.crl-hand .crd-cost {
+  font-size: 13px;
+}
+.crl-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.crl-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8d9098;
+  font: 500 12.5px/1 'Sora', sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.crl-meta i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #4a4d54;
+}
+.crl-pen {
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  padding: 0;
+}
+.crl-copy {
+  height: 36px;
+  padding: 0 14px;
+}
+
+/* ---- 4. WIN CONDITIONS = a bar graph (Nov 13 2026, Adrian: "more technical"): the 8 most played, most played first, so
+   the peak (brightest bar) sits on the left. Y axis = % of the listed decks' games with gridlines every 2 / 5 / 10 %
+   (cr-lobby.js picks the step), the share over each bar, the card + name + win rate under it (green at 50%+).
+   All in one sunken well, like the Card Wall. ---- */
+.crx {
+  --ph: 240px; /* the plot's height: the y axis, the gridlines and every bar's track share it */
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 0 12px;
+  padding: 40px 18px 16px 12px;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.crx-y {
+  position: relative;
+  height: var(--ph);
+}
+.crx-y span {
+  position: absolute;
+  right: 0;
+  transform: translateY(50%);
+  color: #6d7078;
+  font: 700 10px/1 'Orbitron Title', 'Oxanium', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.crx-y .crx-unit {
+  top: -30px;
+  right: auto;
+  left: 0;
+  transform: none;
+  color: #8d9098;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.crx-area {
+  position: relative;
+  min-width: 0;
+}
+.crx-grid {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--ph);
+  pointer-events: none;
+}
+.crx-grid i {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.crx-grid i:first-child {
+  background: rgba(255, 255, 255, 0.18); /* the 0% baseline */
+}
+.crx-bars {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 0 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.crx-col {
+  display: grid;
+  grid-template-rows: var(--ph) auto;
+  height: 100%;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.crx-track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.crx-bar {
+  position: relative;
+  width: min(100%, 56px);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #6a6d75, #3b3e45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: filter 0.2s ease;
+}
+.crx-col.is-peak .crx-bar {
+  background: linear-gradient(180deg, #f2f3f5, #a9acb3);
+}
+.crx-bar b {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #b9bcc3;
+  font: 900 12px/1 'Orbitron Title', 'Oxanium', sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.crx-col.is-peak .crx-bar b {
+  color: #fff;
+  font-size: 14px;
+}
+.crx-lab {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 7px;
+  padding: 12px 2px 6px;
+  text-align: center;
+}
+.crx-lab img {
+  display: block;
+  width: min(100%, 46px);
+  height: auto;
+}
+.crx-name {
+  max-width: 100%;
+  color: #e6e8ec;
+  font: 800 11.5px/1.15 'Orbitron Title', 'Oxanium', sans-serif;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.crx-wr {
+  display: grid;
+  gap: 4px;
+  color: #c9cbd0;
+  font: 900 12.5px/1 'Orbitron Title', 'Oxanium', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.crx-wr.is-up {
+  color: #66cf98; /* the Deck Builder's winning green */
+}
+.crx-wr small {
+  color: #6d7078;
+  font: 700 8px/1 'Orbitron Title', 'Oxanium', sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+@media (hover: hover) {
+  .crx-col:hover { background: rgba(255, 255, 255, 0.035); }
+  .crx-col:hover .crx-bar { filter: brightness(1.3); }
+}
+.crx-col:focus-visible {
+  outline: 2px solid var(--lb-red-text);
+  outline-offset: 2px;
+}
+
+/* ---- 5. THE CARD WALL: brighter = more played (--u = sqrt of its share of the most used card) ---- */
+.crw-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.crw-sort {
+  margin: 0;
+}
+.crw-note {
+  color: #7d8088;
+  font: 600 10.5px/1 'Oxanium', sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.crw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 12px 8px;
+  margin: 14px 0 0;
+  padding: 16px 14px 12px;
+  list-style: none;
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.crw-c {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-decoration: none;
+  opacity: calc(0.38 + 0.62 * var(--u));
+  transition: opacity 0.2s ease, transform 0.18s var(--lb-ease);
+}
+.crw-c img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.crw-c .crd-cost {
+  top: 7%;
+}
+.crw-v {
+  color: #c9cbd0;
+  font: 700 10.5px/1 'Oxanium', sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.crw-c.is-cold {
+  opacity: 0.28;
+  filter: grayscale(1);
+}
+.crw-c:hover,
+.crw-c:focus-visible {
+  z-index: 1;
+  opacity: 1;
+  filter: none;
+  transform: translateY(-4px) scale(1.05);
+}
+.crw-c:focus-visible {
+  outline: 2px solid #e6e8ec;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.crw-more {
+  display: flex;
+  margin: 12px auto 0;
+}
+
+/* ---- WIDTHS ---- */
+@media (max-width: 1280px) {
+  .crl-decks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1100px) and (min-width: 971px) {
+  .crl-decks > :nth-child(n + 5) { display: none; }
+  .crh-art { width: 62%; }
+}
+@media (max-width: 970px) {
+  /* hero: the art on top (cropped to the hand + crown), the copy over its foot, the console under the copy */
+  .crh {
+    display: block;
+    min-height: 0;
+    padding: 0 0 28px;
+    container-type: inline-size;
+  }
+  .crh::before {
+    background: radial-gradient(80% 50% at 70% 20%, rgba(194, 59, 59, 0.14), transparent 70%);
+  }
+  .crh-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 11;
+    max-height: 52vh;
+    -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+  }
+  .crh-art img { object-position: 78% 40%; }
+  .crh-copy {
+    width: auto;
+    margin-top: -72px;
+    padding: 0 var(--codm-side);
+  }
+  .crh-eye { gap: 8px 16px; margin-bottom: 14px; font-size: 9px; letter-spacing: 0.16em; }
+  .crh-eye span:nth-child(2) { display: none; } /* phones: "Clash Royale · Updated" fits one line */
+  html body .crh-title { margin-bottom: 14px; font-size: clamp(32px, 10cqi, 46px); letter-spacing: -0.5px; }
+  .crh .crh-desc { font-size: 14px; }
+  .crh-steal { margin-top: 20px; padding: 12px 12px 10px; }
+  .crh-hand { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 10px; padding: 10px 14px 6px; }
+  .crh-hand .crd-cost { font-size: 13px; }
+
+  .crl-head { flex-wrap: wrap; }
+  .crl-decks { grid-template-columns: minmax(0, 1fr); }
+  .crl-decks > :nth-child(n + 4) { display: none; }
+
+  .crp-card { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 14px; padding: 12px 14px 12px 12px; }
+  .crp-soon { gap: 10px 16px; }
+
+  /* the graph: shorter plot, tighter columns, the "win rate" word drops (the bubble says it) */
+  .crx { --ph: 170px; grid-template-columns: 34px minmax(0, 1fr); gap: 0 6px; padding: 36px 10px 10px 6px; }
+  .crx-y span { font-size: 9px; }
+  .crx-bars { gap: 0 4px; }
+  .crx-bar b { font-size: 10px; }
+  .crx-col.is-peak .crx-bar b { font-size: 11px; }
+  .crx-name { min-height: 2.3em; font-size: 9px; } /* two lines each, so the win rates line up */
+  .crx-wr { font-size: 10.5px; }
+  .crx-wr small { display: none; }
+
+  .crw-grid { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 10px 6px; padding: 12px 10px 10px; }
+  .crw-note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crw-c, .crp-card, .crp-go, .crx-col, .crx-bar { transition: none; }
+}
