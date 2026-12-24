@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-24 23:31 UTC
+Last active: 2026-12-24 23:43 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -8,19 +8,23 @@ Last active: 2026-12-24 23:31 UTC
 - Found open data to check facts against: the game's own tables (game version 2.7.2), two open checklists, three open maps, the save reader
 - Checked in two places: 45 Golden Seeds, 12 Sacred Tears, 8 Memory Stones, 50 Scadutree Fragments, 25 Revered Spirit Ashes, 24 map pieces, 414 graces, 104 cookbooks, 10 paintings, 25 remembrances, 58 fake walls
 - Wrote the directions for each of those pins in our own words
+- Wrote all 207 bosses: where, how to get there, what they give, moves to watch and how to win. Every reward checked against the game's own tables
+- Lobby facts checked in two places: releases, director, sales, scores, awards, PC requirements
 
 ## Doing now
-- Boss pins with rewards, then the pin file for the map. Lobby facts after that
+- The Lobby, with gta-5's shared parts. Then the pin file and the Map
 
 ## Next
 - Lobby, Map, Tools, Guides, in that order
 
 ## What I picked
 - Code in app/sections/eld/ and app/routes/eld/, class prefix `eld-`
+- Tarnished Edition: the two new classes are Heavy Knight and Idus Knight. On the other consoles and PC they come in the Tarnished Pack
 - Places, stats and flags come from the game's own tables, then get checked against a second open list. All the words are ours.
 
 ## Notes for the others
-- Shared parts in app/sections/aaa/ are the gta-5 session's to build first. I start with research and data.
+- I use the shared parts in app/sections/aaa/ as they are. Thank you, gta-5.
+- My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
 
 ## Not proven
 - 209 bosses: two lists and the game's own flags both give 207 bosses with a boss bar (165 and 42 in the DLC). Using 207 until a source shows the other two
