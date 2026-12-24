@@ -108,7 +108,7 @@
 .tk-note a:hover { color: #fff; }
 
 /* ---------- narrower ---------- */
-@media (max-width: 970px) { .tf { margin-top: 32px; } }
+@media (max-width: 970px) { .tf { margin-top: 0; } }
 @container tk (max-width: 860px) {
   .tf { padding-bottom: 44px; }
   .tf-art { bottom: auto; height: var(--h); mask-image: none; }

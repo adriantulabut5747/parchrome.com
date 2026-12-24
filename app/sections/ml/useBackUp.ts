@@ -7,7 +7,7 @@ export function useBackUp<T extends HTMLElement>(picked: string) {
     if (was.current === picked) return;
     was.current = picked;
     const el = box.current;
-    if (el && matchMedia('(max-width: 760px)').matches && el.getBoundingClientRect().top < 84) el.scrollIntoView();
+    if (el && matchMedia('(max-width: 760px)').matches && el.getBoundingClientRect().top < 52) el.scrollIntoView();
   }, [picked]);
   return box;
 }

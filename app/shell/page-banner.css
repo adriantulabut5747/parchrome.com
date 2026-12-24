@@ -126,7 +126,7 @@
 }
 @media (max-width: 970px) {
   .pb { min-height: 0; padding: 18px 16px 16px; }
-  :is([data-game-nav='valorant'], [data-game-nav='minecraft'], [data-game-nav='genshin-impact']) .pb { --pb-top: 32px; }
+  :is([data-game-nav='valorant'], [data-game-nav='minecraft'], [data-game-nav='genshin-impact']) .pb { --pb-top: 0px; }
   [data-game-nav='valorant'] .pb { margin-bottom: 4px; }
   [data-game-nav='minecraft'] .pb { --pb-side: 5%; } /* its pages' own phone margin */
   /* The art runs behind the words, dimmed on their side. */

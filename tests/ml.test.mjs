@@ -281,7 +281,7 @@ test('every article: its game\'s menu inside the game, the Articles one inside A
     assert.deepEqual([own.id.href, own.trail[0].href, all.id.href], [`/${game}/`, `/${game}/`, '/articles/']);
     assert.deepEqual([lit(own), lit(all)], [[path], [path]]);
     const trail = p.inGame.secondary.leftHtml;
-    assert.ok(p.inGame.bottom && p.inGame.more && trail.indexOf(`href="/${game}/"`) < trail.indexOf('<a>Articles</a>') && !trail.includes('/articles'), path);
+    assert.ok(trail.indexOf(`href="/${game}/"`) < trail.indexOf('<a>Articles</a>') && !trail.includes('/articles'), path);
   }
 });
 test('lane articles: each one draws, and is on /articles/ and in the page list', async () => {

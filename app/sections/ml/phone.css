@@ -7,10 +7,10 @@
   :is(.main, .coc-main):has(.ph) { overflow: clip; } /* their own overflow would hold every sticky row still */
 
   /* ---------- lanes and roles in one row that stays under the top bar ---------- */
-  .mb.ph { --bar: 84px; --out: 20px; } .mb.ph .tl-main { --out: 10px; }
+  .mb.ph { --out: 20px; } .mb.ph .tl-main { --out: 10px; }
   .mb.ph .mb-tabs .mb-tab { height: 44px; }
   .mb.ph .tp-art { bottom: -40px; } /* so it ends above the row that stays */
-  .mb.ph :is(.tl, .hl, .cp) .mb-kind { position: sticky; z-index: 4; top: var(--bar); display: grid; grid-template-columns: minmax(0, 1fr) 50px; align-items: center; gap: 4px; margin: 0 calc(var(--out) * -1); padding: 6px var(--out); background: var(--lb-box); }
+  .mb.ph :is(.tl, .hl, .cp) .mb-kind { position: sticky; z-index: 4; top: var(--topbar-height); display: grid; grid-template-columns: minmax(0, 1fr) 50px; align-items: center; gap: 4px; margin: 0 calc(var(--out) * -1); padding: 6px var(--out); background: var(--lb-box); }
   .mb.ph .mb-kind > b { display: none; }
   .mb.ph .mb-kind .ht-lanes { grid-area: 1 / 1; display: flex; padding: 3px; }
   .mb.ph .mb-kind .mb-tab { flex: 1 1 auto; flex-direction: column; justify-content: center; gap: 4px; height: 44px; min-width: 38px; padding: 0 2px; font-size: 11px !important; letter-spacing: 0; text-transform: none; transition: none; }
@@ -29,10 +29,10 @@
   .mb.ph .tp { padding-bottom: 20px; }
   .mb.ph .tp .mb-say { margin-top: 14px; }
 
-  .mb.ph :is(.tl, .hl, .cp-main) { scroll-margin-top: 92px; }
+  .mb.ph :is(.tl, .hl, .cp-main) { scroll-margin-top: calc(var(--topbar-height) + 8px); }
 
   /* ---------- hero stats: all three numbers side by side, their headings stay in view ---------- */
-  .ph .nm--big thead th { position: sticky; z-index: 3; top: calc(var(--bar) + 58px); background: var(--lb-box); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09); }
+  .ph .nm--big thead th { position: sticky; z-index: 3; top: calc(var(--topbar-height) + 58px); background: var(--lb-box); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09); }
   .mb.ph .nm.nm--big { margin: 0 -8px; } .mb.ph .nm.nm--big thead th:first-child { width: 47%; } .ph .nm--big tbody th > i { width: 22px !important; }
   .ph .nm--big thead button { width: 100%; margin: 0; padding: 0; } .ph .nm--big thead svg { flex: none; }
   .ph .nm.nm--big tbody th:first-child { height: 64px; gap: 6px; }
@@ -50,13 +50,13 @@
   .mb.ph .tt .tt-t small { margin: 0; font-size: 13px; }
 
   /* every tier at full width, and a key for each that stays with the lanes */
-  .mb.ph .tl-jump { position: sticky; z-index: 4; top: calc(var(--bar) + 58px); display: flex; margin: 0 -10px; padding: 0 10px 8px; gap: 6px; background: var(--lb-box); }
+  .mb.ph .tl-jump { position: sticky; z-index: 4; top: calc(var(--topbar-height) + 58px); display: flex; margin: 0 -10px; padding: 0 10px 8px; gap: 6px; background: var(--lb-box); }
   .tl-jump button { flex: 1; height: 44px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-raise); box-shadow: var(--lb-btn); font: 900 16px/1 var(--orb) !important; color: var(--c, #a4a9b2); cursor: pointer; }
   .tl-jump button:active { box-shadow: var(--lb-btn-down); }
   .tl-jump .is-S { --c: #ee6259; } .tl-jump .is-A { --c: #e39a63; } .tl-jump .is-B { --c: #d9bd72; } .tl-jump .is-C { --c: #86a9cc; } .tl-jump .is-D { --c: #9aa5bb; }
   .ph .tt .tt-n { letter-spacing: -0.02em; }
   .ph .tt { margin-top: 2px !important; }
-  .ph .tt-row { scroll-margin-top: 192px; }
+  .ph .tt-row { scroll-margin-top: calc(var(--topbar-height) + 108px); }
   .mb.ph .tt ul { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 6px 4px 10px; }
 
   /* ---------- counter picks: the enemy as a strip, the answer right under it, how to beat them last ---------- */
@@ -111,8 +111,8 @@
 
   /* ---------- items ---------- */
   .mb.ph.iq .iq-shop .iq-bar { display: contents; }
-  .mb.ph.iq .iq-shop .mb-tabs { position: sticky; z-index: 4; top: calc(var(--bar) + 4px); margin-top: 10px; box-shadow: var(--lb-ring-well), 0 0 0 6px #0a0a0b; }
-  .mb.ph.iq .iq-shop > div { scroll-margin-top: 92px; }
+  .mb.ph.iq .iq-shop .mb-tabs { position: sticky; z-index: 4; top: calc(var(--topbar-height) + 4px); margin-top: 10px; box-shadow: var(--lb-ring-well), 0 0 0 6px #0a0a0b; }
+  .mb.ph.iq .iq-shop > div { scroll-margin-top: calc(var(--topbar-height) + 8px); }
   .mb.ph.iq .iq-shop .mb-tab { height: 44px; transition: none; }
   .mb.ph .iq-group { margin-top: 24px; }
   .mb.ph .iq-group ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px 0; margin: 8px -10px 0; }
@@ -228,7 +228,7 @@
   .mb.ph .bs-row h3 small { margin: 0; }
   .mb.ph .bs-stage { display: flex; flex-direction: column; overflow: visible; }
   .mb.ph .bs-tray { display: contents; }
-  .mb.ph .bs-tray button { order: var(--i); display: grid; grid-template: 'i n c' auto 'i l l' auto / 40px minmax(0, 1fr) auto; gap: 3px 13px; align-items: center; min-height: 62px; padding: 8px 14px 9px 10px; border-radius: 0; text-align: left; scroll-margin-top: 92px; }
+  .mb.ph .bs-tray button { order: var(--i); display: grid; grid-template: 'i n c' auto 'i l l' auto / 40px minmax(0, 1fr) auto; gap: 3px 13px; align-items: center; min-height: 62px; padding: 8px 14px 9px 10px; border-radius: 0; text-align: left; scroll-margin-top: calc(var(--topbar-height) + 8px); }
   .mb.ph .bs-tray button + button { border-top: 1px solid rgba(255, 255, 255, 0.07); }
   .mb.ph .bs-tray img { grid-area: i; width: 40px; height: 40px; filter: none; transform: none; }
   .mb.ph .bs-tray span { grid-area: n; font-size: 14.5px; font-weight: 700; color: #f2f3f5; }
@@ -269,7 +269,7 @@
   .mb.ph .rs-heroes b { font-size: 12px; }
   .mb.ph .rs-heroes small { flex-wrap: wrap; gap: 5px 3px; margin-top: 5px; font-size: 11.5px; letter-spacing: -0.02em; }
   .mb.ph .rs-heroes .mb-num { margin: 0; font-size: 14px; flex: 0 0 100%; }
-  .mb.ph .rs-view { overflow: clip; margin-top: 74px; }
+  .mb.ph .rs-top { display: flow-root; } .mb.ph .rs-view { overflow: clip; margin-top: 74px; }
   .mb.ph .rs-scene { --w: 100cqw; pointer-events: none; }
   .mb.ph .rs-room { -webkit-mask: linear-gradient(transparent, #000 26% 86%, transparent); mask: linear-gradient(transparent, #000 26% 86%, transparent); }
   .mb.ph .rs-scene button span { display: none; }
@@ -289,10 +289,10 @@
 
   /* ---------- a hero's guide ---------- */
   .mb.ph .hx-jump { display: none; }
-  .mb.ph .hx-at { height: 0; scroll-margin-top: 84px; }
-  .mb.ph .hx-keys { position: sticky; z-index: 5; top: var(--bar); display: grid; grid-template-columns: repeat(6, auto); gap: 2px; padding: 6px var(--side); background: #0a0a0b; }
+  .mb.ph .hx-at { height: 0; scroll-margin-top: var(--topbar-height); }
+  .mb.ph .hx-keys { position: sticky; z-index: 5; top: var(--topbar-height); display: grid; grid-template-columns: repeat(6, auto); gap: 2px; padding: 6px var(--side); background: #0a0a0b; }
   .mb.ph .hx-keys > * { height: 44px; padding: 0 4px; font-size: 12.5px; }
-  .mb.ph.hx .hx-sec { min-height: 60vh; margin-top: 18px; scroll-margin-top: 152px; }
+  .mb.ph.hx .hx-sec { min-height: 60vh; margin-top: 18px; scroll-margin-top: calc(var(--topbar-height) + 68px); }
   .mb.ph:is(.em, .bs, .rs, .hx) .mb-head { margin-bottom: 14px; }
   .mb.ph .bd-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .mb.ph .bd-pick button { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 7px; padding: 10px 8px 11px; }
@@ -342,7 +342,7 @@
 
   /* ---------- m8 ---------- */
   .mb.ph .m8 { scroll-margin-top: 0; }
-  .mb.ph .m8-tabs { position: sticky; z-index: 5; top: calc(var(--bar) + 4px); margin-top: 22px; box-shadow: var(--lb-ring-well), 0 0 0 6px #0a0a0b; }
+  .mb.ph .m8-tabs { position: sticky; z-index: 5; top: calc(var(--topbar-height) + 4px); margin-top: 22px; box-shadow: var(--lb-ring-well), 0 0 0 6px #0a0a0b; }
   .mb.ph .m8-h { margin: 26px 0 10px; }
   .mb.ph .m8-tabs + .m8-h { margin-top: 20px; }
   .mb.ph .m8 .nm :is(th, td):nth-child(4) { display: table-cell; }
@@ -498,7 +498,7 @@
   /* the climb right under the board, the form after it */
   .mb.ph.rk { display: flex; flex-direction: column; } .mb.ph.rk .lw-top { display: contents; }
   .mb.ph.rk > .mb-sec { order: 1; margin-top: 4px; } .mb.ph.rk .lw-side { order: 2; margin: 28px var(--side) 0; } .mb.ph.rk > .tl-note { order: 3; }
-  .mb.ph.rk .lw-head { margin-top: 32px; padding-inline: var(--side); } .mb.ph.rk .lw-stage { margin: 8px var(--side) 0; }
+  .mb.ph.rk .lw-head { padding-inline: var(--side); } .mb.ph.rk .lw-stage { margin: 8px var(--side) 0; }
   .mb.ph.rk .rk-log span { white-space: nowrap; }
   /* ---------- strategy planner ---------- */
   .mb.ph.pl .pl-orders { gap: 26px; margin-top: 26px; }

@@ -1,5 +1,5 @@
-// The navigation model for one page: what the desktop strip, hover menus,
-// phone bottom bar, More sheet and breadcrumb show. Pure functions of the
+// The navigation model for one page: what the desktop strip, hover menus
+// and breadcrumb show. Pure functions of the
 // nav data and the current address, so the same answer comes out at build
 // time (prerendered HTML) and in the browser.
 //
@@ -19,7 +19,6 @@ export interface NavPage {
   activePrefix?: string;
   activeOn?: string[];
   noActive?: boolean;
-  bottomNav?: boolean;
   soon?: boolean;
   sub?: string;
   desc?: string;
@@ -41,7 +40,6 @@ export interface NavSection {
   home: string;
   groups?: NavGroup[];
   pages?: NavPage[];
-  more?: NavPage[];
 }
 
 /**
@@ -58,7 +56,7 @@ const withArticles = (key: string, section: NavSection): NavSection => {
 const sections = { coc: { name: 'Clash of Clans', home: '/coc/', groups: [] }, ...gameNavJson } as unknown as Record<string, NavSection>;
 export const gameNav = Object.fromEntries(Object.entries(sections).map(([key, s]) => [key, withArticles(key, s)]));
 
-/** One link in the strip, the bottom bar or a simple More sheet. */
+/** One link in the strip. */
 export interface HubItem {
   name: string;
   href: string | null; // null = coming soon (no link)
@@ -85,27 +83,6 @@ export interface Menu {
   rows: MenuRow[];
 }
 
-export interface SheetTile {
-  name: string;
-  href: string | null;
-  active: boolean;
-  svg?: string;
-  icon?: string;
-}
-
-export interface SheetSection {
-  id: string; // "gn-sec-0"
-  name: string;
-  active: boolean;
-  img?: string;
-  svg?: string;
-  tiles: SheetTile[];
-}
-
-export type MoreSheet =
-  | { kind: 'rows'; items: HubItem[] }
-  | { kind: 'groups'; sections: SheetSection[]; count: string };
-
 export interface Crumbs {
   home: { name: string; short?: string; href: string };
   mid?: { name: string; href: string | null };
@@ -114,9 +91,7 @@ export interface Crumbs {
 
 export interface SectionNav {
   hub: HubItem[];
-  bottom: HubItem[];
   menus: Menu[];
-  sheet: MoreSheet;
   crumbs: Crumbs | null;
 }
 
@@ -156,14 +131,11 @@ export function buildSectionNav(gameKey: string, current: string, search = ''): 
 function buildPages(game: NavSection, current: string): SectionNav {
   const pages = game.pages || [];
   const hub = pages.map(p => hubItem(p, current));
-  // Same as today: only pages marked bottomNav go in the phone bar.
-  const bottom = pages.filter(p => p.bottomNav).map(p => hubItem(p, current));
-  const sheet: MoreSheet = { kind: 'rows', items: (game.more || pages).map(p => hubItem(p, current)) };
   const here = pages.find(p => !p.soon && p.link && normalizePage(p.link) === current);
   const crumbs = here && normalizePage(here.link) !== normalizePage(game.home)
     ? { home: { name: game.name, href: game.home }, here: { name: here.name, href: here.link! } }
     : null;
-  return { hub, bottom, menus: [], sheet, crumbs };
+  return { hub, menus: [], crumbs };
 }
 
 /**
@@ -211,20 +183,6 @@ function buildGroups(game: NavSection, current: string, search: string): Section
     })),
   }));
 
-  const sections: SheetSection[] = menuGroups.map((g, i) => ({
-    id: 'gn-sec-' + i,
-    name: g.name,
-    active: g.pages.some(p => isHub(g, p) && here(p)),
-    img: g.img,
-    svg: g.img ? undefined : g.icon,
-    tiles: rows(g).map(p => ({
-      name: p.name, href: p.soon ? null : p.link || null, active: here(p),
-      ...(isSvg(p.icon) ? { svg: p.icon } : { icon: p.icon }),
-    })),
-  }));
-  const all = menuGroups.flatMap(rows);
-  const count = `${all.filter(p => !p.soon).length} live · ${all.length} pages`;
-
   // Trail: "Genshin Impact › Events › Banners"; a group's own page is "Genshin Impact › Events".
   let crumbHere: { name: string; href: string } | undefined;
   let mid: { name: string; href: string | null } | undefined;
@@ -238,5 +196,5 @@ function buildGroups(game: NavSection, current: string, search: string): Section
     ? { home: { name: game.name, short: game.short, href: game.home }, mid, here: crumbHere }
     : null;
 
-  return { hub, bottom: hub, menus, sheet: { kind: 'groups', sections, count }, crumbs };
+  return { hub, menus, crumbs };
 }

@@ -86,12 +86,12 @@
 @media (max-width: 970px) {
   /* on tablets the window scrolls: the wrappers' own overflow would hold the hero list still, which must end above the bottom bar */
   :is(.main, .coc-main):has(.mk) { overflow: clip; }
-  @container mb (min-width: 760.02px) { .mk-pool { top: 100px; height: calc(100dvh - 190px); } }
-  .mk-name span { top: 100px; }
+  @container mb (min-width: 760.02px) { .mk-pool { height: calc(100dvh - var(--topbar-height) - var(--bn-bar-h) - 32px); } }
+  .mk-name span { top: calc(var(--topbar-height) + 16px); }
   .mk-look .mb-tab { min-width: 44px; justify-content: center; } .mk .mk-look .mb-tabs:first-child { flex: none; } .mk-pool .ht-lanes .mb-tab { flex: 1 1 auto; min-width: 36px; padding-inline: 2px; letter-spacing: 0.02em; } .mb .mk-edit { width: 46px; height: 42px; } .mb .mk-name { padding-bottom: 42px; }
   @container mb (max-width: 560px) { .mk-look .mb-tab { padding-inline: 5px; letter-spacing: 0.03em; } .mb .mk-edit { width: 100%; } }
   @container mb (max-width: 760px) {
-    .mk-dock { position: fixed; z-index: 15; left: 8px; right: 8px; bottom: calc(76px + env(safe-area-inset-bottom)); padding: 8px 10px 10px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box2); box-shadow: var(--lb-shadow), 0 -10px 30px rgba(0, 0, 0, 0.6); transition: transform 0.25s var(--lb-ease), opacity 0.2s ease, visibility 0.25s; }
+    .mk-dock { position: fixed; z-index: 15; left: 8px; right: 8px; bottom: calc(var(--bn-bar-h) + env(safe-area-inset-bottom)); padding: 8px 10px 10px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box2); box-shadow: var(--lb-shadow), 0 -10px 30px rgba(0, 0, 0, 0.6); transition: transform 0.25s var(--lb-ease), opacity 0.2s ease, visibility 0.25s; }
     .mk-dock:not(.is-near) { opacity: 0; visibility: hidden; transform: translateY(24px); }
     .mk-keys { flex-wrap: nowrap; margin: 0 -10px -4px; padding: 2px 10px 4px; overflow-x: auto; scrollbar-width: none; } .mb .mk-keys button { height: 44px; }
   }

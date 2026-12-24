@@ -32,7 +32,6 @@ export const WIRES: Record<string, () => Promise<{ default: Wire }>> = {
   'coc-hub-menus': () => import('./wires/coc-hub-menus.wire'),
   'coc-legends': () => import('./wires/coc-legends.wire'),
   'coc-lobby': () => import('./wires/coc-lobby.wire'),
-  'coc-more': () => import('./wires/coc-more.wire'),
   'coc-stats': () => import('./wires/coc-stats.wire'),
   'coc-tierlist': () => import('./wires/coc-tierlist.wire'),
   'coc-tracker': () => import('./wires/coc-tracker.wire'),

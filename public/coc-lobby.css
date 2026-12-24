@@ -1,0 +1,1052 @@
+/* =======================================================================
+   CoC home (/coc/) -- the lobby sections under the tools and guides:
+     .hm  Most picked equipment: each hero's top 3 among the world's top 200
+     .gt  Top players of the week (one compact board)
+     .qa  FAQ (help desk + questions)
+   .hm / .gt are filled by coc-lobby.js from /coc-lobby-home.json (weekly
+   GitHub Action, Monday before the league reset, scripts/lobby-stats.mjs). Same column as the rest of the page: 12% sides
+   on desktop, 5% on phones. Type: Orbitron titles (2nd word red, like
+   .cl-feature-title), Sora copy, Oxanium numbers.
+   Art: Supercell Fan Kit -- Dragon Scale hero skins (clashofclans/coctools/
+   dragonscale/), embers (firebg0.webp), Legend crests (ranks2.webp).
+   Layers inside each section: art (z 0) < dark overlay (z 1) < content.
+   Screenshot note: headless Chrome never paints these lazy background
+   images; real browsers do. Test with loading="lazy" removed.
+   ======================================================================= */
+
+.hm,
+.gt,
+.qa {
+  --lb-red: #c23b3b;
+  --lb-red-hi: #e05252;
+  --lb-text: #eff2f5;
+  --lb-muted: #9aa0a8;
+  --lb-faint: #6d7178;
+  --lb-line: rgba(255, 255, 255, 0.07);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Shared header: kicker, title, one line, link */
+.lb-head {
+  max-width: 640px;
+}
+.lb-kicker {
+  display: flex;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap; /* always one line; phones get a smaller size below */
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-family: 'Oxanium', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--lb-muted);
+}
+/* A live dot: the data is today's. */
+.lb-kicker::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 0;
+  background: var(--lb-red-hi);
+  box-shadow: 0 0 0 3px rgba(224, 82, 82, 0.18), 0 0 10px rgba(224, 82, 82, 0.7);
+}
+.lb-title {
+  margin: 0 0 14px;
+  font-family: 'Orbitron Title', sans-serif;
+  text-transform: uppercase;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+  color: #fff;
+}
+.lb-nw {
+  white-space: nowrap;
+}
+/* 1coclayouts.css puts Oxanium on every element, so any <span>/<em>
+   inside a title has to ask for Orbitron itself. */
+.lb-title * {
+  font-family: 'Orbitron Title', sans-serif; font-weight: 900;
+}
+.lb-title em {
+  /* 1coclayouts.css puts Oxanium on every element, so the accent part has to
+     ask for Orbitron itself. */
+  font-family: 'Orbitron Title', sans-serif; font-weight: 900;
+  white-space: nowrap; /* "top 10" never splits across lines */
+  color: #fff;
+}
+/* Grey dot for labels over things that aren't live (FAQ, clan card). */
+.lb-kicker--still::before {
+  background: #5d6168;
+  box-shadow: none;
+}
+
+
+/* ---- HERO META ---------------------------------------------------------- */
+.hm {
+  padding: 120px 0 40px;
+  background: #0a0a0b;
+}
+/* Embers, faded in from the page colour at top and bottom so the section
+   has no hard edges. */
+.hm-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
+}
+.hm-inner {
+  position: relative;
+  z-index: 1;
+  margin: 0 var(--coc-side, 12%);
+}
+.hm-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.hm-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 20px;
+}
+/* ‹ › as one joined control: scrolls the row by one card (coc-lobby.js).
+   Desktop mice can't swipe, so without it most people would never see the
+   last heroes. At an end, its arrow just dims. */
+.hm-nav {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  background: rgba(18, 19, 23, 0.75);
+}
+.hm-nav button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.hm-nav button + button {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+.hm-nav svg {
+  width: 17px;
+  height: 17px;
+}
+.hm-nav button:hover:not(:disabled),
+.hm-nav button:focus-visible {
+  background: rgba(194, 59, 59, 0.22);
+}
+.hm-nav button:disabled {
+  color: rgba(255, 255, 255, 0.22);
+  cursor: default;
+}
+
+/* One row of heroes that scrolls sideways, on every screen size (Adrian's
+   pick, Oct 2026). It bleeds past the page column to the section's edges
+   (--bleed = the column's side margin as a % of the column) so cards slide
+   in from the edge of the screen; scroll-padding keeps the first card lined
+   up with the title. ~2.7 cards show on desktop so the next one peeks in.
+   The top padding is room for the heads: a scroller clips anything above
+   it, and the renders stand ~96px above their cards. */
+.hm-grid {
+  --bleed: var(--coc-side, 15.79%); /* = the page column's side inset; 15.79% = 12% of the section / the 76% column */
+  display: grid;
+  grid-auto-flow: column;
+  /* Capped at 340px (Oct 24 2026): on wide screens the cards ran ~450px and
+     the heroes looked small in them; now more of the row shows instead. */
+  grid-auto-columns: clamp(290px, (100% - 2 * 16px) / 2.75, 340px);
+  gap: 16px;
+  margin: 0 calc(-1 * var(--bleed));
+  padding: 184px var(--bleed) 64px; /* the tallest action pose (x1.12, below) stands ~178px above its card */
+  /* bottom: room for the hover glow (~50px below the card; the scroller clips it); the margin keeps the old gap */
+  margin-bottom: -40px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--bleed);
+  scrollbar-width: none;
+  /* Cards fade out at the screen edges instead of being sliced. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+}
+.hm-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* One hero. The render stands on the card and breaks out of its top edge.
+   Lighting, in the hero's colour (--acc): a spotlight pooling at the top
+   of the card, a lit top edge, a halo behind the hero, a rim light on the
+   render and a glowing floor under its feet. Hover turns it all up. */
+.hm-card {
+  --acc: 194, 59, 59; /* per-hero colour, set by coc-lobby.js */
+  --lit: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0 18px 18px;
+  background:
+    radial-gradient(90% 55% at 50% 0%, rgba(var(--acc), 0.34), rgba(var(--acc), 0.08) 55%, rgba(var(--acc), 0) 80%),
+    linear-gradient(180deg, #17181c 0%, #101114 100%);
+  scroll-snap-align: start;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.4s,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hm-card:hover,
+.hm-card.is-on {
+  --lit: 1.5;
+  transform: translateY(-4px);
+  box-shadow: var(--lb-shadow-hover), 0 0 0 1px rgba(var(--acc), 0.4), 0 26px 50px -26px rgba(var(--acc), 0.55);
+}
+.hm-card {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background-color: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+}
+.hm-art {
+  position: relative;
+  height: 150px;
+  margin: -48px -18px 0;
+  pointer-events: none;
+  /* Heroes drawn 12% bigger on desktop (phones: 82%, below), feet fixed. */
+  scale: 1.12;
+  transform-origin: 50% 100%;
+}
+/* The hero's Hero Hall banner, hanging from the card's top edge on the
+   left (its pole sits on the edge). Files are 84x91 (Duke 117x101), shown
+   at half size so they stay sharp on phones. */
+.hm-flag {
+  position: absolute;
+  top: -7px;
+  left: 16px;
+  z-index: 2;
+  width: 42px;
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.6));
+  transform-origin: 50% 0;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+/* The Duke's file has extra space around its pole (pole ~90 of 117px) --
+   sized so his pole matches the others' 42px. */
+.hm-flag[src*='dragon-duke'] {
+  width: 55px;
+  left: 10px;
+}
+/* A small swing on hover, like a flag catching air. */
+.hm-card:hover .hm-flag,
+.hm-card.is-on .hm-flag {
+  transform: rotate(-4deg);
+}
+
+/* Halo: the light source behind the hero. */
+.hm-art::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 78%;
+  height: 170px;
+  transform: translateX(-50%);
+  border-radius: 0;
+  background: radial-gradient(closest-side, rgba(var(--acc), calc(0.42 * var(--lit))), rgba(var(--acc), 0.1) 60%, transparent);
+  filter: blur(6px);
+  transition: background 0.4s;
+}
+.hm-art img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 198px;
+  width: auto;
+  transform: translateX(-50%);
+  /* rim light in the hero's colour + the contact shadow */
+  filter: drop-shadow(0 0 14px rgba(var(--acc), 0.45)) drop-shadow(0 18px 16px rgba(0, 0, 0, 0.7));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Hover: the still pose fades out and the action pose (wider -- swords,
+   spears, wings) fades in, fitted into the same box, feet on the floor.
+   Touch screens have no hover, so phones always show the still pose. */
+.hm-art .hm-pose {
+  width: auto; /* height comes per hero from coc-lobby.js (POSE_H) */
+  max-width: none;
+  opacity: 0;
+  transform: translateX(-50%) scale(0.96);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hm-art .hm-still {
+  transition:
+    opacity 0.25s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .hm-card:hover .hm-still {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.04);
+  }
+  .hm-card:hover .hm-pose {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+}
+/* Phones (Oct 24 2026): the card in the middle of the row (.is-on,
+   coc-lobby.js touchPose) changes pose by itself. */
+.hm-card.is-on .hm-still {
+  opacity: 0;
+  transform: translateX(-50%) scale(1.04);
+}
+.hm-card.is-on .hm-pose {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+/* The power-up as the pose changes (Oct 24 2026): one shockwave ring off the
+   floor and sparks rising off the hero, both in the hero's colour. */
+.hm-wave {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 70%;
+  aspect-ratio: 4 / 1;
+  translate: -50% 0;
+  border: 2px solid rgba(var(--acc), 0.8);
+  border-radius: 50%;
+  box-shadow: 0 0 16px rgba(var(--acc), 0.6), inset 0 0 12px rgba(var(--acc), 0.4);
+  opacity: 0;
+}
+.hm-card:hover .hm-wave,
+.hm-card.is-on .hm-wave {
+  animation: hm-wave 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes hm-wave {
+  from { opacity: 1; scale: 0.35; }
+  to { opacity: 0; scale: 1.6; }
+}
+.hm-sparks i {
+  position: absolute;
+  bottom: 14px;
+  left: var(--x);
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  box-shadow: 0 0 6px 2px rgba(var(--acc), 0.9);
+  opacity: 0;
+}
+.hm-card:hover .hm-sparks i,
+.hm-card.is-on .hm-sparks i {
+  animation: hm-spark var(--t) ease-out var(--d) infinite;
+}
+@keyframes hm-spark {
+  0% { opacity: 0; transform: translate(0, 0) scale(1); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), -140px) scale(0.3); }
+}
+/* The ground the hero stands on: a soft ellipse in the card's colour. */
+.hm-art::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 72%;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 0;
+  background: radial-gradient(closest-side, rgba(var(--acc), calc(0.6 * var(--lit))), rgba(var(--acc), 0.12) 70%, transparent);
+}
+.hm-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--lb-line);
+}
+.hm-name h3 {
+  margin: 0;
+  font-family: 'Oxanium', sans-serif;
+  font-size: 20px; /* was 15px (Nov 1 2026, Adrian: bigger) */
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #fff;
+}
+.hm-lvl {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--lb-faint);
+  white-space: nowrap;
+}
+.hm-lvl b {
+  color: var(--lb-muted);
+}
+
+
+/* Top 3 per hero (Oct 24 2026, Adrian: no progress bars, items a bit
+   bigger): medal rank | item socket | name | pick rate as quiet text. */
+.hm-eqs {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hm-eq {
+  display: grid;
+  grid-template-columns: 22px 48px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 6px 10px 6px 6px;
+  border-radius: var(--lb-r);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.hm-eq:hover,
+.hm-eq:focus-visible {
+  background: rgba(255, 255, 255, 0.045);
+}
+.hm-eq:focus-visible {
+  outline: 2px solid #f2f3f5;
+  outline-offset: -2px;
+}
+.hm-eq-pic {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 70%), var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.hm-eq-pic img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  transition: transform 0.25s var(--lb-ease);
+}
+.hm-eq:hover .hm-eq-pic img {
+  transform: scale(1.08);
+}
+.hm-eq-name {
+  overflow: hidden;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lb-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hm-eq-pct {
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--lb-muted);
+}
+/* Rank 1-3 as a medal: gold, silver, bronze. */
+.hm-eq-rank {
+  --medal: 205, 127, 50;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgb(var(--medal)), rgba(var(--medal), 0.65));
+  box-shadow: 0 0 0 2px var(--lb-edge), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  color: #141414;
+}
+.hm-eqs li:nth-child(1) .hm-eq-rank {
+  --medal: 240, 192, 90;
+}
+.hm-eqs li:nth-child(2) .hm-eq-rank {
+  --medal: 200, 208, 220;
+}
+/* The #1 pick also gets the gold socket. */
+.hm-eqs li:first-child .hm-eq-pic {
+  border-color: rgba(240, 192, 90, 0.45);
+  background: radial-gradient(circle at 50% 35%, rgba(240, 192, 90, 0.28), rgba(240, 192, 90, 0.04) 72%), var(--lb-well);
+}
+.hm-eqs li:first-child .hm-eq-pct {
+  color: #fff;
+}
+
+/* ---- TOP PLAYERS OF THE WEEK -------------------------------------------
+   (Oct 24 2026; was a podium + list beside a text column, ~750px tall.)
+   Header row like the other sections (title left, link right), then ONE
+   board: 1-5 | 6-10 side by side on desktop, a single column on phones.
+   The top three wear their medal colour on the rank and a faint wash. */
+.gt {
+  background: #0a0a0b;
+}
+.gt-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: brightness(0.7) saturate(0.8);
+}
+.gt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, #0a0a0b 0%, rgba(10, 10, 11, 0) 26%, rgba(10, 10, 11, 0) 74%, #0a0a0b 100%),
+    linear-gradient(to right, rgba(8, 8, 10, 0.94) 0%, rgba(8, 8, 10, 0.82) 45%, rgba(8, 8, 10, 0.6) 100%);
+}
+.gt-inner {
+  position: relative;
+  z-index: 2;
+  margin: 0 var(--coc-side, 12%);
+}
+.gt-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+.gt-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 6px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background-color: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  list-style: none;
+}
+.gt-row {
+  --medal: 255, 255, 255;
+  display: grid;
+  grid-template-columns: 26px 30px minmax(0, 1fr) 38px auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 6px 14px 6px 10px;
+  border-radius: var(--lb-r);
+  background-color: var(--lb-row);
+  box-shadow: var(--lb-row-ring);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.gt-row:hover,
+.gt-row:focus-visible {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.gt-row:focus-visible {
+  outline: 2px solid #f2f3f5;
+  outline-offset: -2px;
+}
+.gt-row--1 {
+  --medal: 240, 192, 90;
+}
+.gt-row--2 {
+  --medal: 200, 208, 220;
+}
+.gt-row--3 {
+  --medal: 205, 127, 50;
+}
+.gt-row--1,
+.gt-row--2,
+.gt-row--3 {
+  background-image: linear-gradient(90deg, rgba(var(--medal), 0.11), rgba(var(--medal), 0) 55%);
+  box-shadow: inset 0 0 0 1px rgba(var(--medal), 0.16);
+}
+.gt-rank {
+  display: grid;
+  place-items: center;
+  height: 24px;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--lb-faint);
+}
+.gt-row--1 .gt-rank,
+.gt-row--2 .gt-rank,
+.gt-row--3 .gt-rank {
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgb(var(--medal)), rgba(var(--medal), 0.65));
+  box-shadow: 0 0 0 2px var(--lb-edge), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+  color: #141414;
+}
+.gt-badge {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.gt-who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.gt-who b,
+.gt-who span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gt-who b {
+  font-family: 'Sora', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--lb-text);
+}
+.gt-who span {
+  font-family: 'Sora', sans-serif;
+  font-size: 11.5px;
+  color: var(--lb-faint);
+}
+/* Places moved since last week (same colours as the Leaderboards page). */
+.gt-move {
+  font-family: 'Sora', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--lb-faint);
+  text-align: right;
+  white-space: nowrap;
+}
+.gt-up {
+  color: #4fbf7a;
+}
+.gt-down {
+  color: #d05a5a;
+}
+.gt-new {
+  color: #e0b04f;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+/* Trophy count: league icon + number */
+.gt-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 72px;
+  font-family: 'Oxanium', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.gt-score img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* ---- FAQ (.qa, Oct 24 2026 rebuild) ------------------------------------
+   Help desk left (kicker, title, line, then the site's feedback box from
+   11layout.css "FEEDBACK BOX"), questions right, starting level with the
+   feedback box (not sticky, Nov 2 2026). Each question is a raised box; its answer opens into a well
+   inside it. Phones: header, questions, then the feedback box. */
+.qa {
+  position: relative;
+  overflow: clip; /* not hidden: hidden makes the section a scroll box, and the sticky column would stick to it instead of the page */
+  interpolate-size: allow-keywords; /* lets the answers open smoothly (Chrome); others just open */
+}
+.qa-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 56px;
+  margin: 0 var(--coc-side, 12%);
+}
+.qa-side [data-feedback] {
+  margin-top: 26px;
+}
+/* Desktop (Nov 2 2026, Adrian): the questions start level with the feedback
+   box, not the kicker. The side column unwraps into the grid: header lines
+   stack in column 1, then the box and the questions share the last row. */
+@media (min-width: 1201px) {
+  .qa-inner {
+    row-gap: 0;
+  }
+  .qa-side {
+    display: contents;
+  }
+  .qa-side > * {
+    grid-column: 1;
+  }
+  .qa-side [data-feedback],
+  .qa-list {
+    grid-row: 4;
+    margin-top: 26px;
+  }
+  /* The box stretches to the questions' height; the message field takes the extra room. */
+  .qa-side [data-feedback] {
+    align-self: stretch;
+    display: flex;
+  }
+  .qa-side .fb {
+    flex: 1;
+  }
+  .qa-side textarea.fb-field {
+    flex: 1;
+  }
+  .qa-list {
+    grid-column: 2;
+  }
+}
+
+.qa-list {
+  display: grid;
+  gap: 8px;
+}
+.qa-item {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  transition: background-color 0.2s;
+}
+.qa-item[open] {
+  background: var(--lb-box2);
+}
+.qa-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.3s var(--lb-ease),
+    content-visibility 0.3s allow-discrete;
+}
+.qa-item[open]::details-content {
+  block-size: auto;
+}
+.qa-item summary {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.qa-item summary::-webkit-details-marker {
+  display: none;
+}
+.qa-item summary:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+.qa-item summary:focus-visible {
+  outline: 2px solid #f2f3f5;
+  outline-offset: -2px;
+}
+.qa-ico {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 70%), var(--lb-well);
+  box-shadow: var(--lb-ring-well);
+}
+.qa-ico img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: grayscale(1);
+  transition: filter 0.25s;
+}
+.qa-item[open] .qa-ico img,
+.qa-item summary:hover .qa-ico img {
+  filter: none;
+}
+.qa-q {
+  font-family: 'Sora', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #e8eaee;
+}
+/* + that turns into - : a small grey key with two bars. */
+.qa-tog {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 2px solid var(--lb-edge);
+  border-radius: 5px;
+  background: var(--lb-raise);
+  box-shadow: var(--lb-btn);
+}
+.qa-tog::before,
+.qa-tog::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 2px;
+  margin: -2px 0 0 -5px;
+  border-radius: 1px;
+  background: #e6e8ec;
+  transition: transform 0.3s var(--lb-ease);
+}
+.qa-tog::after {
+  transform: rotate(90deg);
+}
+.qa-item[open] .qa-tog::after {
+  transform: rotate(0deg);
+}
+.qa-item[open] .qa-tog {
+  background: var(--lb-well);
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+.qa-a {
+  margin: 0 12px 12px 66px;
+  padding: 14px 16px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-well);
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.qa-a p {
+  margin: 0;
+  font-family: 'Sora', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: #a9aeb6;
+}
+.qa-a b {
+  font-weight: 600;
+  color: #e6e8ec;
+}
+
+/* ---- Phones / tablets ---------------------------------------------------- */
+@media (max-width: 1200px) {
+  .qa-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  /* One column: header, questions, then the feedback box. */
+  .qa-side {
+    display: contents;
+  }
+  .qa-list {
+    order: 1;
+    margin-top: 20px;
+  }
+  .qa-side [data-feedback] {
+    order: 2;
+    margin-top: 56px;
+  }
+}
+@media (max-width: 970px) {
+  .hm-inner,
+  .gt-inner,
+  .qa-inner {
+    margin: 0 5%;
+  }
+  .hm-top,
+  .gt-top {
+    display: block;
+  }
+  /* Phones (Oct 25 2026, Adrian): no subtitle; the link is the subtitle. */
+  .hm-actions {
+    margin-top: 8px;
+  }
+  .gt-top .art-all {
+    margin-top: 12px;
+  }
+  .gt-top {
+    margin-bottom: 18px;
+  }
+  /* Name on its own line, average level under it -- side by side, long
+     names (Barbarian King) wrapped to 2 lines and short ones didn't. */
+  .hm-name {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .hm-name h3 {
+    max-width: 100%;
+    font-size: 18px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Phones swipe; the arrows would only crowd the link. */
+  .hm-nav {
+    display: none;
+  }
+  .lb-kicker {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+  }
+  /* Same scroller; the phone column is 90% with 5% sides. The heroes are
+     drawn at 82% here, so the room above the cards shrinks with them
+     (was 160px of mostly empty space under the header). */
+  .hm-grid {
+    --bleed: 5.556%;
+    grid-auto-columns: min(78%, 340px);
+    gap: 12px;
+    padding-top: 108px; /* the phone's action pose (.is-on) stands ~103px above its card */
+    /* room for the card's glow below it (a scroller clips it, which left a
+       hard edge); the negative margin keeps the gap to the next section */
+    padding-bottom: 48px;
+    margin-bottom: -40px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hm-art {
+    scale: 0.82;
+    transform-origin: 50% 100%;
+  }
+  .hm-eq {
+    grid-template-columns: 22px 44px minmax(0, 1fr) auto;
+    column-gap: 10px;
+  }
+  .hm-eq-pic {
+    width: 44px;
+    height: 44px;
+  }
+  .hm-eq-pic img {
+    width: 36px;
+    height: 36px;
+  }
+  /* Phones only (Nov 1 2026, Adrian: much smaller; desktop keeps 14px). */
+  .hm-eq-name {
+    font-size: 11.5px;
+  }
+  .gt-bg {
+    object-position: 60% 50%;
+  }
+  .gt-board {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+    padding: 4px;
+  }
+  .gt-row {
+    grid-template-columns: 24px 28px minmax(0, 1fr) auto auto;
+    gap: 10px;
+    min-height: 50px;
+    padding: 6px 10px 6px 8px;
+  }
+  .gt-badge {
+    width: 28px;
+    height: 28px;
+  }
+  .gt-score {
+    min-width: 0;
+    font-size: 14px;
+  }
+  .gt-score img {
+    width: 18px;
+    height: 18px;
+  }
+  .qa-item summary {
+    grid-template-columns: 34px minmax(0, 1fr) 26px;
+    gap: 12px;
+    padding: 9px 10px;
+  }
+  .qa-ico {
+    width: 34px;
+    height: 34px;
+  }
+  .qa-ico img {
+    width: 26px;
+    height: 26px;
+  }
+  .qa-q {
+    font-size: 13.5px;
+  }
+  .qa-tog {
+    width: 26px;
+    height: 26px;
+  }
+  .qa-a {
+    margin: 0 10px 10px;
+    padding: 12px 14px;
+  }
+  .qa-a p {
+    font-size: 13px;
+  }
+  /* Phones open answers at once and fade them in. Animating the height
+     re-lays out this whole (long) page every frame, which stuttered on
+     phones; opacity + transform run on the GPU. */
+  .qa-item::details-content {
+    transition: none;
+  }
+  .qa-item[open] .qa-a {
+    animation: qa-in 0.2s var(--lb-ease);
+  }
+}
+@keyframes qa-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-card,
+  .hm-art img,
+  .hm-flag,
+  .hm-eq-pic img,
+  .qa-tog::before,
+  .qa-tog::after,
+  .qa-item::details-content {
+    transition: none;
+  }
+  .hm-card:hover .hm-wave,
+  .hm-card.is-on .hm-wave,
+  .hm-card:hover .hm-sparks i,
+  .hm-card.is-on .hm-sparks i {
+    animation: none;
+  }
+  .qa-item[open] .qa-a {
+    animation: none;
+  }
+}

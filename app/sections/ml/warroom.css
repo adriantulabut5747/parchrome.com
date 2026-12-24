@@ -59,7 +59,7 @@
 @media (hover: hover) { .lw-every tbody tr:hover > * { box-shadow: inset 0 0 0 40px rgba(255, 255, 255, 0.05); } }
 
 @media (max-width: 970px) {
-  .lw-top { padding-top: 32px; }
+  .lw-top { padding-top: 0; }
   .lw-form .cx-num { height: 44px; }
 }
 @media (max-width: 760px) {

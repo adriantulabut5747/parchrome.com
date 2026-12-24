@@ -1,0 +1,573 @@
+/* Article cards -- one horizontal strip of landscape cards, shared by every
+   game section (CoC first, CODM next). Game-neutral on purpose: the page
+   supplies its own heading; this file only styles the strip.
+
+   Markup (see /coc/ "Popular Articles"):
+     <div class="art-nav" data-for="TRACK_ID">‹ ›</div>   (optional, anywhere)
+     <div class="art-track" id="TRACK_ID">
+       <a class="art-card" href="...">           -- live article
+       <div class="art-card is-soon">           -- not written yet: greyed, no link
+         <div class="art-media"><img ...><div class="art-chips"><span class="art-cat">Guide</span><span class="art-soon">Coming soon</span></div></div>
+         <div class="art-body"><h3 class="art-title">...</h3><p class="art-dek">3-5 words</p></div>
+
+   Side inset: set --art-side on the page to its column inset (CoC uses
+   --coc-side). Desktop: the track sits inside the column and shows whole
+   cards only (4 / 3 / 2 by the track's own width, so a page sidebar or a
+   narrower column picks the right count); the ‹ › pair says there's more.
+   It used to bleed to the screen edge with a half card -- that ran past
+   every other section's right edge and read as overflow (Oct 2026).
+   Phones (<=970px): edge to edge, one card plus a peek of the next. */
+
+.art-track {
+  --art-gap: 16px;
+  display: flex;
+  gap: var(--art-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: var(--art-side, 5%);
+  /* Room for the hover lift and shadow (a scroller clips its overflow),
+     cancelled by the negative margin so the space around the strip is
+     exactly what the page sets. */
+  padding: 4px 0 12px;
+  margin-block: -4px -12px;
+  scrollbar-width: none;
+  container-type: inline-size;
+}
+.art-track::-webkit-scrollbar {
+  display: none;
+}
+
+.art-card {
+  flex: 0 0 calc((100% - 3 * var(--art-gap)) / 4);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background: #121316;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+a.art-card:hover {
+  transform: translateY(-3px);
+}
+a.art-card:focus-visible {
+  outline: 2px solid #c23b3b;
+  outline-offset: 2px;
+}
+
+.art-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0c0d0f;
+  overflow: hidden;
+}
+.art-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+a.art-card:hover .art-media img {
+  transform: scale(1.04);
+}
+
+.art-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 18px;
+}
+.art-title {
+  margin: 0;
+  font: 600 15px/1.4 'Sora', sans-serif;
+  color: #f2f3f5;
+  /* Two lines max, so every card in the row is the same height. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Not written yet: dimmed picture, a glass badge on it, no hover.
+   opacity: 11layout.css fades every [data-game-nav] .is-soon to 0.4 (meant
+   for nav entries); cards and rows do their own dimming below. */
+.art-card.is-soon,
+.art-row.is-soon {
+  cursor: default;
+  opacity: 1;
+}
+.art-card.is-soon .art-media img {
+  filter: grayscale(0.55) brightness(0.6);
+}
+/* Dek: 3-5 words under the title naming the payoff (Adrian's rule, Oct 2026).
+   One line; ellipsis if a long one slips through. */
+.art-card.is-soon .art-title {
+  color: #a9adb3;
+}
+/* Top-right chip stack on the picture (top-left is the watermark's):
+   category, then "Coming soon" under it on soon cards. */
+.art-chips {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+.art-cat {
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: rgba(10, 10, 12, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font: 800 10px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #e0605f;
+}
+.art-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 10, 12, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font: 800 9.5px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #fff;
+}
+.art-soon::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e0a33a;
+}
+
+/* ‹ › pair -- same look as the /coc/ heroes row's .hm-nav. Desktop only:
+   phones swipe. */
+.art-nav {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  background: rgba(18, 19, 23, 0.75);
+}
+.art-nav button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.art-nav button + button {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+.art-nav svg {
+  width: 17px;
+  height: 17px;
+}
+.art-nav button:hover:not(:disabled),
+.art-nav button:focus-visible {
+  background: rgba(194, 59, 59, 0.22);
+}
+.art-nav button:disabled {
+  color: rgba(255, 255, 255, 0.22);
+  cursor: default;
+}
+
+@container (max-width: 1099px) {
+  .art-card {
+    flex-basis: calc((100% - 2 * var(--art-gap)) / 3);
+  }
+}
+@container (max-width: 759px) {
+  .art-card {
+    flex-basis: calc((100% - var(--art-gap)) / 2);
+  }
+}
+@media (max-width: 970px) {
+  .art-nav {
+    display: none;
+  }
+  .art-track {
+    --art-gap: 12px;
+    margin-inline: 0;
+    padding-inline: var(--art-side, 5%);
+    scroll-padding-inline: var(--art-side, 5%);
+  }
+  .art-track .art-card {
+    flex-basis: 78%;
+  }
+  .art-title {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-card,
+  .art-media img {
+    transition: none;
+  }
+}
+
+/* Holds the strip's height while article-cards.js fetches the cards. */
+.art-track:empty {
+  min-height: 280px;
+}
+
+/* ---- Feed (/articles/, /articles/coc/) ---------------------------------
+   A grid of cards (Adrian's pick, Oct 9 2026; was one ONE Esports-style
+   list whose rows ran ~1000px wide with the tag stranded at the far right).
+   Picture on top with the category on it (top right) and the Parcore
+   watermark (top left); title in full, never cut off; dek; game and month.
+   No card boxes: the rounded picture is the card. 3 across at most (the
+   .ah column caps at 1240px), 2 on small laptops, 1 on phones. */
+.art-feed {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 44px 28px;
+  align-items: start;
+}
+.art-row {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.art-row[hidden] {
+  display: none;
+}
+.art-row-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0c0d0f;
+  box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.9);
+  transition: box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+}
+.art-row-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+a.art-row:hover .art-row-media {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 36px -18px rgba(0, 0, 0, 0.95);
+}
+a.art-row:hover .art-row-media img {
+  transform: scale(1.04);
+}
+a.art-row:hover .art-title {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(224, 96, 95, 0.7);
+  text-underline-offset: 4px;
+}
+a.art-row:focus-visible {
+  outline: 2px solid #c23b3b;
+  outline-offset: 6px;
+  border-radius: 0;
+}
+.art-row-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+/* The tag beside the title is the old list's; the chip on the picture
+   replaced it. */
+.art-row-meta {
+  margin: 2px 0 0;
+  font: 600 12px/1.4 'Sora', sans-serif;
+  color: #7a7d82;
+}
+.art-row-meta time { font: inherit; }
+.art-row .art-title {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  font-size: 17px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+/* "Clash of Clans · Guide" under the title (Oct 26 2026: replaced the dek),
+   all grey, then the date line (.art-row-meta). */
+.art-row-tags {
+  margin: 0;
+  font: 600 13px/1.4 'Sora', sans-serif;
+  color: #a9adb3;
+}
+.art-row.is-soon .art-row-media img {
+  filter: grayscale(0.55) brightness(0.6);
+}
+.art-row.is-soon .art-title {
+  color: #a9adb3;
+}
+.art-row.is-soon .art-row-tags {
+  color: #80858c;
+}
+/* Category chip on the picture, top right (also the hub cover's). */
+.art-row-cat {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 1;
+  padding: 5px 8px;
+  border-radius: 0;
+  background: #b4b8be;
+  font: 800 10px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #111214;
+  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+/* "Read" mark (Oct 26 2026): articles this browser has opened (localStorage
+   "art-read", article-cards.js). Bottom left of the picture, so the
+   watermark (top left) and category (top right) stay where they are. */
+.art-read-mark {
+  position: absolute;
+  left: 9px;
+  bottom: 9px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 4px 6px;
+  background: rgba(10, 10, 12, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font: 800 10px/1 'Oxanium', sans-serif;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #e6e8ec;
+  pointer-events: none;
+}
+.art-read-mark svg { width: 12px; height: 12px; fill: none; stroke: #e86a6a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+/* Read articles step back a little; new ones keep the eye. */
+.art-row.is-read .art-row-media img { filter: saturate(0.7) brightness(0.85); }
+
+@media (max-width: 970px) {
+  /* Phones: one column, rows split by a hairline as before. */
+  .art-feed {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .art-row {
+    gap: 12px;
+    padding: 20px 0 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .art-row:first-child {
+    padding-top: 4px;
+  }
+  .art-row-body {
+    gap: 6px;
+  }
+}
+
+/* ---- "Read next" card inside an article (.art-next[data-article]) ----
+   One compact row: picture, label, title, game · dek, arrow. */
+.art-next-card {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 18px 12px 12px;
+  background: #1a1b1f;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+a.art-next-card:hover {transform: translateY(-2px); }
+a.art-next-card:focus-visible { outline: 2px solid #c23b3b; outline-offset: 2px; }
+.art-next-media { aspect-ratio: 16 / 9; border-radius: 0; overflow: hidden; background: #0c0d0f; }
+.art-next-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art-next-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; font-family: 'Sora', sans-serif; }
+.art-next-body * { font-family: inherit; }
+.art-next-label {
+  font: 800 10px/1 'Oxanium', sans-serif !important;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: #e0605f;
+}
+.art-next-body strong { font-size: 16px; font-weight: 650; line-height: 1.35; color: #fff; }
+.art-next-body > span:last-child { font-size: 13px; color: #8b9097; }
+.art-next-card > svg { width: 20px; height: 20px; color: #8b9097; transition: transform 0.2s, color 0.2s; }
+a.art-next-card:hover > svg { color: #fff; transform: translateX(3px); }
+.art-next-card.is-soon { opacity: 1; cursor: default; }
+.art-next-card.is-soon .art-next-media img { filter: grayscale(0.55) brightness(0.6); }
+.art-next-card.is-soon strong { color: #c8cbcd; }
+a.art-next-card:hover {
+  border-color: var(--lb-edge);
+  background-color: var(--lb-box-hover);
+  box-shadow: var(--lb-shadow-hover);
+}
+a.art-next-card {
+  transition: transform 0.25s var(--lb-ease), box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.art-next-card {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background-color: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  overflow: hidden;
+}
+@media (max-width: 970px) {
+  .art-next-card { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; }
+  .art-next-card > svg { display: none; }
+  .art-next-body strong { font-size: 15px; }
+}
+
+/* ---- Watermark on article thumbnails (Adrian's pick, Oct 2026) ----------
+   Favicon + "Parcore" (the author) in a small glass badge, top-left of every card
+   picture: the /coc/ Popular Articles strip and the /articles/ feed rows.
+   Not on the pictures inside an article. Page overlay only: the image files
+   stay clean. */
+.art-media::before,
+.art-row-media::before,
+.ah-hot-media::before {
+  content: '';
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: url('/icons/parchrome-logo.svg') center / cover;
+  pointer-events: none;
+}
+.art-media::after,
+.art-row-media::after,
+.ah-hot-media::after {
+  content: 'Parcore';
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 1;
+  padding: 4px 8px 4px 23px;
+  border-radius: 0;
+  background: rgba(10, 10, 12, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font: 700 10px/14px 'Oxanium', sans-serif;
+  letter-spacing: 0.4px;
+  color: rgba(255, 255, 255, 0.9);
+  pointer-events: none;
+}
+
+/* Parcore watermark chip (/icons/parchrome-logo.svg + name), top left of strip-card
+   pictures (.art-card .asp-wm below). */
+.asp-wm {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 11px 3px 3px;
+  border-radius: 5px;
+  background: rgba(10, 10, 11, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+  font-family: 'Sora', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f2f3f5;
+  pointer-events: none;
+}
+.asp-wm span { font-family: inherit; }
+.asp-wm img {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+/* SLIDES, the progress line + arrows and the "All articles" link moved to
+   11layout.css "ARTICLE STRIP" (Oct 21 2026): one look on every page. */
+
+/* Strip card extras (Oct 2026): the Parcore watermark on the picture (same
+   chip as the spotlight's .asp-wm, a size down) and the month under the dek,
+   pinned to the card's foot so the dates line up across the row. */
+.art-card .asp-wm {
+  top: 10px;
+  left: 10px;
+  gap: 6px;
+  padding: 2px 10px 2px 2px;
+  font-size: 11.5px;
+}
+.art-card .asp-wm img {
+  width: 20px;
+  height: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  a.art-card:hover {
+    transform: translateY(-3px);
+  }
+}
+a.art-card:hover {
+  border-color: var(--lb-edge);
+  background-color: var(--lb-box-hover);
+  box-shadow: var(--lb-shadow-hover);
+}
+a.art-card {
+  transition: transform 0.25s var(--lb-ease), box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.art-card {
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background-color: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  overflow: hidden;
+}
+.art-chips {
+  top: 10px;
+  right: 10px;
+}
+.art-body {
+  flex: 1;
+}
+.art-date {
+  margin-top: auto;
+  padding-top: 6px;
+  font: 600 11.5px/1.3 'Sora', sans-serif;
+  color: #80858c;
+}
+
+/* Phones: the picture chips drop their frosted glass for a slightly denser
+   fill. Each backdrop-filter is its own blur pass, a strip holds ~24 of them,
+   and phones redo them every scroll frame (the /coc/ scroll lag, Oct 27 2026). */
+@media (max-width: 970px) {
+  .art-cat,
+  .art-soon,
+  .art-read-mark,
+  .ah-hot-media::after,
+  .asp-wm {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(10, 10, 12, 0.8);
+  }
+}

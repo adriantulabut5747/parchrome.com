@@ -61,6 +61,8 @@ for (const p of pages) {
   if (fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
   n++;
 }
+// /articles/ and the lobbies fetch /articles.json. public/ holds a copy that isn't committed, so the list always comes from app/data.
+fs.copyFileSync('app/data/articles.json', path.join(client, 'articles.json'));
 // Not-found page for static hosts: the app shell shows its own message.
 const fallback = path.join(client, '__spa-fallback.html');
 if (fs.existsSync(fallback)) fs.copyFileSync(fallback, path.join(client, '404.html'));

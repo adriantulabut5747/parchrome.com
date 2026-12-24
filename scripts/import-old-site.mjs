@@ -69,6 +69,7 @@ function copyStatic(dir) {
     fs.mkdirSync(path.dirname(to), { recursive: true });
     const a = fs.statSync(from);
     const b = fs.existsSync(to) && fs.statSync(to);
+    if (b && path.extname(to) === '.css') continue; // the stylesheets are edited here now
     if (!b || b.size !== a.size || b.mtimeMs < a.mtimeMs) fs.copyFileSync(from, to);
   }
 }

@@ -1,0 +1,1182 @@
+/* MINECRAFT HERO + SECTION TABS -- one file for every Minecraft banner (Java pages, tools). See the TABS block at the end. */
+/* ---- HERO ---------------------------------------------------
+   Full-bleed featured world. The bottom edge steps up in blocks on
+   the right (clip-path), so the photo ends like a Minecraft cliff. */
+.mch-hero {
+  --step: clamp(14px, 1.6vw, 24px);
+  position: relative;
+  display: block;
+  min-height: clamp(460px, 40vw, 620px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b0c0e;
+  color: #fff;
+  text-decoration: none;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--step) * 3), 91% calc(100% - var(--step) * 3),
+    91% calc(100% - var(--step) * 2), 82% calc(100% - var(--step) * 2), 82% calc(100% - var(--step)),
+    73% calc(100% - var(--step)), 73% 100%, 0 100%);
+}
+.mch-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transform: scale(1.02);
+  transition: transform 0.9s var(--mch-ease);
+}
+.mch-hero:hover .mch-hero-bg {
+  transform: scale(1.05);
+}
+.mch-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(100deg, rgba(9, 9, 10, 0.95) 0%, rgba(9, 9, 10, 0.86) 34%, rgba(9, 9, 10, 0.45) 64%, rgba(9, 9, 10, 0.15) 100%),
+    linear-gradient(0deg, rgba(9, 9, 10, 0.7) 0%, rgba(9, 9, 10, 0) 45%);
+}
+.mch-hero:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -6px;
+}
+.mch-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: inherit;
+  padding-top: 96px;
+  padding-bottom: calc(var(--step) * 3 + 40px);
+  /* border-box (so min-height can inherit the hero's), so the width cap
+     has to include the side padding to line up with .mch-frame below. */
+  box-sizing: border-box;
+}
+.mch-hero-title {
+  margin: 22px 0 0;
+  font-family: 'Orbitron Title', sans-serif !important;
+  font-size: calc(clamp(33px, 3.6vw, 60px) + 2px); /* = /coc/ .ch-title */
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+}
+.mch-hero-title span {
+  display: block;
+  font-family: inherit !important;
+  color: inherit; /* white, like the rest of the title (Adrian, Oct 26 2026: no red in headers) */
+}
+.mch-hero-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  margin-top: 30px;
+}
+.mch-hero-stats {
+  display: flex;
+  margin: 0;
+}
+.mch-hero-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding: 0 24px;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+.mch-hero-stats > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.mch-hero-stats dt {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+.mch-hero-stats dd {
+  margin: 0;
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+.mch-hero-stats .is-zero dd,
+.mch-hero-stats .is-zero dt {
+  color: var(--mch-red);
+}
+@media (max-width: 970px) {
+  .mch-hero {
+    --step: 12px;
+    min-height: 0;
+    margin-top: 0;
+  }
+  .mch-hero::after {
+    background: linear-gradient(0deg, rgba(9, 9, 10, 0.97) 34%, rgba(9, 9, 10, 0.7) 64%, rgba(9, 9, 10, 0.3) 100%);
+  }
+  .mch-hero-inner {
+    padding-top: 180px;
+    padding-bottom: calc(var(--step) * 3 + 24px);
+  }
+  .mch-hero-title {
+    margin-top: 16px;
+    font-size: 32px; /* = /coc/ .ch-title on phones */
+    letter-spacing: -0.5px;
+  }
+  .mch-hero-foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 22px;
+    width: 100%;
+    margin-top: 22px;
+  }
+  .mch-hero-stats dd {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mch-hero-bg {
+    transition: none;
+  }
+  .mch-hero:hover .mch-hero-bg {
+    transform: none;
+  }
+}
+/* ---- PAGE BANNER (Oct 12): the hero as the page header ------------------
+   Forest shot (minecrafticons/mc-java-banner.jpg, 736px wide: soft when
+   stretched, so the scrim stays heavy on the left where the type sits).
+   Not a link any more; the CTA is. Versions sit where the stats were. */
+.mch-hero--page {
+  min-height: clamp(420px, 34vw, 540px);
+}
+.mch-hero--page .mch-hero-bg {
+  object-position: center 55%;
+}
+/* Tool pages' Creaking image: crop near its top so the mob's head clears the bar. */
+.mch-hero--page .mch-hero-bg[src$='mc-tools-banner.webp'] {
+  object-position: center 10%;
+}
+.mch-hero--page:hover .mch-hero-bg {
+  transform: scale(1.02);
+}
+.mch-hero-ver > div {
+  flex-direction: column;
+  gap: 5px;
+}
+.mch-hero-ver dd {
+  font-size: 19px;
+}
+.mch-hero-ver .mch-hero-age {
+  font-family: 'Sora', sans-serif !important;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+}
+.mch-hero-age .hlu-long {
+  display: none;
+}
+.mch-hero-age .hlu-short {
+  display: inline;
+}
+@media (max-width: 970px) {
+  .mch-hero--page {
+    min-height: 0;
+  }
+  .mch-hero--page .mch-hero-inner {
+    padding-top: 150px;
+    padding-bottom: 44px;
+  }
+  .mch-hero-ver dd {
+    font-size: 16px;
+  }
+}
+/* The forest shot is already dark: a lighter scrim than the old hero's,
+   dark only behind the text column on the left. */
+.mch-hero--page::after {
+  background:
+    linear-gradient(90deg, rgba(9, 9, 10, 0.86) 0%, rgba(9, 9, 10, 0.6) 32%, rgba(9, 9, 10, 0.1) 62%, rgba(9, 9, 10, 0) 100%),
+    linear-gradient(0deg, rgba(9, 9, 10, 0.55) 0%, rgba(9, 9, 10, 0) 40%);
+}
+.mch-hero--page .mch-hero-bg {
+  filter: brightness(1.15) saturate(1.1);
+}
+@media (max-width: 970px) {
+  .mch-hero--page::after {
+    background: linear-gradient(0deg, rgba(9, 9, 10, 0.95) 30%, rgba(9, 9, 10, 0.5) 62%, rgba(9, 9, 10, 0.05) 100%);
+  }
+}
+.mch-hero-inner {
+  box-sizing: border-box;
+}
+/* ---- BANNER v3 (Oct 12) ------------------------------------------------
+   Flat bottom edge (the stepped block cut is gone), a soft fade into the
+   page instead. Two columns inside the page width: the title block left,
+   "From Mojang" (moved up from under the banner) right. Grass block in the
+   eyebrow marks it as Java Edition. */
+.mch-hero,
+.mch-hero--page {
+  clip-path: none;
+  min-height: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.mch-hero--page::after {
+  background:
+    linear-gradient(90deg, rgba(13, 14, 16, 0.9) 0%, rgba(13, 14, 16, 0.62) 34%, rgba(13, 14, 16, 0.2) 60%, rgba(13, 14, 16, 0.55) 100%),
+    linear-gradient(0deg, #0d0e10 0%, rgba(13, 14, 16, 0) 38%);
+}
+.mch-hero--page .mch-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  align-items: end;
+  gap: 48px;
+  padding-top: 112px;
+  padding-bottom: 56px;
+}
+.mch-hero-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+/* From Mojang panel. */
+.mch-hero-news {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  overflow: hidden;
+}
+.mch-hero-news-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.mch-hero-news-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font: 900 13px/1 'Orbitron', sans-serif !important;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #eceef1;
+}
+.mch-hero-news .mch-more {
+  font-size: 13px;
+}
+.mch .mch-hero-news .mch-wire-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mch .mch-hero-news .vt-log-row {
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(13, 14, 16, 0.82);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.9);
+}
+.mch .mch-hero-news .vt-log-row:hover {
+  background: rgba(20, 21, 25, 0.92);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.mch .mch-hero-news .vt-log-thumb {
+  width: 104px;
+  height: 58px;
+}
+.mch .mch-hero-news .vt-log-headline {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+}
+.mch .mch-hero-news .vt-feed-skel {
+  height: 80px;
+}
+@media (max-width: 1199px) {
+  .mch-hero--page .mch-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-top: 88px;
+    padding-bottom: 40px;
+  }
+  .mch-hero-news {
+    max-width: 720px;
+  }
+  .mch .mch-hero-news .mch-wire-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 970px) {
+  .mch-hero--page::after {
+    background: linear-gradient(0deg, #0d0e10 8%, rgba(13, 14, 16, 0.86) 45%, rgba(13, 14, 16, 0.35) 80%, rgba(13, 14, 16, 0.15) 100%);
+  }
+  .mch-hero--page .mch-hero-inner {
+    gap: 28px;
+    padding-top: 140px;
+    padding-bottom: 28px;
+  }
+  .mch .mch-hero-news .mch-wire-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mch .mch-hero-news .vt-log-row {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+  .mch .mch-hero-news .vt-log-thumb {
+    width: 92px;
+    height: 52px;
+  }
+}
+@media (max-width: 1199px) {
+  .mch-hero--page .mch-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* ---- BANNER SIZE (Oct 12) ---------------------------------------------
+   One step up from the original, not a full screen: fits the title block
+   and the three news cards with room to breathe. */
+.mch-hero--page .mch-hero-inner {
+  min-height: clamp(460px, 34vw, 560px);
+  padding-top: clamp(96px, 7vw, 120px);
+  padding-bottom: clamp(72px, 6vw, 96px);
+  align-items: end;
+}
+.mch-hero--page .mch-hero-title {
+  font-size: clamp(38px, 3.8vw, 62px);
+}
+@media (max-width: 1199px) {
+  .mch-hero--page .mch-hero-inner {
+    min-height: 0;
+  }
+}
+@media (max-width: 970px) {
+  .mch-hero--page .mch-hero-inner {
+    padding-top: 150px;
+  }
+  .mch-hero--page .mch-hero-title {
+    font-size: 34px;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1600px) {
+  .mch-hero--page .mch-hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+    gap: 32px;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1440px) {
+  .mch-hero--page .mch-hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(290px, 330px);
+  }
+}
+@media (max-width: 970px) {
+  .mch-hero--page .mch-hero-inner {
+    gap: 0;
+    padding-top: 64px;
+    padding-bottom: 22px;
+  }
+  .mch-hero--page .mch-hero-title {
+    font-size: 30px;
+  }
+  .mch-hero--page .mch-hero-foot {
+    margin-top: 16px;
+  }
+  .mch-hero--page .mch-hero-inner > .mch-hero-news {
+    display: none;
+  }
+}
+/* From Mojang: the list loads five (data-count); the hero column shows three,
+   phones (moved under the page by mc-home.js) show all five. */
+.mch-hero-inner .mch-wire-list > :nth-child(n + 4) {
+  display: none;
+}
+/* ---- DISCOVER HEADLINE (Oct 20 2026) --------------------------------------
+   "Find your next / world." -- the red word cycles through the hotbar's
+   sections (inline script in minecraft/java/index.html) with a chat caret
+   after it. Swap = a short drop out / rise in; reduced motion keeps word one. */
+/* ---- Fixes (Oct 20 2026) ---------------------------------------------------
+   Version ages read "updated 35 days ago" everywhere (the bare "35d" said
+   nothing). Popular articles keep "View all" on the title's row on phones.
+   Phones can't hover, so the greyed hotbar icons never lit up: lift them. */
+.mch-hero-age .hlu-long { display: inline; }
+.mch-hero-age .hlu-short { display: none; }
+
+
+/* ---- TABS (Oct 21 2026; tray Oct 21 2026) ----------------------------------
+   The CoC TH pages' Layouts / Army / Tools recipe (th-layouts.css "TABS + CARD
+   ACTIONS") as one control: a single sunken well (the tray) holds every tab, and
+   the page you're on rises out of it as the raised grey key. Eight separate wells
+   floating on the banner photo read as loose blobs; one tray reads as one piece
+   of UI. Oxanium caps, the page's More-sheet picture on the left, tabs sized to
+   their text (8-19 of them). "Soon" pages are dimmed spans. mc-java.js fills
+   .mch-nav (renderMobileNav): the Java sections, or on tool pages "All tools" +
+   every tool. The tray sits across the banner's bottom hairline, half on the
+   photo and half on the page: the negative margin below is half its height
+   (--mch-tray-h), so the banner ends at the tray's middle. That needs the banner
+   to stop clipping (overflow visible), so its photo loses the 2% zoom that the
+   clip used to hide. Desktop: the full page column, tabs sharing out the spare width, scrolling inside itself, with
+   arrows (from mc-java.js) while more tabs sit past a side. Phones: edge to edge,
+   tabs running off the screen so it reads as a strip you can scroll. */
+.mch-hero--page {
+  overflow: visible;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.mch-hero--page .mch-hero-bg,
+.mch-hero--page:hover .mch-hero-bg {
+  transform: none;
+}
+.mch-hero--page .mch-hero-inner {
+  padding-bottom: 28px;
+}
+.mch-hero-tabs {
+  --mch-tray: var(--lb-well, #121317);
+  --mch-tray-h: 68px; /* 48px tab + 2x8px padding + 2x2px edge */
+  position: relative;
+  z-index: 2;
+  margin-bottom: calc(var(--mch-tray-h) / -2 - 1px); /* -1px: the hairline */
+}
+.mch-nav {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px;
+  border: 2px solid var(--lb-edge, #060708);
+  border-radius: calc(var(--lb-r, 6px) + 3px);
+  background: var(--mch-tray);
+  box-shadow:
+    inset 0 3px 0 rgba(0, 0, 0, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 24px -10px rgba(0, 0, 0, 0.7);
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.mch-nav::-webkit-scrollbar {
+  display: none;
+}
+.mch-nav-tab {
+  display: flex;
+  flex: 1 0 auto; /* share out spare width; never squash (scrolls instead) */
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 0 11px 0 8px; /* icon side a touch tighter: the picture carries its own air */
+  border: 2px solid transparent; /* the picked key's edge, reserved so nothing shifts */
+  border-radius: var(--lb-r, 6px);
+  font-family: 'Sora', sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #8b9099;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.mch-nav-tab img {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+a.mch-nav-tab:hover {
+  background: #1a1b21;
+  color: #c9ccd2;
+}
+.mch-nav-tab.active,
+a.mch-nav-tab.active:hover {
+  border-color: var(--lb-edge, #060708);
+  background: var(--lb-raise, #2a2c35);
+  box-shadow: var(--lb-btn);
+  color: #fff;
+}
+a.mch-nav-tab.active:hover {
+  background: var(--lb-raise-hover, #32343e);
+}
+.mch-nav-tab.is-soon {
+  color: #5d616b;
+  cursor: default;
+}
+.mch-nav-tab.is-soon img {
+  opacity: 0.45;
+  filter: saturate(0.4);
+}
+.mch-nav-tab:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+@media (max-width: 970px) {
+  .mch-hero--page .mch-hero-inner {
+    padding-bottom: 16px;
+  }
+  /* Edge to edge: the frame's side padding moves inside the tray, so the first
+     tab still lines up with the title (--coc-side is a %, of the same width). */
+  .mch-hero-tabs {
+    --mch-tray-h: 60px; /* 44px tab + 2x6px padding + 2x2px edge */
+    padding-inline: 0;
+  }
+  .mch-nav {
+    padding: 6px var(--coc-side);
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .mch-hero-tabs .mch-nav-arrow--l {
+    left: 0;
+    border-radius: 0;
+  }
+  .mch-hero-tabs .mch-nav-arrow--r {
+    right: 0;
+    border-radius: 0;
+  }
+  .mch-nav-tab {
+    flex: none;
+    min-height: 44px;
+    padding: 0 9px 0 7px;
+  }
+  .mch-nav-tab img {
+    width: 20px;
+    height: 20px;
+  }
+}
+/* Scroll arrows: inside the tray's edge, a fade into the tray with a chevron. */
+.mch-nav-arrow {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  display: flex;
+  align-items: center;
+  width: 56px;
+  padding: 0 8px;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+}
+.mch-nav-arrow[hidden] {
+  display: none;
+}
+.mch-nav-arrow--l {
+  left: calc(var(--coc-side) + 2px);
+  justify-content: flex-start;
+  border-radius: var(--lb-r, 6px) 0 0 var(--lb-r, 6px);
+  background: linear-gradient(90deg, var(--mch-tray) 50%, transparent);
+}
+.mch-nav-arrow--r {
+  right: calc(var(--coc-side) + 2px);
+  justify-content: flex-end;
+  border-radius: 0 var(--lb-r, 6px) var(--lb-r, 6px) 0;
+  background: linear-gradient(270deg, var(--mch-tray) 50%, transparent);
+}
+.mch-nav-arrow svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+.mch-nav-arrow:hover svg {
+  color: var(--mch-red);
+}
+@media (hover: none) {
+  .mch-nav-arrow {
+    display: none;
+  }
+}
+
+/* ---- SLIM BANNER (Oct 21 2026) ----------------------------------------------
+   From Mojang loses its box: header row (title | plain "All updates ->" link, red
+   arrow) over a hairline, then the news cards as they were. The description line
+   is gone from the markup; the versions sit under the title instead. Desktop: the
+   whole banner, tabs included, shows 510px (or more if the content needs it);
+   phones keep their own spacing. */
+.mch-hero-news {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.mch-hero-news .mch-more,
+.mch-hero-news .mch-more:hover {
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.mch-hero-news .mch-more {
+  color: #e6e8ec;
+}
+.mch-hero-news .mch-more:hover {
+  color: #fff;
+}
+.mch-hero-news .mch-more svg {
+  color: var(--mch-red);
+}
+@media (min-width: 971px) {
+  .mch-hero--page {
+    display: flex;
+    flex-direction: column;
+    min-height: 558px; /* 510px visible: its top 48px sits under the 64px desktop bar */
+  }
+  /* Title block and From Mojang centred in the visible band between the bar and
+     the tabs: the extra 48px on top is the part hidden under the bar. */
+  .mch-hero--page .mch-hero-inner {
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+    align-content: center;
+    padding-top: calc(48px + 28px);
+    padding-bottom: 28px;
+  }
+}
+/* Phones: a taller banner, about 340px (was 64px top / 14px bottom), title block
+   centred between the bar and the tabs. Top is 18px less than bottom because the
+   title's line box adds that much space above the letters. */
+@media (max-width: 970px) {
+  .mch-hero--page .mch-hero-inner {
+    padding-top: 67px;
+    padding-bottom: 85px;
+  }
+}
+
+/* ---- GROUND (Oct 21 2026) --------------------------------------------------
+   Everything under the banner wears /coc/'s .layouts-box ground (coc/index.html):
+   near-black #0a0a0b with the same film grain, lit from the top by a wide grey
+   glow and a whisper of the #c23b3b accent. CoC paints those glows on the
+   section's own background; here the section under the banner differs per page,
+   so the banner hangs them below its bottom hairline as ::before, sent behind
+   the page content (z-index -1). For that the banner must not be a stacking
+   context (no isolation / z-index on .mch-hero--page; its photo, scrim, text and
+   tray stack inside .coc-content instead) and .coc-content must be one.
+   Oct 28 2026 (Adrian): every sub-page, tools included (.mt-page too: their
+   #1b1c22 boxes stand clear of it), now wears the blackstone ground below; only
+   the lobby (body.mc-lobby) keeps this film grain. */
+body.mc-lobby .coc-main,
+body.mc-lobby .coc-content {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.5' intercept='-0.215'/%3E%3CfeFuncG type='linear' slope='0.5' intercept='-0.215'/%3E%3CfeFuncB type='linear' slope='0.5' intercept='-0.215'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E") 0 0 / 220px 220px,
+    #0a0a0b;
+}
+/* The blackstone ground: polished blackstone a hair off #0a0a0b, one 64px tile
+   (baked by _tools/ground/blackstone.py; stone up close, a calm dark field from
+   reading distance). Scrolls with the page: no fixed background (phones). */
+body.mc-home:not(.mc-lobby) .coc-main,
+body.mc-home:not(.mc-lobby) .coc-content {
+  background: url('/images/minecraft/ground-blackstone.png') 0 0 / 64px 64px, #0a0a0b;
+}
+/* Discover's chapter bands (mc-home.css CHAPTERS) each painted #0d0e10 over it:
+   they go see-through so the one ground + glow shows. Their edges stay. The
+   Play chapter keeps its deepslate pit (Adrian's pick). */
+body.mc-home:not(.mt-page) .mch-ch:not(.mch-ch--play) {
+  background: transparent;
+}
+/* Popular commands / servers (Build chapter): one subtle step lighter than
+   the ground (Adrian, Oct 21 2026). */
+/* Solid ground (Nov 2 2026, Adrian): the deepslate pit's floor fades to #0d0e10
+   and the blackstone tile never met it cleanly, so what follows a pit is flat
+   #0d0e10. A pit keeps only its first section; .mch-ch--cont is the rest of it,
+   split into its own chapter with no top spacing so the sections stay 96px
+   (phones 56px) apart, same as before the split. */
+body.mc-home:not(.mt-page) .mch-ch.mch-ch--solid {
+  background: #0d0e10;
+}
+.mch-ch.mch-ch--cont {
+  padding-top: 0;
+}
+.mch-ch--cont .mch-frame > .mch-sec:first-of-type {
+  margin-top: 0;
+}
+/* A trailing margin used to fold into the 96px gap; at a pit's end it would add to it (Commands' Where to paste). */
+.mch-vs:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 970px) {
+  .mch-ch--cont .mch-frame > .mch-sec:first-of-type {
+    margin-top: 24px; /* + the pit's 32px bottom padding = 56 */
+  }
+}
+/* mc-java.css's 80% black sheet over .coc-content (the old dirt wallpaper's
+   dimmer; mc-tool.css drops it too) was hidden under those bands. */
+body.mc-home:not(.mt-page) .coc-content::before {
+  display: none;
+}
+body.mc-home .coc-content {
+  isolation: isolate;
+}
+body.mc-home .mch-hero--page {
+  isolation: auto;
+}
+
+/* ---- SPACE UNDER THE TABS (Oct 21 2026) -------------------------------------
+   One rhythm on every Minecraft page: the first thing under the tray (a section
+   title, the Worlds feature card, a tool box) starts 64px below the tray's bottom
+   edge on desktop, 40px on phones. The pages' own first-section spacing was set
+   for a banner with nothing hanging off it; the tray now eats half of it, so the
+   banner adds the difference back as margin. Measured per page type (title-first
+   pages 51 / 16px before, Mob Summon's box 18 / 18px). */
+body.mc-home .mch-hero--page {
+  margin-bottom: 13px;
+}
+body.mc-home.mt-page .mch-hero--page {
+  margin-bottom: 46px;
+}
+@media (max-width: 970px) {
+  body.mc-home .mch-hero--page,
+  body.mc-home.mt-page .mch-hero--page {
+    margin-bottom: 23px;
+  }
+}
+/* The tools lobby has no tray (its tools are the page): the same 64 / 40px,
+   measured from the banner's bottom line instead (85 / 46px before). */
+body.mc-home .mch-hero--page:not(:has(.mch-hero-tabs)) {
+  margin-bottom: -21px;
+}
+@media (max-width: 970px) {
+  body.mc-home .mch-hero--page:not(:has(.mch-hero-tabs)) {
+    margin-bottom: -6px;
+  }
+}
+
+/* ---- BACK TO ALL TOOLS (Oct 21 2026; corner key Oct 22 2026) ----------------
+   Added by mc-java.js renderMobileNav on every tool page: the lobby is the tools'
+   parent, so it's a way back, not one of the tabs. /coc/'s tool-page key (.tb-back
+   in th-layouts.css): the banner card's top-right corner, raised grey key, words +
+   exit icon. Phones: the icon alone (the words stay for screen readers). */
+.mch-back {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px 0 14px;
+  border: 2px solid var(--lb-edge, #060708);
+  border-radius: var(--lb-r, 6px);
+  background: var(--lb-raise, #2a2c35);
+  box-shadow: var(--lb-btn);
+  font-family: 'Sora', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #e6e8ec;
+  transition: background-color 0.15s ease;
+}
+.mch-back svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mch-back:hover {
+  background: var(--lb-raise-hover, #32343e);
+  color: #fff;
+}
+.mch-back:hover svg {
+  transform: translateX(2px);
+}
+.mch-back:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 970px) {
+  .mch-back {
+    top: 10px;
+    right: 10px;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+  }
+  .mch-back svg {
+    width: 15px;
+    height: 15px;
+  }
+  .mch-back-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+body.mc-home:not(.mt-page) .mch-hero--page::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: 700px;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 520px at 50% 0%, rgba(194, 59, 59, 0.07), transparent 60%),
+    radial-gradient(90% 700px at 50% 0%, rgba(255, 255, 255, 0.035), transparent 70%);
+}
+
+/* ---- EYEBROW (Oct 21 2026) -------------------------------------------------
+   "Curated Minecraft resources" over every banner title (Adrian). Kept quiet on
+   purpose: small spaced caps at half strength, led by a grass-block pixel
+   (green top, dirt bottom) instead of a coloured pill. */
+.mch-hero--page .mch-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font: 600 11px/1 'Sora', sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(230, 232, 236, 0.55);
+}
+.mch-hero--page .mch-hero-eyebrow::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(#6aa84f 0 45%, #7a5534 45%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+  opacity: 0.85;
+}
+@media (max-width: 970px) {
+  .mch-hero--page .mch-hero-eyebrow {
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+  .mch-hero--page .mch-hero-eyebrow::before {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* ---- TOOL BANNER (Oct 22 2026) ----------------------------------------------
+   Tool pages + every Java page (.mch-hero--tool, Java since Oct 28 2026; not the tools lobby): the
+   banner is /coc/'s compressed .tb card (th-layouts.css "Banner (.tb)") instead of
+   the full-bleed photo. A box in the page column, 196px tall, 20px under the bar
+   like the TH pages: the Creaking art on the right two-thirds fading into the card,
+   the red wash bottom-left, eyebrow + one-line title + versions on the left, the
+   "All tools" key top-right. No From Mojang (gone from the markup with its modal).
+   The tabs tray sits under the card instead of straddling it; on desktop it wraps
+   into as many rows as the tools need (no sideways scroll, the tabs stretch to fill
+   each row); phones keep one slim scrolling strip, text only. Everything above is
+   outranked here (body.mc-home prefix), so restyle the tool banner in this block. */
+body.mc-home .mch-hero--page.mch-hero--tool {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 196px;
+  margin: 68px var(--coc-side) 0; /* .coc-content starts 48px under the 64px bar: 20px gap, = .tb */
+  padding: 28px 32px;
+  border: 2px solid var(--lb-edge);
+  border-radius: var(--lb-r);
+  background: var(--lb-box);
+  box-shadow: var(--lb-shadow);
+  overflow: hidden;
+  isolation: isolate;
+}
+body.mc-home .mch-hero--page.mch-hero--tool::before {
+  display: none; /* the ground glow under the old full-width banner */
+}
+body.mc-home .mch-hero--tool .mch-hero-bg {
+  z-index: -2;
+  left: auto;
+  width: 64%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.3) 34%, #000 78%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.3) 34%, #000 78%);
+}
+body.mc-home .mch-hero--page.mch-hero--tool::after {
+  z-index: -1;
+  background:
+    radial-gradient(60% 120% at 0% 100%, rgba(194, 59, 59, 0.16), rgba(194, 59, 59, 0) 70%),
+    linear-gradient(0deg, rgba(10, 10, 12, 0.55) 0%, rgba(10, 10, 12, 0) 45%);
+}
+/* Static, so the back key positions against the card's corner. */
+body.mc-home .mch-hero--tool .mch-hero-inner {
+  position: static;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  max-width: min(640px, 58%);
+  min-height: 0;
+  padding: 0;
+}
+body.mc-home .mch-hero--tool .mch-hero-eyebrow {
+  margin-bottom: 10px;
+}
+body.mc-home .mch-hero--tool .mch-hero-title {
+  margin: 0;
+  font-size: clamp(26px, 2.5vw, 38px); /* = .tb-title */
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+body.mc-home .mch-hero--tool .mch-hero-title span {
+  display: inline;
+  margin-left: 0.28em;
+}
+body.mc-home .mch-hero--tool .mch-hero-foot {
+  margin-top: 14px;
+}
+body.mc-home .mch-hero--tool .mch-hero-ver dd:not(.mch-hero-age) {
+  font-size: 16px;
+}
+/* Tabs under the card: 32px below it (= the TH pages' tabs under .tb). The bottom
+   margin keeps "SPACE UNDER THE TABS": 64px to the first content (the old banner's
+   margin, moved here). */
+body.mc-home .mch-hero--tool + .mch-hero-tabs {
+  margin: 32px 0 -21px;
+}
+body.mc-home.mt-page .mch-hero--tool + .mch-hero-tabs {
+  margin-bottom: 12px;
+}
+@media (min-width: 971px) {
+  .mch-hero--tool + .mch-hero-tabs .mch-nav {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  /* Last row: tabs keep their own width, left-aligned. A zero-width filler after
+     the last tab always lands on the last row and its huge grow takes that row's
+     spare width; the full rows above still share theirs out. */
+  .mch-hero--tool + .mch-hero-tabs .mch-nav::after {
+    content: '';
+    flex: 999 0 0;
+  }
+}
+@media (min-width: 971px) and (max-width: 1350px) {
+  body.mc-home .mch-hero--tool .mch-hero-inner {
+    max-width: 74%;
+  }
+  body.mc-home .mch-hero--tool .mch-hero-bg {
+    width: 50%;
+  }
+}
+@media (max-width: 970px) {
+  body.mc-home .mch-hero--page.mch-hero--tool {
+    min-height: 0;
+    margin-top: 52px; /* lands where .tb does on phones */
+    padding: 18px 16px 16px;
+  }
+  /* Art across the whole card, dimmed on the left where the words are. */
+  body.mc-home .mch-hero--tool .mch-hero-bg {
+    width: 100%;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.5) 50%, #000 100%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.5) 50%, #000 100%);
+  }
+  body.mc-home .mch-hero--page.mch-hero--tool::after {
+    background:
+      radial-gradient(70% 120% at 0% 100%, rgba(194, 59, 59, 0.16), rgba(194, 59, 59, 0) 70%),
+      linear-gradient(90deg, rgba(18, 19, 22, 0.9) 0%, rgba(18, 19, 22, 0.65) 70%, rgba(18, 19, 22, 0.45) 100%);
+  }
+  body.mc-home .mch-hero--tool .mch-hero-inner {
+    max-width: none;
+    padding-right: 30px; /* clear of the corner key */
+  }
+  body.mc-home .mch-hero--tool .mch-hero-title {
+    font-size: 21px;
+    letter-spacing: -0.01em;
+  }
+  body.mc-home .mch-hero--tool .mch-hero-foot {
+    margin-top: 12px;
+  }
+  /* Slim strip in the page column (lined up with the card): no pictures, 34px
+     tabs, still one row that scrolls. */
+  body.mc-home .mch-hero--tool + .mch-hero-tabs,
+  body.mc-home.mt-page .mch-hero--tool + .mch-hero-tabs {
+    margin: 14px 0 -7px;
+    padding-inline: var(--coc-side);
+  }
+  .mch-hero--tool + .mch-hero-tabs .mch-nav {
+    padding: 4px;
+    border-inline: 2px solid var(--lb-edge, #060708);
+    border-radius: calc(var(--lb-r, 6px) + 3px);
+  }
+  .mch-hero--tool + .mch-hero-tabs .mch-nav-tab {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+  .mch-hero--tool + .mch-hero-tabs .mch-nav-tab img {
+    display: none;
+  }
+  .mch-hero--tool + .mch-hero-tabs .mch-nav-arrow--l {
+    left: calc(var(--coc-side) + 2px);
+    border-radius: var(--lb-r, 6px) 0 0 var(--lb-r, 6px);
+  }
+  .mch-hero--tool + .mch-hero-tabs .mch-nav-arrow--r {
+    right: calc(var(--coc-side) + 2px);
+    border-radius: 0 var(--lb-r, 6px) var(--lb-r, 6px) 0;
+  }
+}
+
+/* ---- NAV SPRITES (Oct 27 2026) ----------------------------------------------
+   The group icons in the top bar, phone bar and More sheet (game-nav.json
+   "minecraft" "img") are 16px item sprites: drawn pixelated so they stay sharp,
+   and a lighter grey at rest than 11layout's .gn-pic (its grey at 60% turned the
+   old 3D renders into dark blobs). Colour when active or hovered. */
+[data-game-nav="minecraft"] .gn-pic,
+.mx-label-pic {
+  image-rendering: pixelated;
+}
+[data-game-nav="minecraft"] .gn-pic {
+  filter: grayscale(1) brightness(1.25);
+  opacity: 0.75;
+}
+[data-game-nav="minecraft"] .active > .gn-pic,
+[data-game-nav="minecraft"] a:hover > .gn-pic {
+  filter: none;
+  opacity: 1;
+}
+[data-game-nav="minecraft"] .bn-item img.gn-pic {
+  width: 24px;
+  height: 24px;
+}
+.mx-label-pic {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+/* Phone trail: 11layout.css BREADCRUMB (Oct 28 2026, shared with Genshin). */
+
+/* ---- TITLES (Oct 31 2026, Adrian; Orbitron Title since Nov 12 2026, Tourney before, Handjet before that) ----
+   Every Minecraft page's banner + section titles in 'Orbitron Title' (11layout.css), like CoC / Valorant / Clash Royale.
+   The tool banner = CoC's .tb-title. hcpc.html's old hero is left alone. */
+html body .mch .mch-sec-title,
+html body .mch .lob-title,
+html body .mch-hero-title {
+  font-family: 'Orbitron Title', sans-serif !important;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+html body .mch-hero-title--sora {
+  font-family: 'Sora', sans-serif !important;
+}
+html body .mch .mch-sec-title,
+html body .mch .lob-title {
+  font-size: var(--fs-title-orb);
+  line-height: 1.05;
+}
+html body .mch .mch-sec-title em,
+html body .mch .lob-title em {
+  font-family: inherit !important;
+  font-style: inherit;
+}
+body.mc-home .mch-hero--tool .mch-hero-title {
+  font-size: var(--fs-banner-orb);
+  line-height: 1.04;
+}
+@media (max-width: 970px) {
+  body.mc-home .mch-hero--tool .mch-hero-title {
+    font-size: var(--fs-banner-orb);
+  }
+}
+
+/* ---- MINECRAFT FONTS (Oct 31 2026, Adrian): Sora text, Orbitron Title titles, Orbitron for eyebrows + numbers, no
+   Oxanium or Handjet. The mc-* files say so themselves; these are the pieces from files other sections share (the
+   tool cards' coc-cards.css, the article strip), overridden on Minecraft pages only (this file is on all of them). ---- */
+html body :is(.tc-name, .th-card .th-tag, .th-card .th-label, .art-cat, .art-soon, .art-row-cat, .art-read-mark),
+html body .art-media::after, html body .art-row-media::after { font-family: 'Sora', sans-serif; }
+
+/* ---- PHONE SIZES for the rules that left Oxanium (Oct 31 2026, Adrian: "some contents feel so big on mobile") ----
+   Sora runs ~8% wider than Oxanium and Orbitron ~15-20%, so on phones each converted rule = its old phone size x 0.92
+   (now Sora) or x 0.85 (now Orbitron), 9px floor, per breakpoint (widest first, so narrower ones win). Generated from
+   the pre-change files; a new rule doesn't need a line here, size it in its own file. ---- */
+@media (max-width: 970px) {
+  html body .mch-nav-tab { font-size: 10.5px; }
+  html body .mch-back { font-size: 11px; }
+  html body .mch-mod-rank,
+html body .mch-src { font-size: 9px; }
+  html body .mch-st-head { font-size: 9px; }
+  html body .mch-term-bar { font-size: 9px; }
+  html body .mch .mch-wire-list .vt-log-badge { font-size: 9px; }
+  html body .mch-skin-tip { font-size: 9px; }
+  html body .mch-skin-label, html body .mch-skin-card dt { font-size: 9px; }
+  html body .mch-skin-go { font-size: 11px; }
+  html body .mch-tl-blk { font-size: 9px; }
+  html body .mch-tl-year { font-size: 9.5px; }
+  html body .mch-tl-read em { font-size: 9px; }
+  html body .mch-tl-update-copy strong { font-size: 13px; }
+  html body .mch-sfeat-facts small, html body .mch-sfeat-label { font-size: 9px; }
+  html body .mct-label, html body .mct-label-row { font-size: 12px; }
+  html body .bn-layer-n { font-size: 11px; }
+  html body .bn-editor-head h5 { font-size: 14.5px; }
+  html body .bn-sublabel { font-size: 11px; }
+  html body .bn-steps li::before { font-size: 12px; }
+  html body.mc-home .mch .mch-src b { font-size: 9px; }
+  html body .skl-uuid-k { font-size: 9px; }
+  html body .pt-mode b { font-size: 14.5px; }
+  html body .pt-h { font-size: 14px; }
+  html body .pt-group-h { font-size: 11px; }
+  html body .pt-ver-k { font-size: 11px; }
+  html body .bcn-res-n { font-size: 15.5px; }
+  html body .bcn-res-m b { font-size: 15.5px; }
+  html body .cir-stats dt { font-size: 9px; }
+  html body .cir-stats dd { font-size: 20.5px; }
+  html body .crd-world-h { font-size: 16.5px; }
+  html body .crd-xyz label span { font-size: 11px; }
+  html body .crd-swap { font-size: 11px; }
+  html body .crd-slime b { font-size: 14.5px; }
+  html body .crd-out-k { font-size: 12px; }
+  html body .crd-out-xyz small { font-size: 11px; }
+  html body .bcn-out-k { font-size: 9px; }
+  html body .bcn-match { font-size: 18.5px; }
+  html body .fwk-craft-k { font-size: 11px; }
+  html body .motd-k { font-size: 12px; }
+  html body .sgn-n { font-size: 13px; }
+  html body .anv-step b { font-size: 11px; }
+  html body .anv-steps b { font-size: 14.5px; }
+  html body .anv-steps strong { font-size: 14.5px; }
+  html body .rep-head b { font-size: 15.5px; }
+  html body .rep-m-head strong { font-size: 14px; }
+  html body .mch-qref-h { font-size: 9px; }
+  html body .bn-bar .bn-item, html body .bn-bar .bn-more-label { font-size: 9.5px; }
+  html body .ml-kicker { font-size: 9px; }
+  html body .ml-say-box b { font-size: 9px; }
+  html body .ml-barter-head h2 { font-size: 10px; }
+  html body .ml-loot b { font-size: 14px; }
+  html body .ml-loot em { font-size: 9px; }
+  html body .ml-ver small { font-size: 9px; }
+  html body .ml-ver b { font-size: 13px; }
+  html body .ml-tip-go { font-size: 10px; }
+  html body .ml-btn { font-size: 11.5px; }
+  html body .wp-facts li { font-size: 9.5px; }
+}
+@media (max-width: 560px) {
+  html body .crd-out-xyz b { font-size: 22px; }
+}

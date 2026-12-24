@@ -228,6 +228,13 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
 - A part meant for phones only whose hide rule sits in a style file that one page doesn't load: the lobby showed a row of phone keys on PC. Compare every
   page's boxes with the build before, at 768, 970 and 1440 too.
 - A row of empty boxes where icons belong: a rule for another page ("hide the icon beside its name") also hit keys that have only the icon.
+- A menu that opens late on a slow phone with little script running: a rule like `.box:has(> .x) *` or `.box > :has(> .x)` restyles the whole page at every
+  insertion (9 to 16 ms each on a computer, on every page that loads the sheet). End the rule in a class, and time it with a trace.
+- Room left for a bar that is gone: after removing or resizing a shared bar, measure the first block, every sticky part and every floating key on all pages.
+- A box past the right edge with no sideways scroll, because the page clips it (Contact at 390): compare each box's right edge with the screen's.
+- A picture from another site with a fallback that never runs: it failed before React was listening, or the site answered with its own grey
+  stand-in (YouTube's is 120 by 90), which is no error. Block the site and look: no broken-picture icon, and words in its place.
+- A table with one long column squeezed to four lines a cell at 360: on phones put the long part under the name.
 - The last screenshots and complaints he sent: compare with each, one by one.
 - A page in the wrong font: a new page with its own route can miss its section's style list, and everything is then drawn in Arial, which is
   narrower. Read `[...document.fonts].filter(f => f.status === 'loaded')` before measuring any text.

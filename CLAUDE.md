@@ -2,7 +2,7 @@
 
 ## Leave room under the top bar
 
-There is always a fixed top bar above the page (86px tall on PC, 84px on
+There is always a fixed top bar above the page (86px tall on PC, 52px on
 phones). A page starts right at its bottom edge, so a header with a small top
 padding looks stuck to the bar. This has gone wrong on many pages.
 

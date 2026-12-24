@@ -16,7 +16,7 @@ export interface LegacyPage {
   bodyClass: string;
   gameNav: string | null; // section key in game-nav.json
   /** An article: what it wears in its game's menu instead (allPages.ts; AppShell picks the side). */
-  inGame?: Pick<LegacyPage, 'gameNav' | 'secondary' | 'bottom' | 'more'>;
+  inGame?: Pick<LegacyPage, 'gameNav' | 'secondary'>;
   styles: LegacyStyle[];
   scripts: LegacyScript[];
   jsonLd: string[]; // structured data from the old <head>
@@ -31,8 +31,6 @@ export interface LegacyPage {
     hub: null | { off: boolean; label: string };
   };
   sidebar: null | { tripleHeaderHtml: string };
-  bottom: null | { off: boolean };
-  more: null | { headerClass: string; headerHtml: string; listClass: string; selfBuilt: boolean };
   footer: boolean;
   mainClass: string | null;
   contentFile: string | null;
@@ -44,8 +42,6 @@ export interface LegacyPage {
 export interface LegacyParts {
   hubHtml?: string;
   barExtrasHtml?: string;
-  bottomHtml?: string;
-  moreListHtml?: string;
 }
 
 export interface LegacyPageData {

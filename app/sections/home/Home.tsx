@@ -285,7 +285,7 @@ function Trending() {
 const LIVE = articles.articles.filter(a => a.status === 'live').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 const FIRST = LIVE.filter((a, i) => LIVE.findIndex(b => b.game === a.game) === i);
 const LATEST = [...FIRST, ...LIVE.filter(a => !FIRST.includes(a))].slice(0, 4);
-const GAME_NAME: Record<string, string> = { coc: 'Clash of Clans', minecraft: 'Minecraft', valorant: 'Valorant', 'mobile-legends': 'Mobile Legends' };
+const GAME_NAME = articles.games as Record<string, { name: string }>;
 function Articles() {
   return (
     <section className="hh-col hh-articles" aria-labelledby="hhArticles">
@@ -295,7 +295,7 @@ function Articles() {
           <li key={a.id}>
             <a href={u('/articles/' + a.game + '/' + a.id)}>
               <span className="hh-thumb"><img src={u(a.image)} alt="" width={800} height={450} loading="lazy" decoding="async" /></span>
-              <b>{a.title}</b><small>{GAME_NAME[a.game] || a.game} · {a.read} min<span> read</span></small>
+              <b>{a.title}</b><small>{GAME_NAME[a.game]?.name || a.game} · {a.read} min<span> read</span></small>
             </a>
           </li>
         ))}

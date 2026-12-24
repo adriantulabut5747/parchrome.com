@@ -4,7 +4,7 @@
 /* ---------- head: a hero's splash, sharp on the right and spread soft over the whole band ---------- */
 /* no z-index here, or the art would lie over the section below it */
 .tp { position: relative; margin-top: 48px; /* the page starts behind the bars, this is their edge */ padding: var(--head-top) var(--side) 40px; }
-@media (max-width: 970px) { .tp { margin-top: 32px; } }
+@media (max-width: 970px) { .tp { margin-top: 0; } }
 .tp-art { position: absolute; inset: 0 0 -70px; z-index: -1; overflow: hidden; pointer-events: none; -webkit-mask: linear-gradient(#000 52%, transparent); mask: linear-gradient(#000 52%, transparent); }
 .tp-art img { position: absolute; object-fit: cover; }
 .tp-art img:first-child { left: -6%; top: -40%; width: 112%; height: 180%; filter: blur(48px) brightness(0.4) saturate(0.9); }

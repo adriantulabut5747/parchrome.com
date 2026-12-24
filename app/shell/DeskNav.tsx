@@ -40,9 +40,9 @@ const isActive = (item: SideItem, current: string) => underPrefix(current, item.
 /** "# Assassins Creed" (the drawer's old label) -> "Assassin's Creed IV Black Flag" */
 const aaaName = (g: SideItem) => g.card?.name || g.name.replace(/^#\s*/, '');
 /** "Town Hall 16" -> "TH16": only the Town Halls sit two per row, every other page has its own (Adrian, Dec 23 2026). */
-const short = (name: string) => name.replace(/^Town Hall (\d+)$/, 'TH$1');
+export const short = (name: string) => name.replace(/^Town Hall (\d+)$/, 'TH$1');
 const CHEV = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>;
-const isArticle = (x: SubTile) => /\/articles\//.test(x.img || '') || /^\/articles\/./.test(x.href || '');
+export const isArticle = (x: SubTile) => /\/articles\//.test(x.img || '') || /^\/articles\/./.test(x.href || '');
 // shortcut: per-picture sizes for Clash tool icons with wide empty margins; move into the nav data if more sections need it.
 const SCALE: Record<string, number> = {
   '/clashofclans/coctools/army-camp.webp': 1.55, '/icons/legend-trophy.webp': 1.35,
@@ -184,7 +184,7 @@ export function DeskNav() {
   );
 }
 
-function Pic({ img, svg, className }: { img?: string; svg?: string; className: string }) {
+export function Pic({ img, svg, className }: { img?: string; svg?: string; className: string }) {
   if (img) return <img className={className} src={withBase(img)} alt="" decoding="async" loading="lazy"
     style={SCALE[img] ? { transform: `scale(${SCALE[img]})` } : undefined} />;
   if (svg) return <LineIcon className={className + ' is-svg'} markup={svg} width={2} />;

@@ -60,7 +60,7 @@
   .rd.ph .rd-list:has(+ .ry-rest) > :nth-child(n + 13) { display: none; }
   .rd.ph .rd-how { margin-top: 16px; } .rd.ph .rd-top { margin: 6px 0 4px; }
   /* the playstyles stay under the top bar, the decks stand two across */
-  .rd.ph .rd-by { position: sticky; z-index: 5; top: 84px; display: flex; gap: 0; margin: 8px -4px 0; padding: 4px; }
+  .rd.ph .rd-by { position: sticky; z-index: 5; top: var(--topbar-height); display: flex; gap: 0; margin: 8px -4px 0; padding: 4px; }
   .rd.ph .rd-by button { flex: 1 1 auto; min-width: 36px; padding: 0 2px; font: 600 12px/1 var(--so); letter-spacing: 0; text-transform: none; }
   .rd.ph :is(.rd-tabs-in, .rd-chip--style, .rd-chips:not(:has(img))) { display: none; } .rd.ph .rd-filters > p { margin-top: 0; }
   .rd.ph .rd-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 0; background: none; box-shadow: none; }

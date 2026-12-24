@@ -182,7 +182,8 @@ html body .mb .mk-xyz input.is-long { padding-right: 2px; font-size: 12.5px; let
 .mk-opts > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 970px) {
   .mk-opts { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
-  .mk-opts > :nth-last-child(n + 3), .mk-opts:not(:has(input)) > * { grid-column: 1 / -1; }
+  .mk-opts > :nth-last-child(n + 3) { grid-column: 1 / -1; }
+  .mk-opts:not(:has(input)) { grid-template-columns: minmax(0, 1fr); }
 }
 html body .mk-codes.mb-more > p { margin-top: 18px; }
 

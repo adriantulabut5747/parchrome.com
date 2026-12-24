@@ -154,9 +154,9 @@
 @media (max-width: 970px) {
   .xm { margin: 12px 0 0; }
   .xm-bench { border-width: 2px 0; border-radius: 0; }
-  .xm-bench { scroll-margin-top: 84px; }
+  .xm-bench { scroll-margin-top: var(--topbar-height); }
   .xm-view, .xm-stage { border-radius: 0; }
-  .xm-view { top: 84px; /* the top bar (52) + the crumb bar (32) */ box-shadow: 0 12px 16px -12px #000; }
+  .xm-view { top: var(--topbar-height); box-shadow: 0 12px 16px -12px #000; }
   .xm-stage { height: clamp(204px, 27vh, 300px); }
   .xm-code { padding: 10px 12px; gap: 8px; }
   .xm-codebox { height: 48px; padding: 0 12px; }

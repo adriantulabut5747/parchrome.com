@@ -27,10 +27,10 @@ const fixesFor = (page: LegacyPage, ext: 'css' | 'patch.json') => {
   return ext === 'css' ? rebase(text) : text;
 };
 
-/** A page's own bar markup. An article borrows the phone bar and More sheet of a game that ships its own (Clash of Clans). */
+/** A page's own bar markup, without the old phone bar and More sheet that are still in the file. */
 const partsOf = (page: LegacyPage): LegacyPageData['parts'] => {
-  const lobby = page.inGame?.bottom?.off ? findPage(`/${page.inGame.gameNav}/`) : undefined;
-  return Object.assign({}, ...[lobby, page].map(p => JSON.parse(read('content', p?.partsFile ?? null) || '{}')));
+  const { hubHtml, barExtrasHtml } = JSON.parse(read('content', page.partsFile) || '{}');
+  return { hubHtml, barExtrasHtml };
 };
 
 export function loadPage(page: LegacyPage): LegacyPageData {

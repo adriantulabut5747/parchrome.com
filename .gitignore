@@ -4,6 +4,8 @@ build/
 test-results/
 # Rebuilt from parcore.com by `npm run import-old` (see scripts/import-old-site.mjs)
 .legacy/
-public/
+public/*
+# edited here, so kept
+!public/*.css
 tests/tmp/
 __pycache__/

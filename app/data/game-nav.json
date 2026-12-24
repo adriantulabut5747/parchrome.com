@@ -149,7 +149,7 @@
     "name": "Call of Duty Mobile",
     "short": "CODM",
     "home": "/call-of-duty-mobile/",
-    "_groups": "Oct 29 2026 (Adrian): Lobby / Loadouts / Attachments / Tools (Guides dropped until the first CODM article). Page icons here are SVG markup (11layout.js buildGroups draws markup starting with '<' as an SVG). Rows with a query (?mode=mp, ?type=smg) are VIEWS of one page, not pages: they tick that page's tab, and on that page they switch in place (11layout.js 'VIEW LINKS'; the page defines window.pcView). Tools links to its group page /call-of-duty-mobile/tools (Oct 29 2026); a new tool = a row here + its card there. Nov 14 2026 (Adrian): nav pictures are hand-drawn, made by _tools/codm-icons/make_icons.py into /icons/codm-nav/ (group 'img' + page 'icon' paths; the group SVG 'icon' stays as the fallback).",
+    "_groups": "Oct 29 2026 (Adrian): Lobby / Loadouts / Attachments / Tools (no Guides group: articles.json adds Articles as the last one by itself, first article Dec 25 2026). Page icons here are SVG markup (11layout.js buildGroups draws markup starting with '<' as an SVG). Rows with a query (?mode=mp, ?type=smg) are VIEWS of one page, not pages: they tick that page's tab, and on that page they switch in place (11layout.js 'VIEW LINKS'; the page defines window.pcView). Tools links to its group page /call-of-duty-mobile/tools (Oct 29 2026); a new tool = a row here + its card there. Nov 14 2026 (Adrian): nav pictures are hand-drawn, made by _tools/codm-icons/make_icons.py into /icons/codm-nav/ (group 'img' + page 'icon' paths; the group SVG 'icon' stays as the fallback).",
     "groups": [
       {
         "name": "Lobby",
@@ -638,6 +638,26 @@
       { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
     ]
   },
+  "articles-call-of-duty-mobile": {
+    "_note": "Articles section, Call of Duty pages. Copy of articles-coc with the middle two entries swapped: this game (Call of Duty) and its related game (Valorant).",
+    "name": "Articles",
+    "home": "/articles/",
+    "pages": [
+      { "name": "All", "link": "/articles/", "bottomNav": true, "icon": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\"/><path d=\"M8 9h8M8 13h8M8 17h5\"/>", "activeIcon": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\" fill=\"currentColor\"/><path d=\"M8 9h8M8 13h8M8 17h5\" stroke=\"#0f0f10\"/>" },
+      { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/", "bottomNav": true },
+      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "noActive": true, "bottomNav": true },
+      { "name": "Search", "link": "/articles/?search", "noActive": true, "bottomNav": true, "icon": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M20 20l-4.2-4.2\"/>" }
+    ],
+    "more": [
+      { "name": "Clash of Clans", "link": "/articles/?game=coc", "img": "/icons/cocicon.jpg", "activePrefix": "/articles/coc/" },
+      { "name": "Minecraft", "link": "/articles/?game=minecraft", "img": "/icons/minecraft.png", "activePrefix": "/articles/minecraft/" },
+      { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
+      { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
+      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
+      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
+      { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
+    ]
+  },
   "articles-mobile-legends": {
     "_note": "Articles section, Mobile Legends pages. Copy of articles-coc with the middle two entries swapped: this game (Mobile Legends) and its related game (Valorant).",
     "name": "Articles",
@@ -646,6 +666,26 @@
       { "name": "All", "link": "/articles/", "bottomNav": true, "icon": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\"/><path d=\"M8 9h8M8 13h8M8 17h5\"/>", "activeIcon": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\" fill=\"currentColor\"/><path d=\"M8 9h8M8 13h8M8 17h5\" stroke=\"#0f0f10\"/>" },
       { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/", "bottomNav": true },
       { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "noActive": true, "bottomNav": true },
+      { "name": "Search", "link": "/articles/?search", "noActive": true, "bottomNav": true, "icon": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M20 20l-4.2-4.2\"/>" }
+    ],
+    "more": [
+      { "name": "Clash of Clans", "link": "/articles/?game=coc", "img": "/icons/cocicon.jpg", "activePrefix": "/articles/coc/" },
+      { "name": "Minecraft", "link": "/articles/?game=minecraft", "img": "/icons/minecraft.png", "activePrefix": "/articles/minecraft/" },
+      { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
+      { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
+      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
+      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
+      { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
+    ]
+  },
+  "articles-genshin-impact": {
+    "_note": "Articles section, Genshin Impact pages. Copy of articles-coc with the middle two entries swapped: this game (Genshin Impact) and its related game (Minecraft).",
+    "name": "Articles",
+    "home": "/articles/",
+    "pages": [
+      { "name": "All", "link": "/articles/", "bottomNav": true, "icon": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\"/><path d=\"M8 9h8M8 13h8M8 17h5\"/>", "activeIcon": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\" fill=\"currentColor\"/><path d=\"M8 9h8M8 13h8M8 17h5\" stroke=\"#0f0f10\"/>" },
+      { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/", "bottomNav": true },
+      { "name": "Minecraft", "link": "/articles/?game=minecraft", "img": "/icons/minecraft.png", "noActive": true, "bottomNav": true },
       { "name": "Search", "link": "/articles/?search", "noActive": true, "bottomNav": true, "icon": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M20 20l-4.2-4.2\"/>" }
     ],
     "more": [

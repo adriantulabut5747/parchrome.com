@@ -1,6 +1,5 @@
 /* The strategy planner. The map is the page's banner: it runs up to the top bar and the title stands in its sky. */
 .pl-top { display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; }
-@media (max-width: 970px) { .pl-top { padding-top: 32px; } }
 .pl-head { grid-area: 1 / 1; z-index: 2; padding: var(--head-top) var(--side) 0; pointer-events: none; }
 .mb .pl-head .tp-t { max-width: 11em; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6), 0 4px 26px rgba(0, 0, 0, 0.75); }
 .pl-i, .pl-sign svg, .pl-set svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
