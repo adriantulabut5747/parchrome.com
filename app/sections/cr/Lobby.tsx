@@ -12,10 +12,9 @@ import heist from './art/heist.webp';
 import party from './art/season.webp';
 import * as CR from './core';
 import { CopyKey, days, Rest } from './parts';
-import { useParts, type Part } from './PartKeys';
 import { BALANCE, events, season, SEASON, through } from './season';
-import { useLook } from './useLook';
 import './lobby.css';
+import './phone.css';
 
 const art = import.meta.glob<string>('./art/{win,paint,ico}/*.webp', { eager: true, query: '?url', import: 'default' });
 const pic = (dir: 'win' | 'paint' | 'ico', n: string | number) => art[`./art/${dir}/${n}.webp`] as string | undefined;
@@ -388,9 +387,7 @@ const Best = ({ data }: { data: Data | null }) => (
   </ol>
 );
 
-const PARTS: Part[] = [['Decks', 'played'], ['Cards', 'tiers', 'numbers'], ['Season', 'season'], ['Best', 'best'], ['Tools', 'tools']];
 export function Lobby() {
-  const look = useLook(), { at, keys } = useParts(PARTS, look === 'b');
   const [data, setData] = useState<Data | null>(null), [failed, setFailed] = useState(false);
   const now = useHydrated() ? Date.now() : null;
   useEffect(() => {
@@ -402,9 +399,8 @@ export function Lobby() {
   }, []);
   const when = data ? days(data.file) : '';
   return (
-    <div className="ry" data-look={look} data-part={at}>
+    <div className="ry ph">
       <Banner data={data} failed={failed} />
-      {keys}
       <Season now={now} />
       <Tools />
       <Tiers cards={data?.cards} failed={failed} />

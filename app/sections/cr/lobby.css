@@ -49,7 +49,7 @@
   .ry .ry-key--red:not(:disabled):hover { background: var(--lb-red-hover); }
   .ry .ry-key[href]:hover .ry-arrow, .ry .ry-link:hover .ry-arrow { transform: translateX(3px); }
 }
-.ry .ry-rest { display: none; } /* on phones only (looks.css) */
+.ry .ry-rest { display: none; } /* on phones only (phone.css) */
 .ry-meter { display: block; height: 6px; border-radius: 3px; background: #0a0b0d; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.05); overflow: hidden; }
 .ry-meter i { display: block; height: 100%; border-radius: 3px; background: #9aa1ac; }
 .ry-meter .is-red { background: var(--lb-red-hover); }

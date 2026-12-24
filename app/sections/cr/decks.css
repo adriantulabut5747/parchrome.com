@@ -11,7 +11,7 @@
 .rd-find { display: flex; align-items: center; gap: 8px; margin-top: 14px; scroll-margin-top: 104px; }
 .rd-find .ry-field { flex: 1 1 0; min-width: 0; background: var(--lb-well); }
 .rd-find input::-webkit-search-cancel-button { filter: grayscale(1) invert(0.7); }
-.rd .rd-find .rd-styles { display: none; }
+:is(.rd .rd-find .rd-styles, .rd .rd-by) { display: none; } /* .rd-by: phones only (phone.css) */
 .rd .rd-fkey { position: relative; width: 48px; height: 48px; padding: 0 0 2px; }
 .rd-fkey > span { display: none; }
 .rd-fkey[aria-expanded='true'] { background: var(--lb-raise-hover); }

@@ -1,0 +1,83 @@
+/* Phones: the lobby keeps every section, shorter. Decks stand two across, their playstyles stay under the top bar.
+   Loaded after lobby.css and decks.css. */
+@media (max-width: 760px) {
+  :is(.main, .coc-main):has(.ry.ph) { overflow: clip; } /* their own overflow would hold the sticky keys still */
+  .ry.ph .ry-sec { margin-top: 40px; }
+  .ry.ph .ry-head { gap: 12px; margin-bottom: 14px; } .ry.ph .ry-sub { margin-top: 7px; font-size: 13.5px; line-height: 1.5; }
+  .ry.ph .ry-say { margin-top: 10px; } .ry.ph .ry-say p { padding: 7px 12px 8px; font-size: 13px; }
+  .ry.ph .ry-rest { display: flex; width: 100%; margin-top: 10px; }
+
+  /* ---------- lobby: banner ---------- */
+  .ry.ph .ry-he { min-height: 0; padding-bottom: 0; }
+  .ry.ph .ry-he-in { margin: 110px 0 0; }
+  .ry.ph .ry-lead { margin-top: 10px; font-size: 14px; line-height: 1.5; } .ry.ph .ry-find { margin-top: 14px; }
+  .ry.ph .ry-tray { margin-top: 12px; } .ry.ph .ry-tray-i { position: relative; display: block; padding: 12px 14px; }
+  .ry.ph .ry-tray-i h2 { margin-top: 5px; font-size: 20px; } .ry.ph .ry-tray-i p { margin-top: 3px; } .ry.ph .ry-tray-i > div { padding-top: 10px; }
+  .ry.ph .ry-tray-c { padding: 10px 14px 12px; } .ry.ph .ry-elx { margin-top: 8px; font-size: 12px; } .ry.ph .ry-elx i { height: 14px; }
+  .ry.ph :is(.ry-tray-c, .ry-one, .ry-po) .ry-hand { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; width: 100%; padding: 0; }
+
+  /* ---------- lobby: season ---------- */
+  .ry.ph .ry-ss > img { aspect-ratio: 5 / 2; } .ry.ph .ry-ss > div { padding: 14px; } .ry.ph .ry-ss > img + div { padding-top: 0; } .ry.ph .ry-ss h3 + p { margin-top: 8px; font-size: 13px; }
+  .ry.ph .ry-ev { margin-top: 12px; }
+  .ry.ph .ry-ev li { grid-template-columns: 142px minmax(0, 1fr) 106px; gap: 8px; height: 30px; padding: 0; } .ry.ph .ry-ev li i { grid-area: auto; } .ry.ph .ry-ev li b { font-size: 13px; } .ry.ph .ry-ev li small { font-size: 12.5px; text-align: right; }
+  .ry.ph .ry-ev > p { min-height: 17px; margin: 4px 114px 0 150px; } .ry.ph .ry-ev > p span { font-size: 0; } /* the first and last day are said above */
+  .ry.ph .ry-bal { margin-top: 8px; padding: 10px 12px 12px; } .ry.ph .ry-bal h3 { font-size: 14.5px; } .ry.ph .ry-bal header { gap: 8px; }
+  .ry.ph .ry-bal ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; } .ry.ph .ry-bal li { grid-template-columns: 38px minmax(0, 1fr); align-items: start; gap: 9px; }
+  .ry.ph .ry-bal li b { font-size: 13px; } .ry.ph .ry-bal em { margin-top: 2px; font-size: 12.5px; } .ry.ph .ry-bal li small { font-size: 12px; }
+
+  /* ---------- lobby: tools ---------- */
+  .ry.ph .ry-tc { gap: 8px; }
+  .ry.ph .ry-host { flex-direction: row; gap: 12px; padding: 8px 12px; } .ry.ph .ry-host img { height: 84px; } .ry.ph .ry-host p { width: auto; padding: 8px 12px 9px; font-size: 13px; line-height: 1.45; }
+  .ry.ph .ry-tl { grid-template-columns: minmax(0, 1fr); } .ry.ph .ry-tl > div { padding: 2px 8px 8px; border-left: 0; } .ry.ph .ry-tl ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4px; }
+  .ry.ph .ry-tl h3 { height: 42px; margin-bottom: 3px; font-size: 14.5px; } .ry.ph .ry-tl h3 img { width: 24px; height: 24px; }
+  .ry.ph .ry-tl li > * { min-height: 44px; padding: 3px 6px; } .ry.ph .ry-tl li > span { min-height: 32px; } .ry.ph .ry-tl li > span img { width: 22px; height: 22px; margin: 0 4px; } .ry.ph .ry-tl li > span b { font-size: 12.5px; font-weight: 500; }
+
+  /* ---------- lobby: card tiers. The tier is a strip over its cards, the last three wait for the key ---------- */
+  .ry.ph .ry-ti-bar { gap: 8px; margin-bottom: 8px; } .ry.ph .ry-ti-bar > .ry-tabs { display: flex; width: 100%; } .ry.ph .ry-ti-bar > .ry-tabs button { flex: 1 1 auto; padding: 0 4px; font-size: 11.5px; letter-spacing: 0; }
+  .ry.ph .ry-ti { padding: 6px; }
+  .ry.ph .ry-ti > li:not(.is-none) { display: block; padding: 0 0 8px; border: 0; }
+  .ry.ph .ry-ti-l { flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; min-height: 28px; margin-bottom: 6px; padding: 0 10px; } .ry.ph .ry-ti-l b { font-size: 14px; }
+  .ry.ph .ry-ti ul { --w: 100%; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px 3px; }
+  .ry.ph .ry-ti:has(+ .ry-rest) > :nth-child(n + 4) { display: none; }
+
+  /* ---------- lobby: most played decks ---------- */
+  .ry.ph .ry-mp { gap: 8px; margin-top: 8px; padding-top: 14px; }
+  .ry.ph .ry-one { grid-template: 'st head' 132px 'dl dl' auto 'hand hand' auto 'act act' auto / 38% minmax(0, 1fr); gap: 10px 12px; padding-bottom: 12px; }
+  .ry.ph .ry-one > div:last-child { display: contents; } .ry.ph .ry-one .ry-st { height: auto; } .ry.ph .ry-one .ry-st > div { border-radius: 8px 0 0; } .ry.ph .ry-one .ry-st > div::after { background: linear-gradient(90deg, transparent 55%, var(--lb-box)), linear-gradient(0deg, var(--lb-box) 2%, transparent 34%); }
+  .ry.ph .ry-one .ry-st > b { min-width: 38px; height: 38px; font-size: 18px; }
+  .ry.ph .ry-one header { grid-area: head; align-self: center; padding-right: 12px; } .ry.ph .ry-one h3 { margin: 0; font-size: 21px; } .ry.ph .ry-one header p:last-child { font-size: 13px; }
+  .ry.ph .ry-one dl { grid-area: dl; grid-template-columns: repeat(4, auto); gap: 6px; margin: 0 12px; padding: 9px 12px !important; } .ry.ph .ry-one dd { margin-top: 3px; font-size: 17px; } .ry.ph .ry-one dd small { display: none; } .ry.ph .ry-one dt { font-size: 12px; }
+  .ry.ph .ry-one .ry-hand { grid-area: hand; width: auto; margin: 0 10px; } .ry.ph .ry-one .ry-act { grid-area: act; gap: 8px; margin: 0 12px; } .ry.ph .ry-one .ry-link { min-height: 32px; }
+  .ry.ph .ry-rows { gap: 8px; } .ry.ph .ry-rows > li { grid-template-columns: 74px minmax(0, 1fr); } .ry.ph .ry-rows > li > div:last-child { gap: 7px; padding: 10px 12px 11px 6px; } .ry.ph .ry-rows .ry-hand { gap: 2px; margin: 0 -4px 0 0; }
+  .ry.ph .ry-rows .ry-st > b { min-width: 28px; height: 28px; font-size: 14px; } .ry.ph .ry-top strong { font-size: 18px; }
+
+  /* ---------- lobby: card numbers, best in the world ---------- */
+  .ry.ph .ry-cn tbody :is(th, td) { height: 48px; padding-block: 3px; } .ry.ph .ry-cn thead :is(th, td) { padding-block: 10px; } .ry.ph .ry-cn .ry-c { width: 30px; } .ry.ph .ry-cn th b { font-size: 13px; } .ry.ph .ry-cn th small { display: none; } .ry.ph .ry-cn td > span { display: block; } .ry.ph .ry-cn td .ry-meter { max-width: 90px; margin-top: 6px; }
+  .ry.ph .ry-po { gap: 8px; } .ry.ph .ry-po > li { padding: 10px 12px 12px; } .ry.ph .ry-po > li > a:first-child { margin-bottom: 6px; } .ry.ph .ry-po li > .ry-key { margin-top: 8px; }
+  .ry.ph .ry-po li > p { min-height: 48px; padding: 8px; font-size: 13px; }
+
+  /* ---------- Decks: twelve until the key is tapped ---------- */
+  .rd.ph .rd-list:has(+ .ry-rest) > :nth-child(n + 13) { display: none; }
+  .rd.ph .rd-how { margin-top: 16px; } .rd.ph .rd-top { margin: 6px 0 4px; }
+  /* the playstyles stay under the top bar, the decks stand two across */
+  .rd.ph .rd-by { position: sticky; z-index: 5; top: 84px; display: flex; gap: 0; margin: 8px -4px 0; padding: 4px; }
+  .rd.ph .rd-by button { flex: 1 1 auto; min-width: 36px; padding: 0 2px; font: 600 12px/1 var(--so); letter-spacing: 0; text-transform: none; }
+  .rd.ph :is(.rd-tabs-in, .rd-chip--style, .rd-chips:not(:has(img))) { display: none; } .rd.ph .rd-filters > p { margin-top: 0; }
+  .rd.ph .rd-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; border: 0; background: none; box-shadow: none; }
+  .rd.ph .rd-row { grid-template: 'tile id' auto 'wr wr' auto 'hand hand' auto 'copy copy' auto '. .' 1fr / 40px minmax(0, 1fr); gap: 8px; padding: 9px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+  .rd.ph .rd-tile { height: 40px; } .rd.ph .rd-id h3 { font-size: 14px; } .rd.ph .rd-id p { margin-top: 2px; font-size: 12px; } .rd.ph .rd-id { min-height: 52px; align-content: center; }
+  .rd.ph .rd-wr { display: flex; align-items: baseline; justify-content: space-between; } .rd.ph .rd-wr b { margin: 0; }
+  .rd.ph .rd-hand { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; margin: 0 !important; }
+  .rd.ph .rd-copy { justify-self: stretch; width: auto; } .rd.ph .rd-copy > span { display: inline; } .rd.ph .rd-copy > .rd-i { display: none; }
+  /* open: it grows where it stands. The names read as one line of text, a card's picture finds its decks */
+  .rd.ph .is-open > :is(.rd-hand, .rd-copy) { opacity: 1; visibility: visible; } .rd.ph .is-open > .rd-hand { position: relative; z-index: 1; pointer-events: auto; } .rd.ph .is-open > .rd-wr { transform: none; }
+  .rd.ph .rd-more { grid-area: 5 / 1 / auto / -1; } .rd.ph .rd-big { display: block; padding: 0 !important; font-size: 12px; line-height: 1.5; color: #a9adb6; pointer-events: none; }
+  .rd.ph .rd-big :is(li, button, small) { display: inline; width: auto; margin: 0; font-size: 12px; color: inherit; } .rd.ph .rd-big .ry-c { display: none; } .rd.ph .rd-big li:not(:last-child)::after { content: ', '; }
+  .rd.ph .rd-more dl { margin-top: 8px !important; } .rd.ph .rd-more dl > div { gap: 6px; padding: 6px 0; } .rd.ph .rd-more dt { font-size: 12px; } .rd.ph .rd-more dd { font-size: 13px; }
+  .rd.ph .rd-act { gap: 4px; } .rd.ph .rd-act .rd-copy2 { display: none; } .rd.ph .rd-act > * { flex: 1 1 0; min-width: 0; padding-inline: 0; }
+}
+/* a phone held upright: an event's line goes under its name, there is no room beside it */
+@media (max-width: 520px) {
+  .ry.ph .ry-ev li { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; height: auto; padding: 6px 0; } .ry.ph .ry-ev li i { grid-area: 2 / 1 / auto / span 2; } .ry.ph .ry-ev > p { margin: 4px 0 0; justify-content: center; }
+}
+@media (max-width: 380px) { .rd.ph .rd-by button { font-size: 11.5px; } }
