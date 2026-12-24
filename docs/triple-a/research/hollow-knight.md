@@ -21,3 +21,13 @@ Read through web search results on Dec 24 2026; the pages themselves were blocke
 ## Silksong collectibles
 - (1) Fleas by area: Marrow 1, Hunter's March 1, Deep Docks 3, Far Fields 2, Greymoor 3, Sinner's Road 1, Bellhart 1, Shellwood 1, Wormways 1, Blasted Steps 1, Sands of Karak 1, Underworks 2, Choral Chambers 2, Whispering Vaults 2, Memorium 1, Slab 2, Mount Fay 1, Putrified Ducts 1, Bilewater 3. Adds up to 30. game-checklists.com.
 - (1) Mask shards: Pebb in Bone Bottom 300; Jubilana in Songclave 750 after The Wandering Merchant.
+
+## Lobby facts
+- (2) Hollow Knight over 15 million sold, August 2025. kitguru.net, and one more news site in the same search.
+- (2) Silksong over 7 million sold, December 16 2025, Game Pass players not counted. pcgamer.com, tribune.com.pk, gamingbolt.com.
+- (2) Hollow Knight on Switch 2, PS5 and Xbox Series: February 5 2026, free upgrade for owners. teamcherry.com.au/blog/hollowknightupgraded, gematsu.com. Patch 1.5.12459 the same day (1).
+- (2) Silksong is rated ESRB Everyone 10+ and PEGI 7. Descriptors DISAGREE: esrb.org says Animated Blood, Fantasy Violence, Mild Language; older store pages said Fantasy Violence, Mild Blood. Use esrb.org's.
+- Metacritic: Silksong PS5 92 (1, metacritic.com, 21 reviews). Silksong PC: the brief says 90, found 91 (pcgames.de) and 92 (gamespark.jp), so not proven. Hollow Knight 87 / 90: not found yet.
+- Steam achievements move every day. steamcommunity.com on the day of the search: Judge 58.2%, Flea Finder 47.8%, Fleafriend 33.0%. The brief's 59.1 / 50.3 / 35.2 are an earlier day. Always print the date read.
+- (2) Silksong PC saves: %USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong\<Steam account number>\user1.dat to user4.dat. steamdb.info, primagames.com. The Linux path: guides disagree.
+- Not proven: that Silksong's saves are encrypted like Hollow Knight's.
