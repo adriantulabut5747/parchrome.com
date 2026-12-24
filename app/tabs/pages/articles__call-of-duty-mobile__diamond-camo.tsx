@@ -28,9 +28,9 @@ export const Body = () => (
     <Start steps={['Get gold on both guns.', 'Play Free For All and get 10 kills with the first gun.', 'Die on purpose, switch to the second gun and get 10 more.']} />
 
     <h2 id="gold">Step 1: Get Gold First</h2>
-    <p>You can't start diamond on a gun that isn't gold yet. The order is basic camos → gold → diamond.</p>
+    <p>You can't start diamond on a gun that isn't gold yet. The order is basic camos&nbsp;→ gold&nbsp;→ diamond.</p>
     <p>Every gun has six sets of basic camos, and each set asks for a different kind of kill. Finish all six, play one more match with the gun, and you have gold.</p>
-    <Table head={['Camo set', 'What it asks for']} rows={[
+    <Table head={['Camo', 'What it asks for']} rows={[
       ['Sand', 'Any kills with the gun'],
       ['Dragon', 'Hip-fire kills. Snipers and marksman rifles need kills while crouching.'],
       ['Splinter', 'Long-distance kills'],
@@ -38,7 +38,7 @@ export const Body = () => (
       ['Jungle', 'Headshots'],
       ['Reptile', 'Kills with no attachments'],
     ]} />
-    <p>The number of kills is different for each gun. To see yours, open Loadout → your gun → Gunsmith → Camo and tap a locked camo. Some sets stay locked until your gun reaches a higher level.</p>
+    <p>The number of kills is different for each gun. To see yours, open Loadout&nbsp;→ your gun&nbsp;→ Gunsmith&nbsp;→ Camo and tap a locked camo. Some sets stay locked until your gun reaches a higher level.</p>
     {/* SHOT: the Camo screen of one gun, with the six sets and the gold camo in view. */}
     <p>Some sets go faster together, so plan them like this:</p>
     <ul>
@@ -52,9 +52,9 @@ export const Body = () => (
     <h2 id="kills">Step 2: Get 10 Kills, Match After Match</h2>
     <p>Once the gun is gold, its diamond counter starts. Every match with 10 kills adds one.</p>
     <Table head={['Your gun', 'What diamond needs']} rows={[
-      ['Assault rifles', '150 matches with 10 kills'],
-      ['SMGs, LMGs, snipers and shotguns', '120 matches with 10 kills'],
-      ['Pistols', '80 matches with 10 kills'],
+      ['Assault rifles', '150 matches'],
+      ['SMGs, LMGs, snipers and shotguns', '120 matches'],
+      ['Pistols', '80 matches'],
       ['Melee', '500 kills in total'],
       ['Launchers', '100 UAVs shot down'],
     ]} />
@@ -102,7 +102,7 @@ export const Body = () => (
 
     <h2 id="mistakes">Mistakes That Waste a Match</h2>
     <Table head={['Mistake', 'What happens']} rows={[
-      ['Going past 10 with the first gun', 'The match ends before the second gun gets its 10.'],
+      ['Going past 10 with the first gun', 'The match ends before your second gun is done.'],
       ['Killing with C4, a scorestreak or an operator skill', 'It brings the match closer to 20, but neither gun gets the kill.'],
       ['Leaving after your 10 kills', 'The match does not count.'],
       ['Starting diamond before gold', "Your matches don't count until the gun is gold."],
