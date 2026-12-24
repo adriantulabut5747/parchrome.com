@@ -263,6 +263,7 @@
     {"id": "exp-lane", "game": "mobile-legends", "category": "Guide", "title": "EXP Lane: Hit Level 4 Before the Turtle", "image": "/images/mobile-legends/articles/exp-lane/thumb.webp", "date": "2026-12-23", "status": "live", "read": 2},
     {"id": "mid-lane", "game": "mobile-legends", "category": "Guide", "title": "Mid Lane: Clear First, Then Help Your Team", "image": "/images/mobile-legends/articles/mid-lane/thumb.webp", "date": "2026-12-23", "status": "live", "read": 2},
     {"id": "jungle", "game": "mobile-legends", "category": "Guide", "title": "Jungle: When to Give Up the Turtle", "image": "/images/mobile-legends/articles/jungle/thumb.webp", "date": "2026-12-23", "status": "live", "read": 3},
-    {"id": "roam", "game": "mobile-legends", "category": "Guide", "title": "Roam: Go Where Your Team Needs You", "image": "/images/mobile-legends/articles/roam/thumb.webp", "date": "2026-12-23", "status": "live", "read": 2}
+    {"id": "roam", "game": "mobile-legends", "category": "Guide", "title": "Roam: Go Where Your Team Needs You", "image": "/images/mobile-legends/articles/roam/thumb.webp", "date": "2026-12-23", "status": "live", "read": 2},
+    {"id": "diamond-camo", "game": "call-of-duty-mobile", "category": "Guide", "title": "Diamond Camo: Grind Two Guns in One Match", "image": "/images/codm/articles/diamond-camo/thumb.webp", "date": "2026-12-25", "status": "live", "read": 5}
   ]
 }

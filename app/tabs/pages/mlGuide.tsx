@@ -4,8 +4,8 @@
 import type { ReactNode } from 'react';
 import { ix } from '~/sections/ml/data';
 import { splash } from '~/sections/ml/parts';
-import { u } from '~/sections/valorant/format';
 import { Guide, type GuideProps } from './valorantGuide';
+export { Start, Table, To } from './valorantGuide';
 
 export const LaneArticle = ({ id, ...p }: Omit<GuideProps, 'pic' | 'game' | 'icons'> & { id: string }) =>
   <Guide {...p} pic={`/images/mobile-legends/articles/${id}/banner.webp`} game="Mobile Legends" icons="/icons/ml/" />;
@@ -13,15 +13,6 @@ export const LaneArticle = ({ id, ...p }: Omit<GuideProps, 'pic' | 'game' | 'ico
 export const Heroes = ({ names }: { names: string[] }) => (
   <div className="ap-chips lm-heroes">{names.map(n => <span key={n} className="ap-chip"><img src={splash(ix(n))} alt="" width="36" height="36" loading="lazy" decoding="async" />{n}</span>)}</div>
 );
-export const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
-  <div className="ap-table"><table>
-    <thead><tr>{head.map(h => <th key={h}>{h}</th>)}</tr></thead>
-    <tbody>{rows.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j}>{j ? c : <strong>{c}</strong>}</td>)}</tr>)}</tbody>
-  </table></div>
-);
-export const Start = ({ steps }: { steps: string[] }) => <div className="ap-note"><b>Quick Start</b>{' '}<ol>{steps.map(s => <li key={s}>{s}</li>)}</ol></div>;
-/** A link in the text to one of our pages: plain words, no icon or box (Adrian, Dec 23 2026). */
-export const To = ({ href, children }: { href: string; children: ReactNode }) => <a href={u(href)}>{children}</a>;
 
 export const MORE = {
   builds: { href: '/mobile-legends/heroes', icon: 'heroes', name: 'Heroes', text: 'Builds, skills and a video for every hero.' },
