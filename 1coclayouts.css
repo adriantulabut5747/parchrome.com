@@ -891,6 +891,6 @@ html.no-scroll, html.no-scroll body { overflow: hidden !important; height: 100%;
 .coc-main{ padding-top: calc(100px + var(--topbar-height, 52px)); }
 
 @media (max-width: 970px){
-  .coc-main{ padding-top: calc(50px + var(--topbar-height, 52px)); }
+  .coc-main{ padding-top: calc(20px + var(--topbar-height, 52px)); }
 }
 

@@ -901,7 +901,7 @@ html.am-modal-open {
   /* Icons only in the slots on phones -- names don't fit three to a row. */
   /* ...but the Warden's mode box keeps its words. */
   .am-toast {
-    bottom: calc(72px + env(safe-area-inset-bottom, 0px)); /* above the bottom nav */
+    bottom: calc(var(--bn-bar-h) + 6px); /* above the bottom bar */
   }
   body:has(#bottomNav.bn-hidden) .am-toast {
     bottom: calc(16px + env(safe-area-inset-bottom, 0px));

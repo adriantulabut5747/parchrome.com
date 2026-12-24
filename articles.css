@@ -666,7 +666,7 @@ body { height: 100vh; background: var(--bg-main); color: var(--text-main); displ
   color: #8b9097;
 }
 @media (max-width: 970px) {
-  .ah { padding: 60px 5% 96px; } /* clears the 32px secondary bar */
+  .ah { padding: var(--head-top) 5% 96px; }
   .ah-head { flex-direction: column; align-items: stretch; gap: 16px; margin-bottom: 18px; }
   .ah-search { flex-basis: auto; }
   .ah-search input { font-size: 16px; } /* 16px stops iOS zooming in on focus */
@@ -1041,7 +1041,7 @@ body { height: 100vh; background: var(--bg-main); color: var(--text-main); displ
 .ap-more-list a:hover { border-color: rgba(194, 59, 59, 0.6); transform: translateY(-2px); }
 
 @media (max-width: 970px) {
-  .ap { display: block; padding: 32px 5% 104px; } /* banner sits flush under the 32px secondary bar */
+  .ap { display: block; padding: 0 5% 104px; } /* banner sits flush under the top bar */
   /* Edge to edge: cancel .ap's 5% side padding (5% of the page = 5.5556%
      of .ap's content box). */
   .ap-banner { margin: 0 -5.5556% 36px; }

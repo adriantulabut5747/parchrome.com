@@ -846,7 +846,7 @@ a.xh-key {
     overflow-y: visible;
   }
   .xh-stage {
-    top: 88px; /* under the phone top bar (52) + the Valorant crumb bar (32) */
+    top: calc(var(--topbar-height) + 4px);
   }
   .xh-bgs {
     grid-auto-flow: column;

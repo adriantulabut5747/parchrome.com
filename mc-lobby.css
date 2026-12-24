@@ -276,7 +276,7 @@
     --ml-art-h: min(82vw, 560px);
     display: block;
     min-height: 0;
-    margin-top: 32px; /* the secondary bar overlaps the top of .coc-main */
+    margin-top: 0;
     padding-bottom: 32px;
   }
   .ml-art { inset: 0 0 auto 0; height: var(--ml-art-h); }

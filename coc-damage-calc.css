@@ -1113,7 +1113,7 @@
   .dc-fab {
     position: fixed;
     right: 16px;
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--bn-bar-h) + 6px);
     z-index: 950;
     display: grid;
     place-items: center;
@@ -1133,7 +1133,7 @@
       transform 0.15s ease;
     -webkit-tap-highlight-color: transparent;
   }
-  body:has(.bn-bar.bn-hidden) .dc-fab {
+  body:has(#bottomNav.bn-hidden) .dc-fab {
     bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   }
   .dc-fab:active {

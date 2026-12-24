@@ -1993,7 +1993,7 @@ html body .vh-title {
   }
 
   /* HERO (Nov 1 2026, Adrian): at the top of the page the search always sits just above the phone bar, whatever the screen
-     height: .vh-main = one screen (100svh minus the top bar, the 60px phone bar and a gap), the stage takes what the copy
+     height: .vh-main = one screen (100svh minus the top bar, the bottom bar and a gap), the stage takes what the copy
      leaves and the agent fills it close up. The agent's card is hidden on phones; the live card follows. */
   .vh {
     padding: 0 var(--codm-side) 8px;
@@ -2003,15 +2003,15 @@ html body .vh-title {
   .vh-main {
     display: flex;
     flex-direction: column;
-    height: calc(100vh - var(--topbar-height, 52px) - 60px - 14px);
-    height: calc(100svh - var(--topbar-height, 52px) - 60px - env(safe-area-inset-bottom, 0px) - 14px);
+    height: calc(100vh - var(--topbar-height, 52px) - var(--bn-bar-h));
+    height: calc(100svh - var(--topbar-height, 52px) - var(--bn-bar-h) - env(safe-area-inset-bottom, 0px));
     min-height: 460px;
   }
   .vh-stage {
     flex: 1 1 0;
     height: auto;
     min-height: 170px;
-    margin-top: 32px; /* clears the section bar that lies over the hero's top */
+    margin-top: 0;
   }
   /* the agent close up, head to thighs (Adrian, Nov 1 2026: Riot client's framing, "so badass"): the render is ~1.75x
      the stage, pinned at the top, and the stage's mask cuts it off with a fade above the pager */

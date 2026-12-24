@@ -69,8 +69,8 @@
 
 /* Damage Calculator's "Your attack" is a narrow box on desktop too: title + TH chip keep their row, the bubble
    drops under them (squeezed beside the chip, it pushed the chip out of the box). */
-.dc-attack .dc-head:has(> div > .cv-say) { flex-wrap: wrap; align-items: center; }
-.dc-attack .dc-head > div:has(> .cv-say) { display: contents; }
+.dc-attack .dc-head:has(.cv-say) { flex-wrap: wrap; align-items: center; }
+.dc-attack .dc-head:has(.cv-say) > div:first-child { display: contents; }
 .dc-attack .dc-head > div > .cv-say { order: 2; flex: 1 0 100%; max-width: none; margin-top: 0; }
 .dc-attack .dc-head .cv-say p { flex: 1 1 auto; }
 
@@ -81,8 +81,8 @@
      the bubble drops under them. Army Maker's head (.am-head-tools) already stacks, so it only fills. */
   .cv-say { max-width: none; }
   .cv-say p { flex: 1 1 auto; }
-  :is(.am-head, .dc-head):not(:has(.am-head-tools)):has(> div > .cv-say) { flex-wrap: wrap; align-items: center; }
-  :is(.am-head, .dc-head):not(:has(.am-head-tools)) > div:has(> .cv-say) { display: contents; }
+  :is(.am-head, .dc-head):not(:has(.am-head-tools)):has(.cv-say) { flex-wrap: wrap; align-items: center; }
+  :is(.am-head, .dc-head):not(:has(.am-head-tools)):has(.cv-say) > div:first-child { display: contents; }
   :is(.am-head, .dc-head):not(:has(.am-head-tools)) > div > .cv-say { order: 2; flex: 1 0 100%; margin-top: 0; }
   .cv-say p { padding: 8px 12px 9px; font-size: 11px; }
   .cv-say p > b { font-size: 9px; }
@@ -90,5 +90,5 @@
 /* Narrow box (coc-armymaker.css stacks .am-head into a column): stretch, or the
    row's align-items: center above centers the title (Adrian: keep it left). */
 @container (max-width: 560px) {
-  :is(.am-head, .dc-head):not(:has(.am-head-tools)):has(> div > .cv-say) { align-items: stretch; }
+  :is(.am-head, .dc-head):not(:has(.am-head-tools)):has(.cv-say) { align-items: stretch; }
 }

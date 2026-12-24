@@ -1549,8 +1549,8 @@ html.loaded {
 }
 @media (max-width: 970px) {
   .coc-main {
-    padding-top: calc(var(--topbar-height, 52px) + 32px);
-  } /* top bar + secondary bar */
+    padding-top: var(--topbar-height, 52px);
+  }
   .coc-content {
     padding-top: 0;
   }

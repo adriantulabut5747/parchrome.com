@@ -151,6 +151,7 @@ body {
 }
 .ab-doc {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
 }
@@ -633,7 +634,7 @@ a.ab-game:hover {
     padding: 18px var(--ab-pad) 36px;
   }
   .secondary-top-bar ~ .main .ab {
-    padding-top: 56px; /* clears the phone secondary bar */
+    padding-top: var(--head-top);
   }
   .ab-hero {
     padding: 24px 20px 22px;

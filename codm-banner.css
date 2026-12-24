@@ -290,7 +290,7 @@ html body .cb-tabs > .active {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
     min-height: 0;
-    margin: 54px var(--codm-side) 0;
+    margin: 20px var(--codm-side) 0;
     padding: 16px 16px 14px;
   }
   .cb::before {
