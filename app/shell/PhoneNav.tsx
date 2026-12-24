@@ -6,9 +6,9 @@
 // group of the bottom bar (its SubTab key). A tap outside, Escape, Back, the X or a pull with the finger closes it.
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from 'react';
-import sidebarJson from '~/data/sidebar.json';
 import { NEWS, useUnseen } from './BarTools';
 import { isArticle, Pic, short } from './DeskNav';
+import { ALL_GAMES as GAMES, FEATURED, TRIPLE_A } from './games';
 import { normalizePage, underPrefix, withBase } from './paths';
 import { LineIcon } from './Raw';
 import { useSaved } from './saved';
@@ -17,7 +17,6 @@ import { peekSubNav, type SubNav, type SubTab, type SubTile } from './subnav';
 import { closeAllOverlays, useBackClose } from './useBackClose';
 import './phone-nav.css';
 
-const GAMES = (sidebarJson as unknown as { games: { name: string; link: string; icon: string }[] }).games;
 const LOGO = '/icons/parchrome-logo.svg', ARTICLES = '/articles/', ARTICLES_PIC = '/icons/articles.svg';
 const D = {
   menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
@@ -163,12 +162,19 @@ function List({ tab }: { tab: SubTab }) {
 function Drawer({ at }: { at: SubNav | null }) {
   const [peek, setPeek] = useState(at?.id.href ?? '');
   const shown = useMemo(() => (peek === at?.id.href ? at : peek ? peekSubNav(peek) : null), [peek, at]);
+  const railKey = (g: { name: string; link: string; icon: string }) => <button key={g.link} type="button" aria-label={g.name} aria-pressed={peek === g.link} onClick={() => setPeek(g.link)}><img src={withBase(g.icon)} alt="" /></button>;
+  const row = (g: { name: string; link: string; icon: string }) => (
+    <button key={g.link} type="button" className="pn-r is-big" onClick={() => setPeek(g.link)}>
+      <img src={withBase(g.icon)} alt="" /><span>{g.name}</span><LineIcon markup={D.chev} className="pn-chev" />
+    </button>
+  );
   return <>
     <nav className="pn-rail" aria-label="Games">
       <button type="button" className="is-logo" aria-label="All games" aria-pressed={!peek} onClick={() => setPeek('')}><img src={withBase(LOGO)} alt="" /></button>
       <hr />
-      {GAMES.map(g => <button key={g.link} type="button" aria-label={g.name} aria-pressed={peek === g.link} onClick={() => setPeek(g.link)}><img src={withBase(g.icon)} alt="" /></button>)}
+      {FEATURED.map(railKey)}
       <hr />
+      {TRIPLE_A.length > 0 && <>{TRIPLE_A.map(railKey)}<hr /></>}
       <a href={withBase(ARTICLES)} aria-label="Articles" className={peek === ARTICLES ? 'is-here' : ''}><img src={withBase(ARTICLES_PIC)} alt="" /></a>
     </nav>
     <div className="pn-pan">
@@ -178,11 +184,8 @@ function Drawer({ at }: { at: SubNav | null }) {
           <a className="pn-r is-big" href={withBase('/')}><img src={withBase(LOGO)} alt="" className="is-logo" /><span>Home</span></a>
           <a className="pn-r is-big" href={withBase(ARTICLES)}><img src={withBase(ARTICLES_PIC)} alt="" /><span>Articles</span></a>
           <hr />
-          {GAMES.map(g => (
-            <button key={g.link} type="button" className="pn-r is-big" onClick={() => setPeek(g.link)}>
-              <img src={withBase(g.icon)} alt="" /><span>{g.name}</span><LineIcon markup={D.chev} className="pn-chev" />
-            </button>
-          ))}
+          {FEATURED.map(row)}
+          {TRIPLE_A.length > 0 && <><hr />{TRIPLE_A.map(row)}</>}
         </div>
       )}
     </div>

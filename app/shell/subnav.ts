@@ -9,7 +9,7 @@
 
 import articlesJson from '~/data/articles.json';
 import cocJson from '~/data/coc-nav-data.json';
-import sidebarJson from '~/data/sidebar.json';
+import { ALL_GAMES } from './games';
 import { gameNav, type NavGroup, type NavPage, type NavSection } from './nav';
 import { normalizePage, underPrefix } from './paths';
 
@@ -55,7 +55,6 @@ export interface SubNav {
 }
 
 interface SidebarGame { name: string; icon?: string; link: string; activePrefix?: string; activeOn?: string[] }
-const sidebar = sidebarJson as unknown as { topBox: SidebarGame[]; games: SidebarGame[] };
 const articles = articlesJson as unknown as {
   games: Record<string, { name: string; link?: string; icon?: string }>;
   articles: { id: string; game: string; category?: string; title: string; image?: string; status?: string }[];
@@ -80,7 +79,7 @@ const picOrSvg = (p: { img?: string; icon?: string; link?: string }) => {
 };
 
 function sidebarGame(current: string): SidebarGame | undefined {
-  return sidebar.games.find(g =>
+  return ALL_GAMES.find(g =>
     underPrefix(current, g.activePrefix) || normalizePage(g.link) === current ||
     (g.activeOn || []).some(l => normalizePage(l) === current) ||
     // Genshin lists only its home; every page lives under its link.

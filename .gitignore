@@ -9,3 +9,6 @@ public/*
 !public/*.css
 tests/tmp/
 __pycache__/
+
+# the Triple A games' own pictures (app/sections/aaa): kept here, at /aaa/<game>/...
+!public/aaa/

@@ -99,6 +99,10 @@
    "icon": "/icons/gow.jpg",
    "card": { "name": "God of War", "cover": "/icons/covers/god-of-war.webp", "soon": true }},
 
+ {"name": "# GTA 5",
+   "icon": "/aaa/gta-5/icon.webp", "link": "/gta-5/",
+   "card": { "name": "Grand Theft Auto V", "cover": "/aaa/gta-5/cover.webp", "tile": "/aaa/gta-5/tile.webp" }},
+
  {"name": "# Hogwarts Legacy",
    "icon": "/icons/hogwarts.jpg",
    "card": { "name": "Hogwarts Legacy", "cover": "/icons/covers/hogwarts-legacy.webp", "soon": true }},

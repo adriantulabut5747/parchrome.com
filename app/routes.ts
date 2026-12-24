@@ -44,6 +44,9 @@ export default [
     route('tekken', 'routes/tekken/lobby.tsx', { id: 'tekken-lobby' }),
     route('tekken/fighters/:slug', 'routes/tekken/fighter.tsx'),
   ]),
+  layout('routes/gta-5/layout.tsx', [
+    route('gta-5', 'routes/gta-5/lobby.tsx', { id: 'gta-5-lobby' }),
+  ]),
   layout('routes/gi/layout.tsx', [
     route('genshin-impact', 'routes/gi/tool.tsx', { id: 'gi-lobby' }),
     ...GI_PAGES.map(p => route(p.slice(1), 'routes/gi/tool.tsx', { id: 'gi' + p.slice('/genshin-impact'.length).replace(/\//g, '-') })),

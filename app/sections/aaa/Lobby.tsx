@@ -11,10 +11,10 @@ export interface HeroProps {
   /** Two lines, the second one red: "Grand Theft" and "Auto V". */ name: string; red: string; text: ReactNode;
   /** A dark picture over the whole banner, 1920 wide, and one for phones (4:3). */ art: string; phone?: string; /** Where the art is kept in view: "70% 30%". */ at?: string;
   /** The first one is grey, the second red: ["Open the map", "/gta-5/map"]. */ keys: readonly (readonly [name: string, href: string])[];
-  /** The window on the right: official pictures that take turns. */ pics: readonly Photo[]; credit: Credit; label?: string;
+  /** A window on the right with official pictures that take turns. Leave it out where the art has its own figures on the right. */ pics?: readonly Photo[]; credit?: Credit; label?: string;
   /** The strip at the foot: up to four, [value, what it is]. */ strip: readonly (readonly [value: ReactNode, what: string])[];
 }
-export function Hero({ name, red, text, art, phone, at, keys, pics, credit, label = 'From the game', strip }: HeroProps) {
+export function Hero({ name, red, text, art, phone, at, keys, pics = [], credit, label = 'From the game', strip }: HeroProps) {
   const [on, setOn] = useState(0), [hold, setHold] = useState(false), [open, setOpen] = useState(-1), last = keys.length - 1;
   return (
     <header className="aa-hero">
@@ -24,13 +24,13 @@ export function Hero({ name, red, text, art, phone, at, keys, pics, credit, labe
           <h1>{name}<em>{red}</em></h1><p>{text}</p>
           <div className="aa-hero-k">{keys.map(([n, href], i) => <Key key={href} href={href} red={i === last} end={i === last ? 'go' : undefined}>{n}</Key>)}</div>
         </div>
-        <section className={'aa-win' + (hold || open >= 0 ? ' is-hold' : '')} aria-label={label} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHold(false); }}>
+        {pics.length > 0 && <section className={'aa-win' + (hold || open >= 0 ? ' is-hold' : '')} aria-label={label} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHold(false); }}>
           <header><h2>{label}</h2><span className="aa-win-d">{pics.map((p, i) => <button key={p.src} type="button" aria-label={'Picture ' + (i + 1)} aria-current={i === on} onClick={() => setOn(i)}><i onAnimationEnd={e => { if (e.target === e.currentTarget) setOn((i + 1) % pics.length); }} /></button>)}</span></header>
           <button type="button" className="aa-win-p" aria-label={'Open photo: ' + pics[on].alt} onClick={() => setOpen(on)}>{pics.map((p, i) => <img key={p.src} src={withBase(p.small ?? p.src)} alt="" decoding="async" loading={i ? 'lazy' : undefined} className={i === on ? 'is-on' : ''} />)}<span>{pics[on].alt}</span></button>
-        </section>
+        </section>}
       </div>
       <dl className="aa-strip">{strip.map(([v, k]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-      <Viewer pics={pics} at={open} set={setOpen} credit={credit} />
+      {pics.length > 0 && <Viewer pics={pics} at={open} set={setOpen} credit={credit} />}
     </header>
   );
 }

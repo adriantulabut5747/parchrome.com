@@ -557,6 +557,12 @@
         { "name": "Tekken Ranks", "tags": "Points for every rank", "link": "/tekken/#ranks", "k": "tekken rank ladder points prowess" },
         { "name": "Tekken Highlights", "tags": "Best matches to watch", "link": "/tekken/#highlights", "k": "tekken videos evo" }
       ]
+    },
+    {
+      "name": "GTA 5", "game": "gta-5", "icon": "/aaa/gta-5/icon.webp",
+      "pages": [
+        {"name": "GTA 5 Lobby", "tags": "Map · Cheats · Heists · Mods", "link": "/gta-5/", "k": "gta gta5 gtav grand theft auto rockstar"}
+      ]
     }
   ]
 }

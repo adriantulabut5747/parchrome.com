@@ -1,0 +1,57 @@
+# The shared parts (app/sections/aaa)
+
+One import for all of them: `import { Page, Section, GameMap, Btn } from '~/sections/aaa';`
+Look at `app/sections/gta-5/` and `app/routes/gta-5/` for pages that use them. The types in each file say what every field means.
+Please don't change a shared part for one game. If something is missing, add an optional field, or write what you need in your status file.
+
+## A new game in six steps
+
+1. **Pictures** go in `public/aaa/<game>/` (committed; the rest of `public/` isn't). Address: `/aaa/<game>/hero.webp`. A list icon is 192x192, a tile 900x312, a cover 480x720.
+2. **Route files** in `app/routes/<your folder>/`: a `layout.tsx` like `app/routes/gta-5/layout.tsx` (change the address in two places), and one small file per page:
+   ```tsx
+   export { loader } from '../aaa/page.server';
+   export { meta, shouldRevalidate } from '../aaa/page';
+   export { Lobby as default } from '~/sections/<your folder>/Lobby';
+   ```
+   Then your own `layout(...)` block in `app/routes.ts`.
+3. **`app/legacy/added.json`**: one line per page. The lobby comes first with `"from": "/tekken/"`, `"gameNav": "<game>"` and its own `secondary` (copy GTA 5's line); every other page has `"from": "/<game>/"`. A path that has pages under it ends in a slash (`/gta-5/tools/`).
+4. **`app/data/game-nav.json`**: your menu, Lobby, Map, Tools, Guides. An `icon` can be SVG markup (`<path d="..."/>` in a 24 by 24 box, drawn as a line), so there is no picture to import.
+5. **`app/data/sidebar.json`**: give your row in `tripleA` its `"link": "/<game>/"`. The menus on PC and phone pick it up by themselves (`app/shell/games.ts`).
+6. **`app/data/search.json`**: a group with your pages.
+
+## Every page
+
+`<Page game="gta-5" checked="2026-12-24" title="Cheats" intro="One line." art="/aaa/gta-5/x.webp" sources={[['Name', 'https://...']]}>` draws the site's banner
+(title clear of the top bar by `--head-top`), then the bar with **Your buttons**, the **Spoiler switch** and **Last checked**, your content, and the sources.
+`noButtons` or `noSpoilers` leaves one out. A lobby passes `hero={<Hero .../>}` instead of title, intro and art. `art` can also be `<img className="pb-art" .../>`.
+
+`<Section id title sub all={['All guides', '/x']}>` is a titled part (it adds the full stop). Small pieces: `Key` (a button or link, `red` for the one main thing), `CopyKey`, `Paste` (a path with Copy), `Seg` (tabs),
+`Search` with `matches(text, q)`, `Fold` (opens under its title), `Steps`, `Sheet` (a panel; Back closes it), `None` (nothing found), `Icon`, class `aa-box` (a raised box), `aa-tag`, `aa-list`, `aa-note`.
+
+## The parts
+
+| Part | Use |
+|---|---|
+| **Facts** | `<Facts items={[['Made by', 'Rockstar North']]} releases={[{ date: '2013-09-17', on: 'PS3' }]} scores={[{ score: 97, on: 'PS4' }]} />` |
+| **Specs** | `<Specs versions={[{ name: 'PC', min: { Memory: '8 GB' }, rec: { Memory: '16 GB' }, note }]} />`. Two versions get a switch. |
+| **Stores** | `<Stores stores={[{ name: 'Steam', href, note: 'PC' }]} />` |
+| **Gallery** | `<Gallery pics={[{ src, small, alt }]} credit={{ name, href }} />`. Nine or five pictures fill the rows. |
+| **GameMap** | `<GameMap sheets kinds pins />`. A sheet is a picture (`src` up to 4096 wide, `small` about 1024). A kind has a filled icon path `d` and a `color`; `on: true` shows it at first. A pin has `x`, `y` from 0 to 1, `kind`, `name`, `how`, `gets`, `needs`, and optionally `video`, `shot`, `lose`, `more`. Link to one with `mapLink('gta-5', 'pin-id')`, or `?kind=id`. |
+| **PuzzleCard** | `<PuzzleCard id title answer landmark when needs gets steps video shot map lose n tick />`. The answer comes first. |
+| **VideoAt** | `<VideoAt id="YouTube id" at={125} by="Channel" title="What it shows" />` |
+| **YourButtons** | In the bar already. In text: `<Btn ps="L1+R1" pc="Q" />` (the Xbox names follow by themselves), `<Controls rows={[['Sprint', 'cross', 'Shift']]} />` for a table. `usePad()` gives `'ps' \| 'xbox' \| 'pc'`. |
+| **Spoiler** | The switch is in the bar. `<Spoiler what="How it ends">...</Spoiler>` for a block, `<Hush>name</Hush>` inside a sentence. |
+| **Checked** | In the bar already (`checked` on Page). |
+| **Missable** | `<Missable title="You can lose this for good" before="you finish X">What to do.</Missable>` |
+| **ModList** | `<ModList mods packs rules />`. Packs name mods by id, in install order, with `clashes`. |
+| **SaveCheck** | `<SaveCheck groups={[{ id, name, items: [{ id, name, how, href }] }]} read={async file => ({ title, facts, done: [ids] })} accept=".sl2" where={...} />`. No `read` = by hand only, with `why`. The ids are the map pins' ids, so a tick on the map is a tick here. |
+| **SaveFiles** | `<SaveFiles files places={[{ name, path, sure: false }]} steps />`. `sure: false` shows "To be confirmed". |
+| **Shot** | Adrian's own screenshots: `app/sections/aaa/shots/<game>/<name>.webp`. `shot="name"` on a pin or puzzle shows it once the file is there, and nothing until then. List yours in `docs/triple-a/<game>-shots.md`. |
+| **Hero, ToolIndex, GuideCards** | The lobby: the big banner (with or without a window of pictures), your tools from `game-nav.json`, cards for guides. |
+| **Guide** | A guide page: `<Guide {...page} lead={...} parts={[{ id, title, body }]} />` |
+| **Tips** | Before you start: `<Tips tips={[['Title', 'Text']]} />` |
+| **Stops** | Where players stop: `<Stops stops={[{ name, pct: 20.8, what, href }]} />` with Steam's percentages. |
+| **ItemFor** | What is this item for: `<ItemFor items={[{ name, kind, use, from, keep }]} />` |
+| **Challenge** | `<Challenge dares={[{ name, rules }]} />` |
+
+Kept on the device: `pc-aaa-buttons`, `pc-aaa-spoilers`, and the ticks per game in `pc-aaa-<game>-found` (`useTicks()`).

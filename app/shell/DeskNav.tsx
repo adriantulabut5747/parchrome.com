@@ -26,6 +26,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import sidebarJson from '~/data/sidebar.json';
+import { TRIPLE_A } from './games';
 import { underPrefix, withBase } from './paths';
 import { LineIcon } from './Raw';
 import { useSaved } from './saved';
@@ -121,6 +122,7 @@ export function DeskNav() {
     else if (over?.contains(document.activeElement)) colRef.current?.querySelector<HTMLElement>('.spanel:not(.is-peek) .sp-id')?.focus();
   }, [peeking, peek]);
 
+  const onAaa = TRIPLE_A.some(g => isActive(g, section)); // on one of them its list stays open, so its icon shows
   const [home, articles] = sidebar.topBox;
   const games = sidebar.games.concat(sidebar.upcoming || []);
 
@@ -138,14 +140,14 @@ export function DeskNav() {
   };
 
   // A featured game's row, with the arrow that shows its pages here; the game you're in has its panel already.
-  const gameRow = (g: SideItem) => {
+  const gameRow = (g: SideItem, cls = 'rail-i', name = g.name) => {
     const { link } = g;
-    if (!link || isActive(g, section)) return railItem(g, 'rail-i', g.name);
-    const label = `Show ${g.name} pages`;
+    if (!link || isActive(g, section)) return railItem(g, cls, name);
+    const label = `Show ${name} pages`;
     return (
       // the art is on its way before the click
       <div key={g.name} className="rail-row" onMouseEnter={() => { if (g.card?.tile) new Image().src = withBase(g.card.tile); }}>
-        {railItem(g, 'rail-i', g.name)}
+        {railItem(g, cls, name)}
         <button type="button" className="rail-go" aria-label={label} title={label}
           onClick={() => { setShut(true); setPeek({ link, place, open: true }); }}>{CHEV}</button>
       </div>
@@ -163,15 +165,15 @@ export function DeskNav() {
         <nav ref={railRef} className="rail" aria-label="Games">
           {railItem(articles, 'rail-i rail-doc', 'Articles')}
           <span className="rail-div" aria-hidden="true" />
-          {games.map(gameRow)}
+          {games.map(g => gameRow(g))}
           <span className="rail-div" aria-hidden="true" />
-          <details className="rail-more" open={aaaOpen} onToggle={e => { const { open } = e.currentTarget; if (open !== aaaOpen) setAaaOpen(() => open); }}>
+          <details className="rail-more" open={aaaOpen || onAaa} onToggle={e => { const { open } = e.currentTarget; if (open !== (aaaOpen || onAaa)) setAaaOpen(() => open); }}>
             <summary className="rail-i">
               <span className="rail-label" aria-hidden="true">AAA</span>
               <span className="rail-name">Triple A games</span>
               <span className="rail-count">{sidebar.tripleA.filter(g => !g.link).length} soon {CHEV}</span>
             </summary>
-            {sidebar.tripleA.map(g => railItem(g, 'rail-i rail-aaa', aaaName(g)))}
+            {sidebar.tripleA.map(g => (TRIPLE_A.some(x => x.link === g.link) ? gameRow : railItem)(g, 'rail-i rail-aaa', aaaName(g)))}
           </details>
         </nav>
         <span className={'rail-fade' + (more ? ' is-on' : '')} aria-hidden="true" />
