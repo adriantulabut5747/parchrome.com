@@ -11,7 +11,7 @@ import { useTicks } from './store';
 import { Icon, isCalm, Key, matches, None, Search, Seg, to } from './ui';
 import { VideoAt, type Clip } from './VideoAt';
 
-export interface MapSheet { id: string; name: string; /** The picture, up to 4096 wide. */ src: string; /** The same at about 1024 wide: shown at once, and on its own until somebody zooms in. */ small?: string; /** Size of `src` in pixels. */ w: number; h: number; credit: string; href?: string; /** The colour around the picture. */ sea?: string }
+export interface MapSheet { id: string; name: string; /** The picture, up to 4096 wide. */ src: string; /** The same at about 1024 wide: shown at once, and on its own until somebody zooms in. */ small?: string; /** Size of `src` in pixels. */ w: number; h: number; credit: string; href?: string; /** The colour around the picture. */ sea?: string; /** The id of the sheet this is another look of (streets for satellite): it shows the same pins. */ as?: string }
 export interface MapKind { id: string; name: string; /** A filled path in a 24 by 24 box. */ d: string; /** The pin's colour; the icon on it is white. */ color: string; /** Switched on when the page opens. */ on?: boolean; /** One line under the list: what they are for. */ about?: string }
 export interface MapPin {
   id: string; kind: string; /** Its sheet; the first one when left out. */ sheet?: string; /** 0 to 1 from the left and from the top of the picture. */ x: number; y: number;
@@ -27,13 +27,13 @@ const path = (d: string) => { let p = paths.get(d); if (!p) paths.set(d, (p = ne
 
 export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; kinds: readonly MapKind[]; pins: readonly MapPin[] }) {
   const t = useTicks();
-  const [sheetId, setSheet] = useState(sheets[0].id), sheet = sheets.find(s => s.id === sheetId)!;
+  const [sheetId, setSheet] = useState(sheets[0].id), sheet = sheets.find(s => s.id === sheetId)!, place0 = sheet.as ?? sheet.id;
   const [on, setOn] = useState(() => new Set(kinds.filter(k => k.on).map(k => k.id)));
   const [hide, setHide] = useState(false), [q, setQ] = useState(''), [picked, setPicked] = useState(''), [full, setFull] = useState(false);
   const [list, setList] = useState(() => kinds.find(k => k.on)?.id ?? kinds[0].id);
   const kindOf = useMemo(() => Object.fromEntries(kinds.map(k => [k.id, k])), [kinds]);
   const text = useMemo(() => new Map(pins.map(p => [p.id, [p.name, kindOf[p.kind]?.name, p.also, typeof p.how === 'string' ? p.how : ''].join(' ')])), [pins, kindOf]);
-  const onSheet = (p: MapPin) => (p.sheet ?? sheets[0].id) === sheetId;
+  const onSheet = (p: MapPin) => (p.sheet ?? sheets[0].id) === place0;
   const asked = q.trim(), found = asked ? pins.filter(p => matches(text.get(p.id)!, asked)) : [];
   const shown = (asked ? found.filter(onSheet) : pins.filter(p => onSheet(p) && on.has(p.kind))).filter(p => !hide || !t.has(p.id) || p.id === picked);
   const pin = pins.find(p => p.id === picked);
@@ -73,14 +73,16 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- reads live.current
   const dirty = useCallback(() => { frame.current ||= requestAnimationFrame(paint); }, [paint]);
   useEffect(dirty); // any new state
-  useEffect(() => () => { cancelAnimationFrame(frame.current); cancelAnimationFrame(glide.current); }, []);
+  useEffect(() => () => { cancelAnimationFrame(frame.current); cancelAnimationFrame(glide.current); frame.current = 0; }, []);
 
   // ---- where the picture is ----
   const place = useCallback((v: View) => {
     const { w, h } = size.current, s = live.current.sheet, f = Math.min(w / s.w, h / s.h);
     const z = clamp(v.z, f, Math.max(f * 1.5, 2)), W = s.w * z, H = s.h * z;
     // smaller than the box: in the middle. Larger: never past its own edge.
-    view.current = { z, x: W <= w ? (w - W) / 2 : clamp(v.x, w - W, 0), y: H <= h ? (h - H) / 2 : clamp(v.y, h - H, 0) };
+    // On a phone the card covers the foot, so a picked place near the bottom edge may go further up.
+    const more = live.current.picked && innerWidth <= 700 ? h * 0.6 : 0;
+    view.current = { z, x: W <= w ? (w - W) / 2 : clamp(v.x, w - W, 0), y: H <= h ? (h - H) / 2 : clamp(v.y, h - H - more, 0) };
     if (tip.current) tip.current.hidden = true;
     if (!img.current.big && z > f * 1.35) loadBig();
     dirty();
@@ -96,8 +98,8 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   const zoomBy = (k: number) => { const { w, h } = size.current, v = view.current, z = clamp(v.z * k, fit(), far()), r = z / v.z; flyTo({ z, x: w / 2 - (w / 2 - v.x) * r, y: h / 2 - (h / 2 - v.y) * r }); };
   const center = (p: MapPin) => {
     const { w, h } = size.current, s = live.current.sheet, z = clamp(Math.max(view.current.z, fit() * 3.2), fit(), far());
-    // the card lies over the foot of a narrow map and the right side of a wide one
-    const cx = w > 700 ? (w - 340) / 2 : w / 2, cy = w > 700 ? h / 2 : h * 0.24;
+    // the card lies over the foot of the map on a phone and its right side anywhere else
+    const side = innerWidth > 700, cx = side ? (w - 340) / 2 : w / 2, cy = side ? h / 2 : h * 0.2;
     flyTo({ z, x: cx - p.x * s.w * z, y: cy - p.y * s.h * z });
   };
 
@@ -107,12 +109,14 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
     const ready = () => { if (live.current.sheet.id === at && (big || !img.current.big)) { img.current = { now: i, big }; dirty(); } };
     i.onload = ready; i.src = withBase(src); if (i.complete && i.naturalWidth) ready();
   };
-  const loading = useRef('');
+  const loading = useRef(''), spot = useRef('');
   const loadBig = () => { if (loading.current === sheet.id) return; loading.current = sheet.id; load(sheet.src, true); };
   useLayoutEffect(() => {
     const box = wrap.current!, c = canvas.current!;
-    img.current = {}; loading.current = ''; view.current = { x: 0, y: 0, z: 0 };
-    if (sheet.small) load(sheet.small, false); else loadBig();
+    // another look of the same sheet stays where you were
+    const same = spot.current === place0, z = view.current.z; spot.current = place0;
+    img.current = { now: same ? img.current.now : undefined }; loading.current = ''; if (!same) view.current = { x: 0, y: 0, z: 0 };
+    if (sheet.small && !(same && z > fit() * 1.35)) load(sheet.small, false); else loadBig();
     const fitBox = () => {
       const w = box.clientWidth, h = box.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), old = size.current, was = view.current;
       if (!w || !h) return;
@@ -178,12 +182,12 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   // ---- one pin ----
   const wanted = useRef('');
   const choose = (id: string, scroll = false) => {
-    setPicked(id);
+    setPicked(id); live.current.picked = id;
     const p = pins.find(x => x.id === id);
     const u = new URL(location.href); if (id) u.searchParams.set('pin', id); else u.searchParams.delete('pin'); history.replaceState(history.state, '', u);
     if (!p) return;
     setOn(s => (s.has(p.kind) ? s : new Set([...s, p.kind]))); setList(p.kind);
-    const other = (p.sheet ?? sheets[0].id) !== sheetId;
+    const other = !onSheet(p);
     if (other) { wanted.current = id; setSheet(p.sheet ?? sheets[0].id); } else center(p);
     if (scroll) wrap.current!.scrollIntoView({ block: 'center', behavior: isCalm() ? 'auto' : 'smooth' });
   };
@@ -210,7 +214,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
     <div className="aa-map">
       <div className="aa-tools">
         <Search what={total + ' places'} value={q} set={setQ} />
-        {sheets.length > 1 && <Seg label="Map" items={sheets.map(s => [s.id, s.name] as const)} value={sheetId} pick={id => { setPicked(''); setSheet(id); }} />}
+        {sheets.length > 1 && <Seg label="Map" items={sheets.map(s => [s.id, s.name] as const)} value={sheetId} pick={id => { if ((sheets.find(s => s.id === id)!.as ?? id) !== place0) setPicked(''); setSheet(id); }} />}
       </div>
       <div className="aa-map-row">
         <div className="aa-kinds">
@@ -238,7 +242,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
           </div>
         </div>
       </div>
-      <p className="aa-credit">Map: {sheet.href ? <a {...to(sheet.href)}>{sheet.credit}<Icon n="ext" /></a> : sheet.credit}<span>{done} of {total} found</span></p>
+      <p className="aa-credit"><span>Map: {sheet.href ? <a {...to(sheet.href)}>{sheet.credit}<Icon n="ext" /></a> : sheet.credit}</span><span>{done} of {total} found</span></p>
       <div className="aa-pins">
         {asked ? <h3>Places that fit “{asked}”</h3> : <Seg label="List" items={kinds.map(k => [k.id, k.name] as const)} value={list} pick={setList} />}
         {!asked && kindOf[list].about && <p className="aa-note">{kindOf[list].about}</p>}

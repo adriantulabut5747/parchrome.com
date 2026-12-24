@@ -46,6 +46,10 @@ export default [
   ]),
   layout('routes/gta-5/layout.tsx', [
     route('gta-5', 'routes/gta-5/lobby.tsx', { id: 'gta-5-lobby' }),
+    route('gta-5/map', 'routes/gta-5/map.tsx', { id: 'gta-5-map' }),
+  ]),
+  layout('routes/eld/layout.tsx', [
+    route('elden-ring', 'routes/eld/lobby.tsx', { id: 'elden-ring-lobby' }),
   ]),
   layout('routes/gi/layout.tsx', [
     route('genshin-impact', 'routes/gi/tool.tsx', { id: 'gi-lobby' }),
