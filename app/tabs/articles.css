@@ -113,8 +113,8 @@
 .ap .cd-bars { margin-top: 30px; }
 .ap .cd-bars .ap-bar-track::after { display: none; } /* no rule of thumb to mark here */
 /* Kills per set: six short numbers a row, so the whole table fits a phone. */
-.ap .cd-sets :is(th, td) { text-align: center; }
-.ap .cd-sets :is(th, td):first-child { text-align: left; }
+.ap .cd-sets :is(th, td) { padding-inline: 8px; text-align: center; }
+.ap .cd-sets :is(th, td):first-child { padding-left: 16px; text-align: left; white-space: nowrap; }
 .ap .cd-sets td { font-variant-numeric: tabular-nums; vertical-align: middle; }
 .ap .cd-tiers td { vertical-align: middle; }
 .ap .cd-sets img { width: 28px; height: 28px; margin-right: 10px; vertical-align: middle; }
