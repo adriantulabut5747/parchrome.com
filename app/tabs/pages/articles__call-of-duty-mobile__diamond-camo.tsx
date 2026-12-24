@@ -4,7 +4,7 @@
 import { Guide, Start, Table, To } from './valorantGuide';
 
 export const Body = () => (
-  <Guide title="Diamond Camo: Grind Two Guns in One Match" mins={5} game="Call of Duty: Mobile" icons="/icons/codm-nav/" ext=".webp"
+  <Guide title="Stop Grinding Diamond Camos One Gun at a Time" mins={5} game="Call of Duty: Mobile" icons="/icons/codm-nav/" ext=".webp"
     pic="/images/codm/articles/diamond-camo/banner.webp" alt="An AK117 rifle and a KRM-262 shotgun, each with a row of 10 kill marks"
     toc={[['stop', 'Stop at 10 Kills'], ['gold', 'Step 1: Get Gold First'], ['kills', 'Step 2: Get 10 Kills, Match After Match'], ['ffa', 'Why Play Free For All?'], ['secret', 'The Real Secret: Two Guns in One Match'], ['lose', 'What If Someone Else Gets 20 First?'], ['pistol', 'Can You Switch Without Dying?'], ['mistakes', 'Mistakes That Waste a Match'], ['time', 'How Long Does Diamond Take?'], ['faq', 'FAQ']]}
     summary={[
