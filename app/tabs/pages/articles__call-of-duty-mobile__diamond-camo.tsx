@@ -1,6 +1,7 @@
 // /articles/call-of-duty-mobile/diamond-camo
 // The two-gun trick is Adrian's own (Dec 25 2026). Kills per set, gun levels and match counts were checked for Season 11
-// (Dec 25 2026), each at more than one place where one could be found. The tiers are for a match that ends at 20 kills.
+// (Dec 25 2026), each at more than one place where one could be found. Adrian's own answers, same day: no Flak Jacket, sniper
+// Sand is 600, and no gun tiers, because people grind diamond for their main gun. Splinter names no meters: no two sources agree.
 // The six pictures marked SHOT are placeholders: save the real screenshot over the file (1600 wide, .webp) and nothing here changes.
 import { u } from '~/sections/valorant/format';
 import ak117 from '~/sections/codm/art/gun-ak117.webp';
@@ -17,26 +18,17 @@ const KILLS: Array<[name: string, icon: string, ...kills: number[]]> = [
   ['SMGs', 'smg', 400, 75, 45, 200, 80, 60],
   ['LMGs', 'lmg', 400, 45, 45, 125, 50, 60],
   ['Shotguns', 'shotgun', 300, 50, 30, 200, 40, 80],
-  ['Snipers', 'sniper', 350, 45, 120, 125, 50, 60],
+  ['Snipers', 'sniper', 600, 45, 120, 125, 50, 60],
   ['Marksman', 'marksman', 350, 45, 120, 125, 50, 60],
   ['Pistols', 'pistol', 200, 25, 25, 90, 45, 60],
 ];
 
-const TIERS: Array<['S' | 'A' | 'B' | 'C', name: string, icon: string, why: string]> = [
-  ['S', 'SMGs', 'smg', 'Fast kills up close, and you run fast between fights.'],
-  ['A', 'Shotguns', 'shotgun', 'One or two shots per kill on a small map. They do nothing across a long lane.'],
-  ['A', 'Assault rifles', 'ar', 'Good at any distance, but they need the most matches.'],
-  ['B', 'Pistols', 'pistol', 'Only 80 matches. Ten kills are hard to get with one, so use it as your second gun.'],
-  ['B', 'LMGs', 'lmg', 'Big magazines, but slow to aim and slow to reload.'],
-  ['C', 'Marksman rifles', 'marksman', 'Only 100 matches, but you have to hit your shots while people rush you.'],
-  ['C', 'Snipers', 'sniper', 'The same problem, with a slower gun.'],
-];
-
+/** Examples, not a ranking. */
 const PAIRS: Array<[a: string, aIcon: string, b: string, bIcon: string, why: string]> = [
-  ['Static-HV', 'smg', 'KRM-262', 'shotgun', 'The fastest pair on a small map. Both need 120 matches.'],
-  ['BAL-27', 'ar', 'AK-47', 'ar', 'Two rifles for players who like more space. Both need 150 matches.'],
-  ['Type 63', 'marksman', 'SKS', 'marksman', 'Both need 100 matches, the fewest of any two main guns. Pick them only if your aim is good.'],
-  ['Any main gun', 'gun-stats', 'J358', 'pistol', 'You carry both at once, so you never have to die to switch.'],
+  ['Static-HV', 'smg', 'KRM-262', 'shotgun', 'An SMG and a shotgun. Both need 120 matches.'],
+  ['BAL-27', 'ar', 'AK-47', 'ar', 'Two assault rifles. Both need 150 matches.'],
+  ['AK117', 'ar', 'Fennec', 'smg', 'The rifle needs 150 and the SMG 120. When the SMG is done, your next gold gun takes its place.'],
+  ['Your main gun', 'gun-stats', 'J358', 'pistol', 'You carry both at once, so you can switch without dying.'],
 ];
 
 const Chip = ({ icon: i, children }: { icon: string; children: string }) =>
@@ -57,14 +49,14 @@ export const Body = () => (
     pic={PICS + 'banner.webp'} alt="An AK117 rifle and a KRM-262 shotgun, each with a row of 10 kill marks"
     toc={[
       ['stop', 'Stop at 10 Kills'], ['road', 'The Road to Diamond'], ['level', 'Step 1: Level the Gun'], ['gold', 'Step 2: Finish the Six Camo Sets'],
-      ['kills', 'Step 3: Get 10 Kills, Match After Match'], ['ffa', 'Why Play Free For All?'], ['class', 'Which Guns Should You Start With?'],
+      ['kills', 'Step 3: Get 10 Kills, Match After Match'], ['ffa', 'Why Play Free For All?'], ['guns', 'Start With Your Main Gun'],
       ['loadouts', 'Set Up Your Two Loadouts'], ['secret', 'The Real Secret: Two Guns in One Match'], ['melee', 'Melee and Launchers Follow Other Rules'],
       ['platinum', 'Should You Get Platinum First?'], ['speed', 'Speed-Ups You Are Leaving Behind'], ['routine', 'Your Daily Routine'],
       ['time', 'How Long Does Diamond Take?'], ['mistakes', 'Stop Wasting Matches Like This'], ['cheat', 'Cheat Sheet'], ['faq', 'FAQ'],
     ]}
     summary={[
       'Diamond counts matches, not kills. A match counts when you get 10 kills with the gun.',
-      'Level the gun first, then finish all six camo sets for gold.',
+      'Start with your main gun. Level it first, then finish all six camo sets for gold.',
       'Tiger goes with Jungle, Reptile goes with Dragon, and Sand fills itself.',
       'Assault rifles need 150 matches, marksman rifles 100, pistols 80 and most other guns 120.',
       'Play Free For All, because the match ends at 20 kills.',
@@ -83,7 +75,7 @@ export const Body = () => (
     <p>For diamond, the game does not count your kills. It counts your matches. A match counts once you get 10 kills with that gun, and every kill after that adds nothing.</p>
     <p><strong>Your goal is not more kills with one gun. Your goal is 10 kills with one gun, then 10 kills with another.</strong></p>
     <Start steps={[
-      'Level both guns, so every camo set is open.',
+      'Pick your main gun and a second gun you like, then level both.',
       'Finish all six sets on both guns. That gives you gold.',
       'Put one gun in Loadout 1 with C4, and the other in Loadout 2.',
       'Play Free For All and get 10 kills with the first gun.',
@@ -133,7 +125,8 @@ export const Body = () => (
     <h3>Dragon: Shoot From the Hip</h3>
     <p>Get the kill without aiming down your sights. Bullets spread wide when you do that, so get close first. Snipers and marksman rifles need kills while crouching instead.</p>
     <h3>Splinter: Kill From Far Away</h3>
-    <p>Expect to need about 20 meters with SMGs and pistols, 30 with assault rifles, and 40 with LMGs, marksman rifles and snipers. Play Domination on a map with a long lane, like Highrise, and hold one end of it.</p>
+    <p>How far depends on your gun. Pistols and SMGs need the shortest distance, assault rifles need more, and marksman rifles and snipers need the most.</p>
+    <p>Play Domination on a map with a long lane and hold one end of it. After the match, open the camo and see if the number went up. If it didn't, stand further back next time.</p>
     <p>Shotguns skip the distance. They need two kills without dying, 30 times.</p>
     <h3>Tiger: Fill Every Slot</h3>
     <p>Put an attachment in all five Gunsmith slots, then play like you always do. Copy a full build from <To href="/call-of-duty-mobile/attachments">Attachments</To> if you don't have one.</p>
@@ -168,7 +161,7 @@ export const Body = () => (
 
     <h2 id="ffa">Why Play Free For All?</h2>
     <p>Because the match ends at 20 kills. That is exactly 10 kills for each of your two guns.</p>
-    <p>Everyone on the map is an enemy, so there is always someone close to fight. Small maps like Shipment are the best ones, because you find the next kill faster.</p>
+    <p>Everyone on the map is an enemy, so there is always someone close to fight. Small maps are the best ones, because you find the next kill faster. If you get Shipment, stay in that match.</p>
     {/* SHOT 3, free-for-all.webp: a Free For All match with the score and the 20-kill limit in view. */}
     <Fig src={PICS + 'free-for-all.webp'} alt="A Free For All match with the score and the 20-kill limit at the top">First to 20 wins, so your two guns get 10 kills each.</Fig>
     <p>The other modes still have a job:</p>
@@ -179,15 +172,12 @@ export const Body = () => (
       ['Battle\u00a0Royale', "Nothing here. Its matches don't count for\u00a0diamond."],
     ]} />
 
-    <h2 id="class">Which Guns Should You Start With?</h2>
-    <p>An SMG and a shotgun. Free For All is fast and close, and that is where both of them win. They also need the same 120 matches, so they reach diamond on the same day.</p>
-    <div className="ap-table ap-tiers cd-tiers"><table>
-      <thead><tr><th>Tier</th><th>Class</th><th>Why</th></tr></thead>
-      <tbody>{TIERS.map(([t, name, i, why]) => <tr key={name}><td><span className={`ap-tier ap-tier-${t.toLowerCase()}`}>{t}</span></td><td className="ap-def"><img src={icon(i)} alt="" loading="lazy" />{name}</td><td>{why}</td></tr>)}</tbody>
-    </table></div>
-    <p>Tiers show how easy it is to get 10 kills in Free For All. They don't say how good the gun is in Ranked.</p>
-    <h3>Pairs Worth Running</h3>
-    <p>Pick two guns that need the same number of matches. All of these have a build in <To href="/call-of-duty-mobile/attachments">Attachments</To>.</p>
+    <h2 id="guns">Start With Your Main Gun</h2>
+    <p>There is no best gun for diamond, so grind what you want. Most players go for diamond because they want it on the gun they use every day.</p>
+    <p>So start with that gun. For the second, pick another gun you like, because it gets half of your kills.</p>
+    <h3>Which Gun Goes With It?</h3>
+    <p>Any gun works. If both need the same number of matches, they reach diamond on the same day. If they don't, one just finishes earlier.</p>
+    <p>These are only examples. All of them have a build in <To href="/call-of-duty-mobile/attachments">Attachments</To>.</p>
     <div className="ap-pairs">{PAIRS.map(([a, ai, b, bi, why]) => (
       <div key={a} className="ap-pair"><div className="ap-pair-chips"><Chip icon={ai}>{a}</Chip><span className="ap-plus" aria-hidden="true">+</span><Chip icon={bi}>{b}</Chip></div><p>{why}</p></div>
     ))}</div>
@@ -203,8 +193,8 @@ export const Body = () => (
     {/* SHOT 4, two-loadouts.webp: the Loadout screen with both guns set up, C4 on the first one. */}
     <Fig src={PICS + 'two-loadouts.webp'} alt="Two loadouts side by side, one gun in each, with C4 on the first">One gun in each loadout, with C4 on the first.</Fig>
     <ul>
-      <li><strong>Leave Flak Jacket off Loadout 1.</strong> It cuts explosive damage, so your own C4 may not kill you.</li>
-      <li><strong>Leave out scorestreaks that shoot.</strong> Their kills bring the match closer to 20, but neither gun gets them. A UAV is fine.</li>
+      <li><strong>Don't equip Flak Jacket on Loadout 1.</strong> It cuts explosive damage, and you need your own C4 to kill you.</li>
+      <li><strong>Leave out scorestreaks that shoot.</strong> Their kills do nothing for diamond, because they don't come from your gun. A UAV is fine.</li>
     </ul>
 
     <h2 id="secret">The Real Secret: Two Guns in One Match</h2>
@@ -262,7 +252,7 @@ export const Body = () => (
       ['Reptile', 'Three kills without\u00a0dying', '18\u00a0times'],
     ]} />
     <p>After gold, melee needs 500 kills in total. It counts kills and not matches, so don't stop at 10.</p>
-    <p>Launchers come in two kinds. The FHJ-18 and SMRS need 100 UAVs shot down. The Thumper and D13 Sector work like a gun, with 10 kills in 100 matches. Leave launchers for last, unless you want the whole collection.</p>
+    <p>Launchers come in two kinds. The FHJ-18 and SMRS need 100 UAVs shot down. The Thumper and D13 Sector work like a gun, with 10 kills in 100 matches.</p>
 
     <h2 id="platinum">Should You Get Platinum First?</h2>
     <p><strong>No. Diamond only needs gold on the gun you are using.</strong> Platinum and Damascus are for players who want gold on everything:</p>
@@ -305,15 +295,16 @@ export const Body = () => (
     <h2 id="mistakes">Stop Wasting Matches Like This</h2>
     <ul>
       <li><strong>Going past 10 with the first gun.</strong> Every extra kill is one your second gun needed.</li>
-      <li><strong>Killing with C4, a scorestreak or an operator skill.</strong> It brings the match closer to 20, but neither gun gets the kill.</li>
+      <li><strong>Killing with C4, a scorestreak or an operator skill.</strong> Neither gun gets the kill.</li>
       <li><strong>Leaving after your 10 kills.</strong> The match only counts if you stay until the end.</li>
       <li><strong>Starting diamond before gold.</strong> Those matches don't get added later.</li>
-      <li><strong>Pairing two guns you can't kill with.</strong> Give every hard gun an easy partner, so at least one counter always moves.</li>
+      <li><strong>Grinding a gun you don't like.</strong> You need 10 kills with it over and over, so pick one you still want to use when it's done.</li>
       <li><strong>Hiding to protect your score.</strong> Dying costs you nothing here. Slow play does.</li>
     </ul>
 
     <h2 id="cheat">Cheat Sheet</h2>
     <Table head={['Your situation', 'Do this']} rows={[
+      ["Can't pick a\u00a0gun", 'Your main gun first, then another gun you\u00a0like'],
       ['New gun', 'Hardpoint and weapon XP cards. Start each set when it\u00a0opens.'],
       ['Every set is open', 'Tiger with Jungle, then Reptile with Dragon, then\u00a0Splinter'],
       ['Two gold guns', 'Free For All: 10 kills, C4, switch, 10\u00a0kills'],

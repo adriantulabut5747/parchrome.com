@@ -116,7 +116,6 @@
 .ap .cd-sets :is(th, td) { padding-inline: 8px; text-align: center; }
 .ap .cd-sets :is(th, td):first-child { padding-left: 16px; text-align: left; white-space: nowrap; }
 .ap .cd-sets td { font-variant-numeric: tabular-nums; vertical-align: middle; }
-.ap .cd-tiers td { vertical-align: middle; }
 .ap .cd-sets img { width: 28px; height: 28px; margin-right: 10px; vertical-align: middle; }
 @media (max-width: 640px) {
   .ap .cd-sets table { font-size: 14px; }
@@ -128,7 +127,7 @@
   .ap .cd-guns img { height: 56px; }
 }
 @media (max-width: 400px) { /* small phones: no table needs a side scroll */
-  .ap:has(.cd-sets) .ap-table:not(.cd-sets, .ap-tiers) :is(th, td) { padding-inline: 11px; }
+  .ap:has(.cd-sets) .ap-table:not(.cd-sets) :is(th, td) { padding-inline: 11px; }
   .ap .cd-sets table { font-size: 13px; }
   .ap .cd-sets th { font-size: 9px; }
   .ap .cd-sets :is(th, td) { padding-inline: 2px; }
