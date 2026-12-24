@@ -49,7 +49,7 @@ export function searchIndex(): SearchItem[] {
     const listed = new Set(g.pages.map(p => p.link));
     for (const x of gameNav[g.gameNav]?.groups || []) {
       for (const p of x.pages || []) {
-        if (!p.soon && p.link && !listed.has(p.link)) add({ name: p.name, tags: p.desc || '', link: p.link }, g);
+        if (!p.soon && p.link && !p.link.startsWith('/articles/') && !listed.has(p.link)) add({ name: p.name, tags: p.desc || '', link: p.link }, g);
       }
     }
   }

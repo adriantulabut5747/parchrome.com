@@ -1,0 +1,26 @@
+/* /minecraft/tools/xp: the answer in front of the bookshelves, the game's own XP bar at the bottom of it. */
+.xp-stage { grid-template-rows: minmax(0, 1fr) auto; gap: 16px; padding: 28px 12px 20px; }
+html body .mb .xp-stage::before { background: radial-gradient(70% 62% at 50% 46%, rgba(8, 9, 11, 0.72), rgba(8, 9, 11, 0.93)), var(--wall) 50% 50% / 64px 64px; } /* books are loud */
+.xp-stage canvas { image-rendering: pixelated; }
+.xp-say { text-align: center; }
+html body .mb .xp-say p { margin: 0; font: 500 15px/1.45 'Sora', sans-serif; color: #d3d6dc; }
+.xp-say strong { display: block; margin: 6px 0 10px; font-size: clamp(44px, 9cqw, 72px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: #80ff20; text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55); }
+.xp-say strong span { margin-left: 0.22em; font-size: 0.42em; letter-spacing: 0; color: #d3d6dc; }
+.xp .mb-pick { justify-content: space-between; }
+.xp .mb-pick small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 400; color: #a3a5ab; }
+.xp .mb-pick b { flex: none; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.xp .mb-switch + .mb-switch { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.xp-total { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+html body .mb .xp-points { width: 104px; }
+.xp-ways { display: grid; gap: 28px 32px; }
+html body .mb .xp-ways h2 { margin: 0 0 6px; font: 600 14.5px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #f2f3f5; }
+.xp-ways ul { margin: 0; padding: 0; list-style: none; }
+.xp-ways li { display: flex; align-items: center; gap: 12px; min-height: 54px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; font-weight: 500; }
+.xp-ways li:last-child { border: 0; }
+.xp-ways img { flex: none; width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+.xp-ways span { flex: 1; min-width: 0; line-height: 1.35; }
+.xp-ways small { display: block; font-size: 12.5px; font-weight: 400; color: #a3a5ab; }
+.xp-ways b { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+@container mb (min-width: 640px) { .xp-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container mb (min-width: 960px) { .xp-ways { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container mb (min-width: 640px) and (max-width: 959.98px) { .xp-ways > :last-child { grid-column: 1 / -1; } .xp-ways > :last-child ul { columns: 2; column-gap: 32px; } .xp-ways > :last-child li { break-inside: avoid; } }

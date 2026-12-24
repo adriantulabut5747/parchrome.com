@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { BEST, H, pick, plays, ranked, type By } from './data';
 import { beats, losesTo, tips } from './pairs';
-import { Arrow, Face, KindTabs, splash, toolLink } from './parts';
+import { Arrow, Face, heroLink, KindTabs, splash } from './parts';
 import { Chooser, Lanes, plus, Top, useHero } from './tools';
 
 const FIRST = ranked(pick, BEST)[0], ROWS = 8;
@@ -14,7 +14,7 @@ export function Counters() {
   const List = ({ list, up }: { list: [number, number][]; up?: boolean }) => {
     const mine = list.filter(x => plays(x[0], kind)), rows = [...mine, ...list.filter(x => !plays(x[0], kind))].slice(0, mine.length ? ROWS : ROWS - 1);
     return <ol className={'cp-list' + (up ? ' is-up' : '')} key={kind}>{!mine.length && <li className="cp-none">Nobody in this {by} stands out.</li>}{rows.map(([i, v]) => (
-      <li key={i} className={plays(i, kind) ? '' : 'is-off'}><a href={toolLink('hero-builds', i)}><Face i={i} s={52} /><span><b>{H[i].n}</b><small><Lanes i={i} /></small></span><u aria-hidden="true"><i style={{ width: (v / max) * 100 + '%' }} /></u><em className="mb-num">{plus(up ? v : -v)}</em></a></li>
+      <li key={i} className={plays(i, kind) ? '' : 'is-off'}><a href={heroLink(i)}><Face i={i} s={52} /><span><b>{H[i].n}</b><small><Lanes i={i} /></small></span><u aria-hidden="true"><i style={{ width: (v / max) * 100 + '%' }} /></u><em className="mb-num">{plus(up ? v : -v)}</em></a></li>
     ))}</ol>;
   };
   return (
@@ -24,14 +24,14 @@ export function Counters() {
         <Chooser label="Enemy hero" hint="Enemy hero" value={foe} on={setFoe} />
       </Top>
       <section className="cp" aria-label={`Counters to ${n}`}>
-        <div className="cp-foe mb-box" aria-live="polite"><div className="hc-pic"><img key={foe} src={splash(foe)} alt="" width="460" height="460" /><h2>{n}</h2><p>{H[foe].r.join(', ')}<Lanes i={foe} /></p></div><h3>How to beat {n}</h3><p>{tips[foe][0]}</p><a className="mb-key" href={toolLink('hero-builds', foe)}>See their build<Arrow /></a></div>
+        <div className="cp-foe mb-box" aria-live="polite"><div className="hc-pic"><img key={foe} src={splash(foe)} alt="" width="460" height="460" /><h2>{n}</h2><p>{H[foe].r.join(', ')}<Lanes i={foe} /></p></div><h3>How to beat {n}</h3><p>{tips[foe][0]}</p><a className="mb-key" href={heroLink(foe)}>See their guide<Arrow /></a></div>
         <div className="cp-main">
           <div className="cp-bar"><KindTabs by={by} setBy={setBy} value={kind} on={setKind} /></div>
           <div className="cp-two">
             <div><h2>Pick one of these</h2><List list={good} up /></div>
             <div><h2>Leave these at home</h2><List list={bad} /></div>
           </div>
-          <p className="tl-note">The number is how many more or fewer of 100 matches the hero wins against {n} than it usually does. From Moonton’s last 30 days, all ranks. Tap a hero for its build.</p>
+          <p className="tl-note">The number is how many more or fewer of 100 matches the hero wins against {n} than it usually does. From Moonton’s last 30 days, all ranks. Tap a hero for its guide.</p>
         </div>
       </section>
     </div>

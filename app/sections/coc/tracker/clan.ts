@@ -3,18 +3,17 @@
 import type { Bag } from '~/tabs/bag';
 import { api, esc, num, playerHref, roleName, type Any } from './core';
 import { historyOf, keepTracked, track, warNow, type History } from './data';
-import { apiTime, cwlZones, dayNow, outcome, sides, standings, topAttackers, type Event, type Recorded } from './maths';
+import { apiTime, cwlZones, dayNow, leads, outcome, sides, standings, topAttackers, type Event, type Recorded } from './maths';
 import { trackerPage, when, type Tools, type View } from './page';
-import { avg, badge, clan, day, down, facts, hall, K, league, many, meter, more, none, pic, player, result, score, sec, stars, sum, tray, until } from './parts';
+import { avg, badge, chart, clan, day, down, facts, hall, K, league, many, meter, none, pic, player, RESULT, result, score, sec, side, stars, sum, toTab, tray, until } from './parts';
 
 const JOIN: Record<string, string> = { open: 'Open to', inviteOnly: 'Invite only', closed: 'Closed' };
-const LOG_FIRST = 10, EVENTS_FIRST = 24;
 const NO_HISTORY = 'The recorded history couldn&rsquo;t be loaded.';
 
 export const clanPage = (root: HTMLElement, tag: string | null, BAG: Bag) => trackerPage(root, 'clan', tag, BAG, load);
 
-async function load(tag: string, { st, part, redraw }: Tools): Promise<View> {
-  const war = warNow(tag, false); // asked for at once and never fails: the header's line about the war
+async function load(tag: string, { st, part, redraw, width, beside }: Tools): Promise<View> {
+  const war = warNow(tag, false); // asked for at once and never fails: the Overview opens on it
   const c = await api('type=clan&tag=' + tag);
   const members: Any[] = [...(c.memberList || [])].sort((a, b) => a.clanRank - b.clanRank), byTag = new Map(members.map(m => [m.tag, m]));
   const now = part(() => war), full = part(() => warNow(tag, true));
@@ -22,30 +21,35 @@ async function load(tag: string, { st, part, redraw }: Tools): Promise<View> {
   const raids = part(() => api('type=raids&tag=' + tag).then(b => (b.items || []) as Any[]));
   const history = part(() => historyOf(tag, new Set(byTag.keys())));
   now.go();
-  await Promise.race([war, new Promise(r => setTimeout(r, 700))]); // so the line rarely lands late and pushes the tabs down
+  await Promise.race([war, new Promise(r => setTimeout(r, 700))]); // so it rarely lands late and pushes the Overview down
   keepTracked(tag);
   const warLeague: string = c.warLeague && c.warLeague.id !== 48000000 ? c.warLeague.name : ''; // 48000000 = "Unranked"
   const capital = c.clanCapital?.capitalHallLevel ? c.clanCapital : null;
-  Object.assign(st, { s: 'r', side: 'us' });
+  Object.assign(st, { s: 'r', side: 'us', lead: '0' });
 
   const figures = () => facts([
-    ['Members', c.members, 'Of 50 places'],
-    ['Wars won', num(c.warWins), c.warLosses == null ? 'All time' : `Of ${many(c.warWins + c.warLosses + c.warTies, 'war')}`],
-    ['War win streak', num(c.warWinStreak), 'Wars in a row'],
-    ['War League', warLeague ? esc(warLeague.replace(' League', '')) : 'None', 'Clan War League'],
-    ['Clan points', num(c.clanPoints), 'Right now'],
-    ['Capital Hall', capital ? capital.capitalHallLevel : 'None', esc(capital && c.capitalLeague && c.capitalLeague.name !== 'Unranked' ? c.capitalLeague.name : 'Clan Capital')],
+    ['Members', `${c.members} of 50`],
+    ['Average TH', members.length ? avg(members, m => m.townHallLevel).toFixed(1) : 'None'],
+    ['Wars won', c.warLosses == null ? num(c.warWins) : `${num(c.warWins)} of ${num(c.warWins + c.warLosses + c.warTies)}`],
+    ['Win streak', num(c.warWinStreak)],
+    ['Clan points', num(c.clanPoints)],
+    ['Capital Hall', capital ? capital.capitalHallLevel : 'None'],
   ]);
 
   /* ---- the war going on ---- */
   const apm = (w: Any): number => w.attacksPerMember || 1; // league wars leave it out: one attack each
-  const news = () => {
-    const n = now.v, w = n?.is === 'war' ? n.war : n?.is === 'cwl' ? n.days.find(x => x?.state === 'inWar') || n.days.find(x => x?.state === 'preparation') : null;
-    if (!w || w.state === 'warEnded') return '';
-    const [us, them] = sides(w, c.tag), prep = w.state === 'preparation';
-    return `<p class="tk-now"><b>${n!.is === 'cwl' ? 'War League, day ' + ((n as Any).days.indexOf(w) + 1) + ', against' : 'War against'} ${esc(them.name)}</b><span>${w.teamSize} v ${w.teamSize}, ${prep ? 'preparation day' : 'battle day'}</span>${prep ? '' : `<span>Stars ${score(us.stars, them.stars)}</span>`}<span class="tk-when">${prep ? 'Battle day in' : 'Ends in'} ${until(apiTime(prep ? w.startTime : w.endTime))}</span><button type="button" class="tk-link" data-tab-link="war">See the war</button></p>`;
+  /** The two sides and the score; from battle day on, how each attacked and who on our side still can. */
+  const versus = (w: Any): string => {
+    const [us, them] = sides(w, c.tag), each = apm(w), over = w.state === 'warEnded', most = w.teamSize * each;
+    const who = (s: Any, r = '') => `<div class="${r}">${badge(s, 56)}<p><b>${s.tag === c.tag ? esc(s.name) : clan(s)}</b><span>Level ${s.clanLevel}</span></p></div>`;
+    if (w.state === 'preparation') return `<div class="tk-versus tk-box"><header>${who(us)}<strong class="is-vs">v</strong>${who(them, 'is-them')}</header></div>`;
+    const hits = (s: Any): Any[] => (s.members || []).flatMap((m: Any) => m.attacks || []), a = hits(us), b = hits(them);
+    const row = (name: string, x: number, y: number, max: number, text = String as (n: number) => string) =>
+      `<li><strong class="tk-num${x > y ? ' is-ahead' : ''}">${text(x)}</strong>${meter(x, max, false)}<span>${name}</span>${meter(y, max, false)}<strong class="tk-num${y > x ? ' is-ahead' : ''}">${text(y)}</strong></li>`;
+    const idle = [...(us.members || [])].sort((x, y) => x.mapPosition - y.mapPosition).filter(m => (m.attacks || []).length < each);
+    return `<div class="tk-versus tk-box"><header>${who(us)}${score(us.stars, them.stars)}${who(them, 'is-them')}</header><ul>${row('Destruction', us.destructionPercentage, them.destructionPercentage, 100, n => n.toFixed(1) + '%')}${row(`Attacks of ${most}`, a.length, b.length, most)}${row('Three stars', a.filter(x => x.stars === 3).length, b.filter(x => x.stars === 3).length, most)}</ul></div>
+      ${idle.length ? `<p class="tk-idle"><b>${over ? 'Missed an attack' : 'Still to attack'} (${idle.length})</b> ${idle.map(m => esc(m.name)).join(', ')}</p>` : ''}`;
   };
-
   /** One war: the score, then the line-up. Before battle day the two sides face each other; from then on, every attack. */
   const report = (w: Any): string => {
     const [us, them] = sides(w, c.tag), each = apm(w), over = w.state === 'warEnded';
@@ -55,18 +59,12 @@ async function load(tag: string, { st, part, redraw }: Tools): Promise<View> {
         const o = theirs[i], g = o ? m.townhallLevel - o.townhallLevel : 0;
         return `<li><b class="tk-num">${i + 1}</b><p>${hall(m.townhallLevel, 36)}<span>${player(m)}Town Hall ${m.townhallLevel}</span></p><em class="is-${g > 0 ? 'w' : g < 0 ? 'l' : 'd'}">${g ? many(Math.abs(g), 'hall') + (g > 0 ? ' up' : ' down') : 'Even'}</em>${o ? `<p class="is-them"><span>${player(o)}Town Hall ${o.townhallLevel}</span>${hall(o.townhallLevel, 36)}</p>` : ''}</li>`;
       }).join('')}</ol>`;
-    const hits = (s: Any): Any[] => s.members.flatMap((m: Any) => m.attacks || []), a = hits(us), b = hits(them), most = w.teamSize * each;
-    const row = (name: string, x: number, y: number, max: number, text = String as (n: number) => string) =>
-      `<li><strong class="tk-num${x > y ? ' is-ahead' : ''}">${text(x)}</strong>${meter(x, max, false)}<span>${name}</span>${meter(y, max, false)}<strong class="tk-num${y > x ? ' is-ahead' : ''}">${text(y)}</strong></li>`;
-    const side = (s: Any, r = '') => `<div class="${r}">${badge(s, 44)}<p><b>${s.tag === c.tag ? esc(s.name) : clan(s)}</b><span>Level ${s.clanLevel}</span></p></div>`;
-    const idle = ours.filter(m => (m.attacks || []).length < each);
-    const mine = st.side !== 'them', list = mine ? ours : theirs, foes = mine ? theirs : ours;
-    return `<div class="tk-versus tk-box"><header>${side(us)}${score(us.stars, them.stars)}${side(them, 'is-them')}</header><ul>${row('Stars', us.stars, them.stars, w.teamSize * 3)}${row('Destruction', us.destructionPercentage, them.destructionPercentage, 100, n => n.toFixed(1) + '%')}${row(`Attacks of ${most}`, a.length, b.length, most)}${row('Three stars', a.filter(x => x.stars === 3).length, b.filter(x => x.stars === 3).length, most)}</ul></div>
-      ${idle.length ? `<p class="tk-idle"><b>${over ? 'Missed an attack' : 'Still to attack'} (${idle.length})</b> ${idle.map(m => esc(m.name)).join(', ')}</p>` : ''}
+       const mine = st.side !== 'them', list = mine ? ours : theirs, foes = mine ? theirs : ours;
+    return `${versus(w)}
       <div class="tk-filter">${tray('side', st.side, 'Line-up', [['us', esc(us.name)], ['them', esc(them.name)]])}</div>
       <ol class="tk-lineup tk-box">${list.map((m, i) => {
         const done = [...(m.attacks || [])].sort((x, y) => x.order - y.order), rest = each - done.length, hit = m.bestOpponentAttack;
-        return `<li><b class="tk-num">${i + 1}</b>${hall(m.townhallLevel, 36)}<p>${player(m)}<span>${hit ? `Lost ${many(hit.stars, 'star')}, ${Math.round(hit.destructionPercentage)}%` : over ? 'Never attacked' : 'Not attacked yet'}</span></p><div>${done
+        return `<li><b class="tk-num">${i + 1}</b>${hall(m.townhallLevel, 36)}<p>${player(m)}<span>${hit ? `Base lost ${many(hit.stars, 'star')}, ${Math.round(hit.destructionPercentage)}%` : over ? 'Base never hit' : 'Base not hit yet'}</span></p><div>${done
           .map(x => `<span>${stars(x.stars, !mine)}<b class="tk-num">${Math.round(x.destructionPercentage)}%</b><i>on ${foes.findIndex(f => f.tag === x.defenderTag) + 1 || '?'}</i></span>`).join('')}${rest > 0 ? `<em${over ? ' class="is-l"' : ''}>${over ? 'Missed ' + rest : many(rest, 'attack') + ' left'}</em>` : ''}</div></li>`;
       }).join('')}</ol>`;
   };
@@ -75,6 +73,24 @@ async function load(tag: string, { st, part, redraw }: Tools): Promise<View> {
     return w.state === 'preparation' ? `Preparation day, ${size}. The scores appear here when battle day starts.` : w.state === 'inWar' ? `Battle day, ${size}. Ends in ${until(apiTime(w.endTime))}.` : `${{ w: 'Won', l: 'Lost', d: 'Drawn' }[outcome(us, them)]} on ${day(apiTime(w.endTime))}, ${size}.`;
   };
   const titleOf = (w: Any) => 'War against ' + esc(sides(w, c.tag)[1].name);
+
+  /** The Overview's first box: the war being fought, or the last one until the next is found. Nothing when there is none. */
+  const warNowBox = () => {
+    const n = now.v, w = n?.is === 'war' ? n.war : n?.is === 'cwl' ? n.days.find(x => x?.state === 'inWar') || n.days.find(x => x?.state === 'preparation') : null;
+    if (!w) return '';
+    return sec(n!.is === 'cwl' ? `League day ${(n as Any).days.indexOf(w) + 1}` : w.state === 'warEnded' ? 'Last war' : 'War now', about(w), versus(w), toTab('war', 'See the war'));
+  };
+  const PRIVATE = none('This clan keeps its war log private, so its past wars can&rsquo;t be shown.');
+  /** How far ahead each war ended, a column each. */
+  const lastWars = () => sec('Last wars', log.v && log.v !== 'private' && log.v.length ? 'The number is how many stars apart the two clans finished. Pick a column for the details.' : '', when(log, v => {
+    if (v === 'private') return PRIVATE;
+    const w = width(), l = leads(v).slice(0, w > 800 ? 24 : w > 460 ? 18 : 12);
+    if (!l.length) return none('This clan hasn&rsquo;t finished a war yet.');
+    const of = (r: string) => l.filter(x => x.result === r).length, top = Math.max(1, ...l.map(x => x.by)), on = Math.min(+st.lead, l.length - 1), x = l[on];
+    return `<p class="tk-say"><b>${of('w') || 'None'} won, ${of('d') || 'none'} drawn, ${of('l') || 'none'} lost</b> in the last ${many(l.length, 'war')}, not counting Clan War League.</p>
+      ${chart('lead', on, l.map(y => ({ at: y.at, label: `${RESULT[y.result]} against ${y.foe.name}, ${y.score[0]} to ${y.score[1]}, ${day(y.at)}`, bar: `<span>${y.by}</span><i class="is-${y.result}" style="--n:${(y.by / top).toFixed(2)}"></i>` })),
+        `<div>${badge(x.foe, 44)}<p><b>${clan(x.foe)}</b><span>${x.size} v ${x.size}, ${day(x.at)}</span></p><p class="tk-hit">${score(...x.score)}</p><p class="tk-secs">${result(x.result)}</p></div>`, 'is-leads')}`;
+  }, 'The past wars couldn&rsquo;t be loaded.', 3), log.v?.length && log.v !== 'private' ? toTab('past', 'All wars') : '', 'is-chart');
 
   /* ---- recorded wars ---- */
   const see = (w: Recorded, i: number, cls: string, body: string) => (w ? `<li class="${cls}"><button type="button" data-set="see:${i}" data-top aria-label="See every attack against ${esc(sides(w.war, c.tag)[1].name)}">${body}</button></li>` : `<li class="${cls}"><div>${body}</div></li>`);
@@ -128,29 +144,31 @@ async function load(tag: string, { st, part, redraw }: Tools): Promise<View> {
     const w = c.warWins, l = c.warLosses, d = c.warTies;
     const tally = l == null ? '' : `<div class="tk-wdl tk-box"><span class="is-w"><b class="tk-num">${num(w)}</b>won</span><span><b class="tk-num">${num(d)}</b>drawn</span><span class="is-l"><b class="tk-num">${num(l)}</b>lost</span></div>`;
     return [sec('Past wars', history.v?.wars.length ? 'Open a recorded war to see every attack.' : '', tally + when(log, v => {
-      if (v === 'private') return none('This clan keeps its war log private, so its past wars can&rsquo;t be shown.');
+      if (v === 'private') return PRIVATE;
       if (!v.length) return none('This clan hasn&rsquo;t finished a war yet.');
-      return `<ol class="tk-list">${v.slice(0, st.ln ? 999 : LOG_FIRST).map(x => {
+      return `<ol class="tk-list">${v.map(x => {
         const end = apiTime(x.endTime), season = !x.result || !x.opponent?.name, rec = season ? -1 : (history.v?.wars || []).findIndex(r => Math.abs(r.at - end) < 36e5 && sides(r.war, c.tag)[1].tag === x.opponent.tag);
-        return see(history.v?.wars[rec] as Recorded, rec, '', `${season ? pic('/clashofclans/home/clock-war-league.webp', 34) : badge(x.opponent, 34)}<p><b>${season ? 'Clan War League' : esc(x.opponent.name)}</b><span>${x.teamSize} v ${x.teamSize}, ${day(end)}</span></p>${season ? `<strong class="tk-num">${x.clan.stars}<i> stars</i></strong><em>League</em>` : score(x.clan.stars, x.opponent.stars) + result(outcome(x.clan, x.opponent))}`);
-      }).join('')}</ol>${!st.ln && v.length > LOG_FIRST ? more('ln', 'Show all ' + v.length) : ''}`;
+        return see(history.v?.wars[rec] as Recorded, rec, '', `${season ? pic('/clashofclans/home/clock-war-league.webp', 34) : badge(x.opponent, 34)}<p><b>${season ? 'Clan War League' : esc(x.opponent.name)}</b><span>${x.teamSize} v ${x.teamSize}, ${day(end)}</span></p>${season ? `<strong class="tk-num">${x.clan.stars}<i> stars</i></strong>` : score(x.clan.stars, x.opponent.stars) + result(outcome(x.clan, x.opponent))}`);
+      }).join('')}</ol>`;
     }, 'The past wars couldn&rsquo;t be loaded.', 8))];
   };
 
   /* ---- members, attackers, raids, activity ---- */
+  const member = (m: Any) => `<li>${hall(m.townHallLevel, 36)}<div><p>${player(m)}${m.role === 'member' ? '' : `<em>${roleName(m.role)}</em>`}</p><span>TH${m.townHallLevel}, level ${m.expLevel}</span></div>${st.s === 'd' || st.s === 'v' ? `<strong class="tk-num">${num(st.s === 'd' ? m.donations : m.donationsReceived)}</strong>` : m.donations ? `<small><b class="tk-num">${num(m.donations)}</b> given</small>` : ''}${league(m.leagueTier || m.league, 30)}</li>`;
+  const topMembers = () => (members.length ? sec('Top members', `${num(sum(members, m => m.donations))} troops donated this season.`, `<ol class="tk-mem is-one">${members.slice(0, 5).map(member).join('')}</ol>`, toTab('mem', `All ${c.members}`)) : '');
   const membersTab = () => {
     if (!members.length) return [sec('Members', '', none('This clan has no members.'))];
     const by: Record<string, (m: Any) => number> = { r: m => m.clanRank, th: m => -m.townHallLevel, d: m => -m.donations, v: m => -m.donationsReceived }, key = by[st.s];
     const l = [...members].sort((a, b) => key(a) - key(b) || a.clanRank - b.clanRank);
-    return [sec('Members', `Average Town Hall ${avg(l, m => m.townHallLevel).toFixed(1)}. ${num(sum(l, m => m.donations))} troops donated this season.`, `<ol class="tk-mem tk-down" ${down(l.length)}>${l.map(m => `<li>${hall(m.townHallLevel, 36)}<div><p>${player(m)}${m.role === 'member' ? '' : `<em>${roleName(m.role)}</em>`}</p><span>Town Hall ${m.townHallLevel}, level ${m.expLevel}</span></div>${st.s === 'd' || st.s === 'v' ? `<strong class="tk-num">${num(st.s === 'd' ? m.donations : m.donationsReceived)}</strong>` : m.donations ? `<small><b class="tk-num">${num(m.donations)}</b> given</small>` : ''}${league(m.leagueTier || m.league, 30)}</li>`).join('')}</ol>`, tray('s', st.s, 'Sort by', [['r', 'Rank'], ['th', 'Town Hall'], ['d', 'Donated'], ['v', 'Received']])),
+    return [sec('Members', `Average Town Hall ${avg(l, m => m.townHallLevel).toFixed(1)}. ${num(sum(l, m => m.donations))} troops donated this season.`, `<ol class="tk-mem tk-down" ${down(l.length)}>${l.map(member).join('')}</ol>`, tray('s', st.s, 'Sort by', [['r', 'Rank'], ['th', 'Town Hall'], ['d', 'Donated'], ['v', 'Received']])),
       c.description ? sec('About the clan', '', `<p class="tk-about">${esc(c.description)}</p>`) : ''].filter(Boolean);
   };
-  const attackersTab = () => [sec('Top attackers', history.v?.wars.length ? `Stars from the ${many(history.v.wars.length, 'war')} and league days Parchrome recorded since ${day(history.v.wars[history.v.wars.length - 1].at)}.` : '', when(history, h => {
+  const attackersTab = () => [sec('Top attackers', history.v?.wars.length ? `Stars from the ${many(history.v.wars.length, 'war')} and league days Parchrome recorded since ${day(history.v.wars[history.v.wars.length - 1].at)}. The percentage is their average destruction.` : '', when(history, h => {
     const l = topAttackers(h.wars, c.tag);
     if (!l.length) return trackBox(h, 'Parchrome isn&rsquo;t recording this clan&rsquo;s wars yet. Track it to see who takes the most stars, from the next war on.') || none('No attacks recorded yet. The next war this clan fights is saved here.');
-    return `<ol class="tk-list tk-down" ${down(Math.min(l.length, 20))}>${l.slice(0, 20).map((a, i) => {
+    return `<ol class="tk-list tk-down is-top" ${down(Math.min(l.length, 20))}>${l.slice(0, 20).map((a, i) => {
       const m = byTag.get(a.tag);
-      return `<li><div>${m ? hall(m.townHallLevel, 34) : '<i class="tk-gap"></i>'}<p><b>${i + 1}. ${player(a)}</b><span>${a.attacks} of ${many(a.chances, 'attack')}, ${a.pct}%<i> average</i>${m ? '' : ', left the clan'}</span></p><strong class="tk-num">${a.stars}<i> stars</i></strong><em>${many(a.triples, 'triple')}</em></div></li>`;
+      return `<li><div>${m ? hall(m.townHallLevel, 34) : '<i class="tk-gap"></i>'}<p><b>${i + 1}. ${player(a)}</b><span>${a.attacks} of ${many(a.chances, 'attack')}, ${a.pct}%${m ? '' : ', left the clan'}</span></p><strong class="tk-num">${a.stars}<i> stars</i></strong><em>${many(a.triples, 'triple')}</em></div></li>`;
     }).join('')}</ol>`;
   }, NO_HISTORY, 8))];
   const raidsTab = () => [
@@ -166,29 +184,43 @@ async function load(tag: string, { st, part, redraw }: Tools): Promise<View> {
     capital ? sec('Clan Capital', `${c.capitalLeague ? esc(c.capitalLeague.name) + ', ' : ''}Capital Hall ${capital.capitalHallLevel}.`, `<ul class="tk-cap tk-box">${(capital.districts || []).map((d: Any) => `<li><p><b>${esc(d.name)}</b><span class="tk-num">${d.districtHallLevel}</span></p>${meter(d.districtHallLevel, d.name === 'Capital Peak' ? 10 : 5)}</li>`).join('')}</ul>`) : '',
   ].filter(Boolean);
   const said: Record<string, (e: Event) => string> = {
-    join: e => 'joined' + (e.th ? ` at Town Hall ${e.th}` : ''),
+    join: e => 'joined' + (e.th ? ` at TH${e.th}` : ''),
     leave: () => 'left the clan',
-    th: e => `upgraded to Town Hall ${e.to}`,
-    role: e => `became ${({ leader: 'leader', coLeader: 'co-leader', admin: 'elder', member: 'member' } as Record<string, string>)[e.to] || 'member'}`,
+    th: e => `upgraded to TH${e.to}`,
+    role: e => `became <i>${({ leader: 'leader', coLeader: 'co-leader', admin: 'elder', member: 'member' } as Record<string, string>)[e.to] || 'member'}</i>`,
     name: e => `was called ${esc(e.from)}`,
   };
   const activityTab = () => [sec('Comings and goings', history.v?.tracked ? 'Parchrome checks this clan every 15 minutes.' : '', when(history, h => {
     const box = trackBox(h, 'Track this clan to record who joins, leaves or gets promoted, and every war attack, from now on.'), l = h.events.filter(e => said[e.type]);
     if (!l.length) return box || none('No changes yet. Joins, leaves, promotions and new names show up here as they happen.');
-    return `${box}<ol class="tk-act">${l.slice(0, st.en ? 999 : EVENTS_FIRST).map(e => `<li class="is-${e.type}">${e.type === 'th' ? hall(+e.to, 34) : '<i></i>'}<p><a href="${playerHref(e.tag)}">${esc(e.name)}</a> ${said[e.type](e)}</p><time datetime="${new Date(e.at).toISOString()}">${day(e.at)}</time></li>`).join('')}</ol>${!st.en && l.length > EVENTS_FIRST ? more('en', 'Show all ' + l.length) : ''}`;
+    return `${box}<ol class="tk-act">${l.map(e => `<li class="is-${e.type}">${e.type === 'th' ? hall(+e.to, 34) : '<i></i>'}<p><a href="${playerHref(e.tag)}">${esc(e.name)}</a> ${said[e.type](e)}</p><time datetime="${new Date(e.at).toISOString()}">${day(e.at)}</time></li>`).join('')}</ol>`;
   }, NO_HISTORY, 8))];
+
+  /** Under the card's keys: who hits hardest and what happened last. Only read while there's room for it. */
+  const aside = () => {
+    if (beside()) history.go();
+    const h = history.v;
+    if (!h) return '';
+    const best = topAttackers(h.wars, c.tag).slice(0, 5), l = h.events.filter(e => said[e.type]).slice(0, 4);
+    if (!best.length && !l.length) return h.tracked ? '' : side('Best attackers', '', trackBox(h, 'Track this clan to record every war attack, and who joins or leaves, from now on.'));
+    return (best.length ? side('Best attackers', `Stars since ${day(h.wars[h.wars.length - 1].at)}.`, `<ol>${best.map(a => `<li><b>${player(a)}</b><span>${many(a.triples, 'triple')}</span><strong class="tk-num">${a.stars}</strong></li>`).join('')}</ol>`) : '')
+      + (l.length ? side('Latest activity', '', `<ol>${l.map(e => `<li><p><b>${player(e)}</b><span>${said[e.type](e)}</span></p><time datetime="${new Date(e.at).toISOString()}">${day(e.at)}</time></li>`).join('')}</ol>`) : '');
+  };
 
   const needs = c.type === 'open' || !JOIN[c.type] ? (c.requiredTownhallLevel > 1 ? `Open to Town Hall ${c.requiredTownhallLevel} and up` : 'Open to everyone') : JOIN[c.type];
   return {
     name: c.name,
     title: `${c.name} (clan)`,
     recent: { name: c.name, icon: c.badgeUrls.small },
-    picture: `<img src="${esc(c.badgeUrls.medium)}" alt="" width="70" height="70">`,
-    line: [`Level ${c.clanLevel}`, c.location ? esc(c.location.name) : '', needs],
+    kicker: ['Clan', c.location?.name || ''],
+    line: [needs],
+    scene: 'clan',
+    picture: `<img src="${esc(c.badgeUrls.large || c.badgeUrls.medium)}" alt="" width="136" height="136" decoding="async">`,
+    about: [`Clan level ${c.clanLevel}`, warLeague ? esc(warLeague.replace(' League', '')) + ' in Clan War League' : 'Not in Clan War League yet'],
     figures,
-    news,
-    tabs: [['mem', 'Members'], ['war', 'War'], ['past', 'Past wars'], ['top', 'Top attackers'], ['raid', 'Raids'], ['act', 'Activity']],
+    side: aside,
+    tabs: [['over', 'Overview'], ['mem', 'Members'], ['war', 'War'], ['past', 'Past wars'], ['top', 'Top attackers'], ['raid', 'Raids'], ['act', 'Activity']],
     hashes: { history: 'act' },
-    panel: tab => ({ mem: membersTab, war: warTab, past: pastTab, top: attackersTab, raid: raidsTab, act: activityTab })[tab]!(),
+    panel: tab => ({ over: () => [warNowBox(), topMembers(), lastWars()].filter(Boolean), mem: membersTab, war: warTab, past: pastTab, top: attackersTab, raid: raidsTab, act: activityTab })[tab]!(),
   };
 }

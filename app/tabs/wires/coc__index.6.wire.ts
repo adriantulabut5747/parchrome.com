@@ -43,7 +43,7 @@ export default function wire(BAG: Bag) {
   // Badges only ever come from Supercell's asset host: nothing else reaches a src.
   function badge(url) { return /^https:\/\/api-assets\.clashofclans\.com\//.test(url || '') ? esc(url) : ''; }
   function thImg(th) {
-    return th >= 4 && th <= 18
+    return th >= 4 && th <= 19
       ? '<img src="/icons/th' + th + 'icon.' + (th === 18 ? 'png' : 'webp') + '" alt="" decoding="async">'
       : '<i class="wc-th">TH' + (+th || '') + '</i>';
   }

@@ -7,6 +7,7 @@ export interface ShellState {
   page: LegacyPage;
   parts: LegacyParts;
   current: string; // normalized address, e.g. "/valorant/agents"
+  section: string; // the address the list of games marks: current, or the game's home for an article in its menu
   nav: SectionNav | null;
   sub: SubNav | null; // the PC second bar (trail + the section's pages)
   panelHidden: boolean; // PCs: the section's panel is folded away

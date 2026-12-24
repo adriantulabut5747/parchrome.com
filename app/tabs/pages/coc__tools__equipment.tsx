@@ -2,67 +2,57 @@
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
 import { ToolBanner } from '~/sections/coc/Banner';
-import '~/sections/coc/tools.css';
+import '~/sections/coc/tracker/record.css';
+import '~/sections/coc/equipment.css';
 
 export function Body() {
   return (
     <>
-      <div className="coc-content">
+      <div className="coc-content eqp-page">
         <ToolBanner title="Hero equipment" icon="/icons/fireball.webp" about="Every level">
-          Every piece and what it does at each level. Pick a hero, or tap a piece.
+          Pick a piece to see what it does, its stats at every level and the ore it costs.
         </ToolBanner>
-        {/* The six heroes are the filter; under them each hero's pieces, the most used by the world's top 200 first.
-           Built by coc-guides.wire.ts from coc-equipment.json. */}
-        <section className="gd ct ct-eq" id="guide" aria-label="Hero equipment">
-          <div className="eqh" id="eqHero" role="group" aria-label="Show one hero's equipment" />
-          <p className="ct-note" id="eqNote" />
-          <div id="eqGrid" data-src="/coc-equipment.json" />
-        </section>
-        {/* INSPECT (Oct 25 2026, the Genshin Artifacts panel in CoC dress; coc-guides.css "EQUIPMENT PANEL"):
-                   a <dialog> holding one panel, centred on desktop, a sheet from the bottom on phones (drag the
-                   grip / header down, or pull the content down at its top, to close: cocSheetDrag in th-layouts.js).
-                   Left = the stage (the piece on a purple (Epic) or blue (Common) glow, its hero's other pieces
-                   under it); right = level + stats, top-200 pick rate, pairs, tips, every level. Only #eqIn is swapped. */}
-        <dialog className="eq-dlg" id="eqDlg" aria-labelledby="eqDName">
-          <div className="eq-panel" id="eqPanel">
+        {/* The tracker's look (coc/tracker/record.css, .tk-*): one box per hero with its pieces, the most used by the
+            world's top 200 first. Filled by coc-guides.wire.ts from coc-equipment.json. */}
+        <div className="tk eqp" id="guide">
+          <div className="tk-main">
+            <p className="eqp-note" id="eqNote">
+              The % is how many of the world’s top 200 players use the piece<span id="eqWhen" />. <a href="/coc/tools/leaderboards#equipment">Full stats</a>
+            </p>
+            <div id="eqGrid" aria-busy="true" data-src="/coc-equipment.json">
+              {[0, 1, 2].map(i => (
+                <section className="tk-sec" key={i} aria-hidden="true">
+                  <div className="tk-wait tk-box">
+                    {[0, 1, 2, 3, 4].map(n => <div key={n}><i className="sk pt-sk" /><i className="sk sk-line pt-sk" /><i className="sk sk-line pt-sk" /></div>)}
+                  </div>
+                </section>
+              ))}
+            </div>
+          </div>
+        </div>
+        {/* One piece: a <dialog>, centred on PCs, a sheet from the bottom on phones (drag the grip or the header down, or
+            pull the content down at its top, to close: cocSheetDrag in th-layouts.wire.ts). Only #eqIn is swapped. */}
+        <dialog className="tk eqd" id="eqDlg" aria-labelledby="eqDName">
+          <div className="eqd-panel" id="eqPanel">
             <div className="sheet-grip" id="eqGrip" aria-hidden="true" />
-            <header className="eq-d-bar" id="eqDBar">
-              <span className="eq-d-ttl">
-                <b>Hero equipment</b>
-                <span id="eqDPos" />
-              </span>
-              {' '}
-              <div className="eq-d-keys">
-                <button type="button" className="eq-key eq-sq" id="eqDPrev" aria-label="Previous piece" title="Previous (left arrow)">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M15 5l-7 7 7 7" />
-                  </svg>
-                </button>
-                {' '}
-                <button type="button" className="eq-key eq-sq" id="eqDNext" aria-label="Next piece" title="Next (right arrow)">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
-                {' '}
-                <span className="eq-d-sep" aria-hidden="true" />
-                {' '}
-                <button type="button" className="eq-key eq-d-copy" id="eqDCopy">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
-                  </svg>
-                  <span>Copy link</span>
-                </button>
-                {' '}
-                <button type="button" className="eq-key eq-sq" id="eqDClose" aria-label="Close">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6 6 18" />
-                  </svg>
-                </button>
+            <header className="eqd-bar" id="eqDBar">
+              <div className="eqd-ttl">
+                <h2 id="eqDName"> </h2>
+                <p id="eqDSub" />
               </div>
+              <button type="button" className="tk-key" id="eqDPrev" aria-label="Previous piece" title="Previous (left arrow)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+              </button>
+              <span className="eqd-pos" id="eqDPos" />
+              <button type="button" className="tk-key" id="eqDNext" aria-label="Next piece" title="Next (right arrow)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+              </button>
+              <button type="button" className="tk-key eqd-x" id="eqDClose" aria-label="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+              </button>
             </header>
-            <div className="eq-d-body" id="eqDBody" tabIndex={-1}>
-              <div className="eq-in" id="eqIn" />
+            <div className="eqd-body" id="eqDBody" tabIndex={-1}>
+              <div className="tk-main eqd-in" id="eqIn" />
             </div>
           </div>
         </dialog>

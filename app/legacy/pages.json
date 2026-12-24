@@ -22723,8 +22723,8 @@
  {
   "key": "minecraft/java/hcpc",
   "path": "/minecraft/java/hcpc",
-  "title": "AC | Parcore",
-  "description": "Browse the best Minecraft Vanilla worlds, shaders, resource packs, commands and more — curated by the Parchrome community.",
+  "title": "Hardcore Parcore, our Minecraft Hardcore world | Parchrome",
+  "description": "A Minecraft Hardcore world by ACParcs: pictures of Parcorp Village, 3,000 days in with no deaths.",
   "themeColor": "#0e0e0e",
   "canonical": null,
   "meta": [
@@ -22777,7 +22777,7 @@
     "content": "https://parchrome1.netlify.app/icons/minecrafthero.jfif"
    }
   ],
-  "bodyClass": "mc-worlds",
+  "bodyClass": "mc-home",
   "gameNav": "minecraft",
   "styles": [
    {
@@ -22819,7 +22819,7 @@
   "secondary": {
    "className": "secondary-top-bar",
    "leftClass": "secondary-left",
-   "leftHtml": "<img src=\"/minecrafticons/vanillaworlds.png\" alt=\"TH10 Icon\" class=\"th-icon\" loading=\"lazy\" decoding=\"async\">\n    <div class=\"secondary-content\">\n          <!-- Desktop shows just the section name; mobile adds the hardcoded\n               \"you are here\" crumb. Structure mirrors the HWR bar so the two\n               read identically, but the group is static here rather than\n               driven by a scroll-spy. -->\n          <span class=\"secondary-content-desktop\">Minecraft Java</span>\n          <span class=\"secondary-content-mobile\">\n            <span class=\"sc-mobile-text\">Minecraft Java</span>\n            <span class=\"sc-mobile-group\">Hardcore World</span>\n          </span>\n        </div>",
+   "leftHtml": "<img src=\"/icons/minecraft.png\" alt=\"TH10 Icon\" class=\"th-icon\" loading=\"lazy\" decoding=\"async\">\n    <div class=\"secondary-content\">\n          <!-- Desktop shows just the section name; mobile adds the hardcoded\n               \"you are here\" crumb. Structure mirrors the HWR bar so the two\n               read identically, but the group is static here rather than\n               driven by a scroll-spy. -->\n          <span class=\"secondary-content-desktop\">Minecraft Java</span>\n          <span class=\"secondary-content-mobile\">\n            <span class=\"sc-mobile-text\">Minecraft Java</span>\n            <span class=\"sc-mobile-group\">Hardcore World</span>\n          </span>\n        </div>",
    "hasCrumbs": false,
    "hasDivider": true,
    "hub": {
@@ -23503,8 +23503,8 @@
  {
   "key": "minecraft/java/worlds",
   "path": "/minecraft/java/worlds",
-  "title": "AC | Parcore",
-  "description": "Browse the best Minecraft Vanilla worlds, shaders, resource packs, commands and more — curated by the Parchrome community.",
+  "title": "Minecraft Java Worlds | Parchrome",
+  "description": "Minecraft Java worlds to download: parkour, puzzles, adventure maps, castles and whole cities, and how to add one to your game.",
   "themeColor": "#0e0e0e",
   "canonical": null,
   "meta": [

@@ -1,0 +1,67 @@
+/* The map page. The picture, the board and the row of moments are the planner's (plan.css). */
+.mp .pl-top { --under: 424px; }
+.mp-men { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* a place to tap on everything: a finger's size, with a ring on the ground under it */
+.mp-at { --d: 44px; --c: #fff; width: var(--d); height: var(--d); }
+.mp-at > i { position: absolute; left: 50%; top: 86%; width: 4.4cqw; height: 2.3cqw; border: 2px solid var(--c); border-radius: 50%; background: radial-gradient(closest-side, transparent 40%, color-mix(in srgb, var(--c) 34%, transparent)); opacity: 0; transform: translate(-50%, -50%) scale(0.4); transition: opacity 0.3s ease, transform 0.35s var(--lb-ease); }
+.mp-at.is-up > i { opacity: 0.8; transform: translate(-50%, -50%); }
+.mp-at:hover > i { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+.mp-at.is-sel > i { border-color: #fff; opacity: 1; transform: translate(-50%, -50%) scale(1.3); box-shadow: 0 0 0 2px rgba(5, 7, 10, 0.7), 0 0 16px 3px var(--c); }
+.mb .mp-at:focus-visible { outline: none; } .mp-at:focus-visible > i { border-color: #fff; opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+.mp-at--gold { --c: #ffd27a; } .mp-at--purple { --c: #c49bff; } .mp-at--orange { --c: #ff9a4d; } .mp-at--camp { --c: #e8dcd6; } .mp-at--wind { --c: #8ff0e4; } .mp-at--tower { --c: #6cbcff; } .mp-at--tower.is-foe { --c: #ff8076; } .mp-at--base { --c: #fff; }
+.mp-at--camp > i { width: 3.1cqw; height: 1.7cqw; }
+.mp-at--tower.is-safe > i { opacity: 0.9; transform: translate(-50%, -50%); border-style: double; border-width: 4px; }
+.mp-at small { position: absolute; z-index: 2; left: 50%; bottom: 40%; padding: 3px 7px 4px; border-radius: 5px; background: rgba(8, 8, 10, 0.86); font: 700 12.5px/1.1 var(--ox); color: #f2f3f5; transform: translateX(-50%); animation: pl-fall 0.3s ease-out; }
+.mp-at svg { position: absolute; left: 50%; top: 78%; width: 3cqw; height: 3cqw; fill: none; stroke: #b9fff5; stroke-width: 2.4; stroke-linecap: round; opacity: 0; transform: translate(-50%, -50%) scale(1, 0.7) rotate(-120deg); transition: opacity 0.3s ease, transform 0.6s var(--lb-ease); } .mp-at.is-up svg { opacity: 0.95; transform: translate(-50%, -50%) scale(1, 0.7); }
+.mp-at--big > i { width: 8cqw; height: 4cqw; } .mb .mp-at--big img { position: absolute; left: 50%; bottom: 8%; width: auto; height: 5.8cqw; max-width: none; filter: grayscale(1) brightness(1.1); opacity: 0.42; transform: translateX(-50%); transition: opacity 0.35s ease, filter 0.35s ease; } .mb .mp-at--big.is-lord img { height: 6.8cqw; }
+.mb .mp-at--big.is-up img { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)); opacity: 1; animation: mp-rise 0.5s var(--lb-ease); } .mp-at--big small { bottom: 2%; }
+.pl-close svg { display: block; width: 100%; height: 100%; padding: 22%; fill: none; stroke: #b9fff5; stroke-width: 2.6; stroke-linecap: round; }
+@keyframes mp-rise { from { opacity: 0; translate: 0 14px; } }
+
+/* ---------- what is going on ---------- */
+.mp-dock { position: relative; z-index: 3; display: flex; align-items: center; gap: 16px; margin-top: calc(var(--w) * -0.02 + 4px); padding: 0 var(--side); }
+.mp-about { flex: 1; display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 68px; }
+.mb .mp-about p { min-width: 0; font: 400 14.5px/1.45 'Sora', sans-serif; color: #d4d6da; text-shadow: 0 1px 6px #000; } .mb .mp-about b { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; font: 700 16.5px/1.3 'Sora', sans-serif; color: #fff; } .mb .mp-about b small { font: 600 13px/1.3 'Sora', sans-serif; color: #e8c98c; }
+.mp-about .mb-key { flex: none; margin-left: auto; }
+.mp-speed { flex: none; display: flex; gap: 2px; padding: 4px; border-radius: 9px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.mb .mp-speed button { height: 40px; padding: 0 14px 2px; border: 0; border-radius: var(--lb-r); background: none; font: 700 13px/1 'Sora', sans-serif; white-space: nowrap; color: #a2a7b0; cursor: pointer; } .mb .mp-speed button:hover { color: #fff; } .mb .mp-speed button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+
+/* play, with the time on it, and the row of moments with the slider along its top edge */
+.mp .mp-time { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 12px; margin-top: 14px; }
+.mb .mp-time .pl-play { grid-row: 1 / 3; align-content: center; gap: 7px; width: 84px; height: 76px; } .mp-time .pl-play svg { width: 26px; height: 26px; } .mp-time .pl-play b { font-size: 19px; font-weight: 800; line-height: 1; }
+.mp-track { z-index: 1; height: 24px; margin-bottom: -15px; padding: 0 1px; }
+.mb .mp-track input { display: block; width: 100%; height: 24px; margin: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.mp-track input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #e8dcd6 var(--at), #3a3d45 0); } .mp-track input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #e8dcd6 var(--at), #3a3d45 0); }
+.mp-track input::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -7px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px #0e0f12, 0 2px 6px #000; -webkit-appearance: none; } .mp-track input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px #0e0f12; }
+.mb .mp-track input:focus-visible { outline: none; } .mp-track input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #0e0f12, 0 0 0 6px #e86a6a; }
+/* .mb.mp: stronger than the planner's own rules, whichever file loads last */
+.mb.mp .mp-steps { gap: 2px; height: 67px; padding-top: 13px; } .mb.mp .mp-steps li { flex: 1 0 0; min-width: 70px; } .mb.mp .mp-steps button { min-width: 0; height: 49px; padding: 0 4px 2px 11px; }
+
+/* ---------- under the map ---------- */
+.mp-soon, .mp-all { margin-top: 44px; padding: 0 var(--side); }
+.mb .mp-soon ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 14px; } .mb .mp-soon p { margin-top: 12px; font: 400 14.5px/1.5 'Sora', sans-serif; color: #a2a7b0; }
+.mb .mp-soon button { display: flex; align-items: center; gap: 12px; width: 100%; height: 100%; min-height: 72px; padding: 10px 14px 10px 12px; border: 0; border-radius: 9px; background: var(--lb-row); text-align: left; cursor: pointer; } .mb .mp-soon button:enabled:hover { background: var(--lb-raise); } .mb .mp-soon button:disabled { cursor: default; }
+.mp-soon span:not([class]) { flex: 1; min-width: 0; } .mb .mp-soon b { font: 700 14px/1.25 'Sora', sans-serif; color: #f2f3f5; } .mb .mp-soon small { display: block; margin-top: 4px; font: 400 13px/1 'Sora', sans-serif; color: #a2a7b0; } .mb .mp-soon i.mb-num { font-style: normal; font-size: 18px; font-weight: 800; color: #e8dcd6; }
+.mp-all > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 14px; } .mp-group:last-child { grid-column: 1 / -1; }
+.mp-group { display: grid; grid-template-rows: auto 1fr; padding: 6px; } .mp-group ul, .mp-group li { display: grid; } .mb .mp-group h3 { padding: 10px 10px 8px; font: 700 15px/1.2 'Sora', sans-serif; color: #e8dcd6; }
+.mb .mp-group li > :is(button, div) { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 84px; padding: 10px; border: 0; border-radius: 6px; background: none; text-align: left; } .mb .mp-group li > button { cursor: pointer; } .mb .mp-group li > button:hover { background: var(--lb-raise); } .mp-group li + li { box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.07); }
+.mp-group li span:not([class]) { flex: 1; min-width: 0; } .mb .mp-group li b { font: 700 15px/1.25 'Sora', sans-serif; color: #f2f3f5; } .mb .mp-group li small { display: block; margin-top: 4px; font: 400 13.5px/1.45 'Sora', sans-serif; text-wrap: pretty; color: #a2a7b0; }
+.mb .mp-group li p { flex: none; display: grid; grid-template-columns: auto auto; align-items: baseline; justify-content: end; gap: 4px 8px; width: 122px; text-align: right; } .mb .mp-group li p small { margin: 0; font-size: 12.5px; white-space: nowrap; } .mb .mp-group li p b { font: 800 15.5px/1.1 var(--ox); color: #fff; }
+.mb .mp-note { margin-top: 14px; font: 400 13px/1.5 'Sora', sans-serif; color: #9298a1; }
+.mp-pair { flex: none; position: relative; width: 52px; height: 52px; border-radius: 50%; background: #1d1f26; } .mp-pair i { position: absolute; top: 50%; left: 30%; width: 13px; height: 13px; border-radius: 50%; background: #5cb6ff; transform: translate(-50%, -50%); } .mp-pair i + i { left: 70%; background: #ff6a60; } .mp-soon .mp-pair { width: 44px; height: 44px; }
+
+@container mb (max-width: 1100px) { .mb .mp-soon ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container mb (max-width: 1000px) { .mp-all > div { grid-template-columns: minmax(0, 1fr); } }
+@container mb (max-width: 900px) { .mp .pl-top { --under: 424px; } }
+@container mb (max-width: 600px) {
+  .mp-at { --d: 34px; } .mp-at--big { --d: 48px; } .mp-at > i { width: 6.4cqw; height: 4cqw; border-width: 1.5px; } .mp-at--camp > i { width: 4.6cqw; height: 3cqw; } .mp-at--big > i { width: 12cqw; height: 7cqw; } .mp-at--tower.is-safe > i { border-width: 3px; } .mp-at svg { width: 4.6cqw; height: 4.6cqw; }
+  .mb .mp-at--big img { height: 9cqw; } .mb .mp-at--big.is-lord img { height: 10.4cqw; } .mp-at small { padding: 2px 5px 3px; font-size: 11.5px; }
+  .mp-about { z-index: 3; min-height: 88px; } /* the text you tapped for keeps to this height, or the controls under it would jump */ .mp-about.is-tap .pl-close { display: none; } .mb .mp-about p { font-size: 14px; line-height: 20px; } .mb .mp-about b { font-size: 16px; }
+  .mb .mp-speed button { flex: 1; height: 44px; }
+  /* the row scrolls here, so the slider stands clear of it, and the play button comes before the speed */
+  .pl.mp .pl-top { grid-template-columns: minmax(0, 1fr); } .mp-dock { display: contents; } .mp-about, .mp .mp-time, .mp-speed { grid-column: 1; } .mp-about { margin: 6px var(--side) 0; } .mp .mp-time { grid-row: 3; grid-template-columns: 64px minmax(0, 1fr); gap: 0 10px; margin-top: 2px; } .mp-speed { grid-row: 4; z-index: 3; margin: 10px var(--side) 0; } .mp-set { justify-self: start; width: 132px; } .mp-set + .mp-speed { margin-left: calc(var(--side) + 142px); }
+  .mb .mp-time .pl-play { width: 64px; height: 100%; } .mp-track { height: 40px; margin: 0; } .mb .mp-track input { height: 40px; } .mb.mp .mp-steps { height: 60px; padding-top: 5px; }
+  .mp-soon, .mp-all { margin-top: 36px; } .mb .mp-soon ol { grid-template-columns: minmax(0, 1fr); gap: 6px; } .mb .mp-soon button { min-height: 64px; }
+  .mb .mp-group li > :is(button, div) { flex-wrap: wrap; gap: 8px 12px; } .mb .mp-group li p { width: 100%; padding-left: 64px; grid-template-columns: auto auto auto auto; justify-content: start; text-align: left; } .mb .mp-group li p b { margin-right: 10px; }
+}

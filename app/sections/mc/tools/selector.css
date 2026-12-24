@@ -1,0 +1,31 @@
+/* /minecraft/tools/selector: a field from above with you in the middle. Who the selector catches glows like Glowing does. */
+.ts-stage { min-height: 380px; }
+/* the game's grass picture is grey and takes its green from the biome */
+html body .mb .ts-stage::before { background: radial-gradient(70% 62% at 50% 46%, rgba(8, 9, 11, 0.3), rgba(8, 9, 11, 0.8)), linear-gradient(#79a855, #79a855), var(--wall) 50% 50% / 64px 64px; background-blend-mode: normal, multiply, normal; }
+.ts-field { position: absolute; inset: 0; display: grid; place-items: center; }
+.ts-field > * { grid-area: 1 / 1; }
+.ts-field > span { position: relative; z-index: 1; width: 32px; height: 32px; transition: transform 0.3s var(--lb-ease); }
+.ts-field img { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; opacity: 0.34; filter: grayscale(0.7); transition: opacity 0.2s ease; }
+.ts-field [data-on] { z-index: 2; }
+.ts-field [data-on] img { opacity: 1; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff); }
+.ts-field .is-you img { opacity: 1; filter: none; }
+.ts-field .is-you[data-on] img { filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff); }
+.ts-field b { position: absolute; top: 34px; left: 50%; padding: 2px 7px; border-radius: 4px; background: rgba(6, 7, 8, 0.8); font-size: 12px; font-weight: 600; color: #fff; transform: translateX(-50%); }
+.ts-ring { box-sizing: border-box; border-radius: 50%; transition: width 0.2s var(--lb-ease), height 0.2s var(--lb-ease); }
+.ts-ring.is-max { border: 2px dashed rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.07); }
+.ts-ring.is-min { border: 2px dashed rgba(255, 255, 255, 0.4); background: rgba(8, 9, 11, 0.5); }
+html body .mb .ts-stage > p { position: absolute; bottom: 14px; left: 14px; z-index: 3; margin: 0; padding: 8px 12px; border-radius: 6px; background: rgba(11, 12, 14, 0.92); font: 600 14px/1.35 'Sora', sans-serif; color: #fff; }
+.ts-stage > p small { display: block; font-size: 12.5px; font-weight: 400; color: #a9acb4; }
+
+.ts-who { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+html body .mb .ts-who .mb-tile { padding: 12px 4px 10px; }
+.ts-who b { font: 700 18px/1 ui-monospace, 'Cascadia Mono', Consolas, monospace; }
+.ts-box { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ts .mb-group .mb-field + .mb-switch { margin-top: 10px; }
+.ts .mb-switch + .mb-seg { margin-top: 8px; }
+@container mb (max-width: 719.98px) {
+  .ts-stage { min-height: 260px; }
+  .ts-field > span { width: 26px; height: 26px; }
+  .ts-field b { top: 27px; }
+}
+@container mb (max-width: 380px) { html body .mb .ts-who .mb-tile { font-size: 12px; } }

@@ -1,0 +1,124 @@
+/* /call-of-duty-mobile/loadouts (Dec 23 2026), on the lobby's pieces (lobby.css: .cw, .cw-box, .cw-key, .cw-tabs). The list,
+   the picture tiles and the slots have the Attachments page's measures (attachments.css): the two are one section.
+   Narrow first: one list, the open loadout under its row. From 740px of page column the list stands on the left and the
+   loadout beside it. A gun's own box (@container gun) decides if the attachments go around the picture or under it. */
+.ld-page .pb-art { object-position: 50% 21%; }
+.ld-page img.pb-art[src*='codm-hero-mw'] { object-position: 50% 4%; } /* the captain's whole head */
+.ld-in { container: ld / inline-size; margin: 14px var(--side) 0; }
+.ld-bar { display: grid; gap: 12px; margin-bottom: 12px; }
+.ld-bar .cw-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+.cw .ld-bar .cw-tabs button { padding: 0; }
+.cw .ld-bar p { margin: 0 2px; font-size: 13.5px; color: #a2a7b0; }
+
+/* ---------- the list ---------- */
+.ld { position: relative; display: grid; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); overflow: clip; overflow-anchor: none; }
+.cw .ld > h2 { padding: 18px 14px 8px; font: 700 14px/1 var(--ox); letter-spacing: 0.02em; color: #a2a7b0; }
+.ld > * + h2 { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.cw .ld-row { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; gap: 13px; width: 100%; min-height: 68px; padding: 8px 18px 8px 12px; border: 0; background: none; text-align: left; scroll-margin-top: 96px; transition: background-color 0.15s ease; -webkit-tap-highlight-color: transparent; }
+.cw .ld-row:focus-visible { outline-offset: -3px; }
+.ld-row b { display: block; font: 700 16px/1.25 var(--ox); color: #f2f3f5; }
+.ld-row small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #a2a7b0; }
+.ld-row::after { content: ''; width: 8px; height: 8px; margin-top: -4px; border: solid #9197a1; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s ease; }
+.ld-row[aria-expanded='true']::after { margin-top: 4px; transform: rotate(-135deg); }
+.cw .ld-row[aria-expanded='true'] { background: var(--lb-raise); }
+.ld-row[aria-expanded='true']::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--lb-red-hover); }
+@media (hover: hover) { .cw .ld-row:not([aria-expanded='true']):hover { background: rgba(255, 255, 255, 0.04); } }
+
+/* ---------- a gun's picture: the wiki's come on yellow and grey grounds, one steel tone
+   for all, and their edges melt into the tile ---------- */
+.ld-photo { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; overflow: clip; height: 52px; border-radius: 7px; background: radial-gradient(80% 100% at 50% 50%, #33363e, #1b1c21); box-shadow: 0 0 0 2px var(--lb-edge), 0 0 0 3px rgba(255, 255, 255, 0.07); }
+.ld-photo img { width: auto; height: auto; max-width: 100%; max-height: 100%; -webkit-mask: linear-gradient(transparent, #000 18% 84%, transparent), linear-gradient(90deg, transparent, #000 4% 96%, transparent); mask: linear-gradient(transparent, #000 18% 84%, transparent), linear-gradient(90deg, transparent, #000 4% 96%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; filter: grayscale(1) contrast(1.1) brightness(1.1); opacity: 0; transition: opacity 0.25s ease; }
+.ld-photo img[data-in] { opacity: 1; }
+.ld-photo img:is([src*='_model_'], [src*='AK117']) { filter: grayscale(1) contrast(1.15) brightness(0.6); }
+.ld-photo .cw-ic { width: 44px; height: 44px; }
+
+/* ---------- the open loadout ---------- */
+.cw .ld-sheet { display: flex; flex-direction: column; min-width: 0; padding: 14px 12px 16px; border: 0; background: none; box-shadow: none; animation: ld-in 0.28s var(--lb-ease) both; }
+.ld-head { display: contents; }
+.cw .ld-head h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* the open row says it */
+.cw .ld-head p { font-size: 14.5px; line-height: 1.5; color: #d4d6da; text-wrap: pretty; }
+.cw .ld-head .cw-key { order: 1; width: 100%; margin-top: 14px; } /* narrow: after the lists it copies */
+.ld-gun { container: gun / inline-size; min-width: 0; }
+.ld-gun > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin: 14px 0 12px; }
+.cw .ld-gun > header > :is(b, h4) { margin: 0; font: 700 16px/1.2 var(--ox); color: #f2f3f5; }
+.ld-gun > header a { display: inline-flex; align-items: center; gap: 7px; height: 44px; margin: -12px 0; font-size: 13.5px; font-weight: 600; color: #c9ccd2; }
+.ld-gun > header a:hover { color: #fff; }
+.ld-bench { display: grid; animation: ld-in 0.28s ease both; }
+.ld-bench .ld-photo { order: -1; width: 100%; height: auto; aspect-ratio: 2.7; margin-bottom: 6px; border-radius: 8px; box-shadow: none; }
+.ld-bench .ld-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(75% 90% at 50% 50%, transparent 55%, rgba(12, 13, 16, 0.6)); box-shadow: var(--lb-ring-well), inset 0 0 0 3px rgba(255, 255, 255, 0.05); }
+/* the picture's own ground goes on around it: a stretched, blurred copy behind */
+.ld-bench .ld-photo img { position: absolute; }
+.ld-bench .ld-photo img:first-child { inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); max-width: none; max-height: none; -webkit-mask: none; mask: none; filter: grayscale(1) contrast(0.4) blur(26px) brightness(0.72); }
+.ld-bench .ld-photo .cw-ic { width: 96px; height: 96px; }
+
+/* attachments, narrow: a plain list under the picture */
+.ld-slots > div, .ld-kit > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 2px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.ld-slots dt, .ld-kit dt { flex: none; font-size: 13px; line-height: 1.4; color: #a2a7b0; }
+.cw :is(.ld-slots, .ld-kit) dd { font-size: 14px; font-weight: 600; line-height: 1.4; text-align: right; color: #f2f3f5; }
+.cw .ld-kit { margin-top: 14px; padding: 2px 10px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-well); }
+.ld-bench > :last-child > div:last-child, .ld-kit > div:last-child { border-bottom: 0; }
+.ld-kit small { display: block; font-size: 13px; font-weight: 400; color: #a2a7b0; }
+.ld-kit dt::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 9px; border-radius: 1px; background: #8b9099; transform: rotate(45deg); }
+.ld-kit > :nth-child(1):nth-last-child(5) dt::before { background: #e0574f; }
+.ld-kit > :nth-child(2):nth-last-child(4) dt::before { background: #57b36a; }
+.ld-kit > :nth-child(3):nth-last-child(3) dt::before { background: #4f97e6; }
+.ld-two { display: grid; gap: 8px; }
+
+/* attachments, wide: the game's Gunsmith, slots over and under the gun */
+@container gun (min-width: 430px) {
+  .ld-bench .ld-photo { order: 0; margin: 10px 0; }
+  .ld-slots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; padding: 0 2px; }
+  .ld-bench > .ld-slots > div { display: block; padding: 9px 11px 10px; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: 0 0 0 2px var(--lb-edge), inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -2px 0 var(--lb-ivory); }
+  .ld-slots dt { font-size: 12.5px; line-height: 1.35; }
+  .cw .ld-slots dd { margin-top: 3px; font-size: 13.5px; line-height: 1.35; text-align: left; }
+}
+
+/* ---------- wide enough: the list on the left, the loadout beside it ---------- */
+@container ld (min-width: 740px) {
+  .ld-bar, .ld { grid-template-columns: minmax(270px, 0.48fr) minmax(0, 1fr); column-gap: 14px; }
+  .ld-bar { align-items: center; }
+  .cw .ld-bar p { justify-self: end; }
+  .ld { grid-template-rows: repeat(var(--n), auto) 1fr; border: 0; background: none; box-shadow: none; overflow: visible; }
+  .ld::before { content: ''; position: absolute; inset: 0; grid-column: 1 / 2; grid-row: 1 / -2; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+  .cw .ld > :is(h2, button) { grid-column: 1; z-index: 1; width: auto; margin: 0 2px; }
+  .cw .ld-row { grid-template-columns: 88px minmax(0, 1fr); min-height: 62px; }
+  .ld-row .ld-photo { height: 46px; }
+  .ld-row::after { display: none; }
+  .cw .ld > button:nth-last-child(1 of button) { margin-bottom: 2px; border-radius: 0 0 8px 8px; }
+  .cw .ld-sheet { grid-column: 2; grid-row: 1 / -1; align-self: start; padding: 16px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+  .cw .ld-sheet { display: block; }
+  .ld-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .cw .ld-head .cw-key { flex: none; width: 116px; margin: 0; padding: 0 0 2px; }
+  .cw .ld-head h3 { position: static; width: auto; height: auto; clip-path: none; margin-bottom: 5px; font: 800 26px/1.15 var(--ox); color: #f2f3f5; }
+  .ld-head h3 i { font: 500 15px/1 var(--so); color: #a2a7b0; }
+  .ld-two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .cw .ld-two dd { font-size: 13.5px; }
+  .cw .ld-kit { display: grid; grid-auto-flow: column; padding: 0; }
+  .ld-two + .ld-kit { grid-auto-columns: minmax(0, 1fr); }
+  .ld-kit > div { display: block; padding: 11px 6px 12px 10px; border: 0; }
+  .ld-kit > div + div { border-left: 1px solid rgba(255, 255, 255, 0.06); }
+  .ld-kit dt { font-size: 12.5px; white-space: nowrap; }
+  .ld-kit dt::before { margin-right: 7px; }
+  .cw .ld-kit dd { margin-top: 3px; text-align: left; }
+}
+@container ld (min-width: 740px) and (max-width: 800px) {
+  .ld-kit > div { padding: 11px 4px 12px 8px; }
+  .ld-kit dt::before { margin-right: 5px; }
+}
+@container ld (max-width: 739.98px) { .is-shut > .ld-sheet { display: none; } }
+/* the loadout follows the list down; on a short laptop the picture gives way so the whole of it still fits */
+@media (min-width: 971px) {
+  .ld-sheet { position: sticky; top: calc(var(--topbar-height) + 26px); }
+  .ld-bench .ld-photo { max-height: max(110px, 100dvh - 590px); }
+}
+
+.cw .ld-in .cw-note { max-width: 78ch; margin: 14px 2px 0; line-height: 1.6; text-wrap: pretty; }
+.ld-in .cw-note a { color: #c9ccd2; text-decoration: underline; text-underline-offset: 3px; }
+.ld-in .cw-note a:hover { color: #fff; }
+
+@keyframes ld-in { from { opacity: 0; } }
+
+@container ld (max-width: 520px) {
+  .ld-gun > header .cw-tabs { display: flex; flex: 1 0 100%; }
+  .cw .ld-gun > header .cw-tabs button { flex: 1; padding: 0; }
+}

@@ -5,6 +5,7 @@
 // The folder is removed when nothing else is in it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { dropRoute } from './trim-data.mjs';
 
 const client = path.resolve('build/client');
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -38,6 +39,14 @@ if (nested && fs.existsSync(nested)) {
   walk(client);
   // GitHub Pages skips files and folders that start with "_" unless Jekyll is off
   fs.writeFileSync(path.join(client, '.nojekyll'), '');
+}
+// What a click downloads: the page without its section's styles. The player and clan pages keep theirs, because an address
+// with a tag in it (/coc/player/LL9PUCG8V, routes/notfound.tsx) opens them from outside the section.
+const coc = path.join(client, 'coc');
+if (fs.existsSync(coc)) for (const f of fs.readdirSync(coc, { recursive: true })) {
+  if (!f.endsWith('.data') || /^(player|clan)\b/.test(f)) continue;
+  const file = path.join(coc, f);
+  fs.writeFileSync(file, dropRoute(fs.readFileSync(file, 'utf8'), 'tabs-coc'));
 }
 let n = 0;
 for (const p of pages) {

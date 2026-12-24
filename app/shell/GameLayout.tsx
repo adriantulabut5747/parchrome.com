@@ -10,6 +10,7 @@ import { LegacyStyles, switchSheets } from '~/legacy/LegacyStyles';
 import type { LegacyPage, LegacyParts } from '~/legacy/types';
 import { AppShell } from './AppShell';
 import { useClientLinks } from './clientLinks';
+import { Preload } from './Preload';
 
 export interface GameStyles {
   styles: LegacyPage['styles'];
@@ -17,7 +18,8 @@ export interface GameStyles {
   byPage: Record<string, string[]>;
 }
 
-export function GameLayout({ styles: d, isRebuilt }: { styles: GameStyles; isRebuilt: (pathname: string) => boolean }) {
+/** `skeleton`: the game's pages open with the loading skeleton (PageSkeleton.tsx). Clash of Clans first; the switch goes once every game has it. */
+export function GameLayout({ styles: d, isRebuilt, skeleton = false }: { styles: GameStyles; isRebuilt: (pathname: string) => boolean; skeleton?: boolean }) {
   // The page's own settings (title, body class, which bars show) come from the page route below.
   const child = useMatches()
     .map(m => m.loaderData as { page?: LegacyPage; parts?: LegacyParts } | undefined)
@@ -30,7 +32,8 @@ export function GameLayout({ styles: d, isRebuilt }: { styles: GameStyles; isReb
   return (
     <>
       <LegacyStyles styles={d.styles} inlineCss={d.inlineCss} active={active} />
-      <AppShell page={child.page!} parts={child.parts!}>
+      {skeleton && <Preload isClientPath={isRebuilt} />}
+      <AppShell page={child.page!} parts={child.parts!} skeleton={skeleton}>
         <Outlet />
       </AppShell>
     </>

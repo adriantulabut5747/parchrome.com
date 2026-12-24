@@ -31,7 +31,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
   let subs = [];
   let feed = { characters: [], banners: [] };
   let wish = null; // the live Weapon Event Wish, if any
-  let every = false; // "Show all" pressed
   let shown = []; // the list as it's ordered now: the panel's Previous / Next walk it
 
   // Address <-> state. Unknown values fall back to "all", so a hand-edited link can't break the page.
@@ -71,7 +70,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
   const onWish = (w) => wish && wish.weapons.some((x) => x.name === w.name);
 
   // One row: what you compare weapons by. It opens the details panel.
-  const SHOW = 30;
   const plain = (html) => html.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '');
   function row(w) {
     const last = top(w);
@@ -95,9 +93,8 @@ export function wire(root: HTMLElement, BAG: Bag) {
     };
     const filtering = !!(state.type || state.rarity || state.sub || state.day || state.q.trim());
     shown = all.filter(match).sort(SORT[state.view]);
-    const some = !every && !filtering && shown.length > SHOW;
     $('wlList').innerHTML = shown.length
-      ? `<ul>${(some ? shown.slice(0, SHOW) : shown).map(row).join('')}</ul>${some ? `<button type="button" class="wl-more" id="wlMore">Show all ${shown.length}</button>` : ''}`
+      ? `<ul>${shown.map(row).join('')}</ul>`
       : '<p class="gi-none">Nothing matches that. Clear the filters or try another name.</p>';
     $('wlCount').textContent = filtering ? `${shown.length} of ${all.length}` : `${all.length} weapons`;
     $('wlClear').hidden = !filtering;
@@ -428,11 +425,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
   GI.sheetDrag(sheet, [$('wpGrip'), $('wpDBar')], body, hide);
 
   BAG.on($('wlList'), 'click', (e) => {
-    if (e.target.closest('#wlMore')) {
-      every = true;
-      render();
-      return $('wlList').querySelectorAll('.wl-row')[SHOW].focus({ preventScroll: true });
-    }
     const b = e.target.closest('.wl-row');
     const w = b && all.find((x) => x.id === +b.dataset.id);
     if (w) show(w, b);

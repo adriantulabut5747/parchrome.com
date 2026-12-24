@@ -322,7 +322,7 @@ export function Lobby() {
           )}
         </div>
       </Sec>
-      <Sec id="vlRosterTitle" title="Agents" more={['/valorant/agents/', 'Every agent']} jett="All agents, newest first. Pick a role to narrow it down. Open one for abilities and lore. Start with me, obviously.">
+      <Sec id="vlRosterTitle" title="Agents guides and lineups" more={['/valorant/agents/', 'Every agent']} jett="All agents, newest first. Pick a role to narrow it down. Open one for abilities and lore. Start with me, obviously.">
         {roster === 'fail' ? (
           <Empty>The agent list didn't load. <a href={u('/valorant/agents/')}>Every agent</a></Empty>
         ) : (
@@ -346,7 +346,7 @@ export function Lobby() {
           </div>
         )}
       </Sec>
-      <Sec id="vlRankedTitle" title="Ranked" more={['/valorant/ranks', 'How ranks work']} jett="Tap a rank to see how RR works and who you can queue with. Radiant's the top step. Come find me there.">
+      <Sec id="vlRankedTitle" title="Ranked ladder" more={['/valorant/ranks', 'How ranks work']} jett="Tap a rank to see how RR works and who you can queue with. Radiant's the top step. Come find me there.">
         <div className="vk">
           <ol className="vk-ranks" id="vlStairs">
             {STAIRS.map(([key, name, t, c]) => (
@@ -416,7 +416,7 @@ export function Lobby() {
           )}
         </div>
       </Sec>
-      <Sec id="vlToolsTitle" title="Tools" jett="Design your crosshair, convert your sens, or draw art for chat. A new crosshair won't fix your aim, though.">
+      <Sec id="vlToolsTitle" title="Valorant tools" jett="Design your crosshair, convert your sens, or draw art for chat. A new crosshair won't fix your aim, though.">
         <ol className="vl-tl" id="vlTools">
           {TOOLS.map(p => (
             <li key={p.link}>

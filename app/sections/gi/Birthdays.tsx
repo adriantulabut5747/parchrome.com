@@ -17,7 +17,6 @@ interface Data { chars: Char[]; people: Record<string, Person>; letters: Record<
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const DAY = 86400e3;
-const SHOW = 4; // months before "Show the whole year"
 const SEAL = 'M50 6c6 4 9 2 14 6s3 9 8 13 9 3 11 9-2 9 0 15 7 7 5 13-8 6-11 11-1 11-7 14-9-1-14 2-7 8-13 8-9-5-14-7-11 0-14-5 0-11-4-15-10-3-12-9 3-8 2-14-6-8-3-13 9-4 11-9 0-11 5-14 10 1 14-3 7-8 13-8z';
 const plural = (n: number, w: string) => n + ' ' + w + (n === 1 ? '' : 's');
 const dateText = (c: Char) => MONTH[c.birthday[0] - 1].slice(0, 3) + ' ' + c.birthday[1];
@@ -70,8 +69,6 @@ export function Birthdays() {
   const [mine, setMine] = useState<Set<number>>(new Set());
   const [cur, setCur] = useState(''); // the slug picked; '' = whoever is next
   const [f, setF] = useState({ q: '', nation: '', mine: false });
-  const [all, setAll] = useState(false);
-  const [open, setOpen] = useState(false); // the whole letter, on phones
   const [you, setYou] = useState<[number, number]>([0, 0]);
   const spotRef = useRef<HTMLElement>(null);
   useServer();
@@ -113,7 +110,6 @@ export function Birthdays() {
   const [trip, setTrip] = useState(0);
   const pick = (x: Char, go = false) => {
     setCur(charSlug(x.name));
-    setOpen(false);
     if (go) setTrip(trip + 1);
   };
   useEffect(() => { // after the new character is drawn, so the focus has somewhere to land
@@ -126,7 +122,6 @@ export function Birthdays() {
   const filtering = !!(q || f.nation || f.mine);
   const shown = D.chars.filter(x => (!q || x.name.toLowerCase().includes(q)) && (!f.nation || x.region === f.nation) && (!f.mine || mine.has(x.id)));
   const months = MONTH.map((_, i) => (today.m - 1 + i) % 12).map(i => ({ i, list: shown.filter(x => x.birthday[0] === i + 1) })).filter(m => m.list.length);
-  const some = all || filtering ? months : months.slice(0, SHOW);
 
   // Your birthday.
   const saveYou = (m: number, d: number) => {
@@ -185,15 +180,14 @@ export function Birthdays() {
                       </p>
                     </div>
                   </div>
-                  <section className={'by-letter' + (!letter ? ' is-none' : open ? ' is-open' : '')} aria-label={`The birthday letter from ${c.name}`}>
+                  <section className={'by-letter' + (!letter ? ' is-none' : '')} aria-label={`The birthday letter from ${c.name}`}>
                     <span className="by-seal" aria-hidden="true">
                       <svg viewBox="0 0 100 100"><path d={SEAL} fill="#b83a35" /><circle cx="50" cy="50" r="28" fill="#a5302c" stroke="#7f211e" strokeWidth="2.5" /></svg>
                       {c.element ? <img src={elIcon(c.element.toLowerCase())} alt="" /> : null}
                     </span>
                     {letter ? <>
                       <header><h3>{letter.title}</h3><p>Their birthday letter from {letter.date.slice(0, 4)}</p></header>
-                      <div className="by-text" id="byText">{letter.text.map((t, i) => <p key={i}>{t}</p>)}<p className="by-sign">{c.name}</p></div>
-                      <button type="button" className="by-more" aria-expanded={open} aria-controls="byText" onClick={() => setOpen(!open)}>{open ? 'Show less' : 'Read the whole letter'}</button>
+                      <div className="by-text">{letter.text.map((t, i) => <p key={i}>{t}</p>)}<p className="by-sign">{c.name}</p></div>
                       {letter.items.length ? <div className="by-gifts"><h4>Gifts inside</h4><ul>{letter.items.map(([name, n, icon]) => <li key={name}><Tile icon={icon} rarity={3} name="" /><span>{name}{n > 1 ? ` ×${n}` : ''}</span></li>)}</ul></div> : null}
                     </> : <header><h3>No letter yet</h3><p>{c.name} is new. {spot.n ? `Their first birthday letter comes on ${MONTH[c.birthday[0] - 1]} ${c.birthday[1]}.` : 'Their first birthday letter comes today: check your mail in the game.'}</p></header>}
                   </section>
@@ -232,7 +226,7 @@ export function Birthdays() {
                 <p className="gi-count" aria-live="polite">{filtering ? <><span>{plural(shown.length, 'birthday')}</span><button type="button" className="gi-clear" onClick={() => setF({ q: '', nation: '', mine: false })}>Clear</button></> : null}</p>
               </div>
               <div className="gi-sheet" {...gk}>
-                {some.length ? some.map(({ i, list }) => (
+                {months.length ? months.map(({ i, list }) => (
                   <section key={i} className="by-month" aria-label={MONTH[i]}>
                     <h3>{MONTH[i]}<small>{plural(list.length, 'birthday')}</small></h3>
                     <ul>{list.map(x => {
@@ -241,7 +235,6 @@ export function Birthdays() {
                     })}</ul>
                   </section>)) : <p className="gi-none">No birthday matches. Try another name or nation.</p>}
               </div>
-              {some.length < months.length ? <button type="button" className="gi-showall" onClick={() => setAll(true)}>Show the whole year</button> : null}
             </section>
 
             <section className="gi-sec" id="you" aria-labelledby="byYouT">

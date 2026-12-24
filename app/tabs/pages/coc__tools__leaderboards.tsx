@@ -39,8 +39,6 @@ export function Body() {
             <div className="gd-chips" id="stTabs" role="group" aria-label="Leaderboard" />
             <ol className="st-list" id="stList" />
             {' '}
-            <button type="button" className="am-btn st-more" id="stMore" hidden>Show more</button>
-            {' '}
             <p className="gd-error" id="stError" hidden>Couldn’t load the leaderboards. Refresh to try again.</p>
           </div>
         </section>

@@ -82,7 +82,6 @@ export default function wire(BAG: Bag) {
     chev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     list: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>',
     close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    sort: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h5"/></svg>',
   };
 
   // ---- Levels ---------------------------------------------------------------
@@ -285,45 +284,24 @@ export default function wire(BAG: Bag) {
       '</button></span>'
     );
   }
-  // The damage line under a used attack's name: what one does, and the
-  // total once there's more than one. Earthquake shows its falling shares.
+  // The damage beside an attack's level key: what all of them take off together (one, while there are none).
+  // The rules behind the sums are told once, under the targets (#dcFoot).
   function damageLine(a, k) {
     var r = row(a.levels, k.l);
-    var n = k.n;
-    switch (a.id) {
-      case 'lightning':
-        return n > 1 ? '<b>' + fmt(r[1] * n) + '</b> total <i>&middot;</i> ' + fmt(r[1]) + ' each' : '<b>' + fmt(r[1]) + '</b> damage';
-      case 'earthquake': {
-        if (n < 2) return '<b>' + pct1(r[1]) + '%</b> of max hitpoints';
-        var q = quakes(r[1], n);
-        var shown = q.slice(0, 4).map(pct1).join(' + ') + (n > 4 ? ' + &hellip;' : '');
-        return '<b>' + pct1(q.reduce((x, y) => x + y, 0)) + '%</b> total <i>&middot;</i> ' + shown;
-      }
-      case 'rocket-spear': {
-        var per = rcHit() + r[1];
-        return n > 1 ? '<b>' + fmt(per * n) + '</b> total <i>&middot;</i> ' + fmt(per) + ' a throw' : '<b>' + fmt(per) + '</b> a throw';
-      }
-      case 'giant-arrow':
-        return '<b>' + fmt(r[1]) + '</b> damage <i>&middot;</i> double on Air Defense';
-      case 'spiky-ball':
-        return '<b>' + fmt(r[1]) + '</b> a building <i>&middot;</i> bounces to ' + r[3];
-      case 'seeking-shield':
-        return '<b>' + fmt(r[1]) + '</b> a target <i>&middot;</i> hits ' + SHIELD_TARGETS;
-      default:
-        return '<b>' + fmt(r[1]) + '</b> damage';
-    }
+    var off = a.id === 'earthquake' ? pct1(quakes(r[1], k.n).reduce((x, y) => x + y, 0)) + '%' : fmt((a.id === 'rocket-spear' ? rcHit() + r[1] : r[1]) * k.n);
+    return '<b>&minus;' + off + '</b> HP';
   }
   // What one of it does at level l (the level list).
   function brief(a, l) {
     var r = row(a.levels, l);
     if (a.id === 'earthquake') return pct1(r[1]) + '%';
     if (a.id === 'rocket-spear') return fmt(rcHit() + r[1]) + ' a throw';
+    if (a.id === 'spiky-ball') return fmt(r[1]) + ', ' + r[3] + ' hits';
     return fmt(r[1]);
   }
   // One row look for every spell / equipment (Oct 25 2026, Adrian: the +
-  // that turned into two steppers was confusing): picture with its count,
-  // name, a level key (the CoC drop-down: .am-th + .am-pop list), what it
-  // does, and one count stepper. A row at 0 is dimmed.
+  // that turned into two steppers was confusing): picture, name, a level key (the CoC drop-down: .am-th + .am-pop list, headed by
+  // whose equipment it is), its damage, and one count stepper. A row at 0 is dimmed.
   function kitRow(a) {
     var k = kitOf(a);
     var top = maxAt(a.levels, s.th);
@@ -340,9 +318,7 @@ export default function wire(BAG: Bag) {
       '"><span class="as-tile dc-kit-tile"><img src="' +
       UNIT_IMG +
       esc(a.img) +
-      '" alt="" width="48" height="48" loading="lazy">' +
-      (on ? '<span class="as-n">&times;' + k.n + '</span>' : '') +
-      '</span><span class="dc-kit-text"><span class="dc-kit-name">' +
+      '" alt="" width="48" height="48" loading="lazy"></span><span class="dc-kit-text"><span class="dc-kit-name">' +
       esc(a.name) +
       '</span><span class="dc-kit-sub"><button type="button" class="am-th dc-kit-lv" data-kitlv="' +
       a.id +
@@ -357,16 +333,15 @@ export default function wire(BAG: Bag) {
       '>Lv ' +
       k.l +
       (top > 1 ? ICON.chev.replace('<svg', '<svg class="am-chev"') : '') +
-      '</button><span class="dc-kit-hero">' +
-      esc(a.hero || 'Spell') +
-      '</span></span><span class="dc-kit-dmg">' +
+      '</button><span class="dc-kit-dmg">' +
       damageLine(a, { l: k.l, n: Math.max(1, k.n) }) +
-      '</span></span>' +
+      '</span></span></span>' +
       stepper('cnt', a.id, 'number of ' + a.name, k.n, on, k.n < cap, 'dc-step-count') +
       (open
         ? '<div class="am-pop dc-kit-menu" role="listbox" aria-label="' +
           esc(a.name) +
           ' level">' +
+          (a.hero ? '<p class="dc-kit-of">' + esc(a.hero) + '’s equipment</p>' : '') +
           lvls
             .map(
               (l) =>
@@ -562,17 +537,16 @@ export default function wire(BAG: Bag) {
       if (targetOpen(t) && result(t).dead) wasDead[t.id] = true;
     });
     $('#dcTally').innerHTML = tally(false);
+    $('#dcAt').textContent = 'Town Hall ' + s.th;
+    $('#dcTold').innerHTML = used().length ? tally(false) : 'Tap the red + to add your attack.';
     var sort = $('#dcSort');
     sort.setAttribute('aria-pressed', s.sort);
     sort.disabled = !used().length;
-    sort.innerHTML = ICON.sort + '<span>Most damaged</span>';
   }
   function renderCats() {
     $('#dcCats').innerHTML = CATS.map(
       (c) =>
-        '<button type="button" class="am-tab' +
-        (c.id === s.cat ? ' active' : '') +
-        '" role="tab" aria-selected="' +
+        '<button type="button" aria-pressed="' +
         (c.id === s.cat) +
         '" data-cat="' +
         c.id +
@@ -781,20 +755,32 @@ export default function wire(BAG: Bag) {
       data = d;
       var q = parseInt(new URLSearchParams(location.search).get('th'), 10);
       if (q >= TH_MIN && q <= 18) s.th = q;
-      $('#dcFoot').textContent =
-        'Numbers from the Clash of Clans wiki, updated ' +
-        new Date(d.updated + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) +
-        '. Earthquakes take a share of max hitpoints, and each extra quake on the same target does less (1/3, 1/5, 1/7 ...). ' +
-        'Lightning and Earthquake can’t damage storages; Lightning also can’t hit the Town Hall or Clan Castle. ' +
-        'Giant Arrow does double damage to Air Defenses. Spiky Ball, Seeking Shield and Rocket Spear hit buildings, not heroes. ' +
-        'Rocket Spear is counted in throws, using the Royal Champion’s max level for the Town Hall.';
+      $('#dcFoot').innerHTML =
+        '<h3>How the damage is counted</h3><ul>' +
+        [
+          'Earthquake takes a share of max hitpoints, and each extra one on the same target does less: 1/3, then 1/5, then 1/7.',
+          'Earthquake and Lightning can’t damage storages. Lightning also can’t hit the Town Hall or the Clan Castle.',
+          'Giant Arrow does double damage to Air Defenses.',
+          'Spiky Ball, Seeking Shield and Rocket Spear hit buildings, not heroes. The ball and the shield count as one hit on each building; the shield reaches ' + SHIELD_TARGETS + '.',
+          'Rocket Spear is counted in throws, with the Royal Champion at your Town Hall’s max level.',
+          'Numbers from the Clash of Clans wiki, checked ' +
+            new Date(d.updated + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '.',
+        ]
+          .map((t) => '<li>' + t + '</li>')
+          .join('') +
+        '</ul>';
       buildThs();
       renderCats();
       renderAll(true);
       root.classList.add('is-ready');
+      // PCs: how tall "Your attack" is, so it can stay beside the targets with no scroll bar (damage-calc.css).
+      var atk = $('#dcAttack');
+      BAG.observer(ResizeObserver, () => root.style.setProperty('--atk', atk.offsetHeight + 'px')).observe(atk);
     })
     .catch(function () {
-      $('#dcGrid').innerHTML = '<p class="dc-empty">The calculator didn&rsquo;t load. Check your connection and refresh the page.</p>';
+      root.classList.add('is-bad');
+      $('#dcGrid').innerHTML = '<div class="dc-empty tk" role="alert">The calculator didn’t load. Check your connection and try again.<br><button type="button" class="tk-key">Try again</button></div>';
+      BAG.on($('#dcGrid button'), 'click', () => location.reload());
     });
 })();
 }

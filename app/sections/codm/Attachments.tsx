@@ -1,162 +1,170 @@
-// /call-of-duty-mobile/attachments: Gunsmith builds for Multiplayer and Battle Royale. The gun type
-// (?type=smg, All = none) and the mode (?mode=battleroyale, Multiplayer = none) live in the address, so the
-// lobby's links, shared links and the Attachments menu rows open on them; the menu rows switch them in
-// place (window.pcView, AppShell's view links). ?q=... opens with that search typed in.
-//
-// THE GUNS live in /codm-guns.json (shared with the CODM lobby). Add a gun there.
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Banner, GunIcon } from './Banner';
-import { CardPic, Lightbox, PAGE_SIZE, SearchRow, sortList, ViewMore, type Sort } from './Catalog';
-import { copyText, json, saveQuery } from './util';
+// /call-of-duty-mobile/attachments, "The Gunsmith" (Dec 23 2026): pick a gun, see its parts in the same places as the
+// game's own Gunsmith screen (Muzzle, Barrel, Optic, Stock on top, Laser to Rear Grip below, Perk on the left).
+// A wide column shows the picked gun beside the list; a phone opens it under its own row. The guns are ./builds.ts.
+// The address holds the view: ?type=smg, ?mode=battleroyale, ?gun=ak117. ?q=... comes from the lobby and shared links:
+// it opens that gun, or types the words in when more than one matches. The menu's rows switch the view in place
+// (window.pcView, AppShell's view links).
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { PageBanner } from '~/shell/PageBanner';
+import { findGuns, flat, SLOTS, TYPES, type Gun, type Mode } from './builds';
+import { Lightbox } from './Catalog';
+import { Ic, pic, Tabs } from './Lobby';
+import { copyText, saveQuery, slug, u } from './util';
+import './lobby.css';
+import './attachments.css';
 
-export interface Gun {
-  name: string; type: string; img: string; desc: string; modes?: string[];
-  favorite?: boolean; code?: string; hero?: boolean; attachments?: Record<string, string>;
+const MODES: [Mode, string, string][] = [['multiplayer', 'Multiplayer', 'MP'], ['battleroyale', 'Battle Royale', 'BR']];
+const FIRST = 'AK117';
+const typeOf = (g: Gun) => TYPES.find(t => t[0] === g.type)!;
+
+const Icon = ({ d }: { d: string }) => <svg className="at-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+const GLASS = 'M17.5 11a6.500 6.500 0 1 1-13 0 6.500 6.500 0 0 1 13 0ZM16 16l4.500 4.500';
+const DOWN = 'm6 9 6 6 6-6';
+
+const src = (g: Gun, width: number) => (g.art ? pic(g.art) : `https://static.wikia.nocookie.net/callofduty/images/${g.img}/revision/latest/scale-to-width-down/${width}`);
+/** Our own cut-out, or the wiki's Gunsmith picture (as on Gun Stats). One that doesn't load leaves the type's icon. */
+function GunPic({ gun, big }: { gun: Gun; big?: boolean }) {
+  const [broken, setBroken] = useState(false), [late, setLate] = useState(big && !gun.art); // a big one fades in once it's here
+  if (broken) return <Ic n={typeOf(gun)[4]} />;
+  return <img className={(gun.art ? 'is-art' : 'is-wiki') + (late ? ' is-late' : '')} src={src(gun, big ? 640 : 320)} srcSet={big && !gun.art ? `${src(gun, 640)} 640w, ${src(gun, 960)} 960w` : undefined} sizes="(max-width: 970px) 90vw, 590px"
+    alt="" loading={big ? undefined : 'lazy'} decoding="async" onLoad={() => setLate(false)} onError={() => setBroken(true)} />;
 }
-type Mode = 'multiplayer' | 'battleroyale';
 
-// "Type" sorts in the tab row's order
-const TYPE_ORDER = ['ar', 'sr', 'smg', 'lmg', 'sg', 'marksman', 'pistol'];
-export const TYPE_LABELS: Record<string, string> = { ar: 'Assault', sr: 'Sniper', smg: 'SMG', lmg: 'LMG', sg: 'Shotgun', marksman: 'Marksman', pistol: 'Pistol' };
-const SORT_LABELS: Record<Sort, string> = { popular: 'Popular', alpha: 'A-Z', type: 'Type' };
-const TABS: Array<[string, string, string?]> = [
-  ['all', 'All'], ['ar', 'AR', 'Assault rifles'], ['smg', 'SMG'], ['sr', 'Sniper'], ['lmg', 'LMG'],
-  ['sg', 'Shotgun'], ['marksman', 'Marksman'], ['pistol', 'Pistol'], ['favorites', 'Favorites'],
-];
-const MODES: Array<[Mode, string, string]> = [['multiplayer', 'MP', 'Multiplayer'], ['battleroyale', 'BR', 'Battle Royale']];
+/** One build: the gun, its nine slots, the code and who made it. */
+function Stage({ gun, mode, onShot }: { gun: Gun; mode: Mode; onShot: (src: string) => void }) {
+  const b = gun[mode]!;
+  const [said, setSaid] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const copy = () => copyText(b.code!, () => { setSaid(true); clearTimeout(timer.current); timer.current = setTimeout(() => setSaid(false), 1600); });
+  return (
+    <div className="at-stage">
+      <header>
+        <h2>{gun.name}</h2>
+        <p>{b.note ?? typeOf(gun)[3]}</p>
+      </header>
+      {b.code
+        ? <div className="at-code"><code>{b.code}</code><button type="button" className="cw-key cw-key--red" onClick={copy}><span aria-live="polite">{said ? 'Copied' : 'Copy'}</span></button></div>
+        : <p className="at-code at-code--none">No code for this one, set the slots by hand</p>}
+      <div className="at-rig">
+        <span className="at-pic" key={gun.name}>{!gun.art && <span className="at-haze" style={{ backgroundImage: `url(${src(gun, 320)})` }} />}<GunPic gun={gun} big /></span>
+        <ul>
+          {SLOTS.map(s => (
+            <li key={s} data-slot={slug(s)} className={b.parts[s] ? undefined : 'is-empty'}>
+              <small>{s}</small>{b.parts[s] ? <b>{b.parts[s].replace('/', '/\u200b')}</b> : <i>Empty</i>}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <footer>
+        <p>{b.shot ? 'Our own build, read off our Gunsmith' : <>Build by <b>{b.by}</b>, {b.when}</>}</p>
+        {b.shot ? <button type="button" onClick={() => onShot(u(b.shot!))}>Screenshot</button>
+          : <a href={b.url} target="_blank" rel="noopener">{b.url!.includes('youtube') ? 'Video' : 'Source'}</a>}
+        {gun.type !== 'pistol' && <a href={u(`/call-of-duty-mobile/gun-stats?vs=${slug(gun.name)}`)}>Gun stats</a>}
+      </footer>
+    </div>
+  );
+}
 
-const STAR = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" /></svg>;
-const LOGO = <svg width="56" height="56" viewBox="0 0 236 256" fill="currentColor"><path fillRule="evenodd" d="M45,0 L31,28 L71,100 L0,223 L174,222 Z M86,126 L127,197 L46,196 Z" /><path d="M108,35 L94,62 L207,256 L236,256 Z" /></svg>;
-const FAV = <span className="gun-fav-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77l-6.18 3.23L7 14.14 2 9.27l7.1-1.01z" /></svg></span>;
-const COPY = <svg className="gun-code-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>;
-
-const fromAddress = () => {
-  const qs = new URLSearchParams(location.search);
-  const type = qs.get('type') || 'all';
-  const mode = qs.get('mode') || 'multiplayer';
-  return {
-    type: TABS.some(([k]) => k === type) ? type : 'all',
-    mode: (MODES.some(([k]) => k === mode) ? mode : 'multiplayer') as Mode,
-  };
-};
+function Row({ gun, mode, picked, open, onPick, onShot }: { gun: Gun; mode: Mode; picked: boolean; open: boolean; onPick: (g: Gun) => void; onShot: (src: string) => void }) {
+  // once opened its panel stays drawn, so it can close smoothly
+  const drawn = useRef(false);
+  if (open) drawn.current = true;
+  const b = gun[mode]!;
+  return (
+    <li id={'gun-' + slug(gun.name)} className={(picked ? 'is-picked' : '') + (open ? ' is-open' : '')}>
+      <button type="button" className="at-pick" aria-expanded={open} aria-current={picked || undefined} onClick={() => onPick(gun)}>
+        <span className="at-tile"><GunPic gun={gun} /></span>
+        <span className="at-nm"><b>{gun.name}</b><small>{b.when ?? 'Our own build'}</small></span>
+        <Icon d={DOWN} />
+      </button>
+      {drawn.current && <div className="at-more"><div><Stage gun={gun} mode={mode} onShot={onShot} /></div></div>}
+    </li>
+  );
+}
 
 export function Attachments() {
-  const [guns, setGuns] = useState<Gun[] | null>(null);
-  const [type, setType] = useState('all');
   const [mode, setMode] = useState<Mode>('multiplayer');
+  const [type, setType] = useState('');
   const [query, setQuery] = useState('');
-  const [sort, setSort] = useState<Sort>('popular');
-  const [shown, setShown] = useState(PAGE_SIZE);
-  const [zoom, setZoom] = useState<string | null>(null);
-  const [copied, setCopied] = useState<string | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const tabs = useRef<HTMLDivElement>(null);
-  const closeZoom = useCallback(() => setZoom(null), []);
+  const [gun, setGun] = useState(FIRST);
+  const [open, setOpen] = useState([FIRST]); // the rows open on a phone
+  const [shot, setShot] = useState<string | null>(null);
+  const aside = useRef<HTMLElement>(null);
+  const closeShot = useCallback(() => setShot(null), []);
 
   useEffect(() => {
-    let live = true;
-    // a link from the lobby's search opens with that search typed in
-    const start = new URLSearchParams(location.search).get('q');
-    if (start) setQuery(start);
-    json<Gun[]>('/codm-guns.json').then(g => live && g && setGuns(g));
-    return () => { live = false; clearTimeout(timer.current); };
-  }, []);
-
-  // the views live in the address; the menu's rows switch them in place
-  useEffect(() => {
-    window.pcView = () => {
-      const v = fromAddress();
-      setType(v.type);
-      setMode(v.mode);
-      setShown(PAGE_SIZE);
-      // the picked tab scrolls into the tray (phones)
-      requestAnimationFrame(() => tabs.current?.querySelector<HTMLElement>(`[data-type="${v.type}"]`)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+    const view = () => {
+      const q = new URLSearchParams(location.search), at = q.get('type');
+      setMode(q.get('mode') === 'battleroyale' ? 'battleroyale' : 'multiplayer');
+      setType(TYPES.some(t => t[0] === at) ? at! : '');
+      return q;
     };
-    window.pcView();
+    const q = view(), words = (q.get('q') || '').slice(0, 40), m: Mode = q.get('mode') === 'battleroyale' ? 'battleroyale' : 'multiplayer';
+    const linked = q.get('gun') ? findGuns(m, '', '').filter(g => slug(g.name) === q.get('gun')) : words ? findGuns(m, '', words).filter(g => flat(g.name).includes(flat(words))) : [];
+    if (linked.length === 1) {
+      const [g] = linked;
+      setGun(g.name);
+      setOpen([g.name]);
+      // a phone's list is long: go to the gun that was asked for
+      if (!aside.current?.offsetParent) requestAnimationFrame(() => document.getElementById('gun-' + slug(g.name))?.scrollIntoView());
+    } else if (words) setQuery(words);
+    window.pcView = () => { view(); setQuery(''); };
     return () => { delete window.pcView; };
   }, []);
-  const save = (key: 'type' | 'mode', value: string, def: string) => {
-    saveQuery({ [key]: value === def ? '' : value });
-    window.pcMarkViews?.();
-    setShown(PAGE_SIZE);
-  };
-  const refilter = <T,>(set: (x: T) => void) => (x: T) => { set(x); setShown(PAGE_SIZE); };
 
-  const all = guns || [];
-  const inMode = all.filter(g => (g.modes || []).includes(mode));
-  // tab counts = guns of each type in the picked mode
-  const count = (k: string) => (!guns ? '' : k === 'all' ? inMode.length : k === 'favorites' ? inMode.filter(g => g.favorite === true).length : inMode.filter(g => g.type === k).length);
-  const q = query.toLowerCase().trim();
-  const result = sortList(
-    inMode.filter(g => (type === 'all' || (type === 'favorites' ? g.favorite === true : g.type === type)) && g.name.toLowerCase().includes(q)),
-    all, sort, TYPE_ORDER,
-  );
-  const verified = all.filter(g => g.attachments).length;
+  const save = (set: Record<string, string>) => { saveQuery({ q: '', ...set }); window.pcMarkViews?.(); };
+  const types = useMemo(() => TYPES.filter(t => findGuns(mode, t[0], '').length), [mode]);
+  const shownType = types.some(t => t[0] === type) ? type : '';
+  const list = useMemo(() => findGuns(mode, shownType, query), [mode, shownType, query]);
+  const picked = list.find(g => g.name === gun) ?? list[0];
 
-  const copy = (gun: Gun) => {
-    copyText(gun.code || '', () => {
-      setCopied(gun.name);
-      clearTimeout(timer.current);
-      timer.current = setTimeout(() => setCopied(null), 1500);
-    });
+  const pick = (g: Gun) => {
+    // beside the list there is always one gun on show; on a phone the row opens and closes
+    if (!aside.current?.offsetParent) setOpen(o => (o.includes(g.name) ? o.filter(n => n !== g.name) : [...o, g.name]));
+    else setOpen([g.name]);
+    setGun(g.name);
+    save({ gun: g.name === FIRST ? '' : slug(g.name) });
   };
 
   return (
-    <>
-      <Banner
-        icon={<GunIcon src="/images/codm/guns/ak117.webp" />}
-        title="Attachments"
-        text="Gunsmith builds for Multiplayer and Battle Royale. Verified builds are read off real Gunsmith screenshots."
-        label="Gun builds"
-        count={guns ? all.length + ' guns' : undefined}
-        sub={guns ? (verified ? verified + ' verified · ' : '') + 'MP + BR' : undefined}
-      />
-      <div className="cb-tabs cb-tabs--many" id="codmPills" role="tablist" aria-label="Gun types" ref={tabs}>
-        {TABS.map(([k, label, title]) => (
-          <button key={k} type="button" role="tab" className={'codm-pill' + (type === k ? ' active' : '')} data-type={k} aria-selected={type === k} title={title}
-            onClick={() => { setType(k); save('type', k, 'all'); }}>
-            {k === 'favorites' && STAR}{label}<span className="cb-n" data-count={k}>{count(k)}</span>
-          </button>
-        ))}
-      </div>
-      <SearchRow label="Search guns" placeholder="Search gun name..." query={query} setQuery={refilter(setQuery)} sort={sort} setSort={refilter(setSort)} sortLabels={SORT_LABELS}>
-        <div className="codm-switch" id="codmModePills" role="tablist" aria-label="Game mode">
-          {MODES.map(([k, label, title]) => (
-            <button key={k} type="button" role="tab" className={'codm-pill codm-mode-pill' + (mode === k ? ' active' : '')} data-mode={k} aria-selected={mode === k} title={title}
-              onClick={() => { setMode(k); save('mode', k, 'multiplayer'); }}>{label}</button>
-          ))}
-        </div>
-      </SearchRow>
-
-      <div className="codm-grid" id="codmGrid">
-        {result.slice(0, shown).map(g => (
-          <div key={g.name} className="gun-card" data-type={g.type} data-name={g.name.toLowerCase()}>
-            <div className="gun-card-imgwrap">
-              <CardPic src={g.img} alt={g.name} onZoom={setZoom} placeholder={LOGO} />
-              {g.favorite && FAV}
-            </div>
-            <div className="gun-card-badges">
-              <span className="gun-type-badge">{TYPE_LABELS[g.type] || g.type}</span>
-              {g.modes?.includes('multiplayer') && <span className="gun-mode-badge mode-mp">MP</span>}
-              {g.modes?.includes('battleroyale') && <span className="gun-mode-badge mode-br">BR</span>}
-              {g.code && (
-                <div className={'gun-code-row' + (copied === g.name ? ' copied' : '')} onClick={e => { e.stopPropagation(); copy(g); }}>
-                  {COPY}
-                  <span className="gun-code-text">Copy</span>
-                  <span className="gun-code-copied-label">Copied!</span>
-                </div>
-              )}
-            </div>
-            <div className="gun-card-body">
-              <div className="gun-card-name">{g.name}</div>
-              <div className="gun-card-desc">{g.desc}</div>
-            </div>
+    <div className="cw at">
+      <PageBanner title="Attachments" icon="/icons/codm-nav/attachments.webp" art={<img className="pb-art" src={pic('attachments')} alt="" decoding="async" fetchPriority="high" />}>
+        Pick a gun and match its slots to your Gunsmith screen.
+      </PageBanner>
+      <div className="at-in">
+        <div className="at-grid">
+          <label className="at-find">
+            <Icon d={GLASS} />
+            <input type="search" aria-label="Find a gun" placeholder="Find a gun" autoComplete="off" spellCheck="false" enterKeyHint="search" maxLength={40} value={query} onChange={e => setQuery(e.target.value)} />
+          </label>
+          <div className="cw-tabs at-mode" role="group" aria-label="Game mode">
+            {MODES.map(([k, name, small]) => (
+              <button key={k} type="button" aria-label={name} aria-pressed={mode === k} onClick={() => { setMode(k); save({ mode: k === 'multiplayer' ? '' : k }); }}><span>{name}</span><span>{small}</span></button>
+            ))}
           </div>
-        ))}
+          <div className="at-types" style={{ '--cols': (types.length + 1) / 2 } as CSSProperties}>
+            <Tabs label="Gun type" value={shownType} items={[['', 'All'], ...types.map(t => [t[0], t[1]] as const)]} on={t => { setType(t); save({ type: t }); }} />
+          </div>
+          {picked ? (
+            <div className="at-list cw-box">
+              {types.map(t => {
+                const own = list.filter(g => g.type === t[0]);
+                return own.length > 0 && (
+                  <section key={t[0]} aria-labelledby={'at-' + t[0]}>
+                    <h2 id={'at-' + t[0]}>{t[2]}</h2>
+                    <ul>{own.map(g => <Row key={g.name} gun={g} mode={mode} picked={g === picked} open={open.includes(g.name)} onPick={pick} onShot={setShot} />)}</ul>
+                  </section>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="at-list at-none cw-box"><b>No gun matches that</b><button type="button" className="cw-key" onClick={() => { setQuery(''); setType(''); save({ type: '' }); }}>Show every gun</button></div>
+          )}
+          <aside className="at-show cw-box" ref={aside} aria-label="The build">{picked && <Stage gun={picked} mode={mode} onShot={setShot} />}</aside>
+        </div>
       </div>
-      <div className="codm-no-results" id="codmNoResults" style={guns ? { display: result.length === 0 ? 'block' : 'none' } : undefined}>No loadouts match your search.</div>
-      <ViewMore more={!guns || shown < result.length} onMore={() => setShown(n => n + PAGE_SIZE)} />
-      <Lightbox src={zoom} onClose={closeZoom} />
-    </>
+      <Lightbox src={shot} onClose={closeShot} />
+    </div>
   );
 }

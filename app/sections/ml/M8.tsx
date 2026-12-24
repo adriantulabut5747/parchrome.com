@@ -54,15 +54,14 @@ const Result = ({ m }: { m: Match }) => {
   );
 };
 function Matches() {
-  const now = useNow(), here = useHydrated(), next = ALL.filter(m => !m.done && m.t > now - DAY / 4).slice(0, 8), one = next.every(m => m.s === next[0].s && m.bo === next[0].bo), done = ALL.filter(m => m.done).reverse(), [all, setAll] = useState(false);
+  const now = useNow(), here = useHydrated(), next = ALL.filter(m => !m.done && m.t > now - DAY / 4).slice(0, 8), one = next.every(m => m.s === next[0].s && m.bo === next[0].bo), done = ALL.filter(m => m.done).reverse();
   const at = (t: number, o: Intl.DateTimeFormatOptions) => new Date(t).toLocaleString('en-US', { ...o, timeZone: here ? undefined : 'Europe/Istanbul' });
   return (
     <>
       {next.length > 0 && <><header className="m8-h"><h2>Next matches</h2><p>{one && `${round(next[0])}. `}Shown in {here ? 'your own' : 'Istanbul'} time.</p></header>
         <ol className="m8-next">{next.map(m => <li key={m.t}><small><b className="mb-num">{at(m.t, { hour: 'numeric', minute: '2-digit' })}</b>{at(m.t, { weekday: 'short', month: 'short', day: 'numeric' })}</small><div>{!one && <span>{round(m)}</span>}{[m.a, m.b].map(t => <p key={t}><b>{TEAMS[t].n}</b><i>{route(t)}</i></p>)}</div></li>)}</ol></>}
       <header className="m8-h"><h2>Results</h2><p>Open a match for the picks and the video.</p></header>
-      <ol className="m8-res mb-box">{(all ? done : done.slice(0, 8)).map(m => <Result key={m.t} m={m} />)}</ol>
-      {!all && done.length > 8 && <button type="button" className="mb-key nm-more" onClick={() => setAll(true)}>Show all {done.length} results</button>}
+      <ol className="m8-res mb-box">{done.map(m => <Result key={m.t} m={m} />)}</ol>
       <header className="m8-h"><h2>Wild Card groups</h2></header>
       <div className="m8-groups"><Group g="Group A" /><Group g="Group B" /></div>
     </>

@@ -27,6 +27,12 @@ const fixesFor = (page: LegacyPage, ext: 'css' | 'patch.json') => {
   return ext === 'css' ? rebase(text) : text;
 };
 
+/** A page's own bar markup. An article borrows the phone bar and More sheet of a game that ships its own (Clash of Clans). */
+const partsOf = (page: LegacyPage): LegacyPageData['parts'] => {
+  const lobby = page.inGame?.bottom?.off ? findPage(`/${page.inGame.gameNav}/`) : undefined;
+  return Object.assign({}, ...[lobby, page].map(p => JSON.parse(read('content', p?.partsFile ?? null) || '{}')));
+};
+
 export function loadPage(page: LegacyPage): LegacyPageData {
   const inlineCss: Record<string, string> = {};
   for (const s of page.styles) if ('inline' in s) inlineCss[s.inline] = read('css', s.inline);
@@ -50,7 +56,7 @@ export function loadPage(page: LegacyPage): LegacyPageData {
   if (css) { page = { ...page, styles: [...page.styles, { inline: name }] }; inlineCss[name] = css; }
   return {
     page,
-    parts: JSON.parse(read('content', page.partsFile) || '{}'),
+    parts: partsOf(page),
     content: read('content', page.contentFile),
     extras: read('content', page.extrasFile),
     inlineCss,
@@ -62,7 +68,7 @@ export function loadPage(page: LegacyPage): LegacyPageData {
 export function loadShell(pathname: string): Pick<LegacyPageData, 'page' | 'parts'> | null {
   const page = findPage(pathname);
   if (!page) return null;
-  return { page, parts: JSON.parse(read('content', page.partsFile) || '{}') };
+  return { page, parts: partsOf(page) };
 }
 
 /**
@@ -72,7 +78,17 @@ export function loadShell(pathname: string): Pick<LegacyPageData, 'page' | 'part
  */
 import { sheetId } from './LegacyStyles';
 
-export function sectionStyles(...prefixes: string[]): { styles: LegacyPage['styles']; inlineCss: Record<string, string>; byPage: Record<string, string[]> } {
+type SectionStyles = { styles: LegacyPage['styles']; inlineCss: Record<string, string>; byPage: Record<string, string[]> };
+const collected = new Map<string, SectionStyles>();
+export function sectionStyles(...prefixes: string[]): SectionStyles {
+  if (import.meta.env.DEV) return collectStyles(prefixes); // fresh each time, so an edited fix shows
+  // Once per section in a build: 0.6 s for every Clash of Clans page ran into React Router's 10 s limit per page.
+  const key = prefixes.join();
+  if (!collected.has(key)) collected.set(key, collectStyles(prefixes));
+  return collected.get(key)!;
+}
+
+function collectStyles(prefixes: string[]): SectionStyles {
   const seen = new Set<string>();
   const styles: LegacyPage['styles'] = [];
   const inlineCss: Record<string, string> = {};

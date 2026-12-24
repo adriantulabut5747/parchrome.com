@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { rankClans, readLookup } from '../app/sections/coc/lookup.ts';
-import { apiTime, cwlZones, dayNow, homeVillage, mergeBattles, outcome, realEvents, standings, topAttackers } from '../app/sections/coc/tracker/maths.ts';
+import { apiTime, cwlZones, dayNow, homeVillage, leads, mergeBattles, outcome, realEvents, shots, standings, topAttackers } from '../app/sections/coc/tracker/maths.ts';
 import { profileAddress } from '../app/sections/profileAddress.ts';
 
 test('tags: with #, with O for 0, and from the game\'s share link', () => {
@@ -71,4 +71,10 @@ test('clan history: a member who never left is not shown leaving, and stars add 
   const hit = (stars, destructionPercentage) => ({ stars, destructionPercentage });
   const war = { state: 'warEnded', attacksPerMember: 2, opponent: team('us', 0, 0, [{ tag: 'p', name: 'P', attacks: [hit(3, 100), hit(1, 50)] }, { tag: 'q', name: 'Q' }]), clan: team('foe', 0, 0) };
   assert.deepEqual(topAttackers([{ war }, { war: { ...war, state: 'preparation' } }], 'us'), [{ tag: 'p', name: 'P', attacks: 2, stars: 4, triples: 1, chances: 2, pct: 75 }]);
+});
+test('war charts: newest attack first, and how far ahead each clan war ended', () => {
+  const war = (at, ...stars) => ({ at, attacks: stars.map(s => ({ stars: s })), defenses: [] });
+  assert.deepEqual(shots([war(2, 3, 1), war(1), war(0, 2)], 'attacks').map(h => [h.war.at, h.stars]), [[2, 1], [2, 3], [0, 2]]);
+  const row = (us, them, more) => ({ endTime: '20261222T100000.000Z', teamSize: 5, result: 'win', clan: { stars: us, destructionPercentage: 90 }, opponent: { name: 'X', stars: them, destructionPercentage: 80 }, ...more });
+  assert.deepEqual(leads([row(15, 12), row(9, 12, { result: 'lose' }), row(12, 12), row(40, 0, { result: null, opponent: {} })]).map(x => [x.by, x.result]), [[3, 'w'], [3, 'l'], [0, 'w']]);
 });

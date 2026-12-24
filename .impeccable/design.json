@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T19:30:00Z",
+  "title": "Design System: Parchrome",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Lobby Ground", "canonical": "#0a0a0b", "tonalRamp": ["#0a0a0b", "#141518", "#202128", "#2a2c35", "#4a4d57", "#8b9099", "#c9ccd2", "#f2f3f5"] },
+      "box": { "role": "neutral", "displayName": "Box Graphite", "canonical": "var(--lb-box)", "tonalRamp": ["#0a0a0b", "#141518", "#202128", "#2a2c35", "#4a4d57", "#8b9099", "#c9ccd2", "#f2f3f5"] },
+      "box-hover": { "role": "neutral", "displayName": "Box Graphite Hover", "canonical": "var(--lb-box-hover)" },
+      "well": { "role": "neutral", "displayName": "Well Graphite", "canonical": "var(--lb-well)" },
+      "slot": { "role": "neutral", "displayName": "Slot", "canonical": "#1b1c21" },
+      "raise": { "role": "neutral", "displayName": "Raised Key Grey", "canonical": "var(--lb-raise)" },
+      "raise-hover": { "role": "neutral", "displayName": "Raised Key Grey Hover", "canonical": "var(--lb-raise-hover)" },
+      "edge": { "role": "neutral", "displayName": "Edge Black", "canonical": "var(--lb-edge)" },
+      "red": { "role": "primary", "displayName": "Brick Key Red", "canonical": "var(--lb-red)", "tonalRamp": ["#320b0d", "#5a1517", "#8a2427", "#c23b3b", "#d04545", "#e86a6a", "#f2a3a3", "#fbe0e0"] },
+      "red-hover": { "role": "primary", "displayName": "Brick Key Red Hover", "canonical": "var(--lb-red-hover)" },
+      "red-edge": { "role": "primary", "displayName": "Red Key Edge", "canonical": "var(--lb-red-edge)" },
+      "red-text": { "role": "primary", "displayName": "Signal Red Text", "canonical": "var(--lb-red-text)" },
+      "barter-gold": { "role": "tertiary", "displayName": "Barter Gold", "canonical": "#ffaa00", "tonalRamp": ["#24170b", "#33240f", "#7a5100", "#c78400", "#ffaa00", "#ffcf4d", "#ffe299", "#fff4d9"] },
+      "barter-gold-rare": { "role": "tertiary", "displayName": "Rare Drop Gold", "canonical": "#ffcf4d" },
+      "ink": { "role": "neutral", "displayName": "White Ink", "canonical": "#ffffff" },
+      "ink-title": { "role": "neutral", "displayName": "Title Ink", "canonical": "#f2f3f5" },
+      "ink-key": { "role": "neutral", "displayName": "Key Ink", "canonical": "#e6e7ea" },
+      "ink-body": { "role": "neutral", "displayName": "Body Ink", "canonical": "#c9ccd2" },
+      "ink-muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#8b9099" },
+      "tooltip-ground": { "role": "tertiary", "displayName": "Tooltip Night Purple", "canonical": "#100010", "tonalRamp": ["#100010", "#1d0f2b", "#28007f", "#3a00bf", "#5000ff", "#7a40ff", "#b4b0bd", "#e8e0ff"] },
+      "tooltip-frame-top": { "role": "tertiary", "displayName": "Tooltip Frame Violet", "canonical": "#5000ff" },
+      "tooltip-frame-bottom": { "role": "tertiary", "displayName": "Tooltip Frame Indigo", "canonical": "#28007f" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero title only; uppercase, second line red." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles; uppercase, full stop, em stays white." },
+      "title": { "displayName": "Title", "purpose": "Picked item's name in a feature box." },
+      "body": { "displayName": "Body", "purpose": "Hero line and section subtitles." },
+      "body-sm": { "displayName": "Body Small", "purpose": "Descriptions inside boxes." },
+      "label": { "displayName": "Label", "purpose": "Tiny uppercase panel heads, states, counters." },
+      "key": { "displayName": "Key", "purpose": "Button and tab labels." }
+    },
+    "shadows": [
+      { "name": "box", "value": "inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 1px 0 rgba(255,255,255,0.09), 0 10px 24px -12px rgba(0,0,0,0.85)", "purpose": "Every content box (--lb-shadow)." },
+      { "name": "key", "value": "inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -3px 0 rgba(0,0,0,0.32), 0 2px 6px -2px rgba(0,0,0,0.6)", "purpose": "Raised neutral key, picked tab, picked row (--lb-btn)." },
+      { "name": "key-down", "value": "inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(0,0,0,0.32)", "purpose": "Pressed key (--lb-btn-down)." },
+      { "name": "key-red", "value": "inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -3px 0 rgba(0,0,0,0.28), 0 2px 8px -2px rgba(0,0,0,0.6)", "purpose": "Red action key (--lb-btn-red)." },
+      { "name": "well", "value": "inset 0 0 0 2px #060708, inset 0 4px 0 rgba(0,0,0,0.35)", "purpose": "Sunken trays (--lb-ring-well)." },
+      { "name": "float", "value": "var(--lb-shadow), 0 30px 60px -30px #000", "purpose": "Panels floating over hero art." }
+    ],
+    "motion": [
+      { "name": "lb-ease", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Key lift, selection slide, entrance rise." },
+      { "name": "hover", "value": "0.15s", "purpose": "Background and lift on keys, rows, cells." },
+      { "name": "rise", "value": "0.9s lb-ease, translateY(14px) to 0", "purpose": "Hero copy and barter entrance; off under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "max-width: 970px (media)" },
+      { "name": "mid", "value": "@container mlpage max-width: 1100px" },
+      { "name": "narrow", "value": "@container mlpage max-width: 819px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Neutral Key",
+      "kind": "button",
+      "refersTo": "key",
+      "description": "Secondary action; raised grey key.",
+      "html": "<button class=\"ds-key\">Find a world</button>",
+      "css": ".ds-key { display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 16px; border: 2px solid #060708; border-radius: 6px; background: #2a2c35; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -3px 0 rgba(0,0,0,0.32), 0 2px 6px -2px rgba(0,0,0,0.6); font: 700 12.5px/1 'Sora', sans-serif; letter-spacing: 0.07em; text-transform: uppercase; color: #e6e7ea; cursor: pointer; transition: background 0.15s ease, transform 0.15s cubic-bezier(0.22,1,0.36,1); } .ds-key:hover { background: #32343e; color: #fff; transform: translateY(-1px); } .ds-key:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(0,0,0,0.32); } .ds-key:focus-visible { outline: 2px solid #e86a6a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Red Key",
+      "kind": "button",
+      "refersTo": "key-red",
+      "description": "The one main action per decision.",
+      "html": "<button class=\"ds-key-red\">Browse tools <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-key-red { display: inline-flex; align-items: center; gap: 9px; height: 42px; padding: 0 16px; border: 2px solid #320b0d; border-radius: 6px; background: #c23b3b; box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -3px 0 rgba(0,0,0,0.28), 0 2px 8px -2px rgba(0,0,0,0.6); font: 700 12.5px/1 'Sora', sans-serif; letter-spacing: 0.07em; text-transform: uppercase; color: #fff; cursor: pointer; transition: background 0.15s ease, transform 0.15s cubic-bezier(0.22,1,0.36,1); } .ds-key-red svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; } .ds-key-red:hover { background: #d04545; transform: translateY(-1px); } .ds-key-red:hover svg { transform: translateX(3px); } .ds-key-red:active { transform: translateY(1px); } .ds-key-red:focus-visible { outline: 2px solid #e86a6a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "A well tray of keys; the picked one raised.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab is-on\">Resource packs</button><button class=\"ds-tab\">Mod packs</button><button class=\"ds-tab\">Shaders</button></div>",
+      "css": ".ds-tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 8px; background: #121317; box-shadow: inset 0 0 0 2px #060708, inset 0 4px 0 rgba(0,0,0,0.35); } .ds-tab { height: 34px; padding: 0 14px; border: 0; border-radius: 6px; background: transparent; font: 700 12px/1 'Sora', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #8b9099; cursor: pointer; transition: color 0.15s, background 0.15s; } .ds-tab:hover { color: #e6e7ea; } .ds-tab.is-on { background: #2a2c35; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -3px 0 rgba(0,0,0,0.32), 0 2px 6px -2px rgba(0,0,0,0.6); } .ds-tab:focus-visible { outline: 2px solid #e86a6a; outline-offset: 1px; }"
+    },
+    {
+      "name": "Box",
+      "kind": "card",
+      "refersTo": "box",
+      "description": "Every content container; may hold a well.",
+      "html": "<div class=\"ds-box\"><p class=\"ds-label\">Your drops</p><div class=\"ds-well\">4 of 18</div></div>",
+      "css": ".ds-box { padding: 16px; border: 2px solid #060708; border-radius: 10px; background: #141518; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 1px 0 rgba(255,255,255,0.09), 0 10px 24px -12px rgba(0,0,0,0.85); } .ds-label { margin: 0 0 8px; font: 700 10px/1 'Orbitron', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #8b9099; } .ds-well { padding: 12px; border-radius: 8px; background: #121317; box-shadow: inset 0 0 0 2px #060708, inset 0 4px 0 rgba(0,0,0,0.35); font: 400 13.5px/1.45 'Sora', sans-serif; color: #c9ccd2; }"
+    },
+    {
+      "name": "List Row",
+      "kind": "custom",
+      "refersTo": "box",
+      "description": "Selectable row in a box list; picked row becomes a key.",
+      "html": "<div class=\"ds-rows\"><div class=\"ds-row is-on\"><span>1</span><b>Skyblock</b></div><div class=\"ds-row\"><span>2</span><b>Parkour</b></div></div>",
+      "css": ".ds-rows { display: flex; flex-direction: column; gap: 2px; padding: 6px; border: 2px solid #060708; border-radius: 10px; background: #141518; } .ds-row { display: flex; gap: 12px; align-items: center; padding: 6px 10px; border-radius: 6px; cursor: pointer; transition: background 0.15s; } .ds-row:hover { background: rgba(255,255,255,0.03); } .ds-row.is-on { background: #2a2c35; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -3px 0 rgba(0,0,0,0.32); } .ds-row span { font: 700 11px/1 'Orbitron', sans-serif; color: #8b9099; } .ds-row.is-on span { color: #e86a6a; } .ds-row b { font: 700 13.5px/1.2 'Sora', sans-serif; color: #e6e7ea; } .ds-row.is-on b { color: #fff; }"
+    },
+    {
+      "name": "Barter Drop Slot",
+      "kind": "custom",
+      "refersTo": "well",
+      "description": "Minecraft only: slot ringed in gold when the barter drops into it.",
+      "html": "<div class=\"ds-slot is-drop\"></div>",
+      "css": ".ds-slot { width: 72px; height: 72px; border-radius: 6px; background: #1b1c21; box-shadow: inset 0 2px 0 rgba(0,0,0,0.45), inset 0 0 0 2px rgba(255,255,255,0.04); transition: background 0.3s, box-shadow 0.3s; } .ds-slot.is-drop { background: #24170b; box-shadow: inset 0 0 0 2px #ffaa00, 0 0 22px -6px rgba(255,170,0,0.5); }"
+    },
+    {
+      "name": "Item Tooltip",
+      "kind": "custom",
+      "refersTo": "item-tooltip",
+      "description": "Minecraft only: the game's item tooltip over the hotbar.",
+      "html": "<a class=\"ds-tip\" href=\"#\"><b>Seed Map</b><span>Biomes, villages and strongholds for any Java seed.</span></a>",
+      "css": ".ds-tip { display: grid; gap: 6px; padding: 10px 14px; border: 3px solid; border-image: linear-gradient(180deg, #5000ff, #28007f) 1; outline: 3px solid #100010; background: #100010; color: #fff; text-decoration: none; } .ds-tip b { font: 700 18px/1 monospace; } .ds-tip span { font: 400 13.5px/1.4 'Sora', sans-serif; color: #b4b0bd; } .ds-tip:focus-visible { outline-color: #e86a6a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Game Lobby Keyboard",
+    "overview": "Every lobby is a dark console of physical parts: boxes that sit on the ground, wells pressed into them, and keys that stand up out of both. Depth is carried by inset light and shade, never by colour fields. Red is the one action colour across the site; each game then lends its own native pieces where the subject is the game itself (on Minecraft: the hotbar texture, the purple item tooltip, pixel item sprites, gold for what the Piglin gives).\n\nThe Clash of Clans and Genshin Impact lobbies are the quality bar; the Minecraft lobby follows their section rhythm, title type and key vocabulary. Phone and PC are two finished layouts, not one stretched.",
+    "keyCharacteristics": [
+      "Near-black ground, three surface tones (box, well, raise) separated by a 2px near-black edge.",
+      "One action colour (red), one game-reserved accent per lobby (Minecraft: gold).",
+      "Orbitron Title for titles, Sora for everything read, Orbitron for small uppercase labels.",
+      "Game GUI assets drawn at whole-pixel scale, never smoothed."
+    ],
+    "rules": [
+      { "name": "The Gold Is Loot Rule", "body": "On the Minecraft lobby, barter-gold marks only what the barter produces. It is never a link, button or heading colour.", "section": "colors" },
+      { "name": "The One Action Colour Rule", "body": "Red is the action. A screen has one red key per decision; secondary actions are raised grey keys.", "section": "colors" },
+      { "name": "The Two Voices Rule", "body": "Orbitron speaks in titles and tiny labels only; anything a visitor reads as a sentence is Sora.", "section": "typography" },
+      { "name": "The Press Rule", "body": "Keys and clickable cells rise 1px on hover; keys sink 1px on press with the shadow flattening. Other hover motion is limited to 3px arrow nudges.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build every surface from box, well and raised key with the 2px edge.",
+      "Do keep one red key per decision and focus outlines in red-text.",
+      "Do render game GUI textures and item sprites with `image-rendering: pixelated` at whole-unit scale.",
+      "Do use the lobby container query, not the window width, for layouts between 971px and wide desktop.",
+      "Do give every animation a `prefers-reduced-motion` off switch."
+    ],
+    "donts": [
+      "Don't use barter gold on the Minecraft lobby for anything the barter did not produce.",
+      "Don't set sentences in Orbitron.",
+      "Don't use the Minecraft tooltip violet outside game-native pieces.",
+      "Don't put a red key next to another red key for a different action."
+    ]
+  }
+}

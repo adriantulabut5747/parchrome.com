@@ -1,21 +1,27 @@
-// /minecraft/tools/potion: the effect picker and four kinds of command.
-//   give    /give with the potion item, in the syntax of the picked version
+// /minecraft/tools/potion: pick effects, get a potion, an arrow, a cloud or the effects alone.
+//   items   /give, in the syntax of the picked version
 //             2 = 1.21.5 and newer  potion[potion_contents={custom_effects:[..]},custom_name={..}]
 //             1 = 1.20.5 to 1.21.4  same potion_contents, text as quoted JSON
 //             0 = 1.14 to 1.20.4    potion{CustomPotionEffects:[{Id:1b,id:"minecraft:speed",..}]}
 //                 (Id = number up to 1.20.1, id = name from 1.20.2; both are written so the one
 //                 command works across the whole range)
-//   java    /effect give lines, one per effect (no item)
-//   bedrock /effect lines with Bedrock's names (Bedrock has no custom potion /give)
-//   cloud   /summon area_effect_cloud: the effects, radius, time and a particle colour of its own
+//             3 = Bedrock, which has no custom potion: only the effects
+//   effect  /effect lines, one per effect (no item)
+//   cloud   /summon area_effect_cloud
 // FX was read from the 26.3 game files (MobEffects + lang/en_us.json); Bedrock names from Mojang's
 // bedrock-samples command metadata. The bottle colour is the game's own mix (PotionContents): each
 // visible effect's colour weighted by its level; no visible effect = water blue 385dc6.
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ToolPage } from '../Hero';
-import { CopyBtn, NumBox } from '../parts';
-import { u } from '../core';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { AnyColor, Bench, Command, Fold, Group, Seg, Select, Switch } from '../Bench';
+import { itemPic, u } from '../core';
 import * as D from '../dyes';
+import type { Run } from '../font';
+import { ToolPage } from '../Hero';
+import { Notes, Ready } from '../Ready';
+import { BREWS } from './designs';
+import { NumBox } from '../parts';
+import { COLORS, GiveTo, linesOf, NameFields, Tip } from './makers';
+import './potion.css';
 
 type Cat = 'B' | 'H' | 'N';
 interface Fx { id: string; name: string; cat: Cat; color: string; num: number; v: number; since: string; br: string; inst: boolean }
@@ -41,29 +47,30 @@ const FX: Fx[] = ([
   ['raid_omen', 'Raid Omen', 'N', 'de4058', 35, 1, '1.21', 'raid_omen', 0], ['wind_charged', 'Wind Charged', 'H', 'bdc9ff', 36, 1, '1.21', 'wind_charged', 0],
   ['weaving', 'Weaving', 'H', '78695a', 37, 1, '1.21', 'weaving', 0], ['oozing', 'Oozing', 'H', '99ffa3', 38, 1, '1.21', 'oozing', 0],
   ['infested', 'Infested', 'H', '8c9b8c', 39, 1, '1.21', 'infested', 0], ['breath_of_the_nautilus', 'Breath of the Nautilus', 'B', '00ffee', 40, 2, '1.21.11', 'breath_of_the_nautilus', 0],
+  ['freezing', 'Freezing', 'H', '8fc3ee', 41, 2, '26.4', '', 0], // its colour is read off the effect's icon
 ] as [string, string, Cat, string, number, number, string, string, number][]).map(e => ({ id: e[0], name: e[1], cat: e[2], color: e[3], num: e[4], v: e[5], since: e[6], br: e[7], inst: !!e[8] }));
-const BY_ID = new Map(FX.map(e => [e.id, e]));
-const CATS: [Cat, string][] = [['B', 'Good'], ['H', 'Bad'], ['N', 'Neutral']];
-const CAT_NAME = { B: 'Good', H: 'Bad', N: 'Neutral' };
+const BY_CAT: [Cat, string][] = [['B', 'Good'], ['H', 'Bad'], ['N', 'Neutral']];
+const BEDROCK = 3;
+const shownIn = (ver: number) => FX.filter(e => (ver === BEDROCK ? e.br : e.v <= ver));
 interface Type { id: string; name: string; base: string; tint: string; empty: string; scale: number }
 const TYPES: Type[] = [
   { id: 'potion', name: 'Potion', base: 'potion_bottle', tint: 'potion_overlay', empty: 'Uncraftable Potion', scale: 1 },
   { id: 'splash_potion', name: 'Splash', base: 'splash_potion', tint: 'potion_overlay', empty: 'Splash Uncraftable Potion', scale: 1 },
   { id: 'lingering_potion', name: 'Lingering', base: 'lingering_potion', tint: 'potion_overlay', empty: 'Lingering Uncraftable Potion', scale: 0.25 },
-  { id: 'tipped_arrow', name: 'Tipped Arrow', base: 'tipped_arrow_base', tint: 'tipped_arrow_head', empty: 'Uncraftable Tipped Arrow', scale: 0.125 },
+  { id: 'tipped_arrow', name: 'Arrow', base: 'tipped_arrow_base', tint: 'tipped_arrow_head', empty: 'Uncraftable Tipped Arrow', scale: 0.125 },
 ];
-const typeOf = (id: string) => TYPES.find(t => t.id === id)!;
+const typeOf = (id: string) => TYPES.find(t => t.id === id);
+const MAKES: [string, string, string][] = [ // [id, name, what it does]
+  ['potion', 'Potion', 'Whoever drinks it gets the effects.'], ['splash_potion', 'Splash', 'Throw it: everyone near where it breaks gets the effects.'],
+  ['lingering_potion', 'Lingering', 'Leaves a cloud. Its effects last a quarter of the time you set.'], ['tipped_arrow', 'Arrow', 'Whoever it hits gets the effects, for an eighth of the time you set.'],
+  ['effect', 'Effect', 'No item: the effects start right away.'], ['cloud', 'Cloud', 'A cloud on the ground. Whoever stands in it gets the effects.'],
+];
+const VERS = [[2, '1.21.5 and newer'], [1, '1.20.5 to 1.21.4'], [0, '1.14 to 1.20.4'], [BEDROCK, 'Bedrock']] as const;
+const ROMAN = ['', 'I', 'II', 'III', 'IV'];
 const POTENCY = ['', 'II', 'III', 'IV', 'V', 'VI']; // lang/en_us.json potion.potency.0-5
 const WATER = '385dc6';
 const INF = -1;
-const COLORS: Record<string, string> = {
-  white: 'ffffff', gray: 'aaaaaa', dark_gray: '555555', black: '000000', red: 'ff5555', dark_red: 'aa0000', gold: 'ffaa00', yellow: 'ffff55',
-  green: '55ff55', dark_green: '00aa00', aqua: '55ffff', dark_aqua: '00aaaa', blue: '5555ff', dark_blue: '0000aa', light_purple: 'ff55ff', dark_purple: 'aa00aa',
-};
-const QUICK = [30, 90, 180, 480]; // 0:30 1:30 3:00 8:00, the vanilla brew lengths
-const X_ICON = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>;
 
-const lvlName = (n: number) => (n === 1 ? 'I' : POTENCY[n - 1] || String(n));
 /** m:ss for the time box; keeps a .5 when a brew has one (Regeneration II = 0:22.5). */
 function mmss(sec: number) {
   const m = Math.floor(sec / 60), x = Math.round((sec - m * 60) * 100) / 100;
@@ -92,19 +99,17 @@ function mixOf(list: [string, number][]) {
 }
 const sq = (t: string) => "'" + t.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
 const sbyte = (n: number) => (n > 127 ? n - 256 : n) + 'b';
-const rgbF = (hx: string) => { const n = parseInt(hx, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => +(v / 255).toFixed(3) + 'f').join(','); };
 
 interface FxOn { lvl: number; sec: number; inf: boolean }
-type Out = 'give' | 'java' | 'bedrock' | 'cloud';
 interface S {
-  ver: number; out: Out; type: string; fx: Record<string, FxOn>; order: string[]; cat: string; parts: string; icon: boolean;
-  color: string; ncolor: string; pcolor: string; find: string; name: string; lore: string; count: string; target: string; radius: string; cloudSec: string;
+  ver: number; make: string; fx: Record<string, FxOn>; order: string[]; parts: string; icon: boolean; color: string;
+  name: string; ncolor: string; lore: string; count: number; target: string; radius: number; cloudSec: number;
 }
 
 /** Everything the page shows that comes from the state: the command, its notes, the colours and the tooltip. */
 function build(s: S) {
-  const type = typeOf(s.type);
-  const picked = s.order.map(id => BY_ID.get(id)!).filter(e => e && s.fx[e.id] && e.v <= s.ver);
+  const picked = shownIn(s.ver).filter(e => s.fx[e.id]).sort((a, b) => s.order.indexOf(a.id) - s.order.indexOf(b.id));
+  const to = s.target.replace(/\s+/g, '') || '@p';
   const ticks = (e: Fx) => { const f = s.fx[e.id]; return e.inst ? 1 : f.inf ? INF : Math.max(1, Math.round(f.sec * 20)); };
   const hex = s.color || (s.parts === 'none' ? WATER : mixOf(picked.map(e => [e.color, s.fx[e.id].lvl])));
   const effOld = (e: Fx) => {
@@ -130,23 +135,21 @@ function build(s: S) {
     }).join(',') + ']');
     return pc;
   };
-  // A summoned area_effect_cloud gives its effects to whatever stands in it. Its swirls are entity_effect
-  // particles: custom_particle (1.21.5+) / Particle (1.20.5+) take any colour; before 1.20.5, Color did.
+  // A summoned area_effect_cloud gives its effects to whatever stands in it.
   const cloudCmd = () => {
-    const r = Math.min(32, Math.max(0.5, +s.radius || 3)), sec = Math.max(1, +s.cloudSec || 30);
+    const r = Math.min(32, Math.max(0.5, s.radius)), sec = Math.max(1, s.cloudSec);
     const d = ['Radius:' + r + 'f', 'Duration:' + Math.min(2147483647, Math.round(sec * 20))];
     if (s.ver === 0) {
       if (picked.length) d.push('Effects:[' + picked.map(effOld).join(',') + ']');
-      if (s.pcolor || s.color) d.push('Color:' + parseInt(s.pcolor || s.color, 16));
+      if (s.color) d.push('Color:' + parseInt(s.color, 16));
     } else {
       const pc = contents();
       if (pc.length) d.push('potion_contents:{' + pc.join(',') + '}');
-      if (s.pcolor) d.push((s.ver === 2 ? 'custom_particle' : 'Particle') + ':{type:"minecraft:entity_effect",color:[' + rgbF(s.pcolor) + ',1f]}');
     }
     return '/summon minecraft:area_effect_cloud ~ ~ ~ {' + d.join(',') + '}';
   };
   const name = s.name.trim();
-  const lore = s.lore.split('\n').map(l => l.trim()).filter(Boolean);
+  const lore = linesOf(s.lore);
   const giveCmd = () => {
     const nameObj: { text: string; italic: boolean; color?: string } = { text: name, italic: false };
     if (s.ncolor) nameObj.color = s.ncolor;
@@ -160,284 +163,210 @@ function build(s: S) {
       if (name) disp.push('Name:' + sq(JSON.stringify(nameObj)));
       if (lore.length) disp.push('Lore:[' + loreObj.map(sq).join(',') + ']');
       if (disp.length) parts.push('display:{' + disp.join(',') + '}');
-      item = 'minecraft:' + s.type + (parts.length ? '{' + parts.join(',') + '}' : '');
+      item = 'minecraft:' + s.make + (parts.length ? '{' + parts.join(',') + '}' : '');
     } else {
       const pc = contents(), comps: string[] = [];
       if (pc.length) comps.push('potion_contents={' + pc.join(',') + '}');
       if (name) comps.push('custom_name=' + (s.ver === 2 ? JSON.stringify(nameObj) : sq(JSON.stringify(nameObj))));
       if (lore.length) comps.push('lore=[' + (s.ver === 2 ? loreObj : loreObj.map(sq)).join(',') + ']');
-      item = 'minecraft:' + s.type + (comps.length ? '[' + comps.join(',') + ']' : '');
+      item = 'minecraft:' + s.make + (comps.length ? '[' + comps.join(',') + ']' : '');
     }
-    const n = Math.min(64, Math.max(1, parseInt(s.count, 10) || 1));
-    return '/give ' + s.target + ' ' + item + (n > 1 ? ' ' + n : '');
+    return '/give ' + to + ' ' + item + (s.count > 1 ? ' ' + s.count : '');
   };
   const effectSecs = (e: Fx, max: number) => { const f = s.fx[e.id]; return e.inst ? '1' : f.inf ? (max ? String(max) : 'infinite') : String(Math.max(1, Math.round(f.sec))); };
   // Java: /effect give <targets> <effect> [seconds|infinite] [amplifier] [hideParticles]. "infinite"
   // arrived in 1.19.4, so the 1.14 group uses the 1000000 second cap.
-  const javaCmd = () => picked.map(e => '/effect give ' + s.target + ' minecraft:' + e.id + ' ' + effectSecs(e, s.ver === 0 ? 1000000 : 0) + ' ' + (s.fx[e.id].lvl - 1) + (s.parts === 'none' ? ' true' : '')).join('\n');
+  const javaCmd = () => picked.map(e => '/effect give ' + to + ' minecraft:' + e.id + ' ' + effectSecs(e, s.ver === 0 ? 1000000 : 0) + ' ' + (s.fx[e.id].lvl - 1) + (s.parts === 'none' ? ' true' : ''));
   // Bedrock: /effect <player> <effect> <seconds|infinite> [amplifier] [hideParticles]
-  const bedrockCmd = () => picked.filter(e => e.br).map(e => '/effect ' + s.target + ' ' + e.br + ' ' + effectSecs(e, 0) + ' ' + (s.fx[e.id].lvl - 1) + (s.parts === 'none' ? ' true' : '')).join('\n');
-  const out = s.out === 'give' ? giveCmd() : s.out === 'cloud' ? cloudCmd() : s.out === 'java' ? javaCmd() : bedrockCmd();
-
-  // the tooltip (PotionContents.addPotionTooltip)
-  const tipLine = (e: Fx) => {
-    const amp = s.fx[e.id].lvl - 1;
-    let txt = e.name + (amp ? ' ' + (POTENCY[amp] || 'potion.potency.' + amp) : '');
-    if (!e.inst) { const t = ticks(e); txt += ' (' + clock(t === INF ? INF : Math.floor(t * type.scale)) + ')'; }
-    return { cls: e.cat === 'H' ? 'is-curse' : 'is-unb', txt };
-  };
-
-  const notes: string[] = [];
-  if (s.out === 'give' && type.scale < 1) notes.push(type.id === 'tipped_arrow' ? 'An arrow passes on 1/8 of each time, so the tooltip shows the shorter time.' : 'A lingering cloud passes on 1/4 of each time, so the tooltip shows the shorter time.');
-  if (s.out === 'give' && s.parts === 'none' && !s.color && picked.length) notes.push('With particles off the game mixes no colour, so the bottle stays water blue. Pick a colour to change it.');
-  if (s.out === 'give' && /splash|lingering/.test(s.type) && picked.length) notes.push('Its splash' + (s.type === 'lingering_potion' ? ' and cloud' : '') + ' use the bottle colour. For particles in a colour of their own, make an Effect cloud.');
-  if (s.out === 'cloud') notes.push('Players and mobs standing in the cloud get its effects until it runs out.');
-  if (s.out === 'cloud' && s.pcolor && s.ver === 0) notes.push('Before 1.20.5 the cloud has one colour, so the particle colour is used for it.');
-  if (s.out === 'give' && !name && picked.length) notes.push('Without a name the game calls it ' + type.empty + '.');
-  if (s.out === 'give' && picked.some(e => s.fx[e.id].lvl > 6)) notes.push('The game has no numeral above VI, so higher levels show as potion.potency.N in the tooltip.');
-  if ((s.out === 'java' || s.out === 'bedrock') && picked.length) notes.push("Run each line on its own, or put one in each command block. /effect can't make particles faint or hide the icon.");
-  if (s.out === 'bedrock') {
-    const skip = picked.filter(e => !e.br);
-    if (skip.length) notes.push(skip.map(e => e.name).join(', ') + ' ' + (skip.length > 1 ? 'are' : 'is') + ' Java only, so ' + (skip.length > 1 ? 'they are' : 'it is') + ' left out.');
-  }
-  if (s.out === 'java' && s.ver === 0 && picked.some(e => s.fx[e.id].inf)) notes.push('Infinite is written as 1000000 seconds here, because the word "infinite" only works from 1.19.4.');
-
-  return { type, picked, hex, out, name, tip: picked.map(tipLine), notes };
+  const bedrockCmd = () => picked.map(e => '/effect ' + to + ' ' + e.br + ' ' + effectSecs(e, 0) + ' ' + (s.fx[e.id].lvl - 1) + (s.parts === 'none' ? ' true' : ''));
+  const out = s.make === 'cloud' ? cloudCmd() : s.make !== 'effect' ? giveCmd() : s.ver === BEDROCK ? bedrockCmd() : javaCmd();
+  return { picked, hex, out, ticks };
 }
 
-/** One effect in "Your potion": its level and time. */
-function MineRow({ e, f, set }: { e: Fx; f: FxOn; set: (p: Partial<FxOn>) => void }) {
-  return (
-    <li className={'pt-mine-row is-' + e.cat} data-fx={e.id}>
-      <span className="pt-slot pt-slot--icon" aria-hidden="true"><img src={u('/minecrafticons/effects/' + e.id + '.png')} alt="" /></span>
-      <div className="pt-mine-name"><b>{e.name}{' '}<em>{lvlName(f.lvl)}</em></b><small>{CAT_NAME[e.cat] + (e.since ? ' · ' + e.since + '+' : '')}</small></div>
-      <div className="pt-ctl">
-        <div className="pt-step" role="group" aria-label={e.name + ' level'}>
-          <button type="button" data-step="-1" aria-label="Lower level" disabled={f.lvl <= 1} onClick={() => set({ lvl: Math.max(1, f.lvl - 1) })}>−</button>
-          <NumBox className="pt-input" min="1" max="255" data-k="lvl" aria-label={e.name + ' level, 1 to 255'} value={f.lvl} onCommit={v => set({ lvl: Math.min(255, Math.max(1, parseInt(v, 10) || 1)) })} />
-          <button type="button" data-step="1" aria-label="Raise level" disabled={f.lvl >= 255} onClick={() => set({ lvl: Math.min(255, f.lvl + 1) })}>+</button>
-        </div>
-        {e.inst ? <span className="pt-instant">Instant, happens once</span> : (
-          <div className="pt-time">
-            <NumBox className="pt-input pt-time-in" type="text" inputMode="decimal" value={f.inf ? '' : mmss(f.sec)} placeholder={f.inf ? '∞' : 'm:ss'} data-k="sec" aria-label={e.name + ' time, minutes and seconds'} disabled={f.inf}
-              onCommit={v => { const t = parseTime(v); set(t > 0 ? { sec: Math.min(1000000, Math.max(0.05, t)) } : {}); }} />
-            <div className="pt-quick">
-              {QUICK.map(q => <button key={q} type="button" data-q={q} aria-pressed={!f.inf && f.sec === q} onClick={() => set({ inf: false, sec: q })}>{mmss(q)}</button>)}
-              <button type="button" data-q="inf" aria-pressed={f.inf} aria-label="Infinite" onClick={() => set({ inf: !f.inf })}>∞</button>
-            </div>
-          </div>
-        )}
-      </div>
-      <button type="button" className="pt-remove" data-remove="" aria-label={'Remove ' + e.name} onClick={() => set({ lvl: 0 })}>{X_ICON}</button>
-    </li>
-  );
-}
 
-const img = (name: string) => D.img('/minecrafticons/items/' + name + '.png');
 /** An item picture: the tinted liquid or head under the item texture, like the game's layers. */
-function paint(cv: HTMLCanvasElement, t: Type, hex: string) {
-  const a = img(t.tint), b = img(t.base);
-  if (!D.ready(a) || !b.complete) return;
-  const x = cv.getContext('2d')!;
-  cv.width = 16; cv.height = 16;
-  D.tint(x, a, parseInt(hex, 16), 16, 16);
-  x.drawImage(b, 0, 0);
+function Bottle({ type, hex }: { type: Type; hex: string }) {
+  const cv = useRef<HTMLCanvasElement>(null), src = [type.tint, type.base].map(n => '/minecrafticons/items/' + n + '.png');
+  const paint = () => {
+    const [a, b] = src.map(p => D.img(p)), x = cv.current?.getContext('2d', { willReadFrequently: true });
+    if (!x || !D.ready(a) || !D.ready(b)) return;
+    x.canvas.width = x.canvas.height = 16;
+    D.tint(x, a, parseInt(hex, 16), 16, 16);
+    x.drawImage(b, 0, 0);
+  };
+  const now = useRef(paint);
+  now.current = paint;
+  useLayoutEffect(paint, [type, hex]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { for (const p of src) D.img(p, () => now.current()); }, [type]); // eslint-disable-line react-hooks/exhaustive-deps
+  return <canvas ref={cv} width={16} height={16} aria-hidden="true" />;
 }
+/** A cloud: the game's swirls in the potion's colour, lying flat like the real one. */
+function Swirls({ hex }: { hex: string }) {
+  const cv = useRef<HTMLCanvasElement>(null);
+  const paint = () => {
+    const x = cv.current?.getContext('2d'), n = parseInt(hex, 16);
+    if (!x) return;
+    x.canvas.width = 64; x.canvas.height = 64;
+    x.fillStyle = '#' + hex; x.globalAlpha = 0.28;
+    x.beginPath(); x.ellipse(32, 38, 30, 13, 0, 0, Math.PI * 2); x.fill();
+    const tinted = Array.from({ length: 8 }, (_, i) => {
+      const im = D.img('/minecrafticons/particles/effect_' + i + '.png'), c = document.createElement('canvas');
+      if (!D.ready(im)) return null;
+      c.width = im.naturalWidth; c.height = im.naturalHeight;
+      D.tint(c.getContext('2d', { willReadFrequently: true })!, im, n, c.width, c.height);
+      return c;
+    });
+    x.globalAlpha = 0.95;
+    for (let i = 0; i < 34; i++) { // spread evenly by the golden angle, so it looks the same every time
+      const r = Math.sqrt((i + 0.5) / 34), a = i * 2.4, c = tinted[i * 5 % 8];
+      if (c) x.drawImage(c, Math.round(28 + Math.cos(a) * r * 27), Math.round(33 + Math.sin(a) * r * 12 - i % 4 * 4), 8, 8);
+    }
+  };
+  const now = useRef(paint);
+  now.current = paint;
+  useLayoutEffect(paint, [hex]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { for (let i = 0; i < 8; i++) D.img('/minecrafticons/particles/effect_' + i + '.png', () => now.current()); }, []);
+  return <canvas ref={cv} width={64} height={64} aria-hidden="true" />;
+}
+const icon = (id: string) => (id === 'freezing' ? itemPic('effect-freezing') : u('/minecrafticons/effects/' + id + '.png'));
+/** The box the page scrolls in. */
+const scroller = (el: Element) => { let e = el.parentElement; while (e && !(e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY))) e = e.parentElement; return e ?? document.scrollingElement!; };
 
 export function Potion() {
   const [s, setS] = useState<S>({
-    ver: 2, out: 'give', type: 'potion', fx: {}, order: [], cat: '', parts: 'normal', icon: true, color: '', ncolor: '', pcolor: '',
-    find: '', name: '', lore: '', count: '1', target: '@p', radius: '3', cloudSec: '30',
+    ver: 2, make: 'potion', fx: { speed: { lvl: 2, sec: 180, inf: false } }, order: ['speed'], parts: 'normal', icon: true, color: '',
+    name: '', ncolor: '', lore: '', count: 1, target: '@p', radius: 3, cloudSec: 30,
   });
-  const set = (p: Partial<S> | ((s: S) => Partial<S>)) => setS(x => ({ ...x, ...(typeof p === 'function' ? p(x) : p) }));
-  const b = build(s);
-  const canvases = useRef<Record<string, HTMLCanvasElement | null>>({});
-  const big = useRef<HTMLCanvasElement>(null);
-  const hexNow = useRef(b.hex);
-  hexNow.current = b.hex;
-  const typeNow = useRef(s.type);
-  typeNow.current = s.type;
-  const paintAll = () => {
-    for (const t of TYPES) { const cv = canvases.current[t.id]; if (cv) paint(cv, t, hexNow.current); }
-    if (big.current) paint(big.current, typeOf(typeNow.current), hexNow.current);
+  const set = (p: Partial<S>) => setS(x => ({ ...x, ...p }));
+  const { picked, hex, out, ticks } = build(s);
+  const type = typeOf(s.make);
+  const stage = useRef<HTMLDivElement>(null);
+
+  // a row more or less above the effects would move them: the tile that was tapped stays where it is
+  const held = useRef<{ el: HTMLElement; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const h = held.current, moved = h && h.el.isConnected ? h.el.getBoundingClientRect().top - h.top : 0;
+    held.current = null;
+    if (moved) scroller(h!.el).scrollTop += moved;
+  });
+  const toggle = (id: string, el?: HTMLElement) => {
+    if (el) held.current = { el, top: el.getBoundingClientRect().top };
+    setS(x => {
+      const fx = { ...x.fx };
+      if (fx[id]) { delete fx[id]; return { ...x, fx, order: x.order.filter(o => o !== id) }; }
+      fx[id] = { lvl: 1, sec: 180, inf: false };
+      return { ...x, fx, order: [...x.order, id] };
+    });
   };
-  useLayoutEffect(paintAll);
-  useEffect(() => { for (const t of TYPES) { D.img('/minecrafticons/items/' + t.base + '.png', paintAll); D.img('/minecrafticons/items/' + t.tint + '.png', paintAll); } }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const setFx = (id: string, p: Partial<FxOn>) => setS(x => ({ ...x, fx: { ...x.fx, [id]: { ...x.fx[id], ...p } } }));
+  // Bedrock only takes the effects, and /effect can't make particles faint or hide the icon
+  const pickMake = (make: string) => setS(x => ({ ...x, make, ver: make !== 'effect' && x.ver === BEDROCK ? 2 : x.ver }));
+  const pickVer = (ver: number) => setS(x => ({ ...x, ver, make: ver === BEDROCK ? 'effect' : x.make }));
 
-  const toggle = (id: string) => set(x => {
-    const fx = { ...x.fx };
-    if (fx[id]) { delete fx[id]; return { fx, order: x.order.filter(o => o !== id) }; }
-    fx[id] = { lvl: 1, sec: 180, inf: false };
-    return { fx, order: [...x.order, id] };
+  // the tooltip (PotionContents.addPotionTooltip)
+  const lines: Run[][] = picked.map(e => {
+    const amp = s.fx[e.id].lvl - 1, t = ticks(e);
+    const time = e.inst ? '' : ' (' + clock(t === INF ? INF : Math.floor(t * (type?.scale ?? 1))) + ')';
+    return [{ text: e.name + (amp ? ' ' + (POTENCY[amp] || 'potion.potency.' + amp) : '') + time, color: e.cat === 'H' ? 'ff5555' : '5555ff' }];
   });
-  const setFx = (id: string, p: Partial<FxOn>) => (p.lvl === 0 ? toggle(id) : set(x => ({ fx: { ...x.fx, [id]: { ...x.fx[id], ...p } } })));
-  const setOut = (out: Out) => set(x => ({ out, parts: out !== 'give' && out !== 'cloud' && x.parts === 'faint' ? 'normal' : x.parts }));
-  const setVer = (ver: number) => set(x => {
-    const fx = { ...x.fx };
-    for (const e of FX) if (e.v > ver) delete fx[e.id];
-    return { ver, fx, order: x.order.filter(id => BY_ID.get(id)!.v <= ver) };
-  });
-  // data-give-only: the potion item only, unless it also has data-cloud. data-cloud-only / data-no-cloud: the cloud.
-  const giveOnly = s.out !== 'give', giveCloud = !(s.out === 'give' || s.out === 'cloud'), cloudOnly = s.out !== 'cloud';
-
-  const q = s.find.trim().toLowerCase();
-  const groups = CATS.filter(c => !s.cat || s.cat === c[0]).map(([c, label]) => ({ c, label, list: FX.filter(e => e.cat === c && e.v <= s.ver && (!q || e.name.toLowerCase().indexOf(q) > -1)) })).filter(g => g.list.length);
-  const lines = b.out ? b.out.split('\n') : [];
-  const longest = Math.max(0, ...lines.map(l => l.length));
-  const loreLines = s.lore.split('\n').filter(l => l.trim());
+  if (type) {
+    lines.unshift([{ text: s.name.trim() || type.empty, color: COLORS[s.ncolor] || 'ffffff' }]);
+    if (!picked.length) lines.push([{ text: 'No Effects', color: 'aaaaaa' }]);
+    lines.push(...linesOf(s.lore).map(text => [{ text, color: COLORS.dark_purple }]));
+  } else if (!picked.length) lines.push([{ text: 'No Effects', color: 'aaaaaa' }]);
 
   return (
-    <ToolPage title="Potion Generator">
-      <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Potion maker">
-        <div className="mch-frame">
-          <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">
-            <header className="mch-sec-head">
-              <div className="mch-sec-text">
-                <h3 className="mch-sec-title" id="mc-tool-t">Brew the{' '}<em>potion.</em></h3>
-                <p className="mch-sec-sub">Add effects from the slots, set their level and time, then copy the command on the right.</p>
-              </div>
-            </header>
-            <div className="pt-make" id="ptOut" role="group" aria-label="What to make">
-              {([['give', 'Potion item', 'A /give command for a potion or arrow'], ['java', 'Effects only', 'Java /effect lines, no item'], ['bedrock', 'Bedrock', 'Bedrock /effect lines'], ['cloud', 'Effect cloud', 'A cloud with its own particle colour']] as [Out, string, string][]).map(([o, t, d], i) => (
-                <Fragment key={o}>{i ? ' ' : null}<button type="button" className="pt-mode" data-out={o} aria-pressed={s.out === o} onClick={() => setOut(o)}><b>{t}</b><span>{d}</span></button></Fragment>
-              ))}
-            </div>
-            <div className="mct-gen pt-gen">
-              <div className="mct-build pt-build">
-                <div className="pt-panel" data-give-only="" hidden={giveOnly}>
-                  <h4 className="pt-h">Item</h4>
-                  <div className="pt-slots pt-types" id="ptType" role="group" aria-label="Item">
-                    {TYPES.map(t => <button key={t.id} type="button" className="pt-slot pt-slot--item" data-type={t.id} aria-pressed={t.id === s.type} onClick={() => set({ type: t.id })}><canvas data-paint={t.id} width={16} height={16} aria-hidden="true" ref={el => { canvases.current[t.id] = el; }} /><span>{t.name}</span></button>)}
-                  </div>
-                </div>
-                <div className="pt-panel pt-mine">
-                  <div className="pt-head">
-                    <h4 className="pt-h">Your potion{' '}<span className="pt-count-badge" id="ptPicked">{b.picked.length || ''}</span></h4>{' '}
-                    <button type="button" className="pt-link" id="ptClear" hidden={!b.picked.length} onClick={() => set({ fx: {}, order: [] })}>Remove all</button>
-                  </div>
-                  <ul className="pt-picked" id="ptMine">
-                    {b.picked.length ? b.picked.map(e => <MineRow key={e.id} e={e} f={s.fx[e.id]} set={p => setFx(e.id, p)} />) : (
-                      <li className="pt-empty"><span className="pt-slot pt-slot--icon" aria-hidden="true"><img src={u('/minecrafticons/items/potion_bottle.png')} alt="" /></span><div><b>No effects yet</b><small>Click an effect below to add it.</small></div></li>
-                    )}
-                  </ul>
-                </div>
-                <div className="pt-panel">
-                  <div className="pt-head">
-                    <h4 className="pt-h">Add effects</h4>
-                    <div className="pt-filter" id="ptCat" role="group" aria-label="Show">
-                      {[['', 'All'], ['B', 'Good'], ['H', 'Bad'], ['N', 'Neutral']].map(([c, l]) => <button key={c} type="button" data-cat={c} aria-pressed={s.cat === c} onClick={() => set({ cat: c })}>{l}</button>)}
-                    </div>
-                  </div>{' '}
-                  <label className="pt-search">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
-                    <input id="ptFind" type="search" placeholder="Search 40 effects" autoComplete="off" spellCheck="false" aria-label="Search effects" value={s.find} onChange={e => set({ find: e.target.value })} />
-                  </label>{' '}
-                  <div className="pt-browse" id="ptList">
-                    {groups.length ? groups.map(g => (
-                      <div key={g.c} className="pt-group">
-                        <h5 className="pt-group-h">{g.label}{' '}<span>{g.list.length}</span></h5>
-                        <div className="pt-slots pt-grid">
-                          {g.list.map(e => (
-                            <button key={e.id} type="button" className="pt-slot pt-slot--fx" data-add={e.id} aria-pressed={!!s.fx[e.id]} onClick={() => toggle(e.id)}>
-                              {e.since && e.v === s.ver ? <em className="pt-since">{e.since}+</em> : null}
-                              <img src={u('/minecrafticons/effects/' + e.id + '.png')} alt="" /><span>{e.name}</span>
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    )) : <p className="pt-nofind">No effect matches “{q}”.</p>}
-                  </div>
-                </div>
-                <div className="pt-panel" data-cloud-only="" hidden={cloudOnly}>
-                  <h4 className="pt-h">Cloud</h4>
-                  <div className="pt-cloud">
-                    <label className="pt-mini">Radius, blocks{' '}<input className="pt-input" id="ptRadius" type="number" min="0.5" max="32" step="0.5" value={s.radius} onChange={e => set({ radius: e.target.value })} /></label>{' '}
-                    <label className="pt-mini">Stays for, seconds{' '}<input className="pt-input" id="ptCloudSec" type="number" min="1" step="1" value={s.cloudSec} onChange={e => set({ cloudSec: e.target.value })} /></label>
-                  </div>
-                </div>
-                <div className="pt-panel pt-two">
-                  <div className="pt-field">
-                    <h4 className="pt-h">Particles</h4>
-                    <div className="pt-seg" id="ptParts" role="group" aria-label="Particles">
-                      <button type="button" data-parts="normal" aria-pressed={s.parts === 'normal'} onClick={() => set({ parts: 'normal' })}>Normal</button>
-                      <button type="button" data-parts="faint" aria-pressed={s.parts === 'faint'} data-give-only="" data-cloud="" hidden={giveCloud} onClick={() => set({ parts: 'faint' })}>Faint</button>
-                      <button type="button" data-parts="none" aria-pressed={s.parts === 'none'} onClick={() => set({ parts: 'none' })}>None</button>
-                    </div>{' '}
-                    <label className="pt-toggle" data-give-only="" data-cloud="" hidden={giveCloud}><input type="checkbox" id="ptIcon" checked={s.icon} onChange={e => set({ icon: e.target.checked })} /><span />Show the effect icon on screen</label>{' '}
-                    <div className="pt-colour" data-cloud-only="" hidden={cloudOnly}>
-                      <label className="pt-toggle"><input type="checkbox" id="ptPAuto" checked={!s.pcolor} onChange={e => set({ pcolor: e.target.checked ? '' : b.hex })} /><span />Particles match the potion colour</label>{' '}
-                      <label className="pt-pick"><input type="color" id="ptPColor" value={'#' + (s.pcolor || b.hex)} aria-label="Pick a particle colour" onChange={e => set({ pcolor: e.target.value.slice(1) })} /><code id="ptPHex">{'#' + (s.pcolor || b.hex)}</code></label>
-                    </div>
-                  </div>
-                  <div className="pt-field" data-give-only="" data-cloud="" hidden={giveCloud}>
-                    <h4 className="pt-h">Colour</h4>
-                    <div className="pt-colour">
-                      <label className="pt-toggle"><input type="checkbox" id="ptAuto" checked={!s.color} onChange={e => set({ color: e.target.checked ? '' : b.hex })} /><span />Mixed from the effects</label>{' '}
-                      <label className="pt-pick"><input type="color" id="ptColor" value={'#' + b.hex} aria-label="Pick a potion colour" onChange={e => set({ color: e.target.value.slice(1) })} /><code id="ptHex">{'#' + b.hex}</code></label>
-                    </div>
-                  </div>
-                </div>
-                <div className="pt-panel" data-give-only="" hidden={giveOnly}>
-                  <h4 className="pt-h">Name and lore{' '}<span className="pt-opt">optional</span></h4>
-                  <div className="pt-text">
-                    <label className="pt-lbl" htmlFor="ptName">Name</label>{' '}
-                    <input className="pt-input" id="ptName" type="text" maxLength={50} placeholder="Potion of Power" autoComplete="off" spellCheck="false" value={s.name} onChange={e => set({ name: e.target.value })} />{' '}
-                    <div className="pt-swatches" id="ptNameColor" role="group" aria-label="Name colour">
-                      <button type="button" className="pt-sw pt-sw--none" data-ncolor="" aria-pressed={s.ncolor === ''} aria-label="White, the default" onClick={() => set({ ncolor: '' })}>Aa</button>
-                      {Object.keys(COLORS).map(c => <button key={c} type="button" className="pt-sw" data-ncolor={c} aria-pressed={s.ncolor === c} aria-label={c.replace('_', ' ')} title={c.replace('_', ' ')} style={{ background: '#' + COLORS[c] }} onClick={() => set({ ncolor: c })} />)}
-                    </div>{' '}
-                    <label className="pt-lbl" htmlFor="ptLore">Lore, one line per row</label>{' '}
-                    {/* uncontrolled, as on the old page: the typed lines stay out of the markup */}
-                    <textarea className="pt-input" id="ptLore" rows={2} placeholder="Brewed in the Nether" spellCheck="false" onChange={e => set({ lore: e.target.value })} />
-                  </div>
-                </div>
-              </div>
-              <aside className="mct-out pt-out" aria-label="Result">
-                <div className="pt-stage" data-give-only="" hidden={giveOnly}>
-                  <canvas className="pt-big" data-paint={s.type} width={16} height={16} aria-hidden="true" ref={big} />
-                  <div className="mct-tip pt-tip" id="ptTip" aria-hidden="true">
-                    <div>
-                      <b style={{ color: '#' + (COLORS[s.ncolor] || 'ffffff') }}>{b.name || b.type.empty}</b>
-                      {b.tip.length ? b.tip.map((t, i) => <span key={i} className={t.cls}>{t.txt}</span>) : <span className="pt-none">No Effects</span>}
-                      {loreLines.map((l, i) => <span key={'l' + i} className="is-lore">{l.trim()}</span>)}
-                    </div>
-                  </div>
-                </div>
-                <div className="pt-cmd">
-                  <div className="pt-cmd-head">
-                    <div className="pt-ver" id="ptVer" role="group" aria-label="Game version" hidden={s.out === 'bedrock'}>
-                      {([[2, '1.21.5+'], [1, '1.20.5 – 1.21.4'], [0, '1.14 – 1.20.4']] as [number, string][]).map(([v, l]) => <button key={v} type="button" data-ver={v} aria-pressed={s.ver === v} onClick={() => setVer(v)}>{l}</button>)}
-                    </div>{' '}
-                    <span className="pt-ver-k" id="ptVerK" hidden={s.out !== 'bedrock'}>Bedrock 1.21.40+</span>
-                  </div>
-                  <div className="mch-term mct-term pt-term">
-                    <code className={'mct-code' + (b.out ? '' : ' is-empty')} id="ptCmd">{b.out || (b.picked.length ? 'None of these effects exist on Bedrock.' : 'Add an effect to get a command.')}</code>{' '}
-                    <div className="mct-term-foot">
-                      <span className="mct-meta" id="ptMeta" role="status" aria-live="polite">
-                        {!b.out ? '' : s.out === 'give' || s.out === 'cloud' ? b.out.length + ' characters' : lines.length + (lines.length === 1 ? ' command' : ' commands')}
-                        {b.out && longest > 256 ? <>{' '}<span className="mch-term-flags"><em className="is-block">Command block only</em></span></> : null}
-                      </span>{' '}
-                      <CopyBtn className="pt-copy" id="ptCopy" text={b.out} disabled={!b.out} aria-label="Copy the command" />
-                    </div>
-                  </div>
-                  <div className="pt-send">
-                    <label className="pt-mini" data-give-only="" hidden={giveOnly}>How many{' '}<input className="pt-input" id="ptCount" type="number" min="1" max="64" value={s.count} onChange={e => set({ count: e.target.value })} /></label>{' '}
-                    <label className="pt-mini" data-no-cloud="" hidden={s.out === 'cloud'}>Give to{' '}
-                      <select className="pt-input" id="ptTarget" value={s.target} onChange={e => set({ target: e.target.value })}>
-                        <option value="@p">@p, nearest player</option>
-                        <option value="@s">@s, yourself</option>
-                        <option value="@a">@a, everyone</option>
-                        <option value="@r">@r, a random player</option>
-                      </select>
-                    </label>
-                  </div>
-                </div>
-                <ul className="pt-notes" id="ptNote">{b.notes.map((n, i) => <li key={i}>{n}</li>)}</ul>
-              </aside>
-            </div>
-          </section>
+    <ToolPage title="Potion Generator" intro="Pick the effects, set their level and time, then copy the command.">
+      <Bench label="Potion maker" className="mb--pin pn" left={<>
+        <div className="mb-stage mk-show pn-stage" ref={stage} style={{ '--wall': `url(${u('/minecrafticons/blocks/nether_bricks.png')})` } as React.CSSProperties}>
+          <div className="mk-item">{type ? <Bottle type={type} hex={hex} /> : s.make === 'cloud' ? <Swirls hex={hex} /> : <img src={icon(picked[0]?.id ?? 'speed')} alt="" />}</div>
+          <Tip stage={stage} lines={lines} />
         </div>
-      </div>
+        <Command text={out.length ? out : ''} bad={out.length ? undefined : 'Pick an effect to get a command.'}>
+          <div className="mk-opts">
+            <Select label="Game version" value={s.ver} items={VERS} pick={v => pickVer(+v)} />
+            {s.make !== 'cloud' && <GiveTo value={s.target} set={target => set({ target })} />}
+            {type && <label className="mb-field"><span>How many</span><NumBox min="1" max="64" value={s.count} onCommit={v => set({ count: Math.min(64, Math.max(1, parseInt(v, 10) || 1)) })} /></label>}
+          </div>
+        </Command>
+      </>}>
+        <Group title="Make">
+          <div className="mb-tiles pn-make" style={{ '--cols': 3 } as React.CSSProperties}>
+            {MAKES.map(([id, name]) => {
+              const t = typeOf(id);
+              return <button key={id} type="button" className="mb-tile" data-make={id} aria-pressed={s.make === id} onClick={() => pickMake(id)}>{t ? <Bottle type={t} hex={hex} /> : id === 'cloud' ? <Swirls hex={hex} /> : <img src={icon('speed')} alt="" />}<span>{name}</span></button>;
+            })}
+          </div>
+          <p className="mb-hint">{s.ver === BEDROCK ? 'Bedrock has no command for your own potion, so this gives the effects.' : MAKES.find(m => m[0] === s.make)![2]}</p>
+        </Group>
+        <Group title="Effects" acts={picked.length > 1 && <button type="button" onClick={() => set({ fx: {}, order: [] })}>Remove all</button>}>
+          {picked.length > 0 && <ul className="pn-rows">
+            <li className="pn-cols" aria-hidden="true"><span>Level</span><span>Time</span></li>
+            {picked.map(e => {
+              const f = s.fx[e.id];
+              return (
+                <li key={e.id} data-fx={e.id}>
+                  <img src={icon(e.id)} alt="" /><b>{e.name}</b>
+                  <NumBox className="mb-num" min="1" max="255" aria-label={e.name + ' level, 1 to 255'} value={f.lvl} onCommit={v => setFx(e.id, { lvl: Math.min(255, Math.max(1, parseInt(v, 10) || 1)) })} />
+                  {e.inst ? <small>Once</small> : <span className="pn-time">
+                    <NumBox className="mb-num" type="text" inputMode="text" aria-label={e.name + ' time, minutes and seconds'} value={f.inf ? '' : mmss(f.sec)} placeholder={f.inf ? 'Forever' : 'm:ss'}
+                      onCommit={v => { const t = parseTime(v); if (t > 0) setFx(e.id, { sec: Math.min(1000000, Math.max(0.05, t)), inf: false }); }} />
+                    <button type="button" aria-pressed={f.inf} aria-label="Forever" title="Forever" onClick={() => setFx(e.id, { inf: !f.inf })}><svg className="mb-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-2.7-3.6-4-5.4-4a4 4 0 0 0 0 8c1.8 0 3.4-1.3 5.4-4s3.6-4 5.4-4a4 4 0 0 1 0 8c-1.8 0-3.4-1.3-5.4-4z" /></svg></button>
+                  </span>}
+                  <button type="button" className="pn-x" aria-label={'Remove ' + e.name} title="Remove" onClick={() => toggle(e.id)}><svg className="mb-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+                </li>
+              );
+            })}
+          </ul>}
+          {type && picked.some(e => s.fx[e.id].lvl > 6) && <p className="mb-hint">The game has no numeral above VI, so its tooltip shows “potion.potency” instead.</p>}
+          {BY_CAT.map(([c, label]) => (
+            <div key={c} className="pn-cat" role="group" aria-label={label + ' effects'}>
+              <h3>{label}</h3>
+              <div className="mb-tiles">
+                {shownIn(s.ver).filter(e => e.cat === c).map(e => <button key={e.id} type="button" className="mb-tile" data-add={e.id} aria-pressed={!!s.fx[e.id]} onClick={ev => toggle(e.id, ev.currentTarget)}><img src={icon(e.id)} alt="" loading="lazy" /><span>{e.name}</span></button>)}
+              </div>
+            </div>
+          ))}
+        </Group>
+        {s.make === 'cloud' && <Group title="Cloud">
+          <div className="mb-pair">
+            <label className="mb-field"><span>Radius in blocks</span><NumBox min="0.5" max="32" step="0.5" value={s.radius} onCommit={v => set({ radius: Math.min(32, Math.max(0.5, +v || 3)) })} /></label>
+            <label className="mb-field"><span>Stays for, in seconds</span><NumBox min="1" value={s.cloudSec} onCommit={v => set({ cloudSec: Math.max(1, +v || 30) })} /></label>
+          </div>
+        </Group>}
+        {s.make !== 'effect' && <Group title="Colour" note={s.color ? null : 'Mixed from the effects'} acts={s.color && <button type="button" onClick={() => set({ color: '' })}>Use the effects’ colour</button>}>
+          <AnyColor value={parseInt(hex, 16)} pick={n => set({ color: D.hex(n).slice(1) })} />
+          {s.parts === 'none' && !s.color && picked.length > 0 && <p className="mb-hint">With particles off the game mixes no colour, so it stays water blue. Pick one to change it.</p>}
+        </Group>}
+        <div>
+          {type && <Fold title="Name and lore">
+            <NameFields name={s.name} setName={name => set({ name })} color={s.ncolor} setColor={ncolor => set({ ncolor })} lore={s.lore} setLore={lore => set({ lore })} eg={['Potion of Power', 'Brewed in the Nether']} />
+          </Fold>}
+          <Fold title="Particles">
+            <Seg label="Particles" items={s.make === 'effect' ? [['normal', 'Shown'], ['none', 'Hidden']] : [['normal', 'Shown'], ['faint', 'Faint'], ['none', 'Hidden']]} value={s.make === 'effect' && s.parts === 'faint' ? 'normal' : s.parts} pick={parts => set({ parts })} />
+            {s.make !== 'effect' && <Switch label="Show the effect’s icon on screen" on={s.icon} set={on => set({ icon: on })} />}
+          </Fold>
+        </div>
+      </Bench>
+      <Ready id="pn-brew" title="Brew it in survival" row cols={[2, 2, 1]} say="First put Nether Wart in a Water Bottle. That Awkward Potion is what nearly all of these start from, with Blaze Powder as the fuel. Pick one to open it above." list={BREWS.map(([name, id, from, item, does, sec, long, strong]) => {
+        const e = FX.find(x => x.id === id)!;
+        return {
+          name, say: <>{does}<span>{item}{from && ' in ' + from}</span><span className="pn-times">{sec > 0 && <i>{mmss(sec)}</i>}{long ? <i><img src={itemPic('redstone')} alt="With Redstone" />{mmss(long)}</i> : null}{strong && <i><img src={itemPic('glowstone_dust')} alt="With Glowstone Dust" />{'level ' + ROMAN[strong[0]]}{strong[1] ? ', ' + mmss(Math.floor(strong[1])) : ''}</i>}</span></>,
+          pic: <span className="pn-brew"><img src={itemPic(item.toLowerCase().replace(/ /g, '_').replace("'s", ''))} alt="" /><Bottle type={TYPES[0]} hex={name === 'Turtle Master' ? '8d82e6' : e.color} /></span>,
+          load: () => {
+            const more: [string, number][] = name === 'Turtle Master' ? [['slowness', 4], ['resistance', 3]] : [[id, 1]];
+            setS(x => ({ ...x, make: 'potion', ver: x.ver === BEDROCK ? 2 : Math.max(x.ver, e.v), color: '', order: more.map(m => m[0]), fx: Object.fromEntries(more.map(([k, lvl]) => [k, { lvl, sec: sec || 180, inf: false }])) }));
+          },
+        };
+      })} />
+      <Notes id="pn-more" title="Change a potion" say="Put one of these in the stand after the potion is made." list={[
+        [itemPic('redstone'), 'Redstone', 'Makes it last longer. It can’t be longer and stronger at once.'],
+        [itemPic('glowstone_dust'), 'Glowstone Dust', 'Makes it level II, for a shorter time.'],
+        [itemPic('gunpowder'), 'Gunpowder', 'Makes a splash potion to throw.'],
+        [itemPic('dragon_breath'), 'Dragon’s Breath', 'Turns a splash potion into one that leaves a cloud.'],
+        [itemPic('fermented_spider_eye'), 'Fermented Spider Eye', 'Turns the effect around: Speed becomes Slowness, Healing becomes Harming.'],
+        [itemPic('arrow'), 'Arrows', 'Eight arrows around a lingering potion, in a crafting table, make eight tipped arrows.'],
+      ]} />
     </ToolPage>
   );
 }

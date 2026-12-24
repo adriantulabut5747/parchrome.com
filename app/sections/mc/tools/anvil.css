@@ -1,0 +1,73 @@
+/* /minecraft/tools/anvil: the item strip, a row a book with its levels, and the steps as the anvil's two slots and cost. */
+.av-items { --cols: 10; }
+.av .mb-left { display: block; padding: 24px; }
+.av-books { margin: 0; padding: 0; list-style: none; }
+.av-books li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.av-books li:first-child { border-top: 0; }
+.av-books li > span { min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.35; color: #b4b7be; transition: color 0.15s ease; }
+.av-books li[data-on] > span { font-weight: 600; color: #fff; }
+.av-books li[data-no] > span { color: #8b9099; }
+.av-books small { display: block; font-size: 12px; font-weight: 400; }
+.av-books li > div { display: flex; flex: none; gap: 4px; }
+html body .mb .av-books button { display: grid; place-items: center; width: 36px; height: 34px; padding: 0; border: 0; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); color: #a9acb4; font-size: 13px; font-weight: 600; transition: background-color 0.15s ease, color 0.15s ease; }
+html body .mb .av-books button:hover:not(:disabled) { background: #1a1b21; color: #fff; }
+html body .mb .av-books button[aria-pressed='true']:not(:disabled) { background: #363944; box-shadow: var(--lb-ring-btn); color: #fff; }
+html body .mb .av-books button:disabled { opacity: 0.35; }
+.av-books .mb-i { width: 15px; }
+.av-more { margin-top: 12px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.av-more .mb-switch { min-height: 56px; }
+
+html body .mb .av-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 16px; font: 500 14px/1.4 'Sora', sans-serif; color: #a9acb4; }
+.av-total b { font-size: 28px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; color: #80ff20; }
+html body .mb .av-none { margin: 0; padding: 18px; border-radius: 6px; background: #0f1013; font: 400 14px/1.6 'Sora', sans-serif; color: #a9acb4; text-wrap: pretty; }
+.av-none b { color: #f0b9a0; }
+.av-steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.av-steps li { display: grid; grid-template-columns: 14px minmax(0, 1fr) minmax(0, 1.08fr) auto; align-items: center; gap: 10px; min-height: 68px; padding: 10px 14px; border-radius: 8px; background: #1b1c21; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+.av-steps li > b { font-size: 14px; font-weight: 600; color: #a3a5ab; }
+.av-steps li > div { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; }
+/* the plus between the anvil's two slots */
+.av-steps li > div + div { padding-left: 22px; }
+.av-steps li > div + div::before { content: ''; position: absolute; left: -2px; width: 12px; height: 12px; background: linear-gradient(#8b9099, #8b9099) 50% / 12px 2px no-repeat, linear-gradient(#8b9099, #8b9099) 50% / 2px 12px no-repeat; }
+.av-steps .mb-slot { flex: none; width: 42px; height: 42px; background: #101114; }
+.av-steps span { min-width: 0; font-size: 13.5px; font-weight: 600; line-height: 1.35; color: #f2f3f5; }
+.av-steps small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; line-height: 1.4; color: #a3a5ab; }
+.av-steps em { font-size: 12px; font-style: normal; font-weight: 500; line-height: 1.3; text-align: center; white-space: nowrap; color: #80ff20; }
+.av-steps em b { display: block; font-size: 17px; font-weight: 700; }
+
+@container mb (min-width: 720px) {
+  /* the steps stay in view while the books scroll */
+  .av .mb-bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1.34fr); }
+  .av .mb-left { position: static; align-self: stretch; min-height: 0; border-right: 1px solid rgba(255, 255, 255, 0.07); }
+  .av .mb-panel { position: sticky; top: calc(var(--topbar-height) + 60px); align-self: start; border-left: 0; }
+}
+/* one column: the steps are under a long list, so the total follows it at the foot of the screen until they show.
+   It takes no room of its own (the margin). */
+html body .mb.av .av-jump { display: none; }
+@container mb (max-width: 719px) {
+  .av-items { --cols: 5; }
+  .av .mb-panel { scroll-margin-top: calc(var(--topbar-height) + 60px); }
+  html body .mb.av .av-jump { position: sticky; z-index: 2; bottom: 16px; display: flex; justify-content: flex-start; width: 100%; height: 52px; margin-top: -52px; box-shadow: var(--lb-btn), 0 14px 26px #000; transition: opacity 0.2s ease, visibility 0.2s; }
+  html body .mb.av .av-jump[data-off] { opacity: 0; visibility: hidden; }
+  .av-jump b { margin-right: auto; font-size: 16px; font-weight: 700; color: #80ff20; }
+}
+@container mb (max-width: 460px) { .av-items { --cols: 4; } }
+/* a step's cost over its two slots where they have no room beside it: phones, and the narrowest two columns */
+@container mb ((max-width: 460px) or ((min-width: 720px) and (max-width: 860px))) {
+  html body .av .mb-bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .av-steps li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 8px; padding: 12px 10px; }
+  .av-steps li > div { gap: 8px; }
+  .av-steps li > div + div { padding-left: 16px; }
+  .av-steps .mb-slot { width: 36px; height: 36px; }
+  .av-steps span { font-size: 13px; }
+  .av-steps li > b { grid-row: 1; color: #f2f3f5; }
+  .av-steps li > b::before { content: 'Step '; }
+  .av-steps em { grid-area: 1 / 2; font-size: 13.5px; font-weight: 600; text-align: right; }
+  .av-steps em b { display: inline; font-size: inherit; font-weight: inherit; }
+}
+@container mb (max-width: 375px) { .av-steps .mb-slot { width: 30px; height: 30px; } .av-steps li > div { gap: 6px; } } /* room for "Unbreaking" */
+@media (max-width: 970px) {
+  .av .mb-left { padding: 20px 16px; }
+  .av-books li { min-height: 52px; }
+  html body .mb .av-books button { width: 40px; height: 44px; }
+  html body .mb.av .av-jump { bottom: calc(76px + env(safe-area-inset-bottom)); /* clear of the bottom bar (60) and its round key */ height: 52px; }
+}

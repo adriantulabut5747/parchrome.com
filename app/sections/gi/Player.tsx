@@ -272,7 +272,6 @@ export function Player() {
                 </div>
               </header>
               <ul className="gp-nc-list" id="gpNcList" />
-              <button type="button" className="gi-showall" id="gpNcAll" hidden />
             </section>
             {/* A namecard, big: name, type, and its in-game text + source (yatta, fetched on open). */}
             <dialog className="gp-dlg" id="gpNcDlg" aria-labelledby="gpDlgT">

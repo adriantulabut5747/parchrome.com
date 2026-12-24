@@ -178,8 +178,8 @@ html, body { touch-action: pan-x pan-y; overscroll-behavior: contain; }
 .cm-in button:hover { background: var(--lb-raise-hover); }
 .cm-in button:active { transform: translateY(2px); box-shadow: var(--lb-btn-down); }
 .cm-dirs svg { width: 18px; fill: #f1f2f4; }
-.cm-dirs button[aria-pressed='true'] { background: #e9ebef; }
-.cm-dirs button[aria-pressed='true'] svg { fill: #16171c; }
+.cm-dirs button[aria-pressed='false'] { background: var(--lb-well); box-shadow: var(--card-well); }
+.cm-dirs button[aria-pressed='false']:not(:hover) svg { fill: #a2a6af; }
 .cm-limbs button { min-height: 60px; }
 .cm-limbs .tk-limb { gap: 3px; width: 30px; height: 30px; }
 .cm-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }

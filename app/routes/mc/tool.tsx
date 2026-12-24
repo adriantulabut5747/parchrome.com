@@ -22,7 +22,13 @@ import { SkinEditor } from '~/sections/mc/tools/SkinEditor';
 import { SkinLookup } from '~/sections/mc/tools/SkinLookup';
 import { SeedMap } from '~/sections/mc/tools/SeedMap';
 import { Mob } from '~/sections/mc/mob/Mob';
-import { ToolsHub, JavaHub } from '~/sections/mc/hub/Hubs';
+import { Recipes } from '~/sections/mc/tools/Recipes';
+import { Trades } from '~/sections/mc/tools/Trades';
+import { Ores } from '~/sections/mc/tools/Ores';
+import { Selector } from '~/sections/mc/tools/Selector';
+import { Xp } from '~/sections/mc/tools/Xp';
+import { ToolsHub } from '~/sections/mc/hub/Hubs';
+import { JavaHub } from '~/sections/mc/java/Hub';
 import { Commands } from '~/sections/mc/java/Commands';
 import { ResourcePacks } from '~/sections/mc/java/ResourcePacks';
 import { Shaders } from '~/sections/mc/java/Shaders';
@@ -56,6 +62,11 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [MC + '/tools/skin-lookup']: SkinLookup,
   [MC + '/tools/seed-map']: SeedMap,
   [MC + '/tools/mob']: Mob,
+  [MC + '/tools/recipes']: Recipes,
+  [MC + '/tools/villager']: Trades,
+  [MC + '/tools/ores']: Ores,
+  [MC + '/tools/selector']: Selector,
+  [MC + '/tools/xp']: Xp,
   [MC + '/tools']: ToolsHub,
   [MC + '/java']: JavaHub,
   [MC + '/java/commands']: Commands,

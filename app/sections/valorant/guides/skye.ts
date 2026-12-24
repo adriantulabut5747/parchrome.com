@@ -39,16 +39,16 @@ export const skye: Guide = {
       ['Taking the site back', ['Wait for everyone. Never go one by one.', 'Seekers or tiger first, then the bird, then all go.', 'One goes on the spike, the rest watch.', 'Flash again if someone peeks the defuse.']],
     ],
   },
-  learn: ['Flashes to learn first', 'Flashes to learn'],
+  learn: 'Flashes to learn first',
   // the 2024 clips (Zq8b0OSbpj8) don't say which side they are for: the same hallway fight from both
   clips: {
     bind: {
       A: [bird(163, 'b-long', 'B Long and Showers: flash, then peek'), bird(171, 'a-short', 'A Short: flash, then peek'), bird(117, 'b-window', 'Go into Hookah')],
-      D: [bird(171, 'a-short', 'A Short: flash, then peek'), bird(83, 'b-window', 'Stop a push in Hookah'), bird(189, 'a-site', 'Taking A back'), bird(214, 'b-site', 'Taking B back')],
+      D: [bird(171, 'a-short', 'A Short: flash, then peek'), bird(83, 'b-window', 'Stop a push in Hookah'), bird(189, 'a-site', 'Taking the site back'), bird(214, 'b-site', 'Taking the site back')],
     },
     haven: {
-      A: [bird(195, 'a-long', 'A Long: flash, then peek'), bird(201, 'mid-doors', 'Mid Doors: flash, then peek'), bird(598, 'a-site', 'Go into A'), bird(650, 'c-site', 'Go into C')],
-      D: [bird(195, 'a-long', 'A Long: flash, then peek'), bird(201, 'mid-doors', 'Mid Doors: flash, then peek'), bird(682, 'a-site', 'Taking A back'), bird(738, 'c-site', 'Taking C back')],
+      A: [bird(195, 'a-long', 'A Long: flash, then peek'), bird(201, 'mid-doors', 'Mid Doors: flash, then peek'), bird(598, 'a-site', 'Go into the site'), bird(650, 'c-site', 'Go into the site')],
+      D: [bird(195, 'a-long', 'A Long: flash, then peek'), bird(201, 'mid-doors', 'Mid Doors: flash, then peek'), bird(682, 'a-site', 'Taking the site back'), bird(738, 'c-site', 'Taking the site back')],
     },
     lotus: {
       A: [bird(205, 'c-main', 'C Long: flash, then peek'), bird(211, 'c-mound', 'C Long, another way'), bird(217, 'b-main', 'B Main: flash, then peek')],
@@ -63,42 +63,18 @@ export const skye: Guide = {
       D: [bird(143, 'a-main', 'A Main: flash, then peek'), bird(147, 'b-main', 'B Main: flash, then peek')],
     },
     ascent: {
-      A: [bird(157, 'a-main', 'A Main: flash, then peek'), bird(153, 'b-main', 'B Main: flash, then peek'), bird(270, 'a-site', 'Go into A')],
-      D: [bird(157, 'a-main', 'A Main: flash, then peek'), bird(153, 'b-main', 'B Main: flash, then peek'), bird(309, 'a-garden', 'Flash from Garden'), bird(368, 'a-site', 'Taking A back')],
+      A: [bird(157, 'a-main', 'A Main: flash, then peek'), bird(153, 'b-main', 'B Main: flash, then peek'), bird(270, 'a-site', 'Go into the site')],
+      D: [bird(157, 'a-main', 'A Main: flash, then peek'), bird(153, 'b-main', 'B Main: flash, then peek'), bird(309, 'a-garden', 'Flash from Garden'), bird(368, 'a-site', 'Taking the site back')],
     },
     split: {
       A: [bird(235, 'a-main', 'A Ramps and A Main: flash, then peek'), bird(229, 'b-garage', 'B Main: flash, then peek')],
       D: [bird(235, 'a-main', 'A Ramps and A Main: flash, then peek'), bird(229, 'b-garage', 'B Main: flash, then peek')],
     },
   },
-  mind: [
-    ['Your flash is for a teammate.', 'Pick the one next to you and flash for them all game.'],
-    ['Look first, then go.', "The tiger costs 300. A teammate's life costs the round."],
-    ['Nothing is news too.', '"Tiger found nobody on site" lets your team run in.'],
-    ["You can't heal yourself.", 'So take fewer risks than everyone you heal.'],
-    ['Change the way you send it.', 'Low, high, left, right. The same bird gets shot every round.'],
-    ['Missed it? Say "missed".', 'Then hold your corner until the next one is ready.'],
-  ],
-  mistakes: [
-    ['Popping the bird right away', 'Count to one, then pop it'],
-    ['Flashing alone, then peeking late', 'Peek the moment it pops, with a teammate'],
-    ['Driving the tiger from the open', 'Hide, with a teammate next to you'],
-    ['Healing while they are still shooting', 'Win the fight, then heal'],
-    ['Sending seekers from spawn', 'Walk up to the site first'],
-    ['Keeping the heal all round', 'Use it before you go in'],
-  ],
   team: [
-    ['Fast duelists:', 'Jett, Raze, Neon. They go the second your bird pops.'],
-    ['Smokes:', 'Omen, Brimstone. Smoke the door, then your bird comes out of nowhere.'],
-    ['Whoever takes the first fight:', 'Heal them up before the second one.'],
-    ['Other scouts:', 'Sova, Fade. They show where, you blind that spot.'],
+    ['Fast duelists', ['jett', 'raze', 'neon'], 'They go the second your bird pops.'],
+    ['Smokes', ['omen', 'brimstone'], 'Smoke the door, then your bird comes out of nowhere.'],
+    ['Other scouts', ['sova', 'fade'], 'They show where, you blind that spot.'],
   ],
-  say: ['Flash out, go', 'Tiger in, follow it', 'Two on site, one back', 'Missed, wait', 'Come here, I heal you', 'Seekers out, walk behind them', 'Flash back in ten'],
-  jett: {
-    quick: "Match is loading, so be quick. Birds, a tiger and free healing. Learn these six and I'll actually wait for you.",
-    keys: "Buy screen's open? Second bird first, then the big cat. Read the ticks, skip the crosses.",
-    round: "Pick your side and follow along. You pop the bird, I'm already around the corner. Then you patch me up.",
-    clips: "Pick your map, tap a number, and a YouTube clip shows you the flash. Some are only four seconds. Watch it twice, that's still faster than me explaining it.",
-    mind: "You blind them, I drop them, you heal me. That's the deal. I like this deal.",
-  },
+  jett: "Match is loading, so be quick. Birds, a tiger and free healing. Learn these six and I'll actually wait for you.",
 };

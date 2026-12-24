@@ -39,7 +39,7 @@ export function MoreSheet() {
   if (!page.more) return null;
   const more = page.more;
   // The header is still page markup; the count after the title comes from the nav.
-  const count = nav?.sheet.kind === 'groups' ? nav.sheet.count : '';
+  const count = nav?.sheet.kind === 'groups' && !more.selfBuilt ? nav.sheet.count : '';
   const headerHtml = more.headerHtml.replace(/(<span class="mx-hdr-count"[^>]*>)<\/span>/, `$1${count}</span>`);
 
   return (
@@ -50,9 +50,9 @@ export function MoreSheet() {
             <div className="more-sheet-handle" />
             <Raw className={more.headerClass} html={headerHtml} />
           </div>
-          {more.selfBuilt
-            ? <Raw className={more.listClass} html={parts.moreListHtml || ''} />
-            : <SheetList />}
+          {/* Clash of Clans fills its own list (coc-more.wire.ts); its articles come after it */}
+          {more.selfBuilt && <Raw className={more.listClass} html={parts.moreListHtml || ''} />}
+          <SheetList />
         </div>
       </div>
     </div>
@@ -92,7 +92,7 @@ function SheetList() {
               {sec.name}
             </h3>
           </div>
-          <div className="mx-tools">
+          <div className={'mx-tools' + (sec.tiles.some(t => t.svg || t.icon) ? '' : ' is-text')}>
             {sec.tiles.map(t => {
               const ico = t.svg
                 ? <span className="mx-tool-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: t.svg }} /></span>

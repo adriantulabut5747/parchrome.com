@@ -1,0 +1,41 @@
+/* The Redeem Codes page. */
+.cd { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 392px; gap: 16px; align-items: start; padding: 0 var(--side); }
+.cd > .mb-box { padding: 20px; }
+.cd-i { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.mb .cd-h { font: 700 17px/1.2 'Sora', sans-serif; color: #fff; } .cd-list ul + .cd-h { margin-top: 26px; }
+.mb .cd-p { margin-top: 8px; font: 400 14px/1.55 'Sora', sans-serif; color: #a2a7b0; text-wrap: pretty; }
+.mb .cd-src { margin-top: 18px; font-size: 13.5px; } .cd-src a { color: #d4d6da; text-decoration: underline; text-underline-offset: 3px; } .cd-src a:hover { color: #fff; } .cd-src span { white-space: nowrap; } .cd-src { overflow-wrap: anywhere; }
+.cd-list ul { display: grid; gap: 6px; margin-top: 14px; }
+.cd-code { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px 14px; min-height: 72px; padding: 10px 12px 10px 16px; border-radius: 8px; background: var(--lb-row); transition: opacity 0.2s ease; }
+.mb .cd-code code { font: 700 20px/1.3 Consolas, ui-monospace, Menlo, 'Roboto Mono', monospace; letter-spacing: 0.03em; color: #fff; overflow-wrap: anywhere; } .mb .cd-code small { display: block; margin-top: 3px; font: 400 13px/1.35 'Sora', sans-serif; color: #a2a7b0; }
+.cd-code.is-no > div:first-child { opacity: 0.45; } .cd-code.is-no code { text-decoration: line-through; text-decoration-thickness: 1.5px; } .cd-code.is-yes { box-shadow: inset 3px 0 0 #4aa96a; }
+.cd-did { display: flex; gap: 2px; padding: 4px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.mb .cd-did button { height: 34px; padding: 0 11px 2px; border: 0; border-radius: var(--lb-r); background: none; font: 600 12.5px/1 'Sora', sans-serif; white-space: nowrap; color: #9298a1; cursor: pointer; } .mb .cd-did button:hover { color: #d4d6da; } .mb .cd-did button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+.cd-copy { min-width: 116px; height: 44px; }
+
+/* the form on Moonton's page, drawn: the step's boxes light up and the copied code stands in the first one */
+.cd-form { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 14px 0 12px; padding: 14px; border-radius: 8px; background: linear-gradient(170deg, #26304b, #1c3550 60%, #235367); box-shadow: inset 0 0 0 2px var(--lb-edge); }
+.mb .cd-form > * { display: flex; align-items: center; justify-content: space-between; height: 38px; padding-left: 12px; border: 1px solid #3c4a70; background: #151b2d; font: 500 13.5px/1 'Sora', sans-serif; color: #93a3c9; transition: box-shadow 0.2s ease, color 0.2s ease; }
+.cd-form > :is(:first-child, :nth-child(4)) { grid-column: 1 / -1; } .mb .cd-form u { font: 700 15px/1 Consolas, ui-monospace, Menlo, monospace; text-decoration: none; color: #fff; animation: cd-in 0.35s var(--lb-ease); } @keyframes cd-in { from { opacity: 0; transform: translateX(-10px); } }
+.mb .cd-form b { display: grid; place-items: center; height: 100%; padding: 0 22px; background: linear-gradient(#41689c, #5a9fca); font: 600 13.5px/1 'Sora', sans-serif; color: #fff; } .mb .cd-form > b { grid-column: 1 / -1; justify-self: center; justify-content: center; padding: 0; height: 38px; min-width: 130px; border-color: #7fb6da; }
+.mb .cd-form .is-on { box-shadow: 0 0 0 2px var(--lb-line); color: #dfe6f7; }
+.cd-how ol { display: grid; gap: 2px; margin: 0 -8px 14px; }
+.mb .cd-how li button { display: flex; gap: 12px; width: 100%; padding: 9px 8px 10px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; } .mb .cd-how li button[aria-pressed='true'] { background: var(--lb-row); } .cd-how li button:focus-visible { outline-offset: -2px; }
+.mb .cd-how i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-btn); font-style: normal; font-size: 14px; font-weight: 800; color: #fff; }
+.mb .cd-how li b { display: block; font: 600 14.5px/1.3 'Sora', sans-serif; color: #f2f3f5; } .mb .cd-how li small { display: block; margin-top: 3px; font: 400 13.5px/1.5 'Sora', sans-serif; color: #a2a7b0; text-wrap: pretty; }
+.cd-how > .mb-key { width: 100%; height: 48px; }
+
+.cd-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.mb .cd-check { height: 56px; } .mb .cd-check input { font: 600 18px/1 Consolas, ui-monospace, Menlo, monospace; } .mb .cd-check input::placeholder { font: 500 15px/1 'Sora', sans-serif; } .mb .cd-check button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #a2a7b0; cursor: pointer; } .mb .cd-check button:hover { color: #fff; }
+.cd-said { min-height: 138px; margin-top: 16px; } .mb .cd-said > p { font: 400 15px/1.55 'Sora', sans-serif; color: #a2a7b0; overflow-wrap: anywhere; } .mb .cd-said > p b { font-weight: 700; color: #fff; } .cd-said:is(.is-try, .is-long) > p b { color: #6fd08c; } .cd-said:is(.is-dead, .is-adventure, .is-odd) > p b { color: var(--lb-red-text); }
+.cd-why { padding: 20px; } .cd-why dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin-top: 16px; } .mb .cd-why dt { font: 600 14.5px/1.3 'Sora', sans-serif; color: #f2f3f5; } .mb .cd-why dd { margin-top: 4px; font: 400 13.5px/1.5 'Sora', sans-serif; color: #a2a7b0; text-wrap: pretty; }
+
+.cd-free { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } .cd-free li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; } .cd-free li { display: flex; gap: 16px; padding: 18px; } .cd-free li > img { flex: none; width: 56px; height: 56px; padding: 4px; }
+.mb .cd-free h3 { font: 700 16px/1.3 'Sora', sans-serif; color: #fff; } .mb .cd-free p { margin-top: 5px; font: 400 14px/1.5 'Sora', sans-serif; color: #a2a7b0; text-wrap: pretty; } .mb .cd-free small { display: block; margin-top: 10px; font: 600 13px/1.3 'Sora', sans-serif; color: #d4d6da; } .mb .cd-free .is-soon { color: #e0b060; }
+
+/* a card alone in the last row takes all of it */
+@container mb (max-width: 1240px) { .cd-free { grid-template-columns: 1fr 1fr; } .mb .cd-free li:last-child { grid-column: auto; } .mb .cd-free li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@container mb (max-width: 1040px) { .cd { grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; } .cd > .mb-box { padding: 16px; } .cd-code { grid-template-columns: minmax(0, 1fr) auto; } .cd-did { grid-row: 2; justify-self: start; } .cd-copy { grid-row: 1 / 3; grid-column: 2; } .cd-two { gap: 24px; } .cd-why dl { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+@container mb (max-width: 760px) { .cd, .cd-two, .cd-free { grid-template-columns: minmax(0, 1fr); } .cd-two { gap: 32px; } .cd-why dl { grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); } }
+@container mb (max-width: 400px) { .cd > .mb-box { padding: 14px; } .cd-code { gap: 10px 8px; padding: 12px; } .mb .cd-code code { font-size: 18px; } .cd-copy { min-width: 104px; padding-inline: 10px; } }
+@media (max-width: 970px) { .mb .cd-did button { height: 40px; } }

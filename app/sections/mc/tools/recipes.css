@@ -1,0 +1,71 @@
+/* /minecraft/tools/recipes: the search over both, the crafting table with what it takes under it, every item beside it. */
+.rc .mb-top { padding: 20px 24px; }
+.rc-find { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: end; gap: 14px; }
+.rc-kinds { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.rc-kinds .mk-cell { height: 38px; }
+.rc-kinds .mk-cell img { width: 26px; height: 26px; }
+.rc-wait { min-height: 900px; }
+
+.rc-stage { grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; padding: 20px 24px; }
+.rc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; }
+html body .mb .rc-head h2 { margin: 0; font: 700 21px/1.25 'Sora', sans-serif; letter-spacing: -0.01em; text-transform: none; color: #fff; text-wrap: balance; }
+html body .mb .rc-head .mb-key { flex: none; max-width: 50%; }
+.rc-make { display: flex; align-items: center; gap: 24px; animation: rc-in 0.22s var(--lb-ease); }
+@keyframes rc-in { from { opacity: 0; transform: translateY(6px); } }
+.rc-make .mb-craft { grid-template-columns: repeat(3, 60px); grid-auto-rows: 60px; }
+.rc-in { position: relative; display: flex; align-items: center; gap: 4px; }
+.rc-in .mb-slot { width: 60px; height: 60px; }
+.is-f .rc-in { flex-direction: column; gap: 14px; }
+.rc-fire { width: 42px; height: 42px; }
+.rc-arrow { flex: none; width: 44px; height: 30px; fill: #b9bcc4; }
+html body .mb .rc-make button.mb-slot { padding: 0; border: 0; transition: background-color 0.15s ease; }
+html body .mb .rc-make button.mb-slot:hover { background: #2b2d35; }
+.mb .rc-make .mb-slot img { width: 40px; height: 40px; }
+.rc-make .rc-out { flex: none; width: 88px; height: 88px; }
+.mb .rc-make .rc-out img { width: 64px; height: 64px; }
+.rc-out i { position: absolute; right: 7px; bottom: 4px; font: 700 20px/1 'Sora', sans-serif; color: #fff; text-shadow: 2px 2px 0 #3f3f3f; }
+html body .mb .rc-where { margin: 0; font: 500 13.5px/1.5 'Sora', sans-serif; color: #c9ccd2; text-align: center; text-wrap: balance; }
+
+.rc-need { display: grid; gap: 24px; padding: 20px 24px 24px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.rc-need:empty { display: none; }
+.rc-ways { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; }
+html body .mb .rc-ways .mb-tile { padding: 10px 6px 8px; }
+.rc-want { display: flex; align-items: center; gap: 10px; margin-right: 8px; font-size: 13px; font-weight: 500; color: #a3a5ab; }
+.rc-list { margin: 0; padding: 0; list-style: none; }
+.rc-list li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+html body .mb .rc-list button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 6px 4px; border: 0; background: none; color: #e6e7ea; font-size: 14px; font-weight: 500; text-align: left; }
+.rc-list img { flex: none; width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+.rc-list span { flex: 1; min-width: 0; }
+.rc-list button:hover span { color: #fff; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #8b9099; }
+.rc-list small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 400; color: #a3a5ab; }
+.rc-list b { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rc-uses { justify-self: start; }
+
+.mk-chest.rc-all { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); }
+.mk-chest.rc-all > :nth-child(28) { display: grid; }
+.rc-all { content-visibility: auto; } /* a whole group at a time: on each of the 1,000 cells it made scrolling slower, not faster */
+.rc-named { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.rc-named .mb-pick { content-visibility: auto; contain-intrinsic-size: auto 52px; }
+.rc-named img { flex: none; width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+.rc-named span { min-width: 0; line-height: 1.35; }
+
+@container mb (min-width: 720px) {
+  .rc .mb-bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .rc .mb-stage { flex: none; min-height: 372px; border-radius: 0; }
+}
+@container mb (min-width: 1000px) { .rc .mb-bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } .rc-named { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container mb (max-width: 719.98px) {
+  .rc-find { grid-template-columns: minmax(0, 1fr); }
+  .rc-stage { gap: 8px; padding: 14px 16px; }
+  html body .mb .rc-head h2 { font-size: 18px; }
+  .rc-head { min-height: 36px; }
+  .rc-make { gap: 16px; }
+  .rc-make .mb-craft { grid-template-columns: repeat(3, 46px); grid-auto-rows: 46px; }
+  .rc-in .mb-slot { width: 48px; height: 48px; }
+  .mb .rc-make .mb-slot img { width: 32px; height: 32px; }
+  .rc-arrow { width: 33px; height: 23px; }
+  .rc-make .rc-out { width: 70px; height: 70px; }
+  .mb .rc-make .rc-out img { width: 48px; height: 48px; }
+  .rc-need { padding: 20px 16px; }
+}
+@media (max-width: 970px) { .rc .mb-top { padding: 16px; } .rc-kinds .mk-cell { height: 44px; } }

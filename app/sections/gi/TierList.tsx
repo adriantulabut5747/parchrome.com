@@ -2,6 +2,8 @@ import { useLocation, useNavigate } from 'react-router';
 import { Head, More } from './parts';
 import { Wired } from './Wired';
 import { wire } from './TierList.wire';
+import { TIER_COLOURS } from '../tierColours';
+import '../tierboard.css';
 import './tierlist.css';
 
 export function TierList() {
@@ -133,7 +135,7 @@ export function TierList() {
 }
 
 // What stands here while the lists load.
-const ROWS = ['224, 99, 99', '230, 140, 64', '222, 190, 72', '120, 194, 92', '64, 184, 140'].map((rgb, i) => (
+const ROWS = TIER_COLOURS.slice(0, 5).map((rgb, i) => (
   <div className="tl-row" key={rgb} data-gk="" inert style={{ '--tl-rgb': rgb } as React.CSSProperties}>
     <div className="tl-plate"><span className="tl-name">{'SABCD'[i]}</span></div>
     <div className="tl-zone" />

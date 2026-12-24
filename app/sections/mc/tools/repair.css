@@ -1,0 +1,53 @@
+/* /minecraft/tools/repair */
+.rp-stage { flex: none; min-height: 300px; }
+.rp-item { display: grid; justify-items: center; padding: 24px 16px; text-align: center; }
+.rp-item img { width: 112px; height: 112px; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6)); }
+.rp-item b { margin-top: 16px; font-size: 17px; font-weight: 700; line-height: 1.35; color: #fff; }
+html body .mb .rp-items { grid-template-columns: repeat(8, minmax(0, 1fr)); } /* 23 items: three rows, one slot over */
+@container mb (max-width: 379px) { html body .mb .rp-items { grid-template-columns: repeat(6, minmax(0, 1fr)); } } /* four rows, cells a thumb can hit */
+.rp-ways img[src$='/anvil.png'] { filter: brightness(1.7); } /* nearly black in the game */
+/* the game's own bar under an item, its colour too */
+.rp-bar { display: block; width: 208px; height: 10px; margin: 12px 0 8px; background: #000; }
+.rp-bar i { display: block; height: 5px; transition: width 0.15s ease; }
+html body .mb .rp-item p { margin: 0; font-size: 13.5px; line-height: 1.5; font-variant-numeric: tabular-nums; color: #c9ccd2; }
+html body .mb .rp-item .rp-best { display: none; }
+.rp-ways { flex: 1; padding: 24px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+html body .mb .rp-ways h2 { margin: 0; font: 600 14.5px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #f2f3f5; }
+.rp-ways ol { margin: 6px 0 0; padding: 0; list-style: none; }
+.rp-ways li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 12px 0; }
+.rp-ways li + li { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.rp-ways li:last-child { padding-bottom: 0; }
+.rp-ways .mb-slot { width: 44px; height: 44px; }
+.rp-ways b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.4; color: #c9ccd2; }
+.rp-ways small { display: block; font-size: 13px; font-weight: 400; line-height: 1.45; color: #a3a5ab; }
+.rp-ways strong { font-size: 14.5px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; color: #c9ccd2; }
+.rp-ways strong small { max-width: 12ch; color: #f0b9a0; }
+/* the answer: a size up, its cost in the game's XP green */
+.rp-ways [data-best] b { font-size: 17px; color: #fff; }
+.rp-ways [data-best] strong { font-size: 19px; font-weight: 700; color: #80ff20; }
+@media (max-width: 970px) {
+  .rp-ways { padding: 20px 16px; }
+}
+@container mb (max-width: 719.98px) {
+  /* one column: what you have, what it takes, then the other ways under the controls */
+  .rp .rp-ways { order: 2; }
+  .rp-item { grid-template-columns: 72px auto; column-gap: 20px; justify-items: start; padding: 20px 16px; text-align: left; }
+  .rp-item img { grid-row: 1 / 5; align-self: center; width: 72px; height: 72px; }
+  .rp-item b { margin-top: 0; }
+  .rp-bar { width: 190px; margin: 8px 0 6px; }
+  html body .mb .rp-item .rp-best { display: block; margin-top: 8px; font-weight: 600; color: #fff; }
+  .rp-best em { margin-left: 10px; font-style: normal; font-weight: 700; color: #80ff20; }
+  html .rp.mb--pin .mb-stage { min-height: 164px; }
+}
+
+/* ---- how long everything lasts ---- */
+.rp-bars li, .rp-other li { display: grid; grid-template-columns: 24px 84px minmax(0, 1fr) 48px; align-items: center; gap: 12px; padding: 9px 0; }
+.rp-other li { grid-template-columns: 24px minmax(0, 1fr) 48px; }
+:is(.rp-bars, .rp-other) img { width: 24px; height: 24px; object-fit: contain; image-rendering: pixelated; }
+:is(.rp-bars, .rp-other) span { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; color: #f2f3f5; }
+.rp-bars i { height: 10px; border-radius: 3px; background: linear-gradient(90deg, #6d727d calc(var(--n) * 100%), #131417 0); box-shadow: 0 0 0 2px var(--lb-edge); }
+.rp-table { width: 100%; margin: 6px 0 10px; border-collapse: collapse; font: 500 13.5px/1.4 'Sora', sans-serif; font-variant-numeric: tabular-nums; }
+.rp-table :is(th, td) { padding: 9px 0; text-align: right; color: #c9ccd2; }
+.rp-table tbody tr { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.rp-table tbody th { font-weight: 600; text-align: left; color: #f2f3f5; }
+.rp-table thead img { width: 26px; height: 26px; image-rendering: pixelated; }

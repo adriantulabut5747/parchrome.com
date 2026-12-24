@@ -11,6 +11,8 @@ export const tips = raw.tips as [weak: string, strong: string, assist: string][]
 export const beats = (i: number) => VS[i].filter(x => x[1] > 0);
 /** Heroes that do well against this one, worst first; the number is what they gain. */
 export const losesTo = (i: number): Pair[] => VS[i].filter(x => x[1] < 0).map(([h, v]) => [h, -v] as Pair).reverse();
+/** Heroes this one wins more with on its own team, best first. Two who only play the same lane can't share a team. */
+export const goesWith = (i: number) => MATES[i].filter(([h, v]) => v > 0 && H[h].l.some(a => H[i].l.some(b => a !== b)));
 
 const of = (list: Pair[], h: number) => list.find(x => x[0] === h)?.[1] ?? 0; // no number means nothing stands out
 export const against = (a: number, b: number) => of(VS[a], b);

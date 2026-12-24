@@ -1,7 +1,7 @@
 // The first-load screen: nine shuffling boxes and a word under them that
 // changes from Parchrome to the section's name, Rendering, Joining and
 // Loading (at 0, 1, 3, 5 and 7 seconds from when the page started). It fades
-// once the page has fully loaded. Ported from 11layout.js "PARCHROME LOADER".
+// once the page is open (AppShell useOpen). Ported from 11layout.js "PARCHROME LOADER".
 
 import { useEffect, useState } from 'react';
 
@@ -15,7 +15,7 @@ const SECTION_NAMES: Record<string, string> = {
 };
 const STARTS = [0, 1000, 3000, 5000, 7000];
 
-export function PageLoader({ path }: { path: string }) {
+export function PageLoader({ path, open }: { path: string; open: boolean }) {
   const words = ['Parchrome', SECTION_NAMES[path.split('/')[1]] || 'Joining', 'Rendering', 'Joining', 'Loading'];
   const [step, setStep] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
@@ -42,14 +42,11 @@ export function PageLoader({ path }: { path: string }) {
   }, []);
 
   useEffect(() => {
-    const done = () => {
-      setHidden(true);
-      window.setTimeout(() => setGone(true), 400);
-    };
-    if (document.readyState === 'complete') done();
-    else window.addEventListener('load', done, { once: true });
-    return () => window.removeEventListener('load', done);
-  }, []);
+    if (!open) return;
+    setHidden(true);
+    const t = window.setTimeout(() => setGone(true), 400);
+    return () => clearTimeout(t);
+  }, [open]);
 
   // Once gone it stays in place, empty and hidden, rather than unmounting:
   // some old page scripts remove #page-loader themselves (Minecraft), and

@@ -1,0 +1,108 @@
+{
+"circle": {
+  "c31": "841 stack + 20",
+  "thick": "1201 stack + 56",
+  "c40": "1562 stacks + 28",
+  "filled": "1,26419 stacks + 48",
+  "ellipse": "66010 stacks + 20",
+  "thin": "901 stack + 26",
+  "sphere": "1,08216 stacks + 58 layer 56 blocks",
+  "sphere100": "25,776402 stacks + 48 layer 252 blocks",
+  "layer3": "25,776402 stacks + 48 layer 304 blocks",
+  "dome15": "2854 stacks + 29 layer 40 blocks",
+  "domeFull": "98415 stacks + 24 layer 169 blocks",
+  "file": "parchrome-circle-40x40.png"
+},
+"repair": {
+  "start": ["2 diamonds on an anvil / Best for this item / 2 levels","Another pickaxe on an anvil / Enchantments on the second one cost extra / 2 levels","Another pickaxe on a grindstone / Removes the enchantments / Free","XP, if it has Mending / About 48 bottles o’ enchanting / 331 XP"],
+  "d1200": ["1 diamond on an anvil / Best for this item / 1 level","Another pickaxe on an anvil / Enchantments on the second one cost extra / 2 levels","Another pickaxe on a grindstone / Removes the enchantments / Free","XP, if it has Mending / About 26 bottles o’ enchanting / 181 XP"],
+  "other12": ["1 diamond on an anvil / Best for this item / 1 level","Another pickaxe on an anvil / Only up to 1,399. Enchantments on the second one cost extra / 2 levels","Another pickaxe on a grindstone / Only up to 1,290. Removes the enchantments / Free","XP, if it has Mending / About 26 bottles o’ enchanting / 181 XP"],
+  "uses5": ["1 diamond on an anvil / Best for this item / 32 levels","Another pickaxe on an anvil / Only up to 1,399. Enchantments on the second one cost extra / 33 levels","Another pickaxe on a grindstone / Only up to 1,290. Removes the enchantments / Free","XP, if it has Mending / About 26 bottles o’ enchanting / 181 XP"],
+  "uses6": ["Another pickaxe on a grindstone / Best for this item. Only up to 1,290. Removes the enchantments / Free","1 diamond on an anvil / 64 levels / Too expensive in Survival","Another pickaxe on an anvil / Only up to 1,399. Enchantments on the second one cost extra / 65 levels / Too expensive in Survival","XP, if it has Mending / About 26 bottles o’ enchanting / 181 XP"],
+  "plain": ["Another pickaxe on a grindstone / Best for this item. Only up to 1,290. A crafting table works too / Free","1 diamond on an anvil / 64 levels / Too expensive in Survival","Another pickaxe on an anvil / Only up to 1,399. Enchantments on the second one cost extra / 65 levels / Too expensive in Survival","XP, if it has Mending / About 26 bottles o’ enchanting / 181 XP"],
+  "boots": ["Another pair of boots on a grindstone / Best for this item. A crafting table works too / Free","2 diamonds on an anvil / 65 levels / Too expensive in Survival","Another pair of boots on an anvil / Enchantments on the second one cost extra / 65 levels / Too expensive in Survival","XP, if it has Mending / About 13 bottles o’ enchanting / 90 XP"],
+  "leather": ["Another pair of boots on a grindstone / Best for this item. A crafting table works too / Free","2 leather on an anvil / 65 levels / Too expensive in Survival","Another pair of boots on an anvil / Enchantments on the second one cost extra / 65 levels / Too expensive in Survival","XP, if it has Mending / About 2 bottles o’ enchanting / 14 XP"],
+  "trident": ["Another trident on a grindstone / Best for this item. A crafting table works too / Free","Another trident on an anvil / Enchantments on the second one cost extra / 65 levels / Too expensive in Survival","XP, if it has Mending / About 8 bottles o’ enchanting / 53 XP"],
+  "elytra": ["Another elytra on a grindstone / Best for this item. A crafting table works too / Free","2 phantom membranes on an anvil / 65 levels / Too expensive in Survival","Another elytra on an anvil / Enchantments on the second one cost extra / 65 levels / Too expensive in Survival","XP, if it has Mending / About 13 bottles o’ enchanting / 91 XP"],
+  "full": []
+},
+"potion": {
+  "start": "/give @p minecraft:potion[potion_contents={custom_effects:[{id:\"minecraft:speed\",amplifier:1,duration:3600}]}]",
+  "three": "/give @p minecraft:potion[potion_contents={custom_effects:[{id:\"minecraft:speed\",duration:3600},{id:\"minecraft:regeneration\",duration:3600},{id:\"minecraft:instant_health\",duration:1}]}]",
+  "levels": "/give @p minecraft:potion[potion_contents={custom_effects:[{id:\"minecraft:speed\",amplifier:1,duration:1510},{id:\"minecraft:regeneration\",amplifier:6,duration:3600},{id:\"minecraft:instant_health\",duration:1}]}]",
+  "splash": "/give @p minecraft:splash_potion[potion_contents={custom_effects:[{id:\"minecraft:speed\",amplifier:1,duration:1510},{id:\"minecraft:regeneration\",amplifier:6,duration:3600},{id:\"minecraft:instant_health\",duration:1}]}]",
+  "arrow": "/give @p minecraft:tipped_arrow[potion_contents={custom_effects:[{id:\"minecraft:speed\",amplifier:1,duration:1510},{id:\"minecraft:regeneration\",amplifier:6,duration:3600},{id:\"minecraft:instant_health\",duration:1}]}]",
+  "named": "/give @p minecraft:tipped_arrow[potion_contents={custom_effects:[{id:\"minecraft:speed\",amplifier:1,duration:1510},{id:\"minecraft:regeneration\",amplifier:6,duration:3600},{id:\"minecraft:instant_health\",duration:1}]},custom_name={\"text\":\"Potion of \\\"Power\\\"\",\"italic\":false,\"color\":\"aqua\"},lore=[{\"text\":\"Brewed\",\"italic\":false},{\"text\":\"in the Nether\",\"italic\":false}]] 3",
+  "named1": "/give @p minecraft:tipped_arrow[potion_contents={custom_effects:[{id:\"minecraft:speed\",amplifier:1,duration:1510},{id:\"minecraft:regeneration\",amplifier:6,duration:3600},{id:\"minecraft:instant_health\",duration:1}]},custom_name='{\"text\":\"Potion of \\\\\"Power\\\\\"\",\"italic\":false,\"color\":\"aqua\"}',lore=['{\"text\":\"Brewed\",\"italic\":false}','{\"text\":\"in the Nether\",\"italic\":false}']] 3",
+  "named0": "/give @p minecraft:tipped_arrow{CustomPotionEffects:[{Id:1b,id:\"minecraft:speed\",Amplifier:1b,Duration:1510},{Id:10b,id:\"minecraft:regeneration\",Amplifier:6b,Duration:3600},{Id:6b,id:\"minecraft:instant_health\",Duration:1}],display:{Name:'{\"text\":\"Potion of \\\\\"Power\\\\\"\",\"italic\":false,\"color\":\"aqua\"}',Lore:['{\"text\":\"Brewed\",\"italic\":false}','{\"text\":\"in the Nether\",\"italic\":false}']}} 3",
+  "faint0": "/give @p minecraft:tipped_arrow{CustomPotionEffects:[{Id:1b,id:\"minecraft:speed\",Amplifier:1b,Duration:1510,Ambient:1b,ShowIcon:0b},{Id:10b,id:\"minecraft:regeneration\",Amplifier:6b,Duration:3600,Ambient:1b,ShowIcon:0b},{Id:6b,id:\"minecraft:instant_health\",Duration:1,Ambient:1b,ShowIcon:0b}],display:{Name:'{\"text\":\"Potion of \\\\\"Power\\\\\"\",\"italic\":false,\"color\":\"aqua\"}',Lore:['{\"text\":\"Brewed\",\"italic\":false}','{\"text\":\"in the Nether\",\"italic\":false}']}} 3",
+  "faint2": "/give @p minecraft:tipped_arrow[potion_contents={custom_effects:[{id:\"minecraft:speed\",amplifier:1,duration:1510,ambient:true,show_icon:false},{id:\"minecraft:regeneration\",amplifier:6,duration:3600,ambient:true,show_icon:false},{id:\"minecraft:instant_health\",duration:1,ambient:true,show_icon:false}]},custom_name={\"text\":\"Potion of \\\"Power\\\"\",\"italic\":false,\"color\":\"aqua\"},lore=[{\"text\":\"Brewed\",\"italic\":false},{\"text\":\"in the Nether\",\"italic\":false}]] 3",
+  "color": "/give @p minecraft:tipped_arrow[potion_contents={custom_color:3385975,custom_effects:[{id:\"minecraft:speed\",amplifier:1,duration:1510,ambient:true,show_icon:false},{id:\"minecraft:regeneration\",amplifier:6,duration:3600,ambient:true,show_icon:false},{id:\"minecraft:instant_health\",duration:1,ambient:true,show_icon:false}]},custom_name={\"text\":\"Potion of \\\"Power\\\"\",\"italic\":false,\"color\":\"aqua\"},lore=[{\"text\":\"Brewed\",\"italic\":false},{\"text\":\"in the Nether\",\"italic\":false}]] 3",
+  "cloud2": "/summon minecraft:area_effect_cloud ~ ~ ~ {Radius:3f,Duration:600,potion_contents:{custom_color:3385975,custom_effects:[{id:\"minecraft:speed\",amplifier:1,duration:1510,ambient:true,show_icon:false},{id:\"minecraft:regeneration\",amplifier:6,duration:3600,ambient:true,show_icon:false},{id:\"minecraft:instant_health\",duration:1,ambient:true,show_icon:false}]}}",
+  "cloudR": "/summon minecraft:area_effect_cloud ~ ~ ~ {Radius:5.5f,Duration:1200,potion_contents:{custom_color:3385975,custom_effects:[{id:\"minecraft:speed\",amplifier:1,duration:1510,ambient:true,show_icon:false},{id:\"minecraft:regeneration\",amplifier:6,duration:3600,ambient:true,show_icon:false},{id:\"minecraft:instant_health\",duration:1,ambient:true,show_icon:false}]}}",
+  "cloud0": "/summon minecraft:area_effect_cloud ~ ~ ~ {Radius:5.5f,Duration:1200,Effects:[{Id:1b,id:\"minecraft:speed\",Amplifier:1b,Duration:1510,Ambient:1b,ShowIcon:0b},{Id:10b,id:\"minecraft:regeneration\",Amplifier:6b,Duration:3600,Ambient:1b,ShowIcon:0b},{Id:6b,id:\"minecraft:instant_health\",Duration:1,Ambient:1b,ShowIcon:0b}],Color:3385975}",
+  "java0": ["/effect give @p minecraft:speed 1000000 1","/effect give @p minecraft:regeneration 180 6","/effect give @p minecraft:instant_health 1 0","/effect give @p minecraft:glowing 180 0"],
+  "java2": ["/effect give @p minecraft:speed infinite 1","/effect give @p minecraft:regeneration 180 6","/effect give @p minecraft:instant_health 1 0","/effect give @p minecraft:glowing 180 0"],
+  "javaNone": ["/effect give @p minecraft:speed infinite 1 true","/effect give @p minecraft:regeneration 180 6 true","/effect give @p minecraft:instant_health 1 0 true","/effect give @p minecraft:glowing 180 0 true"],
+  "bedrock": ["/effect @p speed infinite 1 true","/effect @p regeneration 180 6 true","/effect @p instant_health 1 0 true"]
+},
+"tellraw": {
+  "start2": "/tellraw @a [\"\",{text:\"[Parchrome] \",color:\"gold\",bold:true},{text:\"Welcome, \",color:\"gray\"},{selector:\"@p\",color:\"yellow\"},{text:\"! \",color:\"gray\"},{text:\"Click to see the rules\",color:\"aqua\",underlined:true,click_event:{action:\"run_command\",command:\"/trigger rules\"},hover_event:{action:\"show_text\",value:\"Opens the server rules\"}}]",
+  "start1": "/tellraw @a [\"\",{\"text\":\"[Parchrome] \",\"color\":\"gold\",\"bold\":true},{\"text\":\"Welcome, \",\"color\":\"gray\"},{\"selector\":\"@p\",\"color\":\"yellow\"},{\"text\":\"! \",\"color\":\"gray\"},{\"text\":\"Click to see the rules\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/trigger rules\"},\"hoverEvent\":{\"action\":\"show_text\",\"contents\":\"Opens the server rules\"}}]",
+  "start0": "/tellraw @a [\"\",{\"text\":\"[Parchrome] \",\"color\":\"gold\",\"bold\":true},{\"text\":\"Welcome, \",\"color\":\"gray\"},{\"selector\":\"@p\",\"color\":\"yellow\"},{\"text\":\"! \",\"color\":\"gray\"},{\"text\":\"Click to see the rules\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/trigger rules\"},\"hoverEvent\":{\"action\":\"show_text\",\"value\":\"Opens the server rules\"}}]",
+  "start3": "/tellraw @a {\"rawtext\":[{\"text\":\"§6§l\"},{\"text\":\"[Parchrome] \"},{\"text\":\"§r\"},{\"text\":\"§7\"},{\"text\":\"Welcome, \"},{\"text\":\"§r\"},{\"text\":\"§e\"},{\"selector\":\"@p\"},{\"text\":\"§r\"},{\"text\":\"§7\"},{\"text\":\"! \"},{\"text\":\"§r\"},{\"text\":\"§b\"},{\"text\":\"Click to see the rules\"},{\"text\":\"§r\"}]}",
+  "title": ["/title @a times 10 70 20","/title @a title [\"\",{text:\"[Parchrome] \",color:\"gold\",bold:true},{text:\"Welcome, \",color:\"gray\"},{selector:\"@p\",color:\"yellow\"},{text:\"! \",color:\"gray\"},{text:\"Click to see the rules\",color:\"aqua\",underlined:true}]"],
+  "titleB": ["/title @a times 10 70 20","/titleraw @a title {\"rawtext\":[{\"text\":\"§6§l\"},{\"text\":\"[Parchrome] \"},{\"text\":\"§r\"},{\"text\":\"§7\"},{\"text\":\"Welcome, \"},{\"text\":\"§r\"},{\"text\":\"§e\"},{\"selector\":\"@p\"},{\"text\":\"§r\"},{\"text\":\"§7\"},{\"text\":\"! \"},{\"text\":\"§r\"},{\"text\":\"§b\"},{\"text\":\"Click to see the rules\"},{\"text\":\"§r\"}]}"],
+  "subtitle": ["/title @a times 10 100 20","/title @a subtitle [\"\",{text:\"[Parchrome] \",color:\"gold\",bold:true},{text:\"Welcome, \",color:\"gray\"},{selector:\"@p\",color:\"yellow\"},{text:\"! \",color:\"gray\"},{text:\"Click to see the rules\",color:\"aqua\",underlined:true}]","/title @a title \"\""],
+  "actionbar": "/title @r actionbar [\"\",{text:\"[Parchrome] \",color:\"gold\",bold:true},{text:\"Welcome, \",color:\"gray\"},{selector:\"@p\",color:\"yellow\"},{text:\"! \",color:\"gray\"},{text:\"Click to see the rules\",color:\"aqua\",underlined:true}]",
+  "scoreKey": "/tellraw @r [\"\",{text:\"[Parchrome] \",color:\"gold\",bold:true},{text:\"Welcome, \",color:\"gray\"},{selector:\"@p\",color:\"yellow\"},{text:\"! \",color:\"gray\"},{text:\"Cl\",color:\"aqua\",underlined:true,click_event:{action:\"run_command\",command:\"/trigger rules\"},hover_event:{action:\"show_text\",value:\"Opens the server rules\"}},{text:\"ick to see the rules\",color:\"aqua\",bold:true,underlined:true,click_event:{action:\"run_command\",command:\"/trigger rules\"},hover_event:{action:\"show_text\",value:\"Opens the server rules\"}},{score:{name:\"@s\",objective:\"kills\"}},{keybind:\"key.jump\"}]",
+  "scoreKey0": "/tellraw @r [\"\",{\"text\":\"[Parchrome] \",\"color\":\"gold\",\"bold\":true},{\"text\":\"Welcome, \",\"color\":\"gray\"},{\"selector\":\"@p\",\"color\":\"yellow\"},{\"text\":\"! \",\"color\":\"gray\"},{\"text\":\"Cl\",\"color\":\"aqua\",\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/trigger rules\"},\"hoverEvent\":{\"action\":\"show_text\",\"value\":\"Opens the server rules\"}},{\"text\":\"ick to see the rules\",\"color\":\"aqua\",\"bold\":true,\"underlined\":true,\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/trigger rules\"},\"hoverEvent\":{\"action\":\"show_text\",\"value\":\"Opens the server rules\"}},{\"score\":{\"name\":\"@s\",\"objective\":\"kills\"}},{\"keybind\":\"key.jump\"}]",
+  "scoreKey3": "/tellraw @r {\"rawtext\":[{\"text\":\"§6§l\"},{\"text\":\"[Parchrome] \"},{\"text\":\"§r\"},{\"text\":\"§7\"},{\"text\":\"Welcome, \"},{\"text\":\"§r\"},{\"text\":\"§e\"},{\"selector\":\"@p\"},{\"text\":\"§r\"},{\"text\":\"§7\"},{\"text\":\"! \"},{\"text\":\"§r\"},{\"text\":\"§b\"},{\"text\":\"Cl\"},{\"text\":\"§r\"},{\"text\":\"§b§l\"},{\"text\":\"ick to see the rules\"},{\"text\":\"§r\"},{\"score\":{\"name\":\"@s\",\"objective\":\"kills\"}},{\"text\":\"Space\"}]}",
+  "text": "[Parchrome] Welcome, @p! Click to see the rules{score:kills}{key.jump}"
+},
+"sign": {
+  "start3": "/give @p minecraft:oak_sign[block_entity_data={id:\"minecraft:sign\",front_text:{messages:[\"Welcome to\",{text:\"Parchrome\",bold:true},\"Spawn is\",\"this way\"],color:\"orange\"}}]",
+  "start2": "/give @p minecraft:oak_sign[block_entity_data={id:\"minecraft:sign\",front_text:{messages:['\"Welcome to\"','{\"text\":\"Parchrome\",\"bold\":true}','\"Spawn is\"','\"this way\"'],color:\"orange\"}}]",
+  "start1": "/give @p minecraft:oak_sign{BlockEntityTag:{front_text:{messages:['\"Welcome to\"','{\"text\":\"Parchrome\",\"bold\":true}','\"Spawn is\"','\"this way\"'],color:\"orange\"}}}",
+  "start0": "/give @p minecraft:oak_sign{BlockEntityTag:{Text1:'\"Welcome to\"',Text2:'{\"text\":\"Parchrome\",\"bold\":true}',Text3:'\"Spawn is\"',Text4:'\"this way\"',Color:\"orange\"}}",
+  "rich3": "/give @p minecraft:cherry_hanging_sign[block_entity_data={id:\"minecraft:hanging_sign\",front_text:{messages:[{text:\"Welcome to\",click_event:{action:\"run_command\",command:\"say hi\"}},{text:\"Parchrome\",bold:true},\"Spawn is\",{text:\"this way\",italic:true}],color:\"light_blue\",has_glowing_text:true},is_waxed:true,allow_op_features:true}]",
+  "back3": "/give @p minecraft:cherry_hanging_sign[block_entity_data={id:\"minecraft:hanging_sign\",front_text:{messages:[{text:\"Welcome to\",click_event:{action:\"run_command\",command:\"say hi\"}},{text:\"Parchrome\",bold:true},\"Spawn is\",{text:\"this way\",italic:true}],color:\"light_blue\",has_glowing_text:true},back_text:{messages:[\"Bye it's\",\"\",\"\",\"\"]},is_waxed:true,allow_op_features:true}]",
+  "back2": "/give @p minecraft:cherry_hanging_sign[block_entity_data={id:\"minecraft:hanging_sign\",front_text:{messages:['{\"text\":\"Welcome to\",\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/say hi\"}}','{\"text\":\"Parchrome\",\"bold\":true}','\"Spawn is\"','{\"text\":\"this way\",\"italic\":true}'],color:\"light_blue\",has_glowing_text:1b},back_text:{messages:['\"Bye it\\'s\"','\"\"','\"\"','\"\"']},is_waxed:1b}]",
+  "back1": "/give @p minecraft:cherry_hanging_sign{BlockEntityTag:{front_text:{messages:['{\"text\":\"Welcome to\",\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/say hi\"}}','{\"text\":\"Parchrome\",\"bold\":true}','\"Spawn is\"','{\"text\":\"this way\",\"italic\":true}'],color:\"light_blue\",has_glowing_text:1b},back_text:{messages:['\"Bye it\\'s\"','\"\"','\"\"','\"\"']},is_waxed:1b}}",
+  "place": "/setblock 10 ~ -4 minecraft:cherry_hanging_sign[rotation=2]{front_text:{messages:[{text:\"Welcome to\",click_event:{action:\"run_command\",command:\"say hi\"}},{text:\"Parchrome\",bold:true},\"Spawn is\",{text:\"this way\",italic:true}],color:\"light_blue\",has_glowing_text:true},back_text:{messages:[\"Bye it's\",\"\",\"\",\"\"]},is_waxed:true,allow_op_features:true}",
+  "wall": "/setblock 10 ~ -4 minecraft:cherry_wall_hanging_sign[facing=west]{front_text:{messages:[{text:\"Welcome to\",click_event:{action:\"run_command\",command:\"say hi\"}},{text:\"Parchrome\",bold:true},\"Spawn is\",{text:\"this way\",italic:true}],color:\"light_blue\",has_glowing_text:true},back_text:{messages:[\"Bye it's\",\"\",\"\",\"\"]},is_waxed:true,allow_op_features:true}",
+  "data": "/data merge block 10 ~ -4 {front_text:{messages:[{text:\"Welcome to\",click_event:{action:\"run_command\",command:\"say hi\"}},{text:\"Parchrome\",bold:true},\"Spawn is\",{text:\"this way\",italic:true}],color:\"light_blue\",has_glowing_text:true},back_text:{messages:[\"Bye it's\",\"\",\"\",\"\"]},is_waxed:true,allow_op_features:true}"
+},
+"motd": {
+  "props": "motd=\\            \\u00A76\\u00A7lPARCHROME \\u00A78| \\u00A7aSurvival \\u00A77+ \\u00A7bCreative\\n\\u00A7r              \\u00A7eNew world \\u00A77- \\u00A7fjoin with \\u00A7c\\u00A7lfriends\\u00A7f!",
+  "amp": ["            &6&lPARCHROME &8| &aSurvival &7+ &bCreative","&r              &eNew world &7- &fjoin with &c&lfriends&f!"],
+  "mini": "            <reset><gold><bold>PARCHROME <reset><dark_gray>| <reset><green>Survival <reset><gray>+ <reset><aqua>Creative<newline><reset>              <reset><yellow>New world <reset><gray>- <reset><white>join with <reset><red><bold>friends<reset><white>!",
+  "left": "<gold><bold>PARCHROME <reset><dark_gray>| <reset><green>Survival <reset><gray>+ <reset><aqua>Creative<newline><reset><yellow>New world <reset><gray>- <reset><white>join with <reset><red><bold>friends<reset><white>!",
+  "gradMini": "<gold><bold>Shop<newline><reset><#ff5555><bold>J<reset><#ff6347><bold>o<reset><#ff7139><bold>i<reset><#ff802b><bold>n<reset><#ff8e1c><bold> n<reset><#ff9c0e><bold>o<reset><#ffaa00><bold>w",
+  "gradAmp": ["&6&lShop","&#ff5555&lJ&#ff6347&lo&#ff7139&li&#ff802b&ln&#ff8e1c&l n&#ff9c0e&lo&#ffaa00&lw"],
+  "gradProps": "motd=\\u00A76\\u00A7lShop\\n\\u00A7c\\u00A7lJ\\u00A7c\\u00A7lo\\u00A7c\\u00A7li\\u00A76\\u00A7ln\\u00A76\\u00A7l n\\u00A76\\u00A7lo\\u00A76\\u00A7lw",
+  "pasted": "motd=\\u00A76\\u00A7lHi \\u00A7rthere\\n\\u00A7bLine 2"
+},
+"skin-editor": {
+  "start": 918348823,
+  "dot": -1495080623,
+  "line": -996213937,
+  "undo": -1495080623,
+  "mirror": -373208235,
+  "fill": 282554487,
+  "dark": -1852497725,
+  "erase": 1413764883,
+  "slim": 222728326
+},
+"skin-lookup": {
+  "0": "/give @p minecraft:skull 1 3 {SkullOwner:\"Notch\"}",
+  "1": "/give @p minecraft:player_head{SkullOwner:\"Notch\"}",
+  "2": "/give @p minecraft:player_head[minecraft:profile={name:\"Notch\"}]",
+  "ids": ["069a79f4-44e9-4726-a5be-fca90e38aaf5","069a79f444e94726a5befca90e38aaf5","[I;110787060,1156138790,-1514210135,238594805]"]
+},
+"seed-map": {
+  "pins": ["Ancient city · -288, -288","Ancient city · -576, -256","Ancient city · 176, -176","Ancient city · 512, 592","Ancient city · 528, -224","Igloo · 576, 656","Shipwreck · -128, 32","Shipwreck · -144, 560","Shipwreck · 176, 160","Trail ruins · 608, 32","Trial chambers · -224, 64","Trial chambers · -304, 576","Trial chambers · -480, -304","Trial chambers · 0, 224","Trial chambers · 128, -528","World spawn · 96, -32"],
+  "hash": "#seed=12345&v=1.21.4&dim=overworld&x=0&z=0&zoom=-1",
+  "nether": ["Bastion remnant · -272, -128","Bastion remnant · -336, 128","Bastion remnant · 176, -256","Bastion remnant · 192, 320","Bastion remnant · 448, 16","Nether fortress · -208, -592","Nether fortress · -656, -224","Nether fortress · -672, 16","Nether fortress · 112, 672","Nether fortress · 96, -512","Ruined portal · -256, 656","Ruined portal · -544, 240","Ruined portal · -560, -256","Ruined portal · 0, -288","Ruined portal · 16, 0","Ruined portal · 656, 272"]
+}
+}

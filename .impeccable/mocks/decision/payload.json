@@ -1,0 +1,83 @@
+{
+  "title": "Minecraft lobby: pick the layout",
+  "question": "Three layouts for /minecraft, all in the site's own look (CoC and Genshin). Each hero is about 560px tall, a third shorter than today's. Pick one, or re-roll.",
+  "options": [
+    {
+      "id": "crafting",
+      "kind": "assigned",
+      "label": "Crafting Table",
+      "kicker": "THE ROLL",
+      "thesis": "The hero is a working crafting grid: nine slots are the nine places to go, and the output slot is the page you get.",
+      "palette": [
+        "#0c0a0b",
+        "#141518",
+        "#c23b3b",
+        "#e86a6a",
+        "#ffaa00"
+      ],
+      "materials": [
+        "raised dark keys",
+        "sunken slot wells",
+        "Nether art",
+        "pixel item icons"
+      ],
+      "viewport": "Short Nether hero: title and Piglin line on the left, a 3x3 crafting grid with an output slot on the right, then a CoC-style live versions strip.",
+      "risk": "The grid only shows nine places at once, so the other tools sit one click away under All tools.",
+      "html": ".impeccable/mocks/decision/crafting.html"
+    },
+    {
+      "id": "patchday",
+      "kind": "dealt",
+      "label": "Patch Day",
+      "thesis": "The live Java version is the headline, so the page reads as up to date the moment it opens.",
+      "palette": [
+        "#0c0a0b",
+        "#141518",
+        "#c23b3b",
+        "#ffffff",
+        "#55ff55"
+      ],
+      "materials": [
+        "monumental version number",
+        "Piglin cutout",
+        "raised dark cards"
+      ],
+      "viewport": "26.4.1 at monumental scale with how many days ago it shipped, a search box for tools, worlds and commands, the Piglin standing at the right, and three version-ready tools under it.",
+      "risk": "On a slow week the version number is old news, so the search has to carry the hero.",
+      "html": ".impeccable/mocks/decision/patchday.html"
+    },
+    {
+      "id": "title",
+      "kind": "dealt",
+      "label": "Title Screen",
+      "thesis": "The hero is the game's own title screen: the menu buttons are the site's sections, and a yellow splash line keeps the Piglin's humour in one place.",
+      "palette": [
+        "#0c0a0b",
+        "#2a2c35",
+        "#c23b3b",
+        "#ffff55",
+        "#ffffff"
+      ],
+      "materials": [
+        "panorama art",
+        "stacked menu keys",
+        "yellow splash text",
+        "corner version string"
+      ],
+      "viewport": "A centred title over the Nether panorama, a tilted yellow splash, then a stack of wide keys (Tools, Worlds & Seeds, Packs & Shaders, Commands), with the version string in the bottom corner as in game.",
+      "risk": "The centred stack is the one layout here that CoC and Genshin don't use, so it stands apart from the other lobbies.",
+      "html": ".impeccable/mocks/decision/title.html"
+    }
+  ],
+  "reroll": {
+    "registers": [
+      "safer",
+      "bolder"
+    ]
+  },
+  "buildPath": {
+    "value": "code",
+    "toggle": false
+  },
+  "steer": true
+}

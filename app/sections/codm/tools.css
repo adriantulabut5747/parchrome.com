@@ -1,0 +1,134 @@
+/* /call-of-duty-mobile/tools (Dec 23 2026), on the lobby's pieces (lobby.css: .cw, .cw-box, .cw-meter, .cw-try).
+   Two big cards over four small ones, on the same gutters. Folds by the page column, as the lobby does. */
+.cwt-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 14px; padding: 0 var(--side); }
+.cwt-card { display: flex; flex-direction: column; min-width: 0; padding: 10px 10px 16px; transition: background-color 0.15s ease; }
+.cwt-card.is-big { grid-column: span 2; }
+.cw .cwt-card h2 { margin: 15px 6px 0; font: 700 17px/1.25 var(--so); color: #f2f3f5; }
+.cw .cwt-card p { margin: 4px 6px 0; font-size: 13.5px; line-height: 1.5; color: #a2a7b0; text-wrap: balance; }
+
+/* The banner's Ghost, shown at the picture's own 16:9 so the fade always starts at his hood, past the glitch strips
+   painted left of it. 1.2 x the box's height at least, or the top would show. */
+.cw .cwt-ghost { top: 50%; width: max(64%, 420px); height: auto; aspect-ratio: 16 / 9; translate: 0 -42%; -webkit-mask-image: linear-gradient(90deg, transparent 64.5%, #000 80%); mask-image: linear-gradient(90deg, transparent 64.5%, #000 80%); }
+
+/* the small picture of the tool: one height per row */
+.cwt-view { position: relative; display: grid; align-items: center; height: 132px; overflow: hidden; border-radius: 7px; background: #0d0e10; }
+.is-big .cwt-view { height: 184px; }
+
+/* Gun Stats: two guns, how long each needs */
+.cw .cwt-duel > p { margin: 0; padding: 0 18px; font-size: 12.5px; line-height: 38px; }
+.cwt-duel > div { display: grid; grid-template-columns: 32% minmax(0, 1fr) 82px; align-items: center; gap: 16px; height: 73px; padding: 0 18px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.cwt-duel img { width: 100%; height: 52px; object-fit: contain; transition: transform 0.25s var(--lb-ease); }
+.cwt-duel > div:last-child img { -webkit-mask-image: linear-gradient(#000 78%, transparent 96%); mask-image: linear-gradient(#000 78%, transparent 96%); } /* the USS 9's grip is cut off flat in the screenshot */
+.cwt-duel b { display: block; font: 700 14px/1 var(--so); color: #f2f3f5; }
+.cwt-duel b + .cw-meter { margin-top: 9px; }
+.cwt-duel strong { font: 800 24px/1 var(--ox); text-align: right; white-space: nowrap; color: #fff; }
+.cwt-duel strong small { margin-left: 4px; font: 600 12px/1 var(--so); color: #9197a1; }
+.cwt-duel .is-fast .cw-meter i { background: var(--lb-red-hover); }
+.cwt-duel .is-fast strong { color: var(--lb-red-text); }
+
+/* Season Countdown: the season's own picture and the live days */
+.cwt-clock { height: 100%; }
+.cwt-clock > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform 0.35s var(--lb-ease); }
+.cwt-clock::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 10, 11, 0.96) 12%, rgba(10, 10, 11, 0.62) 46%, rgba(10, 10, 11, 0) 82%); }
+.cwt-clock > div { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 16px; }
+.cwt-clock strong { display: block; font: 800 28px/1 var(--ox); color: #fff; }
+.cwt-clock small { display: block; margin: 6px 0 12px; font-size: 13px; line-height: 1.35; color: #d4d6da; }
+.cwt-clock .cw-meter i { background: var(--lb-red-hover); }
+
+/* Sensitivity: the page's own starting numbers */
+.cw .cwt-slide { display: grid; gap: 14px; padding: 0 14px; }
+.cwt-slide li { display: grid; grid-template-columns: 58px minmax(0, 1fr) 26px; align-items: center; gap: 10px; font: 600 12px/1 var(--so); color: #a2a7b0; }
+.cwt-slide b { font: 700 13px/1 var(--ox); text-align: right; color: #f2f3f5; }
+.cwt-slide i { position: relative; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #9aa1ac calc(var(--v) * 100%), #24262c 0); }
+.cwt-slide i::before { content: ''; position: absolute; left: calc(var(--v) * 100%); top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #f2f3f5; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.7); transition: transform 0.25s var(--lb-ease); }
+
+/* HUD Settings: the buttons in the page's own finger colours (--hd, settings.css) */
+.cwt-hud { display: block; box-sizing: border-box; width: calc(100% - 20px); max-width: 224px; margin: 0 auto; border: 3px solid #050506; border-radius: 13px; background: linear-gradient(170deg, #33353b, #17181b); }
+.cwt-hud rect { fill: rgba(255, 255, 255, 0.07); }
+.cwt-hud circle { fill: color-mix(in srgb, var(--hd) 30%, #0f1013); stroke: var(--hd); stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: transform 0.25s var(--lb-ease); }
+
+/* Color Codes */
+.cwt-paint { text-align: center; }
+.cwt-paint b { display: block; font: 700 26px/1 var(--so); color: var(--c); transition: transform 0.25s var(--lb-ease); }
+.cwt-paint code { display: block; margin: 9px 0 15px; font: 600 12px/1 var(--ox); letter-spacing: 0.04em; color: #a2a7b0; }
+.cwt-paint > span { display: flex; justify-content: center; gap: 8px; }
+.cwt-paint i { width: 16px; height: 16px; border-radius: 5px; }
+.cwt-paint .is-on { box-shadow: 0 0 0 2px #0f1013, 0 0 0 4px #f2f3f5; }
+
+/* Bot Checker */
+.cwt-bot { display: grid; justify-items: center; gap: 11px; padding: 0 14px; }
+.cwt-bot .cw-ic { width: 62px; height: 62px; transition: transform 0.25s var(--lb-ease); }
+.cwt-bot > span:last-child { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; width: 100%; max-width: 230px; height: 32px; padding: 0 10px 0 12px; border: 2px solid var(--lb-edge); border-radius: 7px; background: var(--lb-box); font-size: 12.5px; color: #9197a1; }
+.cwt-bot svg { width: 16px; height: 16px; fill: none; stroke: #c9ccd2; stroke-width: 2.2; stroke-linecap: round; }
+
+/* the two that work on this page */
+.cw.cwt .cw-try { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cw.cwt .cw-try > div:last-child { grid-column: auto; }
+@container cw (min-width: 741px) { /* two columns: the camos keep the lobby's wide rows, tall enough to reach the button */
+  .cw.cwt .cw-camos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cw.cwt .cw-camos button { flex-direction: row; gap: 9px; height: 44px; padding: 0 9px; font-size: 13px; letter-spacing: 0; }
+  .cw.cwt .cw-camos .cw-ic { width: 26px; height: 26px; }
+}
+
+/* other people's sites */
+.cwt-sites { overflow: hidden; }
+.cwt-sites li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.cwt-sites a { display: grid; grid-template-columns: 36px 200px minmax(0, 1fr) auto 18px; align-items: center; gap: 16px; min-height: 64px; padding: 0 20px; transition: background-color 0.15s ease; }
+.cwt-sites a:focus-visible { outline-offset: -3px; }
+.cwt-sites img { border-radius: 8px; }
+.cwt-sites b { font: 700 15px/1.3 var(--so); color: #f2f3f5; }
+.cwt-sites span { color: #a2a7b0; }
+.cwt-sites small { font-size: 13px; color: #9197a1; }
+.cwt-sites svg { width: 18px; height: 18px; fill: none; stroke: #9197a1; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--lb-ease), stroke 0.15s ease; }
+
+@media (hover: hover) {
+  .cwt-card:hover, .cwt-sites a:hover { background: var(--lb-box2); }
+  .cwt-card:hover .cwt-duel img { transform: translateX(6px); }
+  .cwt-card:hover .cwt-clock > img { transform: scale(1.03); }
+  .cwt-card:hover .cwt-slide i::before { transform: scale(1.25); }
+  .cwt-card:hover .cwt-hud circle { transform: scale(1.12); }
+  .cwt-card:hover .cwt-paint b { transform: scale(1.06); }
+  .cwt-card:hover .cwt-bot .cw-ic { transform: translateY(-3px); }
+  .cwt-sites a:hover svg { stroke: #fff; transform: translate(2px, -2px); }
+}
+
+@container cw (max-width: 880px) {
+  .cwt-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cwt-card.is-big { grid-column: auto; }
+  .cwt-view { height: 150px; }
+  .is-big .cwt-view { height: 176px; }
+  .cw .cwt-duel > p { padding: 0 12px; line-height: 34px; }
+  .cwt-duel > div { grid-template-columns: 32% minmax(0, 1fr) 70px; gap: 10px; height: 71px; padding: 0 12px; }
+  .cwt-sites a { grid-template-columns: 36px minmax(0, 1fr) auto 18px; gap: 2px 14px; padding: 12px 16px; }
+  .cwt-sites img { grid-row: 1 / 3; }
+  .cwt-sites b { align-self: end; }
+  .cwt-sites span { grid-area: 2 / 2; align-self: start; font-size: 13.5px; }
+  .cwt-sites :is(small, svg) { grid-row: 1 / 3; }
+}
+@container cw (max-width: 740px) {
+  .cw.cwt .cw-try { grid-template-columns: minmax(0, 1fr); }
+  .cw.cwt .cw-camos button { font-size: 12px; }
+}
+@container cw (max-width: 640px) {
+  .cwt-card.is-big { grid-column: 1 / -1; }
+  .cwt-sites a { grid-template-columns: 36px minmax(0, 1fr) 18px; }
+  .cwt-sites small { display: none; }
+  .cwt-sites svg { grid-column: 3; }
+}
+@container cw (max-width: 520px) {
+  .cw .cwt-ghost { width: 320px; }
+  .cwt .pb .pb-desc { max-width: 210px; } /* clear of his face */
+  .cwt-tools { gap: 10px; margin-top: 10px; }
+  .cwt-card { padding: 8px 8px 14px; }
+  .cw .cwt-card :is(h2, p) { margin-right: 4px; margin-left: 4px; }
+  .cw .cwt-card h2 { margin-top: 12px; font-size: 16px; }
+  .cw .cwt-card p { font-size: 13px; }
+  .cwt-view { height: 118px; }
+  .is-big .cwt-view { height: 164px; }
+  .cwt-duel > div { height: 65px; }
+  .cw .cwt-slide { gap: 12px; padding: 0 10px; }
+  .cwt-slide li { grid-template-columns: 55px minmax(0, 1fr) 23px; gap: 9px; font-size: 11.5px; }
+}
+/* Gun Stats' distance slider (public/codm-tools.css): a light knob, so it reads on the dark groove */
+.coc-main .gs-dist input::-webkit-slider-thumb { background: var(--lb-line); }
+.coc-main .gs-dist input::-moz-range-thumb { background: var(--lb-line); }

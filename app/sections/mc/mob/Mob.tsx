@@ -6,55 +6,127 @@
 // same way the old page did. Nothing on this page re-renders through React.
 import { useEffect } from 'react';
 import { ToolPage } from '../Hero';
+import { Ready } from '../Ready';
+import { MOBS } from './ready';
 import { mountMob } from './engine';
+import '../bench.css';
+import './mob.css';
+
+const PICS = import.meta.glob<string>('./ready/*.webp', { eager: true, query: '?no-inline', import: 'default' });
 
 export function Mob() {
   useEffect(() => mountMob(), []);
   return (
-    <ToolPage title="Mob Generator">
-        <div className="mch-frame mt-wrap">
+    <ToolPage title="Mob Generator" intro="Any mob with your own name, gear, stats and riders, ready to summon.">
+        <div className="mb mb--pin mt-wrap" id="mobGen">
           {/* MOB SUMMON (Oct 13 2026): mc-mob.js + mc-mobs.json (mobs, default attributes and effects
                read from the 26.3 game files). 3D preview: mc-mob3d.js. */}
-          <section className="mt-app" id="mc-tool" aria-label="Mob summon generator">
-            <div className="mt-box mt-set">
-              {/* Build bar (moved into the settings box Oct 19): the current mob (a button: egg in an
-                   inventory slot) and Share / Reset. "Change mob" opens the mob picker dialog (#mtPickDlg).
-                   A rider's Edit moves .mt-set into #mtRiderDlg, so the dialog hides this bar. */}
-              <div className="mt-picker" role="group" aria-label="Mob">
-                <div className="mt-pick-row">
-                  <button type="button" className="mt-pick-toggle" id="mtPickToggle" aria-haspopup="dialog" aria-controls="mtPickDlg">
-                    <span className="mt-well">
-                      <img id="mtPickEgg" src="/minecrafticons/eggs/villager.png" alt="" width="32" height="32" />
-                    </span>
-                    {' '}
-                    <span className="mt-pick-cur" id="mtPickCur" />
-                    {' '}
-                    <span className="mt-pick-act">
-                      <span>Change mob</span>
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 8h13l-3-3M20 16H7l3 3" />
-                      </svg>
-                    </span>
-                  </button>
+          <section className="mt-app mb-bench" id="mc-tool" aria-label="Mob summon generator">
+            <aside className="mt-out mb-left" aria-label="Result">
+              <div className="mt-prev">
+                <div className="mt-stage mb-stage" id="mobStage">
+                  {/* mc-mob3d.js sizes the 3D view to the canvas's parent (.mt-view) and puts .no-3d on it.
+                       The view starts below a strip at the top, so the name tag sits over the head like in game. */}
+                  {/* is-loading: mc-mob3d.js holds a model back until its textures are in; .mt-load shows if that takes a moment. */}
+                  <div className="mt-view is-3d is-loading">
+                    <canvas id="mob3d" tabIndex={0} aria-label="3D preview of the mob. Use the left and right arrow keys to turn." />
+                    <div className="mt-load" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </div>
+                    <div className="mt-card">
+                      <img className="mt-egg" id="mobEgg" alt="" />
+                    </div>
+                  </div>
                   {' '}
-                  <div className="mt-pick-acts">
-                    <button type="button" className="mt-btn" id="mtShare">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
-                        <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
-                      </svg>
-                      <span>Share build</span>
-                    </button>
+                  <b className="mt-nametag" id="mobCardName" hidden />
+                  {' '}
+                  <div className="mt-hud">
+                    <span className="mt-type" id="mobCardType" />
                     {' '}
-                    <button type="button" className="mt-btn" id="mtReset">
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5" />
-                        <path d="M3.5 3.5v5h5" />
-                      </svg>
-                      <span>Reset</span>
-                    </button>
+                    <span className="mt-pips" id="mobArmor" aria-hidden="true" />
+                    {' '}
+                    <span className="mt-pips" id="mobHearts" aria-hidden="true" />
+                  </div>
+                  {' '}
+                  <span className="mt-drag">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" />
+                      <path d="M18 3v4h-4M6 21v-4h4" />
+                    </svg>
+                    Drag to turn
+                  </span>
+                </div>
+                <dl className="mt-stats" id="mobStats" />
+              </div>
+              <div className="mt-cmd mb-cmd">
+                <div className="mb-cmdline">
+                  <div className="mb-codebox">
+                    <span>Command</span>
+                    <code className="mt-code" id="mobCmd" tabIndex={0} aria-label="Command">Loading…</code>
+                  </div>
+                  <button type="button" className="mch-copy mb-copy" id="mobCopy" data-copy="" aria-label="Copy the command">
+                    <span>Copy</span>
+                  </button>
+                </div>
+                <div className="mb-opts mt-cmd-opts">
+                  <p className="mb-warn" id="mobMeta" role="status" hidden />
+                  <div className="mt-seg" id="mobOut" role="group" aria-label="Command type">
+                    <button type="button" data-out="summon" aria-pressed="true">Summon</button>
+                    <button type="button" data-out="egg" aria-pressed="false">Spawn egg</button>
+                    <button type="button" data-out="spawner" aria-pressed="false">Spawner</button>
+                    <button type="button" data-out="bedrock" aria-pressed="false">Bedrock</button>
+                  </div>
+                  <label className="mt-ver-pick" id="mobVer">
+                    <span className="mt-l">Java version</span>
+                    {' '}
+                    <select className="mt-in" id="mobVerSel">
+                      <option value="3">1.21.5 and newer (26.x too)</option>
+                      <option value="2">1.21.2 to 1.21.4</option>
+                      <option value="1">1.20.5 to 1.21.1</option>
+                      <option value="0">1.16 to 1.20.4</option>
+                    </select>
+                  </label>
+                  <div className="mt-grid3 mt-sp" id="mobSpawner" hidden>
+                    <label className="mt-f">
+                      <span className="mt-l">Mobs per spawn</span>
+                      <input className="mt-in" id="mobSpCount" type="number" min="1" placeholder="4" />
+                    </label>
+                    {' '}
+                    <label className="mt-f">
+                      <span className="mt-l">Player within</span>
+                      <input className="mt-in" id="mobSpRange" type="number" min="1" placeholder="16" />
+                    </label>
+                    {' '}
+                    <label className="mt-f">
+                      <span className="mt-l">Max nearby</span>
+                      <input className="mt-in" id="mobSpMax" type="number" min="1" placeholder="6" />
+                    </label>
+                  </div>
+                  <ul className="mt-notes" id="mobNotes" />
+                </div>
+                <p className="mt-vh" id="mtLive" aria-live="polite" />
+              </div>
+            </aside>
+            <div className="mt-set mb-panel">
+              {/* The current mob (opens the picker, #mtPickDlg) with Share / Reset over it.
+                   A rider's Edit moves .mt-set into #mtRiderDlg, so the dialog hides this part. */}
+              <div className="mt-picker mb-group" role="group" aria-label="Mob">
+                <div className="mb-head">
+                  <h2>Mob</h2>
+                  <div className="mb-acts">
+                    <button type="button" id="mtShare"><span>Share build</span></button>
+                    <button type="button" id="mtReset"><span>Reset</span></button>
                   </div>
                 </div>
+                <button type="button" className="mt-pick-toggle" id="mtPickToggle" aria-haspopup="dialog" aria-controls="mtPickDlg">
+                  <span className="mt-well">
+                    <img id="mtPickEgg" src="/minecrafticons/eggs/villager.png" alt="" width="32" height="32" />
+                  </span>
+                  <span className="mt-pick-cur" id="mtPickCur" />
+                  <span className="mt-pick-act">Change mob</span>
+                </button>
               </div>
               <div className="mch-tabs mt-tabs" role="tablist" aria-label="Mob settings">
                 <button type="button" className="mch-tab is-on" role="tab" id="mtTabDet" aria-selected="true" aria-controls="mtPanDet">
@@ -120,17 +192,6 @@ export function Mob() {
                           <span className="mt-vh">Scrambled</span>
                         </button>
                         {' '}
-                        <span className="mt-ned-sep" aria-hidden="true" />
-                        {' '}
-                        <label className="mt-ned-t" title="Always show the name, not only when you look at the mob">
-                          <input type="checkbox" id="mobShowName" />
-                          <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
-                            <circle cx="12" cy="12" r="3" />
-                          </svg>
-                          <span>Always show</span>
-                        </label>
-                        {' '}
                         <button type="button" className="mt-ned-b mt-ned-clear" id="mobNameClear" title="Clear the style and colour">
                           <svg viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M5 6h11M10.5 6l-3 12M15 14l5 5M20 14l-5 5" />
@@ -147,6 +208,11 @@ export function Mob() {
                         <div className="mt-sws" id="mobNameColor" role="group" aria-labelledby="mtColL" />
                       </div>
                     </div>
+                    <label className="mt-tg">
+                      <input type="checkbox" id="mobShowName" />
+                      <span className="mt-sw" aria-hidden="true" />
+                      Show the name from far away
+                    </label>
                     {/* Names the game treats specially (mc-mob.js TRICKS): one click names the mob. */}
                     <div className="mt-tricks" id="mobTricks" role="group" aria-label="Name tricks" />
                   </fieldset>
@@ -156,13 +222,13 @@ export function Mob() {
                       <label className="mt-tg">
                         <input type="checkbox" data-flag="PersistenceRequired" />
                         <span className="mt-sw" aria-hidden="true" />
-                        Never despawns
+                        Stays forever
                       </label>
                       {' '}
                       <label className="mt-tg">
                         <input type="checkbox" data-flag="NoAI" />
                         <span className="mt-sw" aria-hidden="true" />
-                        No AI (stands still)
+                        Stands still
                       </label>
                       {' '}
                       <label className="mt-tg">
@@ -180,7 +246,7 @@ export function Mob() {
                       <label className="mt-tg">
                         <input type="checkbox" data-flag="Glowing" />
                         <span className="mt-sw" aria-hidden="true" />
-                        Glowing outline
+                        Glowing
                       </label>
                       {' '}
                       <label className="mt-tg">
@@ -188,139 +254,144 @@ export function Mob() {
                         <span className="mt-sw" aria-hidden="true" />
                         No gravity
                       </label>
-                      {' '}
-                      <label className="mt-tg">
-                        <input type="checkbox" data-flag="CanPickUpLoot" />
-                        <span className="mt-sw" aria-hidden="true" />
-                        Picks up items
-                      </label>
-                      {' '}
-                      <label className="mt-tg">
-                        <input type="checkbox" data-flag="LeftHanded" />
-                        <span className="mt-sw" aria-hidden="true" />
-                        Left handed
-                      </label>
-                      {' '}
-                      <label className="mt-tg">
-                        <input type="checkbox" data-flag="FallFlying" />
-                        <span className="mt-sw" aria-hidden="true" />
-                        Gliding (elytra pose)
-                      </label>
-                      {' '}
-                      <label className="mt-tg">
-                        <input type="checkbox" data-flag="HasVisualFire" />
-                        <span className="mt-sw" aria-hidden="true" />
-                        Looks on fire (no damage)
-                      </label>
-                      {' '}
-                      <label className="mt-tg">
-                        <input type="checkbox" data-flag="OnGround" />
-                        <span className="mt-sw" aria-hidden="true" />
-                        On ground
-                      </label>
                     </div>
                   </fieldset>
-                  {/* Extra (Oct 19 adds): death loot table (suggestions from mc-mob-lists.json), air, freezing,
-                       facing and a push. data-x inputs write s.x (mc-mob.js XKEYS). */}
-                  <fieldset className="mt-fs" id="mobExtra">
-                    <legend className="mt-lg">Extra</legend>
-                    <div className="mt-grid3 mt-opts">
-                      <div className="mt-f">
-                        <label className="mt-l" htmlFor="mobHealth">
-                          Health now{' '}
-                          <span className="mt-u">half hearts</span>
-                        </label>
-                        <input className="mt-in" id="mobHealth" type="number" min="1" step="any" placeholder="Full" />
-                      </div>
-                      <div className="mt-f">
-                        <label className="mt-l" htmlFor="mobFire">
-                          On fire for{' '}
-                          <span className="mt-u">seconds</span>
-                        </label>
-                        <input className="mt-in" id="mobFire" type="number" min="0" placeholder="0" />
-                      </div>
-                      <div className="mt-f">
-                        <label className="mt-l" htmlFor="mobTags">
-                          Tags{' '}
-                          <span className="mt-u">for /tag and selectors</span>
-                        </label>
-                        <input className="mt-in" id="mobTags" type="text" placeholder="boss arena1" spellCheck="false" />
-                      </div>
-                      <div className="mt-f mt-f--wide">
-                        <label className="mt-l" htmlFor="mobLoot">
-                          Drops when killed{' '}
-                          <span className="mt-u">a loot table, blank = its own drops</span>
+                  {/* Rarely used (Oct 19 adds): more switches, a death loot table (suggestions from mc-mob-lists.json), air,
+                       freezing, facing and a push. data-x inputs write s.x (mc-mob.js XKEYS). */}
+                  <details className="mb-fold">
+                    <summary>More options</summary>
+                    <div>
+                      <div className="mt-grid3">
+                        <label className="mt-tg">
+                          <input type="checkbox" data-flag="CanPickUpLoot" />
+                          <span className="mt-sw" aria-hidden="true" />
+                          Picks up items
                         </label>
                         {' '}
-                        <div className="mt-loot">
-                          <input className="mt-in" id="mobLoot" type="text" list="mobLootList" placeholder="entities/wither_skeleton" spellCheck="false" autoComplete="off" />
-                          <button type="button" className="mt-link" id="mobLootNone">No drops</button>
-                        </div>
-                        <datalist id="mobLootList" />
-                      </div>
-                      <div className="mt-f">
-                        <label className="mt-l" htmlFor="mobAir">
-                          Air{' '}
-                          <span className="mt-u">300 = full</span>
+                        <label className="mt-tg">
+                          <input type="checkbox" data-flag="LeftHanded" />
+                          <span className="mt-sw" aria-hidden="true" />
+                          Left handed
                         </label>
-                        <input className="mt-in" id="mobAir" data-x="air" type="number" step="1" placeholder="300" />
-                      </div>
-                      <div className="mt-f">
-                        <label className="mt-l" htmlFor="mobFrozen">
-                          Frozen{' '}
-                          <span className="mt-u">ticks, 140 = fully</span>
+                        {' '}
+                        <label className="mt-tg">
+                          <input type="checkbox" data-flag="FallFlying" />
+                          <span className="mt-sw" aria-hidden="true" />
+                          Gliding pose
                         </label>
-                        <input className="mt-in" id="mobFrozen" data-x="frozen" type="number" min="0" step="1" placeholder="0" />
-                      </div>
-                      <div className="mt-f">
-                        <span className="mt-l" id="mobRotL">
-                          Facing{' '}
-                          <span className="mt-u">0 = south, tilt -90 up to 90 down</span>
-                        </span>
                         {' '}
-                        <div className="mt-time" role="group" aria-labelledby="mobRotL">
-                          <label>
-                            <input className="mt-in" id="mobYaw" data-x="yaw" type="number" step="any" placeholder="0" aria-label="Facing, degrees (0 = south)" />
-                            <span>deg</span>
-                          </label>
-                          {' '}
-                          <label>
-                            <input className="mt-in" id="mobPitch" data-x="pitch" type="number" min="-90" max="90" step="any" placeholder="0" aria-label="Head tilt, degrees (-90 up, 90 down)" />
-                            <span>tilt</span>
-                          </label>
-                        </div>
-                      </div>
-                      <div className="mt-f mt-f--wide">
-                        <span className="mt-l" id="mobMotL">
-                          Launch it{' '}
-                          <span className="mt-u">blocks per tick, y = up</span>
-                        </span>
+                        <label className="mt-tg">
+                          <input type="checkbox" data-flag="HasVisualFire" />
+                          <span className="mt-sw" aria-hidden="true" />
+                          Looks on fire
+                        </label>
                         {' '}
-                        <div className="mt-time mt-time--3" role="group" aria-labelledby="mobMotL">
-                          <label>
-                            <span>x</span>
-                            <input className="mt-in" data-x="mx" type="number" step="any" placeholder="0" aria-label="Launch speed east (x)" />
-                          </label>
-                          {' '}
-                          <label>
-                            <span>y</span>
-                            <input className="mt-in" data-x="my" type="number" step="any" placeholder="0" aria-label="Launch speed up (y)" />
-                          </label>
-                          {' '}
-                          <label>
-                            <span>z</span>
-                            <input className="mt-in" data-x="mz" type="number" step="any" placeholder="0" aria-label="Launch speed south (z)" />
-                          </label>
-                        </div>
+                        <label className="mt-tg">
+                          <input type="checkbox" data-flag="OnGround" />
+                          <span className="mt-sw" aria-hidden="true" />
+                          On ground
+                        </label>
                       </div>
+                      <fieldset className="mt-fs" id="mobExtra" aria-label="More options">
+                        <div className="mt-grid3 mt-opts">
+                          <div className="mt-f">
+                            <label className="mt-l" htmlFor="mobHealth">
+                              Health now{' '}
+                              <span className="mt-u">half hearts</span>
+                            </label>
+                            <input className="mt-in" id="mobHealth" type="number" min="1" step="any" placeholder="Full" />
+                          </div>
+                          <div className="mt-f">
+                            <label className="mt-l" htmlFor="mobFire">
+                              On fire for{' '}
+                              <span className="mt-u">seconds</span>
+                            </label>
+                            <input className="mt-in" id="mobFire" type="number" min="0" placeholder="0" />
+                          </div>
+                          <div className="mt-f mt-f--wide">
+                            <label className="mt-l" htmlFor="mobTags">
+                              Tags{' '}
+                              <span className="mt-u">for /tag and selectors</span>
+                            </label>
+                            <input className="mt-in" id="mobTags" type="text" placeholder="boss arena1" spellCheck="false" />
+                          </div>
+                          <div className="mt-f mt-f--wide">
+                            <label className="mt-l" htmlFor="mobLoot">
+                              Drops when killed{' '}
+                              <span className="mt-u">a loot table, blank = its own drops</span>
+                            </label>
+                            {' '}
+                            <div className="mt-loot">
+                              <input className="mt-in" id="mobLoot" type="text" list="mobLootList" placeholder="entities/wither_skeleton" spellCheck="false" autoComplete="off" />
+                              <button type="button" className="mt-link" id="mobLootNone">No drops</button>
+                            </div>
+                            <datalist id="mobLootList" />
+                          </div>
+                          <div className="mt-f">
+                            <label className="mt-l" htmlFor="mobAir">
+                              Air{' '}
+                              <span className="mt-u">300 = full</span>
+                            </label>
+                            <input className="mt-in" id="mobAir" data-x="air" type="number" step="1" placeholder="300" />
+                          </div>
+                          <div className="mt-f">
+                            <label className="mt-l" htmlFor="mobFrozen">
+                              Frozen{' '}
+                              <span className="mt-u">ticks, 140 = fully</span>
+                            </label>
+                            <input className="mt-in" id="mobFrozen" data-x="frozen" type="number" min="0" step="1" placeholder="0" />
+                          </div>
+                          <div className="mt-f mt-f--wide">
+                            <span className="mt-l" id="mobRotL">
+                              Facing{' '}
+                              <span className="mt-u">0 = south, tilt -90 up to 90 down</span>
+                            </span>
+                            {' '}
+                            <div className="mt-time" role="group" aria-labelledby="mobRotL">
+                              <label>
+                                <input className="mt-in" id="mobYaw" data-x="yaw" type="number" step="any" placeholder="0" aria-label="Facing, degrees (0 = south)" />
+                                <span>deg</span>
+                              </label>
+                              {' '}
+                              <label>
+                                <input className="mt-in" id="mobPitch" data-x="pitch" type="number" min="-90" max="90" step="any" placeholder="0" aria-label="Head tilt, degrees (-90 up, 90 down)" />
+                                <span>tilt</span>
+                              </label>
+                            </div>
+                          </div>
+                          <div className="mt-f mt-f--wide">
+                            <span className="mt-l" id="mobMotL">
+                              Launch it{' '}
+                              <span className="mt-u">blocks per tick, y = up</span>
+                            </span>
+                            {' '}
+                            <div className="mt-time mt-time--3" role="group" aria-labelledby="mobMotL">
+                              <label>
+                                <span>x</span>
+                                <input className="mt-in" data-x="mx" type="number" step="any" placeholder="0" aria-label="Launch speed east (x)" />
+                              </label>
+                              {' '}
+                              <label>
+                                <span>y</span>
+                                <input className="mt-in" data-x="my" type="number" step="any" placeholder="0" aria-label="Launch speed up (y)" />
+                              </label>
+                              {' '}
+                              <label>
+                                <span>z</span>
+                                <input className="mt-in" data-x="mz" type="number" step="any" placeholder="0" aria-label="Launch speed south (z)" />
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </fieldset>
                     </div>
-                  </fieldset>
+                  </details>
                 </div>
               </div>
               {/* Stats: tick rows. Typing an amount ticks the row; the game default sits on the right. */}
               <div className="mt-pan" id="mtPanSt" role="tabpanel" aria-labelledby="mtTabSt" hidden>
                 <div className="mt-bar">
-                  <p className="mt-hint">Tick a stat to change it. The game's default is on the right.</p>
+                  <p className="mt-hint">Switch a stat on to change it.</p>
                   <button type="button" className="mt-link" id="mobAttrClear">Clear all</button>
                 </div>
                 <ul className="mt-ticks" id="mobAttrs" />
@@ -330,7 +401,7 @@ export function Mob() {
                    settings. Drop slots (Oct 19) are the saddle / body slots a mob never shows: free for loot (mc-mob.js dropSlots). */}
               <div className="mt-pan" id="mtPanGr" role="tabpanel" aria-labelledby="mtTabGr" hidden>
                 <div className="mt-bar">
-                  <p className="mt-hint">Pick a slot, then an item for it.</p>
+                  <p className="mt-hint">Pick a slot, then an item.</p>
                   <div className="mt-acts">
                     <button type="button" className="mt-link" id="mobGear">Full best gear</button>
                     <button type="button" className="mt-link" id="mobGearClear">Clear</button>
@@ -578,120 +649,20 @@ export function Mob() {
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M12 5v14M5 12h14" />
                         </svg>
-                        <span>Put a mob on top</span>
+                        <span>Add on top</span>
                       </button>
                       {' '}
                       <button type="button" className="mt-btn" id="mobMountAdd" aria-haspopup="dialog" aria-controls="mtPickDlg">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M12 5v14M5 12h14" />
                         </svg>
-                        <span>Put a mob underneath</span>
+                        <span>Add underneath</span>
                       </button>
                     </div>
                   </fieldset>
                 </div>
               </div>
             </div>
-            <aside className="mt-out" aria-label="Result">
-              <div className="mt-box mt-prev">
-                <div className="mt-stage" id="mobStage">
-                  {/* mc-mob3d.js sizes the 3D view to the canvas's parent (.mt-view) and puts .no-3d on it.
-                       The view starts below a strip at the top, so the name tag sits over the head like in game. */}
-                  {/* is-loading: mc-mob3d.js holds a model back until its textures are in; .mt-load shows if that takes a moment. */}
-                  <div className="mt-view is-3d is-loading">
-                    <canvas id="mob3d" tabIndex={0} aria-label="3D preview of the mob. Use the left and right arrow keys to turn." />
-                    <div className="mt-load" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </div>
-                    <div className="mt-card">
-                      <img className="mt-egg" id="mobEgg" alt="" />
-                    </div>
-                  </div>
-                  {' '}
-                  <b className="mt-nametag" id="mobCardName" hidden />
-                  {' '}
-                  <button type="button" className="mch-copy mt-qcopy" id="mobQCopy" data-copy="" aria-label="Copy the command">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
-                    </svg>
-                    <span>Copy</span>
-                  </button>
-                  {' '}
-                  <div className="mt-hud">
-                    <span className="mt-type" id="mobCardType" />
-                    {' '}
-                    <span className="mt-pips" id="mobArmor" aria-hidden="true" />
-                    {' '}
-                    <span className="mt-pips" id="mobHearts" aria-hidden="true" />
-                  </div>
-                  {' '}
-                  <span className="mt-drag">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" />
-                      <path d="M18 3v4h-4M6 21v-4h4" />
-                    </svg>
-                    Drag to turn
-                  </span>
-                </div>
-                <dl className="mt-stats" id="mobStats" />
-              </div>
-              <div className="mt-box mt-cmd">
-                <div className="mt-seg" id="mobOut" role="group" aria-label="Command type">
-                  <button type="button" data-out="summon" aria-pressed="true">Summon</button>
-                  <button type="button" data-out="egg" aria-pressed="false">Spawn egg</button>
-                  <button type="button" data-out="spawner" aria-pressed="false">Spawner</button>
-                  <button type="button" data-out="bedrock" aria-pressed="false">Bedrock</button>
-                </div>
-                {' '}
-                <label className="mt-ver-pick" id="mobVer">
-                  <span className="mt-l">Java version</span>
-                  {' '}
-                  <select className="mt-in" id="mobVerSel">
-                    <option value="3">1.21.5 and newer (26.x too)</option>
-                    <option value="2">1.21.2 to 1.21.4</option>
-                    <option value="1">1.20.5 to 1.21.1</option>
-                    <option value="0">1.16 to 1.20.4</option>
-                  </select>
-                </label>
-                {' '}
-                <div className="mt-grid3 mt-sp" id="mobSpawner" hidden>
-                  <label className="mt-f">
-                    <span className="mt-l">Mobs per spawn</span>
-                    <input className="mt-in" id="mobSpCount" type="number" min="1" placeholder="4" />
-                  </label>
-                  {' '}
-                  <label className="mt-f">
-                    <span className="mt-l">Player within</span>
-                    <input className="mt-in" id="mobSpRange" type="number" min="1" placeholder="16" />
-                  </label>
-                  {' '}
-                  <label className="mt-f">
-                    <span className="mt-l">Max nearby</span>
-                    <input className="mt-in" id="mobSpMax" type="number" min="1" placeholder="6" />
-                  </label>
-                </div>
-                {' '}
-                <code className="mt-code" id="mobCmd" tabIndex={0} aria-label="Command">Loading…</code>
-                {' '}
-                <div className="mt-meta-row">
-                  <span className="mt-meta" id="mobMeta" />
-                  {' '}
-                  <button type="button" className="mt-more" id="mtCodeMore" aria-expanded="false" aria-controls="mobCmd" hidden>Show all</button>
-                </div>
-                {' '}
-                <button type="button" className="mch-copy mt-copy" id="mobCopy" data-copy="" aria-label="Copy the command">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
-                  </svg>
-                  <span>Copy</span>
-                </button>
-                {' '}
-                <ul className="mt-notes" id="mobNotes" />
-                <p className="mt-vh" id="mtLive" aria-live="polite" />
-              </div>
-            </aside>
           </section>
           {/* Mob picker (Oct 18): a native modal dialog -- Esc, focus trap and backdrop come free.
                Filter buttons set the group (mc-mob.js s.grp), the search narrows it, picking a mob
@@ -823,6 +794,10 @@ export function Mob() {
             </div>
           </dialog>
         </div>
+        <Ready id="mt-ready" title="Ready mobs" say="Pick one to open it in the editor and make it your own." cols={[4, 4, 2]} list={MOBS.map(m => ({
+          name: m.name, say: m.say, pic: <img src={PICS[`./ready/${m.id}.webp`]} alt="" width="480" height="360" loading="lazy" />,
+          load: () => document.dispatchEvent(new CustomEvent('mob:open', { detail: m.build })), // engine.ts checks it like a shared link
+        }))} />
     </ToolPage>
   );
 }

@@ -1,5 +1,5 @@
-// Minecraft text components: the preview runs and every output syntax, shared by the Tellraw, Book
-// and Sign tools (the editor is TextEditor.tsx).
+// Minecraft text components: the preview runs and every output syntax, shared by the Tellraw, Book,
+// Sign and MOTD tools (the editor is RichText.tsx).
 // Syntax by version (field names checked against the 26.3 game files):
 //   snbt   1.21.5+     {text:"Hi",color:"red",click_event:{action:"run_command",command:"/say"},
 //                      hover_event:{action:"show_text",value:"Tip"}}

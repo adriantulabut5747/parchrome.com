@@ -146,9 +146,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
   }
 
   // ---- NAMECARDS: the ones you're closest to first, yours last. A card opens its category. ----
-  const NC = matchMedia('(max-width: 970px)').matches ? 6 : 8;
   let shelfF = '';
-  let shelfAll = false;
   function shelf() {
     const xs = cats.filter((c) => c.card).map((c) => ({ c, s: stat(c) }));
     const got = xs.filter((x) => x.s.full).length;
@@ -161,14 +159,11 @@ export function wire(root: HTMLElement, BAG: Bag) {
     $('acCardsSub').textContent = got ? `You have ${got} of ${CARDS()}. Finish a category to get its namecard.` : 'Finish a category to get its namecard. The quickest come first.';
     $('awCards').innerHTML = list.length
       ? list
-          .slice(0, shelfAll ? Infinity : NC)
           .map(
             ({ c, s }) => `<li><button type="button" class="aw-card${s.full ? ' is-got' : ''}" data-c="${c.slug}"><img src="${esc(c.card[1])}" alt="" width="840" height="400" loading="lazy" decoding="async"><b>${esc(c.card[0])}</b><small>${esc(c.name)}</small><em>${s.full ? 'Yours' : c.n - s.d + ' left'}</em></button></li>`,
           )
           .join('')
       : `<li class="gi-none">${shelfF === 'got' ? 'None yet. Tick off a whole category to get its namecard.' : 'You have every namecard!'}</li>`;
-    $('awCardsAll').hidden = shelfAll || list.length <= NC;
-    $('awCardsAll').textContent = `Show all ${list.length}`;
   }
 
   // ---- ROWS: the whole row is the tick. With tiers, one row each under the name. ----
@@ -252,14 +247,9 @@ export function wire(root: HTMLElement, BAG: Bag) {
         <p><span><b>${s.d}</b> of ${plural(c.n, 'achievement')}</span><span class="gi-primo">${PRIMO}${fmt(s.p)} of ${fmt(c.P)}</span>
         <button type="button" class="ac-all" data-all>${s.full ? 'Untick all' : 'Tick all'}</button></p></div>`;
   }
-  // The rows come 40 at a time, 20 on phones ("Show more"): Wonders of the World alone has 981, which would bury the rest
-  // of the page. `entries` = what the filters let through (search adds a header per category).
-  const PAGE = matchMedia('(max-width: 970px)').matches ? 20 : 40;
-  let entries = [];
-  let drawnTo = 0;
   function pane() {
     const q = query();
-    entries = [];
+    let entries = []; // what the filters let through (search adds a header per category)
     if (q)
       for (const c of cats) {
         const l = c.ach.filter(shown);
@@ -271,30 +261,13 @@ export function wire(root: HTMLElement, BAG: Bag) {
         ? 'Everything here is ticked. Pick another category.'
         : 'Nothing matches. Try another filter or word.';
     $('acPane').innerHTML =
-      `<header class="ac-ph"></header><div class="ac-rows" id="acRows">${entries.length ? '' : `<p class="gi-none">${why}</p>`}</div>`;
-    drawnTo = 0;
-    more();
+      `<header class="ac-ph"></header><div class="ac-rows" id="acRows">${entries.length ? entries.map(entry).join('') : `<p class="gi-none">${why}</p>`}</div>`;
     paneHead();
   }
-  function more() {
-    const rows = $('acRows');
-    const old = rows.querySelector('.ac-more');
-    if (old) old.remove();
-    let html = '';
-    let n = 0;
-    let i = drawnTo;
-    for (; i < entries.length && n < PAGE; i++) {
-      const e = entries[i];
-      if (e.h)
-        html += `<h4 class="ac-grp"><button type="button" data-c="${e.h.slug}"><img src="${esc(e.h.medal)}" alt="" width="28" height="28" loading="lazy">${esc(e.h.name)}<small>${e.n}</small></button></h4>`;
-      else ((html += row(e.a, e.c, f.c === all[0] && !query())), n++);
-    }
-    drawnTo = i;
-    const left = entries.slice(i).filter((e) => !e.h).length;
-    if (left)
-      html += `<button type="button" class="aw-more" data-more>Show ${Math.min(PAGE, left)} more</button>`;
-    rows.insertAdjacentHTML('beforeend', html);
-  }
+  const entry = (e) =>
+    e.h
+      ? `<h4 class="ac-grp"><button type="button" data-c="${e.h.slug}"><img src="${esc(e.h.medal)}" alt="" width="28" height="28" loading="lazy">${esc(e.h.name)}<small>${e.n}</small></button></h4>`
+      : row(e.a, e.c, f.c === all[0] && !query());
   function trays() {
     $('acShow')
       .querySelectorAll('[data-show]')
@@ -478,7 +451,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
       if (c) openCat(c, !cat.closest('#acRailBox') && !cat.closest('.ac-rows'));
       return;
     }
-    if (t.closest('[data-more]')) return more();
     const step = t.closest('[data-step]');
     if (step) return openCat(all[(all.indexOf(f.c) + +step.dataset.step + all.length) % all.length]);
     const every = t.closest('[data-all]');
@@ -486,11 +458,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
     if (t.closest('[data-clear-q]')) {
       f.q = $('acQ').value = '';
       return list();
-    }
-    if (t.closest('#awCardsAll')) {
-      shelfAll = true;
-      shelf();
-      $('awCards').querySelectorAll('button')[NC].focus({ preventScroll: true });
     }
   });
   BAG.on($('acPick'), 'click', openSheet);

@@ -1,0 +1,273 @@
+/* The Minecraft resource pages (parts.tsx, Dec 23 2026): a search, clean cards, then how to use them. The rebuilt tools' look
+   (../bench.css): raised boxes, hairlines, Sora, neutral keys. Red is for the one thing a tile is there to do.
+   The layout follows the column's own width (container mr), since the sidebars change how wide the page really is.
+   "html body .mr" outranks the old site's sheets (public/mc-*.css), whichever loads last. */
+
+html body .mr { container: mr / inline-size; margin: 24px var(--coc-side) 72px; font-family: 'Sora', sans-serif; color: #e6e7ea; }
+html body .mr :is(h2, h3, p, ol, dl, dd) { margin: 0; padding: 0; }
+html body .mr :is(button, input) { font-family: inherit; }
+html body .mr :is(a, button, input):focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+html body .mr [hidden] { display: none; }
+.mr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mr-i { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- the search and the filters: one line when they fit, two when they don't ---- */
+.mr-find { display: flex; flex-wrap: wrap; gap: 10px; }
+.mr-search { flex: 1 1 230px; display: flex; align-items: center; gap: 10px; box-sizing: border-box; min-width: 0; height: 44px; padding: 0 14px; border-radius: 8px; background: #0b0c0e; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); color: #a3a5ab; cursor: text; }
+.mr-search:focus-within { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+html body .mr .mr-search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; box-shadow: none; color: #f2f3f5; font-size: 14px; font-weight: 500; appearance: none; }
+html body .mr .mr-search input::placeholder { color: #8b9099; opacity: 1; }
+
+.mr-seg { position: relative; display: flex; gap: 2px; box-sizing: border-box; max-width: 100%; height: 44px; padding: 5px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); overflow-x: auto; scrollbar-width: none; }
+.mr-seg::-webkit-scrollbar { display: none; }
+html body .mr .mr-seg button { flex: none; height: 34px; padding: 0 13px; border: 0; border-radius: 6px; background: none; color: #a9acb4; font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+html body .mr .mr-seg button:hover { color: #fff; }
+html body .mr .mr-seg button[aria-pressed='true'] { background: #2f323c; box-shadow: var(--lb-btn); color: #fff; }
+html body .mr .mr-seg button:focus-visible { outline-offset: -2px; }
+
+/* ---- keys and links ---- */
+html body .mr .mr-key { width: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-btn); color: #f2f3f5; font: 600 13.5px/1 'Sora', sans-serif; letter-spacing: 0; text-transform: none; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.15s ease; }
+html body .mr .mr-key span { display: inline; font: inherit; color: inherit; } /* the old sheets hide a copy key's words on phones */
+html body .mr .mr-key:hover { background: var(--lb-raise-hover); }
+html body .mr .mr-key:active { transform: translateY(1px); }
+html body .mr .mr-key:disabled { opacity: 0.45; cursor: default; transform: none; }
+html body .mr .mr-key.is-red { background: var(--lb-red); box-shadow: var(--lb-btn-red); color: #fff; }
+html body .mr .mr-key.is-red:hover { background: var(--lb-red-hover); }
+html body .mr .mr-key.is-done { background: #2f6b46; }
+html body .mr .mr-key.is-small { height: 38px; padding: 0 14px; font-size: 13px; }
+html body .mr .mr-key > img { width: 20px; height: 20px; image-rendering: pixelated; }
+html body .mr .mr-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #b4b7be; font-size: 13.5px; font-weight: 600; text-decoration: none; transition: color 0.15s ease; }
+html body .mr .mr-link:hover { color: #fff; }
+.mr-link .mr-i { width: 14px; height: 14px; }
+.mr-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 24px; }
+html body .mr .mr-foot { margin-top: 24px; }
+.mr-none { display: flex; flex-direction: column; align-items: center; gap: 16px; color: #b4b7be; font-size: 14px; line-height: 1.5; text-align: center; }
+html body .mr .mr-none { margin-top: 16px; padding: 48px 20px; border-radius: 10px; background: #0b0c0e; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.mr-none b { font-weight: 600; color: #fff; }
+
+/* ---- the cards ---- */
+.mr-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.mr-card { position: relative; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; overflow: clip; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+html body .mr a.mr-card { color: inherit; text-decoration: none; }
+a.mr-card, .mr-hubcard { transition: background-color 0.2s ease; }
+a.mr-card:hover { background: #1a1b20; }
+.mr-card.is-marked { outline: 2px solid var(--lb-line); outline-offset: 3px; }
+.mr-card.is-wait { aspect-ratio: 5 / 7.7; opacity: 0.5; }
+/* the grass block shows until the picture is in, and stays when it never comes */
+.mr-pic { position: relative; flex: none; display: block; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(rgba(11, 12, 14, 0.7), rgba(11, 12, 14, 0.7)), #0b0c0e url('/minecrafticons/items/grass_block.png') 50% 50% / 48px 48px no-repeat; image-rendering: pixelated; }
+html body .mr .mr-pic img { display: block; width: 100%; height: 100%; object-fit: cover; image-rendering: auto; transition: transform 0.45s var(--lb-ease); }
+html body .mr .mr-pic img[hidden] { display: none; }
+html body .mr :is(a.mr-card, button.mr-pic):hover img { transform: scale(1.035); }
+html body .mr button.mr-pic { padding: 0; border: 0; border-radius: 0; cursor: zoom-in; }
+html body .mr button.mr-pic:focus-visible { outline-offset: -4px; }
+.mr-badge { position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 5px; background: rgba(11, 12, 14, 0.86); color: #f2f3f5; font-size: 12px; font-weight: 600; line-height: 1; }
+.mr-badge .mr-i { width: 13px; height: 13px; }
+.mr-body { flex: 1; display: flex; flex-direction: column; min-width: 0; padding: 14px 14px 15px; }
+html body .mr .mr-name { font: 600 15px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #f2f3f5; overflow-wrap: anywhere; }
+.mr-by, .mr-meta { color: #a3a5ab; font-size: 12.5px; line-height: 1.5; }
+.mr-by { margin-top: 3px; overflow-wrap: anywhere; }
+.mr-desc { display: block; color: #b4b7be; font-size: 13px; line-height: 1.55; text-wrap: pretty; }
+html body .mr .mr-desc { margin: 8px 0 12px; }
+html body .mr .mr-meta { margin-top: auto; }
+/* the site it's on */
+.mr-site { display: flex; align-items: center; min-width: 0; gap: 8px; margin-top: auto; color: #c9ccd2; font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+.mr-meta + .mr-site { margin-top: 10px; }
+html body .mr .mr-site img { flex: none; width: 16px; height: 16px; border-radius: 3px; object-fit: contain; }
+html body .mr .mr-site img[hidden] { display: none; }
+
+/* the big tile: a picture with its words on it */
+.mr-card.is-big { grid-column: span 2; grid-row: span 2; justify-content: flex-end; min-height: 300px; }
+html body .mr .is-big .mr-pic { position: absolute; inset: 0; aspect-ratio: auto; width: 100%; height: 100%; }
+html body .mr a.is-big .mr-pic img { object-position: 22% 50%; } /* our world: the houses, not the roof */
+.is-big::after { content: ''; position: absolute; inset: 42% 0 0; pointer-events: none; background: linear-gradient(rgba(11, 12, 14, 0), rgba(11, 12, 14, 0.8) 58%, rgba(11, 12, 14, 0.94)); }
+.is-big .mr-body { z-index: 1; flex: none; padding: 24px; pointer-events: none; }
+.is-big .mr-seed { pointer-events: auto; }
+html body .mr .is-big .mr-name { font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: #fff; }
+.is-big .mr-desc { max-width: 46ch; color: #d3d5da; font-size: 14px; }
+html body .mr .is-big .mr-desc { margin-bottom: 18px; }
+.is-big .mr-badge { top: 14px; bottom: auto; left: 14px; z-index: 1; }
+
+/* a seed: its number, Copy and the map */
+.mr-seed { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; }
+.mr-seed code { flex: 1 0 100%; font: 500 12.5px/1.6 ui-monospace, 'Cascadia Mono', Consolas, monospace; color: #d3d5da; overflow-wrap: anywhere; }
+.mr-seed .is-small { flex: 1; }
+.is-big .mr-seed { padding-top: 0; }
+.is-big .mr-seed code { flex: 0 1 auto; margin-right: 8px; font-size: 16px; color: #fff; }
+
+/* ---- resource packs: a row of each kind ---- */
+.mr-group { margin-top: 40px; }
+.mr-group:first-of-type { margin-top: 28px; }
+
+/* ---- the sections under the cards ---- */
+.mr-sec { margin-top: 64px; }
+.mr-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.mr-sec > .mr-head { margin-bottom: 16px; }
+html body .mr .mr-head h2 { font: 700 20px/1.3 'Sora', sans-serif; letter-spacing: -0.01em; text-transform: none; color: #f2f3f5; }
+html body .mr .mr-head p { margin-top: 4px; max-width: 68ch; font-size: 14px; line-height: 1.55; color: #a3a5ab; text-wrap: pretty; }
+.mr-head > .mr-seg { flex: none; }
+.mr-box { box-sizing: border-box; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+
+.mr-steps { counter-reset: s; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); list-style: none; }
+.mr-steps li { counter-increment: s; padding: 22px 22px 24px; }
+.mr-steps li + li { border-left: 1px solid rgba(255, 255, 255, 0.07); }
+.mr-steps li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 14px; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); color: #c9ccd2; font-size: 13px; font-weight: 600; }
+.mr-steps b { font-size: 15px; font-weight: 600; line-height: 1.4; color: #f2f3f5; }
+.mr-steps div { margin-top: 6px; color: #b4b7be; font-size: 13.5px; line-height: 1.6; text-wrap: pretty; }
+html body .mr .mr-steps a { color: #f2f3f5; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); }
+html body .mr .mr-steps a:hover { text-decoration-color: currentColor; }
+.mr-steps code, .mr-defs code { font: 500 13px/1.5 ui-monospace, 'Cascadia Mono', Consolas, monospace; color: #f2f3f5; }
+/* something to paste, with Copy beside it */
+.mr-steps .mr-paste { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-top: 12px; padding: 3px; border-radius: 8px; background: #0b0c0e; box-shadow: var(--lb-ring-well); }
+.mr-paste code { flex: 99 0 auto; box-sizing: border-box; max-width: 100%; padding: 8px 0 8px 10px; overflow-wrap: anywhere; }
+.mr-paste .mr-key { flex: 1 0 auto; } /* beside the text, or as wide as the box under it */
+
+.mr-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+/* the last row ends where the others do */
+@container mr (min-width: 861px) {
+  :not(.mr-gap) > .mr-rows > :nth-child(3n + 1):last-child { grid-column: 1 / -1; }
+  :not(.mr-gap) > .mr-rows > :nth-child(3n + 2):last-child { grid-column: span 2; }
+}
+.mr-gap { margin-top: 16px; }
+.mr-gap > .mr-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mr-row { display: flex; align-items: center; gap: 14px; box-sizing: border-box; min-width: 0; min-height: 72px; padding: 12px 14px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-box); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+html body .mr a.mr-row { color: inherit; text-decoration: none; transition: background-color 0.15s ease; }
+html body .mr a.mr-row:hover { background: var(--lb-box-hover); }
+.mr-row > img { flex: none; width: 40px; height: 40px; border-radius: 6px; object-fit: contain; }
+.mr-row > span:not(.mr-slot) { flex: 1; min-width: 0; }
+.mr-row b { display: block; font-size: 14px; font-weight: 600; line-height: 1.4; color: #f2f3f5; }
+html body .mr .mr-row small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; line-height: 1.5; color: #a3a5ab; text-wrap: pretty; }
+html body .mr .mr-row .mr-from { margin-top: 4px; font-size: 12.5px; color: #868a93; }
+.mr-part { margin-top: 22px; }
+html body .mr .mr-part h3 { margin: 0 0 12px; font: 700 15px/1.4 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #f2f3f5; }
+
+.mr-top { display: grid; grid-auto-flow: column; grid-template: repeat(5, 60px) / repeat(2, minmax(0, 1fr)); padding: 6px !important; list-style: none; }
+.mr-top li { min-width: 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.mr-top li:nth-child(5n + 1) { border-top: 0; }
+html body .mr .mr-top a { display: flex; align-items: center; gap: 14px; height: 100%; padding: 0 14px; border-radius: 6px; color: inherit; text-decoration: none; transition: background-color 0.15s ease; }
+html body .mr .mr-top a:hover { background: var(--lb-row); }
+.mr-top i { flex: none; width: 18px; color: #8b9099; font-size: 13px; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.mr-top img { flex: none; width: 36px; height: 36px; border-radius: 6px; object-fit: cover; }
+.mr-top b { flex: 1; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 14px; font-weight: 600; line-height: 1.35; color: #f2f3f5; }
+.mr-top a > span { flex: none; color: #a3a5ab; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---- commands ---- */
+.mr-cmds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.mr-cmds > :nth-child(odd):last-child { grid-column: 1 / -1; }
+.mr-slot { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 4px; background: #2c2e36; box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.07), 0 0 0 2px var(--lb-edge); } /* light enough for netherite */
+.mr-slot img { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+html body .mr .mr-cmd { flex: 1; min-width: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+html body .mr .mr-cmd:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); }
+html body .mr .mr-cmd em { display: block; margin-top: 4px; font-size: 12.5px; font-style: normal; font-weight: 500; line-height: 1.5; color: var(--lb-ivory); }
+.mr-defs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 0 !important; }
+.mr-defs div { display: flex; align-items: baseline; gap: 14px; padding: 12px 22px; }
+.mr-defs code { font-size: 15px; font-weight: 700; }
+.mr-defs dd { color: #b4b7be; font-size: 13.5px; line-height: 1.55; }
+
+/* ---- our own world ---- */
+.mr-tour { display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+.mr-tour-pics { min-width: 0; padding: 14px; border-right: 1px solid rgba(255, 255, 255, 0.07); }
+.mr-tour-pics > .mr-pic { aspect-ratio: 16 / 9; border-radius: 6px !important; }
+.mr-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+html body .mr .mr-thumbs button { padding: 0; border: 0; border-radius: 5px; overflow: hidden; background: #0b0c0e; cursor: pointer; opacity: 0.55; transition: opacity 0.15s ease; }
+html body .mr .mr-thumbs button:is(:hover, [aria-pressed='true']) { opacity: 1; }
+html body .mr .mr-thumbs button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--lb-edge), 0 0 0 4px #535866; }
+.mr-thumbs img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.mr-tour-info { padding: 24px; }
+html body .mr .mr-tour-info h2 { font: 700 22px/1.3 'Sora', sans-serif; letter-spacing: -0.01em; text-transform: none; color: #fff; }
+html body .mr .mr-tour-info > .mr-key { width: 100%; margin-top: 16px; padding: 0 12px; }
+html body .mr .mr-tour-info > p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #b4b7be; text-wrap: pretty; }
+html body .mr .mr-facts { margin: 18px 0; }
+.mr-facts div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 13.5px; }
+.mr-facts div:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.mr-facts dt { color: #a3a5ab; }
+.mr-facts dd { font-weight: 600; color: #f2f3f5; }
+
+/* ---- the index: each page's own picture ---- */
+.mr-hub { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.mr-hub .mr-card { grid-column: span 3; }
+.mr-hub .mr-card:nth-child(-n + 3) { grid-column: span 4; }
+.mr-hub .mr-body { flex-direction: row; align-items: center; gap: 14px; }
+.mr-hub .mr-body > img { flex: none; width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+.mr-hub .mr-body small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.5; color: #a3a5ab; text-wrap: pretty; }
+
+/* ---- narrower: three across, then two ---- */
+/* ---- /minecraft/tools/ (hub/Hubs.tsx): every tool under what it is for, two to a row ---- */
+.mr-tools { padding: 6px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.mr-tools + .mr-tools { margin-top: 16px; }
+html body .mr .mr-tools h2 { padding: 14px 14px 12px; font: 700 17px/1.3 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #fff; }
+.mr-tools ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; margin: 0; padding: 0; list-style: none; }
+.mr-tools li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.mr-tools a { display: flex; align-items: center; gap: 16px; box-sizing: border-box; height: 100%; min-height: 70px; padding: 12px 14px; border-radius: 6px; color: inherit; text-decoration: none; transition: background-color 0.15s ease; }
+.mr-tools a:hover { background: #1f2127; }
+html body .mr .mr-tools a:focus-visible { outline-offset: -2px; }
+.mr-tools img { flex: none; object-fit: contain; image-rendering: pixelated; }
+.mr-tools a > span { flex: 1; min-width: 0; }
+.mr-tools b { display: block; font: 600 15px/1.35 'Sora', sans-serif; color: #f2f3f5; }
+.mr-tools small { display: block; margin-top: 3px; font: 400 13px/1.45 'Sora', sans-serif; color: #a3a5ab; text-wrap: pretty; }
+.mr-tools svg { color: #6f747c; transition: color 0.15s ease; }
+.mr-tools a:hover svg { color: #f2f3f5; }
+
+@container mr (max-width: 860px) {
+  .mr-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mr-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mr-rows > :nth-child(odd):last-child { grid-column: 1 / -1; }
+  .mr-defs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container mr (max-width: 760px) {
+  .mr-steps { grid-auto-flow: row; }
+  .mr-steps li { position: relative; padding: 20px 20px 20px 64px; }
+  .mr-steps li::before { position: absolute; top: 17px; left: 20px; }
+  .mr-steps li + li { border-top: 1px solid rgba(255, 255, 255, 0.07); border-left: 0; }
+  .mr-cmds { grid-template-columns: minmax(0, 1fr); }
+  .mr-tour { grid-template-columns: minmax(0, 1fr); }
+  .mr-tour-pics { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+  .mr-hub .mr-card { grid-column: span 6 !important; }
+  .mr-hub .mr-card:first-child { grid-column: 1 / -1 !important; }
+  .mr-hub .mr-card:first-child .mr-pic { aspect-ratio: 5 / 2; }
+}
+@container mr (max-width: 620px) {
+  .mr-tools ul { grid-template-columns: minmax(0, 1fr); }
+  .mr-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .mr-card.is-big { grid-row: auto; }
+  .mr-top { grid-auto-flow: row; grid-template: none / minmax(0, 1fr); grid-auto-rows: 60px; }
+  .mr-top li:nth-child(n + 2) { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+}
+@container mr (max-width: 480px) {
+  .mr-body { padding: 12px 12px 13px; }
+  .mr-desc { display: none; } /* two across on a phone: the picture, the name and what kind it is */
+  .mr-wide { display: none; }
+  .mr-search { flex-basis: 180px; }
+  .mr-meta, :not(.mr-meta) + .mr-site { padding-top: 6px; }
+  html body .mr .mr-name { font-size: 14px; }
+  .is-big .mr-desc { display: block; font-size: 13px; }
+  .is-big .mr-body { padding: 16px; }
+  html body .mr .is-big .mr-name { font-size: 20px; }
+  html body .mr .is-big .mr-desc { margin: 6px 0 14px; }
+  .mr-seed { gap: 6px; }
+  .mr-seed code { display: none; }
+  .mr-seed .mr-key:first-of-type { flex: 1; }
+  html body .mr .mr-seed .mr-key { padding: 0 12px; }
+  .mr-rows, .mr-gap > .mr-rows, .mr-defs { grid-template-columns: minmax(0, 1fr); }
+  .mr-sec { margin-top: 48px; }
+  .mr-sec > .mr-head { flex-wrap: wrap; }
+  .mr-tour-pics { padding: 10px; }
+  .mr-thumbs { gap: 8px; }
+  .mr-thumbs img { height: 44px; aspect-ratio: auto; }
+  .mr-tour-info { padding: 20px 16px; }
+  .mr-hub { gap: 12px; }
+  .mr-hub .mr-body > img { display: none; }
+  .mr-tags { flex: 1 1 100%; }
+}
+/* more filters than fit: the row fades where it goes on, until its end (data-more: Seg in parts.tsx) */
+.mr-seg[data-more] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+@media (max-width: 970px) {
+  html body .mr { margin-top: 16px; margin-bottom: 56px; }
+  html body .mr .mr-key.is-small { height: 44px; }
+  .mr-seg { height: 50px; padding: 3px; }
+  html body .mr .mr-seg button { height: 44px; }
+  .mr-search, html body .mr .mr-find > .mr-key { height: 50px; }
+  html body .mr .mr-search input { font-size: 16px; } /* under 16px an iPhone zooms the page in */
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .mr * { transition: none !important; }
+}

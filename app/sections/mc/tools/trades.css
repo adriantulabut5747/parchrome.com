@@ -1,0 +1,46 @@
+/* /minecraft/tools/villager: the villager at work with all fourteen under the picture, the trades beside it. */
+.vl-stage { place-items: end start; padding: 0; min-height: 300px; }
+.vl-stage > img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; animation: vl-in 0.25s ease; }
+@keyframes vl-in { from { opacity: 0; } }
+.vl-stage::before { z-index: 0; background: linear-gradient(0deg, rgba(8, 9, 11, 0.88), rgba(8, 9, 11, 0) 46%); }
+.vl-stage > div { position: relative; padding: 20px 24px; }
+html body .mb .vl-stage h2 { margin: 0; font: 700 24px/1.2 'Sora', sans-serif; letter-spacing: -0.01em; text-transform: none; color: #fff; }
+html body .mb .vl-stage p { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; font: 500 14px/1.45 'Sora', sans-serif; color: #dcdee3; }
+.vl-stage p img { width: 24px; height: 24px; image-rendering: pixelated; }
+.vl-jobs { padding: 20px 24px 24px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.vl-jobs .mb-tiles { --cols: 4; }
+
+.vl-pick { padding-right: 8px; font-size: 13px; font-weight: 500; color: #a3a5ab; }
+.vl-rows { margin: 0; padding: 0; list-style: none; border-radius: 8px; background: #1b1c21; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+/* the badge a villager wears at that level */
+.vl-rows[data-level] { border-left: 3px solid var(--lvl); }
+.vl-rows[data-level='stone'] { --lvl: #8b8f96; }
+.vl-rows[data-level='iron'] { --lvl: #d8d4cf; }
+.vl-rows[data-level='gold'] { --lvl: #f2c94c; }
+.vl-rows[data-level='emerald'] { --lvl: #35c46a; }
+.vl-rows[data-level='diamond'] { --lvl: #5fe0da; }
+.vl-rows li { display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1.25fr); align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px; }
+.vl-rows li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.vl-rows li > div { display: grid; gap: 6px; }
+.vl-rows li > div > span { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 13.5px; font-weight: 500; line-height: 1.35; color: #e6e7ea; }
+.vl-rows li > div > span > span { min-width: 0; }
+.vl-rows .mb-slot { flex: none; width: 40px; height: 40px; background: #101114; }
+.mb .vl-rows .mb-slot img { width: 28px; height: 28px; }
+.vl-rows b { font-weight: 700; color: #fff; }
+.vl-rows small { display: block; margin-top: 2px; font-size: 12px; font-weight: 400; line-height: 1.4; color: #a3a5ab; }
+.vl-arrow { width: 22px; height: 15px; fill: #8b9099; }
+
+
+@container mb (min-width: 720px) {
+  .vl .mb-bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .vl .mb-stage { flex: none; height: 320px; min-height: 0; }
+}
+@container mb (min-width: 720px) and (max-width: 939.98px) { .vl-jobs .mb-tiles { --cols: 3; } }
+@container mb (min-width: 1100px) { .vl .mb-stage { height: 380px; } .vl-jobs .mb-tiles { --cols: 5; } }
+@container mb (max-width: 719.98px) {
+  .vl-jobs { padding: 20px 16px; }
+  .vl-jobs .mb-tiles { --cols: 4; }
+  .vl-stage > div { padding: 14px 16px; }
+  .vl-rows li { gap: 8px; padding: 8px 10px; }
+}
+@container mb (max-width: 380px) { .vl-jobs .mb-tiles { --cols: 3; } }

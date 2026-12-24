@@ -389,7 +389,7 @@ export function mountMob() {
     }).join('') + '</div></div>';
     if (kind === 'bool') return '<label class="mt-tg"><input type="checkbox" data-opt="' + k + '"' + (val ? ' checked' : '') + '><span class="mt-sw" aria-hidden="true"></span>' + label + '</label>';
     if (kind === 'int') return '<label class="mt-f"><span class="mt-l">' + label + '</span><input class="mt-in" type="number" data-opt="' + k + '" value="' + (val != null && val !== '' ? val : '') + '" placeholder="' + (o[3] != null ? o[3] : '') + '"></label>';
-    return '<label class="mt-f"><span class="mt-l">' + label + '</span><select class="mt-in" data-opt="' + k + '"><option value="">Random / default</option>' + o[3].map(function (v) { return '<option value="' + v[0] + '"' + (String(val) === v[0] ? ' selected' : '') + '>' + v[1].replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + '</option>'; }).join('') + '</select></label>';
+    return '<label class="mt-f"><span class="mt-l">' + label + '</span><select class="mt-in" data-opt="' + k + '"><option value="">Game picks</option>' + o[3].map(function (v) { return '<option value="' + v[0] + '"' + (String(val) === v[0] ? ' selected' : '') + '>' + v[1].replace(/\b\w/g, function (c) { return c.toUpperCase(); }) + '</option>'; }).join('') + '</select></label>';
   }
   // Any mob with Baby can be locked by command, villagers too: the 26.3 tag entity_type/cannot_be_age_locked only
   // stops the golden dandelion (AgeableMob.canUseGoldenDandelion); loading AgeLocked from NBT doesn't check it.
@@ -462,7 +462,7 @@ export function mountMob() {
   function drawAttrs() {
     $('mobAttrs').innerHTML = mobAttrs().map(function (a) {
       var on = a[0] in s.attr;
-      return row('data-attr', a[0], a[1], a[2], on, on ? s.attr[a[0]] : attrDef(a), 'default ' + attrDef(a));
+      return row('data-attr', a[0], a[1], a[2], on, on ? s.attr[a[0]] : attrDef(a), '<span class="mt-vh">game default </span>' + attrDef(a));
     }).join('');
     $('mobRandom').hidden = !RANDOM_STATS[s.mob];
   }
@@ -812,9 +812,9 @@ export function mountMob() {
       var custom = rulesSum(t) !== 'game defaults';
       return '<li class="mt-trade">' +
         '<div class="mt-trade-top"><b>Trade ' + (i + 1) + '</b><button type="button" class="mt-x" data-trdel="' + i + '" aria-label="Remove trade ' + (i + 1) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
-        '<div class="mt-trade-row">' + slot(t, i, 'buy', 'Costs', 'Pick an item') + slot(t, i, 'buyB', 'And', 'optional') +
+        '<div class="mt-trade-row">' + slot(t, i, 'buy', 'Costs', 'Pick item') + slot(t, i, 'buyB', 'And', 'Optional') +
         '<span class="mt-tarrow' + (t.uses === 0 ? ' is-out' : '') + '" title="' + (t.uses === 0 ? 'Sold out (0 uses)' : '') + '">' + (t.uses === 0 ? SOLD : ARROW) + '</span>' +
-        slot(t, i, 'sell', 'Gives', 'Pick an item') + '</div>' +
+        slot(t, i, 'sell', 'Gives', 'Pick item') + '</div>' +
         '<div class="mt-f mt-tinv">' + tradeInv(t, i) + '</div>' +
         '<details class="mt-trules"' + (custom ? ' open' : '') + '><summary>Trade rules <span>' + rulesSum(t) + '</span></summary><div class="mt-grid3">' +
         num(i, 'uses', 'Max uses', 'then it locks', t.uses, '4') +
@@ -1123,7 +1123,7 @@ export function mountMob() {
     return {
       mob: s.mob, baby: !!(o.IsBaby || o.baby), skin: mobSkin(), eq: eq, scale: s.ver >= 1 && s.attr.scale != null ? +s.attr.scale : 1,
       look: s.mob === 'pufferfish' ? o.PuffState : s.mob === 'zombie_nautilus' ? o.variant || 'temperate' : o.variant,
-      pumpkin: s.mob === 'snow_golem' && o.Pumpkin !== false, chest: !!o.ChestedHorse, grow: grow,
+      pumpkin: s.mob === 'snow_golem' && o.Pumpkin !== false, charged: s.mob === 'creeper' && !!o.powered, chest: !!o.ChestedHorse, grow: grow,
       flip: s.name === 'Dinnerbone' || s.name === 'Grumm', peek: Math.max(0, Math.min(100, +o.Peek || 0)) / 100, face: +o.AttachFace || 0,
       // the swirls its effects give off: every effect with particles on, in its own colour
       fx: s.fx.filter(function (f) { return !f.hide; }).map(function (f) { return { c: fxInfo(f.id)[2] || 'ffffff', faint: !!f.amb }; }),
@@ -1291,7 +1291,7 @@ export function mountMob() {
   function current() {
     var m = mob(), g = GROUPS.filter(function (x) { return x[0] === m.g; })[0];
     $('mtPickEgg').src = eggOf(m.id);
-    $('mtPickCur').innerHTML = '<b>' + m.name + '</b><span>' + (g ? g[1] : '') + '</span>';
+    $('mtPickCur').innerHTML = '<b>' + m.name + '</b>' + (g && g[0] !== 'other' ? '<span>' + g[1] + '</span>' : '');
   }
 
   // ---- Mob picker: "Change mob" opens a modal dialog; picking a mob changes it and closes the dialog. ----
@@ -1312,10 +1312,9 @@ export function mountMob() {
     if (frames.length) frameHead();
     as(top, current);
     code.innerHTML = hl(out);
-    $('mtCodeMore').hidden = !code.classList.contains('is-open') && code.scrollHeight <= code.clientHeight + 2;
     $('mobCopy').setAttribute('data-copy', out);
-    var qc = $('mobQCopy'); if (qc) qc.setAttribute('data-copy', out);
-    $('mobMeta').innerHTML = out.length + ' characters' + (out.length > 32500 ? ' <em class="is-bad">Too long</em>' : out.length > 256 ? ' <em>Command block only</em>' : '');
+    $('mobMeta').hidden = out.length <= 32500;
+    $('mobMeta').textContent = 'Too long for the game: ' + out.length + ' characters, and a command block takes 32,500.';
     // Tab badges: how much is set on each tab, and the picked mob's egg on the Mob tab.
     badge('mtNSt', mobAttrs().filter(function (a) { return a[0] in s.attr; }).length);
     badge('mtNGr', slotsOf(s.mob).filter(function (sl) { return s.eq[sl[0]]; }).length);
@@ -1331,7 +1330,7 @@ export function mountMob() {
     if (s.out !== 'bedrock' && out.length > 256) notes.push('Chat takes 256 characters at most, so paste this into a command block.');
     if (s.out === 'bedrock') notes.push('Bedrock /summon can only set the mob and its name. Everything else on this page is Java only.');
     if (s.out === 'spawner' && s.ver === 0) notes.push('This spawner format is for 1.18 and newer. 1.16 and 1.17 used SpawnData:{id:...} without "entity".');
-    if (!s.flags.PersistenceRequired && mob().g === 'hostile') notes.push('Hostile mobs despawn when you walk away. Tick "Never despawns" to keep it.');
+    if (!s.flags.PersistenceRequired && mob().g === 'hostile') notes.push('Hostile mobs despawn when you walk away. Switch on "Stays forever" to keep it.');
     if (s.attr.max_health && s.health === '') notes.push('Health is set to the new max health too, or the mob would spawn with its old health.');
     if (SLOTS.some(function (sl) { return s.eq[sl[0]]; }) && !HUMAN[s.mob] && !/piglin|vindicator|pillager|evoker|illusioner|vex|allay|fox|armor_stand|witch|wandering_trader|villager|zombie_villager|giant/.test(s.mob)) notes.push('Most animals don\'t show armor or held items, but they still drop them.');
     // attribute_modifiers replaces an item's built-in ones (1.20.5+): a sword given only +health hits for nothing extra
@@ -1814,21 +1813,16 @@ export function mountMob() {
     });
     // Screen readers: say so when a copy button is pressed (the button's own label flips to "Copied").
     onDoc('click', function (e) {
-      var btn = e.target.closest('#mobCopy, #mobQCopy'); if (!btn) return;
+      var btn = e.target.closest('#mobCopy'); if (!btn) return;
       setTimeout(function () { say(btn.classList.contains('is-done') ? 'Command copied' : 'Copy failed. Select the command and press Ctrl+C.'); }, 150);
     });
     ['mobSpCount', 'mobSpRange', 'mobSpMax'].forEach(function (id) { $(id).addEventListener('input', render); });
-    $('mtCodeMore').addEventListener('click', function () {
-      var open = $('mobCmd').classList.toggle('is-open');
-      this.setAttribute('aria-expanded', String(open));
-      this.textContent = open ? 'Show less' : 'Show all';
-    });
     // Share: the whole build goes in the address (#b=...), which is also copied.
     $('mtShare').addEventListener('click', function () {
       var b = this, label = b.querySelector('span'), link = shareLink();
       history.replaceState(null, '', link);
       copyText(link).then(function () { label.textContent = 'Link copied'; say('Link to this mob copied'); },
-        function () { label.textContent = 'Link is in the address bar'; say('Copy failed. The link is in the address bar.'); });
+        function () { label.textContent = 'See the address bar'; say('Copy failed. The link is in the address bar.'); });
       clearTimeout(b._t);
       b._t = setTimeout(function () { label.textContent = 'Share build'; }, 2200);
     });
@@ -1837,7 +1831,7 @@ export function mountMob() {
       var b = this, label = b.querySelector('span');
       if (!b._armed) {
         b._armed = setTimeout(function () { b._armed = 0; label.textContent = 'Reset'; b.classList.remove('is-armed'); }, 3000);
-        label.textContent = 'Click again to reset';
+        label.textContent = 'Click again';
         b.classList.add('is-armed');
         return;
       }
@@ -1846,6 +1840,15 @@ export function mountMob() {
       if (location.hash) history.replaceState(null, '', location.pathname + location.search);
       syncUI();
       say('Back to the starting mob');
+    });
+    // a ready mob from the list under the tool
+    onDoc('mob:open', function (e) {
+      var b = clean(e.detail);
+      if (!b) return;
+      b.ver = top.ver;
+      s = top = b;
+      syncUI();
+      say(mobName(s.mob) + ' opened');
     });
     var shared = clean(parseLink());
     if (shared) s = top = shared;
@@ -1928,8 +1931,8 @@ export function mountMob() {
     draw();
     if (i > -1 && all()[i]) all()[i].focus({ preventScroll: true });
   }
-    // Names the game treats specially. Dinnerbone / Grumm flip any mob; the rest only matter on one mob.
-  var TRICKS = [['jeb_', 'Rainbow wool', 'sheep'], ['Dinnerbone', 'Upside down'], ['Grumm', 'Upside down'], ['Toast', 'Toast\'s coat', 'rabbit'], ['Johnny', 'Attacks every mob', 'vindicator']];
+    // Names the game treats specially. Dinnerbone (like Grumm) flips any mob; the rest only matter on one mob.
+  var TRICKS = [['jeb_', 'Rainbow wool', 'sheep'], ['Dinnerbone', 'Upside down'], ['Toast', 'Toast\'s coat', 'rabbit'], ['Johnny', 'Attacks every mob', 'vindicator']];
   function drawTricks() {
     $('mobTricks').innerHTML = '<span class="mt-l">Name tricks</span>' + TRICKS.filter(function (t) { return !t[2] || t[2] === s.mob; }).map(function (t) {
       return '<button type="button" class="mt-trick" data-trick="' + t[0] + '" aria-pressed="' + (s.name === t[0]) + '"><b>' + t[0] + '</b><span>' + t[1] + '</span></button>';

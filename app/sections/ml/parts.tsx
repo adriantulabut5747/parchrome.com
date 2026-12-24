@@ -1,23 +1,30 @@
 // Small pieces the Mobile Legends lobby is made of.
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
+import { gameNav } from '~/shell/nav';
 import { withBase } from '~/shell/paths';
 import { useHydrated } from '~/shell/useHydrated';
-import nav from '~/data/game-nav.json';
 import { H, KINDS, rankName, RANKS, shortRank, slug, TAKEN, type By, type Rank } from './data';
 
-export interface Tool { name: string; link?: string; icon: string; sub: string; soon?: boolean }
+export interface Tool { name: string; link?: string; icon?: string; sub: string; soon?: boolean } // an article has no icon
 export interface Group { name: string; img: string; pages: Tool[] }
 /** The lobby lists what the menu lists, so the two can't drift apart. */
-export const GROUPS = (nav as unknown as Record<string, { groups: Group[] }>)['mobile-legends'].groups.filter(g => g.pages.length);
+export const GROUPS = (gameNav['mobile-legends'].groups as Group[]).filter(g => g.pages.length);
 
 /** The address of a page of this section, opened on a hero when one is given. */
 export const toolLink = (page: string, hero?: number) => withBase(`/mobile-legends/${page}`) + (hero == null ? '' : '?hero=' + slug(hero));
+
+/** A hero's own page. */
+export const heroLink = (i: number) => withBase('/mobile-legends/heroes/' + slug(i));
 
 const art = import.meta.glob<string>('./art/{h,i,ranks,cut}/*', { eager: true, query: '?url', import: 'default' });
 export const splash = (i: number) => art[`./art/h/${H[i].id}.webp`];
 export const cutout = (n: string) => art[`./art/cut/${n}.webp`];
 export const badge = (n: string) => art[`./art/ranks/${n}.webp`];
+/** The badge of a rank by its full name: "Epic IV", "Mythical Glory". */
+export const badgeOf = (name: string) => badge(name.replace('Mythical ', '').split(' ')[0].toLowerCase());
+
+export const laneArt = (n: string) => art[`./art/i/${n.toLowerCase()}.svg`];
 
 export const Arrow = () => <svg className="mb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 export const Face = ({ i, s = 40 }: { i: number; s?: number }) => (
@@ -111,11 +118,11 @@ export function HeroFind({ label, hint, on }: { label: string; hint: string; on:
   const show = open && q.trim() !== '';
   return (
     <div className="mb-find" ref={box}>
-      <div className="mb-field">
+      <label className="mb-field">
         <Glass />
         <input type="text" value={q} placeholder={hint} aria-label={label} autoComplete="off" spellCheck={false} role="combobox" aria-expanded={show} aria-controls={id}
-          onChange={e => { setQ(e.target.value); setSel(0); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={key} />
-      </div>
+          onChange={e => { if (!q && matchMedia('(max-width: 970px)').matches) box.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' }); setQ(e.target.value); setSel(0); setOpen(true); }} onFocus={() => setOpen(true)} onKeyDown={key} />
+      </label>
       {show && (
         <ul className="mb-hits" id={id} role="listbox">
           {hits.map((i, k) => (

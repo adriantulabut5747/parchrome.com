@@ -1,12 +1,14 @@
 // /minecraft/tools/coordinates: Overworld <-> Nether (X and Z divide by 8, rounded down; multiply back
-// by 8; Y never scales), chunk and region file, distance and travel time to a second point, an F3 paste,
-// and a slime chunk map from the world seed.
+// by 8; Y never scales), an F3 paste, the trip to a second point, and a slime chunk map from the world seed.
 // Slime chunks: Java's formula from the 26.3 game files (WorldgenRandom.seedSlimeChunk + Slime, salt
 // 987234911), on the same 48-bit generator as java.util.Random. Bedrock picks them another way.
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { ToolPage } from '../Hero';
-import { CopyBtn } from '../parts';
-import { u } from '../core';
+import { Notes } from '../Ready';
+import { Bench, Command, Group } from '../Bench';
+import { useSwirl } from '../hub/Mcf';
+import { itemPic, u } from '../core';
+import './makers.css';
 
 // ---- slime chunks ----
 const MASK = (1n << 48n) - 1n, MULT = 0x5DEECE66Dn;
@@ -42,18 +44,18 @@ const fmt = (n: number) => (Math.round(n * 10) / 10).toLocaleString('en-US');
 const tp = (dim: string, p: number[]) => '/execute in minecraft:' + dim + ' run tp @s ' + p.join(' ');
 // sprinting is 5.612 blocks a second on flat ground (the wiki's measured speed)
 function travel(d: number) {
-  const t = d / 5.612;
-  if (t < 60) return Math.round(t) + ' s sprinting';
-  const m = Math.floor(t / 60), x = Math.round(t % 60);
-  return m + ' min ' + (x ? x + ' s ' : '') + 'sprinting';
+  const t = Math.round(d / 5.612), m = Math.floor(t / 60);
+  if (m >= 60) return Math.floor(m / 60).toLocaleString('en-US') + ' h ' + (m % 60 ? m % 60 + ' min ' : '') + 'sprinting';
+  return (m ? m + ' min ' : '') + (t % 60 || !m ? (t % 60) + ' s ' : '') + 'sprinting';
 }
-// Minecraft's compass: south is +Z, east is +X. Yaw 0 = south.
+// Minecraft's compass: south is +Z, east is +X
 function heading(dx: number, dz: number) {
-  if (!dx && !dz) return 'Same spot';
-  const yaw = Math.atan2(-dx, dz) * 180 / Math.PI;
+  if (!dx && !dz) return '';
   const names = ['south', 'south-west', 'west', 'north-west', 'north', 'north-east', 'east', 'south-east'];
-  return names[((Math.round(yaw / 45) % 8) + 8) % 8] + ' (yaw ' + Math.round(yaw) + '°)';
+  return ' ' + names[(Math.round(Math.atan2(-dx, dz) / Math.PI * 4) + 8) % 8];
 }
+// the page opens on this world and this second spot, so every part shows what it does
+const EXAMPLE = '148';
 const R = 7; // the map: 15 x 15 chunks around you
 
 /** Where the point stands: the side being edited, both points (the other one worked out), and what each box shows. */
@@ -66,29 +68,29 @@ function settle(s: S): S {
 }
 const AXES = ['x', 'y', 'z'] as const;
 
-function World({ id, side, name, img, src, values, onType, chunk, chunkId }: { id: string; side: string; name: string; img: string; src: boolean; values: T; onType: (i: number, v: string) => void; chunk: string; chunkId: string }) {
+function Xyz({ name, values, onType }: { name: string; values: T; onType: (i: number, v: string) => void }) {
   return (
-    <fieldset className={`crd-world is-${side}${src ? ' is-src' : ''}`} id={id} aria-label={name + ' coordinates'}>
-      <div className="crd-world-h" aria-hidden="true"><img src={u(img)} alt="" />{name}</div>
-      <div className="crd-xyz">
-        {AXES.map((k, i) => (
-          <Spaced key={k} i={i}><label><span>{k.toUpperCase()}</span><input className="pt-input" type="number" inputMode="decimal" step="any" value={values[i]} data-axis={k} aria-label={`${name} ${k.toUpperCase()}`} onChange={e => onType(i, e.target.value)} /></label></Spaced>
-        ))}
-      </div>
-      <p className="crd-world-note">Chunk{' '}<b id={chunkId}>{chunk}</b></p>
-    </fieldset>
+    <div className="mk-xyz">
+      {AXES.map((k, i) => <label key={k}><span>{k.toUpperCase()}</span><input type="number" inputMode="decimal" step="any" value={values[i]} data-axis={k} className={values[i].length > 6 ? 'is-long' : undefined} aria-label={`${name} ${k.toUpperCase()}`} onChange={e => onType(i, e.target.value)} /></label>)}
+    </div>
   );
 }
-/** A space before every item but the first, as the old markup had between them. */
-const Spaced = ({ i, children }: { i: number; children: ReactNode }) => <>{i ? ' ' : null}{children}</>;
+const World = ({ id, side, name, src, values, onType }: { id: string; side: 'ow' | 'ne'; name: string; src: boolean; values: T; onType: (i: number, v: string) => void }) => (
+  <div role="group" className={`mk-world is-${side}${src ? '' : ' is-answer'}`} id={id} aria-label={name}>
+    <p><b>{name}</b>{src ? 'You are here' : 'Build the portal here'}</p>
+    <Xyz name={name} values={values} onType={onType} />
+  </div>
+);
 
 export function Coordinates() {
-  const [s, setS] = useState<S>(() => settle({ from: 'ow', ow: [0, 64, 0], ne: [0, 64, 0], owT: ['0', '64', '0'], neT: ['0', '64', '0'] }));
-  const [bT, setBT] = useState<T>(['', '', '']);
-  const [seedT, setSeedT] = useState('');
+  const [s, setS] = useState<S>(() => settle({ from: 'ow', ow: [200, 64, -480], ne: [], owT: ['200', '64', '-480'], neT: ['', '', ''] }));
+  const [bT, setBT] = useState<T>(['1000', '64', '-400']);
+  const [seedT, setSeedT] = useState(EXAMPLE);
   const [paste, setPaste] = useState('');
   const [pasteMsg, setPasteMsg] = useState({ text: '', err: false });
   const map = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<HTMLDivElement>(null);
+  useSwirl(scene);
   const seed = parseSeed(seedT);
   const b = bT.some(v => v.trim() !== '') ? bT.map(num) : null;
 
@@ -103,13 +105,11 @@ export function Coordinates() {
     if (!v.trim()) { setPasteMsg(m => ({ ...m, text: '' })); return; }
     const nether = /the_nether/.test(v);
     const m = v.match(/XYZ:\s*(-?[\d.]+)\s*\/\s*(-?[\d.]+)\s*\/\s*(-?[\d.]+)/) || v.match(/tp\s+@s\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)/) || v.match(/(-?[\d.]+)[\s,/]+(-?[\d.]+)[\s,/]+(-?[\d.]+)/);
-    if (!m) { setPasteMsg({ text: 'No coordinates found. Paste the XYZ line from F3, or press F3 + C in game and paste.', err: true }); return; }
+    if (!m) { setPasteMsg({ text: 'No coordinates in that. Press F3 + C in the game and paste again.', err: true }); return; }
     const p = [num(m[1]), num(m[2]), num(m[3])];
     setS(x => settle(nether ? { ...x, from: 'ne', ne: p, neT: text(block(p)) } : { ...x, from: 'ow', ow: p, owT: text(block(p)) }));
     setPasteMsg({ text: 'Read ' + (nether ? 'Nether' : 'Overworld') + ' ' + block(p).join(', ') + '.', err: false });
   };
-  // jump to the other side: the worked-out point becomes the one you edit
-  const swap = () => setS(x => settle(x.from === 'ow' ? { ...x, from: 'ne', neT: text(block(x.ne)) } : { ...x, from: 'ow', owT: text(block(x.ow)) }));
   // a chunk on the map: move there
   const onMap = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect(), size = 2 * R + 1;
@@ -118,9 +118,8 @@ export function Coordinates() {
   };
 
   const ow = block(s.ow), ne = block(s.ne);
-  const [src, dst] = s.from === 'ow' ? [ow, ne] : [ne, ow];
-  const c = chunkOf(ow), cn = chunkOf(ne);
-  const tpOw = tp('overworld', ow), tpNe = tp('the_nether', ne);
+  const c = chunkOf(ow);
+  const go = s.from === 'ow' ? tp('the_nether', ne) : tp('overworld', ow);
   const yes = seed != null && slime(seed, c[0], c[1]);
 
   let slimeCount = 0;
@@ -141,103 +140,67 @@ export function Coordinates() {
     ctx.strokeRect(R * cell + 1.5, R * cell + 1.5, cell - 3, cell - 3);
   });
 
-  let dist: ReactNode = <p className="crd-hint">Type a second point to measure the trip to it.</p>;
-  if (b) {
-    const dx = b[0] - ow[0], dy = b[1] - ow[1], dz = b[2] - ow[2];
-    const flat = Math.sqrt(dx * dx + dz * dz), full = Math.sqrt(dx * dx + dy * dy + dz * dz);
-    dist = <>
-      <div><dt>Straight line</dt><dd>{fmt(full)} blocks</dd></div>
-      <div><dt>Flat (X and Z)</dt><dd>{fmt(flat)} blocks</dd></div>
-      <div><dt>On foot</dt><dd>{travel(flat)}</dd></div>
-      <div><dt>Through the Nether</dt><dd>{fmt(flat / 8)} blocks, {travel(flat / 8)}</dd></div>
-      <div><dt>Direction</dt><dd>{heading(dx, dz)}</dd></div>
-    </>;
-  }
+  const dx = b ? b[0] - ow[0] : 0, dz = b ? b[2] - ow[2] : 0, flat = Math.hypot(dx, dz);
 
   return (
-    <ToolPage title="Nether Portals">
-      <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Coordinate calculator">
-        <div className="mch-frame">
-          <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">
-            <header className="mch-sec-head">
-              <div className="mch-sec-text">
-                <h3 className="mch-sec-title" id="mc-tool-t">Link the{' '}<em>portals.</em></h3>
-                <p className="mch-sec-sub">Type your position on either side and the other one updates. Your portal goes at the spot on the right.</p>
-              </div>
-            </header>
-            <div className="mct-gen pt-gen crd-gen">
-              <div className="mct-build pt-build">
-                <div className="pt-panel crd-paste">
-                  <label className="pt-h" htmlFor="crdPaste">Paste from the game{' '}<span className="pt-opt">optional</span></label>{' '}
-                  <input className="pt-input crd-paste-in" id="crdPaste" type="text" placeholder="Press F3 + C in game, then paste here" autoComplete="off" spellCheck="false" value={paste} onChange={e => onPaste(e.target.value)} />{' '}
-                  <p className={'crd-paste-msg' + (pasteMsg.err ? ' is-error' : '')} id="crdPasteMsg" role="status">{pasteMsg.text}</p>
-                </div>
-                <div className="crd-worlds">
-                  <World id="crdOw" side="ow" name="Overworld" img="/minecrafticons/items/compass_00.png" src={s.from === 'ow'} values={s.owT} onType={type('ow')} chunk={c[0] + ', ' + c[1]} chunkId="crdChunk" />{' '}
-                  <button type="button" className="crd-swap" id="crdSwap" aria-label="Switch which side you are editing" onClick={swap}>
-                    <span>×8</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-4-4M7 20l4-4M17 20V4M17 4l-4 4M17 4l4 4" /></svg><span>÷8</span>
-                  </button>{' '}
-                  <World id="crdNe" side="ne" name="Nether" img="/minecrafticons/blocks/obsidian.png" src={s.from === 'ne'} values={s.neT} onType={type('ne')} chunk={cn[0] + ', ' + cn[1]} chunkId="crdChunkNe" />
-                </div>
-                <div className="pt-panel">
-                  <h4 className="pt-h">Chunk and region</h4>
-                  <dl className="crd-facts">
-                    <div><dt>Block in the chunk</dt><dd id="crdInChunk">{(ow[0] & 15) + ', ' + (ow[2] & 15)}</dd></div>
-                    <div><dt>Chunk covers</dt><dd id="crdChunkFrom">{`${c[0] * 16}, ${c[1] * 16} to ${c[0] * 16 + 15}, ${c[1] * 16 + 15}`}</dd></div>
-                    <div><dt>Region file</dt><dd id="crdRegion">{`r.${c[0] >> 5}.${c[1] >> 5}.mca`}</dd></div>
-                    <div><dt>Chunk section (Y)</dt><dd id="crdSection">{String(ow[1] >> 4)}</dd></div>
-                  </dl>
-                  <p className="crd-hint">For the Overworld point. The region file sits in your world's{' '}<code>region</code>{' '}folder.</p>
-                </div>
-                <div className="pt-panel">
-                  <h4 className="pt-h">Distance to another point</h4>
-                  <fieldset className="crd-xyz crd-b" id="crdB">
-                    <legend className="crd-sr">Second point</legend>{' '}
-                    {AXES.map((k, i) => (
-                      <Spaced key={k} i={i}><label><span>{k.toUpperCase()}</span><input className="pt-input" type="number" inputMode="decimal" step="any" placeholder={['1000', '64', '-400'][i]} data-axis={k} aria-label={'Second point ' + k.toUpperCase()} value={bT[i]} onChange={e => { const v = e.target.value; setBT(t => t.map((x, j) => (j === i ? v : x)) as T); }} /></label></Spaced>
-                    ))}
-                  </fieldset>
-                  <dl className="crd-facts crd-dist" id="crdDist">{dist}</dl>
-                </div>
-                <div className="pt-panel crd-slimes">
-                  <div className="pt-head"><h4 className="pt-h">Slime chunks{' '}<span className="pt-opt">Java</span></h4></div>{' '}
-                  <label className="pt-lbl" htmlFor="crdSeed">World seed</label>{' '}
-                  <input className="pt-input" id="crdSeed" type="text" placeholder="Type /seed in game and paste the number" autoComplete="off" spellCheck="false" value={seedT} onChange={e => setSeedT(e.target.value)} />{' '}
-                  <p className="crd-seed-note" id="crdSeedNote">{seed == null ? '' : /^-?\d+$/.test(seedT.trim()) ? 'Number seed' : 'Text seed, read as ' + seed.toString()}</p>
-                  {seed == null
-                    ? <div className="crd-slime" id="crdSlime" role="status"><b>Slime chunk?</b><span>Add your world seed to check.</span></div>
-                    : <div className={'crd-slime ' + (yes ? 'is-yes' : 'is-no')} id="crdSlime" role="status"><b>{yes ? 'Slime chunk' : 'Not a slime chunk'}</b><span>Chunk {c[0]}, {c[1]}{yes ? ': slimes spawn here below Y 40 in any light.' : '. The map shows the nearest ones.'}</span></div>}
-                  <div className="crd-map">
-                    <div className="crd-map-in">
-                      <canvas id="crdMap" width="450" height="450" aria-label="Map of the 15 by 15 chunks around you. Green squares are slime chunks. Click a chunk to move there." ref={map} onClick={onMap} />
-                      <img className="crd-map-pin" id="crdMapPin" src={u('/minecrafticons/map/player.png')} alt="" style={{ left: (R + 0.5) / (2 * R + 1) * 100 + '%', top: (R + 0.5) / (2 * R + 1) * 100 + '%' }} />
-                    </div>
-                  </div>
-                  <p className="crd-hint" id="crdMapCount">{seed == null ? 'Enter your seed to see them' : slimeCount + ' slime chunks in this 15 x 15 area'}</p>
-                </div>
-              </div>
-              <aside className="mct-out pt-out crd-out" aria-label="Result">
-                <div className={'crd-out-world is-' + (s.from === 'ow' ? 'ne' : 'ow')} id="crdOutWorld">
-                  <span className="crd-out-k" id="crdOutK">{s.from === 'ow' ? 'Build the Nether portal at' : 'Build the Overworld portal at'}</span>{' '}
-                  <div className="crd-out-xyz">
-                    {AXES.map((k, i) => <div key={k}><small>{k.toUpperCase()}</small><b id={'crdOut' + k.toUpperCase()}>{dst[i].toLocaleString('en-US')}</b></div>)}
-                  </div>{' '}
-                  <span className="crd-out-from" id="crdOutFrom">{'From ' + (s.from === 'ow' ? 'Overworld ' : 'Nether ') + src.join(', ')}</span>
-                </div>
-                <div className="pt-cmd">
-                  <div className="crd-tp"><span className="crd-tp-k">Teleport to the Overworld point</span>{' '}<code id="crdTpOw">{tpOw}</code>{' '}<CopyBtn text={tpOw} id="crdTpOwCopy" aria-label="Copy the Overworld teleport" /></div>
-                  <div className="crd-tp"><span className="crd-tp-k">Teleport to the Nether point</span>{' '}<code id="crdTpNe">{tpNe}</code>{' '}<CopyBtn text={tpNe} id="crdTpNeCopy" aria-label="Copy the Nether teleport" /></div>
-                </div>
-                <ul className="pt-notes">
-                  <li>Y stays the same on both sides. Only X and Z are divided or multiplied by 8.</li>
-                  <li>Light the portal on the Nether side at these coordinates and the game links it, as long as no other portal is closer. It searches 16 blocks around in the Nether and 128 in the Overworld.</li>
-                  <li>The End uses Overworld coordinates, so nothing to convert there.</li>
-                </ul>
-              </aside>
-            </div>
-          </section>
+    <ToolPage title="Coordinates" intro="Type where you are in one world to see where the portal goes in the other.">
+      <Bench label="Portal coordinates" className="mk-portal" top={
+        <div className="mk-worlds" ref={scene}>
+          <World id="crdOw" side="ow" name="Overworld" src={s.from === 'ow'} values={s.owT} onType={type('ow')} />
+          <World id="crdNe" side="ne" name="Nether" src={s.from === 'ne'} values={s.neT} onType={type('ne')} />
+          {/* useSwirl looks for these two classes */}
+          <div className="wp-gate mk-gate" aria-hidden="true"><canvas className="wp-swirl" /></div>
         </div>
-      </div>
+      } left={<>
+        <Command id="crdTp" copyId="crdTpCopy" label={'Teleport to the ' + (s.from === 'ow' ? 'Nether' : 'Overworld') + ' spot'} text={go} />
+        <p className="mb-hint">Y stays the same. The two portals link on their own unless another one is closer.</p>
+        <Group title="Copy your spot from the game">
+          <label className="mb-field"><input id="crdPaste" type="text" aria-label="Paste from the game" placeholder="Press F3 + C, then paste here" autoComplete="off" spellCheck="false" value={paste} onChange={e => onPaste(e.target.value)} /></label>
+          <p className={pasteMsg.err ? 'mb-warn' : 'mb-hint'} id="crdPasteMsg" role="status" hidden={!pasteMsg.text}>{pasteMsg.text}</p>
+        </Group>
+      </>}>
+        <Group title="How far to another Overworld spot">
+          <div id="crdB"><Xyz name="Other spot" values={bT} onType={(i, v) => setBT(t => t.map((x, j) => (j === i ? v : x)) as T)} /></div>
+          {!b ? <p className="mb-hint">See how long the walk is, and how much the Nether saves you.</p> : <dl className="mk-facts" id="crdDist">
+            <div><dt>On foot</dt><dd>{fmt(flat)} blocks{heading(dx, dz)}<small>{travel(flat)}</small></dd></div>
+            <div><dt>Through the Nether</dt><dd>{fmt(flat / 8)} blocks<small>{travel(flat / 8)}</small></dd></div>
+          </dl>}
+        </Group>
+      </Bench>
+
+      <Bench label="Slime chunks" className="mk-slime" left={
+        <div className="mb-stage" style={{ '--wall': `url(${u('/minecrafticons/blocks/oak_planks.png')})` } as React.CSSProperties}>
+          <div className="mk-map">
+            <canvas id="crdMap" width="450" height="450" role="img" aria-label="The 15 by 15 chunks around you. Green squares are slime chunks." ref={map} onClick={onMap} />
+            <img src={u('/minecrafticons/map/player.png')} alt="" />
+          </div>
+        </div>
+      }>
+        <Group title="Slime chunks" note="Java only">
+          <label className="mb-field"><span>World seed</span><input id="crdSeed" type="text" placeholder="Your world seed" autoComplete="off" spellCheck="false" value={seedT} onFocus={e => e.target.select()} onChange={e => setSeedT(e.target.value)} /></label>
+          {seedT === EXAMPLE && <p className="mb-hint">An example world. Type /seed in the game to get yours.</p>}
+          <div className={'mk-verdict' + (yes ? ' is-yes' : '')} id="crdSlime" role="status">
+            <img src={u('/minecrafticons/eggs/slime.png')} alt="" />
+            <p><b>{seed == null ? 'Add your seed' : yes ? 'You are in a slime chunk' : 'Not a slime chunk'}</b>{seed == null ? 'Slime chunks turn green on the map.' : yes ? 'Slimes spawn here below Y 40, even in the light.' : slimeCount + ' of the 225 chunks on the map are. Click one to go there.'}</p>
+          </div>
+        </Group>
+        <Group title="The chunk you are in">
+          <dl className="mk-facts">
+            <div><dt>Chunk</dt><dd id="crdChunk">{c.join(', ')}</dd></div>
+            <div><dt>Its blocks</dt><dd>{`${c[0] * 16}, ${c[1] * 16} to ${c[0] * 16 + 15}, ${c[1] * 16 + 15}`}</dd></div>
+            <div><dt>Region file</dt><dd id="crdRegion">{`r.${c[0] >> 5}.${c[1] >> 5}.mca`}</dd></div>
+          </dl>
+        </Group>
+      </Bench>
+
+      <Notes id="crd-tips" title="Portals that go where you want" list={[
+        [itemPic('obsidian'), 'Build both sides yourself', 'The game puts the other portal wherever it finds room. Build your own at the spot above and it uses yours.'],
+        [itemPic('compass'), 'One block is eight', 'A block walked in the Nether is eight in the Overworld. Up and down stay the same.'],
+        [itemPic('ender_eye'), 'Keep them 128 blocks apart', 'Two Overworld portals closer than that can come out of the same one in the Nether.'],
+        [itemPic('flint_and_steel'), 'Ten obsidian is enough', 'The smallest portal is 4 wide and 5 high, and it works without its corners. The largest is 23 by 23.'],
+        [itemPic('slime_ball'), 'No slimes?', 'One chunk in ten makes them, below Y 40. Light the caves around it, or they fill up with other mobs first.'],
+        [itemPic('lily_pad'), 'Swamps work too', 'At night slimes spawn on the grass of a swamp, between Y 51 and 69. The most come with a full moon.'],
+      ]} />
     </ToolPage>
   );
 }

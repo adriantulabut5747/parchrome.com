@@ -9,7 +9,7 @@
 // Every number is read from a data file; a source that fails hides its part, never a made-up fallback.
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { TYPE_LABELS, type Gun as Build } from './Attachments';
+import { TYPES } from './builds';
 import { ARROW, Key, LOCK, RETICLE, Sec, useTouchLock } from './LobbyParts';
 import { changeText, logDay, ttk, type Change, type Gun, type Kill } from './ttk';
 import { num, pad, u } from './util';
@@ -25,7 +25,8 @@ export const CLASSES = [
 ];
 const classOf = Object.fromEntries(CLASSES.map(c => [c.cls, c]));
 // codm-guns.json types, as the build cards name them
-const TYPE_ONE: Record<string, string> = { ...TYPE_LABELS, ar: 'Assault rifle' };
+const TYPE_ONE: Record<string, string> = Object.fromEntries(TYPES.map(t => [t[0], t[3]]));
+interface Build { name: string; type: string; img: string; desc: string; modes?: string[]; code?: string; attachments?: Record<string, string> }
 // our own Gunsmith crops (the hero's row uses them too); other guns use the file's picture
 const CROPS: Record<string, string> = { uss9: 'uss9', ak117: 'ak117', krm262: 'krm262', tundra: 'tundra' };
 const RANGES = [5, 10, 20, 35, 50];

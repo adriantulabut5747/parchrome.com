@@ -20,7 +20,6 @@ import path from 'node:path';
 import { chromium } from 'playwright-core';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
-import { mcRuns } from './mc-runs.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).filter(a => a.startsWith('--')).map(a => {
   const [k, v] = a.slice(2).split('=');
@@ -426,11 +425,7 @@ async function gestures() {
     check('valorant pc: agent card opens without a page load', await page.evaluate(() => window.__marker === 1 && location.pathname === '/valorant/agents/jett' && document.querySelector('.pb-title')?.textContent === 'Jett'));
     check('valorant pc: title, body class and nav follow', await page.evaluate(() => document.title.startsWith('Jett') && document.body.classList.contains('va-agent')), await page.title());
     check('valorant pc: new tab starts at the top', await page.evaluate(() => document.querySelector('.coc-main').scrollTop === 0));
-    check('valorant pc: release rail centred on the agent', await page.evaluate(() => {
-      const r = document.getElementById('vaRail'); const c = r.querySelector('[aria-current="page"]');
-      return Math.abs(r.scrollLeft - Math.max(0, Math.min(r.scrollWidth - r.clientWidth, c.offsetLeft - r.clientWidth / 2 + c.offsetWidth / 2))) < 2;
-    }));
-    await page.click('.va-step--next');
+    await page.click('.va-tray [aria-current="page"] + a');
     await page.waitForTimeout(400);
     const nextName = await page.$eval('.pb-title', n => n.textContent);
     check('valorant pc: next agent opens in place', await page.evaluate(() => window.__marker === 1), nextName);
@@ -536,13 +531,6 @@ async function gestures() {
       .map(e => [e.tagName, e.getAttribute('class') || '', e.style?.cssText || '', e.hasAttribute('hidden') ? 'h' : '', e.disabled ? 'd' : '', e.checked ? 'c' : '', e.open ? 'o' : '',
         e.tagName === 'INPUT' ? e.value : '', e.getAttribute('aria-pressed') || '', e.getAttribute('aria-sort') || '', ['x1', 'd', 'stroke', 'width', 'transform', 'aria-checked', 'aria-selected', 'data-show'].map(a => e.getAttribute(a) || '').join(','),
         [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim()].join('|')).join('\n'));
-    // what a canvas shows, as a short fingerprint of its picture
-    const pix = (page, sel) => page.evaluate(s => [...document.querySelectorAll(s)].map(c => {
-      const u = c.toDataURL();
-      let h = 0;
-      for (let i = 0; i < u.length; i++) h = (Math.imul(h, 31) + u.charCodeAt(i)) | 0;
-      return c.width + 'x' + c.height + ':' + h;
-    }).join(' '), sel);
     // CODM: a frozen clock and a made-up ggseason page (season `num`, from Dec 10 to an estimated Jan 7).
     const codmSetup = async (page, num, again) => {
       if (!again) await page.clock.setFixedTime(new Date('2026-12-12T04:00:00Z'));
@@ -855,65 +843,6 @@ async function gestures() {
         await page.waitForTimeout(2000);
         return { start: await fullSig(page) };
       },
-      codmLoadouts: async (page, base) => {
-        await codmSetup(page, 10);
-        const full = () => fullSig(page);
-        const at = () => page.evaluate(() => location.search);
-        const out = {};
-        await page.goto(base + '/call-of-duty-mobile/loadouts?mode=br', { waitUntil: 'load' });
-        await page.waitForTimeout(800);
-        out.fromAddress = [await full(), await at()];
-        await page.click('#codmEmpty button'); await page.waitForTimeout(150);
-        out.mp = [await full(), await at()];
-        await page.click('#codmPills [data-type="snd"]'); await page.waitForTimeout(150);
-        out.chip = await full();
-        await page.click('#codmPills [data-type="all"]');
-        await page.fill('#codmSearch', 'r'); await page.waitForTimeout(150);
-        out.search = await full();
-        await page.click('#codmSortBtn'); await page.waitForTimeout(100);
-        out.sortOpen = await full();
-        await page.click('#codmSortMenu [data-value="type"]'); await page.waitForTimeout(150);
-        out.sortType = await full();
-        await page.fill('#codmSearch', 'zzz'); await page.waitForTimeout(150);
-        out.none = await full();
-        await page.click('#codmSearchClear'); await page.waitForTimeout(150);
-        out.cleared = await full();
-        await page.click('#codmViews [data-view="br"]'); await page.waitForTimeout(150);
-        out.br = [await full(), await at()];
-        return out;
-      },
-      codmAttachments: async (page, base) => {
-        await codmSetup(page, 10);
-        const full = () => fullSig(page);
-        const at = () => page.evaluate(() => location.search);
-        const box = () => page.evaluate(() => [document.getElementById('pal-lightbox')?.className, (document.getElementById('pal-lb-img')?.getAttribute('src') || '').replace(/^https?:\/\/[^/]+/, '')]);
-        const out = {};
-        await page.goto(base + '/call-of-duty-mobile/attachments?type=smg&mode=battleroyale', { waitUntil: 'load' });
-        await page.waitForTimeout(800);
-        out.fromAddress = [await full(), await at()];
-        await page.click('#codmPills [data-type="all"]'); await page.waitForTimeout(150);
-        out.all = [await full(), await at()];
-        await page.click('#codmModePills [data-mode="multiplayer"]'); await page.waitForTimeout(150);
-        out.mp = [await full(), await at()];
-        await page.click('#codmViewMoreBtn'); await page.waitForTimeout(150);
-        out.more = await full();
-        await page.click('#codmPills [data-type="favorites"]'); await page.waitForTimeout(150);
-        out.favorites = [await full(), await at()];
-        await page.click('#codmPills [data-type="all"]');
-        await page.fill('#codmSearch', 'ak'); await page.waitForTimeout(150);
-        out.search = await full();
-        await page.fill('#codmSearch', '');
-        await page.click('#codmSortBtn'); await page.click('#codmSortMenu [data-value="alpha"]'); await page.waitForTimeout(150);
-        out.alpha = await full();
-        await page.click('#codmGrid img.zoomable'); await page.waitForTimeout(200);
-        out.zoom = await box();
-        await page.keyboard.press('Escape'); await page.waitForTimeout(300);
-        out.unzoom = [await box(), await at()];
-        await page.goto(base + '/call-of-duty-mobile/attachments?q=Tundra', { waitUntil: 'load' });
-        await page.waitForTimeout(800);
-        out.searchLink = await full();
-        return out;
-      },
       codmBots: async (page, base) => {
         await codmSetup(page, 10);
         const full = () => fullSig(page);
@@ -977,65 +906,7 @@ async function gestures() {
         return out;
       },
       // ---- Clash Royale ----
-      // a frozen clock (the Golden Knight's "2 weeks ago" lines), a loaded dice (Steal the crown deals #5, #6, #5) and no Firebase on either site
-      crLobby: async (page, base) => {
-        await crSetup(page);
-        const full = () => fullSig(page);
-        const tap = sel => page.$eval(sel, el => el.click());
-        const out = {};
-        await page.goto(base + '/clash-royale/', { waitUntil: 'load' });
-        await page.waitForTimeout(1500);
-        out.start = await full();
-        await tap('#crhSteal'); await page.waitForTimeout(700);
-        out.steal = await full();
-        await tap('#crhSteal'); await page.waitForTimeout(700);
-        out.stealAgain = await full();
-        await tap('#crwSort [data-sort="wr"]'); await page.waitForTimeout(200);
-        out.wallWr = [await full(), await page.evaluate(() => location.search)];
-        await tap('#crwMore'); await page.waitForTimeout(200);
-        out.wallAll = await full();
-        await tap('#crwMore'); await page.waitForTimeout(400);
-        out.wallFewer = await full();
-        await tap('#crwSort [data-sort="elixir"]'); await page.waitForTimeout(200);
-        out.wallElixir = [await full(), await page.evaluate(() => location.search)];
-        return out;
-      },
-      crDecks: async (page, base) => {
-        await crSetup(page);
-        const full = () => fullSig(page);
-        const at = () => page.evaluate(() => location.search);
-        const tap = sel => page.$eval(sel, el => el.click());
-        const out = {};
-        await page.goto(base + '/clash-royale/decks?sort=wr&q=hog', { waitUntil: 'load' });
-        await page.waitForTimeout(1500);
-        out.fromAddress = [await full(), await at()];
-        await page.goto(base + '/clash-royale/decks', { waitUntil: 'load' });
-        await page.waitForTimeout(1500);
-        out.start = await full();
-        await tap('#crdList .crd-deck:nth-child(1) [data-act="stats"]'); await page.waitForTimeout(200);
-        out.stats = await full();
-        await tap('#crdList .crd-deck:nth-child(2) [data-act="share"]'); await page.waitForTimeout(200);
-        out.share = await full();
-        await page.keyboard.press('Escape'); await page.waitForTimeout(150);
-        out.shareShut = await full();
-        await tap('#crdMore'); await page.waitForTimeout(200);
-        out.more = await full();
-        await tap('#crdList .crd-deck:nth-child(2) [data-act="card"]'); await page.waitForTimeout(400);
-        out.cardClick = [await full(), await at()];
-        await tap('#crdReset'); await page.waitForTimeout(200);
-        await tap('#crdSort [data-sort="elixir"]'); await page.waitForTimeout(150);
-        await tap('#crdStyles [data-style="cycle"]'); await page.waitForTimeout(150);
-        out.sortStyle = [await full(), await at()];
-        await tap('#crdPickGrid .crd-pc:nth-child(2)'); await page.waitForTimeout(150);
-        out.with = [await full(), await at()];
-        await tap('#crdPickGrid .crd-pc:nth-child(2)'); await page.waitForTimeout(150);
-        out.without = [await full(), await at()];
-        await page.fill('#crdQ', 'zzzz'); await page.waitForTimeout(400);
-        out.none = [await full(), await at()];
-        await tap('#crdReset'); await page.waitForTimeout(200);
-        out.reset = [await full(), await at()];
-        return out;
-      },
+      // a frozen clock (the Golden Knight's "2 weeks ago" lines) and no Firebase on either site. The lobby and Decks are redesigned, so they have no run here.
       crCards: async (page, base) => {
         await crSetup(page);
         const full = () => fullSig(page);
@@ -1166,7 +1037,6 @@ async function gestures() {
         out.season11 = await fullSig(page);
         return out;
       },
-      ...mcRuns({ fullSig, pix }),
     };
     // --runs=weapons,ranks runs only those (and none of the other gestures)
     for (const [name, run] of Object.entries(runs).filter(([n]) => !args.runs || args.runs.split(',').includes(n))) {

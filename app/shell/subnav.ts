@@ -101,7 +101,7 @@ export function pageNameFromTitle(title: string): string {
  */
 export function buildSubNav(current: string, gameKey: string | null | undefined, title: string, search = ''): SubNav | null {
   if (current === '/' || current === '') return null;
-  if (underPrefix(current, '/coc')) return cocSubNav(current, title);
+  if (gameKey === 'coc' || underPrefix(current, '/coc')) return cocSubNav(current, title);
   if (!gameKey) return null;
   if (gameKey.startsWith('articles')) return articlesSubNav(current, title);
   const game = gameNav[gameKey];
@@ -170,7 +170,7 @@ function groupsSubNav(key: string, game: NavSection, current: string, title: str
   });
 
   // Trail: Game > Group > Page (> the item a page shows, like one character).
-  const { id } = identity(current, { name: game.name, href: game.home });
+  const { id } = identity(normalizePage(game.home), { name: game.name, href: game.home }); // an article's address isn't under its game
   const trail: SubStep[] = [{ name: id.name, href: game.home }];
   for (const g of game.groups || []) {
     const page = g.pages.find(p => lit(g, p)) || g.pages.find(here);
@@ -257,6 +257,10 @@ function cocSubNav(current: string, title: string): SubNav {
       },
     },
   ];
+
+  const own = groupsSubNav('coc', gameNav.coc, current, title, ''); // its articles, and an article's trail
+  tabs.push(...own.tabs);
+  if (!underPrefix(current, '/coc')) return { ...own, tabs };
 
   const { id } = identity(current, { name: 'Clash of Clans', href: '/coc/' });
   const trail: SubStep[] = [{ name: id.name, href: prim.home.href }];

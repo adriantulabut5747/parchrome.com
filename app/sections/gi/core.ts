@@ -4,6 +4,7 @@
 // list of character pages. Everything from the feed is third-party text: React escapes it.
 import gameNav from '~/data/game-nav.json';
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { loading, onSettle, track } from '~/shell/busy';
 import { withBase } from '~/shell/paths';
 
 /** An address from the site root, with the base path when there is one. */
@@ -11,21 +12,7 @@ export const u = (p: string) => withBase(p);
 export const now = () => Date.now() / 1000;
 
 // ---- what a page is still waiting for (the loading skeleton shows until this is 0) ----
-let pending = 0;
-let lastBusy = 0;
-const busy = new Set<() => void>();
-export const loading = () => ({ pending, lastBusy });
-export function track<T>(p: Promise<T>): Promise<T> {
-  pending++;
-  const settle = () => {
-    pending--;
-    lastBusy = performance.now();
-    busy.forEach(f => f());
-  };
-  p.then(settle, settle);
-  return p;
-}
-export const onSettle = (f: () => void) => (busy.add(f), () => void busy.delete(f));
+export { loading, onSettle, track };
 
 /** A data file from the site, read once per visit and shared by every page that reads it. Rejects on failure. */
 export function json<T>(path: string): Promise<T> {

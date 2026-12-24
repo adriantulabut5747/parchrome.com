@@ -20,9 +20,6 @@
 .al-who .gi-tile { width: 36px; height: 36px; }
 .al-no { font-weight: 500; color: #8d929a; }
 .al-row > svg { width: 18px; height: 18px; fill: none; stroke: #8d929a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.al-more { width: 100%; min-height: 50px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.06); background: none; font: 600 14px/1 'Sora', sans-serif; color: #eceef1; cursor: pointer; }
-.al-more:hover { background: #1a1b20; }
-.al-more:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
 @container gisheet (max-width: 760px) {
   .al-head { display: flex; padding: 0 12px; }

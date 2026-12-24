@@ -145,11 +145,9 @@ const FILTERS: [name: string, fits: (m: Move) => boolean, icon?: string][] = [
   ['Power crush', m => /\bpc\b/.test(m[8]), 'power_crush'],
   ['Throws', m => /^th/.test(m[2])],
 ];
-const SOME = 14;
 function Moves({ f, moves, guide }: { f: Fighter; moves: Move[]; guide: Guide }) {
-  const [q, setQ] = useState(''), [by, setBy] = useState(0), [all, setAll] = useState(false);
+  const [q, setQ] = useState(''), [by, setBy] = useState(0);
   const hits = useMemo(() => search(`${f.name} ${q}`, [f], { [f.id]: moves }).map(h => h[1]).filter(FILTERS[by][1]), [f, moves, q, by]);
-  const shown = all ? hits : hits.slice(0, SOME);
   return (
     <Section id="moves" title="Every move" say={`All ${f.n}. Speed is in frames, so lower is faster. On block, -10 or worse can be punished.`}>
       <div className="tk-find">
@@ -160,10 +158,9 @@ function Moves({ f, moves, guide }: { f: Fighter; moves: Move[]; guide: Guide })
       <div className="tf-mv tk-box">
         <table>
           <thead><tr><th scope="col">Move</th><th scope="col">Hits</th><th scope="col">Damage</th><th scope="col">Speed</th><th scope="col">On block</th><th scope="col">On hit</th></tr></thead>
-          <tbody>{shown.map((m, i) => <tr key={m[0] + i}><td><Cmd cmd={m[0]} />{m[1] && <small>{m[1]}</small>}</td><td>{levels(m[2])}</td><td>{m[3] || '–'}</td><td><b>{first(m[4])}</b></td><td><Frames v={m[5]} /></td><td><Frames v={m[6]} /></td></tr>)}</tbody>
+          <tbody>{hits.map((m, i) => <tr key={m[0] + i}><td><Cmd cmd={m[0]} />{m[1] && <small>{m[1]}</small>}</td><td>{levels(m[2])}</td><td>{m[3] || '–'}</td><td><b>{first(m[4])}</b></td><td><Frames v={m[5]} /></td><td><Frames v={m[6]} /></td></tr>)}</tbody>
         </table>
-        <p className="tf-mv-n" aria-live="polite">{hits.length ? `${shown.length} of ${hits.length} ${hits.length === 1 ? 'move' : 'moves'}` : `Nothing called “${q.trim()}” here.`}</p>
-        {hits.length > SOME && <button type="button" className="tk-key" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${hits.length}`}</button>}
+        <p className="tf-mv-n" aria-live="polite">{hits.length ? `${hits.length} ${hits.length === 1 ? 'move' : 'moves'}` : `Nothing called “${q.trim()}” here.`}</p>
       </div>
       <p className="tk-note">Moves from wavu.wiki through TekkenDocs, {MOVES_DAY}. Combos and punishes from wavu.wiki. After a number, a: in the air or knocked down, d: on the ground, c: crouching, g: can still block. <a href={withBase('/tekken/#fighters')}>See the other fighters</a></p>
     </Section>

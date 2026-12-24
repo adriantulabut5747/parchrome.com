@@ -30,6 +30,16 @@ export type Battle = {
   foe?: { name: string; tag: string; th: number }; loot: [number, number, number]; code: string;
 };
 
+export type Shot = Hit & { war: War };
+/** Every war attack (or defense) of a player, newest first. */
+export const shots = (wars: War[], side: 'attacks' | 'defenses'): Shot[] => wars.flatMap(war => [...war[side]].reverse().map(h => ({ ...h, war })));
+export type Lead = { at: number; foe: Any; size: number; score: [number, number]; by: number; result: Result };
+/** A clan's finished wars and by how many stars each was decided. Its log also lists whole league seasons, which have no opponent. */
+export const leads = (log: Any[]): Lead[] =>
+  log.filter(x => x.result && x.opponent?.name).map(x => ({
+    at: apiTime(x.endTime), foe: x.opponent, size: x.teamSize, score: [x.clan.stars, x.opponent.stars], by: Math.abs(x.clan.stars - x.opponent.stars), result: outcome(x.clan, x.opponent),
+  }));
+
 /** The game's own log and ClashKing's, newest first, each battle once (the game's copy names the opponent). */
 export function mergeBattles(game: Battle[], older: Battle[]): Battle[] {
   const mine = game.filter(b => b.attack);

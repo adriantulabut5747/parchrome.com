@@ -168,20 +168,16 @@ export function wire(root: HTMLElement, BAG: Bag) {
     (!st.deals || e.deals.some((d) => key(d) === st.deals)) &&
     (!st.q || st.q.toLowerCase().split(/\s+/).every((w) => hay(e).includes(w)));
 
-  const SHOW = 20;
-  let every = false;
-  function render(keep) {
-    if (!keep) every = false; // a new choice starts from the short list
+  function render() {
     const az = (a, b) => a.name.localeCompare(b.name, 'en', { ignorePunctuation: true });
     const newest = (a, b) => vkey(b.version) - vkey(a.version) || az(a, b);
     const SORT = { az, new: newest, '': (a, b) => !!fighting[b.slug] - !!fighting[a.slug] || CLS_RANK[a.cls] - CLS_RANK[b.cls] || newest(a, b) };
     const pool = list.filter(match).sort(SORT[st.sort]);
     const at = ELS.findIndex((x) => key(x) === st.el);
-    const cap = every ? Infinity : SHOW;
     let html = '';
     if (at < 0) {
       shown = pool;
-      html = `<ul>${pool.slice(0, cap).map(row).join('')}</ul>`;
+      html = `<ul>${pool.map(row).join('')}</ul>`;
     } else {
       // Your element: who it does nothing to, who shrugs it off, who it hits harder.
       const v = (e) => base(e)[at];
@@ -192,18 +188,12 @@ export function wire(root: HTMLElement, BAG: Bag) {
         [`Weak to ${el}`, 'It does more damage than usual.', pool.filter((e) => typeof v(e) === 'number' && v(e) < 10).sort((a, b) => v(a) - v(b))],
       ].filter((g) => g[2].length);
       shown = groups.flatMap((g) => g[2]);
-      let left = cap;
       html = groups
-        .map(([t, sub, xs]) => {
-          const some = xs.slice(0, Math.max(0, left));
-          left -= some.length;
-          return some.length ? `<div class="nm-group"><h3>${t}</h3><span>${xs.length} ${xs.length === 1 ? 'enemy' : 'enemies'}. ${sub}</span></div><ul>${some.map(row).join('')}</ul>` : '';
-        })
+        .map(([t, sub, xs]) => `<div class="nm-group"><h3>${t}</h3><span>${xs.length} ${xs.length === 1 ? 'enemy' : 'enemies'}. ${sub}</span></div><ul>${xs.map(row).join('')}</ul>`)
         .join('');
-      if (shown.length <= cap && pool.length > shown.length)
+      if (pool.length > shown.length)
         html += `<p class="nm-rest">${shown.length ? 'The other' : 'All'} ${pool.length - shown.length} take ${el} damage as usual.</p>`;
     }
-    if (shown.length > cap) html += `<button type="button" class="nm-more" id="nmMore">Show all ${shown.length}</button>`;
     $('nmList').innerHTML = pool.length ? html : '<p class="gi-none">No enemy matches that. Clear the filters or try another name.</p>';
     const on = !!(st.cls || st.el || st.deals || st.fam || st.q);
     $('nmCount').textContent = on ? `${shown.length} of ${list.length}` : `${list.length} enemies`;
@@ -211,12 +201,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
     paint();
     save(dlg.open && dlg.dataset.e);
   }
-  BAG.on($('nmList'), 'click', (e) => {
-    if (!e.target.closest('#nmMore')) return;
-    every = true;
-    render(true);
-    $('nmList').querySelectorAll('.nm-row')[SHOW].focus({ preventScroll: true });
-  });
   // "5.5" -> 5.05, "Luna II" -> 6.02 (the wiki's names for 6.x; see the feed script's version_key).
   const ROMAN = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9, X: 10 };
   function vkey(v) {
@@ -360,9 +344,9 @@ export function wire(root: HTMLElement, BAG: Bag) {
       html += `<section class="en-sec"><h3 class="en-h">In-game tip</h3>${m.tips.map((t) => `<p class="en-tip">${esc(t)}</p>`).join('')}</section>`;
     if (m.attacks && m.attacks.length) {
       const items = m.attacks
-        .map((a, i) => `<li${i >= 5 ? ' class="is-extra"' : ''}><b>${esc(a[0])}</b>${a[1] ? `<p>${esc(a[1])}</p>` : ''}</li>`)
+        .map((a) => `<li><b>${esc(a[0])}</b>${a[1] ? `<p>${esc(a[1])}</p>` : ''}</li>`)
         .join('');
-      html += `<section class="en-sec"><h3 class="en-h">Attacks <small>${m.attacks.length}</small></h3><ul class="en-atk">${items}</ul>${m.attacks.length > 5 ? `<button type="button" class="en-clear en-atk-all" data-atk>Show all ${m.attacks.length}</button>` : ''}<p class="en-fine">Most attack names are the wiki's, not the game's.</p></section>`;
+      html += `<section class="en-sec"><h3 class="en-h">Attacks <small>${m.attacks.length}</small></h3><ul class="en-atk">${items}</ul><p class="en-fine">Most attack names are the wiki's, not the game's.</p></section>`;
     }
     if (m.lore && m.lore.length)
       html += `<section class="en-sec"><h3 class="en-h">From the archive</h3><blockquote class="en-lore">${m.lore.map((p) => `<p>${esc(p)}</p>`).join('')}</blockquote></section>`;
@@ -530,7 +514,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
   }
 
   // ---- THE HUNT LIST: every drop -> who drops it -> who needs it (yours first) ----
-  const hunt = { tab: 'common', mineOnly: false, all: false };
+  const hunt = { tab: 'common', mineOnly: false };
   function huntRows(tab) {
     const rows = [];
     const ms = db.materials;
@@ -558,7 +542,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
     </li>`;
   }
   function renderHunt() {
-    const CAP = 8;
     const all = huntRows(hunt.tab);
     const rows = hunt.mineOnly ? all.filter((r) => r.my) : all;
     $('nmHuntTabs').querySelectorAll('[data-v]').forEach((b) => {
@@ -568,7 +551,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
     $('nmMine').setAttribute('aria-pressed', hunt.mineOnly);
     $('nmMine').classList.toggle('active', hunt.mineOnly);
     $('nmHunt').innerHTML = rows.length
-      ? `<ul>${(hunt.all ? rows : rows.slice(0, CAP)).map(mat).join('')}</ul>${rows.length > CAP && !hunt.all ? `<button type="button" class="nm-more" data-hunt-all>Show all ${rows.length}</button>` : ''}`
+      ? `<ul>${rows.map(mat).join('')}</ul>`
       : '<p class="gi-none">None of your characters needs these.</p>';
   }
 
@@ -589,10 +572,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
     if (s) {
       view.state = +s.dataset.state;
       return inspect(cur);
-    }
-    if (e.target.closest('[data-atk]')) {
-      e.target.closest('.en-sec').classList.add('is-all');
-      e.target.remove();
     }
   });
   BAG.on($('enIn'), 'input', (e) => {
@@ -643,18 +622,11 @@ export function wire(root: HTMLElement, BAG: Bag) {
     const b = e.target.closest('[data-v]');
     if (!b) return;
     hunt.tab = b.dataset.v;
-    hunt.all = false;
     renderHunt();
   });
   BAG.on($('nmMine'), 'click', () => {
     hunt.mineOnly = !hunt.mineOnly;
     renderHunt();
-  });
-  BAG.on($('nmHunt'), 'click', (e) => {
-    if (!e.target.closest('[data-hunt-all]')) return;
-    hunt.all = true;
-    renderHunt();
-    $('nmHunt').querySelectorAll('.nm-mat')[8].querySelector('button, a')?.focus({ preventScroll: true });
   });
 
   // ---- load ----

@@ -42,11 +42,9 @@ function Levels({ label, steps, start, rows, con }: { label: string; steps: stri
 
 const pieces = (p: Pick) => (p.items[0].n ? [p.items.length > 1 ? `${p.items[0].n} pieces each` : `${p.items[0].n} pieces`, ...new Set(p.items.map(x => x.note).filter(Boolean))].join(' · ') : p.line);
 
-/** Five on a wide sheet; a narrow one starts with the best three (character.css). */
 function Picks({ list }: { list: Pick[] }) {
-  const [all, setAll] = useState(false);
-  return <>
-  <ol className={all ? 'is-all' : ''}>
+  return (
+  <ol>
     {list.map(p => (
       <li key={p.href + p.items[0].name}>
         <a className="gc-pick" href={p.href}>
@@ -61,8 +59,7 @@ function Picks({ list }: { list: Pick[] }) {
       </li>
     ))}
   </ol>
-  {!all && list.length > 3 ? <button type="button" className="gc-more" onClick={() => setAll(true)}>Show {list.length - 3} more</button> : null}
-  </>;
+  );
 }
 
 /** Now and goal for the level and each talent, and everything that costs, a row per thing with where it comes from. */
@@ -140,10 +137,8 @@ const talent = (t: Talent) => {
 interface Run { version: string; start: number; end: number; kind: string; five: string[]; four: string[] }
 interface Live { runs: Run[]; cast: Record<string, FeedChar>; end: number }
 const date = (t: number) => { const d = new Date((t + 8 * 3600) * 1000); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`; };
-const SHOW = 5;
 
 function Wishes({ c, live }: { c: CharacterData; live: Live | null | false }) {
-  const [all, setAll] = useState(false);
   if (live === false) return <p className="gi-sheet gi-none">The wish history didn't load. Try again in a moment.</p>;
   if (!live) return <div className="gi-sheet gc-runs" data-gk="" inert><p>Two banners since version 1.0.</p><ol>{[0, 1].map(i => <li key={i}><b>1.0</b><span>Jan 1, 2023</span></li>)}</ol></div>;
   const { runs, cast, end } = live;
@@ -160,7 +155,7 @@ function Wishes({ c, live }: { c: CharacterData; live: Live | null | false }) {
         {last && !end && t > last.end ? <> The last one ended <b>{days(t - last.end)} days ago</b>.</> : null}
         {gaps.length > 1 ? <> The usual wait is <b>{days(gaps.reduce((a, b) => a + b, 0) / gaps.length)} days</b>.</> : null}</p>
       <ol>
-        {(all ? list : list.slice(0, SHOW)).map(r => (
+        {list.map(r => (
           <li key={r.version + r.start + r.kind}>
             <b>{r.version}</b><span>{date(r.start)}</span>
             <span className="gc-mates">{[...r.five, ...(r.kind === 'event' ? r.four : [])].filter(n => n !== c.name && cast[n]).map(n => <a key={n} href={u(charHref(n))}><Tile icon={cast[n].icon} rarity={cast[n].rarity} name={n} /></a>)}</span>
@@ -168,7 +163,6 @@ function Wishes({ c, live }: { c: CharacterData; live: Live | null | false }) {
           </li>
         ))}
       </ol>
-      {!all && list.length > SHOW ? <button type="button" className="gc-more" onClick={() => setAll(true)}>Show all {list.length}</button> : null}
     </div>
   );
 }

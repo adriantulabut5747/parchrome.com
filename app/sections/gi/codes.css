@@ -43,9 +43,6 @@ section + section > .cdb-group { border-top: 1px solid rgba(255, 255, 255, 0.06)
 .gi-sheet .cdb-old { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0 16px; padding: 10px 16px; }
 .cdb-old li { min-height: 32px; font: 600 13px/32px 'Sora', sans-serif; letter-spacing: 0.02em; color: #a8adb5; }
 .cdb-old li.is-hit { color: #fff; }
-.cdb-more { width: 100%; min-height: 46px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.06); background: none; font: 600 13.5px/1 'Sora', sans-serif; color: #eceef1; cursor: pointer; }
-.cdb-more:hover { background: #1a1b20; }
-.cdb-more:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
 body.gi-page .gr-cap { font-size: 12px; }
 body.gi-page .gr-note { font-size: 13px; }
 

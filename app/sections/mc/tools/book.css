@@ -1,0 +1,15 @@
+/* /minecraft/tools/book */
+.bo .mb-stage { min-height: 370px; } /* the book at 2x is 366 */
+.bo .mb-stage canvas { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.6)); }
+.bo-pages { display: flex; flex-wrap: wrap; gap: 6px; }
+html body .mb .bo-pages button { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; border: 0; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); color: #b4b7be; font-size: 14px; font-weight: 600; transition: background-color 0.15s ease, color 0.15s ease; }
+html body .mb .bo-pages button:hover { background: #1a1b21; color: #fff; }
+html body .mb .bo-pages button:not([aria-pressed]) { background: var(--lb-raise); box-shadow: var(--lb-ring-btn); color: #f2f3f5; }
+html body .mb .bo-pages button:not([aria-pressed]):hover { background: var(--lb-raise-hover); }
+html body .mb .bo-pages button[aria-pressed='true'] { background: #2f323c; box-shadow: var(--lb-ring-btn); color: #fff; }
+
+@media (max-width: 970px) {
+  .bo .mb-stage { min-height: 392px; }
+  html body .mb .bo-pages button { min-width: 44px; height: 44px; }
+}
+@media (max-width: 970px) and (max-height: 740px) { .bo .mb-stage { min-height: 284px; } } /* a short phone: Copy shows on the first screen */

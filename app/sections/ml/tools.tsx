@@ -5,13 +5,13 @@ import { closeAllOverlays, useBackClose } from '~/shell/useBackClose';
 import { useHydrated } from '~/shell/useHydrated';
 import { ban, BEST, few, H, ix, pick, plays, RANKS, rankName, ranked, slug, usual, win, type By, type Rank } from './data';
 import { beats, losesTo } from './pairs';
-import { Arrow, badge, Face, Field, HeroFind, KindTabs, LaneIco, Say, splash, toolLink } from './parts';
+import { Arrow, badge, Face, Field, HeroFind, KindTabs, heroLink, LaneIco, Say, splash, toolLink } from './parts';
 import './tools.css';
 
-/** Title, one sentence, the page's main control and a line from Dori, over a hero's own splash art. */
-export const Top = ({ title, sub, art, say, children }: { title: string; sub: ReactNode; art: string; say?: ReactNode; children?: ReactNode }) => (
+/** Title, one sentence, the page's main control and a line from Dori, over a hero's own splash art, or over a wide picture (`pic`, 16:9). */
+export const Top = ({ title, sub, art, pic, say, children }: { title: string; sub: ReactNode; art?: string; pic?: string; say?: ReactNode; children?: ReactNode }) => (
   <header className="tp">
-    <div className="tp-art" aria-hidden="true"><img src={splash(ix(art))} alt="" width="460" height="460" /><img src={splash(ix(art))} alt="" width="460" height="460" /></div>
+    <div className={'tp-art' + (pic ? ' tp-art--wide' : '')} aria-hidden="true">{[0, 1].map(k => <img key={k} src={pic ?? splash(ix(art!))} alt="" width={pic ? 1280 : 460} height={pic ? 720 : 460} />)}</div>
     <h1 className="tp-t">{title}</h1>
     <p className="tp-sub">{sub}</p>
     {children}
@@ -42,8 +42,8 @@ export function Sheet({ open, close, label, wide, children }: { open: boolean; c
 }
 
 const ABC = H.map((_, i) => i).sort((a, b) => H[a].n.localeCompare(H[b].n));
-/** Every hero with a search field and the lane filter. Heroes in `off` can't be chosen. */
-export function HeroGrid({ on, off, hint = 'Find a hero', lane = 'All' }: { on: (i: number) => void; off?: Set<number>; hint?: string; lane?: string }) {
+/** Every hero with a search field and the lane filter. Heroes in `off` can't be chosen. `grab` lets them be dragged out, `mine` names the ones already in use. */
+export function HeroGrid({ on, off, hint = 'Find a hero', lane = 'All', grab, mine }: { on: (i: number) => void; off?: Set<number>; hint?: string; lane?: string; grab?: (e: React.PointerEvent, i: number) => void; mine?: (i: number) => string }) {
   const [q, setQ] = useState(''), [by, setBy] = useState<By>('lane'), [kind, setKind] = useState(lane);
   const list = ABC.filter(i => plays(i, kind) && H[i].n.toLowerCase().includes(q.trim().toLowerCase()));
   return (
@@ -51,7 +51,7 @@ export function HeroGrid({ on, off, hint = 'Find a hero', lane = 'All' }: { on: 
       <Field label={hint} hint={hint} value={q} on={t => { setQ(t); setKind('All'); /* a name is looked for in every lane */ }} />
       <KindTabs by={by} setBy={setBy} value={kind} on={setKind} />
       <ul>
-        {list.map(i => <li key={i}><button type="button" disabled={off?.has(i)} onClick={() => on(i)}><Face i={i} s={52} /><span>{H[i].n}</span></button></li>)}
+        {list.map(i => <li key={i}><button type="button" className={mine?.(i)} disabled={off?.has(i)} onPointerDown={grab && (e => grab(e, i))} onClick={() => on(i)}><Face i={i} s={52} /><span>{H[i].n}</span></button></li>)}
         {!list.length && <li className="hg-none">No hero fits that. Clear the search or pick another lane.</li>}
       </ul>
     </div>
@@ -89,7 +89,7 @@ export const HeroCard = ({ i, rank }: { i: number; rank: Rank }) => (
     <ul className="hc-r">{RANKS.filter(r => r !== 'all').reverse().map(r => <li key={r} className={r === rank ? 'is-on' : ''}><img src={badge(r)} alt={rankName(r)} title={rankName(r)} width="96" height="96" /><b className="mb-num">{win(i, r).toFixed(1)}</b></li>)}</ul>
     <Four title="Good against" list={beats(i)} />
     <Four title="Weak to" list={losesTo(i)} />
-    <div className="hc-go"><a className="mb-key mb-key--red" href={toolLink('counter-picks', i)}>Counters<Arrow /></a><a className="mb-key" href={toolLink('hero-builds', i)}>Builds<Arrow /></a></div>
+    <div className="hc-go"><a className="mb-key mb-key--red" href={toolLink('counter-picks', i)}>Counters<Arrow /></a><a className="mb-key" href={heroLink(i)}>Guide<Arrow /></a></div>
   </article>
 );
 /** The card stands beside a list where there is room, and opens as a sheet where there isn't. */

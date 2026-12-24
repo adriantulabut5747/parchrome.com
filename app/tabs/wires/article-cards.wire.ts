@@ -504,14 +504,4 @@ export default function wire(BAG: Bag) {
     .catch((err) => console.error('articles.json failed to load:', err));
 })();
 
-// "View all" under a long article table (.ap-rows): opens the hidden rows.
-document.querySelectorAll('.ap-rows-more').forEach((btn) => {
-  const box = document.getElementById(btn.getAttribute('aria-controls'));
-  if (!box) return;
-  BAG.on(btn, 'click', () => {
-    const open = box.classList.toggle('is-open');
-    btn.setAttribute('aria-expanded', open);
-    btn.textContent = open ? 'Show fewer' : btn.dataset.more;
-  });
-});
 }

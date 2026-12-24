@@ -4,6 +4,12 @@ import { withBase } from '~/shell/paths';
 /** A picture, file or page address from the site root, with the base path when there is one. */
 export const u = (p: string) => withBase(p);
 
+// drawn like the game's own inventory, from its textures: the 26.4 blocks public/minecrafticons lacks, and the ones it
+// shows from behind or flat (stairs, gates, wool, furnaces)
+const NEW_ICONS = import.meta.glob<string>('./icons/*.png', { eager: true, query: '?no-inline', import: 'default' });
+/** An item's inventory picture. */
+export const itemPic = (id: string) => NEW_ICONS[`./icons/${id}.png`] ?? u(`/minecrafticons/items/${id}.png`);
+
 /** A JSON file: one download per visit, shared by every page that reads it. Rejects when it fails. */
 export function json<T>(url: string): Promise<T> {
   const full = url.startsWith('/') ? u(url) : url;
@@ -38,4 +44,4 @@ export const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)'
 
 export const pen = (w: number) => 2 ** w - 1;
 /** "diamond_pickaxe" -> "Diamond Pickaxe" */
-export const nice = (t: string) => t.replace(/_standby$/, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+export const nice = (t: string) => t.replace(/_standby$/, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()).replace(/ (On A|And|Of) /g, w => w.toLowerCase());

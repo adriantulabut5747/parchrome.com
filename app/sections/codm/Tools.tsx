@@ -1,75 +1,140 @@
-// /call-of-duty-mobile/tools: the Tools tab's group page. One card per tool in game-nav.json's Tools
-// group (a tool not built yet = a "Soon" card, no link), then the outside websites we use.
-import type { ReactNode } from 'react';
-import { Banner, Icon } from './Banner';
-import { u } from './util';
+// /call-of-duty-mobile/tools: every CODM tool. 1. The site's banner. 2. One card per tool, each showing a small real
+// piece of it (real gun numbers, the live season, the HUD page's own phone). 3. The two small tools that work right on
+// the page, shared with the lobby. 4. Official and useful sites. A new tool = a card here + a row in game-nav.json.
+import { useEffect, useState, type ReactNode } from 'react';
+import { PageBanner } from '~/shell/PageBanner';
+import { useHydrated } from '~/shell/useHydrated';
+import { LAYOUTS } from './HudSettings';
+import { Camos, Head, Ic, pic, Roulette } from './Lobby';
+import { liveSeason, type SeasonEvent } from './seasonData';
+import { fill, FIELDS, START } from './sensCode';
+import { current, date, daysLeft, SEASON } from './timeline';
+import { ttk, withIds, type Gun } from './ttk';
+import { json, u, vars } from './util';
+import './tools.css';
 
-interface Card { href?: string; name: string; text: string; art: ReactNode }
+const HOME = '/call-of-duty-mobile/';
 
-const TOOLS: Card[] = [
-  { href: '/call-of-duty-mobile/bot-checker', name: 'Bot Checker', text: "Type a name from your lobby and see if it's a known bot.", art: <><rect x="4" y="8" width="16" height="11" rx="2" /><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16h5" /></> },
-  { href: '/call-of-duty-mobile/color-codes', name: 'Color Codes', text: 'Pick a colour, type your name, copy the code.', art: <><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-.9-.7-1.3-.7-2.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z" /><path d="M7.5 11h.01M10 7h.01M15 7.5h.01" /></> },
-  { href: '/call-of-duty-mobile/gun-stats', name: 'Gun Stats', text: 'Damage, fire rate and time to kill for every gun, side by side.', art: <><circle cx="12" cy="12" r="7" /><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" /><circle cx="12" cy="12" r="1.5" /></> },
-  { href: '/call-of-duty-mobile/season', name: 'Season Countdown', text: "When the season ends, its dates and what's in it.", art: <><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /><path d="M12 13.5v2.5l1.6 1" /></> },
-  { href: '/call-of-duty-mobile/sensitivity', name: 'Sensitivity', text: 'Tune camera, firing and gyroscope, then share it as a code.', art: <><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></> },
-  { href: '/call-of-duty-mobile/hud-settings', name: 'HUD Settings', text: 'Two, three and four finger layouts, and which fire mode to use.', art: <><rect x="2.5" y="6" width="19" height="12" rx="2.5" /><circle cx="7.5" cy="12" r="2" /><circle cx="16" cy="10.5" r="1.2" /><circle cx="18.2" cy="13.5" r="1.2" /></> },
-];
+const Card = ({ to, name, text, big, children }: { to: string; name: string; text: string; big?: boolean; children: ReactNode }) => (
+  <a className={'cwt-card cw-box' + (big ? ' is-big' : '')} href={u(HOME + to)}>
+    <div className="cwt-view" aria-hidden="true">{children}</div>
+    <h2>{name}</h2>
+    <p>{text}</p>
+  </a>
+);
 
+/* ---------- what each card shows ---------- */
+const DUEL = [['ak117', 'AK117', 'gun-ak117'], ['uss-9', 'USS 9', 'gun-uss9']];
+const AT = 10; // metres, where Gun Stats opens
+function Duel({ guns }: { guns: Gun[] | null }) {
+  const ms = DUEL.map(([id]) => { const g = guns?.find(x => x.id === id); return g ? ttk(g, AT, 'chest').ms : undefined; });
+  const known = ms.filter(m => m != null), slow = Math.max(...known), fast = Math.min(...known);
+  const failed = guns && !known.length;
+  return (
+    <div className="cwt-duel">
+      <p>{failed ? 'Compare up to three guns' : `Time to kill at ${AT} metres`}</p>
+      {DUEL.map(([id, name, gun], i) => (
+        <div key={id} className={ms[i] != null && ms[i] === fast ? 'is-fast' : ''}>
+          <img src={pic(gun)} alt="" decoding="async" />
+          <span><b>{name}</b>{!failed && <span className="cw-meter"><i style={{ width: ms[i] != null ? (ms[i]! / slow) * 100 + '%' : 0 }} /></span>}</span>
+          <strong>{ms[i] != null && <>{ms[i]}<small>ms</small></>}</strong>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Clock({ season, now }: { season: SeasonEvent | null; now: number | null }) {
+  const ours = !now || current(season?.num, now); // the picture and name we have are this season's
+  const start = season ? +season.start : SEASON.start, end = season ? +season.end : SEASON.end;
+  return (
+    <div className="cwt-clock">
+      <img src={pic(ours ? 's11-wasteland' : 's11-end')} alt="" decoding="async" />
+      <div>
+        <strong>{now ? daysLeft(end - now) || 'New season' : '\u00a0'}</strong>
+        <small>{ours ? SEASON.name : season?.title || season?.name}, {!season || season.est ? 'ends around' : 'ends'} {date(end, 'short')}</small>
+        <span className="cw-meter"><i style={{ width: now ? Math.min(100, Math.max(0, ((now - start) / (end - start)) * 100)) + '%' : 0 }} /></span>
+      </div>
+    </div>
+  );
+}
+
+const CAMERA = fill('mp', START).camera;
+const Sliders = () => (
+  <ul className="cwt-slide">
+    {FIELDS.mp.camera.map((f, i) => <li key={f.name} style={vars({ '--v': CAMERA[i] / 200 })}><span>{f.name.replace(' scope', '')}</span><i /><b>{CAMERA[i]}</b></li>)}
+  </ul>
+);
+
+// the HUD page's four finger layout as vector circles: its own round boxes turn oval this small (whole-pixel edges)
+const Hud = () => (
+  <svg className="cwt-hud" viewBox="0 0 200 90">
+    <rect x="6" y="5" width="24" height="24" rx="5" />
+    {LAYOUTS[4].buttons.map(b => <circle key={b.name} className={'hd-' + b.finger} cx={b.x * 2} cy={b.y * 0.9} r={b.size} />)}
+  </svg>
+);
+
+const PAINTS = ['FF4B4B', 'FF8000', 'FFD700', '7FFF00', '00FFFF', 'EE82EE'];
+const Paint = () => (
+  <div className="cwt-paint" style={vars({ '--c': '#' + PAINTS[2] })}>
+    <b>Ghost</b><code>[{PAINTS[2]}]Ghost</code>
+    <span>{PAINTS.map(c => <i key={c} className={c === PAINTS[2] ? 'is-on' : ''} style={{ background: '#' + c }} />)}</span>
+  </div>
+);
+
+const Robot = () => (
+  <div className="cwt-bot"><Ic n="bot-checker" /><span>Player name<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.500" /><path d="M15.300 15.300l5.200 5.200" /></svg></span></div>
+);
+
+/* ---------- other people's sites ---------- */
 const SITES = [
-  { href: 'https://www.callofduty.com/mobile', domain: 'callofduty.com', name: 'Call of Duty: Mobile', text: 'The official site: news, seasons and patch notes.' },
-  { href: 'https://codm.garena.com/', domain: 'codm.garena.com', name: 'Garena CODM', text: "Garena's version of the game for Southeast Asia." },
-  { href: 'https://www.gameloop.com/', domain: 'gameloop.com', name: 'GameLoop', text: 'The official emulator for playing CODM on PC.' },
-  { href: 'https://callofduty.fandom.com/wiki/Call_of_Duty:_Mobile', domain: 'callofduty.fandom.com', name: 'Call of Duty Wiki', text: 'Every weapon, map and mode, written by players.' },
-  { href: 'https://liquipedia.net/callofduty/Call_of_Duty_Mobile_World_Championship/2026', domain: 'liquipedia.net', name: 'Liquipedia', text: 'Esports results, teams and the World Championship.' },
+  { href: 'https://www.callofduty.com/redemption', icon: 'site-cod', name: 'Redeem a code, Global', text: 'For the Activision version.', at: 'callofduty.com' },
+  { href: 'https://redeem.codm.garena.com/', icon: 'site-garena', name: 'Redeem a code, Garena', text: 'For the Garena version.', at: 'redeem.codm.garena.com' },
+  { href: 'https://www.callofduty.com/blog/mobile', icon: 'site-cod', name: 'Official news', text: 'Events and patch notes.', at: 'callofduty.com' },
+  { href: 'https://www.gameloop.com/game/action/call-of-duty-mobile-on-pc', icon: 'site-gameloop', name: 'GameLoop', text: 'The official PC emulator.', at: 'gameloop.com' },
+  { href: 'https://callofduty.fandom.com/wiki/Call_of_Duty:_Mobile', icon: 'site-wiki', name: 'Call of Duty Wiki', text: 'Every weapon, map and mode.', at: 'callofduty.fandom.com' },
+  { href: 'https://liquipedia.net/callofduty/Call_of_Duty_Mobile_World_Championship/2026', icon: 'site-liquipedia', name: 'Liquipedia', text: 'World Championship results.', at: 'liquipedia.net' },
 ];
 
 export function Tools() {
-  const live = TOOLS.filter(t => t.href).length;
-  const soon = TOOLS.length - live;
+  // null = still loading; a file that fails reads as empty
+  const [guns, setGuns] = useState<Gun[] | null>(null), [season, setSeason] = useState<SeasonEvent | null>(null);
+  const now = useHydrated() ? Date.now() : null;
+  useEffect(() => {
+    let on = true;
+    json<{ guns?: Omit<Gun, 'id'>[] }>('/codm-weapons.json').then(w => on && setGuns(withIds(w?.guns || [])));
+    liveSeason().then(s => on && setSeason(s));
+    return () => { on = false; };
+  }, []);
   return (
-    <>
-      <Banner
-        icon={<Icon><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z" /></Icon>}
-        title="CODM Tools"
-        text="The Call of Duty: Mobile tools we built, plus the outside websites we use."
-        label="Tools"
-        count={live + ' live'}
-        sub={soon ? soon + ' coming' : 'all live'}
-      />
-      <section className="ct-sec" aria-labelledby="ctOwn">
-        <header className="ct-head">
-          <h2 className="ct-title" id="ctOwn">Parchrome tools</h2>
-          <p className="ct-sub">Made by Parchrome for CODM. They open right here on the site.</p>
-        </header>
-        <div className="ct-grid">
-          {TOOLS.map(t => {
-            const inner = (
-              <>
-                <span><b>{t.name}</b><span>{t.text}</span></span>
-                <span className="ct-art" aria-hidden="true"><svg viewBox="0 0 24 24">{t.art}</svg></span>
-              </>
-            );
-            return t.href
-              ? <a key={t.name} className="ct-card" href={u(t.href)}>{inner}</a>
-              : <div key={t.name} className="ct-card ct-card--soon"><span className="ct-tag">Soon</span>{inner}</div>;
-          })}
-        </div>
+    <div className="cw cwt">
+      <PageBanner title="CODM tools" icon="/icons/codm-nav/tools.webp" art={<img className="pb-art cwt-ghost" src={u('/images/codm/codm-hero-ghost-red.webp')} alt="" decoding="async" fetchPriority="high" />}>Compare guns, tune your controls, track the season.</PageBanner>
+      <section className="cwt-tools" aria-label="Tools">
+        <Card big to={`gun-stats?vs=${DUEL.map(d => d[0]).join(',')}`} name="Gun Stats" text="Damage, fire rate and time to kill for every gun."><Duel guns={guns} /></Card>
+        <Card big to="season" name="Season Countdown" text="When it ends, its dates and what is in it."><Clock season={season} now={now} /></Card>
+        <Card to="sensitivity" name="Sensitivity" text="Tune every scope and share it as a code."><Sliders /></Card>
+        <Card to="hud-settings" name="HUD Settings" text="Layouts for 2, 3 and 4 fingers."><Hud /></Card>
+        <Card to="color-codes" name="Color Codes" text="Colour your name. Not tested yet."><Paint /></Card>
+        <Card to="bot-checker" name="Bot Checker" text="Check a name, spot the signs."><Robot /></Card>
       </section>
-      <section className="ct-sec ct-sec--last" aria-labelledby="ctExt">
-        <header className="ct-head">
-          <h2 className="ct-title" id="ctExt">Outside websites</h2>
-          <p className="ct-sub">Made and run by other people. Parchrome doesn't own or control these sites. Each one opens in a new tab.</p>
-        </header>
-        <div className="ct-sites">
+      <section className="cw-sec" aria-labelledby="cwtQuick">
+        <Head id="cwtQuick" title="Quick tools." sub="Roll a random class or track your camos." />
+        <div className="cw-try"><Roulette guns={guns} /><Camos /></div>
+      </section>
+      <section className="cw-sec" aria-labelledby="cwtSites">
+        <Head id="cwtSites" title="Useful sites." sub="Run by others. Each opens in a new tab." />
+        <ul className="cwt-sites cw-box">
           {SITES.map(s => (
-            <a key={s.name} className="ct-site" href={s.href} target="_blank" rel="noopener">
-              <span className="ct-fav"><img src={`https://www.google.com/s2/favicons?domain=${s.domain}&sz=64`} alt="" loading="lazy" /></span>
-              <span><b>{s.name}</b><small>{s.domain}</small><span>{s.text}</span></span>
-              <svg className="ct-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-            </a>
+            <li key={s.href}>
+              <a href={s.href} target="_blank" rel="noopener">
+                <img src={pic(s.icon)} alt="" width="36" height="36" loading="lazy" decoding="async" />
+                <b>{s.name}</b><span>{s.text}</span><small>{s.at}</small>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
-    </>
+    </div>
   );
 }

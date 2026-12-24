@@ -1,0 +1,44 @@
+/* One skin, opened (SkinLook.tsx): in a sheet on the skins page, in place on a hero's guide. */
+/* the tier, out of six: lit steps from the left, dark gaps on top */
+.skn-m { --gap: 3px; display: block; height: 3px; background:
+  repeating-linear-gradient(90deg, transparent 0 calc((100% - 5 * var(--gap)) / 6), #0a0a0b 0 calc((100% - 5 * var(--gap)) / 6 + var(--gap))),
+  linear-gradient(var(--lb-ivory) 0 0) 0 0 / calc(var(--n) / 6 * 100%) 100% no-repeat, #45464e; }
+
+.mb .sh:has(.skn-look) { width: min(1040px, calc(100vw - 40px), calc((100dvh - 330px) * 16 / 9)); min-width: min(660px, calc(100vw - 40px)); }
+.skn-pic { position: relative; isolation: isolate; width: 100%; /* or a capped height narrows it too */ aspect-ratio: 16 / 9; overflow: clip; background: #0c0e13; }
+.skn-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.skn-soft { z-index: -2; filter: blur(26px) brightness(0.7); transform: scale(1.15); }
+.skn-full { z-index: -1; opacity: 0; transition: opacity 0.28s ease; } .skn-full.is-in { opacity: 1; }
+.skn-pic > .skn-only { inset: 0 auto 0 50%; z-index: -1; width: auto; transform: translateX(-50%); -webkit-mask: linear-gradient(90deg, transparent, #000 16% 84%, transparent); mask: linear-gradient(90deg, transparent, #000 16% 84%, transparent); }
+.skn-pic::after { content: ''; position: absolute; inset: 45% 0 0; z-index: -1; background: linear-gradient(transparent, rgba(12, 13, 16, 0.62) 62%, var(--lb-box)); }
+.skn-pic header { position: absolute; inset: auto 22px 14px; }
+.mb .skn-look .skn-pic .skn-name { font: 900 clamp(22px, 3.4cqw, 34px)/1.1 var(--orb); text-transform: uppercase; text-wrap: balance; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
+.mb .skn-pic p { margin-top: 7px; font: 600 15px/1.2 'Sora', sans-serif; color: #e6e7ea; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
+.skn-go { position: absolute; top: 50%; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; border-radius: 50%; background: rgba(8, 8, 10, 0.6); color: #fff; cursor: pointer; }
+.skn-go.is-back { right: auto; left: 10px; } .skn-go svg { width: 24px; height: 24px; } .skn-go:hover { background: var(--lb-raise-hover); } .skn-go:disabled { visibility: hidden; }
+.skn-look dl { display: flex; flex-wrap: wrap; gap: 14px 40px; padding: 16px 22px 0; }
+.skn-look dl > :nth-child(2) { min-height: 52px; } /* a skin without a meter keeps the row's height */
+.skn-look dt, .mb .skn-more h3 { font: 500 13px/1.2 'Sora', sans-serif; color: #a2a7b0; }
+.skn-look dd { margin-top: 6px !important; font: 600 15px/1.35 'Sora', sans-serif; color: #f2f3f5; }
+.skn-look dd .skn-m { width: 100%; min-width: 84px; margin-top: 7px; background: repeating-linear-gradient(90deg, transparent 0 calc((100% - 15px) / 6), var(--lb-box) 0 calc((100% - 15px) / 6 + 3px)), linear-gradient(var(--lb-ivory) 0 0) 0 0 / calc(var(--n) / 6 * 100%) 100% no-repeat, #3a3b42; }
+.skn-look dd :is(button, a) { display: inline-block; margin: -13px 0; padding: 13px 0; /* a finger needs more than the words */ border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.skn-more { padding: 18px 22px 0; }
+.skn-more ul { position: relative; display: flex; gap: 8px; margin: 6px -6px 0; padding: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.skn-more li { flex: none; }
+.skn-more button { display: block; width: 58px; padding: 0; overflow: clip; border: 0; border-radius: 6px; background: #0a0b0e; cursor: pointer; }
+.skn-more img { width: 100%; height: auto; opacity: 0.62; transition: opacity 0.2s ease; }
+.skn-more button:is(:hover, :focus-visible, [aria-pressed='true']) img { opacity: 1; }
+.skn-more button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--lb-box), 0 0 0 4px var(--lb-line); }
+.skn-do { display: flex; gap: 10px; padding: 16px 22px 20px; }
+.skn-go svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+@container mb (max-width: 780px) { /* where tools.css turns the sheet into a bottom sheet */
+  .mb .sh:has(.skn-look) { width: 100%; min-width: 0; }
+  .skn-pic { max-height: 52dvh; } .skn-pic > .skn-full { object-position: 50% 20%; }
+}
+@media (max-height: 560px) { .skn-pic { max-height: 56dvh; } .skn-pic > .skn-full { object-position: 50% 8%; } } /* a phone on its side: keep the face */
+@media (max-width: 700px) {
+  .skn-pic header { inset: auto 16px 10px; }
+  .skn-look dl { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: space-between; gap: 14px 12px; padding: 12px 16px 0; } .skn-look dl > :nth-child(2) { min-height: 61px; } /* a long series takes two lines */ .skn-how { grid-column: 1 / -1; } .skn-look dd { font-size: 14px; } .skn-look dd .skn-m { min-width: 72px; }
+  .skn-more { padding: 14px 16px 0; } .skn-do { padding: 12px 16px 16px; } .skn-do .mb-key { flex: 1; padding-inline: 10px; }
+}

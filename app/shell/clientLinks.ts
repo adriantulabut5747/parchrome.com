@@ -10,22 +10,27 @@ import { useNavigate } from 'react-router';
 import { stripBase } from './paths';
 import { closeAllOverlays, overlayOpen } from './useBackClose';
 
+/** The page of the same game that a click here would open, if any. */
+export function clientLink(e: Event, isClientPath: (pathname: string) => boolean): URL | null {
+  const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+  if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return null;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin) return null;
+  if (!isClientPath(stripBase(url.pathname)) || !isClientPath(stripBase(location.pathname))) return null;
+  // Same page, only the query or a #section changes: the page's own click
+  // handler (a roulette history row, say) or the browser deals with it.
+  return url.pathname === location.pathname ? null : url;
+}
+
 export function useClientLinks(isClientPath: (pathname: string) => boolean) {
   const navigate = useNavigate();
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
-      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin) return;
-      const to = stripBase(url.pathname);
-      if (!isClientPath(to) || !isClientPath(stripBase(location.pathname))) return;
-      // Same page, only the query or a #section changes: the page's own click
-      // handler (a roulette history row, say) or the browser deals with it.
-      if (url.pathname === location.pathname) return;
+      const url = clientLink(e, isClientPath);
+      if (!url) return;
       e.preventDefault();
-      const go = () => navigate(to + url.search + url.hash);
+      const go = () => navigate(stripBase(url.pathname) + url.search + url.hash);
       if (overlayOpen()) closeAllOverlays().then(go);
       else go();
     };

@@ -6,7 +6,7 @@ const ART = '/clashofclans/tools-header.webp';
 
 /** A tool: `about` is the second half of the small line over the title. */
 export const ToolBanner = ({ title, icon, about, children }: { title: string; icon: string; about: string; children: string }) => (
-  <PageBanner art={ART} icon={icon} title={title} kicker={['Clash tools', about]} back="/coc/tools/">{children}</PageBanner>
+  <PageBanner art={ART} icon={icon} title={title} kicker={['Clash tools', about]}>{children}</PageBanner>
 );
 
 /** A Town Hall's layouts or armies: "Page 1 of 2" (#t18Page) and "Did you know?" (coc-dyk.json) are filled by th-layouts.wire.ts. */

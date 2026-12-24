@@ -1,6 +1,7 @@
 // /coc/clan/: the page body (and anything it puts after the page, like dialogs), as React markup.
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
+import '~/shell/page-banner.css';
 import '~/sections/coc/tracker.css';
 import '~/sections/coc/tracker/record.css';
 

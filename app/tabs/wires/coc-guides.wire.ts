@@ -66,7 +66,6 @@ function cocPagePath(u) {
       '<div class="gd-skel gd-sk-gloss" aria-hidden="true"><span class="sk gd-sk-head"></span><span class="gd-sk-list">' +
       ('<span class="gd-sk-row">' + line(35) + line(90) + '</span>').repeat(5) +
       '</span></div>',
-    eq: '<div class="eqg" aria-hidden="true"><span class="sk eqg-pic"></span>' + line(70) + line(35) + '</div>',
   };
   var fmt = (n) => Number(n).toLocaleString('en-US');
 
@@ -269,15 +268,12 @@ function cocPagePath(u) {
   }
 
   // ---- Equipment ----------------------------------------------------------------
-  // Dec 22 2026: the heroes in the header are the filter; each hero's pieces stand in one
-  // list, the most used by the world's top 200 first, in their rarity's colour. A tile
-  // opens the INSPECT panel (#eqDlg; coc-guides.css "EQUIPMENT PANEL"): a modal on desktop,
-  // a bottom sheet on phones. #<id> in the address opens one (shared links, the
-  // leaderboards and /coc/ link here that way). Styles: app/sections/coc/tools.css.
+  // Each hero's pieces stand in one box, the most used by the world's top 200 first. A piece
+  // opens the panel (#eqDlg): a modal on PCs, a bottom sheet on phones. #<id> in the address opens one (shared links,
+  // the leaderboards and /coc/ link here that way). Styles: sections/coc/tracker/record.css and sections/coc/equipment.css.
   var grid = $('#eqGrid');
   if (grid) {
     var UNIT_DIR = '/clashofclans/coctools/units/';
-    var BANNERS = '/clashofclans/coctools/banners/'; // each hero's Hero Hall banner (also on /coc/'s hero cards)
     var ORE = [
       ['Shiny', '/clashofclans/coctools/Shiny_Ore.webp'],
       ['Glowy', '/clashofclans/coctools/Glowy_Ore.webp'],
@@ -285,18 +281,9 @@ function cocPagePath(u) {
     ];
     var HERO_ORDER = [0, 1, 6, 2, 4, 7]; // the order heroes unlock: King, Queen, Prince, Warden, Champion, Duke
     var HERO_SHORT = { 0: 'King', 1: 'Queen', 2: 'Warden', 4: 'Champion', 6: 'Prince', 7: 'Duke' };
-    var HERO_ART = '/clashofclans/coctools/dragonscale/';
-    var rarCls = (e) => 'is-' + String(e.rarity).toLowerCase(); // is-common / is-epic / is-legendary (coc-guides.css)
-    var slug = (n) =>
-      n
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '');
     var dlg = $('#eqDlg');
     var dBody = $('#eqDBody');
     var box = $('#eqIn');
-    skeleton(grid, SK.eq, 9);
-    grid.className = 'eqg-row';
     // The top 200's picks (coc-lobby-stats.json, weekly) are a bonus: the page works without them.
     Promise.all([load(grid.dataset.src), load('/coc-lobby-stats.json').catch(() => null)])
       .then(function (res) {
@@ -319,48 +306,41 @@ function cocPagePath(u) {
           var of = counted[d.heroes[e.hero].name];
           return of ? Math.round(((picks[e.name] || 0) / of) * 100) : null;
         };
+        var when = stats && new Date(stats.updated).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
         var heroRank = (e) => HERO_ORDER.indexOf(e.hero);
         var epicRank = (e) => ({ Epic: 1, Legendary: 2 })[e.rarity] || 0;
         var order = (a, b) => heroRank(a) - heroRank(b) || (pickPct(b) || 0) - (pickPct(a) || 0) || epicRank(b) - epicRank(a) || a._i - b._i;
-        var hero = null; // null = every hero
-        var shown = []; // the pieces in order: the panel's ‹ › walk through these
+        list.sort(order); // the panel's ‹ › walk through it
         var level = 0; // level shown in the open panel
-        var showAll = false;
 
-        if (stats) $('#eqNote').innerHTML = 'The % is how many of the world’s top 200 players use the piece. <a href="/coc/tools/leaderboards#equipment">Full stats</a>';
-        var heroBar = $('#eqHero');
-        heroBar.innerHTML = HERO_ORDER.map(
-          (i) =>
-            '<button type="button" class="eqh-key" data-hero="' + i + '" aria-pressed="false" aria-label="' + esc(d.heroes[i].name) + '"><img src="' +
-            HERO_ART + esc(d.heroes[i].img) + '" alt="" width="480" height="480" decoding="async"><span>' + HERO_SHORT[i] + '</span></button>',
-        ).join('');
-        BAG.on(heroBar, 'click', function (ev) {
-          var b = ev.target.closest('.eqh-key');
-          if (!b) return;
-          var i = parseInt(b.dataset.hero, 10);
-          hero = hero === i ? null : i; // tap the lit one again: everyone's back
-          heroBar.classList.toggle('has-pick', hero != null);
-          heroBar.querySelectorAll('.eqh-key').forEach((x) => x.setAttribute('aria-pressed', x.dataset.hero === String(hero)));
-          renderGrid();
-        });
+        var note = $('#eqNote');
+        if (stats) $('#eqWhen').textContent = ', counted ' + when;
+        else note.remove();
 
-        function tile(e) {
+        // The piece on its rarity's colour.
+        function tile(e, px) {
+          return (
+            '<span class="tk-tile is-' + String(e.rarity).toLowerCase() + '" style="--z:' + px + 'px"><img class="tk-pic" src="' + UNIT_DIR + esc(e.img) +
+            '" alt="" width="128" height="128" loading="lazy" decoding="async"></span>'
+          );
+        }
+        function row(e) {
           var pct = pickPct(e);
           return (
-            '<button type="button" class="eqg ' + rarCls(e) + '" data-id="' + e.id + '" aria-haspopup="dialog"><span class="eqg-pic"><img src="' +
-            UNIT_DIR + esc(e.img) + '" alt="" width="128" height="128" loading="lazy" decoding="async"></span><span class="eqg-name">' +
-            esc(e.name) + '</span><span class="eqg-meta">' + (pct != null ? '<b>' + pct + '%</b> ' : '') + '<i>' + esc(e.rarity) + '</i></span></button>'
+            '<li><button type="button" class="tk-box eqp-row" data-id="' + e.id + '" aria-haspopup="dialog">' + tile(e, 56) + '<b>' + esc(e.name) +
+            '</b><span class="eqp-does"><em>' + esc(e.rarity) + '</em> ' + esc(e.desc.replace(/\.$/, '')) + '</span>' +
+            (pct != null ? '<span class="eqp-use"><b class="tk-num">' + pct + '%</b> use it</span>' : '') + '</button></li>'
           );
         }
         function renderGrid() {
-          shown = list.filter((e) => hero == null || e.hero === hero).sort(order);
-          grid.className = '';
-          grid.innerHTML = HERO_ORDER.filter((i) => hero == null || i === hero)
+          grid.innerHTML = HERO_ORDER
             .map(function (i) {
-              var mine = shown.filter((e) => e.hero === i);
+              var mine = list.filter((e) => e.hero === i);
               return (
-                '<section class="eqg-hero" aria-labelledby="eqg-' + i + '"><h2 class="ct-h" id="eqg-' + i + '">' + esc(d.heroes[i].name) +
-                ' <small>' + mine.length + ' pieces</small></h2><div class="eqg-row">' + mine.map(tile).join('') + '</div></section>'
+                '<section class="tk-sec" aria-labelledby="eqp-' + i + '"><div class="eqp-head"><img class="tk-pic" src="' + UNIT_DIR + esc(d.heroes[i].img) +
+                '" alt="" width="48" height="48"><div><h2 id="eqp-' + i + '">' + esc(d.heroes[i].name) + '</h2><p>' + mine.length + ' pieces' +
+                (stats ? ', the most used first' : '') + '</p></div></div><ul class="eqp-list tk-down" style="--rows:' + Math.ceil(mine.length / 2) + '">' +
+                mine.map(row).join('') + '</ul></section>'
               );
             })
             .join('');
@@ -369,153 +349,65 @@ function cocPagePath(u) {
         function cell(v) {
           return v === '' || v == null ? '–' : esc(v);
         }
-        // The numbers in two plain groups: what the ability does, what the hero gains.
-        function statCards(e, L) {
-          return [
-            ['ability', 'Ability'],
-            ['hero', HERO_SHORT[e.hero] + ' gains'],
-          ]
-            .map(function (g) {
-              var rows = e.cols
-                .map((c, i) => ((c.g === 'hero') === (g[0] === 'hero') ? '<div><dt>' + esc(c.n.replace(/^Ability | increase$/gi, '').replace(/Hitpoint$/, 'Hitpoints')) + '</dt><dd>' + cell(L.s[i]) + '</dd></div>' : ''))
-                .join('');
-              return rows && '<h4 class="eq-stat-h">' + g[1] + '</h4><dl class="eq-stats">' + rows + '</dl>';
-            })
-            .join('');
+        // One group of numbers under a small heading: [what, value].
+        function numbers(title, rows) {
+          return rows.length
+            ? '<div><h4>' + title + '</h4><dl>' + rows.map((r) => '<div><dt>' + esc(r[0]) + '</dt><dd class="tk-num">' + cell(r[1]) + '</dd></div>').join('') + '</dl></div>'
+            : '';
         }
-        function summonHtml(e, L) {
-          var sm = e.summon;
-          if (!sm) return '';
-          var count = sm.countCol != null && sm.countCol > -1 ? L.s[sm.countCol] : '';
-          var ul = sm.levelCol != null && sm.levelCol > -1 ? parseInt(L.s[sm.levelCol], 10) : null;
-          var st = ul && sm.stats && sm.stats[ul];
-          // How many and what level are already in the stat cards above, so
-          // this block only adds the summoned unit's own stats.
-          var cards = '';
-          if (st)
-            cards += sm.cols
-              .map(
-                (c, i) =>
-                  '<div class="gd-stat"><span class="gd-stat-k">' +
-                  esc(c) +
-                  '</span><span class="gd-stat-v">' +
-                  cell(st[i]) +
-                  '</span></div>',
-              )
-              .join('');
-          return (
-            '<div class="gd-sub"><h4 class="gd-sub-title">' +
-            (ul ? 'Each ' + esc(sm.unit) + ' (level ' + ul + ')' : 'Summons ' + (count ? esc(count) + ' ' : '') + esc(sm.unit) + 's') +
-            '</h4>' +
-            (cards ? '<div class="gd-stats">' + cards + '</div>' : '') +
-            (sm.note ? '<p class="gd-note">' + esc(sm.note) + '</p>' : '') +
-            '</div>'
-          );
-        }
-        function oreLine(label, ore) {
-          var parts = ore
-            .map((n, i) =>
-              n
-                ? '<span class="gd-ore"><img src="' + ORE[i][1] + '" alt="" width="20" height="20">' + fmt(n) + ' ' + ORE[i][0] + '</span>'
-                : '',
-            )
-            .filter(Boolean);
-          return (
-            '<p class="gd-ore-line"><span class="gd-ore-k">' +
-            label +
-            '</span>' +
-            (parts.length ? parts.join('') : '<span class="gd-ore">Nothing</span>') +
-            '</p>'
-          );
-        }
-        function oreFrom(e, from) {
-          return e.levels.filter((l) => l.lv > from).reduce((a, l) => [a[0] + l.ore[0], a[1] + l.ore[1], a[2] + l.ore[2]], [0, 0, 0]);
-        }
-        function tableHtml(e) {
-          var hasStarry = e.levels.some((l) => l.ore[2]);
-          var rows = showAll ? e.levels : e.levels.filter((l) => Math.abs(l.lv - level) <= 2 || l.lv === e.levels.length);
-          var head =
-            '<tr><th>Lv</th>' +
-            e.cols.map((c) => '<th>' + esc(c.n) + '</th>').join('') +
-            ORE.slice(0, hasStarry ? 3 : 2)
-              .map((o) => '<th><img src="' + o[1] + '" alt="' + o[0] + ' Ore" title="' + o[0] + ' Ore" width="18" height="18"></th>')
-              .join('') +
-            '<th title="Blacksmith level required">BS</th></tr>';
-          var body = rows
-            .map(
-              (l) =>
-                '<tr' +
-                (l.lv === level ? ' class="is-on"' : '') +
-                '><td>' +
-                l.lv +
-                '</td>' +
-                l.s.map((v) => '<td>' + cell(v) + '</td>').join('') +
-                l.ore
-                  .slice(0, hasStarry ? 3 : 2)
-                  .map((n) => '<td>' + (n ? fmt(n) : '–') + '</td>')
-                  .join('') +
-                '<td>' +
-                (l.bs || '–') +
-                '</td></tr>',
-            )
-            .join('');
-          return (
-            '<div class="gd-table-wrap"><table class="gd-table"><thead>' +
-            head +
-            '</thead><tbody>' +
-            body +
-            '</tbody></table></div>' +
-            '<button type="button" class="am-btn gd-more" data-act="all">' +
-            (showAll ? 'Show fewer levels' : 'Show all ' + e.levels.length + ' levels') +
-            '</button>'
-          );
-        }
-        // What the level slider changes: the stat cards, the summoned unit, the
-        // ore still needed, and the rows shown in the table.
+        // What the level slider changes: the ability's numbers, what the hero gains, the
+        // summoned unit's own, and the ore still needed.
         function levelParts(e) {
           var L = e.levels[level - 1];
           var max = e.levels.length;
+          var group = (g) =>
+            e.cols
+              .map((c, i) => [c.n.replace(/^Ability | increase$| %$/gi, '').replace(/Hitpoint$/, 'Hitpoints'), L.s[i], (c.g === 'hero') === (g === 'hero')])
+              .filter((r) => r[2]);
+          var sm = e.summon;
+          var ul = sm && sm.levelCol != null && sm.levelCol > -1 ? parseInt(L.s[sm.levelCol], 10) : null;
+          var st = ul && sm.stats && sm.stats[ul];
+          var from = level === max ? 1 : level;
+          var ore = e.levels.filter((l) => l.lv > from).reduce((a, l) => a.map((n, i) => n + l.ore[i]), [0, 0, 0]);
           return (
-            statCards(e, L) +
-            summonHtml(e, L) +
-            (level === max
-              ? oreLine('Ore for levels 1 to ' + max, oreFrom(e, 1))
-              : oreLine('Ore from level ' + level + ' to ' + max, oreFrom(e, level)))
+            '<div class="eqd-nums">' + numbers('Ability', group('ability')) + numbers(HERO_SHORT[e.hero] + ' gains', group('hero')) +
+            (st ? numbers('Each ' + esc(sm.unit) + ', level ' + ul, sm.cols.map((c, i) => [c, st[i]])) : '') + '</div>' +
+            (sm && sm.note ? '<p class="eqd-note">' + esc(sm.note) + '</p>' : '') +
+            '<div class="tk-box eqd-ore"><p>Ore from level ' + from + ' to ' + max + '</p><span class="tk-loot">' +
+            ore.map((n, i) => (n ? '<span><img class="tk-pic" src="' + ORE[i][1] + '" alt="" width="20" height="20">' + fmt(n) + ' ' + ORE[i][0] + '</span>' : '')).join('') +
+            '</span></div>'
+          );
+        }
+        function tableHtml(e) {
+          var ores = e.levels.some((l) => l.ore[2]) ? 3 : 2;
+          return (
+            '<div class="tk-box eqd-table" tabindex="0" role="group" aria-label="Every level"><table><thead><tr><th scope="col">Level</th>' +
+            e.cols.map((c) => '<th scope="col">' + esc(c.n) + '</th>').join('') +
+            ORE.slice(0, ores).map((o) => '<th scope="col"><img src="' + o[1] + '" alt="" width="20" height="20">' + o[0] + ' Ore</th>').join('') +
+            '<th scope="col">Blacksmith level</th></tr></thead><tbody>' +
+            e.levels
+              .map(
+                (l) =>
+                  '<tr' + (l.lv === level ? ' class="is-on"' : '') + '><th scope="row">' + l.lv + '</th>' + l.s.map((v) => '<td>' + cell(v) + '</td>').join('') +
+                  l.ore.slice(0, ores).map((n) => '<td>' + (n ? fmt(n) : '–') + '</td>').join('') + '<td>' + (l.bs || '–') + '</td></tr>',
+              )
+              .join('') +
+            '</tbody></table></div>'
           );
         }
 
-        // A piece as a small key (the stage's slot row, pairs): its art on its rarity's colour.
-        function chip(e, cls, self) {
-          var inner =
-            '<img src="' + UNIT_DIR + esc(e.img) + '" alt="" width="64" height="64" loading="lazy"><span class="eq-vh">' + esc(e.name) + '</span>';
-          var c = 'eq-chip ' + rarCls(e) + (cls ? ' ' + cls : '');
-          return self
-            ? '<span class="' + c + ' is-on" aria-current="true" title="' + esc(e.name) + '">' + inner + '</span>'
-            : '<button type="button" class="' + c + '" data-id="' + e.id + '" title="' + esc(e.name) + '">' + inner + '</button>';
-        }
-        // One pair card: both pieces (the open one not clickable), what the pair is for.
-        function pairCard(a, b, why, top, self) {
+        // A pair: the other piece (or both, when it's another piece's pair) and what it's for.
+        function pair(ps, why, top) {
+          var one = ps.length === 1;
           return (
-            '<div class="eq-pair' +
-            (top ? ' is-top' : '') +
-            '"><div class="eq-pair-pics">' +
-            chip(a, '', a.id === self) +
-            '<span class="eq-pair-plus" aria-hidden="true">+</span>' +
-            chip(b, '', b.id === self) +
-            '</div><div class="eq-pair-txt"><b>' +
-            esc(a.name) +
-            ' + ' +
-            esc(b.name) +
-            (top ? '<em>Top pair</em>' : '') +
-            '</b><span>' +
-            esc(why) +
-            '</span></div></div>'
+            '<li>' + (one ? '<button type="button" data-id="' + ps[0].id + '">' : '<div>') +
+            ps.map((x) => (one ? tile(x, 44) : '<button type="button" data-id="' + x.id + '" aria-label="' + esc(x.name) + '">' + tile(x, 44) + '</button>')).join('') +
+            '<p><b>' + ps.map((x) => esc(x.name)).join(' + ') + (top ? ' <em>Top pair</em>' : '') + '</b><span>' + esc(why) + '</span></p>' + (one ? '</button>' : '</div>') + '</li>'
           );
         }
         function pairsHtml(e) {
-          var own = (e.pairs || []).slice().sort((x, y) => y.top - x.top);
-          if (own.length)
-            return own.map((p) => (byId[p.with] ? pairCard(e, byId[p.with], p.for, p.top, e.id) : '')).join('');
+          var own = (e.pairs || []).filter((p) => byId[p.with]).sort((x, y) => y.top - x.top);
+          if (own.length) return '<h3 class="eqd-h">Pair it with</h3><ul class="tk-list">' + own.map((p) => pair([byId[p.with]], p.for, p.top)).join('') + '</ul>';
           // Not in a pair: show this hero's top pairs instead, so the section still says what to run.
           var seen = {};
           var theirs = [];
@@ -524,128 +416,58 @@ function cocPagePath(u) {
             .forEach((x) =>
               (x.pairs || []).forEach(function (p) {
                 var k = [x.id, p.with].sort().join('|');
-                if (p.top && !seen[k] && byId[p.with]) (seen[k] = 1), theirs.push(pairCard(x, byId[p.with], p.for, true, e.id));
+                if (p.top && !seen[k] && byId[p.with]) (seen[k] = 1), theirs.push(pair([x, byId[p.with]], p.for));
               }),
             );
-          return (
-            '<p class="eq-none">Not in a pair worth maxing. The ' +
-            esc(HERO_SHORT[e.hero]) +
-            '&rsquo;s best pairs:</p>' +
-            theirs.join('')
-          );
+          return '<h3 class="eqd-h">Better pairs</h3><p class="eqd-note">This piece isn’t in a pair worth maxing. The ' + HERO_SHORT[e.hero] + '’s best:</p><ul class="tk-list">' + theirs.join('') + '</ul>';
         }
 
         function inspect(e) {
           var h = d.heroes[e.hero];
           var max = e.levels.length;
-          var i = shown.indexOf(e);
-          var mates = list.filter((x) => x.hero === e.hero).sort(order);
+          var i = list.indexOf(e);
           var pct = pickPct(e);
-          dlg.className = 'eq-dlg ' + rarCls(e);
+          var fact = (t, v, wide) => '<div' + (wide ? ' class="is-wide"' : '') + '><dt>' + t + '</dt><dd>' + v + '</dd></div>';
           dlg.dataset.id = e.id;
-          $('#eqDPos').textContent = i >= 0 ? i + 1 + ' of ' + shown.length : '';
-          $('#eqDPrev').disabled = $('#eqDNext').disabled = i < 0 || shown.length < 2;
-
-          var top200 =
-            pct == null
-              ? ''
-              : '<a class="eq-top" href="/coc/tools/leaderboards#equipment" style="--p:' +
-                pct +
-                '%"><span class="eq-top-n">' +
-                pct +
-                '<small>%</small></span><span class="eq-top-t"><b>' +
-                (pct ? 'of the world&rsquo;s top 200 equip it' : 'None of the world&rsquo;s top 200 equip it') +
-                '</b><span>' +
-                fmt(picks[e.name] || 0) +
-                ' of ' +
-                fmt(counted[h.name]) +
-                ' ' +
-                esc(h.name) +
-                's, this week</span><i class="eq-top-bar" aria-hidden="true"></i></span></a>';
+          $('#eqDName').textContent = e.name;
+          $('#eqDSub').textContent = e.rarity + ', ' + h.name;
+          $('#eqDPos').textContent = i + 1 + ' of ' + list.length;
 
           box.innerHTML =
-            '<div class="eq-stage">' +
-            '<img class="eq-flag" src="' +
-            BANNERS +
-            slug(h.name) +
-            '.webp" alt="" width="64" height="88">' +
-            '<div class="eq-stage-art"><img src="' +
-            UNIT_DIR +
-            esc(e.img) +
-            '" alt="" width="128" height="128"></div>' +
-            '<div class="eq-slots" role="group" aria-label="' +
-            esc(h.name) +
-            '&rsquo;s equipment">' +
-            mates.map((x) => chip(x, 'eq-slot', x === e)).join('') +
-            '</div>' +
-            '</div>' +
-            '<div class="eq-info">' +
-            '<h2 class="eq-name" id="eqDName">' +
-            esc(e.name) +
-            '</h2>' +
-            '<p class="eq-meta"><span class="eq-tag eq-tag--rar">' +
-            esc(e.rarity) +
-            '</span><span class="eq-tag">' +
-            esc(e.type) +
-            '</span><span>' +
-            esc(h.name) +
-            '</span><span>Town Hall ' +
-            e.th +
-            '+</span><span>Max level ' +
-            max +
-            '</span></p>' +
-            (e.desc ? '<p class="eq-desc">' + esc(e.desc) + '.</p>' : '') +
-            '<p class="eq-unlock"><b>How to get it:</b> ' +
-            esc(e.unlock) +
-            '</p>' +
-            top200 +
-            '<section class="eq-sec"><h3 class="eq-h">Stats by level</h3>' +
-            '<div class="gd-level"><label class="gd-level-k" for="eqLevel">Level <b id="eqLv">' +
-            level +
-            '</b> / ' +
-            max +
-            '</label><input type="range" id="eqLevel" min="1" max="' +
-            max +
-            '" value="' +
-            level +
-            '"></div>' +
-            '<div data-part="level">' +
-            levelParts(e) +
-            '</div></section>' +
-            '<section class="eq-sec"><h3 class="eq-h">Best paired with</h3><div class="eq-pairs">' +
-            pairsHtml(e) +
-            '</div></section>' +
-            (e.tips.length
-              ? '<section class="eq-sec"><h3 class="eq-h">Tips</h3><ol class="eq-tips">' +
-                e.tips.map((t, n) => '<li><span class="eq-tip-n">' + (n + 1) + '</span><p>' + esc(t) + '</p></li>').join('') +
-                '</ol></section>'
-              : '') +
+            '<div class="eqd-side"><div class="eqd-who"><div class="eqd-art is-' + e.rarity.toLowerCase() + '"><img src="' + UNIT_DIR + esc(e.img) + '" alt="" width="128" height="128"></div>' +
+            '<p class="eqd-does">' + esc(e.desc.replace(/\.$/, '')) + '.</p><dl class="tk-facts">' +
+            fact('Ability', esc(e.type)) + fact('Town Hall', e.th + ' or higher') +
+            // "Blacksmith level 3 (Town Hall 10)": the Town Hall is already told
+            fact('How to get it', esc(e.unlock.replace(/ \(Town Hall \d+\)$/, '').replace('once the hero is unlocked', 'with the hero')), true) + '</dl>' +
+            (pct == null
+              ? ''
+              : '<a class="eqd-top" href="/coc/tools/leaderboards#equipment"><b>Used by the top 200</b><strong class="tk-num">' + pct + '%</strong><span class="tk-meter" style="--v:' + pct +
+                '%"><i></i></span><span>' + fmt(picks[e.name] || 0) + ' of ' + fmt(counted[h.name]) + ' ' + esc(h.name) + 's, ' + when + '</span></a>') +
+            '</div><button type="button" class="tk-key eqd-copy" data-act="copy"><span>Copy link</span></button></div>' +
+            '<div class="eqd-info"><section><div class="eqd-lv"><label for="eqLevel">Level <b id="eqLv"></b> <em class="is-max" id="eqLvMax">max</em></label><input type="range" id="eqLevel" min="1" max="' +
+            max + '" value="' + level + '"></div><div data-part="level"></div></section>' +
+            '<section>' + pairsHtml(e) + '</section>' +
+            (e.tips.length ? '<section><h3 class="eqd-h">Tips</h3><ul class="eqd-tips">' + e.tips.map((t) => '<li>' + esc(t) + '</li>').join('') + '</ul></section>' : '') +
             (e.images
-              ? '<section class="eq-sec"><h3 class="eq-h">' +
-                esc(e.images.title) +
-                '</h3><div class="gd-shots">' +
+              ? '<section><h3 class="eqd-h">' + esc(e.images.title) + '</h3><div class="eqd-shots">' +
                 e.images.files
-                  .map(
-                    (f, n) =>
-                      '<figure><img src="' +
-                      esc(f) +
-                      '" alt="' +
-                      esc(e.images.captions[n]) +
-                      '" loading="lazy" class="zoomable" onclick="openPalette(this)"><figcaption>' +
-                      esc(e.images.captions[n]) +
-                      '</figcaption></figure>',
-                  )
+                  .map((f, n) => '<a href="' + esc(f) + '" target="_blank" rel="noopener"><img src="' + esc(f) + '" alt="" loading="lazy">' + esc(e.images.captions[n]) + '</a>')
                   .join('') +
                 '</div></section>'
               : '') +
-            '<section class="eq-sec"><h3 class="eq-h">Every level</h3><div data-part="table">' +
-            tableHtml(e) +
-            '</div></section>' +
-            '</div>';
+            '</div><section class="eqd-all"><h3 class="eqd-h">Every level</h3><div data-part="table"></div></section>' +
+            '<section class="eqd-rest"><h3 class="eqd-h">' + HERO_SHORT[e.hero] + '’s pieces</h3><ul>' +
+            list
+              .filter((x) => x.hero === e.hero)
+              .map((x) => '<li><button type="button" data-id="' + x.id + '"' + (x === e ? ' aria-current="true"' : '') + '>' + tile(x, 36) + '<span>' + esc(x.name) + '</span></button></li>')
+              .join('') +
+            '</ul></section>';
+          updateLevel();
         }
         function updateLevel() {
           var e = byId[dlg.dataset.id];
           $('#eqLv', box).textContent = level;
+          $('#eqLvMax', box).hidden = level < e.levels.length;
           $('[data-part="level"]', box).innerHTML = levelParts(e);
           $('[data-part="table"]', box).innerHTML = tableHtml(e);
         }
@@ -654,7 +476,6 @@ function cocPagePath(u) {
           var e = byId[id];
           if (!e) return;
           level = e.levels.length;
-          showAll = false;
           inspect(e);
           dlg.classList.remove('is-closing');
           if (!dlg.open) {
@@ -671,7 +492,7 @@ function cocPagePath(u) {
             dlg.close();
             dlg.classList.remove('is-closing');
             history.replaceState(null, '', location.pathname + location.search);
-            var t = grid.querySelector('.eqg[data-id="' + id + '"]');
+            var t = grid.querySelector('.eqp-row[data-id="' + id + '"]');
             if (t) t.focus({ preventScroll: true });
           };
           if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
@@ -679,15 +500,13 @@ function cocPagePath(u) {
           BAG.timeout(done, 200);
         }
         function step(n) {
-          var i = shown.indexOf(byId[dlg.dataset.id]);
-          if (i < 0 || shown.length < 2) return;
-          openEq(shown[(i + n + shown.length) % shown.length].id);
+          openEq(list[(list.indexOf(byId[dlg.dataset.id]) + n + list.length) % list.length].id);
         }
         // Phones: drag the grip / header down (or pull the content down at its top) to close.
         cocSheetDrag($('#eqPanel'), [$('#eqGrip'), $('#eqDBar')], dBody, closeEq);
 
         BAG.on(grid, 'click', function (ev) {
-          var t = ev.target.closest('.eqg');
+          var t = ev.target.closest('.eqp-row');
           if (t) openEq(t.dataset.id);
         });
         BAG.on(box, 'click', function (ev) {
@@ -695,9 +514,16 @@ function cocPagePath(u) {
           // reopening the open piece reset the table and scrolled to the top.
           var t = ev.target.closest('[data-id]');
           if (t && box.contains(t)) return openEq(t.dataset.id);
-          if (ev.target.closest('[data-act="all"]')) {
-            showAll = !showAll;
-            updateLevel();
+          var act = ev.target.closest('[data-act]');
+          if (!act) return;
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(location.origin + location.pathname + '#' + dlg.dataset.id).then(
+              function () {
+                act.firstChild.textContent = 'Link copied';
+                BAG.timeout(() => (act.firstChild.textContent = 'Copy link'), 1500);
+              },
+              function () {},
+            );
           }
         });
         // The level slider: only the numbers are redrawn, never the slider
@@ -710,21 +536,6 @@ function cocPagePath(u) {
         BAG.on($('#eqDClose'), 'click', closeEq);
         BAG.on($('#eqDPrev'), 'click', () => step(-1));
         BAG.on($('#eqDNext'), 'click', () => step(1));
-        BAG.on($('#eqDCopy'), 'click', function (ev) {
-          var b = ev.currentTarget;
-          if (!navigator.clipboard) return;
-          navigator.clipboard.writeText(location.origin + location.pathname + '#' + dlg.dataset.id).then(
-            function () {
-              b.classList.add('is-done');
-              b.querySelector('span').textContent = 'Copied';
-              BAG.timeout(function () {
-                b.classList.remove('is-done');
-                b.querySelector('span').textContent = 'Copy link';
-              }, 1500);
-            },
-            function () {},
-          );
-        });
         BAG.on(dlg, 'cancel', function (ev) {
           ev.preventDefault();
           closeEq();
@@ -741,13 +552,21 @@ function cocPagePath(u) {
         renderGrid();
         var fromHash = decodeURIComponent(location.hash.slice(1));
         if (byId[fromHash]) openEq(fromHash);
-        // Links to #<piece> on this page (the Legend League picks below the grid) open it too.
+        // Links to #<piece> on this page open it too.
         BAG.on(window, 'hashchange', function () {
           var id = decodeURIComponent(location.hash.slice(1));
           if (byId[id]) openEq(id);
         });
       })
-      .catch(() => failed(grid, 'equipment list'));
+      .catch(function (err) {
+        console.error(err);
+        grid.removeAttribute('aria-busy');
+        var n = $('#eqNote');
+        if (n) n.hidden = true;
+        grid.innerHTML =
+          '<section class="tk-sec"><div class="tk-none tk-box" role="alert"><p>The equipment list didn’t load. Check your connection and try again.</p><button type="button" class="tk-key">Try again</button></div></section>';
+        BAG.on($('button', grid), 'click', () => location.reload());
+      });
   }
 
   // ---- Wall calculator ------------------------------------------------------------

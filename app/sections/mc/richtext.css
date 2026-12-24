@@ -1,0 +1,27 @@
+/* RichText.tsx: text with colours, styles and links, on the tools' bench. */
+/* the box and its style keys are one field */
+.rt-write { overflow: clip; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); }
+.rt-write:has(textarea:focus-visible) { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.rt-styles { display: flex; gap: 2px; padding: 7px 7px 5px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+html body .mb .rt-styles button { min-width: 38px; height: 34px; padding: 0 9px; border: 0; border-radius: 5px; background: none; color: #b4b7be; font-size: 14.5px; font-weight: 500; transition: background-color 0.15s ease, color 0.15s ease; }
+html body .mb .rt-styles button:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+html body .mb .rt-styles button[aria-pressed='true'] { background: #2f323c; box-shadow: var(--lb-btn); color: #fff; }
+html body .mb .rt-styles .rt-bold { font-weight: 800; }
+html body .mb .rt-styles .rt-italic { font-style: italic; }
+html body .mb .rt-styles .rt-underlined { text-decoration: underline; text-underline-offset: 3px; }
+html body .mb .rt-styles .rt-strikethrough { text-decoration: line-through; }
+html body .mb .rt-styles .rt-obfuscated { filter: blur(1.4px); }
+html body .mb .rt-write textarea { display: block; box-sizing: border-box; width: 100%; min-height: calc(var(--rows) * 1.55em + 24px); margin: 0; padding: 12px 14px; border: 0; outline: 0; background: none; box-shadow: none; color: #f2f3f5; font-size: 14.5px; font-weight: 400; line-height: 1.55; resize: none; field-sizing: content; }
+@supports not (field-sizing: content) { html body .mb .rt-write textarea { resize: vertical; } }
+html body .mb .rt-write textarea::selection { background: #4a4f5e; color: #fff; }
+.rt-colors { margin-top: 14px; }
+html body .mb .rt-colors .mb-sw { height: 30px; }
+html body .mb .rt-nolink { margin: 0; min-height: 66px; } /* the boxes' height, so nothing jumps when words are selected */
+.rt-pair { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); } /* "Runs a command" whole */
+.rt-hover { margin-top: 12px; }
+@media (max-width: 970px) {
+  html body .mb .rt-nolink { min-height: 0; }
+  html body .mb .rt-styles button { flex: 1; height: 44px; }
+  html body .mb .rt-colors .mb-sw { height: 44px; }
+  html body .mb .rt-write textarea { font-size: 16px; }
+}

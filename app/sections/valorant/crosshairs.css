@@ -1,5 +1,5 @@
 /* /valorant/crosshairs, the maker, and /valorant/crosshair-gallery, at the end (Dec 22 2026). One bench: preview + code, backgrounds, controls; the crosshairs to start from sit below it.
-   Red is Copy's alone; sliders, switches and picked things are the neutral --lb-pick, whatever colour the crosshair is.
+   Red is Copy's alone; a picked key is raised grey and the rest sunken; sliders and picked pictures use the light --lb-line, whatever colour the crosshair is.
    The layout follows the bench's own width (container xm), since the sidebars change how wide the page really is. */
 
 .xm { container: xm / inline-size; margin: 16px var(--codm-side) 0; font-family: 'Sora', sans-serif; }
@@ -43,7 +43,7 @@
 .xm-seg { display: flex; gap: 2px; padding: 3px; border-radius: 8px; background: rgba(10, 11, 13, 0.84); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
 .xm-seg button { min-width: 40px; height: 34px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: #a9acb4; font-size: 13px; font-weight: 600; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease; }
 .xm-seg button:hover { color: #fff; }
-.xm-seg button[aria-pressed='true'] { background: #363944; color: #fff; }
+.xm-seg button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
 .xm-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .xm-bar .ct-title { white-space: nowrap; }
 .xm-bar h2 { margin: 0; font: 600 14px/1.3 'Sora', sans-serif; color: #e6e7ea; }
@@ -65,7 +65,7 @@
 .xm-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .xm-card > .xm-pic { transition: filter 0.15s ease; }
 .xm-card:hover > .xm-pic { filter: brightness(1.08); }
-.xm-pic[aria-pressed='true'], .xm-bg[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--lb-box), 0 0 0 4px var(--lb-pick); }
+.xm-pic[aria-pressed='true'], .xm-bg[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--lb-box), 0 0 0 4px var(--lb-line); }
 .xm-card > b, .xm-starts .xm-card > input { display: block; box-sizing: border-box; width: 100%; margin-top: 10px; padding: 2px 0; overflow: hidden; color: #e6e7ea; font-size: 14px; font-weight: 600; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
 .xm-starts .xm-card > input { border: 0; border-radius: 3px; background: none; }
 .xm-card > input:hover { background: rgba(255, 255, 255, 0.06); }
@@ -99,16 +99,16 @@
 .xm-rows > .xm-row--sw:first-child { margin-bottom: 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .xm-rows > .xm-none { padding-top: 12px; }
 .xm input[type='range'] { width: 100%; height: 32px; margin: 0; background: none; cursor: pointer; appearance: none; }
-.xm input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--lb-pick) var(--fill), #363944 var(--fill)); }
-.xm input[type='range']::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--lb-pick) var(--fill), #363944 var(--fill)); }
+.xm input[type='range']::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--lb-line) var(--fill), #363944 var(--fill)); }
+.xm input[type='range']::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--lb-line) var(--fill), #363944 var(--fill)); }
 .xm input[type='range']::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -7px; border: 0; border-radius: 50%; background: #f2f3f5; box-shadow: 0 0 0 4px var(--lb-box), 0 2px 5px 3px rgba(0, 0, 0, 0.3); appearance: none; }
 .xm input[type='range']::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: #f2f3f5; box-shadow: 0 0 0 4px var(--lb-box); }
 .xm .xm-num { box-sizing: border-box; width: 58px; height: 36px; padding: 0 4px; border: 0; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); color: #f2f3f5; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; appearance: textfield; }
 .xm-num::-webkit-inner-spin-button, .xm-num::-webkit-outer-spin-button { margin: 0; appearance: none; }
-.xm input[role='switch'] { position: relative; flex: none; width: 44px; height: 26px; margin: 0; border: 0; border-radius: 26px; background: #363944; cursor: pointer; appearance: none; transition: background-color 0.18s ease; }
-.xm input[role='switch']::before { content: ''; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #c9ccd2; transition: transform 0.18s var(--lb-ease), background-color 0.18s ease; }
-.xm input[role='switch']:checked { background: var(--lb-pick); }
-.xm input[role='switch']:checked::before { transform: translateX(18px); background: #14151a; }
+.xm input[role='switch'] { position: relative; flex: none; width: 44px; height: 26px; margin: 0; border: 0; border-radius: 26px; background: var(--lb-well); box-shadow: var(--lb-ring-well); cursor: pointer; appearance: none; transition: background-color 0.18s ease; }
+.xm input[role='switch']::before { content: ''; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #6d727d; transition: transform 0.18s var(--lb-ease), background-color 0.18s ease; }
+.xm input[role='switch']:checked { background: #535866; box-shadow: inset 0 0 0 2px var(--lb-edge); }
+.xm input[role='switch']:checked::before { transform: translateX(18px); background: #eceef1; }
 
 /* ---- backgrounds: a small strip under the code ---- */
 .xm-walls { padding: 14px 20px 16px; }
@@ -144,7 +144,7 @@
 .xm-act button:hover { background: var(--lb-raise-hover); }
 .xm-act button:active { transform: translateY(1px); }
 .xm-act button.is-done { background: #2f6b46; color: #fff; }
-.xm-hot { position: absolute; top: 10px; left: 10px; padding: 4px 9px; border-radius: 5px; background: var(--lb-pick); color: var(--lb-pick-ink); font-size: 12px; font-style: normal; font-weight: 700; line-height: 1.3; }
+.xm-hot { position: absolute; top: 10px; left: 10px; padding: 4px 9px; border-radius: 5px; background: var(--lb-line); color: #14151a; font-size: 12px; font-style: normal; font-weight: 700; line-height: 1.3; }
 .xm-foot { margin-top: 16px; max-width: none; }
 /* between the sidebars at 971 px there is no room for the title and its tabs on one line */
 @media (min-width: 971px) and (max-width: 1100px) { .xm-starts .xm-bar { flex-direction: column; align-items: flex-start; } }

@@ -1,248 +1,173 @@
-// /minecraft/tools/motd. The server list row drawn like the game's multiplayer screen with its own
-// font (font.ts) and sprites: a 32 px icon, the server name in white, two MOTD lines in grey
-// (#808080, the game's default for MOTD text), the ping bars and the player count. Each MOTD line is
-// cut at 270 px (row 305 minus icon and gap), so the meter counts pixels. Also: centring (padding
-// with 4 px spaces), gradients (&#RRGGBB per letter), the server icon as a 64 x 64 PNG, and outputs
-// for vanilla, plugins and MiniMessage.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ToolPage } from '../Hero';
-import { CopyBtn } from '../parts';
+// /minecraft/tools/motd. The server's two lines in the list, drawn like the game's multiplayer screen with its own font and
+// sprites: a 32 px icon, the name in white, the lines in grey (#808080, the game's default for them). A line is cut at 270 px
+// (row 305 minus icon and gap). Centring pads with spaces, 4 px each. Written for server.properties (no hex there: the nearest
+// of the 16 colours), for plugins (& codes) and as MiniMessage.
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent } from 'react';
+import { Bench, Command, Fold, Group, Seg } from '../Bench';
 import { u } from '../core';
+import { img, parse } from '../dyes';
 import * as F from '../font';
+import { ToolPage } from '../Hero';
+import { Pixels, Ready } from '../Ready';
+import { MOTDS } from './designs';
+import { RichText } from '../RichText';
+import { cut, plain, restyle } from '../styled';
 import * as T from '../text';
-import { img, ready } from '../dyes';
-import { useObfuscated, useWidth } from './ColorCodes';
+import { sized, useObfuscated, useWidth } from './ColorCodes';
+import './motd.css';
 
-const MAX = 270;
+const MAX = 270, GREY = '808080', PING = '/minecrafticons/gui/ping_5.png', UNKNOWN = '/minecrafticons/gui/unknown_server.png';
 type Out = 'props' | 'amp' | 'mini';
-const PINGS = [1, 2, 3, 4, 5].map(i => '/minecrafticons/gui/ping_' + i + '.png');
-const UNKNOWN = '/minecrafticons/gui/unknown_server.png';
-/** Vanilla has no hex: the nearest of the 16 colours. */
-const noHex = (t: string) => t.replace(/&#([0-9a-f]{6})/gi, (_m, h: string) => {
-  const name = T.nearestName(h.toLowerCase());
-  return '&' + Object.keys(F.CODES).find(k => F.CODES[k][0] === name);
-});
-const section = (t: string) => t.replace(/&([0-9a-fk-or])/gi, '§$1').replace(/&&/g, '&');
-function mini(t: string) {
-  return F.parse(t, { color: '808080' }).map(r => {
-    const name = Object.keys(F.NAMED).find(k => F.NAMED[k] === r.color);
-    const tag = r.color === '808080' ? '' : '<' + (name || '#' + r.color) + '>';
-    return '<reset>' + tag + (r.bold ? '<bold>' : '') + (r.italic ? '<italic>' : '') + (r.underlined ? '<underlined>' : '') + (r.strikethrough ? '<strikethrough>' : '') + (r.obfuscated ? '<obfuscated>' : '') + r.text.replace(/</g, '\\<');
-  }).join('').replace(/^<reset>/, '');
-}
-const OUTS: Record<Out, { note: string; f: (L: string[]) => string }> = {
-  props: { note: 'Paste over the motd= line, then restart the server.', f: L => 'motd=' + L.map(t => section(noHex(t)).replace(/§/g, '\\u00A7')).join('\\n') },
-  amp: { note: 'For Essentials, BungeeCord and most MOTD plugins. Hex works where the plugin supports &#RRGGBB.', f: L => L.join('\n') },
-  mini: { note: 'For Velocity (velocity.toml) and MiniMessage plugins such as MiniMOTD. Keeps hex and gradients.', f: L => L.map(mini).join('<newline>') },
+const NOTE: Record<Out, string> = {
+  props: 'Paste it over the motd= line in server.properties, then restart the server.',
+  amp: 'For Essentials, BungeeCord and most MOTD plugins.',
+  mini: 'For Velocity and plugins that read MiniMessage, like MiniMOTD.',
 };
-const strip = (t: string) => t.replace(/&(#[0-9a-f]{6}|[0-9a-fk-or])/gi, '');
-const lineW = (t: string) => F.width(F.parse(t));
+const START = [
+  T.part('PARCHROME ', { color: 'gold', bold: true }), T.part('| ', { color: 'dark_gray' }), T.part('Survival ', { color: 'green' }), T.part('+ ', { color: 'gray' }), T.part('Creative\n', { color: 'aqua' }),
+  T.part('New world ', { color: 'yellow' }), T.part('- ', { color: 'gray' }), T.part('join with ', { color: 'white' }), T.part('friends', { color: 'red', bold: true }), T.part('!', { color: 'white' }),
+];
+const code = (name: string) => Object.keys(F.CODES).find(k => F.CODES[k][0] === name)!;
+const hexless = (c: T.Comp): T.Comp => (c.color[0] === '#' ? { ...c, color: T.nearestName(c.color.slice(1)) } : c);
+/** One line with colour codes: a colour takes the styles before it off, and "r" goes back to the grey (n = the line: the
+ *  second one starts in whatever the first one ended in). */
+const coded = (line: T.Comp[], mark: string, n: number) => line.map((c, i) => (c.color ? mark + (c.color[0] === '#' ? c.color : code(c.color)) : i || n ? mark + 'r' : '')
+  + T.STY.filter(([k]) => c[k]).map(([k]) => mark + Object.keys(F.STYLES).find(s => F.STYLES[s] === k)).join('') + c.text).join('');
+const mini = (line: T.Comp[], n: number) => line.map((c, i) => (i || n ? '<reset>' : '') + (c.color ? `<${c.color}>` : '') + T.STY.filter(([k]) => c[k]).map(([k]) => `<${k}>`).join('') + c.text.replace(/</g, '\\<')).join('');
+/** Text copied with & or § codes in it, or a whole motd= line, as styled parts. */
+function pasted(text: string): T.Comp[] | null {
+  text = text.replace(/^motd=(\\(?= ))?/, '').replace(/\\u00a7/gi, '§').replace(/\\n/g, '\n');
+  if (!/[&§](#[0-9a-f]{6}|[0-9a-fk-or])/i.test(text)) return null;
+  const names = Object.keys(F.NAMED);
+  return F.parse(text, { color: GREY }).map(({ text, color, ...style }) => T.part(text, { ...style, color: color === GREY ? '' : names.find(n => F.NAMED[n] === color) ?? '#' + color }));
+}
+/** The text's two lines, each in the middle if asked. */
+function linesOf(parts: T.Comp[], centre: boolean): T.Comp[][] {
+  const at = plain(parts).indexOf('\n');
+  return (at < 0 ? [parts] : [cut(parts, 0, at)[1], cut(parts, 0, at + 1)[2]]).map(l => {
+    const line = l.filter(c => c.text), pad = centre && line.length ? Math.floor((MAX - F.width(T.runs(line))) / 8) : 0;
+    return pad > 0 ? [T.part(' '.repeat(pad)), ...line] : line; // plain spaces: bold ones are wider
+  });
+}
 
 export function Motd() {
-  const [L, setL] = useState(['      &6&lPARCHROME &r&8| &aSurvival &7+ &bCreative', '       &eNew world &7- &fjoin with &c&lfriends&r&f!']);
-  const [name, setName] = useState('Parchrome SMP');
-  const [on, setOn] = useState('17');
-  const [max, setMax] = useState('240');
-  const [ping, setPing] = useState(5);
+  const [parts, setParts] = useState(START);
+  const [centre, setCentre] = useState(true);
   const [out, setOut] = useState<Out>('props');
-  const [g1, setG1] = useState('#ff5555');
-  const [g2, setG2] = useState('#ffaa00');
-  const [gBold, setGBold] = useState(false);
-  const [icon, setIcon] = useState<{ c: HTMLCanvasElement; url: string } | null>(null);
-  const [fontIn, setFontIn] = useState(F.ready());
-  const at = useRef(0);
-  const ins = [useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null)];
-  const cv = useRef<HTMLCanvasElement>(null);
-  const wrap = useRef<HTMLDivElement>(null);
-  const off = useRef<HTMLCanvasElement | null>(null);
-  const setLine = (i: number, v: string) => setL(x => x.map((o, k) => (k === i ? v : o)));
+  const [from, setFrom] = useState('#ff5555'), [to, setTo] = useState('#ffaa00');
+  const [icon, setIcon] = useState('');
+  const [, setFontIn] = useState(F.ready());
+  const cv = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null), face = useRef<HTMLImageElement | null>(null);
 
+  // what server.properties can't hold isn't in the picture either
+  const hex = parts.some(c => c.color[0] === '#'), lines = linesOf(out === 'props' ? parts.map(hexless) : parts, centre);
+  const text = out === 'mini' ? lines.map(mini).join('<newline>') : out === 'amp' ? lines.map((l, n) => coded(l, '&', n))
+    // a value's first space would be dropped, and a backslash is an escape there
+    : 'motd=' + lines.map((l, n) => coded(l, '§', n).replace(/\\/g, '\\\\').replace(/§/g, '\\u00A7')).join('\\n').replace(/^ /, '\\ ');
+  const long = lines.flatMap((l, i) => (F.width(T.runs(l)) > MAX ? [i + 1] : []));
+
+  const runs = lines.map(l => T.runs(l, GREY));
   const draw = () => {
-    const c = cv.current!, cw = wrap.current!.clientWidth;
-    // the row at the game's own size, then blown up pixel-sharp to the column width
-    const sc = 1, W = 310, H = 40, o = off.current || (off.current = document.createElement('canvas'));
-    o.width = W; o.height = H;
-    const x = o.getContext('2d')!;
-    x.imageSmoothingEnabled = false;
-    x.clearRect(0, 0, W, H);
-    // selected-row outline, as when you hover a server
-    x.fillStyle = 'rgba(0,0,0,0.5)'; x.fillRect(0, 0, W, H);
-    x.strokeStyle = 'rgba(128,128,128,0.7)'; x.lineWidth = sc; x.strokeRect(sc / 2, sc / 2, W - sc, H - sc);
-    const ox = 3 * sc, oy = 4 * sc;
-    const ic: HTMLCanvasElement | HTMLImageElement = icon ? icon.c : img(UNKNOWN);
-    if (ic.width || (ic as HTMLImageElement).naturalWidth) x.drawImage(ic, ox, oy, 32 * sc, 32 * sc);
-    F.draw(x, [{ text: name || 'Minecraft Server', color: 'ffffff' }], ox + 35 * sc, oy + sc, { scale: sc });
-    L.forEach((t, i) => {
-      const r = F.parse(t, { color: '808080' });
-      x.save(); x.beginPath(); x.rect(ox + 35 * sc, 0, MAX * sc, H); x.clip();
-      F.draw(x, r, ox + 35 * sc, oy + (12 + 9 * i) * sc, { scale: sc });
-      x.restore();
-    });
-    const pl = [{ text: (on || '0') + '/' + (max || '20'), color: '808080' }];
-    const pw = F.width(pl), pim = img(PINGS[ping - 1]);
-    if (pim.naturalWidth) x.drawImage(pim, ox + (305 - 10) * sc, oy + sc, 10 * sc, 8 * sc);
-    F.draw(x, pl, ox + (305 - 15 - pw) * sc, oy + sc, { scale: sc });
-    const k = Math.max(1, (cw - 4) / 310), dpr = Math.min(2, window.devicePixelRatio || 1);
-    c.width = Math.round(310 * k * dpr); c.height = Math.round(40 * k * dpr);
-    c.style.width = Math.round(310 * k) + 'px'; c.style.height = Math.round(40 * k) + 'px';
-    const vx = c.getContext('2d')!;
-    vx.imageSmoothingEnabled = false;
-    vx.drawImage(o, 0, 0, c.width, c.height);
+    const c = cv.current, W = box.current?.clientWidth;
+    if (!c || !W || !F.ready()) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), k = Math.max(1, Math.floor((W - 6) * dpr / 311) / dpr), x = sized(c, 311 * k, 40 * k); // whole screen pixels
+    x.scale(k, k);
+    x.fillStyle = '#000'; x.fillRect(0, 0, 311, 40);
+    x.strokeStyle = '#808080'; x.strokeRect(0.5, 0.5, 310, 39); // the row you point at
+    const pic = face.current ?? img(UNKNOWN), bars = img(PING);
+    if (pic.naturalWidth) x.drawImage(pic, 4, 4, 32, 32);
+    if (bars.naturalWidth) x.drawImage(bars, 297, 5, 10, 8);
+    F.draw(x, [{ text: 'Your server', color: 'ffffff' }], 39, 5);
+    const n = [{ text: '17/100', color: GREY }];
+    F.draw(x, n, 293 - F.width(n), 5);
+    x.beginPath(); x.rect(39, 0, MAX, 40); x.clip();
+    runs.forEach((r, i) => F.draw(x, r, 39, 16 + 9 * i));
   };
-  const drawRef = useRef(draw);
-  drawRef.current = draw;
+  const now = useRef(draw);
+  now.current = draw;
   useLayoutEffect(draw);
   useEffect(() => {
     F.load(() => setFontIn(true));
-    for (const p of [...PINGS, UNKNOWN]) { const im = img(p); if (!ready(im)) im.addEventListener('load', () => drawRef.current(), { once: true }); }
+    for (const p of [PING, UNKNOWN]) img(p, () => now.current());
   }, []);
-  useWidth(wrap, draw);
-  useObfuscated(fontIn && L.some(t => F.hasObf(F.parse(t))), draw);
+  useWidth(box, draw);
+  useObfuscated(runs.some(F.hasObf), draw);
 
-  const insert = (code: string) => {
-    const i = at.current, inp = ins[i].current!, a = inp.selectionStart ?? 0, b = inp.selectionEnd ?? 0, v = inp.value;
-    setLine(i, b > a && code !== '&r' ? v.slice(0, a) + code + v.slice(a, b) + '&r' + v.slice(b) : v.slice(0, a) + code + v.slice(b));
-    inp.focus();
+  /** A colour of its own for every letter, from one colour to the other. */
+  const gradient = ([a, b]: [number, number]) => {
+    if (a === b) [a, b] = [0, plain(parts).length];
+    const [before, inside, after] = cut(parts, a, b), letters = plain(inside).replace(/\s/g, '').length, x = parse(from)!, y = parse(to)!;
+    let k = 0;
+    const each = inside.flatMap(c => [...c.text].map(ch => {
+      const t = letters > 1 ? k / (letters - 1) : 0, n = [16, 8, 0].map(s => Math.round(((x >> s) & 255) * (1 - t) + ((y >> s) & 255) * t).toString(16).padStart(2, '0')).join('');
+      if (/\S/.test(ch)) k++;
+      return { ...c, text: ch, color: '#' + n };
+    }));
+    setParts(restyle([...before, ...each, ...after], 0, 0, {}));
   };
-  // centre: pad with spaces (4 px each) so the line sits in the middle of 270 px
-  const centre = (i: number) => {
-    const t = L[i].replace(/^ +/, ''), pad = Math.max(0, Math.floor((MAX - lineW(t)) / 2 / 4));
-    setLine(i, ' '.repeat(pad) + t);
+  // any picture, cut square and scaled to the 64 x 64 a server wants
+  const asIcon = (im: HTMLImageElement) => {
+    const c = document.createElement('canvas'), x = c.getContext('2d')!, side = Math.min(im.width, im.height), small = new Image();
+    c.width = c.height = 64;
+    x.imageSmoothingEnabled = side > 64; x.imageSmoothingQuality = 'high';
+    x.drawImage(im, (im.width - side) / 2, (im.height - side) / 2, side, side, 0, 0, 64, 64);
+    small.onload = () => { face.current = small; setIcon(small.src); };
+    small.src = c.toDataURL('image/png');
   };
-  // gradient: a hex code before every letter, from one colour to another
-  const gradient = () => {
-    const i = at.current, plain = strip(L[i]), a = parseInt(g1.slice(1), 16), b = parseInt(g2.slice(1), 16);
-    const letters = plain.replace(/ /g, '').length;
-    let k = 0, o = '';
-    for (const ch of plain) {
-      if (ch === ' ') { o += ' '; continue; }
-      const t = letters > 1 ? k / (letters - 1) : 0, c = [16, 8, 0].map(sh => Math.round(((a >> sh) & 255) * (1 - t) + ((b >> sh) & 255) * t));
-      o += '&#' + c.map(v => ('0' + v.toString(16)).slice(-2)).join('') + (gBold ? '&l' : '') + ch;
-      k++;
-    }
-    setLine(i, o);
-  };
-  // server icon: any image, cropped square and scaled to 64 x 64
-  const pickIcon = (f?: File) => {
+  const pickIcon = (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
     if (!f) return;
     const im = new Image();
-    im.onload = () => {
-      const c = document.createElement('canvas'); c.width = 64; c.height = 64;
-      const x = c.getContext('2d')!, side = Math.min(im.width, im.height);
-      x.imageSmoothingEnabled = im.width > 64;
-      x.drawImage(im, (im.width - side) / 2, (im.height - side) / 2, side, side, 0, 0, 64, 64);
-      setIcon({ c, url: c.toDataURL('image/png') });
-    };
+    im.onload = () => { asIcon(im); URL.revokeObjectURL(im.src); };
     im.src = URL.createObjectURL(f);
   };
 
-  const text = OUTS[out].f(L);
-  const notes: string[] = [];
-  if (out === 'props' && /&#[0-9a-f]{6}/i.test(L.join(''))) notes.push('Vanilla servers have no hex colours, so they are swapped for the nearest of the 16. Use the MiniMessage output to keep them.');
-  if (L.some(t => lineW(t) > MAX)) notes.push('A line is wider than 270 px, so the end is cut off in the server list.');
-  notes.push('The game shows two lines at most. Players see the icon only if it is a 64 x 64 PNG named server-icon.png next to server.properties.');
-
-  const line = (i: number) => {
-    const id = 'motdL' + (i + 1), w = lineW(L[i]);
-    return (
-      <div className="motd-line">
-        <label className="pt-lbl" htmlFor={id}>{'Line ' + (i + 1)}</label>{' '}
-        <div className="motd-row">
-          <input className="pt-input motd-in" id={id} type="text" spellCheck="false" autoComplete="off" value={L[i]} ref={ins[i]} onFocus={() => { at.current = i; }} onChange={e => setLine(i, e.target.value)} />
-          <button type="button" className="pt-link" data-centre={id} onClick={() => centre(i)}>Centre</button>
-        </div>
-        <div className={'motd-meter' + (fontIn && w > MAX ? ' is-over' : '')} id={'motdM' + (i + 1)}>
-          <i style={fontIn ? { width: Math.min(100, (w / MAX) * 100) + '%' } : undefined} />
-          <b>{fontIn ? w + ' / ' + MAX + ' px' : null}</b>
-        </div>
-      </div>
-    );
-  };
-
   return (
-    <ToolPage title="Server MOTD">
-      <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="MOTD generator">
-        <div className="mch-frame">
-          <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">
-            <header className="mch-sec-head">
-              <div className="mch-sec-text">
-                <h3 className="mch-sec-title" id="mc-tool-t">Stand out in the{' '}<em>list.</em></h3>
-                <p className="mch-sec-sub">Two lines, 270 pixels each. The preview is the multiplayer screen, drawn in the game's font.</p>
+    <ToolPage title="Server MOTD" intro="Write the two lines players see under your server’s name.">
+      <Bench label="MOTD maker" className="md" top={<div className="mb-stage md-stage" ref={box}><canvas ref={cv} role="img" aria-label={'Your server in the list: ' + plain(parts)} /></div>} left={<div className="md-text">
+        <RichText parts={parts} set={p => { if (plain(p).split('\n').length < 3) setParts(p); }} label="The two lines" rows={2} placeholder="A Minecraft Server" paste={pasted}
+          warn={long.length > 0 && `${long.length > 1 ? 'Both lines are' : `Line ${long[0]} is`} too long for the list, so the game cuts the end off.`}
+          under={sel => <>
+            <Fold title="Gradient">
+              <div className="md-grad">
+                <label style={{ background: from }}><input type="color" aria-label="First colour" value={from} onChange={e => setFrom(e.target.value)} /></label>
+                <i style={{ background: `linear-gradient(90deg, ${from}, ${to})` }} />
+                <label style={{ background: to }}><input type="color" aria-label="Last colour" value={to} onChange={e => setTo(e.target.value)} /></label>
+                <button type="button" className="mb-key" onMouseDown={e => e.preventDefault()} onClick={() => gradient(sel)}>{sel[1] > sel[0] ? 'Colour the selection' : 'Colour all of it'}</button>
               </div>
-            </header>
-            <div className="mct-gen pt-gen">
-              <div className="mct-build pt-build">
-                <div className="pt-panel">
-                  <h4 className="pt-h">Message</h4>
-                  <div className="cc-quick" id="motdQuick" role="group" aria-label="Insert a code" onMouseDown={e => e.preventDefault() /* keep the caret in the line */}>
-                    {Object.keys(F.CODES).map(k => <button key={k} type="button" className="cc-q" data-ins={'&' + k} title={'&' + k} aria-label={'Insert &' + k} style={{ '--c': '#' + F.CODES[k][1] } as React.CSSProperties} onClick={() => insert('&' + k)} />)}
-                    {['l', 'o', 'n', 'm', 'k', 'r'].map(k => <button key={k} type="button" className="cc-q cc-q--st" data-ins={'&' + k} title={'&' + k} onClick={() => insert('&' + k)}>{k}</button>)}
-                  </div>
-                  {line(0)}
-                  {line(1)}
-                </div>
-                <div className="pt-panel">
-                  <h4 className="pt-h">Gradient{' '}<span className="pt-opt">needs plugins or MiniMessage</span></h4>
-                  <div className="motd-grad">
-                    <label className="bcn-pick"><input type="color" id="motdG1" value={g1} aria-label="Gradient start colour" onChange={e => setG1(e.target.value)} /></label>{' '}
-                    <svg viewBox="0 0 24 24" className="fwk-arrow" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>{' '}
-                    <label className="bcn-pick"><input type="color" id="motdG2" value={g2} aria-label="Gradient end colour" onChange={e => setG2(e.target.value)} /></label>{' '}
-                    <label className="pt-toggle"><input type="checkbox" id="motdGBold" checked={gBold} onChange={e => setGBold(e.target.checked)} /><span />Bold</label>{' '}
-                    <button type="button" className="pt-btn" id="motdGrad" onClick={gradient}>Colour the line I'm in</button>
-                  </div>
-                  <p className="crd-hint">Click into a line first. The gradient replaces that line's colours.</p>
-                </div>
-                <div className="pt-panel pt-two">
-                  <div className="pt-field">
-                    <h4 className="pt-h">Server</h4>{' '}
-                    <label className="pt-lbl" htmlFor="motdName">Name in your list</label>{' '}
-                    <input className="pt-input" id="motdName" type="text" value={name} autoComplete="off" onChange={e => setName(e.target.value)} />{' '}
-                    <div className="motd-players">
-                      <label className="pt-mini">Online{' '}<input className="pt-input" id="motdOn" type="number" min="0" value={on} onChange={e => setOn(e.target.value)} /></label>{' '}
-                      <label className="pt-mini">Max{' '}<input className="pt-input" id="motdMax" type="number" min="0" value={max} onChange={e => setMax(e.target.value)} /></label>
-                    </div>
-                    <div className="pt-seg" id="motdPing" role="group" aria-label="Ping bars">
-                      {[1, 2, 3, 4, 5].map(p => <button key={p} type="button" data-ping={p} aria-pressed={ping === p} onClick={() => setPing(p)}>{p === 5 ? '5 bars' : p}</button>)}
-                    </div>
-                  </div>
-                  <div className="pt-field">
-                    <h4 className="pt-h">Server icon</h4>
-                    <div className="motd-icon">
-                      <img id="motdIconPrev" src={icon ? icon.url : u(UNKNOWN)} alt="" width="64" height="64" />{' '}
-                      <div>
-                        <label className="pt-btn motd-up"><input type="file" id="motdIcon" accept="image/*" onChange={e => pickIcon(e.target.files?.[0])} />Pick an image</label>{' '}
-                        <a className="pt-link" id="motdIconDl" download="server-icon.png" href={icon ? icon.url : undefined} hidden={!icon}>Download server-icon.png</a>
-                      </div>
-                    </div>
-                    <p className="crd-hint">Any picture works: it is cut square and scaled to 64 x 64.</p>
-                  </div>
-                </div>
-              </div>
-              <aside className="mct-out pt-out" aria-label="Result">
-                <div className="motd-stage">
-                  <span className="motd-k">Multiplayer</span>{' '}
-                  <div className="motd-canvas" ref={wrap}><canvas id="motdCanvas" aria-label="Your server in the server list" ref={cv} /></div>
-                </div>
-                <div className="pt-cmd">
-                  <div className="pt-cmd-head">
-                    <div className="pt-ver" id="motdOutSeg" role="group" aria-label="Where it goes">
-                      {([['props', 'server.properties'], ['amp', 'Plugins'], ['mini', 'MiniMessage']] as [Out, string][]).map(([v, l]) => <button key={v} type="button" data-out={v} aria-pressed={out === v} onClick={() => setOut(v)}>{l}</button>)}
-                    </div>
-                  </div>
-                  <div className="mch-term mct-term pt-term">
-                    <code className="mct-code" id="motdOut">{fontIn ? text : ''}</code>{' '}
-                    <div className="mct-term-foot">
-                      <span className="mct-meta" id="motdOutK">{fontIn ? OUTS[out].note : ''}</span>{' '}
-                      <CopyBtn className="pt-copy" id="motdCopy" text={fontIn ? text : ''} aria-label="Copy the MOTD" />
-                    </div>
-                  </div>
-                </div>
-                <ul className="pt-notes" id="motdNotes">{fontIn ? notes.map((n, i) => <li key={i}>{n}</li>) : null}</ul>
-              </aside>
+            </Fold>
+          </>} />
+        <label className="mb-switch md-centre"><span>Centre both lines</span><input type="checkbox" role="switch" checked={centre} onChange={e => setCentre(e.target.checked)} /></label>
+      </div>}>
+        <Group title="Put it on your server">
+          <Seg label="Where it goes" items={[['props', 'Vanilla'], ['amp', 'Plugins'], ['mini', 'MiniMessage']]} value={out} pick={setOut} />
+          <Command text={text} label={out === 'amp' ? 'Line' : 'Text'} long={false} bad={out === 'props' && hex ? 'server.properties has no gradients, so the nearest of the 16 colours is used.' : undefined} />
+          <p className="mb-hint">{NOTE[out]}</p>
+        </Group>
+        <Group title="Server icon">
+          <div className="md-icon">
+            <img src={icon || u(UNKNOWN)} alt="" width="64" height="64" />
+            <div>
+              <label className="mb-key"><input type="file" accept="image/*" onChange={pickIcon} />{icon ? 'Pick another' : 'Pick a picture'}</label>
+              {icon && <a className="mb-key" download="server-icon.png" href={icon}>Download</a>}
             </div>
-          </section>
-        </div>
-      </div>
+          </div>
+          <p className="mb-hint">{icon ? 'Put server-icon.png in the same folder as server.properties.' : 'It is cut square and made the right size for you.'}</p>
+        </Group>
+      </Bench>
+      <Ready id="md-ready" title="Ready server texts" say="Pick one, with its icon, and put your own name in." line cols={[1, 1, 1]} list={MOTDS.map(d => {
+        const pic = '/minecrafticons/items/' + d.icon + '.png';
+        return {
+          name: d.name, say: d.say, load: () => { setParts(d.parts); setCentre(false); img(pic, asIcon); },
+          pic: <Pixels w={256} h={40} most={2} src={[pic]} draw={x => {
+            const im = img(pic);
+            if (im.naturalWidth) x.drawImage(im, 4, 4, 32, 32);
+            F.draw(x, [{ text: 'Your server', color: 'ffffff' }], 39, 5);
+            linesOf(d.parts, false).forEach((l, i) => F.draw(x, T.runs(l, GREY), 39, 16 + 9 * i));
+          }} />,
+        };
+      })} />
     </ToolPage>
   );
 }

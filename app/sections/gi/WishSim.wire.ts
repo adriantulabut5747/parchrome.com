@@ -9,6 +9,7 @@
 // Sections: RATES, STATE, PULL (one wish), BANNER CARD, STAGE (the dialog: SKY canvas = stars, meteors,
 // sparks; then the reveals and the summary as HTML), HAUL, HISTORY, ODDS. Styles: genshin-wishsim.css.
 import { makeGI, type Bag } from './dom';
+import { P4, P5 } from './odds';
 
 export function wire(root: HTMLElement, BAG: Bag) {
   const GI = makeGI(BAG);
@@ -18,20 +19,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
   const pick = (a) => a[(Math.random() * a.length) | 0];
   const fmt = (n) => Math.round(n).toLocaleString('en-US');
 
-  // ---- RATES: the community model on the wiki's Character / Weapon Event Wish pages (bilibili's 9.45M-wish
-  // estimate). Base 0.6% / 0.7%, soft pity from 74 / 63 (+6% / +7% a wish), 4-star 5.1% / 6% with the jump on
-  // the 9th / 8th and a sure one by the 10th / 9th. The game's own hard pity is 90 / 80; the weapon model
-  // reaches 100% at 77. Standard = the character numbers.
-  const P5 = {
-    char: (n) => (n >= 90 ? 1 : n <= 73 ? 0.006 : Math.min(1, 0.006 + 0.06 * (n - 73))),
-    weapon: (n) => (n >= 77 ? 1 : n <= 62 ? 0.007 : Math.min(1, 0.007 + 0.07 * (n - 62))),
-  };
-  P5.std = P5.char;
-  const P4 = {
-    char: (n) => (n >= 10 ? 1 : n === 9 ? 0.561 : 0.051),
-    weapon: (n) => (n >= 9 ? 1 : n === 8 ? 0.66 : 0.06),
-  };
-  P4.std = P4.char;
+  // ---- RATES: the odds themselves are in odds.ts ----
   const HARD = { char: 90, weapon: 80, std: 90 };
   const COST = 160;
   const KIND = { c1: 'char', c2: 'char', w: 'weapon', s: 'std' };

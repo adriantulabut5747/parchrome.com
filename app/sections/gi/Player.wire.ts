@@ -262,19 +262,10 @@ export function wire(root: HTMLElement, BAG: Bag) {
       const [n, t] = (map.ncn || {})[id] || ['Namecard', ''];
       return { n, t: NC_TYPE[t] || 'Namecard' };
     };
-    // One row of them first.
-    const first = Math.max(4, getComputedStyle($('gpNcList')).gridTemplateColumns.split(' ').length);
-    $('gpNcAll').hidden = all.length <= first;
-    $('gpNcAll').textContent = `Show all ${all.length} namecards`;
-    $('gpNcAll').onclick = () => {
-      $('gpNcAll').hidden = true;
-      $('gpNcList').querySelectorAll('[hidden]').forEach((li) => (li.hidden = false));
-      $('gpNcList').children[first].firstElementChild.focus({ preventScroll: true });
-    };
     $('gpNcList').innerHTML = all
       .map((id, i) => {
         const x = info(id);
-        return `<li${i < first ? '' : ' hidden'}><button type="button" data-id="${id}" aria-label="${esc(x.n)}"><span class="gp-nc-art"><img src="${esc(namecard(id))}" alt="" loading="lazy" decoding="async">${id === inUse ? '<em>In use</em>' : ''}</span>
+        return `<li><button type="button" data-id="${id}" aria-label="${esc(x.n)}"><span class="gp-nc-art"><img src="${esc(namecard(id))}" alt="" loading="lazy" decoding="async">${id === inUse ? '<em>In use</em>' : ''}</span>
           <span class="gp-nc-cap"><b>${esc(x.n)}</b><small>${esc(x.t)}</small></span></button></li>`;
       })
       .join('');

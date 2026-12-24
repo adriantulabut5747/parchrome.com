@@ -136,7 +136,7 @@ export function Body() {
           <h2 id="bonus">Every Win Pays Twice: The League Bonus</h2>
           <p>You steal loot from the base, and the game adds a league bonus on top. Your league comes from your trophies in Ranked Battles, and the bonus then applies in every battle.</p>
           <p>The full bonus in every league, paid at 70% destruction or more. A 50% win pays 80% of it:</p>
-          <div className="ap-table ap-rows" id="leagueBonus">
+          <div className="ap-table ap-rows is-open" id="leagueBonus">
             <table>
               <thead>
                 <tr>
@@ -421,8 +421,6 @@ export function Body() {
               </tbody>
             </table>
           </div>
-          {' '}
-          <button type="button" className="ap-rows-more" aria-controls="leagueBonus" aria-expanded="false" data-more="View all 34 leagues">View all 34 leagues</button>
           {' '}
           {/* DATA: Clash wiki league bonus tables (Star Bonus / Ranked Battles / Treasury). Per the guide, no outside link or credit is shown. */}
           <p>The jump is steep: Wizard tops out at 100,000, and P.E.K.K.A pays more than three times that. The base itself still holds about 1 million Gold and 1 million Elixir in the top leagues. Upgrade to Town Hall 18 and the game moves you up to at least Titan 26.</p>

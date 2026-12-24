@@ -16,10 +16,10 @@ export function useNavRow() {
 /**
  * `icon` is the page's menu icon unless given; `art` is a picture's address, or an element with class "pb-art".
  * `kicker` = the small line over the title, `children` = the one line under it, `extra` = anything below that,
- * `beside` = after the title, `back` = the section's tools page.
+ * `beside` = after the title.
  */
-export function PageBanner({ title, icon, art, kicker, beside, back, extra, className = '', children }: {
-  title: ReactNode; icon?: ReactNode; art: ReactNode; kicker?: ReactNode[]; beside?: ReactNode; back?: string;
+export function PageBanner({ title, icon, art, kicker, beside, extra, className = '', children }: {
+  title: ReactNode; icon?: ReactNode; art: ReactNode; kicker?: ReactNode[]; beside?: ReactNode;
   extra?: ReactNode; className?: string; children?: ReactNode;
 }) {
   const row = useNavRow();
@@ -28,12 +28,6 @@ export function PageBanner({ title, icon, art, kicker, beside, back, extra, clas
     <header className={`pb ${className}`.trim()}>
       {typeof art === 'string' ? <img className="pb-art" src={withBase(art)} alt="" decoding="async" fetchPriority="high" /> : art}
       <div className="pb-body">
-        {back && (
-          <a className="pb-back" href={withBase(back)}>
-            <span>Back to tools</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 16l4-4-4-4M19 12H9" /></svg>
-          </a>
-        )}
         {typeof pic === 'string' ? <img className="pb-icon" src={withBase(pic)} alt="" /> : pic}
         <div className="pb-copy">
           {kicker && <p className="pb-kicker">{kicker.map((k, i) => <span key={i}>{k}</span>)}</p>}

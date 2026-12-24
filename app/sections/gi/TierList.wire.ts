@@ -3,6 +3,7 @@
 // file: window.GI is the page's own GI (dom.ts makeGI), fetches are counted by the loading layer, and every
 // listener and timer goes in BAG, so all of them go when the page does.
 
+import { TIER_COLOURS } from '../tierColours';
 import { makeGI, type Bag } from './dom';
 
 export function wire(root: HTMLElement, BAG: Bag, go: (search: string) => void) {
@@ -11,7 +12,7 @@ export function wire(root: HTMLElement, BAG: Bag, go: (search: string) => void) 
   const { esc } = GI;
   const NAMES = 'SABCDEFGHI';
   // Row colours top to bottom, as "r, g, b" (the CoC maker's, so both read the same).
-  const PAL = ['224, 99, 99', '230, 140, 64', '222, 190, 72', '120, 194, 92', '64, 184, 140', '84, 156, 232', '160, 116, 232', '226, 104, 172', '150, 156, 166', '112, 118, 128'];
+  const PAL = TIER_COLOURS;
   const MAX = PAL.length;
   const NAME_MAX = 20;
   const ROWS = 5; // S to D
@@ -578,8 +579,7 @@ export function wire(root: HTMLElement, BAG: Bag, go: (search: string) => void) 
     const GAP = 8;
     const TOP = 120;
     const FOOT = 64;
-    const RGAP = 10;
-    const sx = PAD + LABEL + RGAP;
+    const sx = PAD + LABEL;
     const sw = W - PAD - sx;
     const per = Math.floor((sw - 16 + GAP) / (T + GAP));
     const list = rows().map((r, i) => ({
@@ -598,7 +598,7 @@ export function wire(root: HTMLElement, BAG: Bag, go: (search: string) => void) 
     const imgs = {};
     btn.disabled = true;
     Promise.all(
-      [document.fonts.load('900 36px "Orbitron Title"'), document.fonts.load('900 44px Orbitron'), document.fonts.load('800 14px Sora')].concat(
+      [document.fonts.load('900 36px "Orbitron Title"'), document.fonts.load('900 44px "Orbitron Title"'), document.fonts.load('800 14px Sora')].concat(
         [...srcs].map(
           (s) =>
             new Promise((ok) => {
@@ -615,14 +615,14 @@ export function wire(root: HTMLElement, BAG: Bag, go: (search: string) => void) 
       // Name font + lines first: a long name can make its row taller than its pieces.
       list.forEach((r) => {
         r.long = r.name.length > 2;
-        r.font = r.long ? '800 15px Sora' : '900 44px Orbitron';
+        r.font = r.long ? '800 15px Sora' : '900 44px "Orbitron Title"';
         x.font = r.font;
         x.letterSpacing = r.long ? '1.5px' : '0px'; // measure with the spacing it's drawn with
         r.lines = r.long ? wrap(x, r.name, LABEL - 24) : [r.name];
         const tilesH = Math.max(1, Math.ceil(r.tiles.length / per)) * (T + GAP) + GAP + 8;
         r.rh = Math.max(tilesH, r.lines.length * 20 + 32);
       });
-      const H = TOP + list.reduce((s, r) => s + r.rh + RGAP, 0) + FOOT;
+      const H = TOP + list.reduce((s, r) => s + r.rh, 0) + FOOT;
       c.width = W;
       c.height = H;
       // The night-sky ground: near-black, the red glow from the top left.
@@ -645,23 +645,25 @@ export function wire(root: HTMLElement, BAG: Bag, go: (search: string) => void) 
       x.fillStyle = '#d68a8d';
       x.fillText('TIER LIST', PAD + x.measureText(t1).width, TOP / 2);
       let y = TOP;
+      card(x, PAD, TOP, W - 2 * PAD, H - TOP - FOOT, 10, '#141518', 'rgba(255,255,255,0.12)');
+      x.save();
+      x.clip(); // the sheet's round corners
       list.forEach((r) => {
-        // label: the row's colour glowing on a box
+        // label: a faint tint, the name in the tier's colour, and thin lines, as on the page
         const cx = PAD + LABEL / 2;
-        const g = x.createRadialGradient(cx, y + r.rh * 0.3, 4, cx, y + r.rh * 0.3, LABEL * 0.8);
-        g.addColorStop(0, rgba(r.rgb, 0.3));
-        g.addColorStop(1, rgba(r.rgb, 0.05));
-        card(x, PAD, y, LABEL, r.rh, 8, '#141518', 'rgba(255,255,255,0.06)');
-        card(x, PAD, y, LABEL, r.rh, 8, g, rgba(r.rgb, 0.4));
+        x.fillStyle = rgba(r.rgb, 0.09);
+        x.fillRect(PAD, y, LABEL, r.rh);
+        x.fillStyle = 'rgba(255,255,255,0.1)';
+        x.fillRect(PAD + LABEL, y, 1, r.rh);
+        if (y > TOP) x.fillRect(PAD, y, W - 2 * PAD, 1);
         x.fillStyle = rgba(r.rgb, 1);
+        x.fillStyle = 'oklab(from rgb(' + r.rgb + ') max(l, 0.62) a b)'; // a browser that can't read this keeps the line above
         x.textAlign = 'center';
         x.font = r.font;
         if (r.long) x.letterSpacing = '1.5px';
         r.lines.forEach((l, i) => x.fillText(l, cx, y + r.rh / 2 + (i - (r.lines.length - 1) / 2) * 20));
         x.letterSpacing = '0px';
         x.textAlign = 'left';
-        // slot: the sunken well
-        card(x, sx, y, sw, r.rh, 8, '#121317', '#060708');
         r.tiles.forEach((e, i) => {
           const tx = sx + 8 + (i % per) * (T + GAP);
           const ty = y + GAP + 4 + Math.floor(i / per) * (T + GAP);
@@ -675,8 +677,9 @@ export function wire(root: HTMLElement, BAG: Bag, go: (search: string) => void) 
           const hb = badge(e) && imgs[badge(e)];
           if (hb && hb.naturalWidth) x.drawImage(hb, tx + T - 26, ty + T - 26, 24, 24);
         });
-        y += r.rh + RGAP;
+        y += r.rh;
       });
+      x.restore();
       x.font = '800 14px Sora';
       x.letterSpacing = '1.5px';
       x.fillStyle = '#d68a8d';

@@ -1,0 +1,25 @@
+/* /minecraft/tools/circle */
+.ci-stage { min-height: clamp(340px, 100vh - 430px, 420px); } /* a 768px laptop still shows Save picture */
+.ci-stage > canvas { position: absolute; inset: 0; touch-action: pan-y; }
+.ci-stage > canvas[data-zoomed] { cursor: grab; touch-action: none; }
+.ci-stage > canvas[data-zoomed]:active { cursor: grabbing; }
+.ci-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; }
+html body .mb .ci-zoom button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-ring-btn); color: #f2f3f5; transition: background-color 0.15s ease; }
+html body .mb .ci-zoom button:hover:not(:disabled) { background: var(--lb-raise-hover); }
+html body .mb .ci-zoom button:disabled { color: #6d727d; }
+html body .mb .ci-row { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 8px 12px; border-radius: 6px; background: rgba(8, 9, 11, 0.9); font-size: 13px; line-height: 1.45; color: #a3a5ab; pointer-events: none; }
+.ci-row b { display: block; font-weight: 600; color: #f2f3f5; }
+html body .mb .ci-count p { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; color: #fff; }
+.ci-count small { margin-left: 10px; font-size: 13px; font-weight: 500; color: #a3a5ab; }
+.ci .mb-tile canvas { width: 32px; height: 32px; }
+.ci-layer { display: flex; align-items: center; gap: 20px; }
+.ci-layer > canvas { flex: none; width: 84px; image-rendering: pixelated; }
+.ci-layer > .mb-range { flex: 1; min-width: 0; }
+@media (max-width: 970px) {
+  .ci-stage { min-height: 320px; }
+  html body .mb .ci-zoom button { width: 44px; height: 44px; }
+}
+@container mb (max-width: 719.98px) { html .ci.mb--pin .mb-stage { min-height: min(330px, 46vh); } }
+
+/* the ready builds, standing */
+.mb-ready .ci-built { width: 100%; max-width: 240px; height: auto; image-rendering: auto; }

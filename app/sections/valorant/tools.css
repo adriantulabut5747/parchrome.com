@@ -1,15 +1,15 @@
 /* The other Valorant tools (Dec 22 2026), on the crosshair maker's bench (crosshairs.css): shared (xt-), Sensitivity (xs-),
    Economy (xe-), Quiz (xq-), Lineup Builder (xl-), Chat Art (xc-), Instalock Roulette (xr-). Same rules: picked things are the
-   neutral --lb-pick, red is for the one main key, and the layout follows the bench's own width (container xm). */
+   neutral greys (a choice lies sunken, the picked one is a raised key, never white), red is for the one main key, and the layout follows the bench's own width (container xm). */
 
 /* ---- SHARED ---- */
 .xt-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 22px 0 10px; font: 600 14px/1.35 'Sora', sans-serif; color: #e6e7ea; }
 .xt-h:first-child { margin-top: 0; }
 .xt-h small { font-size: 12.5px; font-weight: 500; color: #a3a5ab; }
 .xt-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.xt-tiles button { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 6px 12px; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-btn); color: #e6e7ea; font-size: 13.5px; font-weight: 600; line-height: 1.25; text-align: left; transition: background-color 0.15s ease; }
-.xt-tiles button:hover { background: var(--lb-raise-hover); }
-.xt-tiles button[aria-pressed='true'] { background: var(--lb-pick); box-shadow: var(--lb-pick-shadow); color: var(--lb-pick-ink); }
+.xt-tiles button { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 6px 12px; border: 0; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); color: #b4b7be; font-size: 13.5px; font-weight: 600; line-height: 1.25; text-align: left; transition: background-color 0.15s ease; }
+.xt-tiles button:hover { background: #1a1b21; color: #fff; }
+.xt-tiles button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-ring-btn); color: #fff; }
 .xt-seg { background: var(--lb-well); }
 .xt-seg button { flex: 1; min-width: 0; height: 42px; padding: 0 6px; }
 .xt-err { min-height: 20px; margin: 10px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--lb-red-text); }
@@ -40,17 +40,16 @@
 .xs-ring { fill: rgba(11, 12, 14, 0.72); stroke: rgba(255, 255, 255, 0.14); stroke-width: 1.5; }
 .xs-tick { fill: none; stroke: #6f747d; stroke-width: 2; }
 .xs-cone { fill: rgba(230, 232, 236, 0.2); stroke: rgba(230, 232, 236, 0.75); stroke-width: 1.5; stroke-linejoin: round; transform: rotate(calc(var(--deg) * 1deg)); transition: transform 0.6s var(--lb-ease); }
-.xs-arc { fill: none; stroke: var(--lb-pick); stroke-width: 6; stroke-dasharray: var(--deg) 360; transform: rotate(-90deg); transition: stroke-dasharray 0.6s var(--lb-ease); }
+.xs-arc { fill: none; stroke: var(--lb-line); stroke-width: 6; stroke-dasharray: var(--deg) 360; transform: rotate(-90deg); transition: stroke-dasharray 0.6s var(--lb-ease); }
 .xs-me { fill: #fff; stroke: #0b0c0e; stroke-width: 3; }
 .xs-turns { display: grid; gap: 8px; max-width: 320px; }
 .xs-turns p { margin: 0 0 2px; font-size: 13px; font-weight: 500; color: #c9ccd2; }
-.xs-turns button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 10px; padding: 11px 14px; border: 0; border-radius: 6px; background: rgba(42, 44, 53, 0.9); box-shadow: var(--lb-btn); color: #c9ccd2; text-align: left; transition: background-color 0.15s ease; }
-.xs-turns button:hover { background: var(--lb-raise-hover); }
-.xs-turns button[aria-pressed='true'] { background: var(--lb-pick); box-shadow: var(--lb-pick-shadow); color: var(--lb-pick-ink); }
+.xs-turns button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 10px; padding: 11px 14px; border: 0; border-radius: 6px; background: rgba(14, 15, 18, 0.92); box-shadow: var(--lb-ring-well); color: #c9ccd2; text-align: left; transition: background-color 0.15s ease; }
+.xs-turns button:hover { background: #1a1b21; color: #fff; }
+.xs-turns button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-ring-btn); color: #fff; }
 .xs-turns span { grid-row: span 2; align-self: center; font-size: 13.5px; font-weight: 600; }
 .xs-turns b { font-size: 17px; font-weight: 700; color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
 .xs-turns small { font-size: 12px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
-.xs-turns [aria-pressed='true'] b { color: inherit; }
 .xm-codebox.xs-out { position: relative; height: 68px; cursor: default; }
 .xs-out + .xm-copy { height: 68px; }
 .xs-val { font-size: 28px; font-weight: 700; line-height: 1.15; color: #fff; font-variant-numeric: tabular-nums; user-select: all; }
@@ -79,16 +78,14 @@
 .xe-guns { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .xe-guns > span { height: 92px; border-radius: 6px; background: var(--lb-well); }
 .xe-guns > p { grid-column: 1 / -1; }
-.xe-guns button { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 1px 4px; min-width: 0; height: 92px; box-sizing: border-box; padding: 6px 10px; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-btn); color: #e6e7ea; text-align: left; transition: background-color 0.15s ease; }
-.xe-guns button:hover { background: var(--lb-raise-hover); }
+.xe-guns button { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 1px 4px; min-width: 0; height: 92px; box-sizing: border-box; padding: 6px 10px; border: 0; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); color: #d7d9de; text-align: left; transition: background-color 0.15s ease; }
+.xe-guns button:hover { background: #1a1b21; color: #fff; }
 .xe-guns img { grid-column: 1 / -1; width: 100%; height: 36px; margin-bottom: 4px; object-fit: contain; }
 .xe-guns b { overflow: hidden; font-size: 13px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .xe-guns small { font-size: 12.5px; font-weight: 500; color: #a9acb4; font-variant-numeric: tabular-nums; }
-.xe-guns [data-short]:not([aria-pressed='true']) { background: var(--lb-well); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); color: #8b9099; }
+.xe-guns [data-short]:not([aria-pressed='true']) { color: #8b9099; }
 .xe-guns [data-short]:not([aria-pressed='true']) img { opacity: 0.35; }
-.xe-guns [aria-pressed='true'] { background: var(--lb-pick); box-shadow: var(--lb-pick-shadow); color: var(--lb-pick-ink); }
-.xe-guns [aria-pressed='true'] img { filter: brightness(0.25); }
-.xe-guns [aria-pressed='true'] small { color: #3b3d44; }
+.xe-guns button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-ring-btn); color: #fff; }
 .xe-shield { margin-top: 12px; }
 .xe-shield button { height: 52px; line-height: 1.3; }
 .xe-shield small { display: block; font-size: 12px; font-weight: 500; opacity: 0.8; }
@@ -109,7 +106,7 @@
 .xq-top b { font-weight: 600; color: #f2f3f5; }
 .xq-bar { display: flex; gap: 5px; }
 .xq-bar i { flex: 1; height: 8px; border-radius: 4px; background: #2a2c35; transition: background-color 0.2s ease; }
-.xq-bar [data-s='now'] { background: var(--lb-pick); }
+.xq-bar [data-s='now'] { background: var(--lb-line); }
 .xq-bar [data-s='ok'] { background: #4fae78; }
 .xq-bar [data-s='no'] { background: #b34a4a; }
 .xq-play { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -174,9 +171,9 @@
 .xl-pin--t img { padding: 7px; }
 .xl-pin[aria-pressed='true'] { z-index: 1; box-shadow: 0 0 0 2px #0b0c0e, 0 0 0 8px rgba(255, 255, 255, 0.22), 0 4px 12px rgba(0, 0, 0, 0.7); }
 .xl-spots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
-.xl-spots button { display: flex; align-items: center; gap: 10px; min-width: 0; height: 56px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-btn); color: #f2f3f5; font-size: 14.5px; font-weight: 600; text-align: left; transition: background-color 0.15s ease; }
-.xl-spots button:hover { background: var(--lb-raise-hover); }
-.xl-spots button[aria-pressed='true'] { background: var(--lb-pick); box-shadow: var(--lb-pick-shadow); color: var(--lb-pick-ink); }
+.xl-spots button { display: flex; align-items: center; gap: 10px; min-width: 0; height: 56px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); color: #b4b7be; font-size: 14.5px; font-weight: 600; text-align: left; transition: background-color 0.15s ease; }
+.xl-spots button:hover { background: #1a1b21; color: #fff; }
+.xl-spots button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-ring-btn); color: #fff; }
 .xl-spots span { min-width: 0; line-height: 1.2; } /* a long place name takes a second line, the key keeps its height */
 .xl-spots small { display: block; font-size: 12px; font-weight: 500; opacity: 0.75; }
 .xl-spots i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #f2f3f5; box-shadow: 0 0 0 2px #0b0c0e; }
@@ -185,7 +182,6 @@
 .xl-two .vpk { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; }
 .xl-two .ve-lab { margin: 0; font-size: 14px; color: #e6e7ea; }
 .xl-abs img { flex: none; }
-.xl-abs [aria-pressed='true'] img { filter: brightness(0.15); }
 .xl-note { box-sizing: border-box; display: block; width: 100%; min-height: 96px; padding: 12px 14px; border: 0; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); color: #f2f3f5; font: 500 14px/1.5 'Sora', sans-serif; resize: vertical; }
 .xl-note::placeholder { color: #8b9099; }
 .xl-note:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
@@ -228,7 +224,7 @@
 .xc-sws { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .xc-sw { display: grid; place-items: center; height: 44px; padding: 0; border: 0; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); }
 .xc-sw:hover { background: #1b1d23; }
-.xc-sw[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--lb-box), 0 0 0 4px var(--lb-pick); }
+.xc-sw[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-ring-btn); }
 .xc-file { position: relative; display: grid; place-items: center; height: 56px; margin: 0; }
 .xc-file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .xc-file:has(:focus-visible) { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }

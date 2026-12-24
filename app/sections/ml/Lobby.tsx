@@ -1,14 +1,16 @@
-// The Mobile Legends lobby. Dori, the newest hero, runs it: she has the banner, the facts and a line in every section.
+// The Mobile Legends lobby: Fanny in her Skylark skin has the banner (scripts/moving-fanny), Dori has a line in the sections below.
 // One rank is shared by the whole page, so the banner, the tier list, the bans and the numbers always agree.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { withBase } from '~/shell/paths';
-import dori from './art/dori.webp';
-import stage from './art/stage.webp';
+import { seeThrough } from '~/shell/seeThrough';
+import fanny from './art/fanny.webp';
+import fannyPhone from './art/fanny.mp4';
+import fannyMoving from './art/fanny.webm';
 import { Roulette, Stars, WinRate } from './Calcs';
-import { ban, bans, best as bestAt, BEST, finalIn, H, ix, LANES, movers, PATCH, pick, plural, ranked, rankName, SEASON, seasonDay, shortRank, win, type Rank } from './data';
+import { ban, bans, best as bestAt, BEST, finalIn, H, ix, LANES, movers, PATCH, pick, plural, ranked, rankName, SEASON, seasonDay, shortRank, win, type Lane, type Rank } from './data';
 import { Events } from './Events';
 import { Bans, Numbers, TierList } from './Meta';
-import { Arrow, badge, calm, cutout, Face, GROUPS, Head, HeroFind, LaneIco, Say, splash, useToday, useSeen } from './parts';
+import { Arrow, badge, calm, cutout, Face, GROUPS, Head, HeroFind, LaneIco, Say, splash, toolLink, useToday, useSeen } from './parts';
 import './lobby.css';
 
 const DORI = ix('Dori');
@@ -17,61 +19,55 @@ const of100 = (n: number) => Math.round(n);
 const lead = (r: Rank) => ({ banned: bans(r, 1)[0], best: bestAt(r), move: movers(5, r) });
 /** "in Honor", or nothing for all ranks. */
 const inRank = (r: Rank) => (r === 'all' ? '' : ' in ' + shortRank(r));
-/** The bubble holds two lines on every screen: keep each under 76 letters. */
-const facts = (r: Rank, now: number) => { const { banned, best, move } = lead(r), [up, by] = move.up[0], of = r === 'all' ? '' : shortRank(r) + ' '; return [
-  `Season ${SEASON} is on day ${seasonDay(now)}. I am its newest hero, so p-\u2060please be nice.`,
-  `${H[banned].n} is banned in ${of100(ban(banned, r))} of every 100 ${of}matches. I am banned in ${of100(ban(DORI, r))}.`,
-  `${H[best].n} wins ${of100(win(best, r))} of every 100 ${of}matches. No regular pick wins more.`,
-  `${H[up].n} is climbing fastest, up ${by.toFixed(1)} wins in every 100 since last month.`,
-  'Warrior to Mythic takes 112 stars. I would trip on a few of them.',
-  'M8 is the first M Series in Europe. 23 teams play for a million dollars.',
-]; };
-const QUOTES = ['1, 2, woof!', 'I’ll p-push you back!', 'I just... want to protect the stage... a-and all of you, too.'];
-// confetti: share of the width, colour, seconds to fall, head start
-const PAPER = [[38, 0, 11, 1], [46, 1, 14, 6], [53, 2, 10, 3], [60, 3, 13, 9], [66, 0, 15, 12], [72, 2, 11, 7], [79, 1, 12, 2], [85, 3, 16, 10], [91, 0, 13, 5], [97, 2, 10, 8]];
-const HUES = ['#e8b64c', '#8f6ff0', '#e8dcd6', '#d8443c'];
 
-function Banner({ rank }: { rank: Rank }) {
-  const now = useToday(), { banned, best } = lead(rank), FACTS = facts(rank, now), toFinal = finalIn(now);
-  const [ref, seen] = useSeen<HTMLElement>();
-  const [k, setK] = useState(0), [hold, setHold] = useState(false), [quote, setQuote] = useState(-1), [hero, setHero] = useState<number | null>(null);
-  const pop = useRef<HTMLSpanElement>(null);
+/** The still is the video's first frame. Phones get their own small video, cut to what they show. The big one is see-through left of the forest: where a browser can't do that, the still stays. */
+function Skylark({ play }: { play: boolean }) {
+  const video = useRef<HTMLVideoElement>(null), [src, setSrc] = useState(''), [live, setLive] = useState(false);
   useEffect(() => {
-    if (!seen || hold || hero !== null || calm()) return;
-    const t = setTimeout(() => { setQuote(-1); setK(n => (n + 1) % FACTS.length); }, 6500);
-    return () => clearTimeout(t);
-  }, [k, quote, seen, hold, hero, FACTS.length]);
-  const next = () => { setHero(null); setQuote(-1); setK(n => (n + 1) % FACTS.length); };
-  const boop = () => {
-    setHero(null); setQuote(q => (q + 1) % QUOTES.length);
-    if (calm()) return;
-    for (let i = 0; i < 26; i++) {
-      const s = document.createElement('i'), a = -Math.PI * Math.random(), d = 120 + Math.random() * 240;
-      s.style.background = HUES[i % 4]; pop.current!.append(s);
-      s.animate([{ transform: 'translate(0,0) rotate(0)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) rotate(${Math.random() * 500}deg)`, opacity: 1, offset: 0.45, easing: 'ease-in' }, { transform: `translate(${Math.cos(a) * d * 1.25}px,${Math.sin(a) * d + 340}px) rotate(${Math.random() * 1100}deg)`, opacity: 0 }], { duration: 1500 + Math.random() * 700, easing: 'cubic-bezier(0.1,0.7,0.3,1)' }).onfinish = () => s.remove();
-    }
-  };
-  const h = hero === null ? null : H[hero];
+    const wide = matchMedia('(min-width: 540px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    const on = () => { setLive(false); setSrc(still.matches ? '' : wide.matches ? fannyMoving : fannyPhone); };
+    on(); wide.addEventListener('change', on); still.addEventListener('change', on);
+    return () => { wide.removeEventListener('change', on); still.removeEventListener('change', on); };
+  }, []);
+  useEffect(() => { const v = video.current; if (v) play ? v.play().catch(() => {}) : v.pause(); }, [play, src]);
   return (
-    <section className={'da' + (seen ? '' : ' is-off')} ref={ref} aria-labelledby="daT">
-      <div className="da-stage" aria-hidden="true"><img src={stage} alt="" width="960" height="720" /><i /><i /><i /><b /></div>
-      <div className="da-paper" aria-hidden="true">{PAPER.map(([x, c, d, t]) => <i key={x} style={{ left: x + '%', background: HUES[c], animationDuration: d + 's', animationDelay: -t + 's' }} />)}</div>
-      <button type="button" className="da-dori" onClick={boop} aria-label="Say hello to Dori"><img src={dori} alt="" width="1500" height="1020" /><span ref={pop} /></button>
+    <div className={'da-art' + (live ? ' is-live' : '')} aria-hidden="true">
+      <img src={fanny} alt="" width="1674" height="900" fetchPriority="high" />
+      {src && <video key={src} ref={video} className={src === fannyPhone ? 'is-phone' : ''} src={src} muted autoPlay loop playsInline disablePictureInPicture tabIndex={-1} onPlaying={e => { if (!live) setLive(src === fannyPhone || seeThrough(e.currentTarget)); }} />}
+    </div>
+  );
+}
+
+/** Where the face is across a hero's picture, in percent, for those not near the middle: a slot is narrow and would cut it off. */
+const FACE: Record<string, number> = { Alucard: 71, Karina: 34, Nana: 36, Harith: 28, Vale: 26, "Chang'e": 68, Selena: 72, Gatotkaca: 78, Hylos: 67, Cici: 72, Nolan: 60, Julian: 36, Zetian: 58, Claude: 64, Kadita: 60, Layla: 42, Hilda: 38, Joy: 32, Barats: 26, Obsidia: 57, Hirara: 43, Karrie: 64, Natan: 58, Bruno: 61, Lunox: 43, Hanzo: 42, Kimmy: 71, Badang: 41, Kaja: 57, Moskov: 60 };
+/** The lanes in the order the game lists them. */
+const DRAFT: Lane[] = ['EXP', 'Jungle', 'Mid', 'Gold', 'Roam'];
+function Banner({ rank }: { rank: Rank }) {
+  const now = useToday(), { banned } = lead(rank), most = ranked(pick, rank)[0], toFinal = finalIn(now), [ref, seen] = useSeen<HTMLElement>();
+  // the open lane, and the hero someone looked up: it stands in its own lane until another one is opened
+  const [open, setOpen] = useState<{ lane: Lane; hero?: number }>({ lane: 'Jungle' });
+  const inLane = (k: Lane) => (k === open.lane ? open.hero : undefined) ?? bestAt(rank, k), hero = inLane(open.lane);
+  return (
+    <section className="da" ref={ref} aria-labelledby="daT">
+      <Skylark play={seen} />
       <div className="da-in">
-        <p className="da-kick">Mobile Legends <i>Patch {PATCH}</i></p>
-        <h1 className="da-t" id="daT"><small>Dori’s guide to the</small> Land of<br /><span>Dawn</span><em>.</em></h1>
-        <button type="button" className="da-say" onClick={next} onPointerEnter={e => e.pointerType === 'mouse' && setHold(true)} onPointerLeave={() => setHold(false)} aria-label="Next fact">
-          <span className="da-who">Dori <small>{h ? 'Hero check' : quote >= 0 ? 'Says hello' : 'Did you know?'}</small><u aria-hidden="true" /></span>
-          <span className="da-line" aria-live="polite" key={h ? 'h' + hero : quote >= 0 ? 'q' + quote : k}>
-            {h ? <><b>{h.n}</b> wins <b>{win(hero!, rank).toFixed(1)}%</b> and is banned in <b>{ban(hero!, rank).toFixed(1)}%</b>. Good against {H[h.v[0][0]].n}, weak to {H[h.w[0][0]].n}.</> : quote >= 0 ? QUOTES[quote] : FACTS[k]}
-          </span>
-        </button>
-        <HeroFind label="Look up a hero" hint="Look up any hero" on={i => { setHero(i); setQuote(-1); }} />
+        <h1 className="da-t" id="daT">Win the <br /><em>draft</em></h1>
+        <p className="da-line">The strongest hero in every lane right now.</p>
+        <ul className="da-lanes">
+          {DRAFT.map((k, n) => { const i = inLane(k), lane = LANES.find(l => l.k === k)!.name; return (
+            <li key={k} style={{ '--i': n } as CSSProperties}><button type="button" aria-pressed={k === open.lane} aria-label={`${lane}, ${H[i].n}`} title={lane} onClick={() => setOpen({ lane: k })}><span><img key={i} src={splash(i)} alt="" width="460" height="460" style={{ '--f': (FACE[H[i].n] ?? 50) + '%' } as CSSProperties} /></span><LaneIco n={k} /></button></li>
+          ); })}
+        </ul>
+        <div className="da-pick" aria-live="polite">
+          <p><b>{H[hero].n}</b><a href={toolLink('counter-picks', hero)}>Weak to {H[H[hero].w[0][0]].n}<Arrow /></a></p>
+          <dl><div><dt>Wins</dt><dd className="mb-num">{win(hero, rank).toFixed(1)}%</dd></div><div><dt>Banned</dt><dd className="mb-num">{ban(hero, rank).toFixed(1)}%</dd></div></dl>
+        </div>
+        <HeroFind label="Look up a hero" hint="Look up any hero" on={i => setOpen({ lane: H[i].l[0], hero: i })} />
       </div>
       <dl className="da-strip">
         <a href="#events"><img src={badge('immortal')} alt="" width="96" height="96" /><dt>Season {SEASON}</dt><dd>Day {seasonDay(now)}<small>Patch {PATCH}</small></dd></a>
-        <a href="#bans"><img className="is-art" src={splash(banned)} alt="" width="460" height="460" /><dt>Most banned<i>{inRank(rank)}</i></dt><dd>{H[banned].n}<small>Banned {of100(ban(banned, rank))}%</small></dd></a>
-        <a href="#numbers"><img className="is-art" src={splash(best)} alt="" width="460" height="460" /><dt>Best pick<i>{inRank(rank)}</i></dt><dd>{H[best].n}<small>Wins {of100(win(best, rank))}%</small></dd></a>
+        <a href="#bans"><img className="is-art" src={splash(banned)} alt="" width="460" height="460" /><dt>Most banned<i>{inRank(rank)}</i></dt><dd>{H[banned].n}<small>Banned in {of100(ban(banned, rank))}%</small></dd></a>
+        <a href="#tiers"><img className="is-art" src={splash(most)} alt="" width="460" height="460" /><dt>Most picked<i>{inRank(rank)}</i></dt><dd>{H[most].n}<small>{pick(most, rank).toFixed(1)}% of all picks</small></dd></a>
         {toFinal >= 0 && <a href="#events"><img src={withBase('/icons/ml/m8.svg')} alt="" width="96" height="96" /><dt>M8 grand final</dt><dd>{toFinal ? plural(toFinal, 'day') : 'Today'}<small>In Istanbul</small></dd></a>}
       </dl>
     </section>
@@ -88,7 +84,7 @@ const stars = (r: Rank): { name: string; i: number; line: string }[] => { const 
 ]; };
 const Tools = ({ rank }: { rank: Rank }) => (
   <section className="mb-sec" id="tools" aria-labelledby="dpT">
-    <Head id="dpT" title="All Mobile Legends tools." sub={`${LIVE} of them are ready to use today. The rest are being built.`} />
+    <Head id="dpT" title="All Mobile Legends pages." sub={`${LIVE} of them are ready to use today. The rest are being built.`} />
     <div className="dp">
       <div className="dp-host mb-box">
         <img src={splash(DORI)} alt="Dori holding her banner" width="460" height="460" loading="lazy" />
@@ -96,14 +92,14 @@ const Tools = ({ rank }: { rank: Rank }) => (
       </div>
       <ul className="dp-stars">
         {stars(rank).map(s => { const p = page(s.name); return (
-          <li key={s.name}><a href={here(p.link!)} className="mb-box"><span className="mb-pic"><img src={splash(s.i)} alt="" width="460" height="460" loading="lazy" /></span><img src={withBase(p.icon)} alt="" width="38" height="38" /><Arrow /><b>{p.name}</b><span>{s.line}</span></a></li>
+          <li key={s.name}><a href={here(p.link!)} className="mb-box"><span className="mb-pic"><img src={splash(s.i)} alt="" width="460" height="460" loading="lazy" /></span><img src={withBase(p.icon!)} alt="" width="38" height="38" /><Arrow /><b>{p.name}</b><span>{s.line}</span></a></li>
         ); })}
       </ul>
       <div className="dp-acts mb-box">
         {GROUPS.map(g => (
           <div key={g.name}>
-            <h3><img src={withBase(g.img)} alt="" width="28" height="28" />{g.name}<small>{g.pages.length} tools</small></h3>
-            <ul>{g.pages.map(p => { const row = <><img src={withBase(p.icon)} alt="" width="26" height="26" loading="lazy" /><b>{p.name}</b></>; return <li key={p.name} title={p.sub}>{p.soon ? <span>{row}<small>Soon</small></span> : <a href={here(p.link!)}>{row}</a>}</li>; })}</ul>
+            <h3><img src={withBase(g.img)} alt="" width="28" height="28" />{g.name}<small>{g.pages.length} pages</small></h3>
+            <ul>{g.pages.map(p => { const row = <>{p.icon && <img src={withBase(p.icon)} alt="" width="26" height="26" loading="lazy" />}<b>{p.name}</b></>; return <li key={p.name} title={p.sub}>{p.soon ? <span>{row}<small>Soon</small></span> : <a href={here(p.link!)}>{row}</a>}</li>; })}</ul>
           </div>
         ))}
       </div>

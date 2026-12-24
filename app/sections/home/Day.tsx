@@ -1,5 +1,6 @@
-// "Your day": a 24-hour dial with the daily resets pinned on it in the visitor's own time, five quick
-// jobs to tick off (saved in this browser), and tickets for what ends next in each game. The dates come
+// "Your day". PCs: a 24-hour dial with the daily resets pinned on it in the visitor's own time, five quick
+// jobs to tick off (saved in this browser), and tickets for what ends next in each game. Phones: the same jobs and
+// events as one list in time order (Timeline). The dates come
 // from Supercell's calendar (events.ts), the Genshin feed and the live CODM season; a game whose data
 // doesn't arrive just has no ticket. Nothing time-based is in the built HTML: it draws once the page is in the browser.
 
@@ -8,8 +9,8 @@ import sidebar from '~/data/sidebar.json';
 import { withBase as u } from '~/shell/paths';
 import { liveSeason, type SeasonEvent } from '../codm/seasonData';
 import { feed as giFeed, nextReset, srvEnd, type Feed } from '../gi/core';
-import { hms, isDone, left, nextDaily, supercell, upcoming, VALORANT, type GameEvent, type Ticks } from './events';
-import { Check } from './icons';
+import { change, hms, isDone, left, nextDaily, supercell, upcoming, VALORANT, weekAndLater, type GameEvent, type Ticks } from './events';
+import { Check, Next } from './icons';
 import battlePass from './art/battle-pass.webp';
 import clanGames from './art/clan-games.webp';
 import clashRoyale from './art/clash-royale.webp';
@@ -20,6 +21,7 @@ import warLeague from './art/war-league.webp';
 
 const ART: Record<string, string> = { 'battle-pass': battlePass, 'clan-games': clanGames, 'clash-royale': clashRoyale, codm, raid, valorant, 'war-league': warLeague };
 const icon = (game: string) => u(sidebar.games.find(g => g.name === game)?.icon || '');
+const ICON_OF: Record<string, string> = { 'Call of Duty: Mobile': 'Call of Duty' }; // the season's full name, the sidebar's short one
 const COC = 'Clash of Clans', CR = 'Clash Royale', GI = 'Genshin Impact';
 const clock = (t: number) => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 const HOURS = [0, 6, 12, 18].map(h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'));
@@ -27,7 +29,7 @@ const HOURS = [0, 6, 12, 18].map(h => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'))
 const KEY = 'pc-home-day';
 const readTicks = (): Ticks => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { return {}; } };
 
-interface Job { id: string; name: string; line: string; game: string; link: string; key: string; until: number; reset?: boolean; short?: string; codes?: string[] }
+interface Job { id: string; name: string; line: string; game: string; link: string; key: string; until: number; reset?: boolean; short?: string; codes?: string[]; event?: string }
 
 function jobs(now: number, list: GameEvent[], codes: Feed['codes'] | null): Job[] {
   const farm = nextReset() * 1000;
@@ -43,9 +45,9 @@ function jobs(now: number, list: GameEvent[], codes: Feed['codes'] | null): Job[
   ];
   // The fifth job is whichever Clash event is on; most days one is.
   const games = on('clan-games'), raids = on('raid'), league = on('war-league');
-  if (games) out.push({ id: 'games', name: 'Play Clan Games', line: '4,000 points fills the bar', game: COC, link: games.link, key: 'Read how', until: games.end });
-  else if (raids) out.push({ id: 'raid', name: 'Use your raid attacks', line: 'The Clan Capital is open', game: COC, link: raids.link, key: 'Timers', until: raids.end });
-  else if (league) out.push({ id: 'league', name: 'Check your League war', line: 'One attack a war', game: COC, link: league.link, key: 'Timers', until: nextDaily(now, 8) });
+  if (games) out.push({ id: 'games', name: 'Play Clan Games', line: '4,000 points fills the bar', game: COC, link: games.link, key: 'Read how', until: games.end, event: games.id });
+  else if (raids) out.push({ id: 'raid', name: 'Use your raid attacks', line: 'The Clan Capital is open', game: COC, link: raids.link, key: 'Timers', until: raids.end, event: raids.id });
+  else if (league) out.push({ id: 'league', name: 'Check your League war', line: 'One attack a war', game: COC, link: league.link, key: 'Timers', until: nextDaily(now, 8), event: league.id });
   return out;
 }
 
@@ -85,7 +87,14 @@ export function genshin(f: Feed, now: number): GameEvent[] {
 export function Day() {
   const [now, setNow] = useState(0); // 0 until the page is in the browser
   const [ticks, setTicks] = useState<Ticks>({});
+  const [wide, setWide] = useState<boolean>(); // the built page holds both sides and home.css shows the right one
   const { gi, cod } = useGameData();
+  useEffect(() => {
+    const q = window.matchMedia('(min-width: 971px)'), on = () => setWide(q.matches);
+    on();
+    q.addEventListener('change', on);
+    return () => q.removeEventListener('change', on);
+  }, []);
   useEffect(() => {
     setTicks(readTicks());
     setNow(Date.now());
@@ -110,11 +119,12 @@ export function Day() {
   const waiting = (gi === undefined ? 2 : 0) + (cod === undefined ? 1 : 0);
 
   return (
-    <section className="hh-col hh-day" aria-labelledby="hhDay">
-      <div className="hh-head">
+    <section className="hh-col hh-day" aria-label="Your day">
+      {!wide && <Timeline now={now} list={list} todo={todo} done={done} tick={tick} waiting={waiting} />}
+      {wide !== false && <><div className="hh-head">
         <div>
           <span className="hh-kick">{now ? new Date(now).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : '\u00a0'}</span>
-          <h2 className="hh-h" id="hhDay">Your day</h2>
+          <h2 className="hh-h">Your day</h2>
         </div>
         <p aria-live="polite">{!now ? '' : count === todo.length ? 'All done. See you tomorrow.' : count ? `${count} of ${todo.length} done` : `${todo.length === 5 ? 'Five' : 'Four'} quick jobs for today.`}</p>
       </div>
@@ -136,7 +146,7 @@ export function Day() {
       <ul className="hh-tickets">
         {/* keyed by place: with a ticket's own key, the phone row's snapping follows the ticket when data adds one before it */}
         {[...upcoming(list, now), ...Array<null>(now ? waiting : 9).fill(null)].map((e, i) => e ? <Ticket key={i} e={e} now={now} /> : <li key={i} className="hh-ticket is-wait" aria-hidden="true" />)}
-      </ul>
+      </ul></>}
     </section>
   );
 }
@@ -154,6 +164,52 @@ function Ticket({ e, now }: { e: GameEvent; now: number }) {
         <span className="hh-stub"><b className="hh-num">{left((soon ? e.start : e.end) - now, e.est && !soon)}</b><small>{soon ? 'until it starts' : 'left'}</small></span>
       </a>
     </li>
+  );
+}
+
+/** Phones: today's jobs by the time left, then this week's events, then the rest. A whole row opens its page; the box ticks it off. */
+function Timeline({ now, list, todo, done, tick, waiting }: { now: number; list: GameEvent[]; todo: Job[]; done: boolean[]; tick: (j: Job, was: boolean) => void; waiting: number }) {
+  const { week, later } = weekAndLater(list, now, todo.map(j => j.event));
+  const rows = todo.map((j, i) => {
+    const e = list.find(x => x.id === j.event);
+    return { j, done: done[i], end: e ? e.end : j.reset ? j.until : Infinity, line: e ? 'Ends ' + date(e.end) : j.reset ? 'Resets at ' + clock(j.until) : j.line };
+  }).sort((a, b) => a.end - b.end);
+  const next = rows.find(r => !r.done && r.end < Infinity), count = done.filter(Boolean).length;
+  const when = (e: GameEvent) => (e.start > now ? 'Starts ' : e.est ? 'Ends ~' : 'Ends ') + date(change(e, now));
+  return (
+    <div className={'hh-tl' + (now ? '' : ' is-wait')}>
+      <div className="hh-head"><h2 className="hh-h">What's next</h2><span>{now ? new Date(now).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : ''}</span></div>
+      <div>
+        <h3>Today<small aria-live="polite">{now && count ? (count === todo.length ? 'All done' : `${count} of ${todo.length} done`) : ''}</small></h3>
+        <ul>
+          {rows.map(r => (
+            <li key={r.j.id} className={'hh-ev' + (r.done ? ' is-done' : r === next ? ' is-next' : '')}>
+              <span className="hh-num">{r.end < Infinity ? left(r.end - now) : 'Any time'}</span>
+              <img className="hh-gi" src={icon(r.j.game)} alt={r.j.game} width={34} height={34} />
+              <a href={u(r.j.link)}><b>{r.j.name}<Next /></b><small>{r.line}</small></a>
+              <button type="button" className="hh-tick" role="checkbox" aria-checked={r.done} aria-label={r.j.name} onClick={() => tick(r.j, r.done)}><i><Check /></i></button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        {!!week.length && <><h3>This week</h3>
+          <ul>
+            {week.map(e => (
+              <li key={e.id} className="hh-ev">
+                <span className="hh-num">{left(change(e, now) - now, e.est).replace('about ', '~')}</span>
+                <img className="hh-gi" src={icon(ICON_OF[e.game] || e.game)} alt={e.game} width={34} height={34} />
+                <a href={u(e.link)}><b>{e.name}<Next /></b><small>{when(e)}</small></a>
+              </li>
+            ))}
+          </ul></>}
+        {!!(later.length + waiting) && <><h3>Later</h3>
+          <ul className="hh-far">
+            {later.map(e => <li key={e.id}><a href={u(e.link)}><img className="hh-gi" src={icon(ICON_OF[e.game] || e.game)} alt={e.game} width={30} height={30} /><span><b>{e.name}</b><small>{when(e)}</small></span></a></li>)}
+            {Array.from({ length: now ? waiting : 0 }, (_, i) => <li key={i} className="is-wait" aria-hidden="true" />)}
+          </ul></>}
+      </div>
+    </div>
   );
 }
 

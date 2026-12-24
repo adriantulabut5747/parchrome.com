@@ -1,0 +1,38 @@
+// Every hero as a card; a card opens the hero's own page. What you picked is kept in the address, so Back returns to it.
+import { useState } from 'react';
+import { useSearchParams } from 'react-router';
+import { useHydrated } from '~/shell/useHydrated';
+import { BEST, H, LANES, pick, plays, ranked, type By } from './data';
+import { Field, heroLink, KindTabs, LaneIco, splash, Tabs } from './parts';
+import { Top } from './tools';
+import './hero.css';
+
+const ALL = H.map((_, i) => i);
+const ORDER = { new: ['Newest', [...ALL].sort((a, b) => H[b].id - H[a].id)], pick: ['Most picked', ranked(pick, BEST)], az: ['A to Z', [...ALL].sort((a, b) => H[a].n.localeCompare(H[b].n))] } as const;
+type Order = keyof typeof ORDER;
+
+export function Heroes() {
+  const [p, setP] = useSearchParams(), on = useHydrated(), [side, setSide] = useState<By>('lane');
+  const get = (k: string) => (on && p.get(k)) || '', set = (k: string, v: string) => setP(o => { if (v) o.set(k, v); else o.delete(k); return o; }, { replace: true, preventScrollReset: true });
+  const q = get('q'), kind = get('kind') || 'All', order: Order = get('order') in ORDER ? (get('order') as Order) : 'new';
+  const by: By = kind === 'All' ? side : LANES.some(l => l.k === kind) ? 'lane' : 'role';
+  const list = ORDER[order][1].filter(i => plays(i, kind) && H[i].n.toLowerCase().includes(q.trim().toLowerCase()));
+  return (
+    <div className="mb">
+      <Top title="Heroes" art="Jawhead" sub={`All ${H.length} heroes. Open one for its best builds, a video guide, every skill, combos and matchups.`} />
+      <section className="hl" aria-label="Every hero">
+        <div className="hl-bar">
+          <Field label="Find a hero" hint="Find a hero" value={q} on={v => set('q', v)} />
+          <Tabs label="Order" items={(Object.keys(ORDER) as Order[]).map(k => [k, ORDER[k][0]])} value={order} on={v => set('order', v === 'new' ? '' : v)} />
+          <KindTabs by={by} setBy={setSide} value={kind} on={v => set('kind', v === 'All' ? '' : v)} />
+        </div>
+        <ul className="hl-grid">
+          {list.map(i => (
+            <li key={i}><a href={heroLink(i)}><img src={splash(i)} alt="" width="460" height="460" loading="lazy" decoding="async" /><span className="hl-lanes">{H[i].l.map(l => <LaneIco key={l} n={l} />)}</span><span className="hl-foot"><b>{H[i].n}</b><small>{H[i].r.join(', ')}</small></span></a></li>
+          ))}
+        </ul>
+        {!list.length && <p className="tl-none">No hero fits that. Clear the search or pick another lane.</p>}
+      </section>
+    </div>
+  );
+}

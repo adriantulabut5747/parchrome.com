@@ -16,7 +16,6 @@ const STARS = (n: number) => '★'.repeat(n);
 const ELS = ['Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo'];
 // The 2-piece filter's order, and the icon each chip wears (elements: their emblem).
 const STATS = [...ELS, 'Physical', 'ATK', 'HP', 'DEF', 'CRIT Rate', 'Elemental Mastery', 'Energy Recharge', 'Healing', 'Shield', 'Attack DMG', 'Skill DMG', 'Burst DMG', 'Resistance', 'Nightsoul', 'Other'];
-const SHOW = 20; // rows before "Show all"
 const STAT_ICON: Record<string, string> = { ATK: 'atk', HP: 'hp', DEF: 'def', 'CRIT Rate': 'cr', 'Elemental Mastery': 'em', 'Energy Recharge': 'er', Physical: 'phys' };
 const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const StatMark = ({ t }: { t: string }) => (ELS.includes(t) ? <img src={elIcon(t.toLowerCase())} alt="" width="16" height="16" />
@@ -117,7 +116,6 @@ function Inspect({ s, piece, setPiece, D, open }: { s: Set_; piece: number; setP
 export function Artifacts() {
   const [D, setD] = useState<Data | null | false>(null);
   const [st, setSt] = useState<St>({ sort: 'new', stat: '', region: '', rarity: '', q: '' });
-  const [all, setAll] = useState(false);
   const [openS, setOpenS] = useState<{ slug: string; piece: number } | null>(null);
   const [closing, setClosing] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -267,9 +265,8 @@ export function Artifacts() {
             <div id="alList">
               {wait ? Array.from({ length: 10 }, (_, i) => <div key={i} className="al-row" data-gk="" inert><span className="gi-tile r5" /><span className="al-name"><b>Set name</b></span><span className="al-two">What two pieces give.</span><span className="al-four">What four pieces give, in a line or two of text.</span><span className="al-who"><span className="gi-tile r5" /></span></div>)
                 : D === false ? <p className="gi-none">Couldn't load the artifacts right now. Try again in a bit.</p>
-                : shown.length ? <ul>{(all || filtering ? shown : shown.slice(0, SHOW)).map(s => <Row key={s.slug} s={s} D={D} open={open} />)}</ul>
+                : shown.length ? <ul>{shown.map(s => <Row key={s.slug} s={s} D={D} open={open} />)}</ul>
                 : <p className="gi-none">No set matches that. Clear the filters or try another word.</p>}
-              {D && !all && !filtering && shown.length > SHOW ? <button type="button" className="al-more" onClick={() => setAll(true)}>Show all {shown.length}</button> : null}
             </div>
           </div>
           {/* INSPECT (genshin-artifacts.css "INSPECT"): a <dialog> holding one panel, centred on desktop,

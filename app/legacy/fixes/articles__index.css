@@ -1,0 +1,4 @@
+/* The filters: sunken at rest; the picked one is the raised grey key (--lb-pick, shell.css). */
+.ah-filters button[aria-pressed='false'] { background: var(--lb-well); box-shadow: var(--card-well); color: #b4b7be; }
+.ah-filters button[aria-pressed='false']:not(:disabled):hover { background: #1a1b21; color: #fff; }
+.ah-filters button[aria-pressed='true'] span { background: rgba(0, 0, 0, 0.28); color: #c9ccd1; }

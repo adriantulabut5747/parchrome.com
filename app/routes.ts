@@ -34,6 +34,11 @@ export default [
   layout('routes/ml/layout.tsx', [
     route('mobile-legends', 'routes/ml/lobby.tsx', { id: 'ml-lobby' }),
     ...ML_PAGES.map(p => route(p.slice(1), 'routes/ml/tool.tsx', { id: 'ml' + p.slice('/mobile-legends'.length).replace(/\//g, '-') })),
+    route('mobile-legends/battle-spells', 'routes/ml/spells.tsx', { id: 'ml-battle-spells' }),
+    route('mobile-legends/items', 'routes/ml/items.tsx', { id: 'ml-items' }),
+    route('mobile-legends/emblems', 'routes/ml/emblems.tsx', { id: 'ml-emblems' }),
+    route('mobile-legends/skins', 'routes/ml/skins.tsx', { id: 'ml-skins' }),
+    route('mobile-legends/heroes/:slug', 'routes/ml/hero.tsx', { id: 'ml-hero' }),
   ]),
   layout('routes/tekken/layout.tsx', [
     route('tekken', 'routes/tekken/lobby.tsx', { id: 'tekken-lobby' }),

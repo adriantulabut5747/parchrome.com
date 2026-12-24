@@ -93,9 +93,6 @@ body.gi-page .rr-who small img { display: inline-block; width: 15px; height: 15p
 .rr-log small { display: block; font-size: 12.5px; color: var(--lb-ivory); }
 .rr-with { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
-.rr-more { width: 100%; min-height: 48px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.06); background: none; font: 600 13.5px/1 'Sora', sans-serif; color: #eceef1; cursor: pointer; }
-.rr-more:hover { background: #1a1b20; }
-.rr-more:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 .rr-empty { padding: 26px 18px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 14px; line-height: 1.5; color: #a8adb5; }
 
 /* ---- EVERY WISH: a row per version ---- */

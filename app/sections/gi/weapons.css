@@ -24,9 +24,6 @@
 .wl-sub b { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--lb-ivory); }
 .wl-pas { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 12.5px; line-height: 1.5; color: #b4b9c1; }
 .wl-row > svg { width: 18px; height: 18px; fill: none; stroke: #8d929a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.wl-more { width: 100%; min-height: 50px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.06); background: none; font: 600 14px/1 'Sora', sans-serif; color: #eceef1; cursor: pointer; }
-.wl-more:hover { background: #1a1b20; }
-.wl-more:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
 @container gisheet (max-width: 760px) {
   .wl-head { display: flex; padding: 0 12px; }

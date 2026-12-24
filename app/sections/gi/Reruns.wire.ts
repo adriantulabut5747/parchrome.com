@@ -33,7 +33,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
   const plural = (n, w) => n.toLocaleString() + ' ' + w + (n === 1 ? '' : 's');
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const ELEMENTS = ['Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo'];
-  const SHOW = 15; // characters listed before "Show all"
   const QUARTER = 365.25 / 4; // three months: the gap chart's step
   const CHEV = '<svg class="rr-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>';
 
@@ -58,7 +57,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
     q: url.get('q') || '',
   };
   let topRarity = 5;
-  let all = false; // the whole list, not just the first SHOW
   function save() {
     const p = new URLSearchParams();
     if (state.rarity === 4) p.set('r', '4');
@@ -218,20 +216,13 @@ export function wire(root: HTMLElement, BAG: Bag) {
   }
   function render() {
     const list = filtered().sort(SORTS[state.sort]);
-    const some = !all && !filtering() && list.length > SHOW;
     $('rtList').innerHTML = list.length
-      ? (some ? list.slice(0, SHOW) : list).map(row).join('') + (some ? `<button type="button" class="rr-more" id="rtMore">Show all ${list.length}</button>` : '')
+      ? list.map(row).join('')
       : `<p class="rr-empty">No ${state.rarity}★ character matches that.</p>`;
     $('rtCount').textContent = filtering() ? `${list.length} of ${rows[state.rarity].length} characters` : `${list.length} characters`;
     $('rtClear').hidden = !filtering();
     save();
   }
-  BAG.on($('rtList'), 'click', (e) => {
-    if (!e.target.closest('#rtMore')) return;
-    all = true;
-    render();
-    $('rtList').children[SHOW].firstElementChild.focus({ preventScroll: true });
-  });
   BAG.on($('rtList'), 'toggle', (e) => e.target.open && fill(e.target), true);
 
   // Trays: the picked button raised, the rest in the well.
@@ -259,7 +250,7 @@ export function wire(root: HTMLElement, BAG: Bag) {
     render();
   }
 
-  // Open one character's row: switch rarity, drop filters or the short list if they hide it, scroll to it.
+  // Open one character's row: switch rarity, drop filters if they hide it, scroll to it.
   function go(name) {
     const r = rowOf[name];
     if (!r) return;
@@ -267,10 +258,6 @@ export function wire(root: HTMLElement, BAG: Bag) {
     if (!filtered().includes(r)) {
       state.rarity = r.c.rarity;
       clear();
-    }
-    if (!$(id)) {
-      all = true;
-      render();
     }
     const d = $(id);
     d.open = true;

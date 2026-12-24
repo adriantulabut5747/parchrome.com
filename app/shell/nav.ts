@@ -6,6 +6,7 @@
 // Ported from 11layout.js "HUB NAV — SHARED" (initHubNav, buildGroups,
 // buildCrumbs) with the same rules, so every section looks as it does today.
 
+import articlesJson from '~/data/articles.json';
 import gameNavJson from '~/data/game-nav.json';
 import { normalizePage, underPrefix } from './paths';
 
@@ -43,7 +44,19 @@ export interface NavSection {
   more?: NavPage[];
 }
 
-export const gameNav = gameNavJson as unknown as Record<string, NavSection>;
+/**
+ * Every game's articles are the last group of its menu, straight from articles.json (Adrian, Dec 23 2026: "do the same
+ * on all games"): their titles, no pictures, under the Articles icon of the list of games. No articles, no group.
+ */
+const withArticles = (key: string, section: NavSection): NavSection => {
+  const pages = articlesJson.articles.filter(a => a.game === key && (a.status === 'live' || a.status === 'soon'))
+    .map(a => ({ name: a.title, link: `/articles/${key}/${a.id}`, sub: a.category, soon: a.status === 'soon' }));
+  return pages.length ? { ...section, groups: [...(section.groups || []), { name: 'Articles', img: '/icons/articles.svg', pages }] } : section;
+};
+
+// Clash of Clans has its own lists (coc-nav-data.json): only its articles are here.
+const sections = { coc: { name: 'Clash of Clans', home: '/coc/', groups: [] }, ...gameNavJson } as unknown as Record<string, NavSection>;
+export const gameNav = Object.fromEntries(Object.entries(sections).map(([key, s]) => [key, withArticles(key, s)]));
 
 /** One link in the strip, the bottom bar or a simple More sheet. */
 export interface HubItem {
@@ -175,7 +188,7 @@ function buildGroups(game: NavSection, current: string, search: string): Section
   };
   const here = (p: NavPage) =>
     !p.soon && !p.noActive && !!p.link && (isView(p) ? viewMatches(p.link)
-      : normalizePage(p.link) === current || (!!p.activePrefix && current.startsWith(normalizePage(p.activePrefix) + '/')));
+      : normalizePage(p.link) === current || underPrefix(current, p.activePrefix));
 
   const menuGroups = groups.filter(g => g.pages.length);
   const hrefOf = (g: NavGroup) => g.link || '#gn-sec-' + menuGroups.indexOf(g);

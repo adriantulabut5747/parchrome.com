@@ -1,61 +1,82 @@
-/* ---------- banner: Dori on her stage ---------- */
-.da { --bar: 48px; --hh: clamp(620px, calc(100vh - 86px), 860px); position: relative; z-index: 1; isolation: isolate; display: flex; flex-direction: column; min-height: var(--hh); padding: 0 var(--side) 52px; }
-/* the stage runs on under the next heading's margin and thins out to nothing, so the page's own ground takes over with no edge */
-.da-stage { position: absolute; inset: 0 0 -80px; z-index: -3; overflow: hidden; pointer-events: none; background: #0c0a12 url('./art/drape.webp') 50% 0 / auto 100%; -webkit-mask: linear-gradient(0deg, transparent, rgba(0, 0, 0, 0.16) 70px, rgba(0, 0, 0, 0.62) 170px, #000 300px); mask: linear-gradient(0deg, transparent, rgba(0, 0, 0, 0.16) 70px, rgba(0, 0, 0, 0.62) 170px, #000 300px); }
-.da-stage img { position: absolute; right: 0; top: 0; width: 82%; height: 100%; object-fit: cover; opacity: 0.3; -webkit-mask: linear-gradient(90deg, transparent, #000 46%); mask: linear-gradient(90deg, transparent, #000 46%); }
-/* three beams from the rig; they sway, slowly and out of step */
-.da-stage i { position: absolute; top: -12%; filter: blur(14px); left: 70%; width: 46%; height: 112%; margin-left: -23%; transform-origin: 50% 0; mix-blend-mode: screen; animation: da-sway 11s ease-in-out infinite alternate; }
-.da-stage i:nth-of-type(2) { left: 50%; --a: 17deg; opacity: 0.5; animation-duration: 14s; animation-delay: -5s; }
-.da-stage i:nth-of-type(3) { left: 93%; --a: -15deg; opacity: 0.55; animation-duration: 13s; animation-delay: -9s; }
-.da-stage i::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 236, 205, 0.42), rgba(214, 190, 255, 0.13) 55%, transparent 88%); clip-path: polygon(47% 0, 53% 0, 82% 100%, 18% 100%); }
-@keyframes da-sway { from { transform: rotate(calc(var(--a, 0deg) - 3deg)); } to { transform: rotate(calc(var(--a, 0deg) + 3deg)); } }
-.da-stage b { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 7, 10, 0.84), rgba(10, 7, 10, 0.66) 34%, rgba(10, 7, 10, 0.12) 62%, rgba(10, 7, 10, 0.3)); }
-/* the valance hangs from the bottom edge of the top bar (--bar: how far the banner runs on behind it) */
-.da-stage::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: var(--bar); height: clamp(72px, 11vh, 104px); background: url('./art/valance.webp') 50% 0 / auto 100%; filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.6)) brightness(0.82); }
-.da-paper { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-.da-paper i { position: absolute; top: -20px; width: 7px; height: 13px; border-radius: 1px; animation: da-fall linear infinite; }
-.da-paper i:nth-child(3n) { width: 5px; height: 9px; }
-@keyframes da-fall { from { transform: translate(0, 0) rotate(0) rotateX(0); opacity: 0; } 8% { opacity: 0.9; } 75% { opacity: 0.7; } to { transform: translate(-70px, 84vh) rotate(300deg) rotateX(900deg); opacity: 0; } }
-.da.is-off :is(.da-paper i, .da-stage i, .da-dori img, .da-who u) { animation-play-state: paused; }
-/* all of her: the flag starts just behind the speech box, the shoe ends inside the page and the cards hide where the picture stops */
-.da-dori { position: absolute; z-index: -1; --l: max(calc(var(--side) + min(404px, 36cqw)), calc(55cqw - 490px)); left: var(--l); bottom: 120px; width: min(calc((100cqw - var(--l)) * 1.136), calc((var(--hh) - 190px) * 1.47)); padding: 0; border: 0; background: none; cursor: pointer; }
-.da-dori img { width: 100%; height: auto; animation: da-float 7s ease-in-out infinite alternate; filter: drop-shadow(0 26px 40px rgba(10, 4, 26, 0.55)); -webkit-mask: linear-gradient(0deg, transparent, #000 48px); mask: linear-gradient(0deg, transparent, #000 48px); }
-@keyframes da-float { from { transform: translateY(6px) rotate(-0.5deg); } to { transform: translateY(-8px) rotate(0.7deg); } }
-.da-dori span { position: absolute; left: 48%; top: 34%; }
-.da-dori span i { position: absolute; width: 8px; height: 14px; border-radius: 1px; pointer-events: none; }
-
-.da-in { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 640px; padding: clamp(102px, 14vh, 142px) 0 30px; pointer-events: none; }
-.da-in > * { pointer-events: auto; }
-.mb .da-kick { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; font: 600 12px/1 'Sora', sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: var(--lb-ivory); text-shadow: var(--lb-ivory-glow); }
-.da-kick i { font-style: normal; color: var(--lb-ivory-dim); }
-.da-kick::before { content: ''; width: 7px; height: 7px; background: #d8443c; transform: rotate(45deg); }
-.mb .da-t { font: 900 clamp(48px, 7cqw, 108px)/0.98 var(--orb); letter-spacing: 0.01em; text-transform: uppercase; color: #fff; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6); }
-/* gold leaf, cut across the middle like the menu's icons */
-.da-t span { background: linear-gradient(180deg, #fff3cf 8%, #f0c566 48%, #b97a26 51%, #e9b856 90%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.55)); }
-.da-t small { display: block; margin-bottom: 0.55em; font: 900 0.27em/1.1 var(--orb); letter-spacing: 0.2em; white-space: nowrap; color: #e8dcd6; }
-.da-t em { font-style: normal; color: #d8443c; }
-.da-say { position: relative; display: block; width: 100%; max-width: 440px; margin: 26px 0 12px; padding: 10px 14px 11px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; background: linear-gradient(180deg, rgba(18, 14, 24, 0.78), rgba(11, 9, 15, 0.86)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05); text-align: left; cursor: pointer; }
-.da-say::after { content: ''; position: absolute; top: 28px; right: -8px; width: 14px; height: 14px; border: solid rgba(255, 255, 255, 0.1); border-width: 1px 1px 0 0; background: rgba(15, 12, 20, 0.86); transform: rotate(45deg); clip-path: polygon(0 0, 100% 0, 100% 100%); }
-.da-who { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; font: 700 14.500px/1.2 'Sora', sans-serif; color: var(--lb-red-text); }
-.da-who small { font: 600 10.500px/1 'Sora', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #8b9099; }
-.da-line { display: block; min-height: 3em; font: 400 14.500px/1.5 'Sora', sans-serif; color: #d4d6da; animation: da-line 0.35s var(--lb-ease); }
-.da-line b { font-weight: 700; color: #fff; }
-@keyframes da-line { from { opacity: 0; transform: translateY(6px); } }
-.da-who u { margin-left: auto; border: 5px solid transparent; border-top: 6px solid var(--lb-red-text); border-bottom: 0; animation: da-next 1.1s ease-in-out infinite; }
-@keyframes da-next { 50% { transform: translateY(3px); } }
-.da .mb-find { max-width: 440px; }
-.mb .da-strip { position: relative; z-index: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
-.da-strip a { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 116px; padding: 14px 18px; border: 2px solid var(--lb-edge); border-radius: 10px; background: #17131a; box-shadow: var(--lb-shadow); transition: transform 0.2s var(--lb-ease), box-shadow 0.2s ease; }
-.da-strip a::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 8px; background: linear-gradient(90deg, #17131a 34%, rgba(23, 19, 26, 0.72) 54%, transparent 86%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
-.da-strip a:hover { transform: translateY(-3px); box-shadow: var(--lb-shadow-hover); }
-.da-strip img { position: absolute; z-index: -1; right: 14px; top: 50%; width: 84px; height: 84px; margin-top: -42px; object-fit: contain; transition: transform 0.6s var(--lb-ease); }
-.da-strip img[src$='/m8.svg'] { width: 60px; height: 60px; margin-top: -30px; } /* its wide horns ran into the label */
-.da-strip img.is-art { right: 0; top: 0; width: 66%; height: 100%; margin: 0; object-fit: cover; object-position: 50% 16%; }
-.da-strip a:hover img { transform: scale(1.06); }
+/* ---------- banner: Fanny in the blue forest beside the home page's black panel ----------
+   --s: the height of the painting. --l: where its own left edge stands; the picture holds 80 of its 1000 more on that side, for the slanted edge
+   and her arm, which are part of the picture. Right of it nothing is ever empty. --bar: how far the banner runs on behind the top bar. */
+.da { --bar: 48px; --hh: clamp(640px, calc(100vh - 86px), 900px); --s: calc(var(--hh) * 0.93); --l: max(calc(var(--side) + min(430px, 37cqw)), calc(100cqw - var(--s) * 1.78)); position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; min-height: var(--hh); padding: 0 var(--side); background: linear-gradient(transparent calc(100% - 300px), #0a0a0b calc(100% - 90px)), linear-gradient(rgba(12, 12, 15, 0.74) 0 0), url('../home/art/wall.webp') 0 0 / cover; -webkit-mask: linear-gradient(0deg, transparent, #000 60px); mask: linear-gradient(0deg, transparent, #000 60px); }
+.da::after { content: ''; position: absolute; inset: auto 0 0; z-index: -1; height: 280px; background: linear-gradient(transparent, rgba(10, 10, 11, 0.7) 45%, #0a0a0b 82%); pointer-events: none; }
+.da-art { position: absolute; z-index: -2; top: calc(var(--bar) - 6px); left: calc(var(--l) - var(--s) * 0.08); width: calc(var(--s) * 1.86); height: var(--s); pointer-events: none; }
+.da-art > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.da-art video { opacity: 0; }
+.da-art.is-live video { opacity: 1; }
+.da-art.is-live img { visibility: hidden; }
+.da-art .is-phone { left: 22.581%; width: 48.387%; } /* 340 to 1240 of the painting */
+.da-in { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: var(--head-top) 0 clamp(40px, 7vh, 76px); }
+.da-in > * { animation: mb-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.da-in > :nth-child(2) { animation-delay: 0.1s; }
+.da-in > :nth-child(n + 4) { animation-delay: 0.34s; }
+.mb .da-t { font: 900 clamp(50px, min(7.2cqw, 9.6vh), 104px)/0.92 var(--orb); text-transform: uppercase; white-space: nowrap; color: #f3efec; }
+.da-t em { font-style: normal; color: #86a6ff; }
+.mb .da-line { text-wrap: balance; margin: 18px 0 20px; font: 400 16px/1.5 'Sora', sans-serif; color: #c3c6cd; }
+/* the draft: five slots at the same slant as her panel (0.34 across for 1 down), so the block's right side runs along it.
+   --t: their height. --k: how far they lean. --c: the block's width at its foot, which the search shares */
+.da { --t: clamp(100px, calc(27vh - 103px), 160px); --k: calc(var(--t) * 0.34); --c: min(600px, calc(var(--l) - var(--side) + var(--s) * 0.04)); }
+.mb .da-lanes { display: flex; width: calc(var(--c) + var(--k)); height: var(--t); animation: none; }
+.da-lanes li { flex: 1 1 0; min-width: 0; margin-left: calc(6px - var(--k)); animation: mb-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(0.16s + var(--i) * 0.06s) backwards; pointer-events: none; }
+.da-lanes li:first-child { flex-grow: 0; flex-basis: calc((var(--c) - 24px) / 5 + var(--k)); margin-left: 0; }
+.da-lanes button, .da-lanes span { clip-path: polygon(var(--k) 0, 100% 0, calc(100% - var(--k)) 100%, 0 100%); }
+.da-lanes li:first-child :is(button, span) { clip-path: polygon(0 0, 100% 0, calc(100% - var(--k)) 100%, 0 100%); }
+.da-lanes button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(255, 255, 255, 0.2); cursor: pointer; pointer-events: auto; transition: background 0.2s; }
+.da-lanes span { position: absolute; inset: 1px; overflow: hidden; background: #17181d; }
+.da-lanes span::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 10, 13, 0.88), rgba(10, 10, 13, 0.06) 48%); }
+/* the picture is 1.6 slots high and wide, a slot about as wide as high: this puts the face (--f) in the middle of the slot where it leans (--m) */
+.da-lanes img { --m: 57%; position: absolute; top: -5%; left: 0; width: 100%; height: 160%; object-fit: cover; object-position: clamp(0%, calc((var(--f) * 1.6 - var(--m)) / 0.6), 100%) 0; filter: saturate(0.85) brightness(0.8); animation: da-in 0.45s; transition: filter 0.3s, scale 0.5s var(--lb-ease); }
+@keyframes da-in { from { opacity: 0; } }
+.da-lanes .mb-ico { position: absolute; left: calc(50% - var(--k) * 0.36 - 11px); bottom: 11px; width: 22px; height: 22px; background: #b9bcc3; transition: background 0.2s; }
+.da-lanes li:first-child img { --m: 45%; }
+.da-lanes li:first-child .mb-ico { left: calc(50% - var(--k) * 0.5 - 5px); }
+.da-lanes [aria-pressed='true'] { background: #86a6ff; }
+.da-lanes [aria-pressed='true']::after { content: ''; position: absolute; inset: auto 0 0; height: 4px; background: #86a6ff; }
+.da-lanes [aria-pressed='true'] img { filter: none; }
+.da-lanes [aria-pressed='true'] .mb-ico { background: #fff; }
+.da-lanes button:focus-visible { outline: 0; background: #fff; }
+@media (hover: hover) { .da-lanes button:hover img { filter: none; scale: 1.05; } .da-lanes button:hover .mb-ico { background: #fff; } }
+/* the open slot's hero */
+.da-pick { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: var(--c); height: 46px; margin: 16px 0 18px; }
+.da-pick b { display: block; font: 900 20px/1.1 var(--orb); text-transform: uppercase; white-space: nowrap; color: #f3efec; }
+.da-pick a { position: relative; display: inline-flex; align-items: center; gap: 6px; margin-top: 5px; font: 500 13.5px/1.4 'Sora', sans-serif; white-space: nowrap; color: #b9bcc3; }
+.da-pick a::after { content: ''; position: absolute; inset: -14px -8px -12px; } /* room for a thumb */
+.da-pick a:hover { color: #fff; }
+.da-pick .mb-arrow { width: 14px; height: 14px; transition: transform 0.2s; }
+.da-pick a:hover .mb-arrow { transform: translateX(3px); }
+.da-pick dl { display: flex; gap: 22px; }
+.da-pick dl div { display: flex; flex-direction: column-reverse; }
+.da-pick dd { font: 700 20px/1.1 'Sora', sans-serif; color: #fff; }
+.da-pick dt { margin-top: 5px; font: 500 13.5px/1.4 'Sora', sans-serif; color: #9a9da5; }
+.da .mb-find { max-width: var(--c); }
+@media (min-width: 971px) { .da .mb-hits { top: auto; bottom: calc(100% + 6px); } } /* opening down, a full list would be cut off at the banner's foot */
+/* the home page's search: the glass becomes its red key */
+.da .mb-field { height: 58px; padding: 0 7px 0 20px; border-radius: var(--lb-r); background: #22242a; box-shadow: inset 0 0 0 1px #43464e; cursor: text; }
+.da .mb-field:focus-within { box-shadow: inset 0 0 0 1px #43464e, 0 0 0 2px rgba(232, 106, 106, 0.55); }
+.da .mb-field > svg { order: 1; width: 44px; height: 44px; padding: 10px; border: 2px solid var(--lb-red-edge); border-radius: var(--lb-r); background: var(--lb-red); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -3px 0 rgba(0, 0, 0, 0.28); stroke: #fff; cursor: pointer; transition: background 0.15s; }
+.da .mb-field:hover > svg { background: var(--lb-red-hover); }
+.da .mb-field input { font-weight: 600; font-size: 16px; }
+.da .mb-field input::placeholder { color: #b9bcc3; }
+.mb .da-strip { position: relative; z-index: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; padding-bottom: 60px; }
+/* one thin frame and quieter pictures, as the home page's game cards */
+.da-strip a { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; justify-content: center; min-height: 118px; padding: 0 20px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background: #131418; box-shadow: 0 18px 30px -16px #000; transition: transform 0.28s var(--lb-ease), border-color 0.15s, box-shadow 0.28s; }
+.da-strip a::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #131418 38%, rgba(19, 20, 24, 0.55) 62%, rgba(19, 20, 24, 0.05)); }
+.da-strip img { position: absolute; right: 18px; top: 50%; width: 76px; height: 76px; margin-top: -38px; object-fit: contain; transition: transform 0.4s var(--lb-ease), filter 0.25s; }
+.da-strip img[src$='/m8.svg'] { width: 64px; height: 64px; margin-top: -32px; }
+.da-strip img.is-art { z-index: -2; right: 0; top: 0; width: 64%; height: 100%; margin: 0; object-fit: cover; object-position: 50% 16%; filter: saturate(0.8) brightness(0.86); }
+.da-strip a:active { transform: translateY(1px); }
+.da-strip dt { font: 500 13px/1.2 'Sora', sans-serif; white-space: nowrap; color: #a4a9b2; text-shadow: 0 1px 6px #131418; }
 .da-strip dt i { font-style: normal; }
-.da-strip dt { font: 700 11px/1 'Sora', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; color: #c9ccd2; text-shadow: 0 1px 6px #17131a; }
-.da-strip dd { font: 900 21px/1.1 var(--orb); text-transform: uppercase; color: #fff; text-shadow: 0 2px 10px #17131a; }
-.da-strip small { display: block; margin-top: 8px; font: 600 13px/1.2 'Sora', sans-serif; text-transform: none; color: #efc877; }
+.da-strip dd { margin-top: 8px !important; font: 900 21px/1 var(--orb); text-transform: uppercase; color: #f3efec; text-shadow: 0 1px 8px #131418; }
+.da-strip small { display: block; margin-top: 9px; font: 600 13px/1.2 'Sora', sans-serif; text-transform: none; color: #d4d6da; }
+@media (hover: hover) {
+  .da-strip a:hover { transform: translateY(-4px); border-color: rgba(232, 220, 214, 0.5); box-shadow: 0 26px 34px -14px #000; }
+  .da-strip a:hover img { transform: scale(1.04); }
+  .da-strip a:hover img.is-art { filter: none; }
+}
 
 /* ---------- all tools ---------- */
 .dp { display: grid; grid-template-columns: 290px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 14px; }
@@ -77,6 +98,9 @@
 .dp-stars a > span:last-child { grid-column: 1 / -1; min-height: 2.9em; font: 400 13px/1.45 'Sora', sans-serif; color: #c9ccd2; }
 .dp-acts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .dp-acts > div + div { border-left: 1px solid rgba(255, 255, 255, 0.07); }
+/* the articles are a row of their own under the three columns */
+.dp-acts > div:last-child { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, 0.07); border-left: 0; }
+.dp-acts > :last-child ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .mb .dp-acts h3 { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font: 900 15px/1 var(--orb); text-transform: uppercase; color: #fff; }
 .dp-acts h3 small { margin-left: auto; font: 500 11.500px/1 'Sora', sans-serif; text-transform: none; white-space: nowrap; color: #8b9099; }
 .dp-acts ul { padding: 7px; }
@@ -133,7 +157,11 @@
 .mb-c .mb-note { margin-top: 14px; font: 400 12.500px/1.5 'Sora', sans-serif; color: #8b9099; }
 
 /* ---------- narrower page columns ---------- */
-@container mb (max-width: 1100px) { .da-strip dt { letter-spacing: 0.04em; } .da-strip dt i { display: none; } .da-strip img:not(.is-art) { width: 54px; height: 54px; margin-top: -16px; right: 10px; } }
+@media (max-width: 970px) { .da { --bar: 32px; } }
+/* a short laptop keeps the cards on its first screen */
+@media (min-width: 971px) and (max-height: 800px) { .mb .da-strip { padding-bottom: 40px; } .da-strip a { min-height: 96px; } }
+@container mb (max-width: 1240px) { .da-strip dt i { display: none; } } /* "in Glory" would run over the picture */
+@container mb (max-width: 1100px) { .da-strip a { padding: 0 16px; } .da-strip img:not(.is-art) { width: 54px; height: 54px; margin-top: -20px; right: 12px; } }
 @container mb (max-width: 940px) {
   .dp { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .dp-host { grid-row: auto; min-height: 250px; }
@@ -144,29 +172,23 @@
 }
 /* ---------- phone ---------- */
 @container mb (max-width: 880px) {
-  .da { --bar: 32px; min-height: 0; padding-bottom: 0; }
-  .da-stage::before { height: 66px; }
-  .da-stage { bottom: auto; height: 560px; }
-  .da-stage img { width: 100%; -webkit-mask: none; mask: none; }
-  .da-stage i { left: 50%; width: 90%; margin-left: -45%; }
-  .da-stage i:nth-of-type(2) { left: 14%; } .da-stage i:nth-of-type(3) { left: 88%; }
-  .da-stage b { background: linear-gradient(180deg, transparent 190px, rgba(10, 10, 11, 0.8) 330px); }
-  .da-dori { position: relative; left: auto; bottom: auto; align-self: center; width: min(131cqw, 600px); margin: 40px 0 -56px; }
-  .da-dori img { -webkit-mask: linear-gradient(0deg, transparent 4%, #000 34%); mask: linear-gradient(0deg, transparent 4%, #000 34%); }
-  .da-in { max-width: none; padding: 0 0 24px; }
-  .mb .da-kick { margin-bottom: 14px; font-size: 10.500px; letter-spacing: 0.18em; }
-  .mb .da-t { font-size: clamp(38px, 12cqw, 72px); }
-  .da-say { margin: 18px 0 10px; }
-  .da-say::after { top: -8px; right: 64px; border-width: 1px 0 0 1px; clip-path: polygon(0 0, 100% 0, 0 100%); }
-  .mb .da-strip { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .mb .da-strip { gap: 10px; }
-  .da-strip a { gap: 8px; min-height: 104px; padding: 12px 13px; }
-  .da-strip dt { font-size: 10px; }
-  .mb .da-strip img:not(.is-art) { width: 46px; height: 46px; margin-top: -14px; }
+  .da { --bar: 32px; --s: min(118cqw, 640px); --l: calc(var(--s) * -0.36); min-height: 0; background: none; -webkit-mask: none; mask: none; }
+  .da-art { top: var(--bar); }
+  .da::after { inset: 0; height: auto; background: linear-gradient(transparent calc(var(--s) * 0.38), rgba(10, 10, 11, 0.8) calc(var(--s) * 0.66), #0a0a0b calc(var(--s) * 0.94) calc(var(--s) + 40px), transparent); }
+  .da { --t: clamp(104px, 30cqw, 150px); --c: 100%; }
+  .mb .da-lanes { width: 100%; }
+  .da-lanes li:first-child { flex-basis: calc((100% - var(--k) - 24px) / 5 + var(--k)); }
+  .da-in { padding: calc(var(--s) * 0.52) 0 26px; }
+  .mb .da-t { font-size: clamp(42px, 13cqw, 76px); }
+  .mb .da-line { margin: 14px 0 16px; font-size: 15px; }
+  .mb .da-strip { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-bottom: 0; }
+  .da-strip a { min-height: 104px; padding: 0 14px; }
+  .da-strip img:not(.is-art) { width: 46px; height: 46px; margin-top: -14px; right: 10px; }
   .da-strip dd { font-size: 17px; }
-  .da-strip small { margin-top: 6px; font-size: 12px; }
   .mb .dc { --n: 3; }
 }
+/* a short tablet still shows the search. 71cqw: any less and the picture ends before the page does */
+@container mb (min-width: 560px) and (max-width: 880px) { .da { --s: max(71cqw, min(640px, 62svh)); --t: 120px; } .da-in { padding-top: calc(var(--s) * 0.44); } .mb .da-t { font-size: 60px; } }
 @container mb (max-width: 700px) {
   .dt { grid-template-columns: minmax(0, 1fr); }
   .dp-host { min-height: 300px; }
@@ -177,6 +199,7 @@
   .dp-acts { grid-template-columns: minmax(0, 1fr); }
   .dp-acts > div + div { border-top: 1px solid rgba(255, 255, 255, 0.07); border-left: 0; }
   .dp-acts ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; }
+  .dp-acts > :last-child ul { grid-template-columns: minmax(0, 1fr); }
   .dp-acts li > * { min-height: 48px; }
   .dp-acts li small { display: none; }
   .dp-acts li b { font-size: 13px; }

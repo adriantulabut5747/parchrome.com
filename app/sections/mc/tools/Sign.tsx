@@ -1,80 +1,87 @@
 // /minecraft/tools/sign. Read from the 26.3 game files:
 // - text colour: plain text is the dye's text colour x 0.4; glow ink text is the full colour with an
 //   outline in that darker colour (black glow ink: a #F0EBCC outline) (AbstractSignRenderer.getDarkColor)
-// - lines: 4, at most 90 px wide on a sign and 60 px on a hanging sign, 10 px apart
+// - lines: 4, at most 90 px wide on a sign (10 px apart) and 60 px on a hanging sign (9 px apart)
 // - dye text colours: DyeColor textColor (white ffffff ... light gray d3d3d3)
+// - a click runs the commands of every line, so one a side is enough: it goes on the first line
 // - 26.3 signs carry allow_op_features; click commands need it set
-// Board art: the sign texture's front face (24 x 12 at 2,2) and the hanging sign edit-screen texture.
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ToolPage } from '../Hero';
-import { CopyBtn } from '../parts';
+// Board art: the sign texture's front face (24 x 12 at 2,2) and the hanging sign edit-screen texture (4.5 px a texel).
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Bench, Command, Group, Seg, Select, Switch } from '../Bench';
 import { u } from '../core';
-import * as F from '../font';
-import * as T from '../text';
 import { img, ready } from '../dyes';
-import { useWidth } from './ColorCodes';
+import * as F from '../font';
+import { ToolPage } from '../Hero';
+import { Pixels, Ready } from '../Ready';
+import { SIGNS } from './designs';
+import * as T from '../text';
+import { sized, useWidth } from './ColorCodes';
+import { GiveTo } from './makers';
+import './sign.css';
 
-// [id, name, oldest version tab it shows on, since]
-const WOODS: [string, string, number, string?][] = [
-  ['oak', 'Oak', 0], ['spruce', 'Spruce', 0], ['birch', 'Birch', 0], ['jungle', 'Jungle', 0], ['acacia', 'Acacia', 0], ['dark_oak', 'Dark Oak', 0],
-  ['crimson', 'Crimson', 0, '1.16'], ['warped', 'Warped', 0, '1.16'], ['mangrove', 'Mangrove', 0, '1.19'], ['cherry', 'Cherry', 1], ['bamboo', 'Bamboo', 1],
-  ['pale_oak', 'Pale Oak', 2, '1.21.4'], ['poplar', 'Poplar', 3, 'newest'],
+// [id, name, oldest version it is offered for]
+const WOODS: [string, string, number][] = [
+  ['oak', 'Oak', 0], ['spruce', 'Spruce', 0], ['birch', 'Birch', 0], ['jungle', 'Jungle', 0], ['acacia', 'Acacia', 0], ['dark_oak', 'Dark Oak', 0], ['crimson', 'Crimson', 0],
+  ['warped', 'Warped', 0], ['mangrove', 'Mangrove', 0], ['cherry', 'Cherry', 1], ['bamboo', 'Bamboo', 1], ['pale_oak', 'Pale Oak', 2], ['poplar', 'Poplar', 3],
 ];
 // [id, name, text colour] from DyeColor
 const DYES: [string, string, string][] = [['black', 'Black', '000000'], ['white', 'White', 'ffffff'], ['orange', 'Orange', 'ff681f'], ['magenta', 'Magenta', 'ff00ff'], ['light_blue', 'Light Blue', '9ac0cd'],
   ['yellow', 'Yellow', 'ffff00'], ['lime', 'Lime', 'bfff00'], ['pink', 'Pink', 'ff69b4'], ['gray', 'Gray', '808080'], ['light_gray', 'Light Gray', 'd3d3d3'], ['cyan', 'Cyan', '00ffff'],
   ['purple', 'Purple', 'a020f0'], ['blue', 'Blue', '0000ff'], ['brown', 'Brown', '8b4513'], ['green', 'Green', '00ff00'], ['red', 'Red', 'ff0000']];
-const ROT = ['S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW', 'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE'];
-interface Line { text: string; bold: boolean; italic: boolean; cmd: string }
-interface Side { lines: Line[]; color: string; glow: boolean }
-type Out = 'give' | 'place' | 'data';
-interface S { wood: string; hanging: boolean; wall: boolean; rot: number; facing: string; at: 'front' | 'back'; ver: number; out: Out; waxed: boolean; back: boolean; front: Side; backSide: Side }
-const L = (text = '', bold = false): Line => ({ text, bold, italic: false, cmd: '' });
-const START: S = {
-  wood: 'oak', hanging: false, wall: false, rot: 8, facing: 'north', at: 'front', ver: 3, out: 'give', waxed: false, back: false,
-  front: { lines: [L('Welcome to'), L('Parchrome', true), L('Spawn is'), L('this way')], color: 'orange', glow: false },
-  backSide: { lines: [L(), L('Come back soon'), L(), L()], color: 'black', glow: false },
-};
 const dye = (id: string) => DYES.find(d => d[0] === id)!;
+const VERS = [[3, '1.21.5 and newer'], [2, '1.20.5 to 1.21.4'], [1, '1.20 to 1.20.4'], [0, '1.14 to 1.19']] as const;
+const FACES = [[8, 'North'], [10, 'North-east'], [12, 'East'], [14, 'South-east'], [0, 'South'], [2, 'South-west'], [4, 'West'], [6, 'North-west']] as const;
+const WALLS = [['north', 'North'], ['east', 'East'], ['south', 'South'], ['west', 'West']] as const;
+
+interface Line { text: string; bold: boolean; italic: boolean }
+interface Side { lines: Line[]; color: string; glow: boolean; cmd: string }
+type Out = 'give' | 'place' | 'data';
+interface S { wood: string; hanging: boolean; wall: boolean; rot: number; facing: string; at: 'front' | 'back'; ver: number; out: Out; waxed: boolean; front: Side; back: Side }
+const L = (text = '', bold = false): Line => ({ text, bold, italic: false });
+const START: S = {
+  wood: 'oak', hanging: false, wall: false, rot: 8, facing: 'north', at: 'front', ver: 3, out: 'give', waxed: false,
+  front: { lines: [L('Welcome to'), L('Parchrome', true), L('Spawn is'), L('this way')], color: 'black', glow: false, cmd: '' },
+  back: { lines: [L(), L(), L(), L()], color: 'black', glow: false, cmd: '' },
+};
 const q = (t: string) => JSON.stringify(t);
 const sq = (t: string) => "'" + t.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'";
-const lw = (l: Line) => F.width([{ text: l.text, bold: l.bold }]);
 
-function lineSnbt(l: Line) {
+function lineSnbt(l: Line, cmd: string) {
   const o: string[] = [];
   if (l.bold) o.push('bold:true');
   if (l.italic) o.push('italic:true');
-  if (l.cmd) o.push('click_event:{action:"run_command",command:' + q(l.cmd.replace(/^\//, '')) + '}');
+  if (cmd) o.push('click_event:{action:"run_command",command:' + q(cmd.replace(/^\//, '')) + '}');
   return o.length ? '{text:' + q(l.text) + ',' + o.join(',') + '}' : q(l.text);
 }
-function lineJson(l: Line) {
-  if (!l.bold && !l.italic && !l.cmd) return q(l.text);
+function lineJson(l: Line, cmd: string) {
+  if (!l.bold && !l.italic && !cmd) return q(l.text);
   const o: Record<string, unknown> = { text: l.text };
   if (l.bold) o.bold = true;
   if (l.italic) o.italic = true;
-  if (l.cmd) o.clickEvent = { action: 'run_command', value: T.slash(l.cmd) };
+  if (cmd) o.clickEvent = { action: 'run_command', value: T.slash(cmd) };
   return JSON.stringify(o);
 }
 function command(s: S, tgt: string, pos: string[]) {
+  const used = (sd: Side) => !!sd.cmd.trim() || sd.lines.some(l => l.text);
   const sideNbt = (sd: Side) => {
-    const msgs = s.ver === 3 ? sd.lines.map(lineSnbt).join(',') : sd.lines.map(l => sq(lineJson(l))).join(',');
-    const o = ['messages:[' + msgs + ']'];
+    const cmd = (i: number) => (i ? '' : sd.cmd.trim());
+    const o = ['messages:[' + sd.lines.map((l, i) => (s.ver === 3 ? lineSnbt(l, cmd(i)) : sq(lineJson(l, cmd(i))))).join(',') + ']'];
     if (sd.color !== 'black') o.push('color:"' + sd.color + '"');
     if (sd.glow) o.push('has_glowing_text:' + (s.ver === 3 ? 'true' : '1b'));
     return '{' + o.join(',') + '}';
   };
-  const f = s.front, b = s.backSide, any = (sd: Side) => sd.lines.some(l => l.cmd);
+  const f = s.front, b = s.back;
   let d: string;
   if (s.ver === 0) { // 1.14-1.19: Text1-4, front only
-    const o0 = f.lines.map((l, i) => 'Text' + (i + 1) + ':' + sq(lineJson(l)));
+    const o0 = f.lines.map((l, i) => 'Text' + (i + 1) + ':' + sq(lineJson(l, '')));
     if (f.color !== 'black') o0.push('Color:"' + f.color + '"');
     if (f.glow) o0.push('GlowingText:1b');
     d = o0.join(',');
   } else {
     const o = ['front_text:' + sideNbt(f)];
-    if (s.back && b.lines.some(l => l.text)) o.push('back_text:' + sideNbt(b));
+    if (used(b)) o.push('back_text:' + sideNbt(b));
     if (s.waxed) o.push('is_waxed:' + (s.ver === 3 ? 'true' : '1b'));
-    if (s.ver === 3 && (any(f) || any(b))) o.push('allow_op_features:true');
+    if (s.ver === 3 && (f.cmd.trim() || b.cmd.trim())) o.push('allow_op_features:true');
     d = o.join(',');
   }
   if (s.out === 'give') {
@@ -87,219 +94,109 @@ function command(s: S, tgt: string, pos: string[]) {
   const block = s.hanging ? s.wood + (s.wall ? '_wall_hanging_sign' : '_hanging_sign') : s.wood + (s.wall ? '_wall_sign' : '_sign');
   return '/setblock ' + p + ' minecraft:' + block + (s.wall ? '[facing=' + s.facing + ']' : '[rotation=' + s.rot + ']') + '{' + d + '}';
 }
+const tex = (s: S) => '/minecrafticons/signs/' + s.wood + (s.hanging ? '_hanging_gui.png' : '.png');
 
+/** The four lines on the board, f screen pixels a font pixel. */
+function letters(x: CanvasRenderingContext2D, side: Side, hanging: boolean, f: number) {
+  const [bw, bh] = hanging ? [72, 72] : [90, 45], room = hanging ? 60 : 90;
+  const main = dye(side.color)[2], dark = side.glow && side.color === 'black' ? 'f0ebcc' : F.shade(main, 0.4), lh = hanging ? 9 : 10, cy = hanging ? bh * 0.6875 : bh / 2;
+  x.beginPath(); x.rect((bw - room) / 2 * f, 0, room * f, bh * f); x.clip(); // the game cuts a longer line
+  side.lines.forEach((l, i) => {
+    const left = Math.round(bw / 2 - Math.min(F.width([l]), room) / 2) * f, y = Math.round(cy + (i - 2) * lh + 1) * f;
+    if (side.glow) for (const o of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) F.draw(x, [{ ...l, color: dark }], left + o[0] * f, y + o[1] * f, { scale: f, shadow: false });
+    F.draw(x, [{ ...l, color: side.glow ? main : dark }], left, y, { scale: f, shadow: false });
+  });
+}
 export function Sign() {
   const [s, setS] = useState<S>(START);
   const [tgt, setTgt] = useState('@p');
   const [pos, setPos] = useState(['', '', '']);
-  const [fontIn, setFontIn] = useState(F.ready());
-  const frontCv = useRef<HTMLCanvasElement>(null);
-  const backCv = useRef<HTMLCanvasElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
+  const [, setFontIn] = useState(F.ready());
+  const cv = useRef<HTMLCanvasElement>(null), stage = useRef<HTMLDivElement>(null);
   const set = (p: Partial<S>) => setS(x => ({ ...x, ...p }));
-  const key = s.at === 'front' ? 'front' : 'backSide';
-  const sd = s[key];
-  const setSide = (fn: (sd: Side) => Side) => setS(x => { const k = x.at === 'front' ? 'front' : 'backSide'; return { ...x, [k]: fn(x[k]) }; });
-  const setLine = (i: number, p: Partial<Line>) => setSide(v => ({ ...v, lines: v.lines.map((l, k) => (k === i ? { ...l, ...p } : l)) }));
-  const maxW = s.hanging ? 60 : 90;
+  const side = s[s.at], setSide = (p: Partial<Side>) => setS(x => ({ ...x, [x.at]: { ...x[x.at], ...p } }));
+  const setLine = (i: number, p: Partial<Line>) => setSide({ lines: side.lines.map((l, k) => (k === i ? { ...l, ...p } : l)) });
+  const room = s.hanging ? 60 : 90, wide = side.lines.flatMap((l, i) => (F.width([l]) > room ? [i + 1] : []));
+  const pickVer = (ver: number) => setS(x => ({ ...x, ver, ...(WOODS.find(w => w[0] === x.wood)![2] > ver ? { wood: 'oak' } : {}), ...(ver ? {} : { hanging: false, at: 'front', waxed: false }) }));
 
-  const drawSide = (cv: HTMLCanvasElement, side: Side) => {
-    const hang = s.hanging, W = (cv.parentNode as HTMLElement).clientWidth || 380;
-    const tex = img(hang ? '/minecrafticons/signs/' + s.wood + '_hanging_gui.png' : '/minecrafticons/signs/' + s.wood + '.png');
-    if (!ready(tex)) tex.addEventListener('load', () => drawRef.current(), { once: true });
-    const f = W >= 380 ? 4 : 3; // font pixel size
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    let bw: number, bh: number, H: number;
-    if (hang) { bw = 16 * 4.5 * f / 1.5; bh = bw; H = bh; } else { bw = 90 * f; bh = 45 * f; H = bh + (s.wall ? 0 : 52 * f); }
-    cv.width = Math.round(bw * dpr); cv.height = Math.round(H * dpr); cv.style.width = bw + 'px'; cv.style.height = H + 'px';
-    const x = cv.getContext('2d')!;
-    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.imageSmoothingEnabled = false;
-    x.clearRect(0, 0, bw, H);
-    if (!tex.naturalWidth) return;
-    let cy: number;
-    if (hang) { x.drawImage(tex, 0, 0, 16, 16, 0, 0, bw, bh); cy = bh * 0.69; }
-    else {
-      if (!s.wall) x.drawImage(tex, 28, 0, 2, 14, bw / 2 - 3.75 * f, bh, 7.5 * f, 52 * f); // the post
-      x.drawImage(tex, 2, 2, 24, 12, 0, 0, bw, bh);
-      cy = bh / 2;
-    }
-    const main = dye(side.color)[2];
-    const dark = side.glow && side.color === 'black' ? 'f0ebcc' : F.shade(main, 0.4);
-    const lh = hang ? 9 : 10, fs = hang ? f * 0.9 : f;
-    side.lines.forEach((ln, i) => {
-      if (!ln.text) return;
-      const runs = [{ text: ln.text, bold: ln.bold, italic: ln.italic, color: side.glow ? main : dark }];
-      const w = F.width(runs), over = w > maxW;
-      const px = Math.round(bw / 2 - Math.min(w, maxW) * fs / 2), py = Math.round(cy + (i * lh - lh * 2) * fs);
-      x.save();
-      x.beginPath(); x.rect(bw / 2 - maxW * fs / 2, py - fs, maxW * fs, 10 * fs); x.clip();
-      if (side.glow) for (const o of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-        F.draw(x, [{ text: ln.text, bold: ln.bold, italic: ln.italic, color: dark }], px + o[0] * fs, py + o[1] * fs, { scale: fs, shadow: false });
-      }
-      F.draw(x, runs, px, py, { scale: fs, shadow: false });
-      x.restore();
-      if (over) { x.fillStyle = '#e86a6a'; x.fillRect(bw / 2 + maxW * fs / 2 - 2, py, 3, 8 * fs); }
-    });
-  };
   const draw = () => {
-    drawSide(frontCv.current!, s.front);
-    drawSide(backCv.current!, s.backSide);
+    const c = cv.current, box = stage.current, im = img(tex(s));
+    if (!c || !box || !ready(im) || !F.ready()) return;
+    const W = box.clientWidth, H = box.clientHeight, post = !s.hanging && !(s.out === 'place' && s.wall);
+    const [bw, bh] = s.hanging ? [72, 72] : [90, 45], tall = bh + (post ? 24 : 0); // in the font's pixels
+    const f = Math.max(2, Math.min(8, Math.floor(Math.min((W - 24) / bw, (H - 32) / tall)))); // screen pixels a font pixel
+    const x = sized(c, bw * f, (post ? H / f / 2 + tall / 2 : tall) * f);
+    if (s.hanging) x.drawImage(im, 0, 0, 16, 16, 0, 0, bw * f, bh * f);
+    else {
+      if (post) x.drawImage(im, 28, 0, 2, 14, (bw / 2 - 3.75) * f, bh * f, 7.5 * f, 52.5 * f); // runs on into the ground
+      x.drawImage(im, 2, 2, 24, 12, 0, 0, bw * f, bh * f);
+    }
+    c.style.top = Math.round((H - tall * f) / 2) + 'px';
+    letters(x, side, s.hanging, f);
   };
-  const drawRef = useRef(draw);
-  drawRef.current = draw;
+  const now = useRef(draw);
+  now.current = draw;
   useLayoutEffect(draw);
   useEffect(() => { F.load(() => setFontIn(true)); }, []);
+  useEffect(() => { img(tex(s), () => now.current()); }, [s.wood, s.hanging]); // eslint-disable-line react-hooks/exhaustive-deps
   useWidth(stage, draw);
 
-  const out = command(s, tgt, pos);
-  const notes: string[] = [];
-  if (s.ver === 0) notes.push('1.14 to 1.19 signs have one side, and click commands need 1.20 or newer in this tool.');
-  if (s.front.lines.concat(s.backSide.lines).some(l => lw(l) > maxW)) notes.push('A red mark means the line is wider than the sign, so the game cuts it there.');
-  if (s.ver === 3 && /allow_op_features/.test(out)) notes.push('Click commands run as the player who clicks, with command block rights. From 26.3 they also need allow_op_features, which is added for you.');
-  notes.push('Bedrock has no sign text commands: type the text on the sign, with § codes for colour.');
-  const flipped = s.at === 'back' && s.back;
-  const seg = <V extends string | number>(cur: V, v: V) => cur === v;
-  const setVer = (v: number) => setS(x => {
-    const y = { ...x, ver: v };
-    if (WOODS.find(w => w[0] === y.wood)![2] > v) y.wood = 'oak';
-    if (v < 1) { y.hanging = false; y.back = false; y.at = 'front'; }
-    return y;
-  });
-
   return (
-    <ToolPage title="Sign Maker">
-      <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Sign generator">
-        <div className="mch-frame">
-          <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">
-            <header className="mch-sec-head">
-              <div className="mch-sec-text">
-                <h3 className="mch-sec-title" id="mc-tool-t">Write the{' '}<em>sign.</em></h3>
-                <p className="mch-sec-sub">Four lines a side, in the colours a dye gives. The sign on the right is drawn the way the game draws it.</p>
-              </div>
-            </header>
-            <div className="mct-gen pt-gen">
-              <div className="mct-build pt-build">
-                <div className="pt-panel">
-                  <div className="pt-head">
-                    <h4 className="pt-h">Wood</h4>
-                    <div className="pt-filter" id="sgnKind" role="group" aria-label="Kind" data-v1="" hidden={s.ver === 0}>
-                      <button type="button" data-kind="sign" aria-pressed={!s.hanging} onClick={() => set({ hanging: false })}>Sign</button>
-                      <button type="button" data-kind="hanging" aria-pressed={s.hanging} onClick={() => set({ hanging: true })}>Hanging sign</button>
-                    </div>
-                  </div>
-                  <div className="pt-slots sgn-woods" id="sgnWood" role="group" aria-label="Wood">
-                    {WOODS.filter(w => w[2] <= s.ver).map(w => (
-                      <button key={w[0]} type="button" className="pt-slot sgn-wood" data-wood={w[0]} aria-pressed={s.wood === w[0]} onClick={() => set({ wood: w[0] })}>
-                        <img src={u('/minecrafticons/items/' + w[0] + (s.hanging ? '_hanging_sign' : '_sign') + '.png')} alt="" /><span>{w[1]}</span>{w[3] ? <em className="pt-since">{w[3] + '+'}</em> : null}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <div className="pt-panel">
-                  <div className="pt-head">
-                    <h4 className="pt-h">Lines</h4>
-                    <div className="pt-filter" id="sgnSideTabs" role="group" aria-label="Side" hidden={!s.back || s.ver === 0}>
-                      <button type="button" data-side="front" aria-pressed={s.at === 'front'} onClick={() => set({ at: 'front' })}>Front</button>
-                      <button type="button" data-side="back" aria-pressed={s.at === 'back'} onClick={() => set({ at: 'back' })}>Back</button>
-                    </div>
-                  </div>
-                  <ol className="sgn-lines" id="sgnLines">
-                    {fontIn ? sd.lines.map((l, i) => {
-                      const w = lw(l);
-                      return (
-                        <li key={i} className={'sgn-line' + (w > maxW ? ' is-over' : '')}>
-                          <span className="sgn-n">{i + 1}</span>
-                          <input className="pt-input" data-line={i} data-k="text" value={l.text} maxLength={50} spellCheck="false" aria-label={'Line ' + (i + 1)} onChange={e => setLine(i, { text: e.target.value })} />
-                          <button type="button" className="txe-st txe-st--bold" data-line={i} data-k="bold" aria-pressed={l.bold} aria-label="Bold" onClick={() => setLine(i, { bold: !l.bold })}>B</button>
-                          <button type="button" className="txe-st txe-st--italic" data-line={i} data-k="italic" aria-pressed={l.italic} aria-label="Italic" onClick={() => setLine(i, { italic: !l.italic })}>I</button>
-                          <span className="sgn-w"><b>{w}</b>{'/' + maxW}</span>
-                          <input className="pt-input sgn-cmd" data-line={i} data-k="cmd" value={l.cmd} placeholder="Click runs a command (optional)" spellCheck="false" aria-label={'Command for line ' + (i + 1)} disabled={s.ver === 0} onChange={e => setLine(i, { cmd: e.target.value })} />
-                        </li>
-                      );
-                    }) : null}
-                  </ol>{' '}
-                  <label className="pt-toggle" data-v1="" hidden={s.ver === 0}>
-                    <input type="checkbox" id="sgnBackOn" checked={s.back} onChange={e => { const on = e.target.checked; setS(x => ({ ...x, back: on, at: on ? x.at : 'front' })); }} />
-                    <span />
-                    Write on the back too
-                  </label>
-                </div>
-                <div className="pt-panel">
-                  <h4 className="pt-h">Dye and ink{' '}<span className="pt-opt">for this side</span></h4>
-                  <div className="pt-slots bcn-row" id="sgnDye" role="group" aria-label="Text colour">
-                    {DYES.map(d => <button key={d[0]} type="button" className="pt-slot bcn-glass" data-dye={d[0]} title={d[1] + ' dye'} aria-label={d[1] + ' dye'} aria-pressed={fontIn ? d[0] === sd.color : undefined} onClick={() => setSide(v => ({ ...v, color: d[0] }))}><img src={u('/minecrafticons/dyes/' + d[0] + '_dye.png')} alt="" /></button>)}
-                  </div>
-                  <div className="pt-slots fwk-fx fwk-fx--2">
-                    <button type="button" className="pt-slot pt-slot--item" id="sgnGlow" aria-pressed={sd.glow} onClick={() => setSide(v => ({ ...v, glow: !v.glow }))}>
-                      <img src={u('/minecrafticons/items/glow_ink_sac.png')} alt="" /><span>Glow ink</span>
-                    </button>{' '}
-                    <button type="button" className="pt-slot pt-slot--item" id="sgnWax" aria-pressed={s.waxed} data-v1="" hidden={s.ver === 0} onClick={() => set({ waxed: !s.waxed })}>
-                      <img src={u('/minecrafticons/items/honeycomb.png')} alt="" /><span>Waxed, can't edit</span>
-                    </button>
-                  </div>
-                </div>
-                <div className="pt-panel">
-                  <h4 className="pt-h">Placing it</h4>
-                  <div className="pt-seg" id="sgnMount" role="group" aria-label="Where it hangs">
-                    <button type="button" data-mount="stand" aria-pressed={!s.wall} onClick={() => set({ wall: false })}>On the ground</button>
-                    <button type="button" data-mount="wall" aria-pressed={s.wall} onClick={() => set({ wall: true })}>On a wall</button>
-                  </div>
-                  <div className="cir-size" id="sgnRotWrap" hidden={s.wall || s.out !== 'place'}>
-                    <label className="pt-lbl" htmlFor="sgnRot">Faces{' '}<b id="sgnRotV">{ROT[s.rot] + ' (' + s.rot + ')'}</b></label>{' '}
-                    <input type="range" className="cir-layer" id="sgnRot" min="0" max="15" value={s.rot} onChange={e => set({ rot: +e.target.value })} />
-                  </div>
-                  <div className="pt-seg" id="sgnFace" role="group" aria-label="Wall facing" hidden={!s.wall || s.out !== 'place'}>
-                    {['north', 'east', 'south', 'west'].map(f => <button key={f} type="button" data-face={f} aria-pressed={seg(s.facing, f)} onClick={() => set({ facing: f })}>{f[0].toUpperCase() + f.slice(1)}</button>)}
-                  </div>
-                </div>
-              </div>
-              <aside className="mct-out pt-out" aria-label="Result">
-                <div className="sgn-stage" ref={stage}>
-                  <span className="bcn-out-k" id="sgnFlipK">{flipped ? 'Back' : 'Front'}</span>{' '}
-                  <div className={'sgn-card' + (s.hanging ? ' is-hanging' : '') + (s.at === 'back' && s.back && s.ver > 0 ? ' is-flipped' : '')} id="sgnCard" title="Click to turn it round"
-                    onClick={() => { if (!s.back || s.ver === 0) return; set({ at: s.at === 'front' ? 'back' : 'front' }); }}>
-                    <div className="sgn-face sgn-face--front"><canvas id="sgnFront" aria-label="Front of the sign" ref={frontCv} /></div>
-                    <div className="sgn-face sgn-face--back"><canvas id="sgnBack" aria-label="Back of the sign" ref={backCv} /></div>
-                  </div>
-                </div>
-                <div className="pt-cmd">
-                  <div className="pt-cmd-head fwk-heads">
-                    <div className="pt-ver" id="sgnOut" role="group" aria-label="Command">
-                      {([['give', 'Give the sign'], ['place', 'Place it'], ['data', 'Change a sign']] as [Out, string][]).map(([v, l]) => <button key={v} type="button" data-out={v} aria-pressed={s.out === v} onClick={() => set({ out: v })}>{l}</button>)}
-                    </div>
-                    <div className="pt-ver" id="sgnVer" role="group" aria-label="Game version">
-                      {([[3, '1.21.5+'], [2, '1.20.5 – 1.21.4'], [1, '1.20 – 1.20.4'], [0, '1.14 – 1.19']] as [number, string][]).map(([v, l]) => <button key={v} type="button" data-ver={v} aria-pressed={s.ver === v} onClick={() => setVer(v)}>{l}</button>)}
-                    </div>
-                  </div>
-                  <div className="bcn-pos" id="sgnPos" hidden={s.out === 'give'}>
-                    <span className="pt-lbl">At</span>
-                    {(['X', 'Y', 'Z'] as const).map((a, i) => <Fragment key={a}>{' '}<input className="pt-input" id={'sgn' + a} type="text" placeholder={a} aria-label={a} autoComplete="off" value={pos[i]} onChange={e => { const v = e.target.value; setPos(p => p.map((o, k) => (k === i ? v : o))); }} /></Fragment>)}
-                  </div>
-                  <div className="mch-term mct-term pt-term">
-                    <code className="mct-code" id="sgnCmd">{fontIn ? out : ''}</code>{' '}
-                    <div className="mct-term-foot">
-                      <span className="mct-meta" id="sgnMeta" role="status" aria-live="polite">
-                        {fontIn ? <>{out.length + ' characters'}{out.length > 256 ? <>{' '}<span className="mch-term-flags"><em className="is-block">Command block only</em></span></> : null}</> : null}
-                      </span>{' '}
-                      <CopyBtn className="pt-copy" id="sgnCopy" text={fontIn ? out : ''} aria-label="Copy the command" />
-                    </div>
-                  </div>
-                  <div className="pt-send" id="sgnSend" hidden={s.out !== 'give'}>
-                    <label className="pt-mini">Give to{' '}
-                      <select className="pt-input" id="sgnTarget" value={tgt} onChange={e => setTgt(e.target.value)}>
-                        <option value="@p">@p, nearest player</option>
-                        <option value="@s">@s, yourself</option>
-                        <option value="@a">@a, everyone</option>
-                      </select>
-                    </label>
-                  </div>
-                </div>
-                <ul className="pt-notes" id="sgnNotes">{fontIn ? notes.map((n, i) => <li key={i}>{n}</li>) : null}</ul>
-              </aside>
-            </div>
-          </section>
+    <ToolPage title="Sign Maker" intro="Write on both sides, pick the wood and the dye, then copy the command.">
+      <Bench label="Sign maker" className="mb--pin sn" left={<>
+        <div className="mb-stage sn-stage" ref={stage}>
+          <canvas key={s.at} ref={cv} role="img" aria-label={`The ${s.at} of the sign: ` + side.lines.map(l => l.text).filter(Boolean).join(', ')} />
         </div>
-      </div>
+        <Command text={command(s, tgt.replace(/\s+/g, '') || '@p', pos)}>
+          <div className="mk-opts">
+            <Select label="The command" value={s.out} items={[['give', 'Gives the sign'], ['place', 'Places it'], ['data', 'Changes a sign']]} pick={v => set({ out: v as Out })} />
+            <Select label="Game version" value={s.ver} items={VERS} pick={v => pickVer(+v)} />
+            {s.out === 'give' ? <GiveTo value={tgt} set={setTgt} /> : <div className="mb-field sn-pos"><span>Position, empty = where you stand</span><div>
+              {['X', 'Y', 'Z'].map((a, i) => <input key={a} type="text" inputMode="text" autoComplete="off" placeholder={a} aria-label={a} value={pos[i]} onChange={e => { const v = e.target.value; setPos(p => p.map((o, k) => (k === i ? v : o))); }} />)}
+            </div></div>}
+            {s.out === 'place' && <>
+              <Select label={s.hanging ? 'Hangs' : 'Stands'} value={s.wall ? 'wall' : 'free'} items={[['free', s.hanging ? 'Under a block' : 'On the ground'], ['wall', 'On a wall']]} pick={v => set({ wall: v === 'wall' })} />
+              {s.wall ? <Select label="Faces" value={s.facing} items={WALLS} pick={facing => set({ facing })} /> : <Select label="Faces" value={s.rot} items={FACES} pick={v => set({ rot: +v })} />}
+            </>}
+          </div>
+        </Command>
+      </>}>
+        <Group title="Text">
+          {s.ver > 0 && <div className="sn-side"><Seg label="Side" items={[['front', 'Front'], ['back', 'Back']]} value={s.at} pick={at => set({ at })} /></div>}
+          <ol className="sn-lines">
+            {side.lines.map((l, i) => (
+              <li key={i} data-wide={wide.includes(i + 1) || undefined}>
+                <input type="text" value={l.text} maxLength={50} spellCheck={false} autoComplete="off" placeholder={'Line ' + (i + 1)} aria-label={'Line ' + (i + 1)} onChange={e => setLine(i, { text: e.target.value })} />
+                <button type="button" className="sn-b" aria-pressed={l.bold} aria-label={'Line ' + (i + 1) + ' bold'} title="Bold" onClick={() => setLine(i, { bold: !l.bold })}>B</button>
+                <button type="button" className="sn-i" aria-pressed={l.italic} aria-label={'Line ' + (i + 1) + ' italic'} title="Italic" onClick={() => setLine(i, { italic: !l.italic })}>I</button>
+              </li>
+            ))}
+          </ol>
+          {wide.length > 0 && <p className="mb-warn" role="status">{wide.length > 1 ? `Lines ${wide.join(' and ')} are` : `Line ${wide[0]} is`} too wide for the sign, so the game cuts the end off.</p>}
+          {s.ver > 0 && <label className="mb-field sn-cmd"><span>Command when this side is clicked</span><input type="text" spellCheck={false} autoComplete="off" placeholder="/tp @s 0 64 0" value={side.cmd} onChange={e => setSide({ cmd: e.target.value })} /></label>}
+        </Group>
+        <Group title="Colour" note={dye(side.color)[1]}>
+          <div className="mk-chest sn-dyes">
+            {DYES.map(d => <button key={d[0]} type="button" className="mk-cell" data-dye={d[0]} title={d[1]} aria-label={d[1] + ' dye'} aria-pressed={d[0] === side.color} onClick={() => setSide({ color: d[0] })}><img src={u('/minecrafticons/dyes/' + d[0] + '_dye.png')} alt="" /></button>)}
+          </div>
+          <Switch label="Glow ink" note="Bright letters with an outline" on={side.glow} set={glow => setSide({ glow })} />
+        </Group>
+        <Group title="Sign" note={WOODS.find(w => w[0] === s.wood)![1]}>
+          {s.ver > 0 && <div className="sn-side"><Seg label="Kind of sign" items={[[0, 'Sign'], [1, 'Hanging sign']]} value={+s.hanging} pick={v => set({ hanging: !!v })} /></div>}
+          <div className="mk-chest mk-chest--row">
+            {WOODS.filter(w => w[2] <= s.ver).map(w => <button key={w[0]} type="button" className="mk-cell" data-wood={w[0]} title={w[1]} aria-label={w[1]} aria-pressed={s.wood === w[0]} onClick={() => set({ wood: w[0] })}><img src={u('/minecrafticons/items/' + w[0] + (s.hanging ? '_hanging_sign' : '_sign') + '.png')} alt="" /></button>)}
+            {Array.from({ length: 14 - WOODS.filter(w => w[2] <= s.ver).length }, (_, i) => <span key={i} className="mk-cell" />)}
+          </div>
+          {s.ver > 0 && <Switch label="Waxed" note="Players can’t change the text" on={s.waxed} set={waxed => set({ waxed })} />}
+        </Group>
+      </Bench>
+      <Ready id="sn-ready" title="Ready signs" say="Pick one and change the words." cols={[4, 4, 2]} list={SIGNS.map(d => {
+        const front: Side = { lines: d.lines.map((t, i) => L(t, i === d.bold)), color: d.color, glow: !!d.glow, cmd: '' }, pic = '/minecrafticons/signs/' + d.wood + '.png';
+        return {
+          name: d.name, load: () => setS(x => ({ ...x, wood: d.wood, hanging: false, at: 'front', ver: Math.max(x.ver, WOODS.find(w => w[0] === d.wood)![2]), front, back: START.back })),
+          pic: <Pixels w={90} h={45} most={3} src={[pic]} draw={x => { const im = img(pic); if (ready(im)) x.drawImage(im, 2, 2, 24, 12, 0, 0, 90, 45); letters(x, front, false, 1); }} />,
+        };
+      })} />
     </ToolPage>
   );
 }

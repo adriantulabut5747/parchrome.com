@@ -97,6 +97,8 @@ const WINCONS: [string, string][] = [
   ['Miner', 'control'], ['Wall Breakers', 'bait'], ['Royal Recruits', 'bridge'], ['Goblin Machine', 'bridge'], ['Boss Bandit', 'bridge'],
   ['Sparky', 'beatdown'], ['Suspicious Bush', 'bait'],
 ];
+/** The playstyles above, as the filters name them. */
+export const STYLES: [string, string][] = [['beatdown', 'Beatdown'], ['cycle', 'Cycle'], ['bridge', 'Bridge Spam'], ['siege', 'Siege'], ['bait', 'Bait'], ['control', 'Control']];
 const RANK: Record<string, number> = { champion: 4, legendary: 3, epic: 2, rare: 1, common: 0 };
 export interface DeckName { name: string; style: string; wincon: number | undefined; hasWin: boolean }
 export const name = (deck: Deck, byId: Map<number, Card>): DeckName => {

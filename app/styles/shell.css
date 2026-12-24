@@ -302,10 +302,11 @@ body { visibility: hidden; }
                 for a page's main action
          well - sunken (inputs, search, regions inside a box): darker fill, shadow inside the top
        "You are here" in navigation (bars, sidebar, bottom bar, tile strips) is a lifted
-       grey key; a picked tab / chip / page number in content is --lb-pick: an
-       off-white key with dark text (--lb-pick-ink). Red is kept for main actions.
-       Clash of Clans pages don't use --lb-pick: their tabs and chips are a well at
-       rest and the grey key when picked (th-layouts.css "TABS + CARD ACTIONS"). */
+       grey key, and so is a picked tab / chip / tile in content, with the rest
+       sunken (--lb-well). Never a white key (Adrian, Dec 24 2026): --lb-pick is that
+       grey key, for the older sheets in public/. --lb-line is the light line round a
+       picked picture, colour or face, and a slider's fill.
+       Red is kept for main actions. */
   --lb-box: #141518;
   --lb-box2: #1c1d21;
   --lb-box-hover: #202128;
@@ -337,11 +338,12 @@ body { visibility: hidden; }
   --lb-ring-btn: inset 0 0 0 2px var(--lb-edge), inset 0 3px 0 rgba(255, 255, 255, 0.1), inset 0 -5px 0 rgba(0, 0, 0, 0.3);
   --lb-ring-red: inset 0 0 0 2px var(--lb-red-edge), inset 0 3px 0 rgba(255, 255, 255, 0.26), inset 0 -5px 0 rgba(0, 0, 0, 0.26);
   --lb-ring-well: inset 0 0 0 2px var(--lb-edge), inset 0 4px 0 rgba(0, 0, 0, 0.35);
-  --lb-pick: #e6e8ec;
-  --lb-pick-hover: #f3f4f6;
+  --lb-pick: var(--lb-raise);
+  --lb-pick-hover: var(--lb-raise-hover);
   --lb-pick-edge: var(--lb-edge);
-  --lb-pick-ink: #14151a;
-  --lb-pick-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 rgba(0, 0, 0, 0.22), 0 2px 6px -2px rgba(0, 0, 0, 0.6);
+  --lb-pick-ink: #fff;
+  --lb-pick-shadow: var(--lb-btn);
+  --lb-line: #e6e8ec;
   --lb-row: rgba(255, 255, 255, 0.03);
   --lb-row-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 
@@ -2816,6 +2818,11 @@ controls there. */
   }
 }
 
+/* Army cards: a long name shortens with "..." instead of widening every card past a small phone's screen. */
+.grid-container > .army-card { min-width: 0; }
+/* Layout cards keep their column's width while their picture is still coming (margin: auto shrank them until then). */
+.grid-container > .discord-card { width: 100%; }
+
 /* ---- KEYCAP BUTTONS: secondary top bar + active sidebar row -------------
    Site-wide since Sep 2026 (tried on th18-layouts first). The top bar's
    chips (.dsn-chip: TH chips, hwr categories, Minecraft sections...) and
@@ -3122,7 +3129,7 @@ html body.coc-home .secondary-top-bar .secondary-left .secondary-content:not(.ha
 :root .bn-item svg{ width:22px; height:22px; stroke:currentColor; transition:stroke .15s; }
 /* Labels: always one line, "…" when too long ("CLASH OF CLANS"). */
 :root .bn-item{ min-width:0; }
-:root .bn-item span{ max-width:100%; padding:0 3px; box-sizing:border-box; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+:root .bn-item span{ max-width:100%; padding:0 1px; box-sizing:border-box; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 :root .bn-item.active,
 :root .bn-item:hover{ color:#ffffff; }
 .bn-item.active {
@@ -3134,6 +3141,11 @@ html body.coc-home .secondary-top-bar .secondary-left .secondary-content:not(.ha
   margin: 6px 2px;
   border-radius: 8px;
 }
+/* Six in the bar (a game with articles): closer together, so "Resources" is whole on a 360px phone. */
+:root .bn-bar:has(> :nth-child(6)) .bn-item { margin-inline: 0; font-size: 10px; }
+:root .bn-bar:has(> :nth-child(6)) .bn-item span { padding: 0 1px; }
+/* The same on a small phone, so "Attachments" is whole. */
+@media (max-width: 380px) { :root .bn-item { margin-inline: 0; font-size: 10px; letter-spacing: -0.1px; } }
 
 :root .bn-more-wrap{
   flex:1;
@@ -3642,6 +3654,23 @@ body.search-modal-open .bn-bar{ display:none !important; }
 }
 .mx-tool.active .mx-tool-name {
   font-weight: 800;
+}
+/* A group opened from the bottom bar stops under the sheet's fixed header, not behind it. */
+.mx-sec {
+  scroll-margin-top: 104px;
+}
+/* Articles: titles only, a row each, on two lines when they need it (Adrian, Dec 23 2026: "no icons, just texts") */
+.mx-tools.is-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+.is-text > .mx-tool {
+  height: auto;
+  min-height: 44px;
+  padding: 8px 12px;
+  white-space: normal;
+}
+.is-text .mx-tool-name {
+  line-height: 1.4;
 }
 /* HOT (coc-nav-data.json "hot", Oct 26 2026): a tiny red tag straddling the
    tile's top edge, so it costs the name no width on 2-a-row phones. */
@@ -4845,12 +4874,12 @@ html:root body .ct-title {
     padding: 12px 10px 24px; display: flex; flex-direction: column; gap: 4px;
     scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
   }
-  html body .sp-row, html body .sp-cell, html body .sp-kid {
+  html body .sp-row, html body .sp-kid {
     display: flex; align-items: center; min-width: 0; box-sizing: border-box;
     border: 2px solid transparent; border-radius: var(--lb-r); text-decoration: none; color: #c8cbcd;
     transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.1s ease;
   }
-  html body .sp-row span, html body .sp-cell span, html body .sp-kid span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body .sp-row span, html body .sp-kid span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   html body .sp-row { flex: none; height: 38px; padding: 0 10px; gap: 11px; font: 500 14px/1 'Sora', sans-serif; }
   html body .sp-row.is-in { color: #eff2f5; font-weight: 600; }
   html body .sp-pic { width: 22px; height: 22px; flex: none; object-fit: contain; }
@@ -4874,24 +4903,23 @@ html:root body .ct-title {
     display: flex; flex-direction: column; gap: 3px;
   }
   html body .sp-kids.is-shut { height: 0; margin-bottom: 0; overflow: hidden; visibility: hidden; }
-  html body .sp-kids.is-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; } /* Adrian, Dec 20 2026: two per row */
-  html body .sp-cell { height: 33px; padding: 0 6px; gap: 5px; font: 500 12.5px/1 'Sora', sans-serif; }
   html body .sp-kid { height: 32px; padding: 0 8px 0 6px; gap: 9px; font: 500 13px/1 'Sora', sans-serif; }
   html body .sp-kpic { width: 18px; height: 18px; flex: none; object-fit: contain; }
+  html body .sp-kids.is-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; } /* Clash of Clans' Town Halls */
+  html body .is-grid .sp-kid { height: 33px; padding: 0 6px; gap: 5px; font-size: 12.5px; }
   /* article titles: two lines rather than cut mid-word at the panel's edge */
   html body .sp-kid.is-text { height: auto; min-height: 32px; padding-block: 6px; }
   html body .sp-kid.is-text span { white-space: normal; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  html body .sp-cell .sp-kpic { width: 18px; height: 18px; }
-  html body a.sp-row:hover, html body a.sp-cell:hover, html body a.sp-kid:hover { background: rgba(255, 255, 255, 0.05); color: #eff2f5; }
-  html body .sp-row:focus-visible, html body .sp-cell:focus-visible, html body .sp-kid:focus-visible, html body .sp-chev:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
-  html body .sp-row.is-here, html body .sp-cell.is-here, html body .sp-kid.is-here,
-  html body a.sp-row.is-here:hover, html body a.sp-cell.is-here:hover, html body a.sp-kid.is-here:hover {
+  html body a.sp-row:hover, html body a.sp-kid:hover { background: rgba(255, 255, 255, 0.05); color: #eff2f5; }
+  html body .sp-row:focus-visible, html body .sp-kid:focus-visible, html body .sp-chev:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
+  html body .sp-row.is-here, html body .sp-kid.is-here,
+  html body a.sp-row.is-here:hover, html body a.sp-kid.is-here:hover {
     /* the site's raised grey key, as the CoC first and second layer tabs (th-layouts.css), not the
        game's colour (Adrian, Dec 21); the rail's marker is the site's red for every game (Dec 23) */
     border-color: var(--lb-edge); background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; font-weight: 600;
   }
-  html body a.sp-row.is-here:hover, html body a.sp-cell.is-here:hover, html body a.sp-kid.is-here:hover { background: var(--lb-raise-hover); }
-  html body a.sp-row.is-here:active, html body a.sp-cell.is-here:active, html body a.sp-kid.is-here:active { box-shadow: var(--lb-btn-down); }
+  html body a.sp-row.is-here:hover, html body a.sp-kid.is-here:hover { background: var(--lb-raise-hover); }
+  html body a.sp-row.is-here:active, html body a.sp-kid.is-here:active { box-shadow: var(--lb-btn-down); }
   /* a group's own page (Tools, a Town Hall's hub): the whole row is the key, its chevron inside it */
   html body .sp-head { border: 2px solid transparent; border-radius: var(--lb-r); transition: background-color 0.14s ease; }
   html body .sp-head > .sp-row { border: 0; }
@@ -4900,7 +4928,7 @@ html:root body .ct-title {
   html body .sp-head > .sp-row.is-here, html body .sp-head > a.sp-row.is-here:hover { border-color: transparent; background: none; box-shadow: none; }
   html body .sp-head:has(> .is-here) .sp-chev { color: #c8cbcd; }
   html body .sp-head:has(> .is-here) button.sp-chev:hover { background: rgba(255, 255, 255, 0.08); }
-  html body .sp-row.is-soon, html body .sp-cell.is-soon, html body .sp-kid.is-soon { color: #868a93; opacity: 1; cursor: default; }
+  html body .sp-row.is-soon, html body .sp-kid.is-soon { color: #868a93; opacity: 1; cursor: default; }
   html body .sp-soon { grid-column: 1 / -1; }
   html body .sp-soon > summary {
     display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 8px; border-radius: var(--lb-r); cursor: pointer; list-style: none; user-select: none;
@@ -4918,9 +4946,9 @@ html:root body .ct-title {
     background: var(--row); box-shadow: -8px 0 8px var(--row); color: #8b8e96; opacity: 0;
     transition: opacity 0.14s ease, color 0.14s ease;
   }
+  html body .is-grid .sp-pin { right: 2px; width: 20px; box-shadow: none; }
   html body .is-here + .sp-pin { --row: var(--lb-raise); }
   html body .is-here:hover + .sp-pin { --row: var(--lb-raise-hover); }
-  html body .sp-cell + .sp-pin { right: 2px; width: 20px; box-shadow: none; }
   html body .sp-item:hover .sp-pin, html body a:focus-visible + .sp-pin, html body .sp-pin:focus-visible { opacity: 1; }
   @media (hover: none) { html body .sp-pin { opacity: 0.6; } }
   html body .sp-pin:hover { color: #eff2f5; }
@@ -5236,3 +5264,5 @@ html:root body .ct-title {
   html body .stb-search-wrap,
   html body .secondary-top-bar.stb-tight .stb-search-wrap { min-width: 170px; padding: 0 8px; }
 }
+/* An article's kind on its banner is a label, not a key: it keeps the light plate. */
+html body .ap-tag { background: var(--lb-line); box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.7); color: #14151a; }

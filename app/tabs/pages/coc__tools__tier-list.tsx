@@ -2,6 +2,7 @@
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
 import { ToolBanner } from '~/sections/coc/Banner';
+import '~/sections/tierboard.css';
 
 export function Body() {
   return (

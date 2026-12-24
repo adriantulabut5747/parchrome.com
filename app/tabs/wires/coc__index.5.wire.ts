@@ -122,7 +122,7 @@ export default function wire(BAG: Bag) {
     input.focus();
   });
 
-  function thIcon(th) { return th >= 8 && th <= 18 ? '/icons/th' + th + 'icon.' + (th === 18 ? 'png' : 'webp') : ''; }
+  function thIcon(th) { return th >= 8 && th <= 19 ? '/icons/th' + th + 'icon.' + (th === 18 ? 'png' : 'webp') : ''; }
   function playerRow(p) {
     var th = p.townHallLevel;
     var icon = thIcon(th);

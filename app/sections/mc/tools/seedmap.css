@@ -1,0 +1,72 @@
+/* /minecraft/tools/seed-map: the controls in one row, then the map with what is on it beside it (under it, the wheel would
+   zoom the map on the way there) */
+.sd .mb-top { position: relative; z-index: 1; padding: 20px 24px; }
+.sd-ctl { display: grid; grid-template-columns: minmax(0, 1fr) 118px auto 196px; align-items: end; gap: 14px; }
+.sd-seed > div, .sd-go > div { display: flex; gap: 6px; }
+html body .mb .sd-ctl .mb-field input { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
+html body .mb .sd-ctl .mb-key { flex: none; height: 42px; padding: 0 14px; }
+.sd-ctl .mb-seg { padding: 4px; }
+html body .mb .sd-ctl .mb-seg button { flex: 1 1 auto; height: 34px; }
+.sd .mb-left { position: static; align-self: stretch; min-height: 0; }
+.sd-box { position: relative; isolation: isolate; flex: 1; min-height: clamp(420px, calc(100vh - var(--topbar-height) - 72px), 900px); border-top: 1px solid rgba(255, 255, 255, 0.07); background: #0b0c0e; }
+.sd-map { position: absolute; inset: 0; background: #0b0c0e; font-family: 'Sora', sans-serif; }
+.sd-map canvas.leaflet-tile { image-rendering: pixelated; }
+.sd-pin { position: absolute; box-sizing: border-box; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 3px; border-radius: 5px; background: #1c1d22; box-shadow: 0 0 0 2px rgba(6, 7, 8, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12); image-rendering: pixelated; pointer-events: auto; cursor: pointer; }
+.sd-pin:hover { z-index: 1; background: #3f434f; }
+/* over the map, in its corners */
+html body .mb :is(.sd-read, .sd-far) { position: absolute; z-index: 1000; margin: 0; padding: 8px 12px; border-radius: 6px; background: rgba(11, 12, 14, 0.92); font: 500 13px/1.4 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #a3a5ab; pointer-events: none; }
+html body .mb .sd-read { bottom: 12px; left: 12px; }
+html body .mb .sd-far { top: 12px; left: 12px; color: #f2f3f5; }
+.sd-read b { margin-right: 10px; font-weight: 600; color: #fff; }
+html body .mb .sd-link { position: absolute; z-index: 1000; right: 12px; bottom: 12px; box-shadow: var(--lb-ring-btn); }
+.sd-map .leaflet-top.leaflet-right .leaflet-bar { display: grid; gap: 6px; margin: 12px 12px 0 0; border: 0; box-shadow: none; }
+html body .sd-map .leaflet-bar a { width: 40px; height: 40px; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-ring-btn); color: #f2f3f5; font: 600 20px/38px 'Sora', sans-serif; transition: background-color 0.15s ease; }
+html body .sd-map .leaflet-bar a:hover { background: var(--lb-raise-hover); color: #fff; }
+html body .sd-map .leaflet-bar a.leaflet-disabled { background: #1c1d22; color: #6d727d; }
+.sd-pop .leaflet-popup-content-wrapper { border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-box); box-shadow: var(--lb-shadow); color: #e6e7ea; }
+.sd-pop .leaflet-popup-tip { background: #1c1d22; box-shadow: none; }
+.sd-pop .leaflet-popup-content { display: grid; gap: 2px; min-width: 150px; margin: 14px 16px 16px; font: 400 13px/1.5 'Sora', sans-serif; }
+.sd-pop b { font-size: 15px; font-weight: 600; color: #fff; }
+.sd-pop span { font-variant-numeric: tabular-nums; color: #a3a5ab; }
+html body .mb .sd-pop .sd-tp { height: 40px; margin-top: 10px; padding: 0 14px; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-btn); color: #f2f3f5; font-size: 13.5px; font-weight: 600; transition: background-color 0.15s ease; }
+html body .mb .sd-pop .sd-tp:hover { background: var(--lb-raise-hover); }
+.sd .mb-tiles { --cols: 3; }
+html body .sd.mb .mb-tile { padding-inline: 4px; letter-spacing: -0.02em; }
+.sd-map, .sd-box { border-radius: 0 0 0 8px; }
+@container mb (min-width: 720px) { .sd .mb-bench { grid-template-columns: minmax(0, 1fr) clamp(272px, 26cqw, 320px); } .sd .mb-panel { padding: 20px; } }
+html body .mb .sd-credit { margin-top: 16px; }
+.sd-credit a { color: #c9ccd2; text-decoration: underline; text-underline-offset: 3px; }
+.sd-credit a:hover { color: #fff; }
+@container mb (min-width: 860px) and (max-width: 1099px) { /* the dice says it: the seed needs the room for 20 figures */
+  html body .mb .sd-seed .mb-key span { display: none; }
+  .sd-ctl { grid-template-columns: minmax(0, 1fr) 102px auto 184px; gap: 12px; }
+  html body .mb .sd-go input { padding: 0 8px; }
+}
+@container mb (max-width: 859px) {
+  .sd-ctl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container mb (max-width: 719.98px) {
+  .sd .mb-tiles { --cols: 6; }
+  .sd-map, .sd-box { border-radius: 0; }
+  .sd-ctl { grid-template-columns: 112px minmax(0, 1fr); }
+  .sd-seed, .sd-ctl .mb-seg { grid-column: 1 / -1; }
+  .sd-ctl .mb-seg { order: -1; }
+  .sd-seed { order: -2; }
+}
+@container mb (max-width: 499px) { .sd .mb-tiles { --cols: 4; } }
+@container mb (max-width: 379px) { html body .mb .sd-seed .mb-key span { display: none; } }
+@media (max-width: 970px) {
+  .sd .mb-top { padding: 20px 16px; }
+  html body .mb .sd-ctl .mb-key { height: 46px; }
+  html body .mb .sd-ctl .mb-seg button { height: 44px; }
+  .sd-box { min-height: 62vh; } /* leaves page above and below the map to scroll by */
+  html body .sd-map .leaflet-bar a { width: 44px; height: 44px; line-height: 42px; }
+}
+
+/* ---- what stands in a world ---- */
+.sd-places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 28px; margin: 24px 0 0; padding: 4px 20px; border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow), 0 0 0 2px var(--lb-edge); list-style: none; }
+.sd-places li { display: flex; gap: 16px; margin-top: -1px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.sd-places img { flex: none; width: 36px; height: 36px; object-fit: contain; image-rendering: pixelated; }
+html body .sd-places h3 { margin: 0; font: 600 14.5px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #f2f3f5; }
+.sd-places small { display: block; margin-top: 2px; font: 400 13px/1.45 'Sora', sans-serif; color: #a3a5ab; }
+html body .sd-places p { margin: 6px 0 0; font: 400 13.5px/1.5 'Sora', sans-serif; color: #c9ccd2; text-wrap: pretty; }

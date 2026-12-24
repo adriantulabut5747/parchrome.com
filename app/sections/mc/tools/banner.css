@@ -1,0 +1,68 @@
+/* /minecraft/tools/banner. A cloth is 20 x 40 texels (a shield's face 12 x 22), always drawn at whole scales. */
+.bx-cloth { display: block; width: 40px; height: 80px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16); /* black cloth on a dark box */ image-rendering: pixelated; }
+.bx-cloth[data-shield] { width: 36px; height: 66px; }
+/* the patterns stand beside the picture, so its column is wider than on the other benches */
+.bx .mb-stage { box-sizing: border-box; min-height: clamp(400px, calc(100vh - var(--topbar-height) - 402px), 500px); padding: 62px 0 18px; }
+.bx .mb-panel { gap: 24px; }
+.bx-big { position: relative; filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.55)); }
+.bx-big .bx-cloth { width: 160px; height: 320px; box-shadow: none; }
+.bx-big .bx-cloth[data-shield] { width: 168px; height: 308px; }
+/* the bar a banner hangs from */
+.bx-big:has(.bx-cloth:not([data-shield]))::before { content: ''; position: absolute; z-index: 1; top: -4px; left: -8px; right: -8px; height: 16px; background: url('/minecrafticons/blocks/stripped_spruce_log.png') 0 0 / 64px 64px; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.3); image-rendering: pixelated; }
+.bx-kind { position: absolute; top: 14px; left: 14px; }
+.bx-kind .mb-seg { background: rgba(10, 11, 13, 0.86); }
+html body .mb .bx-kind button { height: 34px; }
+.bx-layers { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 8px; }
+html body .mb :is(.bx-layers, .bx-pats) button { display: grid; place-items: center; box-sizing: border-box; min-width: 0; height: 92px; padding: 0; border: 0; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); color: #c9ccd2; transition: background-color 0.15s ease; }
+html body .mb :is(.bx-layers, .bx-pats) button:hover:not(:disabled) { background: #1a1b21; }
+html body .mb :is(.bx-layers, .bx-pats) button[aria-pressed='true']:not(:disabled) { background: #363944; box-shadow: var(--lb-ring-btn); }
+html body .mb .bx-pats button:disabled { opacity: 0.35; }
+.bx-pats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.bx-keys { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+html body .mb .bx-keys .mb-key { padding: 0 6px; font-size: 13px; }
+html body .mb .bx-keys .mb-key:disabled { opacity: 0.45; }
+
+/* ---- the loom, step by step ---- */
+.bx-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: bx; }
+.bx-steps li { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 18px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); counter-increment: bx; }
+.bx-steps li::before { content: counter(bx); position: absolute; top: 14px; right: 16px; font: 600 14px/1 'Sora', sans-serif; color: #8b9099; }
+.bx-steps .mb-slot { width: 44px; height: 44px; }
+.bx-steps .mb-craft .mb-slot { width: auto; height: auto; }
+.bx-steps .mb-slot :is(img, canvas) { display: block; width: 32px; height: 32px; image-rendering: pixelated; }
+.bx-steps .mb-slot .bx-cloth { width: 20px; height: 40px; }
+.bx-loom { display: flex; align-items: center; gap: 8px; min-height: 140px; }
+.bx-loom .bx-cloth { width: 60px; height: 120px; margin-left: 4px; }
+.bx-loom .mb-i { color: #8b9099; }
+html body .bx-steps p { margin: 0; font: 400 13.5px/1.5 'Sora', sans-serif; color: #a9acb4; text-wrap: pretty; }
+.bx-steps p b { display: block; margin-bottom: 2px; font-size: 15px; font-weight: 600; color: #f2f3f5; }
+
+.bx-ready .bx-cloth { width: 60px; height: 120px; }
+
+@container mb (min-width: 720px) { .bx .mb-bench { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); } }
+/* a laptop's low window: Copy still shows on the first screen */
+@media (min-width: 971px) and (max-height: 840px) {
+  .bx .mb-stage { min-height: 360px; }
+  .bx-big .bx-cloth { width: 140px; height: 280px; }
+  .bx-big .bx-cloth[data-shield] { width: 144px; height: 264px; }
+}
+@media (max-width: 970px) {
+  .bx .mb-stage { min-height: 0; padding: 66px 0 16px; }
+  .bx-big .bx-cloth { width: 100px; height: 200px; }
+  .bx-big .bx-cloth[data-shield] { width: 108px; height: 198px; }
+  .bx-kind { top: 6px; left: 50%; transform: translateX(-50%); }
+  .bx-pats { gap: 5px; }
+  .bx-steps { grid-template-columns: 1fr; }
+  .bx-steps li { flex-direction: row; align-items: center; padding: 14px; }
+  .bx-loom { flex: none; min-height: 0; }
+  .bx-loom .bx-cloth { width: 40px; height: 80px; margin-left: 0; }
+  html body .mb .bx-kind button { height: 44px; }
+  .bx-steps .mb-craft { grid-template-columns: repeat(3, 36px); grid-auto-rows: 36px; }
+  .bx-steps p { padding-right: 14px; }
+}
+/* a short phone: the pinned picture gives its room to the controls, the switch beside the cloth */
+@media (max-width: 970px) and (max-height: 740px) {
+  .bx .mb-stage { padding: 20px 0 14px 150px; }
+  .bx-big .bx-cloth { width: 80px; height: 160px; }
+  .bx-big .bx-cloth[data-shield] { width: 84px; height: 154px; }
+  .bx-kind { left: 16px; top: 14px; transform: none; }
+}

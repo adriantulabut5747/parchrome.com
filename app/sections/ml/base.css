@@ -104,7 +104,7 @@ html, body { touch-action: pan-x pan-y; overscroll-behavior: contain; }
 .mb-pic::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.09); }
 
 /* ---------- find a hero ---------- */
-.mb-find { position: relative; z-index: 3; }
+.mb-find { position: relative; z-index: 3; scroll-margin-top: 170px; } /* on a phone it moves up while typing, so the list clears the bottom bar and the lobby's answer above it stays in view */
 .mb-field { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 6px 0 14px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
 .mb-field:focus-within { box-shadow: var(--lb-ring-well), 0 0 0 2px rgba(232, 106, 106, 0.55); }
 .mb-field > svg { flex: none; width: 18px; height: 18px; fill: none; stroke: #8b9099; stroke-width: 2.4; stroke-linecap: round; }

@@ -7,7 +7,6 @@ import { Head, More } from './parts';
 import { GiMain } from './skeleton';
 import './characters.css';
 
-const SHOW = 42; // cards before "Show all": six or seven full rows
 const NEW = 42 * 86400; // "New" = released within about one version
 const ELEMENTS = ['Pyro', 'Hydro', 'Anemo', 'Electro', 'Dendro', 'Cryo', 'Geo'];
 const WEAPONS = ['Sword', 'Claymore', 'Polearm', 'Bow', 'Catalyst'];
@@ -46,7 +45,6 @@ interface Data { roster: FeedChar[]; onBanner: Set<string> }
 export function Characters() {
   const [d, setD] = useState<Data | null | false>(null);
   const [s, setS] = useState<State>(BLANK);
-  const [all, setAll] = useState(false);
   useEffect(() => {
     setS(fromUrl());
     getFeed().then(feed => {
@@ -96,9 +94,7 @@ export function Characters() {
       });
     }
     const sort = s.view === 'new' ? (a: FeedChar, b: FeedChar) => (b.release || 0) - (a.release || 0) || a.name.localeCompare(b.name) : (a: FeedChar, b: FeedChar) => a.name.localeCompare(b.name);
-    const shown = list.slice().sort(sort);
-    const some = !all && !filtering && shown.length > SHOW;
-    return <>{grid(some ? shown.slice(0, SHOW) : shown)}{some ? <button type="button" className="gi-showall" onClick={() => setAll(true)}>Show all {shown.length}</button> : null}</>;
+    return grid(list.slice().sort(sort));
   };
   const tab = (k: keyof State, v: string, label: React.ReactNode, extra: Record<string, string> = {}) => (
     <button key={v} type="button" className={'gi-tab' + (s[k] === v ? ' active' : '')} data-v={v} {...extra} aria-pressed={s[k] === v} onClick={() => set(k, v)}>{label}</button>

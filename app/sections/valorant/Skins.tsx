@@ -24,7 +24,6 @@ const TIERS = [
 const MEDIA = 'https://media.valorant-api.com/';
 const pic = (s: Row) => (s[6] ? `${MEDIA}weaponskinchromas/${s[6]}/fullrender.png` : `${MEDIA}weaponskins/${s[1]}/displayicon.png`);
 const slug = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const PAGE = 24;
 const FRONT = ['Vandal', 'Phantom', 'Operator', 'Sheriff', 'Ghost', 'Spectre'];
 
 export function Skins() {
@@ -33,7 +32,6 @@ export function Skins() {
   const [tier, setTier] = useState(-1);
   const [gun, setGun] = useState(-1);
   const [store, setStore] = useState(true);
-  const [count, setCount] = useState(PAGE);
   const openSlug = useParam('set');
   const panel = useRef<HTMLDivElement>(null);
 
@@ -47,7 +45,6 @@ export function Skins() {
   [data, store, words, tier, gun]);
   const open = data?.sets.find(l => slug(l.n) === openSlug);
   const front = (l: Line) => (gun >= 0 && l.s.find(s => s[0] === gun)) || FRONT.map(g => l.s.find(s => data!.guns[s[0]] === g)).find(Boolean) || l.s[0];
-  const reset = <T,>(set: (v: T) => void) => (v: T) => { set(v); setCount(PAGE); };
 
   useEffect(() => { if (open) panel.current?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }, [open]);
 
@@ -87,22 +84,22 @@ export function Skins() {
       <Section id="vskTitle" title="Find a skin" jett="Search a name, or pick a tier and a gun. Skins don't make you better. They make you look better losing.">
         <div className="vsk-bar">
           <label className="lb-search" htmlFor="vskQ">
-            <input className="lb-search-input" id="vskQ" type="search" placeholder="Reaver, Prime, Kuronami…" autoComplete="off" spellCheck={false} maxLength={40} value={query} onChange={e => reset(setQuery)(e.target.value)} />
+            <input className="lb-search-input" id="vskQ" type="search" placeholder="Reaver, Prime, Kuronami…" autoComplete="off" spellCheck={false} maxLength={40} value={query} onChange={e => setQuery(e.target.value)} />
           </label>
-          <Pick label="Gun" value={gun} onChange={reset(setGun)} options={[{ value: -1, text: 'Every gun' }, ...(data?.guns || []).map((g, i) => ({ value: i, text: g }))]} />
+          <Pick label="Gun" value={gun} onChange={setGun} options={[{ value: -1, text: 'Every gun' }, ...(data?.guns || []).map((g, i) => ({ value: i, text: g }))]} />
           <div className="gs-seg" role="group" aria-label="Where it comes from">
-            <button type="button" aria-pressed={store} onClick={() => reset(setStore)(true)}>Store bundles</button>
-            <button type="button" aria-pressed={!store} onClick={() => reset(setStore)(false)}>Everything</button>
+            <button type="button" aria-pressed={store} onClick={() => setStore(true)}>Store bundles</button>
+            <button type="button" aria-pressed={!store} onClick={() => setStore(false)}>Everything</button>
           </div>
         </div>
         <div className="gs-seg vsk-tiers" role="group" aria-label="Tier">
-          <button type="button" aria-pressed={tier < 0} onClick={() => reset(setTier)(-1)}>All tiers</button>
-          {TIERS.map((t, i) => <button key={t.name} type="button" aria-pressed={tier === i} onClick={() => reset(setTier)(i)}><i style={{ background: t.color }} />{t.name}</button>)}
+          <button type="button" aria-pressed={tier < 0} onClick={() => setTier(-1)}>All tiers</button>
+          {TIERS.map((t, i) => <button key={t.name} type="button" aria-pressed={tier === i} onClick={() => setTier(i)}><i style={{ background: t.color }} />{t.name}</button>)}
         </div>
         {!data ? <p className="vtm-msg">{data === null ? "The skin list didn't load. Reload the page to try again." : 'Loading the skins…'}</p> : (
           <>
             <ul className="vsk-list">
-              {list.slice(0, count).map(l => (
+              {list.map(l => (
                 <li key={l.n}>
                   <Link to={{ search: '?set=' + slug(l.n) }} preventScrollReset aria-current={l === open || undefined} style={vars({ '--tier': TIERS[tierOf(l)].color })}>
                     <span><img src={pic(front(l))} alt="" loading="lazy" decoding="async" /></span>
@@ -112,7 +109,6 @@ export function Skins() {
               ))}
             </ul>
             {!list.length && <p className="vtm-msg">No skin line matches. Try Everything instead of Store bundles.</p>}
-            {list.length > count && <button type="button" className="xh-key vsk-more" onClick={() => setCount(count + PAGE)}>Show more ({list.length - count} left)</button>}
           </>
         )}
       </Section>

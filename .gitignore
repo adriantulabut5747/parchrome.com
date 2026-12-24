@@ -6,3 +6,4 @@ test-results/
 .legacy/
 public/
 tests/tmp/
+__pycache__/

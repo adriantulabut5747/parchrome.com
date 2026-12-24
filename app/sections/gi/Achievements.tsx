@@ -112,7 +112,6 @@ export function Achievements() {
             <ul className="aw-cards" id="awCards">
               {Array.from({ length: 8 }, (_, i) => <li key={i} {...wait}><span className="aw-card"><b>Namecard</b><small>Category</small></span></li>)}
             </ul>
-            <button type="button" className="gi-showall" id="awCardsAll" hidden />
           </section>
           {/* YOUR DATA: UIAF (uigf.org's achievement format, v1.1) in and out, so Snap.Hutao and the achievement scanners
                can fill the checklist. The file is also the backup. Only the UID check leaves the browser (Enka). */}

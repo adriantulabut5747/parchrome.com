@@ -28,6 +28,13 @@ Phase 1 (done):
   the same stylesheet as `11layout.js` / `11layout.css` today.
 - One page banner: every Clash of Clans, Valorant, Minecraft and Genshin page except the lobbies (and the clan and
   player profiles) uses `app/shell/PageBanner.tsx` with `page-banner.css`. Change it there, never per game.
+- Loading (Dec 24 2026, Clash of Clans first): the cube screen (`PageLoader.tsx`) shows when a visit starts or the game
+  changes, a skeleton (`PageSkeleton.tsx`) between two pages of one game. The skeleton is drawn from the page's real layout
+  (`skeleton.ts`), so there is nothing to redraw when a page changes. Both wait for the page's code, its `*.json` files
+  (counted for any code that calls `fetch`, `busy.ts`), fonts and the pictures on screen; live services show their own wait.
+  The first page of a visit opens at its own `load` at the latest. Every game's first page opens this way; the skeleton between pages
+  is turned on per game with `skeleton` on its `GameLayout`, plus its
+  layout's route in the trimming step of `after-build.mjs`.
 - Every address of today's site is built to its own HTML file (good for search engines and a fast
   first paint).
 - Back now closes the search, the phone sidebar and the More sheet (agreed
@@ -130,16 +137,17 @@ app/
                         copy, number boxes, copy buttons, useTabs)
     font.ts, text.ts    the game font drawn in a canvas, and & colour codes
     items.ts, firework.ts  item data and the firework maths shared by several tools
-    tools/              one file per tool (anvil ... seed map), TextEditor shared by
-                        book, sign and MOTD; seedmap.worker.ts draws the seed map off the page
+    RichText.tsx, styled.ts  the text box with styles and colours of tellraw, book and MOTD
+    player3d.ts         the 3D player of armor, skin editor and skin lookup
+    tools/              one file per tool (anvil ... seed map); seedmap.worker.ts draws the
+                        seed map off the page
     mob/                the mob generator; mob3d.ts keeps today's tested three.js engine
-    hub/                the tools and Java indexes and what the Java pages share:
-                        parts (search, chips, cards, command rows and their window,
-                        reveals), Gallery (picture viewer), News (Mojang's news and
-                        patch notes), versions.ts, Mcf (lines in the game font) and
-                        useSwirl (the portal)
-    java/               one file per Java page; Modpacks.tsx holds the lists that share
-                        one JSON file, worldInstall.ts the install walkthrough engine
+    hub/                the tools index, parts (command rows and their window, reveals,
+                        Modrinth), Gallery (picture viewer), News (Mojang's news and
+                        patch notes), versions.ts and Mcf (lines in the game font)
+    java/               the Resources pages: their index (Hub), one file per page,
+                        parts.tsx (search, cards, steps) and java.css they share,
+                        find.ts their rules, saves.ts where worlds are kept
     lobby/              the lobby: Lobby.tsx, data.ts (its fixed lists),
                         heroFx.ts (the Nether particles)
   shell/              the shared layout, one file per part
@@ -153,7 +161,8 @@ app/
 scripts/
   import-old-site.mjs reads today's site
   import-valorant.mjs turns today's Valorant data into app/data/valorant/*.json
-  after-build.mjs     writes /page as page.html so addresses keep no trailing slash
+  after-build.mjs     writes /page as page.html so addresses keep no trailing slash, and trims what a click
+                      downloads (trim-data.mjs)
   serve.mjs           local server that behaves like GitHub Pages / Netlify
 tests/parity/run.mjs  the tester
 ```
@@ -195,6 +204,12 @@ maker and gallery, instalock roulette, sensitivity, economy and quiz. They share
 `crosshairs.css`, `tools.css`), no longer match today's site, and the tester's clicks on them are gone. The walls
 behind the crosshairs (`sections/valorant/walls/`) are cropped from in-game screenshots.
 
+The agent pages were redone on Dec 24 2026 (`AgentPage.tsx`, `AgentGuide.tsx`, `agent.css`) and no longer match today's
+site. An agent with a guide in `sections/valorant/guides/` shows how to play, the lineups, the abilities, the round and good
+teammates; the others show their abilities. The lineups and the abilities share one `Bench`: rows beside the picked one on a
+wide page, and the picked one opening under its own row on a narrow one. The rows are grouped by site, which `siteOf()` in
+`guides/types.ts` reads from where the lineup lands.
+
 New in React (not on today's site, styles in `sections/valorant/newtools.css`):
 Economy Calculator, Valo Quiz, Skins & Bundles, Pro Teams, Lineups and Lineup Builder, plus three
 guides under `/articles/valorant/` (`app/tabs/pages/articles__valorant__*.tsx`, in
@@ -211,41 +226,76 @@ keep a copy in parcore.com's `site/icons/valorant-nav/`, or a fresh `import-old`
 won't have them.
 
 Rebuilt: all of Call of Duty: Mobile (8 pages), plus 2 new ones. The lobby
-(battle pass clock, store buttons, The Armory, meta builds, time to kill, this
-season, Field Kit, World Championship, official videos), Loadouts, Attachments,
+(popular builds, every page, the fastest guns, this season, three small tools,
+official videos; `node --test tests/codm.test.mjs`; its banner breathes and smokes in
+`sections/codm/scene.ts`, WebGL over the still picture, mask from
+`scripts/codm-banner-mask.py`), Loadouts (Multiplayer and Battle Royale: real builds, each
+with its creator's video, in `sections/codm/loadoutData.ts`), Attachments
+(builds in `sections/codm/builds.ts`, swapped by hand; `codm-guns.json` is no longer read),
 and the tools: bot checker, colour codes, gun stats and the season countdown.
+All tools (`sections/codm/Tools.tsx`) shows a small real piece of each one: a new
+tool = a card there and a row in `game-nav.json`; the outside links are `SITES`.
 New in React: Sensitivity (camera, firing and gyroscope for MP and BR, filled
 from one number, shared as a short code: `sections/codm/sensCode.ts`) and HUD
 Settings (two, three and four finger layouts and the fire modes). Their styles
 are `sections/codm/settings.css`. The live
 season comes from ggseason.com once per visit (`sections/codm/season.ts`) and
 the time-to-kill maths is one file (`sections/codm/ttk.ts`) for the lobby and
-Gun Stats. Their tester runs are named `codm...` (`--runs=codmLobby,...`).
+Gun Stats.
+Swap by hand each season: the dates and events in
+`sections/codm/timeline.ts`, their pictures `sections/codm/art/s11-*.webp`, the guns in
+`sections/codm/loadoutData.ts`, and `public/codm-season.json` for the season page. The game's logo is the
+Garena app icon: `public/icons/codm.png` is not committed, so after a fresh
+import copy `sections/codm/art/logo.png` over it (the same for Minecraft's App Store
+icon: `sections/mc/logo.png` over `public/icons/minecraft.png`). The pages' tester runs are named
+`codm...` (`--runs=codmGunStats,...`).
 
-Rebuilt: all of Clash Royale (5 pages). The lobby (Steal the crown, every page,
-crown decks, win conditions, the card wall), Decks (the finder, likes, share,
-the numbers under each deck), Cards (filters, grid and table, the win rate
-chart, the card panel with its deep link), the Deck Builder and the
-Leaderboard (search, filters, a drawer per player, pages, clans and the climb
+Rebuilt: all of Clash Royale (5 pages). The lobby and Decks are redesigned (Dec 23
+2026, so they have no parity run; `sections/cr/lobby.css` holds the pieces they
+share). Decks is a ranking, one row a deck, that opens for the big cards, likes and
+share. Cards (filters, grid and table, the win rate chart, the card panel with its
+deep link), the Deck Builder and the Leaderboard (search, filters, a drawer per player, pages, clans and the climb
 once the file has 100+ players). Data comes from `cr-cards.json`,
 `cr-decks.json` and `cr-top.json`, as today. Their tester runs are named
-`cr...` (`--runs=crLobby,crDecks,crCards,crBuilder,crBoard`).
+`cr...` (`--runs=crCards,crBuilder,crBoard`).
 
-Rebuilt: all of Minecraft (30 pages). The lobby (redesigned Dec 21 2026, so it has no
-parity run: a one-screen banner with the title, a slideshow of worlds and the
-live strip with Mojang's news at its foot, ten popular tools, three rows of
-packs, popular commands, the top 10 worlds and articles),
-the tools index and 19 tools (anvil, repair, circle, coordinates, beacon,
+Rebuilt: all of Minecraft (35 pages). None has a tester run any more: every page is
+redesigned. The lobby (Dec 24 2026: a one-screen banner with the title, a slideshow of worlds and the
+live strip with Mojang's news at its foot, ten popular tools, three lists of six
+packs, popular commands, the top 10 worlds and the articles you can read; every world and pack names who made it and
+the site it is on),
+the tools index and 24 tools (anvil, repair, circle, coordinates, beacon,
 armor, potion, colour codes, tellraw, book, sign, MOTD, enchanted item,
-fireworks, banner, skin editor, skin lookup, seed map, mob generator), and the
+fireworks, banner, skin editor, skin lookup, seed map, mob generator, and new on Dec 24:
+crafting recipes, villager trades, ore finder, target selector, XP calculator), and the
 Java pages (index, commands, resource packs, shaders, mods, data packs, seeds,
 worlds, the Hardcore world). A few engines keep today's tested code inside the
 React pages rather than being rewritten: the mob generator's 3D view, the
-worlds install walkthrough, the lobby's Nether particles,
-and the seed map's world generation (in a worker). Their tester runs are named
-`mc...` (`--runs=mcCommands,mcSeeds,...`); they answer Mojang, the
-launcher news, mc-heads, PlayerDB, the skin textures and Modrinth with the same
-made-up data on both sites.
+lobby's Nether particles,
+and the seed map's world generation (in a worker).
+All of them are redesigned (Dec 23 and 24 2026) on one bench (`sections/mc/Bench.tsx`, `bench.css`: the picture and
+Copy on the left, the controls on the right, one column on phones), and the tools index (`hub/Hubs.tsx`) lists them under
+what they are for. A choice lies sunken and the picked one is a raised grey key, never white (Adrian's rule). `node tests/mc-bench.mjs
+[address]` uses the anvil, armor, banner, beacon and book tools and the nine from repair to seed map in a browser; what
+the nine must make is in `tests/mc-bench.json` (taken from their old pages for the same steps). Colour codes,
+coordinates, enchanted item, firework and the mob generator share `tools/makers.tsx` and `makers.css`; the mob page's own
+look is in `mob/mob.css` (its engine still drives the page by ids, so keep those).
+`node tests/mc-tools.mjs [address]` uses all five in a browser and compares 132 commands with the ones the pages gave
+before the redesign (`tests/mc-tools.expected.json`).
+Under a tool stand its extras (Dec 24 2026, `sections/mc/Ready.tsx`): `Ready` = designs one click opens in the tool, `Notes` =
+short tips with a picture, `Pixels` = a small picture in whole game pixels. Their words and numbers are in `tools/designs.ts`
+and `mob/ready.ts`. They switch on their own width (`@container more`), not the window's. `node tests/mc-ready.mjs [address]
+[tool,tool]` clicks every design and tile and fails on a warning, a missing picture or an "undefined".
+Every tool has its own banner picture, `sections/mc/scenes/<last part of its address>.webp` (Hero.tsx finds it; the villagers'
+are in `tools/villagers/`). They are our own renders of the game's blocks and mobs, 1600x560. A new tool needs one, plus an
+icon: `node --test tests/mc.test.mjs` says which is missing. Icons the import has wrong or not at all are in `sections/mc/icons/`.
+The Resources pages (`/minecraft/java/...`, `sections/mc/java/`) are redesigned too (Dec 23 2026), on the same look: the
+banner, one search with one row of filters, clean cards, every one shown (Adrian wants no "Show all" to click), then how to install one. What they
+share is in `parts.tsx` and `java.css`. Cards draw other sites' pictures through wsrv.nl at a card's size (15 KB instead of
+up to 5 MB) and fall back to the original. The lists are ours, in `app/data/mc/` (worlds, packs, shaders, modpacks, datapacks, seeds, commands;
+the tools' recipes, trades and ores too, taken from the 26.4.1 game files). The filters' names are in `find.ts` so nothing moves while a list loads: change
+them together with the file. A command written the old way says up to which Java version it works. Tests:
+`node --test tests/mc-java.test.mjs` (rules and files) and `node tests/mc-java-pages.mjs` (in a browser). No tester runs.
 
 The live parts come from hosts the tester may not reach (our Worker, HenrikDev,
 VLR, ggseason), so its gesture runs answer those calls with the same made-up data on both
@@ -277,11 +327,8 @@ Deliberate differences from today's site:
   today it printed the code for the number instead of the number.
 - Clash Royale's card panel keeps its arrow keys after the first step; today
   the panel lost its focus when it redrew, so only the first press worked.
-- Minecraft: "Clear filters" on worlds, mods and the other lists always clears.
-  Today it clicked the All chip, which a search with no results had switched
-  off, so with another chip on it left "0 of 40 worlds" showing.
-- Minecraft: the copy handler that today's page put on every `.mch-copy` also
-  caught "Clear filters"; it isn't carried over.
+- Minecraft: no tab row under the banner, no FAQs, and the Clash of Clans layouts pages' ground instead of the
+  stone, slate and dirt pictures (`app/sections/mc/page.css`).
 - Minecraft: the Sign tool's colour switch shows as pressed when on, and the
   menu key on the Seed Map and Mob pages is marked up as on every other page.
 - Minecraft: the command window and the picture viewer close with Back (as the
@@ -316,26 +363,68 @@ character pages: `node scripts/genshin-artifact-picks.mjs`.
 
 The lobby `/mobile-legends/` (`routes/ml/`, `sections/ml/`): the banner and tools list (`Lobby.tsx`), the
 tier list, bans and hero numbers (`Meta.tsx`), the roulette and the two calculators (`Calcs.tsx`, their
-maths in `calc.ts`) and the dates (`Events.tsx`). The six Meta pages have their own addresses, listed in
+maths in `calc.ts`) and the dates (`Events.tsx`). The five Meta pages have their own addresses, listed in
 `routes/ml/rebuilt.ts` and drawn by `routes/ml/tool.tsx`: Hero Stats, Tier List, Counter Picks, Draft
-Helper, Hero Builds and M8 Worlds. They share `tools.tsx` (head, hero card, hero grid, sheet), `tools.css`
-and `pairs.ts` (who beats whom and the draft's advice). The menu's calculators and roulette are links to
-sections of the lobby; the others say Soon (`soon` in `game-nav.json`). Its pictures are in `art/`, so
+Helper and M8 Worlds. The tier list is one table everywhere (`Tiers.tsx`, `tiers.css`): the lobby, its own page and the home page, by picks first.
+The tier list makers have the same look: Clash of Clans and Genshin share `sections/tierboard.css` and `sections/tierColours.ts`, this game's is
+`maker.css`; each one's saved picture draws the same board. The Meta pages share `tools.tsx` (head, hero card, hero grid, sheet), `tools.css`
+and `pairs.ts` (who beats whom and the draft's advice). Heroes (`Heroes.tsx`, `hero.css`) lists all 134;
+each has its own page (`routes/ml/hero.tsx`, `Hero.tsx`) with builds, a video, skills, combos and matchups, put together at build time by
+`hero.server.ts`. A new hero also needs its line in `added.json`, `search.json` and `ml-videos.json`: the test names the one that is missing. The list's own path ends in a slash in `added.json`, as every page with pages under it must, or the built site answers 404 for it.
+Items (`routes/ml/items.tsx`, `ItemsPage.tsx`, `items.ts`) has three views: every item, what to buy against a team, and a set of six with its sums and a link. The plain words (`SAY`)
+and the answers to a team (`ANSWER`) are ours: read both again after a patch that changes items. The rest is `app/data/ml-items.json`, which only that page loads.
+Emblems (`routes/ml/emblems.tsx`, `EmblemsPage.tsx`) shows the sets Mythic players take on a hero, read from the builds at build time by `emblems.server.ts`, and who plays the set in the shrine (`players`). What the 7 emblems and 26 talents
+do is typed in `emblems.ts`, for the heroes' pages too, as Moonton's own list is behind the patches: check it with every big patch. The stone shrine is our own 3D scene (`scripts/ml-shrine/`, made with the steps of
+`scripts/ml-room/README.md` and its `kit.py`, then `python pictures.py <work>`); the emblem's and the talents' light are pictures of their own, coloured by the page.
+Battle Spells (`routes/ml/spells.tsx`, `SpellsPage.tsx`) has its words and numbers in `spells.ts`, typed by hand: check them, and `changed`, with every big patch. The videos are one YouTube video (`VIDEO`) cut into a part per spell by its seconds (`clip`), with stills in `art/spells`: when a newer one replaces it, change the id, all twelve parts and the stills. Who takes which spell comes from the builds (`spells.server.ts`).
+Ranks (`RanksPage.tsx`) has its rules and the season reset in `ladder.ts`. Moonton gives no list for the reset, so it holds what players' charts say: check it when a season turns.
+Its stairs are our own 3D scene (`scripts/ml-stairs/`, see `scripts/ml-room/README.md`), lit live by `room.ts` like the war room.
+Skins (`routes/ml/skins.tsx`, `SkinsPage.tsx`, `skins.ts`) lists every skin by year from `app/data/ml-skins.json`, which only that page loads.
+Each hero's guide carries its own skins, read at build time (`SkinLook.tsx` is the panel both pages use).
+The Rank Tracker (`RankTracker.tsx`, `rank.ts`)
+signs a player in with a code from their game mail through Rone Arena, straight from the browser; the pass and the graph stay in
+`localStorage` (`ml-rank`), or lets them type their rank instead. There is no win rate or match history to show: Moonton closed that service on June 30, 2026. The Strategy Planner (`Planner.tsx`, `Board.tsx`,
+`plan.ts` for the plan itself, `view.ts` for the tilted map, `planPicture.ts` for the picture to share) keeps plans in `localStorage`
+(`ml-plans`) and puts the whole plan in the link, so nothing is stored by us. It has eight tools (Move, Heroes, Draw, Mark, Text, Turrets,
+Point, Erase; phones held upright leave out Point), named Undo and Redo keys, and a full screen with every tool and a zoom; an iPhone has no full
+screen for a page, so there it lies over everything as a popover. Marks and colours are kept by number: only ever add at the end of
+`MARKS` and `INKS`. Its ready plans are in `plans.ts` and its map is the
+game's own picture, see `scripts/ml-map/README.md`. Map and Timers (`LiveMap.tsx`, `map.css`) runs one match clock over the same map: every camp, turret,
+Turtle and Lord comes and goes at the times in `things.ts`, which need a check with every big patch. The Win Rate Calculator (`WinRatePage.tsx`), the Star Calculator (`StarPage.tsx`), the Hero Roulette (`RoulettePage.tsx`) and the Rank Tracker
+stand in one war room (`WarRoom.tsx`, `warroom.css`) with ten lamps: your next ten matches, the heroes that landed, or your last ten rank changes.
+`room.ts` mixes their light live and `scripts/ml-room/README.md` says how the room is made. Both calculators list every answer
+under the room, from the sums in `calc.ts`; the list follows once a slider rests, so a drag stays smooth. The Tier List Maker (`MakerPage.tsx`, `maker.ts`, `makerPicture.ts`) keeps
+lists in `localStorage` (`ml-tier-lists`) and puts the whole list in the link; colours go by number, so only ever add at the end of `COLOURS`, and each must be readable as text on the dark board (tested). The
+Name Maker (`NamePage.tsx`) has its letters, frames, signs and name ideas in `names.ts`; the twists on a typed name (PARKOUR as PARCORE, P4RC0RE, PA CORE) are rules in `twist.ts`, no AI and no server; the game's loading screen, match, result and profile under it are `InGame.tsx`, on pieces cut from real screenshots (`art/ingame/`), and the squad's short name is never part of the copied name; Moonton publishes no length or list of letters, so the page says
+what players report. Redeem Codes (`CodesPage.tsx`, `codes.ts`) reads `app/data/ml-codes.json`. Menu entries without a page say Soon (`soon` in `game-nav.json`). Its pictures are in `art/`, so
 they are committed.
 
 - `node scripts/ml-stats.mjs` fetches fresh hero numbers from Moonton into
   `app/data/mobile-legends.json`. The page shows the dates they cover. Moonton counts Mythical Glory and
   Immortal as one group.
 - `node scripts/ml-meta.mjs` fetches the rest: `pairs` (counters and teammates, Moonton), `builds` (Rone
-  Arena API, which asks for the credit line on the page and no commercial use) and `m8` (Liquipedia, CC
-  BY-SA, credited on the page). With no argument it does all three. During the M8 run
-  `node scripts/ml-meta.mjs m8` after each day of play, or the results stay where they are.
+  Arena API, which asks for the credit line on the page and no commercial use), `heroes` (skills, their pictures
+  and combos, Moonton) and `m8` (Liquipedia, CC BY-SA, credited on the page). With no argument it does all of them. During the M8 run
+  `node scripts/ml-meta.mjs m8` after each day of play, or the results stay where they are. `node scripts/ml-meta.mjs items`, after `builds`, makes
+  `ml-items.json` and the item pictures. Moonton lists no prices or recipes and is behind the last patches, so both are typed in the script (`SHOP`, and `LATE` for the
+  words and stats it still has wrong): check them with every patch that changes items. It says so when a line of `LATE` is no longer needed.
+- `python scripts/ml-skins.py` (needs Pillow) adds new skins to `app/data/ml-skins.json` and their pictures to the uncommitted `public/ml-skins/`
+  (54 MB): run it after a fresh import, and when a month brings new skins. What the open lists get wrong is put right in its `FIX`.
+- `app/data/ml-videos.json` is picked by hand: up to four videos per hero. The first is the main one and covers the passive, every skill,
+  combos, items, the emblem, the battle spell and how to play; the rest sit under it to switch to (`lacks` names what one leaves out, and
+  the page says so). After a hero is reworked, its videos are old: swap them.
+- `app/data/ml-codes.json` is swapped by hand, best every week or two: read the lists it names again, move codes that are over to `dead`, set `checked` and
+  the lists' dates, and swap the free event rewards (one past its `to` date leaves the page by itself). After 14 days the page says how old the check is.
 - Season, patch and tournament dates are typed in `sections/ml/data.ts`: change them when a season starts.
 - The menu icons are drawn into the uncommitted `public/icons/ml/`: after a fresh import run
   `node scripts/ml-icons.mjs`.
-- `python scripts/ml-stage.py` draws the velvet stage behind the lobby's banner (`art/drape.webp`, `art/valance.webp`).
-  Dori herself (`art/dori.webp`) is cut by hand from her full "Shepherd of Smiles" splash on Liquipedia, as Moonton's own
-  cutout fades out on the left.
+- The lobby's banner is Fanny in her Skylark skin: `art/fanny.webm` (see-through left of the forest), `art/fanny.mp4` (phones, cut to
+  what they show) and `art/fanny.webp` (the first frame, also what Safari and people who turn motion off keep). They are made from
+  Liquipedia's `Fanny_Skylark_Skin_V2.jpg`, which is not in the repo: `python scripts/moving-fanny/1-parts.py <that picture>` cuts her out
+  and paints the forest behind her, then `python scripts/moving-fanny/2-move.py` draws the 16 second loop (`2-move.py 0,120` draws
+  only those frames, to look at). The slanted edge is part of the picture; `lobby.css` places it.
+  Beside her, the five slots show the hero that wins most in each lane (`best` in `data.ts`). A new hero whose face is not near the
+  middle of its picture needs a line in `FACE` in `Lobby.tsx`, or its slot cuts the face off.
 - `node --test tests/ml.test.mjs` checks the maths, the draft's advice, the tiers and that the data files are
   complete.
 
@@ -377,16 +466,28 @@ game pages, and as this page has no section panel, the PC sidebar (`DeskNav.tsx`
 and names each game (1341px and wider; on every other page the same list opens over the panel while the pointer
 or keyboard focus is on the icons). The pictures made for this page are in `art/`, so they are committed.
 
-Phones show Jett as his GIF. PCs show the same moves sharp: `art/jett.webm`, a see-through video, over its own first
+Phones (640px and under) show Jett as one square picture as wide as the screen, sunk into the ground under the title: `art/jett-phone.mp4` over its
+first frame `art/jett-phone.webp`, both made by `scripts/moving-jett/phone.sh`. Upright tablets (641 to 970px) use the PC banner. Up to 970px "Your day" is
+one list in time order instead of the dial (`Timeline` in `Day.tsx`; `weekAndLater` in `events.ts` splits it), Trending is one big card over a list, and all
+eight games stand right under the search.
+
+PCs show the same moves sharp: `art/jett.webm`, a see-through video, over its own first
 frame `art/jett.webp`, which stays for reduced motion and for Safari (it can't play see-through WebM).
 `scripts/moving-jett/make.sh` makes both from the GIF and the full-size cut-out, which is not in the repo; its
 first lines say what it needs and which steps suit another character.
 
-On PCs Jett takes turns with Clash of Clans' Archer Queen, one a visit (`turn.ts`; a visit is a tab). She is `art/queen.webm` and
-`art/queen.webp`, made in Blender by `scripts/moving-queen/make.sh` from one still of Supercell's fan kit. Behind her,
+On PCs Jett, Clash of Clans' Archer Queen and Genshin's Arlecchino take turns in that order, one a visit (`turn.ts`; a visit is a tab;
+only the character whose turn it is gets loaded: `CAST` in `Home.tsx`). The Queen is `art/queen.webm` and `art/queen.webp`, made in Blender by `scripts/moving-queen/make.sh` from one still of Supercell's fan kit. Behind her,
 in place of the V and the marks, are a moon, a misty pine wood and slow mist, all in the banner's reds (the same script; placed in
-`home.css` so that the clearing and the moon stay behind her head). Every character stands on the same red. To see the other one,
-open the page in a new tab.
+`home.css` so that the clearing and the moon stay behind her head).
+
+Arlecchino is `art/arlecchino.webm` and `art/arlecchino.webp`, made the same way by `scripts/moving-arlecchino/make.sh` from her official picture on
+HoYoverse's site, whose terms don't allow changing it without their permission. Her loop is 16 seconds, with one flame in her hand. Behind her is
+`art/city.webp`, the Court of Fontaine in the mist, modelled in Blender by the same script. She reaches towards the search, so `home.css` places her
+from the search's right edge; look at 971, 1240, 1440 and 1920 wide after any change there.
+
+Every character stands on the same red. To see the next one, open the page in a new tab; to see a certain one, set `pc-home-hero` in the
+session storage to its name in `turn.ts` and reload. A new character needs a name there, a line in `CAST`, what stands behind it, and its place in `home.css`.
 
 On PCs the title sits on a black panel (`.hh-wall`) cut at the slant of the V, with red behind Jett. Its font is the
 site's `Orbitron Title`.
@@ -396,6 +497,15 @@ with the wind, all of it barely visible, faintest behind the words. Nothing foll
 so new text needs no change there. `art/wall.webp`, the brushwork of the panel, comes from `scripts/moving-jett/backdrop.py`. Her
 entrance (the V slides in, then she does) plays once a visit (`pc-home-in` in the session storage). With reduced motion
 all of it stands still; phones get none of it. If the wind in the video moves, change `BLOWS` in `scene.ts`.
+
+Under the banner come nine sections to play with or look things up in, each on the site's own data: Mobile Legends meta (picks, bans, win rates, risers and the
+top tiers by picks), Winning right now (Town Hall 19 armies, the maps in Valorant's ranked queue), A base and an army, Try a crosshair, Your next world (Minecraft seeds),
+Count their elixir, Who keeps beating you? (the Tekken guides), Test your luck (Genshin wishes) and Did you know?. Each is one file in `play/`,
+loaded by `Play.tsx` when the reader is about 1000px away, so the first screen stays light. The styles are `play.css`; the odds and sums are `play/rules.ts`
+and `sections/gi/odds.ts` (shared with the Wish Simulator), tested in `tests/home.test.mjs`. Best scores stay in the browser
+(`pc-home-range`, `pc-home-elixir`), as does the Town Hall (`pc-home-th`). To add one: a file in `play/`, a `<Play>` line in `Home.tsx`, and its height
+in `play.css` (`--h` on PCs, `--hm` on phones). That height is held until the data is in (`is-wait` on the body), so nothing below it jumps.
+By hand: when a new Town Hall comes, change the armies in `play/Now.tsx` and the list in `play/TownHall.tsx`.
 
 Clash of Clans and Clash Royale dates repeat, so they are worked out; Genshin's come from
 `genshin-feed.json` and the CODM season from ggseason.com (no data, no row). Riot publishes no act

@@ -4,6 +4,7 @@
 import { GameLayout } from '~/shell/GameLayout';
 import type { Route } from './+types/layout';
 import { MC_STYLES, isRebuiltMc } from './rebuilt';
+import '~/sections/mc/page.css';
 
 export async function loader() {
   const { sectionStyles } = await import('~/legacy/load.server');

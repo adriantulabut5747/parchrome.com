@@ -1,7 +1,8 @@
 // The three number sections. They share one rank with the rest of the page, so they can never disagree.
 import { useState } from 'react';
-import { ban, bans, DAYS, few, H, ix, kindsOf, matches, pick, plays, ranked, rankName, shortRank, SORTS, thin, tiers, win, type By, type Rank, type Sort } from './data';
+import { ban, bans, DAYS, few, H, ix, kindsOf, matches, pick, plays, ranked, rankName, shortRank, SORTS, thin, win, type By, type Rank, type Sort } from './data';
 import { Arrow, Face, Head, KindTabs, PerRank, RankTabs, Say, splash, Tabs, toolLink } from './parts';
+import { TierTable } from './Tiers';
 import './meta.css';
 
 export interface RankProps { rank: Rank; setRank: (r: Rank) => void }
@@ -9,10 +10,9 @@ const DORI = ix('Dori'), ALL = H.map((_, i) => i);
 
 export function TierList({ rank, setRank }: RankProps) {
   const [sort, setSort] = useState<Sort>('pick'), [by, setBy] = useState<By>('lane'), [lane, setLane] = useState('All'), [seen, setLook] = useState<number | null>(null);
-  const { f } = SORTS[sort], { rows, out } = tiers(sort, rank), list = ranked(f, rank);
+  const { f } = SORTS[sort], list = ranked(f, rank);
   // a lane dims the others where they stand, so the list keeps its shape
   const off = (i: number) => !plays(i, lane), look = seen ?? list.find(i => !off(i))!;
-  const Btn = (i: number) => <li key={i}><button type="button" aria-label={`${H[i].n}, ${sort === 'pick' ? 'picked' : 'wins'} ${f(i, rank)}%`} aria-pressed={i === look} disabled={off(i)} onPointerEnter={() => setLook(i)} onFocus={() => setLook(i)} onClick={() => setLook(i)}><Face i={i} s={42} /></button></li>;
   return (
     <section className="mb-sec" id="tiers" aria-labelledby="tlT">
       <Head id="tlT" title={`Tier list by ${sort}s.`} action={<a className="mb-key" href={toolLink('tier-list')}>Full tier list<Arrow /></a>}
@@ -26,13 +26,7 @@ export function TierList({ rank, setRank }: RankProps) {
           <KindTabs by={by} setBy={setBy} value={lane} on={v => { setLane(v); setLook(null); }} />
           <p className="ht-look" aria-live="polite"><Face i={look} s={38} /><b>{H[look].n}</b><span>Pick <i className="mb-num">{pick(look, rank).toFixed(2)}%</i></span><span>Win <i className="mb-num">{win(look, rank).toFixed(1)}%</i></span><span>Ban <i className="mb-num">{ban(look, rank).toFixed(1)}%</i></span></p>
         </div>
-        {rows.map((x, k) => (
-          <div className="ht-row" key={x.t}>
-            <h3 className={'ht-k ht-k' + k}>{x.t}<small>{x.note}</small></h3>
-            <ul>{x.list.map(Btn)}{!x.list.length && <li className="ht-none">Nobody here right now.</li>}</ul>
-          </div>
-        ))}
-        {out.length > 0 && <div className="ht-row"><h3 className="ht-k ht-k5">?<small>Too few games</small></h3><ul>{out.map(Btn)}</ul></div>}
+        <TierTable small sort={sort} rank={rank} tile={(i, inside) => <button type="button" aria-label={`${H[i].n}, ${sort === 'pick' ? 'picked' : 'wins'} ${f(i, rank)}%`} aria-pressed={i === look} disabled={off(i)} onPointerEnter={() => setLook(i)} onFocus={() => setLook(i)} onClick={() => setLook(i)}>{inside}</button>} />
       </div>
     </section>
   );

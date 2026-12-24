@@ -1,0 +1,94 @@
+/* Ranks. The stairs are one picture, 2200 by 1640; --u is one of its pixels, so everything on them keeps its place at any size.
+   The top 400 are bare wall: a phone has its title there, a PC hides them behind the bars. */
+/* the page starts behind the bars: --bar is what they cover, 48px of it from base.css */
+.rs-top { --bar: 48px; position: relative; padding-bottom: 20px; overflow: clip; }
+.rs-head { position: absolute; inset: var(--bar) 0 auto; z-index: 2; padding: var(--head-top) var(--side) 0; pointer-events: none; }
+.mb .rs-head .tp-t { text-shadow: 0 2px 3px rgba(0, 0, 0, 0.7), 0 4px 26px rgba(0, 0, 0, 0.8); }
+.mb .rs-head .tp-sub { max-width: min(42ch, 34cqw); color: #dfe3ea; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 14px rgba(0, 0, 0, 0.9); }
+.rs-scene { --w: min(100cqw, 1760px); container-type: inline-size; position: relative; width: var(--w); aspect-ratio: 2200 / 1640; margin: calc(var(--w) * -400 / 2200) auto 0; }
+.mb .rs-room { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(#000 86%, transparent); mask: linear-gradient(#000 86%, transparent); }
+.rs-scene canvas { opacity: 0; } .rs-scene canvas.is-on { opacity: 1; }
+@container mb (min-width: 1761px) { .mb .rs-room { -webkit-mask: linear-gradient(#000 86%, transparent), linear-gradient(90deg, transparent, #000 8% 92%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(#000 86%, transparent) intersect, linear-gradient(90deg, transparent, #000 8% 92%, transparent); } }
+
+/* a rank: the whole alcove is the button, its badge on the stand and its name on the front of the step */
+.rs-scene button { --u: calc(100cqw / 2200); position: absolute; left: calc((var(--x) - 76) * var(--u)); top: calc((var(--y) - 40) * var(--u)); width: calc(152 * var(--u)); height: calc(262 * var(--u)); padding: 0; border: 0; border-radius: calc(76 * var(--u)) calc(76 * var(--u)) 6px 6px; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rs-scene button img { position: absolute; left: calc((76 + var(--s)) * var(--u)); bottom: calc(31 * var(--u)); width: calc(108 * var(--u)); height: auto; transform: translateX(-50%); transform-origin: 0 100%; filter: brightness(0.34) saturate(0.55); transition: filter 0.45s ease, scale 0.35s var(--lb-ease); }
+.rs-scene .is-lit img { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.55)); }
+.rs-scene [aria-pressed='true'] img { scale: 1.16; }
+.rs-scene button span { position: absolute; left: calc((76 + var(--nx)) * var(--u)); top: calc((var(--ny) + 40) * var(--u)); transform: translate(-50%, -50%); font: 600 clamp(12px, 1.16cqw, 16px)/1 'Sora', sans-serif; white-space: nowrap; color: #868d99; text-shadow: 0 1px 3px #000; transition: color 0.3s ease; }
+.rs-scene button i { font-style: normal; } .rs-scene button i + i { display: none; }
+.rs-scene .is-lit span { color: #e2d6c0; } .rs-scene [aria-pressed='true'] span { font-weight: 800; color: #fff; }
+@media (hover: hover) { .rs-scene button:hover img { filter: brightness(1.08); } .rs-scene button:hover span { color: #fff; } }
+
+/* where you stand, on the bare wall under the stairs */
+.rs-you { position: absolute; right: max(var(--side), calc(50% - 780px)); bottom: 14px; z-index: 2; display: grid; width: 33cqw; max-width: 520px; }
+.rs-you b { display: block; font: 900 clamp(24px, 2.8cqw, 40px)/1.05 var(--orb); text-transform: uppercase; color: #fff; }
+.rs-you p span { display: block; margin-top: 7px; font: 400 15px/1.4 'Sora', sans-serif; color: #d4d6da; } .rs-you p i { font-style: normal; font-weight: 800; color: #fff; }
+.rs-you .cx-rank { margin: 14px 0 6px; } .rs-you .cx-rank select, .rs-you .cx-num { height: 40px; font-size: 15px; }
+.rs-you .cx-bar { height: 34px; margin: 0; }
+.rs-you > a { display: inline-flex; align-items: center; gap: 8px; justify-self: start; margin-top: 4px; font: 600 14px/1.3 'Sora', sans-serif; color: #d4d6da; } .rs-you > a:hover { color: #fff; } .rs-you > a:hover .mb-arrow { transform: translateX(3px); }
+
+/* ---------- at your rank ---------- */
+.rs-at.mb-sec { margin-top: 64px; }
+.mb .rs-at dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rs-at dl > div { display: flex; flex-direction: column; padding: 22px 22px 24px; } .rs-at dl > div + div { border-left: 1px solid rgba(255, 255, 255, 0.07); }
+.rs-at dt { font: 500 13.5px/1.35 'Sora', sans-serif; color: #a2a7b0; }
+.rs-at dd > b { display: flex; align-items: center; gap: 8px; min-height: 46px; margin-top: 10px; font: 800 22px/1.15 'Sora', sans-serif; color: #fff; } .rs-at dd > b.mb-num { font-size: 28px; }
+.rs-at dd i { font: 800 28px/1 var(--ox); } .rs-at em { font: 700 16px/1.3 'Sora', sans-serif; } .rs-row img { flex: none; margin: 0 -3px; }
+.rs-at dd > span { display: block; margin-top: 10px; font: 400 14px/1.55 'Sora', sans-serif; color: #b4b9c1; text-wrap: pretty; }
+
+/* ---------- every star ---------- */
+.rs-way { padding: 8px; }
+.rs-way li { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: center; gap: 18px; padding: 8px 10px; border-radius: 8px; }
+.rs-way li:nth-child(odd) { background: var(--lb-row); } .rs-way li.is-you { background: var(--lb-raise); box-shadow: var(--lb-btn); }
+.mb .rs-way h3 { display: flex; align-items: center; gap: 14px; font: 700 15.5px/1.2 'Sora', sans-serif; color: #f2f3f5; }
+.rs-way small { display: block; margin-top: 5px; font: 400 13px/1.2 'Sora', sans-serif; color: #a2a7b0; }
+.rs-way li > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; } .rs-way li > .is-long { grid-template-columns: minmax(0, 1fr); }
+.rs-way button { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); cursor: pointer; transition: background-color 0.15s ease; }
+.rs-way button:hover { background: #1d1f24; } .rs-way button[aria-pressed='true'] { box-shadow: var(--lb-ring-well), 0 0 0 2px rgba(240, 196, 122, 0.75); }
+.rs-way button b { font: 700 14px/1 var(--ox); color: #a2a7b0; } .rs-way button[aria-pressed='true'] b { color: #fff; }
+.rs-pips { --w: 14px; flex: none; width: calc(var(--n) * var(--w)); height: 14px; background: linear-gradient(90deg, #f0c47a calc(var(--f) * var(--w)), #3b3e47 0); -webkit-mask: var(--star) 0 0 / var(--w) 14px repeat-x; mask: var(--star) 0 0 / var(--w) 14px repeat-x;
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 .8l1.9 4 4.3.5-3.2 3 .9 4.3L7 10.5l-3.9 2.1.9-4.3-3.2-3 4.3-.5z'/%3E%3C/svg%3E"); }
+/* Mythic has no divisions: 25 stars to a row, and the picture of one is a twenty-fifth of it */
+.rs-way .is-long button { flex-direction: column; justify-content: center; gap: 5px; } .is-long .rs-pips { container-type: inline-size; width: 100%; -webkit-mask: none; mask: none; background: none; }
+.is-long .rs-pips::before { content: ''; display: block; height: 14px; background: linear-gradient(90deg, #f0c47a calc(var(--f) * 4cqw), #3b3e47 0); -webkit-mask: var(--star) 50% 0 / 4cqw 14px repeat-x; mask: var(--star) 50% 0 / 4cqw 14px repeat-x; }
+.is-long span { font: 500 14px/1 'Sora', sans-serif; color: #a2a7b0; } .is-long [aria-pressed='true'] span { color: #fff; }
+
+/* ---------- the reset ---------- */
+.rs-reset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(10, auto); padding: 8px; column-gap: 8px; }
+.rs-reset li { display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.15fr); align-items: center; gap: 12px; min-height: 48px; padding: 5px 12px 5px 8px; border-radius: 8px; color: #7d8490; } .rs-reset li:nth-child(odd) { background: var(--lb-row); }
+.rs-reset li > span { display: flex; align-items: center; gap: 10px; font: 600 14px/1.3 'Sora', sans-serif; color: #c9ccd2; } .rs-reset li > span:last-child { color: #f2f3f5; } .rs-reset img { flex: none; } .rs-reset i { font-style: normal; white-space: nowrap; }
+.rs-reset li.is-you { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; } .rs-reset .is-you > span { color: #fff; }
+
+/* ---------- who wins there ---------- */
+.rs-heroes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.rs-heroes a { position: relative; display: block; overflow: clip; } .rs-heroes a > img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%; transition: transform 0.45s var(--lb-ease); animation: tl-fade 0.35s ease; }
+.rs-heroes a::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(10, 11, 13, 0.94) 78%); }
+.rs-heroes span { position: absolute; inset: auto 14px 14px; z-index: 1; } .rs-heroes b { display: block; font: 800 17px/1.2 'Sora', sans-serif; color: #fff; }
+.rs-heroes small { display: flex; align-items: center; gap: 6px; margin-top: 7px; font: 500 13.5px/1 'Sora', sans-serif; color: #d4d6da; } .rs-heroes .mb-num { margin-left: auto; font-style: normal; font-size: 16px; font-weight: 700; color: #fff; }
+@media (hover: hover) { .rs-heroes a:hover > img { transform: scale(1.05); } }
+
+@container mb (max-width: 1080px) {
+  .rs-at dl > div { padding: 20px 18px 22px; } .rs-way li { grid-template-columns: 210px minmax(0, 1fr); } .rs-pips { --w: 12px; } .rs-way button { padding: 0 9px; }
+}
+/* narrower than this the alcoves get too small to tap: the stairs keep their height and slide sideways to your rank */
+@container mb (max-width: 940px) {
+  .mb .rs-head .tp-sub { max-width: none; }
+  .rs-view { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } .rs-view::-webkit-scrollbar { display: none; }
+  .rs-scene { --w: calc((clamp(456px, 66svh - 44px, 656px) + var(--head-top)) * 2200 / 1640); margin-top: 0; } .rs-scene button i { display: none; } .rs-scene button i + i { display: inline; }
+  .rs-you { position: relative; right: auto; bottom: auto; width: auto; max-width: none; margin: -26px var(--side) 0; } .rs-you b { font-size: 28px; }
+  .rs-at.mb-sec { margin-top: 48px; }
+  .mb .rs-at dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rs-at dl > div:nth-child(3) { border-left: 0; } .rs-at dl > div:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .rs-heroes { grid-template-columns: repeat(6, minmax(0, 1fr)); } .rs-heroes li { grid-column: span 2; } .rs-heroes li:nth-child(n + 4) { grid-column: span 3; } .rs-heroes li:nth-child(n + 4) img { aspect-ratio: 5 / 4; }
+}
+@container mb (max-width: 760px) {
+  .rs-way li { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 8px; }
+  .rs-reset { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-template-rows: none; }
+}
+@container mb (max-width: 520px) {
+  .mb .rs-at dl { grid-template-columns: minmax(0, 1fr); } .rs-at dl > div { padding: 16px 18px 18px; } .mb .rs-at dl > div + div { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); } .rs-at dd > b { min-height: 0; margin-top: 8px; } .rs-at dd > span { margin-top: 7px; }
+  .rs-way { padding: 4px; } .rs-way li > div { gap: 4px; } .rs-way button { flex-direction: column; justify-content: center; gap: 6px; height: 48px; padding: 0; } .rs-pips { --w: 11px; } .is-long button { padding: 0 8px; }
+  .rs-reset { padding: 4px; } .rs-reset li { grid-template-columns: minmax(0, 1fr) 14px minmax(0, 1fr); gap: 8px; padding: 5px 8px 5px 6px; } .rs-reset li > span { gap: 7px; font-size: 13px; } .rs-reset img { width: 30px; height: 30px; }
+  .rs-heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .mb .rs-heroes li { grid-column: auto; } .mb .rs-heroes li:last-child { grid-column: 1 / -1; } .mb .rs-heroes li:nth-child(4) img { aspect-ratio: 4 / 5; } .mb .rs-heroes li:last-child img { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 970px) { .rs-top { --bar: 32px; padding-top: 32px; } .rs-you .cx-rank select, .rs-you .cx-num { height: 44px; font-size: 16px; } }

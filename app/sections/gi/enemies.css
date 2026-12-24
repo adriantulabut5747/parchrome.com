@@ -24,9 +24,6 @@
 .nm-drops { display: flex; gap: 6px; }
 .nm-drops .gi-tile { width: 40px; height: 40px; }
 .nm-row > svg { width: 18px; height: 18px; fill: none; stroke: #8d929a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.nm-more { width: 100%; min-height: 50px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.06); background: none; font: 600 14px/1 'Sora', sans-serif; color: #eceef1; cursor: pointer; }
-.nm-more:hover { background: #1a1b20; }
-.nm-more:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
 
 /* With an element picked, the rows fall into three groups. */
 .nm-group { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 18px 16px 12px; font: 500 13px/1.4 'Sora', sans-serif; color: #a8adb5; }
@@ -93,7 +90,7 @@ body.gi-page .gi-finder .nm-with .gi-tab { min-width: 40px; padding: 0 8px 1px; 
   .en-panel .en-d-keys { gap: 4px; }
   .en-panel .en-hp-m small { display: none; } /* no room side by side: the marks show how many, the line under the bar says what */
   .en-panel .en-d-keys .gi-key { width: 44px; min-width: 44px; padding-inline: 0; }
-  .en-panel .en-now-box, .en-panel .en-atk-all, .en-panel #enLv { min-height: 44px; }
+  .en-panel .en-now-box, .en-panel #enLv { min-height: 44px; }
   .en-panel .en-face, .en-panel .en-face img { width: 44px; height: 44px; }
 }
 .en-panel .en-title { font-style: normal; }

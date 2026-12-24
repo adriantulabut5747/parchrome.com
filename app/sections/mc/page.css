@@ -1,0 +1,71 @@
+/* What every Minecraft page shares, over the old site's sheets (public/mc-*.css, not committed). Loaded by routes/mc/layout.tsx.
+   "html body" and :is(.mc-home, .mc-worlds) are there to outrank those sheets, whichever loads last. */
+
+/* The ground (Adrian, Dec 23 2026: "remove that image, were doing a color instead"): the CoC Layouts / Armies pages' one
+   (public/th-layouts.css): fine grain on a near-black fade and a whisper of red at the top. No stone, slate or dirt tiles. */
+html body[data-game-nav='minecraft']:is(.mc-home, .mc-worlds) .coc-main {
+  background-color: #040404;
+  background-image:
+    radial-gradient(1100px 460px at 22% 0%, rgba(194, 59, 59, 0.07), rgba(194, 59, 59, 0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-0.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
+    linear-gradient(rgb(16, 16, 16), rgb(4, 4, 4));
+  background-size: auto, 220px 220px, auto;
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-attachment: local, scroll, scroll;
+}
+html body[data-game-nav='minecraft']:is(.mc-home, .mc-worlds) .coc-content { background: none; }
+html body[data-game-nav='minecraft'].mc-worlds .coc-content::before { display: none; } /* the dirt photo's dimmer */
+html body[data-game-nav='minecraft'] .mch .mch-ch:is(.mch-ch--play, .mch-ch--solid) { border-top: 0; background: none; }
+
+/* One ground, so one gap: 40px from the banner to the first title or tool, 72px between sections (phones 28 and 56). The lobby
+   keeps its own. :not(#_) is weight only: the Worlds page sets its bands by id. */
+html body[data-game-nav='minecraft']:not(.mc-lobby) .mch { --mc-gap: 72px; --mc-top: 40px; }
+html body[data-game-nav='minecraft']:not(.mc-lobby) .mch .mch-ch:not(#_) { padding: 0 0 var(--mc-gap); background: none; }
+html body[data-game-nav='minecraft']:not(.mc-lobby) .mch .pb + :is(.mch-ch, .mt-wrap):not(#_) { padding-top: var(--mc-top); }
+html body[data-game-nav='minecraft']:not(.mc-lobby) .mch .mch-ch:not(#_) .mch-sec { margin-top: var(--mc-gap); }
+html body[data-game-nav='minecraft']:not(.mc-lobby) .mch .mch-ch:not(#_) .mch-frame > .mch-sec:first-of-type { margin-top: 0; }
+html body[data-game-nav='minecraft'] .mch .wl-feat-body { padding-top: 0; }
+@media (max-width: 970px) {
+  html body[data-game-nav='minecraft']:not(.mc-lobby) .mch { --mc-gap: 56px; --mc-top: 28px; }
+}
+
+/* The window with one whole command (hub/parts.tsx, useCmdModal). */
+html body .mc-cmd { box-sizing: border-box; width: min(560px, calc(100vw - 32px)); max-height: min(640px, calc(100dvh - 48px)); margin: auto; padding: 0; overflow: auto; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow), 0 30px 80px rgba(0, 0, 0, 0.7); color: #e6e7ea; font-family: 'Sora', sans-serif; }
+html body .mc-cmd::backdrop { background: rgba(4, 4, 5, 0.78); }
+html body .mc-cmd[open] { animation: mc-cmd-in 0.2s var(--lb-ease); }
+@keyframes mc-cmd-in { from { opacity: 0; transform: translateY(8px); } }
+html body .mc-cmd > div { position: relative; padding: 24px; }
+html body .mc-cmd h2 { margin: 0 48px 0 0; font: 700 18px/1.35 'Sora', sans-serif; letter-spacing: -0.01em; text-transform: none; color: #fff; }
+html body .mc-cmd p { margin: 6px 0 16px; font-size: 14px; line-height: 1.55; color: #b4b7be; }
+html body .mc-cmd h3 { margin: 18px 0 8px; font: 600 13px/1.5 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #b4b7be; }
+html body .mc-cmd code { display: block; max-height: 260px; padding: 14px 16px; overflow: auto; border-radius: 8px; background: #0b0c0e; box-shadow: var(--lb-ring-well); font: 500 13px/1.65 ui-monospace, 'Cascadia Mono', Consolas, monospace; color: #f2f3f5; overflow-wrap: anywhere; user-select: all; }
+html body .mc-cmd-x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: none; color: #a9acb4; cursor: pointer; }
+html body .mc-cmd-x:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.mc-cmd-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+html body .mc-cmd .mc-cmd-copy { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; margin-top: 16px; padding: 0 20px; border: 0; border-radius: 6px; background: var(--lb-red); box-shadow: var(--lb-btn-red); color: #fff; font: 700 14.5px/1 'Sora', sans-serif; letter-spacing: 0; text-transform: none; cursor: pointer; }
+html body .mc-cmd .mc-cmd-copy.is-old { margin-top: 10px; background: var(--lb-raise); box-shadow: var(--lb-btn); }
+html body .mc-cmd .mc-cmd-copy.is-old:hover { background: var(--lb-raise-hover); }
+html body .mc-cmd .mc-cmd-copy span { display: inline; font: inherit; color: inherit; }
+html body .mc-cmd .mc-cmd-copy:hover { background: var(--lb-red-hover); }
+html body .mc-cmd .mc-cmd-copy.is-done { background: #2f6b46; }
+html body .mc-cmd :is(button, code):focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+/* the same window with Mojang's posts in it (hub/News.tsx); the rows' old look is mc-java.css's, so each part is set again here */
+html body .mc-news { width: min(680px, calc(100vw - 32px)); max-height: min(760px, calc(100dvh - 48px)); overscroll-behavior: contain; }
+html body .mc-news > div { padding: 0 12px 12px; }
+html body .mc-news h2 { position: sticky; top: 0; z-index: 1; margin: 0 -12px; padding: 24px 72px 18px 24px; background: var(--lb-box); }
+html body .mc-news .mc-cmd-x { position: sticky; top: 14px; z-index: 2; margin: -58px 2px 14px auto; }
+html body .mc-news .vt-log-row { gap: 16px; align-items: center; padding: 14px 12px; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); border-radius: 6px; }
+html body .mc-news .vt-log-row::before { display: none; }
+html body .mc-news .vt-log-row:hover { background: #1f2127; }
+html body .mc-news .vt-log-row:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: -2px; }
+html body .mc-news .vt-log-thumb { flex: 0 0 88px; width: 88px; height: 88px; border: 0; border-radius: 6px; }
+html body .mc-news .vt-log-body { gap: 4px; }
+html body .mc-news .vt-log-date { margin: 0; font: 400 12.5px/1.4 'Sora', sans-serif; color: #a3a5ab; opacity: 1; }
+html body .mc-news .vt-log-title { font-size: 15.5px; line-height: 1.35; color: #fff; }
+html body .mc-news .vt-log-desc { font-size: 13.5px; color: #b4b7be; }
+html body .mc-news .vt-feed-skel { height: 116px; }
+@media (max-width: 559px) {
+  html body .mc-news .vt-log-row { align-items: flex-start; gap: 14px; }
+  html body .mc-news .vt-log-thumb { flex-basis: 64px; width: 64px; height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { html body .mc-cmd[open] { animation: none; } }

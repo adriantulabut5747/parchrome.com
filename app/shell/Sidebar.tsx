@@ -35,7 +35,7 @@ function isActive(item: SideItem, current: string) {
 }
 
 export function Sidebar() {
-  const { current, page, sidebarOpen, setSidebarOpen } = useShell();
+  const { section, page, sidebarOpen, setSidebarOpen } = useShell();
   const [tripleOpen, setTripleOpen] = useState(true);
 
   // PCs: always open (also after resizing up from phone width).
@@ -62,7 +62,7 @@ export function Sidebar() {
     <div className={'sidebar' + (sidebarOpen ? ' active' : '')} id="sidebar">
       <div className="top-box" id="top-box">
         {sidebar.topBox.map(item => (
-          <a key={item.name} href={withBase(item.link || '/')} className={'top-box-item' + (isActive(item, current) ? ' active' : '')}>
+          <a key={item.name} href={withBase(item.link || '/')} className={'top-box-item' + (isActive(item, section) ? ' active' : '')}>
             <img src={withBase(item.icon)} className="topbox-icon" alt="" />
             <span>{item.name}</span>
           </a>
@@ -70,7 +70,7 @@ export function Sidebar() {
       </div>
       <div className="games-container" id="games-container">
         {sidebar.games.concat(sidebar.upcoming || []).map(game => (
-          <a key={game.name} href={game.link ? withBase(game.link) : undefined} className={'game' + (isActive(game, current) ? ' active' : '')}>
+          <a key={game.name} href={game.link ? withBase(game.link) : undefined} className={'game' + (isActive(game, section) ? ' active' : '')}>
             {/* the games' own icons (Adrian, Dec 12 2026); the one-colour glyph is only a fallback now */}
             {game.icon || !game.glyph
               ? <img src={withBase(game.icon)} className="sidebar-icon" alt="" />

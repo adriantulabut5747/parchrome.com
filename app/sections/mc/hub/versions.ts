@@ -31,4 +31,3 @@ export function useVersions(): Vers {
 }
 
 export const longAgo = (d: number) => (d <= 0 ? 'today' : d === 1 ? '1 day ago' : d + ' days ago');
-export const shortAgo = (d: number) => (d <= 0 ? 'today' : d === 1 ? '1d' : d + 'd');

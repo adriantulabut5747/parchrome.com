@@ -1,0 +1,54 @@
+/* Article styles that belong to this repo (articles.css in public/ comes from the old site and is not committed). The
+   extra .ap in front keeps these on top whichever file loads last. */
+
+/* A link inside a sentence is underlined words, like every other link. Boxed, with a picture, it broke the line and looked
+   like a button (Adrian, Dec 23 2026). A row of them on its own (the Town Hall picks) keeps its boxes. */
+.ap .ap-body :is(p, li) a.ap-tool { display: inline; padding: 0; border: 0; border-radius: 2px; background: none; box-shadow: none; font: inherit; white-space: normal; text-decoration: underline; text-decoration-color: rgba(224, 96, 95, 0.7); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.ap .ap-body :is(p, li) a.ap-tool img { display: none; }
+.ap .ap-body :is(p, li) a:hover { background: none; text-decoration-color: #e0605f; text-decoration-thickness: 2px; }
+.ap .ap-body :is(p, li) a.ap-tool:active { box-shadow: none; transform: none; }
+.ap .ap-body a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* No heading or paragraph that leaves one lone word on its last line. */
+.ap .ap-body :is(h2, h3) { text-wrap: balance; }
+.ap .ap-body :is(p, li) { text-wrap: pretty; }
+.ap .ap-note ol { margin: 0; padding-left: 20px; }
+.ap .ap-note li { margin: 0; font-size: 16px; }
+.ap .ap-note li + li { margin-top: 2px; }
+
+/* A narrow PC window: the side menu leaves too little for two columns, so the contents list sits above the text. */
+@media (min-width: 971px) and (max-width: 1120px) {
+  .ap { grid-template-columns: minmax(0, 760px); }
+  .ap .ap-side { grid-column: 1; grid-row: auto; margin: 32px 0 12px; }
+  .ap .ap-panel { position: static; max-height: none; }
+}
+/* A thumb needs 44px. */
+@media (max-width: 970px) { .ap .ap-toc a, .ap-toc-menu ol a { display: flex; align-items: center; min-height: 44px; padding-block: 4px; } }
+
+.ap summary { -webkit-tap-highlight-color: transparent; }
+
+/* On a phone the three links under an article are rows, not tall cards. */
+@media (max-width: 640px) {
+  .ap .ap-more-list a { display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 14px 16px; }
+  .ap .ap-more-list a img { grid-row: 1 / 3; margin: 0; }
+}
+
+/* The Mobile Legends map (mlGuide.tsx): numbered spots on the left, what each one means on the right. */
+/* Side by side where the article column has the room (beside the side menu it can be narrow on a PC too), else stacked. */
+.ap .lm { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 256px), 1fr)); gap: 20px 28px; align-items: center; margin-top: 26px; padding: 20px; }
+.lm svg { display: block; width: 100%; max-width: 380px; margin-inline: auto; height: auto; border-radius: 6px; box-shadow: 0 0 0 2px var(--lb-edge); }
+.lm svg text { font: 700 4px/1 'Oxanium', sans-serif; letter-spacing: 0.25px; fill: #aeb4bd; text-anchor: middle; dominant-baseline: central; }
+.lm-route { animation: lm-walk 1.4s linear infinite; }
+@keyframes lm-walk { to { stroke-dashoffset: -4.8; } } /* one dash and its gap */
+@media (prefers-reduced-motion: reduce) { .lm-route { animation: none; } }
+.lm svg .lm-pin { font-size: 5.2px; font-weight: 800; letter-spacing: 0; fill: #17181b; }
+.ap .ap-body .lm ol { display: grid; gap: 18px; padding: 0; list-style: none; counter-reset: pin; }
+.ap .ap-body .lm li { position: relative; margin: 0; padding-left: 40px; font-size: 15px; line-height: 1.55; counter-increment: pin; }
+.ap .ap-body .lm li::before { content: counter(pin); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; background: var(--lb-ivory); font: 800 15px/1 'Oxanium', sans-serif; color: #17181b; }
+.lm li > b { display: block; font-size: 16px; font-weight: 650; line-height: 26px; color: #fff; }
+.ap .lm-heroes { gap: 8px 16px; }
+.ap .lm .lm-heroes { margin-top: 10px; }
+.ap .lm-heroes .ap-chip { gap: 8px; padding: 0; border: 0; background: none; box-shadow: none; font-size: 14px; }
+.ap .lm-heroes .ap-chip img { width: 30px; height: 30px; }
+.lm figcaption { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 13px; line-height: 1.5; color: #9aa0a9; }
+@media (max-width: 640px) { .ap .lm { padding: 14px; } }

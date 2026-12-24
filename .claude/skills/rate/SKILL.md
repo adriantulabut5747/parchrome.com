@@ -58,6 +58,8 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
   an entrance that freezes on a cold first visit while the page still settles (measure it in a fresh browser, not on a reload),
   a moving face whose eyes look pasted on (a ring round the iris, the whole iris showing with white all round it, a light that slides
   with it, a closed lid with a pale outline): put the eyes at 3x beside the original art, in every look and mid-blink.
+  A figure cut into moving parts that lost the drawn line where two parts meet (Arlecchino's nose, lips and chin): put the whole profile
+  and the hands at 3x beside the original too.
 - Textures: blurry, stretched, pixelated or badly cropped pictures (a frame whose aspect ratio cuts off the picture's edge or
   watermark), missing pictures, flat areas that need depth, banding, a pixel font or sprite drawn at a fractional scale (blurry
   pixels), thin seams between blocks drawn on a canvas at 1.5x (round every edge to whole screen pixels), a pixel font whose ligatures merge letters ("fi" in "first"), a picture's bleed (art drawn past its box for parallax)
@@ -89,12 +91,149 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
 - A card that looks like the others but opens nothing (a character with no guide): say so on it.
 - A panel (dialog) nobody scanned: page checks for small text, capitals, red marks and tap targets ran with it closed. Run them
   again with every panel open, at 360 too. And the same failure told twice (a bubble and the list).
+- A long name in a banner that splits mid-word ("ASCEND / ERE") at 971 px, where the sidebar leaves the page narrower than a tablet.
+- The same number on a card and again in the panel it opens, and pictures of troops or gear with no name under them.
+- A side column that is only at the side on a wide screen: at 1366 the sidebar leaves ~835 px and it dropped on top of the page.
+- A chart whose bar height and the number on it say different things (a "19" drawn shorter than a "12").
+- A link boxed like a button inside a sentence, or its icon left alone at the end of a line: in a sentence a link is underlined words.
+- A thumbnail that is also the page's banner: the PC banner is cropped to 2.35:1, so art in the top or bottom 131 px of 1080 is sliced off.
+- A picture spilling out of its card with no sideways scroll on the page: measure each child against its card, not only the page width.
+- A row that opens on a click anywhere, but its arrow sits on top and swallows the click: ask `elementFromPoint` on the arrow too.
+- A gold first place on whatever is on top while its number says 36 (the rank kept from another sort).
+- A picture with its own grey ground laid on ours: a soft rectangle shows round it. Give the box the same ground in the same tone, with one shade over both.
+- A code in a font whose 8 reads as B or 0 as O (use a monospace), and a code that doesn't say the same as the parts beside it.
+- The site's own bar cutting the name of the page you are on ("Attachme…" at 360).
+- A page's best layout falling back to the phone one on a small laptop (1280): click through every item in the data at 971, 1280 and 360,
+  not only the first one, and look for a split word or cut text each time.
+- A sticky box that slides under the fixed top bar: on PC the page scrolls behind the bar, so `top` starts from `--topbar-height`.
+- Pictures from another site shot on different backdrops (yellow, grey, cut out): one tone for all, whole and not cropped, and look at
+  the widest and the tallest one, not only the first. The same row or label twice with two meanings ("Perk" on the gun and on the player).
+- A pointer line that ends on the wrong thing (a "Barrel" wire landing on the stock): aim it at the real part, or leave it out.
+- A box meant to stay put that never does: on phones the page itself scrolls, and `.main` / `.coc-main` have a hidden or auto overflow that
+  stops every `position: sticky` inside. Scroll the page and read its place; a still picture looks right.
+- Two rules for "phone" that disagree: `@media (max-width: 970px)` reorders for one column while a container query keeps two (720 to 970),
+  so an upright tablet gets holes. Put the reorder in the container query, and look at 768 as a picture, not only as numbers.
+- A "Copied" or "done" colour the hover rule paints over, since the mouse is still on the button.
+- Many small canvases redrawn on each tap with `getImageData` (42 pattern tiles, 150 ms on a slow phone): `willReadFrequently: true`.
+- A new class named like one in the old site's sheets (`public/*.css`), which then styles it: give new parts a prefix of their own.
+- Full-size pictures from other sites on small cards (22 shader cards weighed 18 MB): weigh the page, ask for a card's size.
+- A header picture that starts under a dark strip: a page begins behind the bars, so the picture must start there and only the title steps down.
+- Something counted twice because it has two rows ("7 heroes" when one plays two lanes): count the thing, not its rows.
+- A rule drawn further than its source goes (who can team up inside Mythic): say what is known, and that the rest is not.
+- Two checks measured at the same time: a page that "froze for 3 seconds" was only the other check. Measure smoothness alone, twice.
+- An endless or scroll-driven CSS animation on something sticky or always on screen: it cost a late frame every four on a phone
+  (the fade on a filter row). Scroll the page on a slowed phone with and without it.
+- A control that only appears once its file has loaded (filters from a JSON) and pushes the list down a row.
+- A filter picked from elsewhere on the page ("See all") that stays off-screen in its own scrolling row.
+- An item's picture that is a different item (a diamond sword drawn as a netherite one).
+- A picture drawn on a canvas that stays empty now and then: it finished loading between the first draw and the moment the page starts
+  to listen for it. Use a loader that also calls back when the picture is already in, and test that exact moment, not by reloading.
+- A part moved into a dialog that brings its page rules along: a sticky picture covering the fields, a grid row squeezed to 0 by
+  `overflow: hidden`. Open every dialog at 360 and scroll it to the end.
+- A tool that opens empty and shows nothing until something is typed: open it on an example, and say that it is one.
+- Reduced motion obeyed on load but not by a launch that comes later (after a change, on a timer).
+- A big monitor (1920, 2560x1440): a small item lost on a wall that grew with the window.
 - Fun: nothing that makes a player want to stay, explore or come back.
 - Uniqueness and creativity: looks like any other guide site; nothing that feels made for this game.
 - A character pasted on a flat colour or on a clip-art symbol: give the banner a place from that game, and nothing borrowed from another
   game's look (Valorant's digital marks behind a Clash character).
 - Not AI slop: stock gradients, generic cards, filler words, emoji as icons, the same layout everywhere, decoration that means nothing.
+- A picture whose fade is set in % while `object-fit` crops it: at another width the fade lands elsewhere and a hidden seam shows again.
+  Give the picture its own aspect ratio, so the % always means the same spot.
+- Small round boxes (under ~15px) that turn oval on a phone (22x20 screen pixels) though they measure round: draw them as SVG circles.
+- A tool so faint he asks for it while it is there (two grey arrows with no name for Undo): give it a word under the icon and room of its own.
+- The site's pull to refresh reloading the page while a finger drags something down: test drags with real touch events (CDP
+  `Input.dispatchTouchEvent`), the mouse never triggers it. Anything dragged needs `touch-action: none`, which switches it off.
+- Controls that jump, or slide off the screen, when another tool needs more room under it: Undo stays in one place for every tool.
+- A zoom that makes the pieces as big as the ground, so a crowded spot stays crowded: let them grow less, and load the sharp picture.
+- An outside link that no longer lands where its text says (the "official site" sent visitors to an app store): open every one.
+- A title laid on a picture that is clear of its details on a big screen and stands on them at 1180 to 1366 (the planner's turrets): the art
+  shrinks, the title doesn't. Look at every width, and give the picture real extra room above; a mirrored strip shows its seam and its twin.
+- Things that sit side by side on the ground but on top of each other on a tilted picture (players in a ready plan): measure on the picture,
+  at the phone's size too.
+- A row that only fits its longest state on the widest screen (the drawing colours ran under Undo at 1440, and out of the box at 360):
+  open every tool at every size and ask `elementFromPoint` for each button.
+- Many parts moved each frame through CSS variables: every frame restyles them and repaints what's under them (30 frames a second on a
+  slow phone). Write `transform` in pixels on the part itself, with `will-change` while it moves.
+- A name broken inside a word ("Regenerati / on") in a narrow row: scan every word on every tool at 14 widths (360 to 1920) with everything
+  picked, and not only the first screen.
+- A sample text too long for the mode it is shown in (a chat line shown as a title runs off both sides): give each mode its own sample.
+- The first click on a map or canvas that misses: focusing it scrolls the page under the mouse (`focus({ preventScroll: true })`).
+- A list under a map that zooms with the wheel: the visitor can't scroll past the map to reach it. Put the list beside it.
+- White keys for what's picked, on any game's page: he wants sunken choices and a raised grey picked one. After such a change look at what sat
+  on the white key: a count or icon drawn dark for it is now dark on dark.
+- A picture cropped by the window's width while the columns switch on the page's own width: between the two (761 to 970) the phone crop stood in
+  the two-column page and ended hard behind the form. Switch both at the same place, and look right at each edge.
+- A scene that grows with the window: at 2560 it ran off the screen and past its own pixels. Cap it by the window's height and by its picture.
+- A whole list shown at once that takes seconds to open on a phone (1,078 battles: 13 s at 4x slower): give long rows
+  `content-visibility: auto`, or add them while scrolling, and time it with the longest real data.
+- A heading that breaks on phones because its section lacks the class the others get their styles from: compare every heading on the page.
+- Banner particles that make the scroll stutter on a phone: let them rest while the page moves.
+- The same thing under two names on one page ("Nova Celes" and "Nova Celes City"), and a button whose name isn't what opens
+  ("All patch notes" over a list of news).
+- An old window or index page left in the old look behind a rebuilt page: open every link and button from the page you rate.
+- The same tip in several lists of one page, and numbers a reader must match between a map, a list and a video (the Valorant agent pages):
+  say it once, and show the map, the names and the clip of one thing together.
+- Frame times taken while other builds and test browsers fill the computer: frames went missing for 13 seconds while the page itself was idle.
+  Read `TaskDuration` and the computer's load beside them before blaming the page.
+- A drawn or rendered stand-in for something the game has itself (my own 3D map for the real one): he wants the real thing.
+- Buttons floating over a picture, after the picture changed: they covered a turret. Click everything under them again on the phone.
+- A text box whose height follows what you tapped, so the controls under it jump away from the finger: hold one height for every state.
+- A time or count shown for something that never comes ("Infinity:NaN"): step through every state and search the page's text for NaN.
+- A new element in one mode (two keys only in "Real time") that lands in a second grid column and squeezes the page: picture every mode.
+- A gradient in every cell of a long list: 350 of them held a slow phone up for 190 ms when the list first came near. One flat shade per cell.
+  Measure in a fresh browser, with and without the part, in both orders: the first page is slow by itself, and other builds disturb the numbers.
+- An animation that lands on a picture still loading (one empty card out of ten): load it at the start and hold the last frame until it is in, two seconds at most.
+- A form in a one-column grid without `minmax(0, 1fr)`: a wide row pushes it past its box and the edge is cut off, on upright tablets only.
+- A row of icons to pick from with no word for the picked one.
+- A new arrow or button added to a shared box that lands on something one of the boxes already keeps in that corner: look at every box that uses it.
+- A row's text worked out from the whole list for each row, or a new date formatter per row: 300 rows took a slow phone to 5 frames a second.
+- A ladder's edges: with every star filled the page named the rank after the next one. Try the first, the last and the full step of each level.
+- `content-visibility: auto` on each of 1,000 small cells: three times the scrolling work of having none. Put it on the group, with a height close
+  to the real one, and measure `TaskDuration` with and without.
+- A field left out of a data file because the game has a default for it: the page said "Up to undefined times" on 17 trades. Click through every
+  item and search the text for "undefined" (`tests/mc-ready.mjs`).
+- One banner picture on every page of a section: the pages can't be told apart. And renders made in one long run: look at the last ones, they were black.
+- A last row with one card (three across, four cards; four across, six cards) at 768, 1180 or 1920: count what's left over at every width.
+- Small pictures in game pixels cut off on phones, or half a pixel off: whole multiples, at the phone's own pixel ratio.
+- A page named one thing in the menu and another on itself ("Repair Calculator", "Tool Repair").
+- A long list sorted by the first word, which scatters one kind of thing by colour or wood (16 doors in 16 places): sort by its last word.
+- Text sized by how many letters it has: wide letters (Ｗｉｄｅ, 乂) ran out of the hero's card. Measure the drawn width and shrink to fit.
+- A sticky box on an upright tablet (768 to 970): two columns are still on, but `.main` and `.coc-main` hold it still and leave an empty column.
+  Give both `overflow: clip` for that page, and end the box above the bottom bar.
+- Dragging that scrolls the page the moment something is picked up near an edge: scroll only when the pointer moves toward that edge.
+- A sign in a picker with no letter in the visitor's font (an empty box): look at every sign, and leave the rare ones out.
+- An address every guide repeats that no longer opens the form (the MLBB code exchange lands on the home page): click through to the real one, and try
+  it on a phone held upright too.
+- Two different entries in one list under the same name ("Tank with Concussive Blast" twice): name the part that sets them apart.
+- A list cut at 12 with nothing saying so: count the longest one in the data against what the page shows.
+- A list sorted by a number that isn't shown, so the one beside each name looks shuffled. And a count of rows called a count of heroes
+  (one hero in two lanes was counted twice).
+- A page with a route of its own left out of its layout's style list: it opens in Arial.
+- An icon whose file has a wide empty border: at 15px a 7px smudge is left. Enlarge the drawing inside its box, and look at 3x.
+- Cards stretched across a 2560 screen, one line of text in each: more columns there, or a widest size.
+- A time left under an hour that still says "0h 18m", and a chevron that floats off to the end of a two-line name: look at the list when a reset is near.
+- Slow frames with nothing to compare them to: scroll an empty page the same way first (it dropped 10 on a busy computer), then judge the page's work per frame.
+- A drawer that closes with a sideways pull, except when the finger starts on its long list: the list needs its own `touch-action: pan-y`, the drawer's does not
+  reach into a box that scrolls. And a marker placed under a tab before the font is in, so it sits beside the word: place it again on `document.fonts.ready`.
+- "This set" in a heading a whole page away from the set it means: put the answer beside the thing it is about, where it changes as you tap.
+- A count ("8 heroes") where he wants to see who: show the faces. On a small card, tiny ones overlapping in one row, no names.
+- A jump to a part of the page that lands under the top bar: read where the first thing in it ends up (below 86px on PC, 84px on phones).
+- No room for a build: move the page's own style file to the first and then the last place in the head and compare every element's styles.
+  What differs will flip on the built site.
+- An element thrown away and rebuilt for each typed letter (a React `key` that holds the text): with `:has()` rules in the site's sheets that
+  restyled the page up to `html` and laid it all out again, 167 ms a letter on a slow phone. Keep the element, change its text.
+- A meter that moves by `width`: a layout of the whole page on every frame. Use `transform: scaleX()`.
+- Text shrunk to fit that still ends in dots, being 0.2px too wide while `scrollWidth` says it fits: leave 2px, and look at the picture.
 - The last screenshots and complaints he sent: compare with each, one by one.
+- A page in the wrong font: a new page with its own route can miss its section's style list, and everything is then drawn in Arial, which is
+  narrower. Read `[...document.fonts].filter(f => f.status === 'loaded')` before measuring any text.
+- The main button of a card under its long text, so it starts below the window: put it right after the few lines people decide by.
+- Game numbers taken from the publisher's own feed and never held against the patch notes: Moonton's was months behind for some items.
+- Arrow keys that do nothing in a panel that just opened: it opens with its X in focus, outside the part that listens for them.
+- A link inside an opened card ("Series") that adds to the filters already on: one result where the visitor expects the whole series.
+- A guess written as a fact where the source is silent ("Came with an event" for 228 skins it only calls limited): say what the source says.
+- A panel with its own width from 701 up while tablets get the bottom sheet up to 970: a gap down one side at 768.
 
 ## 4. Rate it
 

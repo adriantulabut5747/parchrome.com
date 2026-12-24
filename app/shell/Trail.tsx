@@ -46,7 +46,8 @@ export function Trail({ nav }: { nav: SubNav }) {
         trail.style.width = 'max-content';
         const need = trail.offsetWidth;
         trail.style.width = '';
-        if (need <= room) break;
+        // the search can squeeze the trail below its share: a name that is cut counts as no room too
+        if (need <= room && ![...trail.querySelectorAll('a, span')].some(e => e.scrollWidth > e.clientWidth)) break;
       }
     };
     fit();

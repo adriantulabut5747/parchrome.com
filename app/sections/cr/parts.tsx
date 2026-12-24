@@ -16,8 +16,8 @@ export function useSaid(): [string | null, (s: string) => void] {
 }
 
 /** A Copy deck key: phones open the game, a computer copies the link (and says so on the key). */
-export function CopyKey({ deck, tower, className, children, id, copyKey, title = 'Open this deck in Clash Royale', act, dataKey }: {
-  deck: Deck; tower?: number; className: string; children: ReactNode; id?: string; copyKey?: string; title?: string | null; act?: string; dataKey?: string;
+export function CopyKey({ deck, tower, className, children, id, copyKey, title = 'Open this deck in Clash Royale', act, dataKey, label }: {
+  deck: Deck; tower?: number; className: string; children: ReactNode; id?: string; copyKey?: string; title?: string | null; act?: string; dataKey?: string; label?: string;
 }) {
   const [said, say] = useSaid();
   return (
@@ -27,6 +27,8 @@ export function CopyKey({ deck, tower, className, children, id, copyKey, title =
       data-act={act}
       data-key={dataKey}
       data-copy={copyKey}
+      data-said={said ? '' : undefined}
+      aria-label={said ? undefined : label}
       href={copyLink(deck, tower)}
       rel="noopener"
       title={title ?? undefined}
@@ -56,6 +58,13 @@ export function when(from: string, to: string) {
   const weeks = Math.round((+monday(now) - +monday(t)) / 6048e5);
   const ago = days < 1 ? 'today' : days < 2 ? 'yesterday' : weeks < 1 ? 'this week' : weeks < 2 ? 'last week' : `${weeks} weeks ago`;
   return ` on ${span} (${ago})`;
+}
+
+/** The days the numbers cover: "October 29 and 30". */
+export function days({ from, to, updated }: { from?: string; to?: string; updated: string }) {
+  const a = new Date(from || updated), b = new Date(to || updated), d = (t: Date) => t.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  if (d(a) === d(b)) return d(b);
+  return `${d(a)} ${+b - +a < 1.5 * 864e5 ? 'and' : 'to'} ${a.getMonth() === b.getMonth() ? b.getDate() : d(b)}`;
 }
 
 /** "Updated Oct 30" */

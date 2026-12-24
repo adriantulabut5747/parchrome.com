@@ -1,6 +1,8 @@
 // @ts-nocheck -- coc-tierlist.js from the old site, kept as it was so the page works and looks the same. Changes:
 // listeners, timers, frames, observers and body appends go through BAG (../bag.ts), so all of them stop
-// when the page goes; top-level functions are put on window, as the old classic script's were.
+// when the page goes; top-level functions are put on window, as the old classic script's were. The rows' colours and
+// the picture follow the site's tier table (sections/tierboard.css).
+import { TIER_COLOURS } from '~/sections/tierColours';
 import type { Bag } from '../bag';
 
 export default function wire(BAG: Bag) {
@@ -29,19 +31,7 @@ export default function wire(BAG: Bag) {
 (function () {
   var NAMES = 'SABCDEFGHI';
   // Row colours top to bottom, as "r, g, b" for the CSS rgba(var(--tl-rgb), a).
-  // S is the site's tool-card red (#e06363); the rest step through the spectrum.
-  var PAL = [
-    '224, 99, 99',
-    '230, 140, 64',
-    '222, 190, 72',
-    '120, 194, 92',
-    '64, 184, 140',
-    '84, 156, 232',
-    '160, 116, 232',
-    '226, 104, 172',
-    '150, 156, 166',
-    '112, 118, 128',
-  ];
+  var PAL = TIER_COLOURS;
   var MAX = PAL.length;
   var NAME_MAX = 20;
   var DIR = '/clashofclans/coctools/units/';
@@ -581,9 +571,8 @@ export default function wire(BAG: Bag) {
       T = 84,
       GAP = 8,
       TOP = 120,
-      FOOT = 64,
-      RGAP = 10;
-    var sx = PAD + LABEL + RGAP,
+      FOOT = 64;
+    var sx = PAD + LABEL,
       sw = W - PAD - sx;
     var per = Math.floor((sw - 16 + GAP) / (T + GAP));
     var list = rows().map((r, i) => ({
@@ -602,7 +591,7 @@ export default function wire(BAG: Bag) {
     var imgs = {};
     btn.disabled = true;
     Promise.all(
-      [document.fonts.load("900 42px 'Orbitron Title'"), document.fonts.load('800 44px Oxanium'), document.fonts.load('800 14px Sora')].concat(
+      [document.fonts.load("900 42px 'Orbitron Title'"), document.fonts.load("900 44px 'Orbitron Title'"), document.fonts.load('800 14px Sora')].concat(
         [...srcs].map(
           (s) =>
             new Promise((ok) => {
@@ -618,14 +607,14 @@ export default function wire(BAG: Bag) {
       // Name font + lines first: a long name can make its row taller than its pieces.
       list.forEach((r) => {
         r.long = r.name.length > 2;
-        r.font = r.long ? '800 15px Sora' : '800 44px Oxanium';
+        r.font = r.long ? '800 15px Sora' : "900 44px 'Orbitron Title'";
         x.font = r.font;
         x.letterSpacing = r.long ? '1.5px' : '0px'; // measure with the spacing it's drawn with
         r.lines = r.long ? wrap(x, r.name, LABEL - 24) : [r.name];
         var tilesH = Math.max(1, Math.ceil(r.tiles.length / per)) * (T + GAP) + GAP + 8;
         r.rh = Math.max(tilesH, r.lines.length * 20 + 32);
       });
-      var H = TOP + list.reduce((s, r) => s + r.rh + RGAP, 0) + FOOT;
+      var H = TOP + list.reduce((s, r) => s + r.rh, 0) + FOOT;
       c.width = W;
       c.height = H;
       var bg = x.createLinearGradient(0, 0, 0, H);
@@ -642,23 +631,25 @@ export default function wire(BAG: Bag) {
       x.fillStyle = '#c23b3b';
       x.fillText('TIER LIST', PAD + x.measureText(t1).width, TOP / 2);
       var y = TOP;
+      card(x, PAD, TOP, W - 2 * PAD, H - TOP - FOOT, 10, '#141518', 'rgba(255,255,255,0.12)');
+      x.save();
+      x.clip(); // the sheet's round corners
       list.forEach((r) => {
-        // label: the tool card's glow, in the row's colour
+        // label: a faint tint, the name in the tier's colour, and thin lines, as on the page
         var cx = PAD + LABEL / 2;
-        var g = x.createRadialGradient(cx, y + r.rh * 0.3, 4, cx, y + r.rh * 0.3, LABEL * 0.8);
-        g.addColorStop(0, rgba(r.rgb, 0.3));
-        g.addColorStop(1, rgba(r.rgb, 0.05));
-        card(x, PAD, y, LABEL, r.rh, 8, '#141518', 'rgba(255,255,255,0.06)');
-        card(x, PAD, y, LABEL, r.rh, 8, g, rgba(r.rgb, 0.4));
+        x.fillStyle = rgba(r.rgb, 0.09);
+        x.fillRect(PAD, y, LABEL, r.rh);
+        x.fillStyle = 'rgba(255,255,255,0.1)';
+        x.fillRect(PAD + LABEL, y, 1, r.rh);
+        if (y > TOP) x.fillRect(PAD, y, W - 2 * PAD, 1);
         x.fillStyle = rgba(r.rgb, 1);
+        x.fillStyle = 'oklab(from rgb(' + r.rgb + ') max(l, 0.62) a b)'; // a browser that can't read this keeps the line above
         x.textAlign = 'center';
         x.font = r.font;
         if (r.long) x.letterSpacing = '1.5px';
         r.lines.forEach((l, i) => x.fillText(l, cx, y + r.rh / 2 + (i - (r.lines.length - 1) / 2) * 20));
         x.letterSpacing = '0px';
         x.textAlign = 'left';
-        // slot: the sunken well
-        card(x, sx, y, sw, r.rh, 8, '#121317', '#060708');
         r.tiles.forEach((e, i) => {
           var tx = sx + 8 + (i % per) * (T + GAP);
           var ty = y + GAP + 4 + Math.floor(i / per) * (T + GAP);
@@ -673,8 +664,9 @@ export default function wire(BAG: Bag) {
           var hb = badge(e) && imgs[badge(e)];
           if (hb && hb.naturalWidth) x.drawImage(hb, tx + T - 28, ty + T - 28, 26, 26);
         });
-        y += r.rh + RGAP;
+        y += r.rh;
       });
+      x.restore();
       x.font = '800 14px Sora';
       x.letterSpacing = '1.5px';
       x.fillStyle = '#c23b3b';

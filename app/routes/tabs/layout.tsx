@@ -2,6 +2,7 @@
 // Clans, the articles, About, the home page): it stays on screen while you move between the
 // section's pages. See ~/tabs/TabPage.tsx.
 
+import { useCallback } from 'react';
 import { GameLayout } from '~/shell/GameLayout';
 import { requestPath } from '~/legacy/requestPath';
 import type { Route } from './+types/layout';
@@ -18,5 +19,6 @@ export const shouldRevalidate = () => false;
 
 export default function TabsLayout({ loaderData }: Route.ComponentProps) {
   const { group, ...styles } = loaderData;
-  return <GameLayout styles={styles} isRebuilt={p => tabGroup(p) === group} />;
+  const isRebuilt = useCallback((p: string) => tabGroup(p) === group, [group]);
+  return <GameLayout styles={styles} isRebuilt={isRebuilt} skeleton={group === 'coc'} />;
 }

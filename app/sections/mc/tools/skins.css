@@ -1,0 +1,77 @@
+/* /minecraft/tools/skin-editor (se-) and skin-lookup (sl-) */
+.sk-file { position: relative; }
+html body .mb .sk-file input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+.sk-file:focus-within { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.sk-3d { position: relative; isolation: isolate; height: 300px; margin: -24px -24px 0; overflow: clip; border-radius: 0 8px 0 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: #0b0c0e; }
+.sk-3d::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(70% 62% at 50% 46%, rgba(8, 9, 11, 0.42), rgba(8, 9, 11, 0.88)), var(--wall) 50% 50% / 64px 64px; image-rendering: pixelated; }
+.sk-3d > canvas, .sl-stage > canvas { position: absolute; inset: 0; cursor: grab; }
+.sk-3d > canvas:active, .sl-stage > canvas:active { cursor: grabbing; }
+html body .mb :is(.sk-3d, .sl-stage) > .mb-key { position: absolute; right: 12px; bottom: 12px; }
+
+/* ---- the editor: the sheet with its tools under it, which stay together on phones ---- */
+html .se .se-stage { display: flex; flex-direction: column; place-items: normal; min-height: clamp(340px, 100vh - 430px, 420px); }
+.se-sheet { position: relative; flex: 1; min-height: 0; }
+.se-sheet > canvas { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+.se-sheet > canvas[data-tool='picker'] { cursor: copy; }
+html body .se.mb .se-tools { flex: none; border-radius: 0; box-shadow: 0 -2px 0 var(--lb-edge); background: rgba(11, 12, 14, 0.92); }
+html body .mb .se-tools button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 54px; padding: 0; font-size: 12px; font-weight: 500; }
+.se-tools span { font: inherit; }
+html body .mb .se-tools .mb-i { width: 19px; height: 19px; stroke-width: 1.8; }
+html body .mb .se-tools button:disabled { color: #5d616b; }
+.se-undo { margin-left: 8px; }
+html body .se.mb .mb-cmdline > * { flex: 1; height: 52px; padding: 0 8px; font-size: 15px; }
+html body .mb .se-colors .mb-sw { height: 32px; }
+.se-part { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: center; }
+/* the player from the front: tap the part to paint */
+.se-body { position: relative; aspect-ratio: 1 / 2; }
+.se-body canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5)); }
+html body .mb .se-body button { position: absolute; padding: 0; border: 0; background: none; transition: background-color 0.15s ease; }
+html body .mb .se-body:has([aria-pressed='true']) button { background: rgba(11, 12, 14, 0.62); } /* the picked part is the lit one */
+html body .mb .se-body button:hover { background: rgba(11, 12, 14, 0.3); }
+html body .mb .se-body button[aria-pressed='true'] { z-index: 1; background: none; box-shadow: 0 0 0 2px var(--lb-edge), 0 6px 12px rgba(0, 0, 0, 0.7); }
+.se-body button::after { content: ''; position: absolute; inset: 0; } /* a thumb is wider than an arm: room on the outside */
+.se-body :is([data-part='rarm'], [data-part='rleg'])::after { left: -16px; }
+.se-body :is([data-part='larm'], [data-part='lleg'])::after { right: -16px; }
+.se-part > div:last-child { display: grid; gap: 10px; }
+html body .mb .se-part .mb-hint { margin: 0; }
+.se-face { display: block; width: 32px; height: 32px; background: 0 0 / 256px 256px no-repeat; background-position: -32px -32px; box-shadow: 0 0 0 2px var(--lb-edge); image-rendering: pixelated; }
+.se-face.is-blank { background: repeating-conic-gradient(#26282e 0 25%, #1e2025 0 50%) 0 0 / 16px 16px; }
+.se-player { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px; margin-top: 16px; }
+html body .mb .se-player .mb-key { height: 42px; }
+
+/* ---- Skin Lookup ---- */
+.sl .mb-top { padding-bottom: 14px; }
+html body .sl.mb .mb-top .mb-codebox input { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 600; }
+.sl-under { display: flex; align-items: center; min-height: 34px; margin-top: 10px; }
+.sl-under .mb-acts { flex: 1; flex-wrap: wrap; min-width: 0; margin: 0; }
+.sl-under .mb-acts span { margin-right: 4px; font-size: 13px; color: #a3a5ab; }
+html body .mb .sl-under .mb-warn { margin: 0; }
+.sl .sl-stage { min-height: 420px; border-radius: 0; }
+.sl-stage > img { max-height: 320px; image-rendering: pixelated; }
+html body .mb .sl-stage > .mb-key { width: 44px; padding: 0; }
+.sl-who { display: flex; align-items: center; gap: 16px; }
+.sl-who i { flex: none; width: 56px; height: 56px; background-size: cover; border-radius: 4px; background-color: #1b1c21; box-shadow: 0 0 0 2px var(--lb-edge); image-rendering: pixelated; }
+html body .mb .sl-who h2 { margin: 0; min-width: 0; font: 700 20px/1.3 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #fff; overflow-wrap: anywhere; }
+.sl-who small { display: block; margin-top: 2px; font-size: 13.5px; font-weight: 400; line-height: 1.45; color: #a3a5ab; }
+.sl-files { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+html body .mb .sl-files .mb-key { text-decoration: none; }
+/* Look up is this page's red key */
+html body .sl.mb .mb-panel .mb-copy:not(.is-done) { border: 0; background: var(--lb-raise); box-shadow: var(--lb-btn); }
+html body .sl.mb .mb-panel .mb-copy:hover:not(.is-done) { background: var(--lb-raise-hover); }
+
+@media (max-width: 970px) {
+  .sk-3d { height: 280px; margin: 0 -16px; border-radius: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .se .mb-panel > .sk-3d { order: 1; }
+  .se .mb-panel > .sk-3d ~ .mb-group:nth-child(n + 4) { order: 2; }
+  html body .mb .se-colors .mb-sw { height: 40px; }
+  html body .mb .se-player .mb-key { height: 46px; }
+  .sl .sl-stage { min-height: 340px; }
+}
+@container mb (min-width: 720px) { @media (max-width: 970px) { .sk-3d { margin-top: -20px; border-top: 0; } .se .mb-panel > .sk-3d { order: 0; } } }
+@container mb (max-width: 719.98px) { html .se.mb--pin .se-stage { min-height: min(340px, 46vh); } }
+@container mb (max-width: 499px) {
+  .sl-under .mb-acts { gap: 0; }
+  html body .mb .se-tools { padding: 3px 2px; gap: 0; }
+  html body .mb .se-tools button { height: 52px; letter-spacing: -0.02em; }
+  .se-undo { margin-left: 0; }
+}

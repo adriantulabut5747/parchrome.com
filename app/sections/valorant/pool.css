@@ -216,11 +216,9 @@
 /* ---- AGENTS: a role filter over one grid ---- */
 .va, .vk, .vn { container-type: inline-size; }
 .va-f { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.va-f button { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-raise); box-shadow: var(--lb-btn); font: 600 13px/1 'Sora', sans-serif; color: #e6e7ea; cursor: pointer; transition: background-color 0.2s ease; }
-.va-f button:hover { background: var(--lb-raise-hover); }
-.va-f button:active { box-shadow: var(--lb-btn-down); translate: 0 1px; }
-.va-f button[aria-pressed='true'] { background: var(--lb-pick); box-shadow: var(--lb-pick-shadow); color: var(--lb-pick-ink); }
-.va-f button[aria-pressed='true'] img { filter: invert(1); }
+.va-f button { display: inline-flex; flex: none; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-well); box-shadow: var(--card-well); color: #b4b7be; font: 600 13px/1 'Sora', sans-serif; cursor: pointer; transition: background-color 0.2s ease; }
+.va-f button:hover { background: #1a1b21; color: #fff; }
+.va-f button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
 .va-f button:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
 .va-f small { font: 500 12.5px/1 'Sora', sans-serif; opacity: 0.65; }
 .vl-roster { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; animation: va-in 0.3s var(--lb-ease); }

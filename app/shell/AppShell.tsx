@@ -2,12 +2,13 @@
 // area with the footer, More sheet, bottom bar, search, loader and pull to
 // refresh. Which parts a page shows comes from its entry in the page list.
 
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import { mountFeedback } from './feedback';
 import { flushSync } from 'react-dom';
 import { useLocation } from 'react-router';
 import type { LegacyPage, LegacyParts } from '~/legacy/types';
 import { BottomBar } from './BottomBar';
+import { countFiles } from './busy';
 import { DesktopBar } from './DesktopBar';
 import { Footer } from './Footer';
 import { MoreSheet } from './MoreSheet';
@@ -15,10 +16,12 @@ import { buildSectionNav } from './nav';
 import { BrandStrip, DeskNav } from './DeskNav';
 import { buildSubNav } from './subnav';
 import { PageLoader } from './PageLoader';
-import { normalizePage } from './paths';
+import { PageSkeleton, useOpening } from './PageSkeleton';
+import { normalizePage, underPrefix } from './paths';
 import { PullToRefresh } from './PullToRefresh';
 import { SearchPanel } from './SearchPanel';
 import { useSaved } from './saved';
+import { whenSettled } from './skeleton';
 import { DESKTOP, ShellContext, type ShellState } from './ShellContext';
 import { Sidebar, SidebarBackdrop } from './Sidebar';
 import { TopBar } from './TopBar';
@@ -37,7 +40,20 @@ declare global {
   }
 }
 
-export function AppShell({ page, parts, children }: { page: LegacyPage; parts: LegacyParts; children: ReactNode }) {
+/**
+ * An article is in its game's menu too, and keeps the menu you came from (Adrian, Dec 23 2026): the Articles one while
+ * you move inside Articles, else the game's, also when it is opened directly.
+ */
+function usePageHere(own: LegacyPage): LegacyPage {
+  const side = (was: boolean) => (own.inGame ? was : !!own.gameNav?.startsWith('articles'));
+  const [at, setAt] = useState({ path: own.path, articles: side(false) });
+  const articles = at.path === own.path ? at.articles : side(at.articles);
+  if (at.path !== own.path) setAt({ path: own.path, articles });
+  return useMemo(() => (own.inGame && !articles ? { ...own, ...own.inGame } : own), [own, articles]);
+}
+
+export function AppShell({ page: own, parts, skeleton, children }: { page: LegacyPage; parts: LegacyParts; skeleton: boolean; children: ReactNode }) {
+  const page = usePageHere(own);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [moreOpen, setMoreOpenState] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -47,8 +63,12 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
   const routerSearch = useLocation().search;
   useEffect(() => setSearch(location.search), [routerSearch]);
 
-  const current = normalizePage(page.path);
-  const nav = useMemo(() => (page.gameNav ? buildSectionNav(page.gameNav, current, search) : null), [page.gameNav, current, search]);
+  // The menus light up the page being opened at the click, before it is here.
+  const opening = useOpening(page.path);
+  const current = (skeleton && opening) || normalizePage(page.path);
+  const section = page === own ? current : '/' + page.gameNav;
+  const navKey = page.gameNav ?? (underPrefix(current, '/coc') ? 'coc' : null);
+  const nav = useMemo(() => (navKey ? buildSectionNav(navKey, current, search) : null), [navKey, current, search]);
   // The PC second bar: trail and every page of the section (null on the home page).
   const sub = useMemo(() => (page.topBar ? buildSubNav(current, page.gameNav, page.title, search) : null), [page.topBar, current, page.gameNav, page.title, search]);
   // The More sheet is a phone thing: on PCs the button isn't there.
@@ -64,7 +84,7 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
   };
 
   const shell: ShellState = {
-    page, parts, current, nav, sub,
+    page, parts, current, section, nav, sub,
     panelHidden, togglePanel,
     sidebarOpen, setSidebarOpen,
     moreOpen, setMoreOpen,
@@ -73,14 +93,14 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
 
   useLegacyHooks(shell);
   useViewLinks(setSearch, setMoreOpen);
-  useLoadedFlag();
+  const open = useOpen();
   useDesktopScrollRestore(page.path);
   useEffect(() => mountFeedback(), [page.path]);
 
   const hasShell = page.topBar;
   return (
     <ShellContext.Provider value={shell}>
-      {page.loader && <PageLoader path={page.path} />}
+      {page.loader && <PageLoader path={page.path} open={open} />}
       {hasShell && <SkipLink />}
       {hasShell && <TopBar />}
       {hasShell && <DesktopBar onSearch={() => setSearchOpen(!searchOpen)} />}
@@ -92,6 +112,7 @@ export function AppShell({ page, parts, children }: { page: LegacyPage; parts: L
           <div className={page.mainClass || 'coc-main'}>
             {children}
             {page.footer && <Footer path={page.path} />}
+            {skeleton && <PageSkeleton path={page.path} />}
           </div>
         </div>
       ) : (
@@ -215,14 +236,19 @@ function useViewLinks(setSearch: (s: string) => void, setMoreOpen: (o: boolean) 
   }, [setSearch, setMoreOpen]);
 }
 
-/** The page is hidden until it has fully loaded, as today (html.loaded shows it). */
-function useLoadedFlag() {
-  useEffect(() => {
-    const done = () => document.documentElement.classList.add('loaded');
-    if (document.readyState === 'complete') done();
-    else window.addEventListener('load', done, { once: true });
-    return () => window.removeEventListener('load', done);
-  }, []);
+/**
+ * The first page of a visit is hidden behind the cube screen until it is open (html.loaded shows it): once what is on
+ * screen has come. The pictures further down and other sites' scripts keep loading behind it.
+ */
+function useOpen() {
+  const [open, setOpen] = useState(false);
+  useLayoutEffect(countFiles, []); // before the page's own code asks for its files
+  useEffect(() => whenSettled(document.body, () => {
+    document.documentElement.classList.add('loaded');
+    window.dispatchEvent(new Event('pc:open')); // the home banner's entrance waits for it
+    setOpen(true);
+  }, true), []);
+  return open;
 }
 
 /** On PCs the page area scrolls (not the window): Back and Forward land where you left off. */

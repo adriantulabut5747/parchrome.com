@@ -2,20 +2,23 @@
 // a pool of seedmap.worker.ts runs cubiomes (mc-seedmap.wasm), Leaflet (/leaflet/) does pan and
 // zoom. Three layers, all Leaflet GridLayers so Leaflet decides what to draw: biomes (canvas), slime
 // chunks (canvas), structures (a div of icons per tile). Map units: 1 = 1 block; lat = -z so south
-// is down. Seed, version, dimension, spot and zoom live in the address:
+// is down. Styles: seedmap.css. Seed, version, dimension, spot and zoom live in the address:
 // #seed=..&v=..&dim=..&x=..&z=..&zoom=..
 // The map, the workers and the layers are made once, outside React; the controls drive them.
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Bench, Group, Seg, Select } from '../Bench';
+import { copyText, itemPic, u } from '../core';
 import { ToolPage } from '../Hero';
-import { u } from '../core';
+import { PLACES } from './designs';
+import './seedmap.css';
 
 declare global { interface Window { L?: any } }
 
 // cubiomes MCVersion numbers (biomes.h). 1.18 = the modern terrain; older isn't offered.
 const VERSIONS: [string, number, string][] = [
-  ['1.21.4', 28, '1.21.4'], ['1.21.3', 27, '1.21.2 – 1.21.3'], ['1.21.1', 26, '1.21 – 1.21.1'], ['1.20', 25, '1.20'],
-  ['1.19.4', 24, '1.19.3 – 1.19.4'], ['1.19.2', 23, '1.19 – 1.19.2'], ['1.18', 22, '1.18'],
+  ['1.21.4', 28, '1.21.4'], ['1.21.3', 27, '1.21.2 to 1.21.3'], ['1.21.1', 26, '1.21 to 1.21.1'], ['1.20', 25, '1.20'],
+  ['1.19.4', 24, '1.19.3 to 1.19.4'], ['1.19.2', 23, '1.19 to 1.19.2'], ['1.18', 22, '1.18'],
 ];
 const DIMS: Record<string, number> = { overworld: 0, nether: -1, end: 1 };
 // t = cubiomes StructureType (finders.h); z = lowest zoom the icons show at (denser = higher).
@@ -63,7 +66,7 @@ function parseSeed(s: string) {
 const randomSeed = () => crypto.getRandomValues(new BigInt64Array(1))[0].toString();
 
 interface World { seed: string; ver: string; mc: number; dim: string }
-interface Engine { setWorld(): void; slime(): void; structs(): void; goTo(x: number, z: number): void }
+interface Engine { setWorld(): void; show(): void; goTo(x: number, z: number): void }
 
 export function SeedMap() {
   // The world being drawn and the Show switches: read by the layers as they draw, so kept in a ref;
@@ -71,7 +74,7 @@ export function SeedMap() {
   const st = useRef<World & { show: Record<string, boolean> }>({ seed: '0', ver: VERSIONS[0][0], mc: VERSIONS[0][1], dim: 'overworld', show: { ...Object.fromEntries(STRUCTS.map(s => [s.dim + ':' + s.t, s.on])), slime: false } });
   const [, ui] = useState(0);
   const [seedText, setSeedText] = useState('');
-  const [ready, setReady] = useState(false);
+  const [zoom, setZoom] = useState(-1);
   const [read, setRead] = useState<[number, number, string] | null>(null);
   const [shared, setShared] = useState(false);
   const [xIn, setX] = useState('');
@@ -122,6 +125,7 @@ export function SeedMap() {
       // ---- map ----
       const map = L.map(el, { crs: L.CRS.Simple, minZoom: -6, maxZoom: 3, zoomSnap: 0.5, attributionControl: false, zoomControl: false });
       L.control.zoom({ position: 'topright' }).addTo(map);
+      el.focus = () => HTMLElement.prototype.focus.call(el, { preventScroll: true }); // Leaflet focuses the map on the first press, and the page jumped under the mouse
       const ll = (x: number, z: number) => L.latLng(-z, x);
       const tileSpan = (z: number) => 256 / 2 ** z; // blocks across one 256px tile
       const markDead = (e: any) => { e.tile._dead = true; };
@@ -175,7 +179,7 @@ export function SeedMap() {
             for (const x of list) {
               const xz = r.out[x.t];
               for (let i = 0; i < xz.length; i += 2)
-                html += '<img class="sm-pin" src="' + ICON(x) + '" alt="" draggable="false" data-t="' + x.t + '" data-x="' + xz[i] + '" data-z="' + xz[i + 1] +
+                html += '<img class="sd-pin" src="' + ICON(x) + '" alt="" draggable="false" data-t="' + x.t + '" data-x="' + xz[i] + '" data-z="' + xz[i + 1] +
                   '" style="left:' + ((xz[i] - x0) / span) * 256 + 'px;top:' + ((xz[i + 1] - z0) / span) * 256 + 'px" title="' + x.name + ' · ' + xz[i] + ', ' + xz[i + 1] + '">';
             }
             t.innerHTML = html;
@@ -186,25 +190,25 @@ export function SeedMap() {
       });
       // GridLayers default to minZoom 0 and drop every tile below it; the map goes to -6.
       const Z = { minZoom: -6, maxZoom: 3 };
-      map.createPane('sm-slime').style.zIndex = 300;
-      map.createPane('sm-structs').style.zIndex = 450;
+      map.createPane('sd-slime').style.zIndex = 300;
+      map.createPane('sd-structs').style.zIndex = 450;
       const biomes = new Biomes({ ...Z, keepBuffer: 1 }).on('tileunload', markDead).addTo(map);
-      const slime = new Slime({ ...Z, pane: 'sm-slime' }).on('tileunload', markDead);
-      const structs = new Structs({ ...Z, pane: 'sm-structs', keepBuffer: 1 }).on('tileunload', markDead).addTo(map);
+      const slime = new Slime({ ...Z, pane: 'sd-slime' }).on('tileunload', markDead);
+      const structs = new Structs({ ...Z, pane: 'sd-structs', keepBuffer: 1 }).on('tileunload', markDead).addTo(map);
 
       // ---- structure popup: name, coords, Copy /tp ----
       let downAt: number[] | null = null;
       const down = (e: PointerEvent) => { downAt = [e.clientX, e.clientY]; };
       const click = (e: MouseEvent) => {
-        const tgt = e.target as Element, b = tgt.closest<HTMLElement>('.sm-tp');
-        if (b) { navigator.clipboard.writeText(b.dataset.cmd!).then(() => { b.textContent = 'Copied'; }, () => {}); return; }
-        const pin = tgt.closest<HTMLElement>('.sm-pin');
+        const tgt = e.target as Element, b = tgt.closest<HTMLElement>('.sd-tp');
+        if (b) { copyText(b.dataset.cmd!).then(() => { b.textContent = 'Copied'; }, () => {}); return; }
+        const pin = tgt.closest<HTMLElement>('.sd-pin');
         if (!pin || (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5)) return;
         const x0 = STRUCTS.find(x => String(x.t) === pin.dataset.t && x.dim === DIMS[st.current.dim])!;
         const x = +pin.dataset.x!, z = +pin.dataset.z!, cmd = '/tp @s ' + x + ' ~ ' + z;
-        L.popup({ offset: [0, -10], closeButton: false, className: 'sm-pop' })
+        L.popup({ offset: [0, -10], closeButton: false, className: 'sd-pop' })
           .setLatLng(ll(x, z))
-          .setContent('<b>' + x0.name + '</b><span>X ' + x + ' · Z ' + z + '</span><button type="button" class="mt-btn sm-tp" data-cmd="' + cmd + '">Copy /tp</button>')
+          .setContent('<b>' + x0.name + '</b><span>X ' + x + ' · Z ' + z + '</span><button type="button" class="sd-tp" data-cmd="' + cmd + '">Copy the teleport</button>')
           .openOn(map);
       };
       el.addEventListener('pointerdown', down);
@@ -228,6 +232,7 @@ export function SeedMap() {
         history.replaceState(history.state, '', '#' + q);
       };
       map.on('moveend', save);
+      map.on('zoomend', () => setZoom(map.getZoom()));
       const syncSlime = () => {
         const w = st.current, on = w.show.slime && w.dim === 'overworld';
         if (on && !map.hasLayer(slime)) slime.addTo(map);
@@ -256,8 +261,7 @@ export function SeedMap() {
           }
           save();
         },
-        slime: syncSlime,
-        structs: () => structs.redraw(),
+        show() { syncSlime(); structs.redraw(); },
         goTo: (x, z) => map.setView(ll(x, z), Math.max(map.getZoom(), 0)),
       };
 
@@ -268,7 +272,7 @@ export function SeedMap() {
       if (q.get('dim')! in DIMS) w.dim = q.get('dim')!;
       const num = (k: string, d: number) => (isFinite(parseFloat(q.get(k)!)) ? parseFloat(q.get(k)!) : d);
       map.setView(ll(num('x', 0), num('z', 0)), Math.min(3, Math.max(-6, num('zoom', -1))));
-      setReady(true);
+      setZoom(map.getZoom());
       eng.current.setWorld();
       stop = () => { el.removeEventListener('pointerdown', down); el.removeEventListener('click', click); map.remove(); all.forEach(x => x.terminate()); };
     };
@@ -290,62 +294,44 @@ export function SeedMap() {
   const d = DIMS[s.dim];
   const rows: [string, string, string][] = STRUCTS.filter(x => x.dim === d).map(x => [x.dim + ':' + x.t, x.name, ICON(x)]);
   if (d === 0) rows.push(['slime', 'Slime chunks', u('/minecrafticons/items/slime_ball.png')]);
+  const some = rows.some(r => s.show[r[0]]);
+  const put = (keys: string[], on: boolean) => { for (const k of keys) s.show[k] = on; ui(n => n + 1); eng.current?.show(); };
+  // what is switched on but too small to draw this far out
+  const far = zoom < -3 && STRUCTS.some(x => x.dim === d && x.z > zoom && s.show[x.dim + ':' + x.t]) ? 'structures' : zoom < SLIME_Z && d === 0 && s.show.slime ? 'slime chunks' : '';
   return (
-    <ToolPage title="Seed Map">
-      <div className="mch-frame mt-wrap">
-        <section className="mt-app sm-app" id="mc-tool" aria-label="Seed map">
-          <div className="mt-box sm-ctl">
-            <div className="mt-f">
-              <label className="mt-l" htmlFor="smSeed">Seed</label>{' '}
-              <div className="sm-row">
-                <input className="mt-in" id="smSeed" type="text" inputMode="text" autoComplete="off" spellCheck="false" placeholder="Number or text" value={seedText}
-                  onChange={e => setSeedText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') applySeed(); }} onBlur={applySeed} />{' '}
-                <button type="button" className="mt-btn" id="smRandom" title="Random seed" aria-label="Random seed" onClick={() => { if (!eng.current) return; s.seed = randomSeed(); eng.current.setWorld(); }}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /><circle cx="9" cy="9" r="1" fill="currentColor" /><circle cx="15" cy="15" r="1" fill="currentColor" /><circle cx="15" cy="9" r="1" fill="currentColor" /><circle cx="9" cy="15" r="1" fill="currentColor" /></svg>
-                </button>
-              </div>
-            </div>
-            <div className="mt-f">
-              <label className="mt-l" htmlFor="smVer">Version</label>{' '}
-              <select className="mt-in" id="smVer" value={s.ver} onChange={e => { s.ver = e.target.value; s.mc = VERSIONS.find(v => v[0] === s.ver)![1]; eng.current?.setWorld(); }}>
-                {ready ? VERSIONS.map(v => <option key={v[0]} value={v[0]}>{'Java ' + v[2]}</option>) : null}
-              </select>
-            </div>
-            <div className="mt-seg" id="smDim" role="group" aria-label="Dimension">
-              {[['overworld', 'Overworld'], ['nether', 'Nether'], ['end', 'End']].map(([k, l]) => <button key={k} type="button" data-dim={k} aria-pressed={s.dim === k}
-                onClick={() => { if (k === s.dim || !eng.current) return; s.dim = k; eng.current.setWorld(); }}>{l}</button>)}
-            </div>
-            <form className="mt-f" id="smGo" onSubmit={e => { e.preventDefault(); const x = parseInt(xIn, 10), z = parseInt(zIn, 10); if (isFinite(x) && isFinite(z)) eng.current?.goTo(x, z); }}>
-              <span className="mt-l">Go to</span>{' '}
-              <div className="sm-row sm-xz">
-                <input className="mt-in" id="smX" type="text" inputMode="numeric" autoComplete="off" placeholder="X" aria-label="X" value={xIn} onChange={e => setX(e.target.value)} />{' '}
-                <input className="mt-in" id="smZ" type="text" inputMode="numeric" autoComplete="off" placeholder="Z" aria-label="Z" value={zIn} onChange={e => setZ(e.target.value)} />{' '}
-                <button type="submit" className="mt-btn">Go</button>
-              </div>
-            </form>
-            <div className="sm-acts">
-              <button type="button" className="mt-btn" id="smShare" onClick={() => navigator.clipboard.writeText(location.href).then(() => { setShared(true); setTimeout(() => setShared(false), 1600); }, () => {})}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg>
-                <span>{shared ? 'Link copied' : 'Share'}</span>
-              </button>
-            </div>
+    <ToolPage title="Seed Map" intro="Type a seed to see its biomes and structures, then tap one for the way there.">
+      <Bench label="Seed map" className="sd" top={<div className="sd-ctl">
+        <div className="mb-field sd-seed"><span id="sdSeed">Seed</span><div>
+          <input type="text" aria-labelledby="sdSeed" autoComplete="off" spellCheck={false} placeholder="Number or text" value={seedText} onChange={e => setSeedText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') applySeed(); }} onBlur={applySeed} />
+          <button type="button" className="mb-key" title="Random seed" aria-label="Random seed" onClick={() => { if (eng.current) { s.seed = randomSeed(); eng.current.setWorld(); } }}><svg className="mb-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M9 9h.01M15 9h.01M9 15h.01M15 15h.01" strokeWidth="2.6" /></svg><span>Random</span></button>
+        </div></div>
+        <Select label="Java version" value={s.ver} items={VERSIONS.map(v => [v[0], v[2]] as const)} pick={ver => { s.ver = ver; s.mc = VERSIONS.find(v => v[0] === ver)![1]; ui(n => n + 1); eng.current?.setWorld(); }} />
+        <Seg label="Dimension" items={[['overworld', 'Overworld'], ['nether', 'Nether'], ['end', 'End']]} value={s.dim} pick={k => { if (k !== s.dim && eng.current) { s.dim = k; eng.current.setWorld(); } }} />
+        <form className="mb-field sd-go" onSubmit={e => { e.preventDefault(); const x = parseInt(xIn, 10), z = parseInt(zIn, 10); if (isFinite(x) && isFinite(z)) eng.current?.goTo(x, z); }}>
+          <span>Go to</span><div>
+            <input type="text" inputMode="text" autoComplete="off" placeholder="X" aria-label="X" value={xIn} onChange={e => setX(e.target.value)} />
+            <input type="text" inputMode="text" autoComplete="off" placeholder="Z" aria-label="Z" value={zIn} onChange={e => setZ(e.target.value)} />
+            <button type="submit" className="mb-key">Go</button>
           </div>
-          <div className="mt-box sm-mapbox">
-            <div className="sm-map" id="smMap" aria-label="Seed map. Drag to move, scroll or pinch to zoom." ref={mapEl} />
-            <div className="sm-read" id="smRead">{read ? <><span>X <b>{read[0]}</b></span><span>Z <b>{read[1]}</b></span><span className="sm-biome">{read[2]}</span></> : null}</div>
+        </form>
+      </div>} left={<div className="sd-box">
+        <div className="sd-map" aria-label="Seed map. Drag to move, scroll or pinch to zoom." ref={mapEl} />
+        {far && <p className="sd-far">Zoom in to see the {far}.</p>}
+        {read && <p className="sd-read"><b>{read[2]}</b>{read[0]}, {read[1]}</p>}
+        <button type="button" className="mb-key sd-link" onClick={() => copyText(location.href).then(() => { setShared(true); setTimeout(() => setShared(false), 1600); }, () => {})}>{shared ? 'Link copied' : 'Copy link'}</button>
+      </div>}>
+        <Group title="On the map" acts={<button type="button" onClick={() => put(rows.map(r => r[0]), !some)}>{some ? 'Clear' : 'Select all'}</button>}>
+          <div className="mb-tiles">
+            {rows.map(([k, name, src]) => <button key={k} type="button" className="mb-tile" data-k={k} aria-pressed={!!s.show[k]} onClick={() => put([k], !s.show[k])}><img src={src} alt="" /><span>{name}</span></button>)}
           </div>
-          <div className="mt-box sm-show">
-            <fieldset className="mt-fs">
-              <legend className="mt-lg">Show</legend>
-              <div id="smShow">
-                {ready ? rows.map(r => <Fragment key={r[0]}><label className="mt-tg mt-tg--sm sm-tg"><input type="checkbox" data-k={r[0]} checked={!!s.show[r[0]]}
-                  onChange={e => { s.show[r[0]] = e.target.checked; ui(n => n + 1); if (r[0] === 'slime') eng.current?.slime(); else eng.current?.structs(); }} /><span className="mt-sw" /><img src={r[2]} alt="" width="20" height="20" /><span>{r[1]}</span></label></Fragment>) : null}
-              </div>
-            </fieldset>
-            <p className="sm-credit">Biomes are the surface ones. Generated in your browser by{' '}<a href="https://github.com/Cubitect/cubiomes" target="_blank" rel="noopener">cubiomes</a>{' '}(MIT); map by{' '}<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>{' '}(BSD-2).</p>
-          </div>
-        </section>
-      </div>
+          <p className="mb-hint sd-credit">Worked out in your browser by <a href="https://github.com/Cubitect/cubiomes" target="_blank" rel="noopener">cubiomes</a>, shown with <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>.</p>
+        </Group>
+      </Bench>
+      <section className="mb-more" aria-labelledby="sd-places">
+        <h2 className="ct-title" id="sd-places">What to look for</h2>
+        <p>Where each place stands and what is worth the trip.</p>
+        <ul className="sd-places">{PLACES.map(([name, pic, where, what]) => <li key={name}><img src={itemPic(pic)} alt="" loading="lazy" /><div><h3>{name}</h3><small>{where}</small><p>{what}</p></div></li>)}</ul>
+      </section>
     </ToolPage>
   );
 }

@@ -1,0 +1,5 @@
+/* /minecraft/tools/tellraw: the text over a real place, with the game's own bars */
+.tw-stage::before { background: linear-gradient(rgba(8, 9, 11, 0.12), rgba(8, 9, 11, 0.3)), url('/minecrafticons/tools/stage-overworld.webp') 50% 50% / cover; image-rendering: auto; }
+.tw-stage > canvas { position: absolute; inset: 0; }
+.tw-times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+html body .tw.mb .mb-seg button { flex: 1 1 auto; padding: 0 8px; } /* "Action bar" is twice as long as "Title" */

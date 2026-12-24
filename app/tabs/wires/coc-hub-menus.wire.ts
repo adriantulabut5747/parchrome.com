@@ -54,8 +54,8 @@ export default function wire(BAG: Bag) {
       lists: {
         layouts: ths.map(function (th) {
           var n = num(th);
-          return n === '8'
-            ? { href: th.layoutHref, icon: th.layoutIcon, name: 'Town Hall 8', meta: 'Coming soon' }
+          return n === '8' || n === '19'
+            ? { href: th.layoutHref, icon: th.layoutIcon, name: 'Town Hall ' + n, meta: 'Coming soon' }
             : { href: th.layoutHref, icon: th.layoutIcon, name: 'Town Hall ' + n, src: '/th' + n + '-layouts.json', kind: 'bases' };
         }),
         armies: ths.map(function (th) {

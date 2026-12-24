@@ -1,0 +1,190 @@
+/* What only Colour Codes, Coordinates, Enchant, Fireworks and the Mob Generator need on top of the shared bench (../bench.css). */
+
+/* ---- the item on show, with the game's tooltip beside it ---- */
+.mk-show { grid-auto-flow: column; justify-content: center; gap: 24px; padding: 20px; }
+.mk-item { position: relative; width: 128px; height: 128px; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.6)); }
+.mk-item img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+html body .mb .mk-show::before { opacity: 0.55; } /* the item stands out, not the shelves */
+/* the enchanted shine: a purple light sliding over the item's own shape, as in the game */
+.mk-item.is-ench::before { content: ''; position: absolute; z-index: 1; inset: 0; overflow: hidden; background: repeating-linear-gradient(115deg, rgba(150, 70, 255, 0) 0 22px, rgba(170, 90, 255, 0.4) 34px 44px, rgba(150, 70, 255, 0) 56px 72px); background-size: 159px 100%; -webkit-mask: var(--pic) center / 100% 100% no-repeat; mask: var(--pic) center / 100% 100% no-repeat; image-rendering: pixelated; mix-blend-mode: screen; animation: mk-glint 5s linear infinite; }
+@keyframes mk-glint { to { background-position-x: 159px; } }
+.mk-tip { justify-self: start; }
+
+/* ---- an inventory to pick from: joined slots, a real chest's three rows of nine ---- */
+.mk-chest { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; padding: 2px; border-radius: 6px; background: var(--lb-edge); }
+.mk-chest > :nth-child(28) { display: none; }
+.mk-chest--row { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.mk-cell { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; border-radius: 3px; background: #1b1c21; box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.06); }
+.mk-chest--row .mk-cell { aspect-ratio: auto; height: 44px; }
+html body .mb button.mk-cell { padding: 0; border: 0; transition: background-color 0.15s ease; }
+.mk-cell img { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+html body .mb button.mk-cell:hover { background: #24262d; }
+html body .mb button.mk-cell[aria-pressed='true'] { background: #3f434f; box-shadow: var(--lb-btn); }
+
+/* ---- a list of switches, each with its number ---- */
+.mk-rows { margin: 0; padding: 0; list-style: none; }
+.mk-rows li { display: grid; grid-template-columns: minmax(0, 1fr) 44px 76px; align-items: center; min-height: 48px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.mk-rows label { display: contents; }
+.mk-rows label span { padding: 12px 12px 12px 0; font-size: 14px; font-weight: 500; line-height: 1.35; color: #c9ccd2; }
+.mk-rows li:has(:checked) label span { color: #fff; }
+.mk-rows small { justify-self: end; font-size: 12.5px; color: #8b9099; font-variant-numeric: tabular-nums; }
+html body .mb .mk-rows .mb-num { justify-self: end; width: 62px; }
+
+@container mb (max-width: 499px) or ((min-width: 720px) and (max-width: 859px)) {
+  .mk-chest { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .mk-chest > :nth-child(28) { display: grid; }
+}
+@media (max-width: 970px) {
+  .mk-chest { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .mk-chest > :nth-child(28) { display: grid; }
+  .mk-show { gap: 16px; padding: 16px; }
+  .mk-item { width: 96px; height: 96px; }
+  .mk-chest--row .mk-cell { height: 48px; }
+}
+@container mb (min-width: 1320px) { .mk-item { width: 192px; height: 192px; } } /* a big monitor's wall */
+
+/* ---- Fireworks: the night over a real valley ---- */
+.mk-sky::before { background: linear-gradient(180deg, rgba(5, 8, 18, 0.94) 30%, rgba(5, 8, 18, 0.72) 72%, rgba(5, 8, 18, 0.9)), url('/minecrafticons/tools/stage-overworld.webp') 50% 100% / cover; image-rendering: auto; }
+.mk-sky > canvas:first-child { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mk-sky > .mk-tip { position: absolute; top: 16px; left: 16px; }
+.mk-sky > .mb-key { position: absolute; right: 16px; bottom: 16px; }
+.mk-gap { margin-bottom: 12px; }
+/* "Any colour": the browser's picker behind a small key */
+.mk-own { position: relative; display: inline-flex; align-items: center; height: 34px; padding: 0 8px; border-radius: 6px; font-size: 13px; font-weight: 600; color: #b4b7be; transition: background-color 0.15s ease, color 0.15s ease; }
+.mk-own:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.mk-own:focus-within { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+html body .mb .mk-own input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+.mk-craft { display: flex; flex-wrap: wrap; gap: 24px 40px; margin: 0; padding: 0; list-style: none; }
+.mk-craft b { display: block; margin-bottom: 12px; font-size: 13.5px; font-weight: 500; color: #a3a5ab; }
+.mk-craft li > div { display: flex; align-items: center; gap: 14px; color: #8b9099; }
+.mk-craft li > div > .mb-slot { width: 52px; height: 52px; }
+.mk-craft i { position: absolute; right: 5px; bottom: 2px; font: 700 14px/1 'Sora', sans-serif; color: #fff; text-shadow: 2px 2px 0 #3f3f3f; }
+.mk-dot { width: 24px; height: 24px; border-radius: 3px; }
+
+/* ---- Colour Codes: the text where the game would show it ---- */
+.mk-text { padding: 20px 20px 80px; }
+.mk-text.is-chat::before { background: linear-gradient(rgba(8, 9, 11, 0.12), rgba(8, 9, 11, 0.4)), url('/minecrafticons/tools/stage-village.webp') 50% 60% / cover; image-rendering: auto; }
+.mk-line { max-width: 100%; padding: 12px; box-sizing: border-box; }
+.is-chat .mk-line { align-self: end; justify-self: start; background: rgba(0, 0, 0, 0.5); }
+.is-item .mk-line { border: 3px solid #2a0a6b; background: rgba(16, 0, 16, 0.96); box-shadow: 0 0 0 3px rgba(16, 0, 16, 0.96); }
+.is-light .mk-line { min-width: 220px; padding: 24px 28px; background: url('/minecrafticons/blocks/birch_planks.png') 0 0 / 64px 64px; box-shadow: inset 0 0 0 4px rgba(90, 70, 40, 0.55), 0 16px 30px -12px #000; image-rendering: pixelated; }
+.mk-look { position: absolute; bottom: 20px; left: 20px; }
+html body .mb .mk-look .mb-seg button { min-width: 68px; }
+html body .mb textarea.mk-write { min-height: 112px; font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; }
+.mk-styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+html body .mb .mk-styles [data-style='l'] { font-weight: 800; }
+.mk-styles [data-style='o'] { font-style: italic; }
+.mk-styles [data-style='n'] { text-decoration: underline; text-underline-offset: 4px; }
+.mk-styles [data-style='m'] { text-decoration: line-through; }
+
+.mk-more-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+html body .mk-more-head .mb { container: none; margin: 0; }
+html body .mk-more-head .mb .mb-seg button { min-width: 62px; }
+html body .mk-codes h2 { margin: 0; text-transform: uppercase; }
+html body .mk-codes h3 { margin: 28px 0 14px; font: 600 14.5px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #f2f3f5; }
+.mk-codes ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.mk-codes ul + h3 + ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mk-codes li { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; align-content: center; min-width: 0; padding: 9px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-box); box-shadow: var(--lb-shadow); transition: background-color 0.15s ease; }
+.mk-codes li:hover { background: #1f2026; }
+.mk-codes li:active { transform: translateY(1px); }
+.mk-codes canvas { grid-row: 1 / 3; width: 48px; height: 48px; border-radius: 5px; background: #0b0c0e; }
+.mk-codes b { align-self: end; overflow: hidden; font: 600 14px/1.5 'Sora', sans-serif; color: #f2f3f5; text-overflow: ellipsis; white-space: nowrap; }
+/* the key is the whole tile: the line under the name, with a click area over all of it */
+html body .mk-codes .mk-take { display: flex; align-items: center; justify-content: space-between; align-self: start; width: 100%; height: auto; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: #a3a5ab; cursor: pointer; }
+html body .mk-codes .mk-take span { position: static; display: inline; width: auto; height: auto; clip-path: none; font: 400 12.5px/1.6 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: inherit; }
+html body .mk-codes .mk-take svg { order: 1; width: 15px; height: 15px; margin: -10px 4px 0 0; fill: none; stroke: currentColor; stroke-width: 1.8; opacity: 0; transition: opacity 0.15s ease; }
+html body .mk-codes li:hover .mk-take svg { opacity: 1; }
+html body .mk-codes .mk-take::after { content: ''; position: absolute; inset: 0; border-radius: 6px; }
+html body .mk-codes .mk-take:focus-visible { outline: 0; }
+html body .mk-codes .mk-take:focus-visible::after { outline: 2px solid var(--lb-red-text); outline-offset: 3px; }
+html body .mk-codes .mk-take.is-done { background: none; color: #7fd69a; }
+html body .mk-codes .mk-take.is-done svg { display: none; }
+/* four or two across, so sixteen colours never leave one alone in a row */
+html body .mk-codes { container: mkc / inline-size; }
+@container mkc (max-width: 739px) { .mk-codes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container mkc (max-width: 519px) { .mk-codes ul + h3 + ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container mkc (max-width: 345px) {
+  .mk-codes li { column-gap: 8px; padding: 8px 6px; }
+  .mk-codes b { font-size: 13px; }
+}
+@media (max-width: 970px) {
+  html body .mk-codes.mb-more { margin-inline: 5%; }
+  .mk-more-head .mb-seg { width: 100%; }
+}
+
+/* ---- Coordinates: the two worlds with the portal standing between them ---- */
+html body .mk-portal.mb { --pad: 24px; margin-bottom: 24px; }
+.mk-portal .mb-top { padding: 0; }
+.mk-portal .mb-left { position: static; min-height: 0; padding-bottom: 20px; }
+.mk-portal .mb-cmd { padding: var(--pad) var(--pad) 0; border-top: 0; }
+.mk-portal .mb-left > :not(.mb-cmd) { margin-inline: var(--pad); }
+.mk-portal .mb-left > .mb-group { margin-top: 24px; }
+.mk-worlds { --B: 32px; position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; overflow: clip; border-radius: 8px 8px 0 0; }
+.mk-world { --near: calc(var(--B) * 2 + 24px); position: relative; box-sizing: border-box; min-width: 0; min-height: 296px; padding: 24px var(--pad) calc(var(--B) + 24px); display: grid; align-content: center; gap: 16px; }
+.mk-world.is-ow { grid-area: 1 / 1; padding-right: var(--near); --scene: url('/minecrafticons/tools/stage-overworld.webp'); --ground: url('/minecrafticons/blocks/grass_block_side.png'); }
+.mk-world.is-ne { grid-area: 1 / 2; padding-left: var(--near); --scene: url('./nether.webp'); --ground: url('/minecrafticons/blocks/netherrack.png'); }
+.mk-world > * { position: relative; z-index: 2; } /* above the portal's light */
+.mk-world::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgba(8, 9, 11, 0.5), rgba(8, 9, 11, 0.68)), var(--scene) 40% 50% / cover; }
+/* one block of ground, which the portal stands on */
+.mk-world::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; height: var(--B); background: linear-gradient(rgba(8, 9, 11, 0.12), rgba(8, 9, 11, 0.5)), var(--ground) 0 0 / var(--B) var(--B); image-rendering: pixelated; }
+.mk-world p { margin: 0; font: 500 13.5px/1.5 'Sora', sans-serif; color: #d3d5da; text-shadow: 0 1px 6px #000; }
+.mk-world p b { display: block; font: 600 19px/1.4 'Sora', sans-serif; color: #fff; }
+.mk-gate { grid-area: 1 / 1 / 2 / 3; place-self: end center; position: relative; z-index: 1; width: calc(var(--B) * 4); height: calc(var(--B) * 5); margin-bottom: var(--B); background: url('/minecrafticons/blocks/obsidian.png') 0 0 / var(--B) var(--B); image-rendering: pixelated; box-shadow: 0 0 60px rgba(120, 40, 220, 0.4); }
+.mk-gate canvas { position: absolute; inset: var(--B); width: calc(var(--B) * 2); height: calc(var(--B) * 3); background: #3b0d78; box-shadow: 0 0 24px rgba(140, 60, 255, 0.5); image-rendering: pixelated; }
+.mk-xyz { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mk-xyz label { display: flex; align-items: center; box-sizing: border-box; min-width: 0; height: 48px; padding-left: 12px; border-radius: 6px; background: rgba(11, 12, 14, 0.9); box-shadow: var(--lb-ring-well); }
+.mk-xyz label:focus-within { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.mk-xyz span { flex: none; width: 14px; font-size: 13px; font-weight: 600; color: #8b9099; }
+html body .mb .mk-xyz input { flex: 1; min-width: 0; height: 100%; margin: 0; padding: 0 8px 0 4px; border: 0; outline: 0; background: none; box-shadow: none; color: #f2f3f5; font: 600 16px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; appearance: textfield; }
+html body .mb .mk-xyz input.is-long { padding-right: 2px; font-size: 12.5px; letter-spacing: -0.02em; } /* 30 million blocks out still reads whole */
+.mk-xyz input::-webkit-inner-spin-button, .mk-xyz input::-webkit-outer-spin-button { margin: 0; appearance: none; }
+/* the side to read: light, like the picked key of every row */
+.is-answer .mk-xyz label { background: #363944; box-shadow: var(--lb-ring-btn); } /* what you typed is sunken, the answer raised */
+.mk-facts { margin: 6px 0 0; }
+.mk-facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.mk-facts div:last-child { border-bottom: 0; }
+.mk-facts dt { flex: none; font-size: 13.5px; color: #a3a5ab; }
+.mk-facts dd { margin: 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; color: #f2f3f5; }
+.mk-facts small { display: block; font-size: 12.5px; font-weight: 400; color: #a3a5ab; }
+
+.mk-map { position: relative; width: min(100% - 40px, 400px); aspect-ratio: 1; margin: 20px; padding: 28px; box-sizing: border-box; background: url('/minecrafticons/map/map_background.png') center / 100% 100% no-repeat; box-shadow: 0 18px 30px -12px #000; image-rendering: pixelated; }
+.mk-map canvas { width: 100%; height: 100%; cursor: pointer; }
+.mk-map img { position: absolute; top: 50%; left: 50%; width: 5.4%; transform: translate(-50%, -50%); image-rendering: pixelated; pointer-events: none; }
+.mk-verdict { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 12px 14px; border-radius: 6px; background: #1b1c21; }
+.mk-verdict img { flex: none; width: 32px; height: 32px; image-rendering: pixelated; }
+.mk-verdict:not(.is-yes) img { filter: grayscale(1) brightness(0.8); }
+.mk-verdict p { margin: 0; font-size: 13px; line-height: 1.5; color: #a3a5ab; text-wrap: pretty; }
+.mk-verdict b { display: block; font-size: 14.5px; font-weight: 600; color: #f2f3f5; }
+.mk-verdict.is-yes b { color: #9be07a; }
+
+@container mb (min-width: 720px) {
+  .mk-portal .mb-bench { grid-template-columns: 1fr 1fr; }
+}
+@container mb (max-width: 719px) {
+  .mk-worlds { --B: 20px; grid-template-columns: 1fr; }
+  .mk-world, .mk-world.is-ow, .mk-world.is-ne { min-height: 0; padding: 20px var(--pad) calc(var(--B) + 20px); }
+  .mk-world.is-ow { padding-bottom: calc(var(--B) * 6 + 16px); }
+  .mk-world.is-ne { grid-area: 2 / 1; }
+  .mk-gate { grid-area: 1 / 1 / 2 / 2; }
+  /* one column: the slime part's title and seed come before its map */
+  .mk-slime .mb-panel { display: contents; }
+  .mk-slime .mb-panel > * { padding: 24px; }
+  .mk-slime .mb-panel > :first-child { order: -1; }
+}
+@media (max-width: 970px) {
+  html body .mk-portal.mb { --pad: 16px; }
+  .mk-worlds { border-radius: 0; }
+  @container mb (max-width: 719px) { .mk-slime .mb-panel > * { padding: 20px 16px; } }
+}
+
+/* ---- the command's options: pairs, an odd one takes the whole row ---- */
+.mk-opts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mk-opts > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+@media (max-width: 970px) {
+  .mk-opts { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .mk-opts > :nth-last-child(n + 3), .mk-opts:not(:has(input)) > * { grid-column: 1 / -1; }
+}
+html body .mk-codes.mb-more > p { margin-top: 18px; }
+
+.mb-ready .mk-burst { width: 100%; max-width: 220px; height: auto; }
+.mb-ready-pic:has(.mk-burst) { padding: 6px; background: #070a14; }

@@ -168,20 +168,19 @@
             "name": "Loadouts",
             "link": "/call-of-duty-mobile/loadouts",
             "icon": "/icons/codm-nav/loadouts.webp",
-            "sub": "Full classes for every mode"
+            "sub": "Multiplayer and Battle Royale"
           },
           {
             "name": "Multiplayer",
             "link": "/call-of-duty-mobile/loadouts?mode=mp",
             "icon": "/icons/codm-nav/mp.webp",
-            "sub": "SnD, Hardpoint, TDM, FFA"
+            "sub": "This season's top guns"
           },
           {
             "name": "Battle Royale",
             "link": "/call-of-duty-mobile/loadouts?mode=br",
             "icon": "/icons/codm-nav/br.webp",
-            "sub": "No BR loadouts yet",
-            "soon": true
+            "sub": "Two guns that cover each other"
           }
         ]
       },
@@ -537,7 +536,7 @@
       { "name": "Lobby", "link": "/minecraft/", "img": "/minecrafticons/nav-groups/lobby.png", "pages": []},
       { "name": "Resources", "link": "/minecraft/java/", "img": "/minecrafticons/nav-groups/resources.png", "pages": [
         {"name": "All Java pages", "link": "/minecraft/java/", "icon": "/minecrafticons/nav-groups/resources.png", "tab": "All"},
-        {"name": "Worlds", "link": "/minecraft/java/worlds", "icon": "/minecrafticons/nav/worlds.webp", "sub": "Survival worlds and custom builds"},
+        {"name": "Worlds", "link": "/minecraft/java/worlds", "activePrefix": "/minecraft/java/hcpc", "icon": "/minecrafticons/nav/worlds.webp", "sub": "Survival worlds and custom builds"},
         {"name": "Seeds", "link": "/minecraft/java/seeds", "icon": "/minecrafticons/seeds.png", "sub": "Good seeds, worth starting on"},
         {"name": "Resource Packs", "link": "/minecraft/java/resource-packs", "icon": "/minecrafticons/mc-resourcepacks-icon.png", "tab": "R-Packs", "sub": "Packs that change how it looks"},
         {"name": "Mod Packs", "link": "/minecraft/java/mods", "icon": "/minecrafticons/commandblock-minecart.gif", "sub": "Mods and launchers, tested to run"},
@@ -554,10 +553,12 @@
         {"name": "Book", "link": "/minecraft/tools/book", "icon": "/minecrafticons/items/written_book.png", "sub": "Written books with links"},
         {"name": "Colour Codes", "link": "/minecraft/tools/color-codes", "icon": "/minecrafticons/dyes/red_dye.png", "sub": "Every code, in the game font"},
         {"name": "Coordinates", "link": "/minecraft/tools/coordinates", "icon": "/minecrafticons/items/compass_00.png", "sub": "Nether links, chunks and slime chunks"},
+        {"name": "Crafting Recipes", "link": "/minecraft/tools/recipes", "icon": "/minecrafticons/items/knowledge_book.png", "sub": "How every item is made, and what it makes"},
         {"name": "Enchant Generator", "link": "/minecraft/tools/enchanted-item", "icon": "/minecrafticons/items/enchanted_book.png", "sub": "Any enchantment up to level 255, as one /give"},
-        {"name": "Fireworks Generator", "link": "/minecraft/tools/firework", "icon": "/minecrafticons/items/firework_rocket.png", "sub": "Rockets with any colours, launched live"},
+        {"name": "Firework Generator", "link": "/minecraft/tools/firework", "icon": "/minecrafticons/items/firework_rocket.png", "sub": "Rockets with any colours, launched live"},
         {"name": "Mob Generator", "link": "/minecraft/tools/mob", "icon": "/minecrafticons/eggs/zombie.png", "sub": "Any mob with your stats, gear and riders"},
         {"name": "MOTD", "link": "/minecraft/tools/motd", "icon": "/minecrafticons/gui/unknown_server.png", "sub": "The server list message, in the game font"},
+        {"name": "Ore Finder", "link": "/minecraft/tools/ores", "icon": "/minecrafticons/items/diamond.png", "sub": "The best height to dig for every ore"},
         {"name": "Pixel Circle", "link": "/minecraft/tools/circle", "icon": "/minecrafticons/items/map.png", "sub": "Circles, spheres and domes, block by block"},
         {"name": "Potion Generator", "link": "/minecraft/tools/potion", "icon": "/minecrafticons/items/potion.png", "sub": "Custom potions and /effect, any level and length"},
         {"name": "Repair Calculator", "link": "/minecraft/tools/repair", "icon": "/minecrafticons/items/diamond_pickaxe.png", "sub": "Grindstone vs anvil vs Mending"},
@@ -565,7 +566,10 @@
         {"name": "Sign", "link": "/minecraft/tools/sign", "icon": "/minecrafticons/items/oak_sign.png", "sub": "Signs with colours, glow ink and clicks"},
         {"name": "Skin Editor", "link": "/minecraft/tools/skin-editor", "icon": "/minecrafticons/items/brush.png", "sub": "Paint a skin with a live 3D preview"},
         {"name": "Skin Lookup", "link": "/minecraft/tools/skin-lookup", "icon": "/minecrafticons/items/armor_stand.png", "sub": "Any Java player's skin in 3D, file and head"},
-        {"name": "Tellraw", "link": "/minecraft/tools/tellraw", "icon": "/minecrafticons/items/name_tag.png", "sub": "Chat, titles and the action bar"}
+        {"name": "Target Selector", "link": "/minecraft/tools/selector", "icon": "/minecrafticons/items/target.png", "sub": "Build the @e part of any command"},
+        {"name": "Tellraw", "link": "/minecraft/tools/tellraw", "icon": "/minecrafticons/items/name_tag.png", "sub": "Chat, titles and the action bar"},
+        {"name": "Villager Trades", "link": "/minecraft/tools/villager", "icon": "/minecrafticons/eggs/villager.png", "sub": "What each villager buys and sells"},
+        {"name": "XP Calculator", "link": "/minecraft/tools/xp", "icon": "/minecrafticons/items/experience_bottle.png", "sub": "Points between levels, and how to get them"}
       ]},
       { "name": "Spin-offs", "img": "/minecrafticons/nav-groups/spin-offs.png", "pages": [
         {"name": "Story Mode", "link": "", "icon": "/minecrafticons/nav/storymode.webp", "soon": true},
@@ -590,7 +594,8 @@
       { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
       { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
       { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
-      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" }
+      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
+      { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
     ]
   },
   "articles-minecraft": {
@@ -609,7 +614,8 @@
       { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
       { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
       { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
-      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" }
+      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
+      { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
     ]
   },
   "articles-valorant": {
@@ -628,7 +634,28 @@
       { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
       { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
       { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
-      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" }
+      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
+      { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
+    ]
+  },
+  "articles-mobile-legends": {
+    "_note": "Articles section, Mobile Legends pages. Copy of articles-coc with the middle two entries swapped: this game (Mobile Legends) and its related game (Valorant).",
+    "name": "Articles",
+    "home": "/articles/",
+    "pages": [
+      { "name": "All", "link": "/articles/", "bottomNav": true, "icon": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\"/><path d=\"M8 9h8M8 13h8M8 17h5\"/>", "activeIcon": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2.5\" fill=\"currentColor\"/><path d=\"M8 9h8M8 13h8M8 17h5\" stroke=\"#0f0f10\"/>" },
+      { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/", "bottomNav": true },
+      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "noActive": true, "bottomNav": true },
+      { "name": "Search", "link": "/articles/?search", "noActive": true, "bottomNav": true, "icon": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M20 20l-4.2-4.2\"/>" }
+    ],
+    "more": [
+      { "name": "Clash of Clans", "link": "/articles/?game=coc", "img": "/icons/cocicon.jpg", "activePrefix": "/articles/coc/" },
+      { "name": "Minecraft", "link": "/articles/?game=minecraft", "img": "/icons/minecraft.png", "activePrefix": "/articles/minecraft/" },
+      { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
+      { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
+      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
+      { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
+      { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
     ]
   },
   "clash-royale": {
@@ -711,7 +738,7 @@
     "name": "Mobile Legends",
     "short": "MLBB",
     "home": "/mobile-legends/",
-    "_groups": "Dec 22 2026 (Adrian): Lobby / Meta / Database / Tools. Only the lobby is built; a tool that already works on it links to its section with noActive (it isn't a page of its own yet), every other row is 'soon' and gets its link when its page ships. Icons are drawn by scripts/ml-icons.mjs.",
+    "_groups": "Dec 23 2026 (Adrian): Lobby / Meta / Database / Tools / Articles. Articles is always last and holds the lane guides, which are also on /articles/; the first word of a name says what the page is about. Only the lobby is built; a tool that already works on it links to its section with noActive (it isn't a page of its own yet), every other row is 'soon' and gets its link when its page ships. Icons are drawn by scripts/ml-icons.mjs.",
     "groups": [
       {
         "name": "Lobby",
@@ -748,12 +775,6 @@
             "sub": "Fill both teams and get the best next pick."
           },
           {
-            "name": "Hero Builds",
-            "link": "/mobile-legends/hero-builds",
-            "icon": "/icons/ml/builds.svg",
-            "sub": "Items, emblem and spell for every hero and lane."
-          },
-          {
             "name": "M8 Worlds",
             "link": "/mobile-legends/m8",
             "icon": "/icons/ml/m8.svg",
@@ -767,43 +788,38 @@
         "pages": [
           {
             "name": "Heroes",
-            "link": "",
-            "soon": true,
+            "link": "/mobile-legends/heroes",
+            "activePrefix": "/mobile-legends/heroes/",
             "icon": "/icons/ml/heroes.svg",
-            "sub": "Skills, lanes, roles and story of all 134 heroes."
+            "sub": "Builds, skills, combos and a video for all 134 heroes."
           },
           {
             "name": "Items",
-            "link": "",
-            "soon": true,
+            "link": "/mobile-legends/items",
             "icon": "/icons/ml/items.svg",
-            "sub": "Every item, what it costs and what it builds into."
+            "sub": "What every item does, and what to buy against a team."
           },
           {
             "name": "Emblems",
-            "link": "",
-            "soon": true,
+            "link": "/mobile-legends/emblems",
             "icon": "/icons/ml/emblems.svg",
             "sub": "Every emblem and talent, and who they suit."
           },
           {
             "name": "Battle Spells",
-            "link": "",
-            "soon": true,
+            "link": "/mobile-legends/battle-spells",
             "icon": "/icons/ml/spells.svg",
-            "sub": "Cooldowns, unlock levels and the best users."
+            "sub": "What each spell does, its cooldown and who takes it."
           },
           {
             "name": "Ranks",
-            "link": "",
-            "soon": true,
+            "link": "/mobile-legends/ranks",
             "icon": "/icons/ml/ranks.svg",
-            "sub": "Warrior to Mythical Immortal, star by star."
+            "sub": "Every star from Warrior up, and the season reset."
           },
           {
             "name": "Skins",
-            "link": "",
-            "soon": true,
+            "link": "/mobile-legends/skins",
             "icon": "/icons/ml/skins.svg",
             "sub": "Every skin, its tier and how to get it."
           }
@@ -814,53 +830,58 @@
         "img": "/icons/ml/g-tools.svg",
         "pages": [
           {
+            "name": "Rank Tracker",
+            "link": "/mobile-legends/rank-tracker",
+            "icon": "/icons/ml/rank.svg",
+            "sub": "Your rank, your stars and a graph of your climb."
+          },
+          {
+            "name": "Strategy Planner",
+            "link": "/mobile-legends/strategy-planner",
+            "icon": "/icons/ml/planner.svg",
+            "sub": "Drag heroes over the map and send your team the plan."
+          },
+          {
+            "name": "Map and Timers",
+            "link": "/mobile-legends/map",
+            "icon": "/icons/ml/timer.svg",
+            "sub": "Minions, camps, Turtle and Lord on one match clock."
+          },
+          {
             "name": "Win Rate Calc.",
-            "link": "/mobile-legends/#try",
-            "noActive": true,
+            "link": "/mobile-legends/win-rate-calculator",
             "icon": "/icons/ml/winrate.svg",
             "sub": "How many wins in a row your goal takes."
           },
           {
             "name": "Star Calc.",
-            "link": "/mobile-legends/#try",
-            "noActive": true,
+            "link": "/mobile-legends/star-calculator",
             "icon": "/icons/ml/stars.svg",
             "sub": "Matches left between you and the next rank."
           },
           {
             "name": "Tier List Maker",
-            "link": "",
-            "soon": true,
+            "link": "/mobile-legends/tier-list-maker",
             "icon": "/icons/ml/maker.svg",
-            "sub": "Drag heroes from S to F, then share your list."
+            "sub": "Put heroes in your own tiers, then share the list."
           },
           {
             "name": "Hero Roulette",
-            "link": "/mobile-legends/#try",
-            "noActive": true,
+            "link": "/mobile-legends/hero-roulette",
             "icon": "/icons/ml/roulette.svg",
-            "sub": "Let it pick your hero, lane and build."
-          },
-          {
-            "name": "Objective Timer",
-            "link": "",
-            "soon": true,
-            "icon": "/icons/ml/timer.svg",
-            "sub": "Turtle, Lord and buffs on one clock."
+            "sub": "A random hero with a build, a team, or a full 5 v 5."
           },
           {
             "name": "Name Maker",
-            "link": "",
-            "soon": true,
+            "link": "/mobile-legends/name-maker",
             "icon": "/icons/ml/names.svg",
-            "sub": "Symbols and fonts the game accepts in a name."
+            "sub": "Your name in other letters, with signs and a frame."
           },
           {
             "name": "Redeem Codes",
-            "link": "",
-            "soon": true,
+            "link": "/mobile-legends/codes",
             "icon": "/icons/ml/codes.svg",
-            "sub": "Codes that still work, checked and dated."
+            "sub": "Codes worth a try, dated, and what is free without one."
           }
         ]
       }

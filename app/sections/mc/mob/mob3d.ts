@@ -14,6 +14,7 @@
    plain JavaScript, so not type-checked. */
 /* eslint-disable */
 import { u } from '../core';
+import CHARGE from './creeper_armor.png?inline';
 export function createMobView() {
   var dead = false, ro = null;
   var THREE, renderer, scene, camera, pivot, view, data, canvas, stage, wantShow = null, booting = false;
@@ -320,7 +321,7 @@ export function createMobView() {
       var or = [0, 0, 0], br = geo.l && b.r ? b.r : [0, 0, 0], ao = (pose[b.n] || {}).o || [0, 0, 0];
       for (var i = 0; i < 3; i++) or[i] = br[i] + ao[i];
       if (or[0] || or[1] || or[2]) { var own = new THREE.Group(); own.rotation.copy(euler(or)); own.add(mesh); g.add(own); } else g.add(mesh);
-      (Array.isArray(part[1]) ? layered : texture)(part[1], function (t) { mesh.material = material(t); redraw(); });
+      (Array.isArray(part[1]) ? layered : texture)(part[1], function (t) { mesh.material = material(t); if (rule.glow) { mesh.material.blending = THREE.AdditiveBlending; mesh.material.opacity = 0.5; mesh.material.depthWrite = false; } redraw(); });
     });
     into.add(root);
     return { root: root, bones: groups };
@@ -486,6 +487,7 @@ export function createMobView() {
       else if (m === 'wolf') over(dye ? [GEAR + 'wolf_body/armadillo_scute.png', GEAR + 'wolf_body/armadillo_scute_overlay.png#' + dye] : GEAR + 'wolf_body/armadillo_scute.png', 0.2);
       else if (/nautilus$/.test(m)) out.push(['geometry.nautilus_armor', GEAR + 'nautilus/' + gearMat(b) + '.png']);
     } else if (m === 'trader_llama') over(GEAR + 'llama_body/trader_llama' + (o.baby ? '_baby' : '') + '.png', 0.5); // its blanket, unless a carpet covers it
+    if (o.charged) out.push([base[0], CHARGE, Object.assign({}, rule, { i: 2, glow: true })]); // the blue field round a creeper that lightning hit
     return out;
   }
   // Happy ghast harness (HappyGhastHarnessModel.createHarnessLayer, 26.3): a box over the body and the

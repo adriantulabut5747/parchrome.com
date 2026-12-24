@@ -1,0 +1,81 @@
+/* The Win Rate Calculator. Everything in the room is sized by the stage (cqw): the ten lamps are exactly as wide as it is, so
+   10 pixels of the full picture are 1cqw. On a big screen it stops growing where the table would leave the first screen, or the picture its sharpness. The picture's beam (605 px down) is the stage's top edge. */
+.lw-top { position: relative; display: grid; grid-template: auto auto / minmax(0, clamp(400px, (100dvh - 330px) / 0.76, 1240px)) clamp(320px, 19cqw, 420px); gap: 36px 28px; padding: 0 var(--side); overflow: clip; }
+.lw-head { grid-column: 1 / -1; position: relative; z-index: 1; padding-top: var(--head-top); pointer-events: none; }
+.mb .lw-head .tp-t { text-shadow: 0 2px 3px rgba(0, 0, 0, 0.7), 0 4px 26px rgba(0, 0, 0, 0.8); }
+.mb .lw-head .tp-sub { margin-top: 12px; text-wrap: balance; color: #dfe3ea; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 14px rgba(0, 0, 0, 0.9); }
+
+/* ---------- the room ---------- */
+.lw-stage { container: stage / inline-size; position: relative; min-width: 0; }
+.lw-stage::before { content: ''; display: block; padding-top: 76%; }
+.lw-room { position: absolute; top: -60.5cqw; left: -30cqw; width: 220cqw; aspect-ratio: 2200 / 1380; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 80%, transparent 98%), linear-gradient(90deg, transparent, #000 9% 90%, transparent); -webkit-mask-composite: source-in;
+  mask: linear-gradient(#000 80%, transparent 98%) intersect, linear-gradient(90deg, transparent, #000 9% 90%, transparent); }
+.mb .lw-room :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lw-room canvas { opacity: 0; }
+.lw-room canvas.is-on { opacity: 1; }
+.lw-lamps { position: absolute; inset: 0 0 auto; z-index: 2; height: 15cqw; touch-action: pan-y; cursor: pointer; }
+
+/* the answer, on the board (its picture runs from 11 to 49.7) and lit from above like everything else there */
+.mb .lw-out { position: absolute; inset: 14cqw 5.5cqw auto; height: 34cqw; display: grid; align-content: center; justify-items: center; text-align: center; }
+.lw-out b { font-size: min(17cqw, 142cqw / var(--len)); font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; color: #fff8ec; text-shadow: 0 0.02em 0 #a8957a, 0 0.05em 0.03em rgba(0, 0, 0, 0.7), 0 0.14em 0.16em rgba(0, 0, 0, 0.75); }
+.lw-out strong { margin-top: 1.4cqw; font: 700 clamp(16px, 3.2cqw, 34px)/1.2 'Sora', sans-serif; color: #fff3df; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8); }
+.lw-out span { margin-top: 1.2cqw; font: 400 clamp(13px, 2.1cqw, 21px)/1.4 'Sora', sans-serif; color: #d9d3c8; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); text-wrap: balance; }
+
+/* ---------- your numbers ---------- */
+.lw-side { position: relative; z-index: 1; min-width: 0; }
+.lw-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 16px 12px; box-shadow: var(--lb-shadow), 0 24px 50px -18px rgba(0, 0, 0, 0.9); }
+.lw-form .mb-tab { flex: 1; justify-content: center; padding-inline: 6px; }
+/* the number stands beside its bar */
+.lw-form .cx-slide { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; }
+.lw-form .cx-slide > span { display: contents; font-size: 14.5px; font-weight: 500; color: #d4d6da; }
+.lw-form .cx-num { grid-area: 1 / 2 / 3; justify-content: flex-end; min-width: 78px; height: 40px; font-size: 17px; }
+.lw-form .cx-num input { max-width: 84px; }
+.lw-form .cx-slide input[type='range'] { grid-area: 2 / 1; height: 34px; margin: 0; }
+.lw-rec { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid #26282e; }
+.lw-rec > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; font: 400 13px/1.2 'Sora', sans-serif; color: #a2a7b0; }
+.lw-form .lw-rec .cx-num { min-width: 0; font-size: 15px; } .lw-rec .cx-num input { max-width: 66px; }
+.lw .mb-say { align-items: flex-start; margin-top: 20px; }
+.lw .mb-say p { flex: 1; } .lw .mb-say b { display: block; margin: 0 0 6px; }
+.lw .mb-say p::before { top: 21px; }
+
+/* ---------- every win rate ---------- */
+.lw-list { content-visibility: auto; contain-intrinsic-size: auto 1350px; } /* no work for the lamps to wait on while it is out of sight */
+.lw-set { display: flex; flex-wrap: wrap; gap: 10px; }
+.lw-every { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 20px; }
+.lw-every table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 2px; padding: 8px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); text-align: center; }
+.lw-every thead th { height: 30px; font: 600 13px/1.2 'Sora', sans-serif; color: #a2a7b0; }
+.lw-every thead .is-you { border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+.lw-every thead [rowspan] { width: 16%; } .lw-every td i { font-style: normal; }
+.lw-every thead small { display: block; margin-bottom: 2px; font: 400 12px/1.1 'Sora', sans-serif; color: #b4b9c1; }
+.lw-every thead tr + tr th { height: 40px; padding: 0; font: 700 13.5px/1.1 var(--ox); }
+.lw-every td { height: 36px; padding: 0; border-radius: 4px; font-size: 14.5px; font-weight: 700; color: color-mix(in srgb, #fff8ec calc(var(--a) * 100%), #a2a7b0);
+  background: rgba(240, 186, 116, calc(0.04 + var(--a) * 0.34)); } /* one flat shade each: a gradient in 350 cells held a slow phone up for 190 ms */
+.lw-every td.is-down { background: rgba(200, 58, 52, calc(0.06 + var(--a) * 0.44)); }
+.lw-every td.is-never { background: rgba(0, 0, 0, 0.28); }
+.lw-every tbody th { font-size: 15px; font-weight: 800; color: #e6e7ea; border-radius: 4px; }
+.lw-every .is-on td { box-shadow: inset 0 0 0 1px rgba(255, 226, 180, 0.6); color: #fff8ec; } .lw-every .is-on th { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+.lw .lw-top99 { padding: 22px; font: 400 15px/1.5 'Sora', sans-serif; color: #d4d6da; }
+@media (hover: hover) { .lw-every tbody tr:hover > * { box-shadow: inset 0 0 0 40px rgba(255, 255, 255, 0.05); } }
+
+@media (max-width: 970px) {
+  .lw-top { padding-top: 32px; }
+  .lw-form .cx-num { height: 44px; }
+}
+@media (max-width: 760px) {
+  .lw-room { left: -5.7cqw; width: 111.4cqw; aspect-ratio: 1114 / 1380; -webkit-mask: linear-gradient(#000 80%, transparent 98%); mask: linear-gradient(#000 80%, transparent 98%); }
+}
+/* a narrow pair: the room gets every pixel the form can spare, and Dori stands under it */
+@container mb (min-width: 760.1px) and (max-width: 1000px) {
+  .lw-top { grid-template-columns: minmax(0, 1fr) 280px; column-gap: 20px; }
+  .lw-side { display: contents; }
+  .lw-form { grid-area: 2 / 2 / 4; align-self: start; position: relative; z-index: 1; }
+  .lw-form > .mb-tabs .mb-tab { flex: 1 1 auto; white-space: nowrap; }
+  .lw .mb-say { grid-area: 3 / 1; position: relative; z-index: 1; margin: -12px 0 0; }
+}
+@container mb (max-width: 760px) {
+  .lw-top { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  .lw-stage::before { padding-top: 73%; }
+  .lw-list { contain-intrinsic-size: auto 2500px; } .lw-set { gap: 8px; } .lw-set .mb-tab { padding-inline: 8px; }
+  .lw-every { grid-template-columns: minmax(0, 1fr); } .lw-every td { font-size: 13.5px; } .lw-every td i { display: none; }
+}

@@ -1,0 +1,59 @@
+{
+  "_readme": "TH19 army comps page data (/coc/town-hall-19/army), same shape as public/th18-army.json. Edit it here, then run node scripts/coc-th19.mjs, which copies it to public/. One card per entry, first = top of the page. rank (optional) = 1, 2 or 3. The id is permanent: it is the card's share link and its like counter, so never reuse or renumber one.",
+  "th": 19,
+  "armies": [
+    {
+      "id": 1,
+      "name": "P.E.K.K.A Titan Squad Revive",
+      "rank": 1,
+      "link": "https://link.clashofclans.com/en/?action=CopyArmy&army=h1p9e39_48-0p8e32_63-2p7e4_19-7p4e59_60i1x57-2x109-2x75d1x2-1x70u1x203-4x204-1x58-1x200-1x197-1x97-1x1-1x5-1x10-1x135-1x75-1x188s2x5-1x109-4x98"
+    },
+    {
+      "id": 2,
+      "name": "P.E.K.K.A Titan Squad Invis",
+      "rank": 2,
+      "link": "https://link.clashofclans.com/en/?action=CopyArmy&army=h0p11e51_63-1p9e48_39-2p8e4_19-7p4e59_60i1x57-2x109d1x70-1x98u1x28-1x197-1x55-3x195-1x58-4x204-1x97-1x135-1x203-1x6-3x1s5x35-1x17-1x120-1x2-2x5"
+    },
+    {
+      "id": 3,
+      "name": "Balloon Squad Queen Duke",
+      "rank": 3,
+      "link": "https://link.clashofclans.com/en/?action=CopyArmy&army=h1p9e48_17-2m1p16e4_5-6p17e35_43-7p4e59_53i1x5-1x63-1x76d3x10-1x9u1x76-16x199-1x188-2x63-1x206-2x1s3x120-3x11-3x5-1x70"
+    },
+    {
+      "id": 4,
+      "name": "Balloon Squad King RC",
+      "link": "https://link.clashofclans.com/en/?action=CopyArmy&army=h0p11e51_63-2m1p16e4_5-4p4e6_13-6p17e49_43i1x188-1x8-1x76d4x35u6x1-1x12-2x23-2x6-1x76-15x199-2x63s1x10-1x70-3x5-2x120-2x11-1x9"
+    },
+    {
+      "id": 5,
+      "name": "Hog Rider Squad",
+      "link": "https://link.clashofclans.com/en/?action=CopyArmy&army=h0p11e51_63-2p7e4_34-4p10e40_50-7p4e59_56i2x24-2x56d1x9-1x70-1x120u3x1-1x12-1x23-1x6-5x201-1x97-2x82-1x135-3x195-3x10-2x4s4x35-1x120-2x1-2x5"
+    },
+    {
+      "id": 6,
+      "name": "Queen Charge Hybrid",
+      "link": "https://link.clashofclans.com/en/?action=CopyArmy&army=h1p11e16_48-2p7e4_34-4p8e40_50-0p9e32_63i1x91-12x11-1x75d1x1-2x9u1x203-3x5-1x58-2x202-1x201-1x97-2x28-1x197-2x195-1x23-1x12-1x82-2x55-4x1-1x75-1x135-1x87s2x2-2x35-2x5-1x120-1x70"
+    },
+    {
+      "id": 7,
+      "name": "Thrower Smash",
+      "link": "https://link.clashofclans.com/en/?action=CopyArmy&army=h0p10e63_8-1p3e39_48-2p16e5_24-7p4e59_60i1x0-1x5-3x57-2x58d2x98u8x132-1x203-1x87-1x28-3x7-1x58-3x109-1x23-1x1s1x9-2x98-2x5-3x120-1x109"
+    },
+    {
+      "id": 8,
+      "name": "Super Yeti Revive",
+      "link": "https://link.clashofclans.com/en/?action=CopyArmy&army=h0p8e8_14-1p9e48_39-2p16e4_19-7p4e59_60i4x58d2x98u7x147-2x109-1x97-2x28-1x58-4x1-3x135s4x98-1x9-1x35-1x120"
+    },
+    {
+      "id": 9,
+      "name": "Dragon Balloon Squad",
+      "link": "https://link.clashofclans.com/en/?action=CopyArmy&army=h0p10e63_51-2m1p16e41_4-6p17e49_61-7p4e53_60i2x63-1x17d2x70u4x1-3x57-3x205-1x188-4x199-1x5s3x120-1x2-3x5-1x9-1x98"
+    },
+    {
+      "id": 10,
+      "name": "Super Bowler Smash",
+      "link": "https://link.clashofclans.com/en/?action=CopyArmy&army=h0p16e14_63-1p9e17_48-2p7e19_4-7p4e60_52i2x26-1x58-1x147d2x98u1x109-1x28-1x58-7x80-1x97-5x7-1x135-3x1s3x2-3x120-1x98"
+    }
+  ]
+}

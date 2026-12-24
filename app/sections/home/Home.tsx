@@ -1,16 +1,22 @@
-// The home page (Dec 22 2026): Jett or the Archer Queen and the search, the games as a row of cards,
-// Trending topics over the smoke, Your day (Day.tsx) and the latest articles. Styles: home.css.
+// The home page (Dec 22 2026): Jett, the Archer Queen or Arlecchino and the search, the games as a row of cards,
+// Trending topics over the smoke, Your day (Day.tsx), things to play and use from the games (Play.tsx, play/) and the
+// latest articles. Styles: home.css and play.css.
 // The page's base rules (scrolling, resets) are app/legacy/fixes/index.css.
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import articles from '~/data/articles.json';
 import sidebar from '~/data/sidebar.json';
 import { withBase as u } from '~/shell/paths';
+import { seeThrough } from '~/shell/seeThrough';
 import { useShell } from '~/shell/ShellContext';
 import { feed as giFeed } from '../gi/core';
+import arlecchinoCut from './art/arlecchino.webp';
+import arlecchinoMoving from './art/arlecchino.webm';
+import city from './art/city.webp';
 import jettCut from './art/jett.webp';
 import jettMoving from './art/jett.webm';
-import jettStill from './art/jett-still.webp';
+import jettPhone from './art/jett-phone.mp4';
+import jettPhoneStill from './art/jett-phone.webp';
 import metaDecks from './art/meta-decks.webp';
 import metaTierList from './art/meta-tier-list.webp';
 import moon from './art/moon.webp';
@@ -19,21 +25,24 @@ import queenMoving from './art/queen.webm';
 import tournament from './art/tournament.webp';
 import wood from './art/wood.webp';
 import { Arrow, Search } from './icons';
+import { Play } from './Play';
 import { Day, genshin } from './Day';
-import { whoseTurn } from './turn';
+import { whoseTurn, type Star } from './turn';
 import { startScene } from './scene';
 import './home.css';
+
+/** The PC banner's characters: the still, which is the video's first frame, and the video. */
+const CAST: Record<Star, { cut: string; moving: string; width: number; height: number }> = {
+  jett: { cut: jettCut, moving: jettMoving, width: 856, height: 972 },
+  queen: { cut: queenCut, moving: queenMoving, width: 830, height: 1030 },
+  arlecchino: { cut: arlecchinoCut, moving: arlecchinoMoving, width: 1648, height: 972 },
+};
+
+const CLEAR = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='; // one empty pixel until the turn is known, or every PC loads Jett too
 
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function Home() {
-  // Show the page once its fonts are in, not when the 1.7 MB Jett GIF is; 2 s at most.
-  useEffect(() => {
-    const show = () => document.documentElement.classList.add('loaded');
-    document.fonts.ready.then(show, show);
-    const t = setTimeout(show, 2000);
-    return () => clearTimeout(t);
-  }, []);
   return (
     <div className="hh">
       <Hero />
@@ -42,29 +51,31 @@ export function Home() {
         <Games />
         <Trending />
       </div>
+      <Play id="meta" title="Mobile Legends meta" say="What the highest ranks pick, ban and win with, from the game's own numbers." link="/mobile-legends/tier-list" more="Tier list" load={() => import('./play/Meta')} />
       <div className="hh-smoke hh-smoke--low">
         <Embers n={20} seed={91} />
         <Day />
       </div>
+      <Play id="now" title="Winning right now" say="Clash of Clans armies from Legend League, and the maps in Valorant's ranked queue." link="/coc/town-hall-19/army" more="TH19 armies" load={() => import('./play/Now')} />
+      <Play id="hall" title="A base and an army" say="Pick your Town Hall. Both open straight in Clash of Clans." link="/coc/town-hall-18/layouts" more="All bases" load={() => import('./play/TownHall')} />
+      <Play id="range" title="Try a crosshair" say="Fifteen targets in Valorant's Range. Find the crosshair you're fastest with." link="/valorant/crosshairs" more="Make your own" load={() => import('./play/Range')} />
+      <Play id="seeds" title="Your next world" say="Minecraft seeds worth a new save. A different one opens every day." link="/minecraft/java/seeds" more="All seeds" load={() => import('./play/Seeds')} />
+      <Play id="elixir" title="Count their elixir" say="The Clash Royale habit that wins matches. Every two right answers add a card." link="/clash-royale/cards" more="All cards" load={() => import('./play/Elixir')} />
+      <Play id="tekken" title="Who keeps beating you?" say="Pick the Tekken 8 fighter you lose to." link="/tekken/" more="Tekken 8" load={() => import('./play/Fighter')} />
+      <Play id="wish" title="Test your luck" say="Ten wishes on the live Genshin banner, with the game's odds and none of the cost." link="/genshin-impact/wish-simulator" more="Wish simulator" load={() => import('./play/Wish')} />
+      <Play id="facts" title="Did you know?" say="Checked facts, three at a time." link="/coc/tools/slang" more="CoC glossary" load={() => import('./play/Facts')} />
       <Articles />
     </div>
   );
 }
 
-/** Whether the top left corner, always empty, comes out clear: Safari plays the video with a black box behind her. */
-function seeThrough(video: HTMLVideoElement) {
-  const c = document.createElement('canvas').getContext('2d');
-  c?.drawImage(video, 0, 0);
-  return !!c && c.getImageData(0, 0, 1, 1).data[3] < 128;
-}
-
 const SEEN = 'pc-home-in'; // her entrance has played in this visit
 const firstTime = () => { try { return !sessionStorage.getItem(SEEN); } catch { return false; } };
 
-/** Waits until the page draws smoothly (it stutters right after a cold load, and an entrance would be lost in that); 2.5 s at most. */
+/** Waits until the page draws smoothly (it stutters right after a cold load, and an entrance would be lost in that); 1 s at most, the banner has nobody in it until then. */
 const calm = () => new Promise<void>(done => {
   let last = performance.now(), smooth = 0;
-  const end = last + 2500;
+  const end = last + 1000;
   const look = (now: number) => {
     smooth = now - last < 40 ? smooth + 1 : 0;
     last = now;
@@ -76,38 +87,44 @@ const calm = () => new Promise<void>(done => {
 function Hero() {
   const hero = useRef<HTMLElement>(null);
   const jett = useRef<HTMLDivElement>(null);
-  const [pc, setPc] = useState(false); // a PC that allows motion
-  const [queen, setQueen] = useState<boolean>(); // PCs: the Archer Queen's turn, not Jett's; undefined until it's known
+  const [film, setFilm] = useState<'wide' | 'phone'>(); // which video, none when less motion is asked for
+  const [star, setStar] = useState<Star>(); // whose turn it is, always Jett's on phones; undefined until it's known
+  const cast = star && CAST[star];
   const [live, setLive] = useState(false); // the video plays and is see-through: it takes the still's place
   useEffect(() => {
-    const q = window.matchMedia('(min-width: 971px) and (prefers-reduced-motion: no-preference)');
-    const on = () => { setPc(q.matches); setLive(false); };
+    const all = [window.matchMedia('(min-width: 641px)'), window.matchMedia('(prefers-reduced-motion: reduce)')];
+    const on = () => { setFilm(all[1].matches ? undefined : all[0].matches ? 'wide' : 'phone'); setLive(false); };
     on();
-    q.addEventListener('change', on);
-    return () => q.removeEventListener('change', on);
+    all.forEach(q => q.addEventListener('change', on));
+    return () => all.forEach(q => q.removeEventListener('change', on));
   }, []);
-  useLayoutEffect(() => setQueen(window.matchMedia('(min-width: 971px)').matches && whoseTurn() === 'queen'), []);
-  // PCs: the scene behind Jett, and once a visit the entrance: the V slides in, then Jett arrives on a gust; the
-  // moon rises over the wood, then the Queen steps out of her cloak.
   useLayoutEffect(() => {
-    if (queen === undefined) return;
+    const wide = window.matchMedia('(min-width: 971px)'), on = () => setStar(wide.matches ? whoseTurn() : 'jett');
+    on();
+    wide.addEventListener('change', on);
+    return () => wide.removeEventListener('change', on);
+  }, []);
+  // PCs: the scene behind Jett, and once a visit the entrance: the V slides in, then Jett arrives on a gust; the
+  // moon rises over the wood, then the Queen steps out of her cloak; the city fades in as Arlecchino reaches out of the dark, hand first.
+  useLayoutEffect(() => {
+    if (!star) return;
     const el = hero.current!, wide = window.matchMedia('(min-width: 971px)');
     let scene: ReturnType<typeof startScene> | undefined, gone = false;
-    const on = () => { scene?.stop(); scene = wide.matches && !queen ? startScene(el, still()) : undefined; };
+    const on = () => { scene?.stop(); scene = wide.matches && star === 'jett' ? startScene(el, still()) : undefined; };
     on();
     wide.addEventListener('change', on);
     if (wide.matches && !still() && firstTime()) {
       el.classList.add('is-waiting');
       const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
       const ready = Promise.all([document.fonts.ready, ...[...el.querySelectorAll('img')].map(img => img.decode().catch(() => {}))]);
-      // The loading screen covers her until the page's load event: wait for that, and for most of its fade.
-      const open = document.readyState === 'complete' ? Promise.resolve() : new Promise(r => window.addEventListener('load', () => setTimeout(r, 250), { once: true }));
+      // The loading screen covers her until the page opens (AppShell useOpen): wait for that, and for most of its fade.
+      const open = document.documentElement.classList.contains('loaded') ? Promise.resolve() : new Promise(r => window.addEventListener('pc:open', () => setTimeout(r, 250), { once: true }));
       open.then(() => Promise.race([ready, wait(2000)])).then(calm).then(async () => {
         if (gone) return;
         try { sessionStorage.setItem(SEEN, '1'); } catch { /* private mode */ }
         el.classList.replace('is-waiting', 'is-arriving');
         const video = el.querySelector('video');
-        if (queen && video) video.currentTime = 0; // it ran behind the loading screen: her cloak comes back after 12 s, not at once
+        if (star !== 'jett' && video) video.currentTime = 0; // it ran behind the loading screen: her special move comes after some calm, not at once
         await wait(260);
         scene?.blow();
         await wait(1400);
@@ -115,7 +132,7 @@ function Hero() {
       });
     }
     return () => { gone = true; el.classList.remove('is-waiting', 'is-arriving'); wide.removeEventListener('change', on); scene?.stop(); };
-  }, [queen]);
+  }, [star]);
   // Jett drifts at a quarter of the scroll. PCs scroll .coc-main, phones the window.
   useEffect(() => {
     const img = jett.current, main = img?.closest<HTMLElement>('.coc-main');
@@ -138,13 +155,14 @@ function Hero() {
     };
   }, []);
   return (
-    <section ref={hero} className={`hh-hero${queen ? ' is-queen' : ''}`} aria-label="Parchrome">
+    <section ref={hero} className={`hh-hero${star ? ' is-' + star : ''}`} aria-label="Parchrome">
       {/* PCs: his GIF is 640px wide and blurred when stretched over a PC banner, so there it's the same Jett and the
-          same moves rendered sharp (scripts/moving-jett) over a drawn V, beside a painted black panel. Every other visit it's
-          the Archer Queen (scripts/moving-queen) before a wood and its moon. Phones keep the GIF. */}
+          same moves rendered sharp (scripts/moving-jett) over a drawn V, beside a painted black panel. The next visits it's
+          the Archer Queen (scripts/moving-queen) before a wood and its moon, then Arlecchino (scripts/moving-arlecchino) before her city.
+          Phones get Jett, the V and the panel as one picture and one plain video (scripts/moving-jett/phone.sh): iPhones can't show a see-through one. */}
       <div className="hh-wall" aria-hidden="true" />
       <div className="hh-mark" aria-hidden="true">
-        {queen ? (
+        {star === 'arlecchino' ? <img className="hh-wood" src={city} alt="" width={3400} height={1000} /> : star === 'queen' ? (
           <><img className="hh-moon" src={moon} alt="" width={640} height={640} /><img className="hh-wood" src={wood} alt="" width={3400} height={1000} /></>
         ) : ['hh-v', 'hh-v hh-lit'].map((c, i) => (
           <svg key={c} className={c} viewBox="0 2.1 24 19.8">
@@ -154,14 +172,13 @@ function Hero() {
           </svg>
         ))}
       </div>
-      {queen ? <div className="hh-mist" aria-hidden="true" /> : <canvas className="hh-fx" aria-hidden="true" />}
+      {star && star !== 'jett' ? <div className="hh-mist" aria-hidden="true" /> : <canvas className="hh-fx" aria-hidden="true" />}
       <div ref={jett} className={`hh-jett${live ? ' is-live' : ''}`} aria-hidden="true">
         <picture>
-          <source media="(min-width: 971px)" {...(queen ? { srcSet: queenCut, width: 830, height: 1030 } : { srcSet: jettCut, width: 856, height: 972 })} />
-          <source media="(prefers-reduced-motion: reduce)" srcSet={jettStill} />
-          <img src={u('/icons/jett-valorant.gif?v=3')} alt="" width={640} height={360} />
+          <source media="(max-width: 640px)" srcSet={jettPhoneStill} width={1080} height={1080} />
+          <img src={cast?.cut ?? CLEAR} alt="" width={cast?.width} height={cast?.height} fetchPriority="high" />
         </picture>
-        {pc && queen !== undefined && <video src={queen ? queenMoving : jettMoving} muted autoPlay loop playsInline disablePictureInPicture tabIndex={-1} onPlaying={e => { if (!live) setLive(seeThrough(e.currentTarget)); }} />}
+        {film && cast && <video key={film} src={film === 'phone' ? jettPhone : cast.moving} muted autoPlay loop playsInline disablePictureInPicture tabIndex={-1} onPlaying={e => { if (!live) setLive(film === 'phone' || seeThrough(e.currentTarget)); }} />}
       </div>
       <div className="hh-col hh-hero-in">
         <div className="hh-title">
@@ -268,7 +285,7 @@ function Trending() {
 const LIVE = articles.articles.filter(a => a.status === 'live').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 const FIRST = LIVE.filter((a, i) => LIVE.findIndex(b => b.game === a.game) === i);
 const LATEST = [...FIRST, ...LIVE.filter(a => !FIRST.includes(a))].slice(0, 4);
-const GAME_NAME: Record<string, string> = { coc: 'Clash of Clans', minecraft: 'Minecraft', valorant: 'Valorant' };
+const GAME_NAME: Record<string, string> = { coc: 'Clash of Clans', minecraft: 'Minecraft', valorant: 'Valorant', 'mobile-legends': 'Mobile Legends' };
 function Articles() {
   return (
     <section className="hh-col hh-articles" aria-labelledby="hhArticles">
@@ -278,7 +295,7 @@ function Articles() {
           <li key={a.id}>
             <a href={u('/articles/' + a.game + '/' + a.id)}>
               <span className="hh-thumb"><img src={u(a.image)} alt="" width={800} height={450} loading="lazy" decoding="async" /></span>
-              <b>{a.title}</b><small>{GAME_NAME[a.game] || a.game} · {a.read} min read</small>
+              <b>{a.title}</b><small>{GAME_NAME[a.game] || a.game} · {a.read} min<span> read</span></small>
             </a>
           </li>
         ))}

@@ -580,7 +580,7 @@ function cocConfirm(title, text, okLabel) {
   // Town Halls the army maker (/coc/tools/army-maker) supports -- keep in step
   // with enabledTh in coc-army-data.json. Army cards on these TH pages get
   // the pen; add a TH here when the maker gets it.
-  var MAKER_TH = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+  var MAKER_TH = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
   // Template tag: builds the string, then drops the whitespace between tags.
   function tidy(strings) {
     var out = strings[0];

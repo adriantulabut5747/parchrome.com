@@ -13,7 +13,6 @@ export default function wire(BAG: Bag) {
   var $ = (s) => document.querySelector(s);
   var ASSETS = 'https://api-assets.clashofclans.com/';
   var UNIT_DIR = '/clashofclans/coctools/units/';
-  var PAGE = 50; // rows per "Show more"
   var ON_PAGES = location.hostname.endsWith('github.io'); // same rule as coc-tracker.js
 
   // Region -> its boards (keys into data.rankings). World has players only.
@@ -126,10 +125,9 @@ export default function wire(BAG: Bag) {
   function leaderboards(data) {
     var tabsEl = $('#stTabs');
     var list = $('#stList');
-    var more = $('#stMore');
     var regionEl = $('#stRegion');
     var syncRegion = regionPicker(regionEl);
-    var tabs, tab, shown;
+    var tabs, tab;
 
     function setRegion(region) {
       tabs = REGIONS[region];
@@ -145,22 +143,16 @@ export default function wire(BAG: Bag) {
 
     function render() {
       var rows = data.rankings[tab.key] || [];
-      list.innerHTML = rows.slice(0, shown).map((r) => rowHtml(r, tab)).join('');
-      more.hidden = shown >= rows.length;
+      list.innerHTML = rows.map((r) => rowHtml(r, tab)).join('');
     }
     function open(key) {
       tab = tabs.find((t) => t.key === key);
-      shown = PAGE;
       tabsEl.querySelectorAll('.gd-chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === key));
       render();
     }
     BAG.on(tabsEl, 'click', (e) => {
       var b = e.target.closest('.gd-chip');
       if (b) open(b.dataset.key);
-    });
-    BAG.on(more, 'click', () => {
-      shown += PAGE;
-      render();
     });
     BAG.on(regionEl, 'change', () => {
       var url = new URL(location.href);

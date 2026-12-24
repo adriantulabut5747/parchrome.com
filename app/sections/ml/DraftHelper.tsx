@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { H, LANES, win, type Lane } from './data';
 import { clashes, DRAFT_RANK, suggest, taken, type Draft, type Reason } from './pairs';
-import { Face, LaneIco, splash } from './parts';
+import { Arrow, Face, LaneIco, splash, toolLink } from './parts';
 import { HeroGrid, plus, Sheet, Top } from './tools';
 
 type Seat = { side: 'ally' | 'enemy'; k: number };
@@ -64,7 +64,7 @@ export function DraftHelper() {
         </div>
         <div className="dr-team"><h2>Your team</h2><ul>{LANES.map((_, k) => Slot('ally', k))}</ul></div>
         <div className="dr-mid">
-          <div className="dr-box mb-box"><h2>Best for {lane.name}<LaneIco n={lane.k} /></h2>{Best}</div>
+          <div className="dr-box mb-box"><h2>Best for {lane.name}<LaneIco n={lane.k} /></h2>{Best}{!d.ally.includes(null) && <a className="mb-key mb-key--red dr-plan" href={toolLink('strategy-planner') + '?draft'}>Plan this match<Arrow /></a>}</div>
           <div className="dr-grid mb-box"><HeroGrid key={where} hint={where} lane={at.side === 'ally' ? lane.k : 'All'} on={put} off={used} /></div>
         </div>
         <div className="dr-team dr-team--foe"><h2>Enemy team</h2><ul>{LANES.map((_, k) => Slot('enemy', k))}</ul></div>

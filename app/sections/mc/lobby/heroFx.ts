@@ -77,9 +77,10 @@ export function startHeroFx(hero) {
     g.addColorStop(0, color.replace('A', a)); g.addColorStop(1, color.replace('A', 0));
     ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
+  var scrolled = 0;
   function frame(now) {
     if (!running || gone) return;
-    if (PHONE.matches && now - last < 31) { requestAnimationFrame(frame); return; } // phones: 30 fps
+    if (PHONE.matches && (now - last < 31 || now - scrolled < 120)) { requestAnimationFrame(frame); return; } // phones: 30 fps, and still while the page moves
     var dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; T += dt;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -133,6 +134,7 @@ export function startHeroFx(hero) {
     size(); seedSpores();
     if (window.IntersectionObserver) { io = new IntersectionObserver(function (e) { play(e[0].isIntersecting && !document.hidden); }); io.observe(hero); }
     else play(true);
+    on(window, 'scroll', function () { scrolled = performance.now(); }, { passive: true });
     on(document, 'visibilitychange', function () { play(!document.hidden && hero.getBoundingClientRect().bottom > 0); });
     var lastW = innerWidth;
     on(window, 'resize', function () {

@@ -24,8 +24,8 @@ export function supercell(now: number): GameEvent[] {
   const next = (f: (month: number) => [number, number]) => (f(m)[1] > now ? f(m) : f(m + 1));
   let fri = U(y, m, q.getUTCDate() - ((q.getUTCDay() + 2) % 7), 7);
   if (fri + 3 * DAY <= now) fri += 7 * DAY;
-  // Clash Royale: the first Monday, 10:00 UTC
-  const mon = (month: number) => U(y, month, 1 + ((8 - new Date(U(y, month, 1)).getUTCDay()) % 7), 10);
+  // Clash Royale: the first Monday, 08:00 UTC
+  const mon = (month: number) => U(y, month, 1 + ((8 - new Date(U(y, month, 1)).getUTCDay()) % 7), 8);
   const cr = mon(m) > now ? m : m + 1;
   const [cg0, cg1] = next(b => [U(y, b, 22, 8), U(y, b, 28, 8)]);
   const [wl0, wl1] = next(b => [U(y, b, 1, 8), U(y, b, 9, 8)]);
@@ -44,17 +44,20 @@ export function supercell(now: number): GameEvent[] {
 export const VALORANT: GameEvent = { id: 'valorant', name: 'V26 Act VI', game: 'Valorant', link: '/valorant/', start: U(2026, 9, 14), end: U(2027, 0, 6), est: true };
 
 /** Running or still to come, the next change first (an end for what's on, a start for what isn't). */
-export const upcoming = (list: GameEvent[], now: number) => {
-  const next = (e: GameEvent) => (e.start > now ? e.start : e.end);
-  return list.filter(e => e.end > now).sort((a, b) => next(a) - next(b));
-};
+export const upcoming = (list: GameEvent[], now: number) => list.filter(e => e.end > now).sort((a, b) => change(a, now) - change(b, now));
+export const change = (e: GameEvent, now: number) => (e.start > now ? e.start : e.end);
+/** The phone's list: events one of today's jobs already names (`told`) are left out, the rest split at a week from now. */
+export function weekAndLater(list: GameEvent[], now: number, told: (string | undefined)[]) {
+  const rest = upcoming(list, now).filter(e => !told.includes(e.id)), soon = (e: GameEvent) => change(e, now) - now < 7 * DAY;
+  return { week: rest.filter(soon), later: rest.filter(e => !soon(e)) };
+}
 
 const p2 = (n: number) => String(n).padStart(2, '0');
 /** "2d 21h", "5h 07m", or "about 15d" for an estimate */
 export function left(ms: number, est?: boolean) {
-  const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600);
+  const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60);
   if (est) return 'about ' + Math.max(1, Math.round(s / 86400)) + 'd';
-  return d ? d + 'd ' + h + 'h' : h + 'h ' + p2(Math.floor((s % 3600) / 60)) + 'm';
+  return d ? d + 'd ' + h + 'h' : h ? h + 'h ' + p2(m) + 'm' : m + 'm';
 }
 /** "22:06:24" */
 export function hms(ms: number) {

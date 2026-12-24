@@ -1,0 +1,62 @@
+/* The Rank Tracker, in the war room (warroom.css). On the board everything is sized by the stage (cqw). */
+.rk-board { position: absolute; inset: 14cqw 7cqw auto; height: 34cqw; display: grid; grid-template-columns: 25cqw minmax(0, 1fr); align-items: center; gap: 4.500cqw; }
+.rk-board.is-none { grid-template-columns: 1fr; text-align: center; }
+.rk-board > img { width: 25cqw; height: 25cqw; filter: drop-shadow(0 1.6cqw 1.6cqw rgba(0, 0, 0, 0.6)); }
+.rk-board b { display: block; font: 900 clamp(20px, 7.2cqw, 84px)/1.02 var(--orb); text-transform: uppercase; text-wrap: balance; color: #fff8ec; text-shadow: 0 0.04em 0 #a8957a, 0 0.12em 0.16em rgba(0, 0, 0, 0.75); }
+.rk-board span { display: block; margin-top: 1.8cqw; font: 400 clamp(13px, 2.4cqw, 25px)/1.4 'Sora', sans-serif; color: #e3dccf; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9); text-wrap: balance; }
+.rk-board .rk-stars { display: flex; align-items: center; gap: 0.8cqw; } .rk-stars svg { width: 5.4cqw; height: 5.4cqw; fill: rgba(0, 0, 0, 0.45); stroke: rgba(255, 226, 180, 0.3); stroke-width: 1; }
+.rk-stars .is-on { fill: #ffd890; stroke: none; filter: drop-shadow(0 0 1.2cqw rgba(255, 190, 90, 0.55)); } .rk-stars i { font-style: normal; font-weight: 800; font-size: 6cqw; line-height: 1; color: #fff3df; }
+
+/* ---------- sign in, or type it ---------- */
+.mb .rk .lw-form h2, .rk .lw-form h2 { font: 800 18px/1.25 'Sora', sans-serif; color: #f2f3f5; overflow-wrap: anywhere; }
+.rk .lw-form { gap: 14px; padding-bottom: 16px; }
+.mb .rk-form p { font: 400 14.5px/1.55 'Sora', sans-serif; color: #b4b9c1; text-wrap: pretty; } .mb .rk-form h2 + p { margin-top: 6px; }
+.rk-two { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 10px; margin-top: 14px; }
+.rk-code { max-width: 200px; margin-top: 14px; }
+.rk-in > span { display: block; margin-bottom: 7px; font: 600 13px/1.2 'Sora', sans-serif; color: #d4d6da; }
+.rk-in input { width: 100%; height: 48px; padding: 0 12px; border: 0; border-radius: 8px; outline: 0 !important; background: var(--lb-well); box-shadow: var(--lb-ring-well); font: 700 17px/1 var(--ox); font-variant-numeric: tabular-nums; color: #fff; }
+.rk-code input { font-size: 26px; letter-spacing: 0.3em; }
+.rk-in input::placeholder { color: #767c86; opacity: 1; }
+.rk-in input:focus { box-shadow: var(--lb-ring-well), 0 0 0 2px rgba(232, 106, 106, 0.55); }
+.mb .rk p.rk-err, .mb p.rk-err { margin-top: 12px; font: 500 14px/1.5 'Sora', sans-serif; color: var(--lb-red-text); } .mb p.rk-err:empty { display: none; }
+.mb .rk-form p.rk-small { margin-top: 14px; font-size: 13px; color: #9298a1; }
+.rk-keys { display: flex; flex-wrap: wrap; gap: 8px; } .rk-form .rk-keys { margin-top: 14px; } .rk-keys .mb-key { flex: 1 1 auto; } .rk-form .mb-key { padding-inline: 8px; } .rk-form .mb-key--red { flex: 1 1 100%; height: 48px; }
+.rk-keys .mb-key:disabled, .rk-keys .mb-key[aria-disabled='true'] { opacity: 0.55; cursor: default; }
+.rk-form .cx-rank { margin: 14px 0 0; } .rk-form :is(.cx-rank select, .cx-num) { height: 48px; font-size: 16px; } .rk .rk-form .cx-num { grid-area: auto; }
+.rk-who { display: flex; align-items: center; gap: 12px; } .rk-who > div { min-width: 0; } .rk-who > img { flex: none; width: 52px; height: 52px; border: 2px solid var(--lb-edge); border-radius: 8px; object-fit: cover; }
+.mb .rk-who p { margin-top: 3px; font: 400 13px/1.3 'Sora', sans-serif; color: #9298a1; }
+.rk-facts > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #26282e; } .rk-facts > div:last-child { padding-bottom: 0; }
+.rk-facts dt { white-space: nowrap; font: 400 13.5px/1.3 'Sora', sans-serif; color: #a2a7b0; } .rk-facts dd { font: 700 14px/1.3 'Sora', sans-serif; text-align: right; color: #f2f3f5; }
+.rk-next { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin: 2px 0 -10px; padding-top: 4px; border-top: 1px solid #26282e; font: 600 13.5px/1.3 'Sora', sans-serif; color: #d4d6da; }
+@media (hover: hover) { .rk-next:hover { color: #fff; } .rk-next:hover .mb-arrow { transform: translateX(3px); } }
+
+/* ---------- the climb ---------- */
+.rk-story { padding: 20px; }
+.rk-story > dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 14px 24px; }
+.rk-story dt { font: 400 13px/1.3 'Sora', sans-serif; color: #a2a7b0; } .rk-story dd { margin-top: 5px; font: 700 17px/1.2 'Sora', sans-serif; color: #f2f3f5; } .rk-story dd b { font-weight: 700; } .rk-story dd .mb-num { font-size: 22px; font-weight: 800; line-height: 1; }
+.rk :is(.is-up) { color: #ffd890; } .rk :is(b, .rk-log span).is-down { color: var(--lb-red-text); }
+
+/* ---------- the graph: one line, so no legend ---------- */
+.mb .rk-plot { --gut: 104px; margin-top: 32px; }
+.rk-area { position: relative; height: 280px; margin: 0 6px 0 var(--gut); border-bottom: 1px solid #34363d; touch-action: pan-y; cursor: crosshair; }
+.rk-area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rk-step { fill: none; stroke: #ffd890; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.rk-fill { fill: rgba(255, 208, 138, 0.1); }
+.rk-line { position: absolute; left: 0; right: 0; border-top: 1px solid #26282e; pointer-events: none; }
+.rk-line b { position: absolute; top: -8px; right: calc(100% + 10px); font: 500 12px/14px 'Sora', sans-serif; white-space: nowrap; color: #9298a1; }
+.rk-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px var(--lb-box); pointer-events: none; }
+.rk-cross { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.28); pointer-events: none; }
+.rk-tip { position: absolute; z-index: 2; top: 8px; left: clamp(0px, calc(var(--x) - 90px), calc(100% - 180px)); width: 180px; padding: 9px 12px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-raise); box-shadow: var(--lb-shadow); font: 400 12.5px/1.4 'Sora', sans-serif; color: #c9ccd2; pointer-events: none; }
+.rk-tip b { display: block; font-weight: 700; color: #fff; }
+.rk-plot figcaption { display: flex; justify-content: space-between; margin: 8px 6px 0 var(--gut); font: 400 12.5px/1.2 'Sora', sans-serif; color: #9298a1; }
+
+.mb .rk-log { columns: 2; column-gap: 32px; margin-top: 20px; border-top: 1px solid #26282e; }
+.rk-log li { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 124px; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid #1f2126; break-inside: avoid; content-visibility: auto; contain-intrinsic-size: auto 38px; font: 400 13.5px/1.3 'Sora', sans-serif; color: #9298a1; }
+.rk-log b { font-weight: 600; color: #f2f3f5; } .rk-log span { font-weight: 700; color: #b4b9c1; } .rk-log time { text-align: right; }
+
+@container mb (max-width: 1000px) { .mb .rk-log { columns: 1; } }
+@container mb (max-width: 760px) {
+  .rk-story { padding: 16px; } .rk-story > dl { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+  .rk-area { height: 210px; } .mb .rk-plot { --gut: 84px; }
+  .rk-log li { grid-template-columns: 36px minmax(0, 1fr) auto; } .rk-log time { grid-area: 2 / 2; text-align: left; margin-top: -14px; } .rk-log img { grid-row: 1 / 3; }
+}

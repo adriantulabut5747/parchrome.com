@@ -42,26 +42,26 @@ export const tejo: Guide = {
       ['Taking the site back', ['Wait for everyone. Never go one by one.', 'Drone or stun first, then all go at once.', 'Missiles on the corners they hold from.', 'Careful: no missile on the spike while a teammate defuses.']],
     ],
   },
-  learn: ['Throws and ults to learn', 'Clips to learn'],
+  learn: 'Throws and ults to learn',
   clips: {
     haven: {
-      A: [stun(342, 'a-site', seen, 'Stun A site before you go in'), stun(393, 'c-site', seen, 'Stun C site before you go in'), stun(58, 'a-site', 'a-long', 'Spike on A: stop the defuse'), stun(128, 'b-site', 'mid-window', 'Spike on B: stop the defuse'), stun(293, 'c-site', 'c-long', 'Spike on C: stop the defuse')],
+      A: [stun(342, 'a-site', seen, 'Stun the site before you go in'), stun(393, 'c-site', seen, 'Stun the site before you go in'), stun(58, 'a-site', 'a-long', 'Stop the defuse'), stun(128, 'b-site', 'mid-window', 'Stop the defuse'), stun(293, 'c-site', 'c-long', 'Stop the defuse')],
       D: [stun(103, 'mid-courtyard', 'b-back', 'Stop a push on B'), stun(218, 'c-long', 'c-cubby', 'Stop a push on C Long'), ult(323, 'a-long', 'Ult on A Long'), ult(362, 'a-sewer', 'Ult on A Sewer'), ult(377, 'c-long', 'Ult on C Long')],
     },
     bind: {
-      A: [stun(178, 'a-site', seen, 'Stun A site before you go in'), stun(228, 'b-site', seen, 'Stun B site before you go in'), stun(146, 'a-bath', seen, 'Stun Showers'), stun(193, 'b-window', seen, 'Stun Hookah'), salvo(131, 'a-site', 'Missiles: break the traps on A')],
+      A: [stun(178, 'a-site', seen, 'Stun the site before you go in'), stun(228, 'b-site', seen, 'Stun the site before you go in'), stun(146, 'a-bath', seen, 'Stun Showers'), stun(193, 'b-window', seen, 'Stun Hookah'), salvo(131, 'a-site', 'Break the traps')],
       D: [ult(173, 'a-bath', 'Ult on Showers')],
     },
     abyss: {
-      A: [stun(63, 'a-site', seen, 'Stun A site before you go in'), stun(133, 'b-site', seen, 'Stun B site before you go in'), stun(32, 'a-main', seen, 'Stun A Main'), salvo(151, 'a-site', 'Missiles: break the traps on A'), salvo(161, 'b-site', 'Missiles: break the traps on B')],
-      D: [ult(17, 'b-site', 'Taking B back with the ult')],
+      A: [stun(63, 'a-site', seen, 'Stun the site before you go in'), stun(133, 'b-site', seen, 'Stun the site before you go in'), stun(32, 'a-main', seen, 'Stun A Main'), salvo(151, 'a-site', 'Break the traps'), salvo(161, 'b-site', 'Break the traps')],
+      D: [ult(17, 'b-site', 'Taking the site back with the ult')],
     },
     lotus: {
-      A: [stun(437, 'b-site', seen, 'Stun B site before you go in'), stun(493, 'c-site', seen, 'Stun C site before you go in'), stun(453, 'c-mound', seen, 'Stun C Mound')],
+      A: [stun(437, 'b-site', seen, 'Stun the site before you go in'), stun(493, 'c-site', seen, 'Stun the site before you go in'), stun(453, 'c-mound', seen, 'Stun C Mound')],
       D: [ult(407, 'a-tree', 'Ult on A Tree')],
     },
     corrode: {
-      A: [stun(0, 'b-site', seen, 'Stun B site before you go in')],
+      A: [stun(0, 'b-site', seen, 'Stun the site before you go in')],
       D: [ult(254, 'a-yard', 'Ult on A Yard'), ult(292, 'b-main', 'Ult on B Main')],
     },
     sunset: {
@@ -69,7 +69,7 @@ export const tejo: Guide = {
       D: [ult(494, 'a-elbow', 'Ult on A Elbow'), ult(509, 'b-main', 'Ult on B Main')],
     },
     ascent: {
-      A: [salvo(171, 'a-site', 'Missiles: break the traps on A'), salvo(183, 'b-site', 'Missiles: break the traps on B')],
+      A: [salvo(171, 'a-site', 'Break the traps'), salvo(183, 'b-site', 'Break the traps')],
       D: [ult(97, 'a-main', 'Ult on A Main'), ult(142, 'b-main', 'Ult on B Main')],
     },
     breeze: {
@@ -77,50 +77,26 @@ export const tejo: Guide = {
       D: [ult(207, 'a-shop', 'Ult on A Main')],
     },
     fracture: {
-      A: [stun(273, 'a-site', seen, 'Stun A site before you go in'), stun(313, 'b-site', seen, 'Stun B site before you go in'), stun(240, 'a-main', seen, 'Stun A Main'), stun(283, 'b-main', seen, 'Stun B Main')],
+      A: [stun(273, 'a-site', seen, 'Stun the site before you go in'), stun(313, 'b-site', seen, 'Stun the site before you go in'), stun(240, 'a-main', seen, 'Stun A Main'), stun(283, 'b-main', seen, 'Stun B Main')],
       D: [],
     },
     icebox: {
-      A: [salvo(193, 'a-site', 'Missiles: break the traps on A'), salvo(203, 'b-site', 'Missiles: break the traps on B')],
+      A: [salvo(193, 'a-site', 'Break the traps'), salvo(203, 'b-site', 'Break the traps')],
       D: [],
     },
     pearl: {
-      A: [stun(528, 'a-site', seen, 'Stun A site before you go in'), stun(543, 'b-site', seen, 'Stun B site before you go in'), stun(513, 'a-site', seen, 'Stun the back of A')],
-      D: [ult(443, [9, 52], 'Ult on B Main')],
+      A: [stun(528, 'a-site', seen, 'Stun the site before you go in'), stun(543, 'b-site', seen, 'Stun the site before you go in'), stun(513, 'a-site', seen, 'Stun the back of A')],
+      D: [ult(443, [9, 52, 'B Main'], 'Ult on B Main')],
     },
     split: {
-      A: [stun(598, 'a-site', seen, 'Stun A site before you go in'), stun(653, 'b-site', seen, 'Stun B site before you go in'), stun(618, 'mid-vent', seen, 'Stun Vents')],
+      A: [stun(598, 'a-site', seen, 'Stun the site before you go in'), stun(653, 'b-site', seen, 'Stun the site before you go in'), stun(618, 'mid-vent', seen, 'Stun Vents')],
       D: [ult(468, 'b-garage', 'Ult on B Main'), ult(484, 'mid-vent', 'Ult on Vents')],
     },
   },
-  mind: [
-    ['No spot, no missile.', 'If nobody can say where they are, keep it.'],
-    ['Moving them is enough.', 'They ran from your missile? Your duelist is waiting.'],
-    ['Stun, then missile.', 'One holds them, the other hurts them. Use them as a pair.'],
-    ['Play from the middle.', '45 meters reaches two sites on many maps.'],
-    ['Nothing comes back.', 'You have two missiles for the whole round. Count them.'],
-    ['After the plant you are the boss.', 'Hide far away and click the spike.'],
-  ],
-  mistakes: [
-    ['Firing both missiles as the round starts', 'Wait until someone is seen'],
-    ['Opening the map in the open', 'Step behind a wall first'],
-    ['Buying the drone and playing with a pistol', 'Rifle, armor, missile, stun, then drone'],
-    ['Clicking the spike while a teammate defuses', 'Look at the map, then click'],
-    ['Stunning after your team went in', 'Stun first, then they go'],
-    ['Ulting an empty site', 'Doorway full of people, or the spike'],
-  ],
   team: [
-    ['Scouts:', 'Sova, Fade, Cypher. They show the spot, you click it.'],
-    ['Stuns and holds:', "Breach, Gekko, Deadlock. Someone stuck can't leave your missiles."],
-    ['Fast duelists:', 'Raze, Jett, Neon. They catch everyone who runs from it.'],
-    ['Smokes:', 'Block the door they want to run out of, then fire.'],
+    ['Scouts', ['sova', 'fade', 'cypher'], 'They show the spot, you click it.'],
+    ['Stuns and holds', ['breach', 'gekko', 'deadlock'], "Someone stuck can't leave your missiles."],
+    ['Fast duelists', ['raze', 'jett', 'neon'], 'They catch everyone who runs from it.'],
   ],
-  say: ['Where did you see them?', 'Missile on the corner', 'Stun out, go', 'Two missiles left', 'Drone in, follow it', 'Ult on main, stay out', 'Missile on the spike'],
-  jett: {
-    quick: "Match is loading, so be quick. You click a map, things blow up. Even you can do this one. Six rules.",
-    keys: "Buy screen's open? Missile, stun, then the shiny drone if you're rich. Read the ticks, skip the crosses.",
-    round: "Pick your side and follow along. You chase them out, I catch them on the way. Teamwork, sort of.",
-    clips: "Pick your map, tap a number, and a YouTube clip shows you where it lands. The missiles need no practice. The stuns do.",
-    mind: "You make them run, I make them stop. That's the deal. Aim at them, not at me.",
-  },
+  jett: "Match is loading, so be quick. You click a map, things blow up. Even you can do this one. Six rules.",
 };

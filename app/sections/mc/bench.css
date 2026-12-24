@@ -1,0 +1,259 @@
+/* The Minecraft tools' bench (Bench.tsx, Dec 23 2026): one raised box, the picture and the command on the left, the controls
+   on the right. The Valorant Crosshair Maker's look (valorant/crosshairs.css) with the game's item slots.
+   Red is Copy's alone. A choice is sunken, the picked one is a raised grey key, and so is a button that does something:
+   Clash of Clans' tabs and chips, never the white --lb-pick (Adrian, Dec 23). Green is an XP cost.
+   The layout follows the bench's own width (container mb), since the sidebars change how wide the page really is.
+   "html body .mb" outranks the old site's sheets (public/mc-*.css), whichever loads last. */
+
+html body .mb { container: mb / inline-size; scroll-margin-top: calc(var(--topbar-height) + 24px); margin: 24px var(--coc-side) 72px; font-family: 'Sora', sans-serif; color: #e6e7ea; }
+.mb-bench { display: flex; flex-direction: column; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.mb-bench > * { min-width: 0; }
+.mb-left { display: flex; flex-direction: column; }
+.mb-panel { display: flex; flex-direction: column; gap: 28px; padding: 24px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.mb-top, .mb-foot { padding: 24px; }
+.mb-foot { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.mb-top + .mb-left { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+html body .mb :is(button, input, select, textarea, summary) { font-family: inherit; }
+html body .mb :is(button, select, summary, label) { cursor: pointer; }
+html body .mb button:disabled { cursor: default; }
+html body .mb :is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.mb [hidden] { display: none !important; }
+
+/* ---- a part's title, what's picked beside it, small keys at the end ---- */
+.mb-group { min-width: 0; }
+.mb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; margin-bottom: 10px; }
+html body .mb .mb-head h2 { margin: 0; font: 600 14.5px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #f2f3f5; }
+html body .mb .mb-head h2 span { margin-left: 10px; font: inherit; font-weight: 500; color: #a3a5ab; }
+.mb-acts { display: flex; flex: none; align-items: center; gap: 4px; margin-right: -8px; }
+html body .mb .mb-acts button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 34px; height: 34px; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: #b4b7be; font-size: 13px; font-weight: 600; transition: background-color 0.15s ease, color 0.15s ease; }
+html body .mb .mb-acts button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); color: #fff; }
+html body .mb .mb-acts button:disabled { opacity: 0.3; }
+.mb-i { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html body .mb .mb-hint { margin: 10px 0 0; font: 400 13px/1.5 'Sora', sans-serif; color: #a3a5ab; text-wrap: pretty; }
+
+/* ---- the picture: a place from the game, kept dark behind it (--wall = its block) ---- */
+.mb-stage { position: relative; isolation: isolate; flex: 1; display: grid; place-items: center; min-height: 340px; overflow: clip; border-radius: 8px 8px 0 0; background: #0b0c0e; }
+.mb-stage::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(70% 62% at 50% 46%, rgba(8, 9, 11, 0.42), rgba(8, 9, 11, 0.88)), var(--wall, none) 50% 50% / 64px 64px; image-rendering: pixelated; }
+.mb-stage canvas { display: block; }
+
+/* ---- the command and Copy ---- */
+.mb-cmd { padding: 16px 24px 24px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.mb-cmdline { display: flex; gap: 10px; }
+html body .mb .mb-panel .mb-cmd { padding: 0; border: 0; } /* among the controls it needs no frame of its own */
+.mb-panel .mb-seg + .mb-cmd { margin-top: 14px; }
+.mb-cmdline + .mb-cmdline { margin-top: 10px; }
+.mb-codebox { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1px; box-sizing: border-box; min-width: 0; height: 52px; padding: 0 14px; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); }
+html body .mb .mb-codebox { cursor: text; }
+.mb-codebox:focus-within { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.mb-codebox span { font-size: 12px; font-weight: 600; line-height: 1.4; color: #a3a5ab; }
+html body .mb .mb-codebox input { width: 100%; height: auto; min-height: 0; padding: 0; border: 0; outline: 0; background: none; box-shadow: none; color: #f2f3f5; font: 500 13.5px/1.4 ui-monospace, 'Cascadia Mono', Consolas, monospace; text-overflow: ellipsis; }
+html body .mb .mb-copy { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 124px; height: 52px; padding: 0 20px; border: 2px solid var(--lb-red-edge); border-radius: 6px; background: var(--lb-red); box-shadow: var(--lb-btn-red); color: #fff; font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; transition: background-color 0.15s ease; }
+html body .mb .mb-copy span { display: inline; font: inherit; color: inherit; } /* the old sheets hide a copy key's words on phones */
+html body .mb .mb-copy:hover:not(:disabled, .is-done) { background: var(--lb-red-hover); } /* it says Copied with the mouse still on it */
+html body .mb .mb-copy:active:not(:disabled), html body .mb .mb-key:active:not(:disabled) { transform: translateY(1px); }
+html body .mb .mb-copy.is-done { border-color: #0d2416; background: #2f6b46; }
+html body .mb .mb-copy:disabled { opacity: 0.4; }
+html body .mb .mb-warn { margin: 12px 0 0; font: 500 13px/1.5 'Sora', sans-serif; color: #f0b9a0; }
+html body .mb .mb-warn.is-note { color: #a3a5ab; } /* good to know, nothing wrong */
+.mb-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+.mb-opts > .mb-fold { grid-column: 1 / -1; }
+
+/* ---- boxes to fill in ---- */
+.mb-field { display: block; min-width: 0; }
+.mb-field > span { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 500; line-height: 1.4; color: #a3a5ab; }
+html body .mb .mb-field :is(input, select, textarea) { display: block; box-sizing: border-box; width: 100%; height: 42px; margin: 0; padding: 0 12px; border: 0; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); color: #f2f3f5; font-size: 14px; font-weight: 500; line-height: 1.5; }
+html body .mb .mb-field textarea { height: auto; min-height: 76px; padding: 10px 12px; resize: vertical; }
+html body .mb .mb-field select { padding-right: 30px; background: #0b0c0e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23a3a5ab' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 11px center; text-overflow: ellipsis; appearance: none; }
+html body .mb .mb-field select option { background: #1c1d21; color: #f2f3f5; }
+html body .mb :is(input, textarea)::placeholder { color: #8b9099; opacity: 1; }
+.mb-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+.mb-seg { display: flex; gap: 2px; padding: 5px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+html body .mb .mb-seg button { flex: 1; min-width: 0; height: 38px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: #a9acb4; font-size: 13.5px; font-weight: 600; white-space: nowrap; transition: background-color 0.15s ease, color 0.15s ease; }
+html body .mb .mb-seg button:hover { color: #fff; }
+html body .mb .mb-seg button[aria-pressed='true'] { background: #2f323c; box-shadow: var(--lb-btn); color: #fff; }
+
+html body .mb .mb-key { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-btn); color: #f2f3f5; font-size: 13.5px; font-weight: 600; letter-spacing: 0; text-transform: none; transition: background-color 0.15s ease; }
+html body .mb .mb-key span { display: inline; font: inherit; color: inherit; }
+html body .mb .mb-key:hover:not(:disabled, .is-done) { background: var(--lb-raise-hover); }
+html body .mb .mb-key.is-done { background: #2f6b46; }
+
+.mb-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box; min-height: 48px; padding: 5px 0; font-size: 14px; font-weight: 500; }
+.mb-switch small { display: block; font-size: 12.5px; font-weight: 400; line-height: 1.45; color: #a3a5ab; }
+html body .mb input[role='switch'] { position: relative; flex: none; width: 44px; height: 26px; margin: 0; border: 0; border-radius: 26px; background: var(--lb-well); box-shadow: var(--lb-ring-well); appearance: none; transition: background-color 0.18s ease; }
+html body .mb input[role='switch']::before { content: ''; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #6d727d; transition: transform 0.18s var(--lb-ease), background-color 0.18s ease; }
+html body .mb input[role='switch']:checked { background: #535866; box-shadow: inset 0 0 0 2px var(--lb-edge); }
+html body .mb input[role='switch']:checked::before { transform: translateX(18px); background: #eceef1; }
+
+/* a small whole number: Stepper's keys, or a NumBox with this class at the end of an .mb-switch row */
+.mb-step { display: inline-flex; align-items: center; flex: none; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); }
+.mb-step output { min-width: 26px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
+html body .mb .mb-step button { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 6px; background: none; color: #c9ccd2; }
+html body .mb .mb-step button:hover:not(:disabled) { color: #fff; }
+html body .mb .mb-step button:disabled { opacity: 0.35; }
+html body .mb .mb-num { box-sizing: border-box; width: 72px; height: 38px; padding: 0 6px; border: 0; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); color: #f2f3f5; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; appearance: textfield; }
+.mb-num::-webkit-inner-spin-button, .mb-num::-webkit-outer-spin-button { margin: 0; appearance: none; }
+
+/* a slider: a groove, filled up to a raised key */
+.mb-range { display: grid; grid-template-columns: minmax(0, 1fr) 72px; align-items: center; gap: 4px 16px; }
+.mb-range > span { grid-column: 1 / -1; font-size: 12.5px; font-weight: 500; line-height: 1.4; color: #a3a5ab; }
+.mb-range > span b { margin-left: 8px; font-weight: 600; color: #e6e7ea; }
+.mb-range + .mb-range, .mb-range + .mb-switch { margin-top: 14px; }
+html body .mb input[type='range'] { --fill: linear-gradient(#6d727d, #6d727d) 2px 50% / calc((100% - 22px) * var(--p) + 9px) 6px no-repeat; width: 100%; min-width: 0; height: 38px; margin: 0; padding: 0; border-radius: 6px; background: none; appearance: none; cursor: pointer; }
+html body .mb input[type='range']::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: var(--fill), var(--lb-well); box-shadow: inset 0 0 0 2px var(--lb-edge), 0 1px 0 rgba(255, 255, 255, 0.06); }
+html body .mb input[type='range']::-moz-range-track { height: 10px; border-radius: 5px; background: var(--fill), var(--lb-well); box-shadow: inset 0 0 0 2px var(--lb-edge); }
+html body .mb input[type='range']::-webkit-slider-thumb { width: 22px; height: 28px; margin-top: -9px; border: 0; border-radius: 6px; background: #474b57; box-shadow: var(--lb-ring-btn), 0 2px 6px -1px rgba(0, 0, 0, 0.7); appearance: none; transition: background-color 0.15s ease; }
+html body .mb input[type='range']::-moz-range-thumb { width: 22px; height: 28px; border: 0; border-radius: 6px; background: #474b57; box-shadow: var(--lb-ring-btn), 0 2px 6px -1px rgba(0, 0, 0, 0.7); }
+html body .mb input[type='range']:hover::-webkit-slider-thumb { background: #555a68; }
+
+.mb-fold > summary { display: flex; align-items: center; gap: 8px; width: max-content; min-height: 36px; border-radius: 4px; font-size: 13.5px; font-weight: 600; color: #b4b7be; list-style: none; }
+.mb-fold > summary::-webkit-details-marker { display: none; }
+.mb-fold > summary::before { content: ''; width: 7px; height: 7px; margin: 0 3px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform 0.18s var(--lb-ease); }
+.mb-fold[open] > summary::before { transform: rotate(45deg); }
+.mb-fold > summary:hover { color: #fff; }
+.mb-fold > div { display: grid; gap: 12px; padding: 8px 0 4px; }
+
+/* ---- the game's item slots ---- */
+.mb-slot { position: relative; display: grid; place-items: center; box-sizing: border-box; min-width: 0; border-radius: 4px; background: #1b1c21; box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.07), 0 0 0 2px var(--lb-edge); }
+.mb :is(.mb-slot, .mb-tile) :is(img, canvas) { display: block; width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; }
+.mb-craft { display: grid; grid-template-columns: repeat(3, 44px); grid-auto-rows: 44px; gap: 4px; flex: none; }
+/* slots to pick from: an icon with its name under it */
+.mb-tiles { display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 6px; }
+html body .mb .mb-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 10px 2px 8px; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-ring-btn); color: #fff; font-size: 12px; font-weight: 500; line-height: 1.3; text-align: center; transition: background-color 0.15s ease, color 0.15s ease; }
+html body .mb .mb-tile span { display: block; font: inherit; color: inherit; }
+html body .mb .mb-tile:hover:not(:disabled, .is-done) { background: var(--lb-raise-hover); }
+html body .mb .mb-tile[aria-pressed='false'] { background: var(--lb-well); box-shadow: var(--lb-ring-well); color: #b4b7be; }
+html body .mb .mb-tile[aria-pressed='false']:hover:not(:disabled) { background: #1a1b21; color: #fff; }
+/* colours to pick from: the picked one is raised, with a tick that reads on any colour */
+.mb-sws { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+html body .mb .mb-sw { position: relative; display: grid; place-items: center; height: 38px; min-width: 0; padding: 0; border: 0; border-radius: 6px; background: var(--c); box-shadow: inset 0 0 0 2px var(--lb-edge), inset 0 4px 0 rgba(255, 255, 255, 0.24), inset 0 -5px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.07); transition: transform 0.15s var(--lb-ease); }
+html body .mb .mb-sw:hover { transform: translateY(-2px); }
+html body .mb .mb-sw[aria-pressed='false'] { box-shadow: inset 0 0 0 2px var(--lb-edge), inset 0 5px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.07); }
+html body .mb .mb-sw[aria-pressed='true']::after { content: ''; width: 20px; height: 20px; border-radius: 50%; background: rgba(6, 7, 8, 0.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.6 6.4 5 8.8l4.4-5'/%3E%3C/svg%3E") 50% / 12px no-repeat; }
+.mb-any { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: end; gap: 12px; margin-top: 14px; }
+.mb-any-pick { position: relative; height: 42px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 0 0 2px var(--lb-edge); }
+html body .mb .mb-any-pick input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+.mb-any-pick:focus-within { outline: 2px solid var(--lb-red-text); outline-offset: 3px; }
+html body .mb .mb-any .mb-field input { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; }
+/* the colour you want | the colour you get */
+.mb-match { display: inline-flex; align-items: center; gap: 10px; flex: none; }
+.mb-match i { width: 44px; height: 24px; border-radius: 4px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.mb-match b { min-width: 3.2ch; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+/* answers to choose between, best first */
+.mb-picks { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+html body .mb .mb-pick { display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: 100%; min-height: 52px; padding: 8px 12px; border: 0; border-radius: 6px; background: var(--lb-raise); box-shadow: var(--lb-ring-btn); color: #fff; font-size: 13.5px; font-weight: 500; text-align: left; transition: background-color 0.15s ease; }
+html body .mb .mb-pick:hover { background: var(--lb-raise-hover); }
+html body .mb .mb-pick[aria-pressed='false'] { background: var(--lb-well); box-shadow: var(--lb-ring-well); color: #c9ccd2; }
+html body .mb .mb-pick[aria-pressed='false']:hover { background: #1a1b21; color: #fff; }
+.mb-pick > .mb-match { margin-left: auto; }
+.mb-picks[aria-busy='true'] { opacity: 0.55; transition: opacity 0.2s ease 0.25s; }
+
+/* ---- sections under the bench ---- */
+html body .mb-more { container: more / inline-size; margin: 0 var(--coc-side) 72px; font-family: 'Sora', sans-serif; }
+html body .mb-more > h2 { margin: 0; text-transform: uppercase; color: #f2f3f5; }
+html body .mb-more > p { margin: 10px 0 0; max-width: 62ch; font: 400 14.5px/1.55 'Sora', sans-serif; color: #a9acb4; text-wrap: pretty; }
+
+/* designs made in advance: a picture on a dark ground, its name under it */
+.mb-ready { display: grid; grid-template-columns: repeat(var(--phone), minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+html body .mb-ready button { display: flex; flex-direction: column; min-width: 0; padding: 0 0 14px; overflow: hidden; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); color: #e6e7ea; font: 600 14px/1.35 'Sora', sans-serif; text-align: left; cursor: pointer; transition: background-color 0.15s ease; }
+html body .mb-ready button:hover { background: var(--lb-box-hover); color: #fff; }
+html body .mb-ready button:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.mb-ready-pic { display: grid; place-items: center; min-height: 76px; margin-bottom: 12px; padding: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: #101114; }
+.mb-ready-pic :is(img, canvas) { image-rendering: pixelated; }
+.mb-ready :is(b, small) { display: block; padding: 0 14px; font-family: inherit; }
+.mb-ready b { font: inherit; }
+.mb-ready small { margin-top: 3px; font-size: 13px; font-weight: 400; line-height: 1.45; color: #a3a5ab; text-wrap: pretty; }
+/* a small picture and the words beside it */
+html body .mb-ready.is-row button { flex-direction: row; align-items: center; gap: 14px; padding: 12px 14px; }
+.is-row .mb-ready-pic { flex: none; min-width: 64px; min-height: 64px; margin: 0; padding: 0; border: 0; border-radius: 6px; box-shadow: var(--lb-ring-well); }
+.is-row .mb-ready-pic > img { width: 40px; height: 40px; object-fit: contain; }
+.is-row > button > div { min-width: 0; }
+.mb-ready.is-row :is(b, small) { padding: 0; }
+/* a wide picture: like a row of the game's server list, the words after it where there is room */
+.is-line .mb-ready-pic { min-height: 0; padding: 12px; }
+@container more (min-width: 740px) {
+  html body .mb-ready.is-line button { flex-direction: row; align-items: center; padding: 0; }
+  .is-line .mb-ready-pic { flex: none; box-sizing: border-box; width: 540px; margin: 0; border-bottom: 0; border-right: 1px solid rgba(255, 255, 255, 0.07); }
+  .is-line > button > div { padding: 0 6px; }
+}
+@container more (min-width: 1180px) { .mb-ready.is-line { grid-template-columns: repeat(2, minmax(0, 1fr)); } html body .mb-ready.is-line button { flex-direction: column; align-items: stretch; padding-bottom: 14px; } .is-line .mb-ready-pic { width: auto; margin-bottom: 12px; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); } }
+.mb-pixels { display: grid; place-items: center; width: 100%; min-width: 0; overflow: hidden; }
+.mb-pixels canvas { display: block; }
+@container more (max-width: 599.98px) { .mb-ready:not(.is-row) .mb-ready-pic:has(.mb-pixels) { padding-inline: 3px; } }
+@container more (min-width: 600px) { .mb-ready { grid-template-columns: repeat(var(--mid), minmax(0, 1fr)); gap: 12px; margin-top: 24px; } }
+@container more (min-width: 740px) { .mb-ready { grid-template-columns: repeat(var(--wide), minmax(0, 1fr)); } }
+
+/* good to know: a picture, a few words, a sentence */
+.mb-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(280px, 30%)), 1fr)); /* three across at most */ gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
+.mb-notes:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(300px, 40%)), 1fr)); } /* four: two and two, never three and one */
+.mb-notes:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); } /* three: a row or a column */
+@container more (min-width: 720px) { .mb-notes:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mb-notes li { display: flex; gap: 16px; padding: 20px; border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow), 0 0 0 2px var(--lb-edge); }
+.mb-notes img { flex: none; width: 40px; height: 40px; object-fit: contain; image-rendering: pixelated; }
+html body .mb-notes h3 { margin: 0; font: 600 15px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #f2f3f5; }
+html body .mb-notes p { margin: 6px 0 0; font: 400 13.5px/1.55 'Sora', sans-serif; color: #a9acb4; text-wrap: pretty; }
+html body .mb-notes a { color: #f2f3f5; text-decoration: underline; text-underline-offset: 3px; }
+
+/* a list to look things up in, in raised boxes that fill the columns from the top down */
+.mb-lists { margin-top: 24px; columns: 1; column-gap: 12px; }
+.mb-list { break-inside: avoid; margin-bottom: 12px; padding: 18px 20px 6px; border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow), 0 0 0 2px var(--lb-edge); }
+html body .mb-list h3 { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; font: 600 15px/1.35 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #f2f3f5; }
+.mb-list h3 img { width: 28px; height: 28px; object-fit: contain; image-rendering: pixelated; }
+.mb-list :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.mb-list li { padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); font: 400 13.5px/1.5 'Sora', sans-serif; color: #a9acb4; text-wrap: pretty; }
+.mb-list li b { font-size: 14px; font-weight: 600; color: #f2f3f5; }
+.mb-list li em { margin-left: 10px; font-size: 12.5px; font-style: normal; color: #a3a5ab; }
+@container more (min-width: 700px) { .mb-lists { columns: 2; } }
+
+/* ---- wide enough: the controls stand beside the picture ---- */
+@container mb (min-width: 720px) {
+  .mb-bench { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 44cqw, 460px); }
+  .mb-panel { border-top: 0; border-left: 1px solid rgba(255, 255, 255, 0.07); }
+  .mb-top, .mb-foot { grid-column: 1 / -1; }
+  .mb-top ~ .mb-panel { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .mb-stage { border-radius: 8px 0 0 0; }
+  /* as tall as the controls, but no taller than what the first screen has left under the banner: Copy shows without
+     scrolling, and the picture stays in view while the controls scroll. A monitor stood on its side gets no taller picture than 820px */
+  .mb-left { position: sticky; top: calc(var(--topbar-height) + 60px); align-self: start; min-height: min(100%, 100vh - var(--topbar-height) - 312px, 820px); }
+}
+
+/* ---- phone: edge to edge, thumb-sized keys ---- */
+@media (max-width: 970px) {
+  /* the page itself scrolls here: a hidden or auto overflow on these two keeps every sticky part from sticking */
+  .main:has(.mb-bench) { overflow: clip; }
+  .coc-main:has(.mb-bench) { overflow: visible; }
+  html body .mb { margin: 16px 0 56px; }
+  html body .mb-more { margin-bottom: 56px; }
+  .mb-bench { border-width: 2px 0; border-radius: 0; }
+  /* a tablet held upright: colours wide enough for a thumb */
+  @container mb (min-width: 720px) {
+    .mb-bench { grid-template-columns: minmax(0, 1fr) 390px; }
+    .mb-left { top: 96px; }
+  }
+  .mb-stage { min-height: 280px; border-radius: 0; }
+  @container mb (max-width: 719.98px) { /* one column: a tablet keeps the two */
+    /* mb--pin: the picture stays under the bars while the controls scroll; mb--tall: it is too tall for that. Both go
+       picture, Copy, controls, then the command's options. */
+    .mb--pin .mb-stage { position: sticky; z-index: 3; top: 84px; /* the top bar (52) + the crumb bar (32) */ min-height: 236px; box-shadow: 0 12px 16px -12px #000; }
+    :is(.mb--pin, .mb--tall) :is(.mb-left, .mb-cmd) { display: contents; }
+    :is(.mb--pin, .mb--tall) .mb-cmdline { padding: 12px 16px; }
+    html body :is(.mb--pin, .mb--tall) .mb-cmd > .mb-warn { margin: 0; padding: 0 16px 12px; }
+    :is(.mb--pin, .mb--tall) .mb-panel { order: 1; }
+    :is(.mb--pin, .mb--tall) .mb-foot { order: 2; }
+    :is(.mb--pin, .mb--tall) .mb-cmd > .mb-opts { order: 3; margin: 0; padding: 20px 16px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  }
+  .mb-panel, .mb-top, .mb-foot { padding: 20px 16px; }
+  .mb-cmd { padding: 12px 16px 16px; }
+  html body .mb .mb-copy { min-width: 96px; padding: 0 14px; }
+  html body .mb :is(.mb-seg button, .mb-key, .mb-sw, .mb-any-pick) { height: 44px; }
+  .mb-sws { gap: 5px; }
+  html body .mb :is(.mb-field :is(input, select), .mb-num, input[type='range']) { height: 46px; }
+  html body .mb .mb-step button { width: 44px; height: 44px; }
+  html body .mb .mb-acts button { min-width: 44px; height: 44px; }
+  .mb-fold > summary { min-height: 44px; }
+  /* iOS zooms the page into any box under 16px */
+  html body .mb :is(.mb-field :is(input, select, textarea), .mb-codebox input, .mb-num) { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mb *, .mb *::before { transition: none !important; animation: none !important; }
+}

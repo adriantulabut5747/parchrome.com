@@ -552,13 +552,12 @@ const isSkin = (k: Skin) => !/^(Standard |Random Favorite)/.test(k.displayName);
 // placeholder (Sovereign Marshal), and a level's displayIcon is its upgrade badge (a chevron)
 const pic = (k: Skin) => (k.chromas[0] && k.chromas[0].fullRender) || k.displayIcon || (k.chromas[0] && k.chromas[0].displayIcon);
 const skinCache: Record<string, Promise<Skin[] | null>> = {};
-const FIRST = 24;
 
 // The panel keeps the last gun it showed after it closes, as the old page did.
 function Panel({ data, gun, st, close, pickVs }: { data: Data | null | undefined; gun: Gun | undefined; st: St; close: () => void; pickVs: (id: string, on: boolean) => void }) {
   const dlg = useRef<HTMLDialogElement>(null);
   const [cur, setCur] = useState<{ g: Gun; band: number; zone: Hit; n: number } | null>(null);
-  const [skins, setSkins] = useState<{ n: number; list: Skin[] | null | undefined; all: boolean }>({ n: 0, list: undefined, all: false });
+  const [skins, setSkins] = useState<{ n: number; list: Skin[] | null | undefined }>({ n: 0, list: undefined });
   const [pick, setPick] = useState<{ skin: number; chroma: number; playing: boolean } | null>(null);
   const [copied, setCopied] = useState(false);
   const opens = useRef(0);
@@ -569,7 +568,7 @@ function Panel({ data, gun, st, close, pickVs }: { data: Data | null | undefined
     if (!gun) { if (d.open) d.close(); return; }
     const n = ++opens.current;
     setCur({ g: gun, band: gun.ranges.indexOf(band(gun, st.m)), zone: st.hit, n });
-    setSkins({ n, list: undefined, all: false });
+    setSkins({ n, list: undefined });
     setPick(null);
     if (!skinCache[gun.id]) {
       skinCache[gun.id] = fetch('https://valorant-api.com/v1/weapons/' + gun.uuid)
@@ -635,13 +634,12 @@ function Panel({ data, gun, st, close, pickVs }: { data: Data | null | undefined
                   {list.map((s, i) => {
                     const tier = data!.tiers[s.contentTierUuid];
                     return (
-                      <button key={i} type="button" className={'vw-skin' + (pick?.skin === i ? ' is-on' : '')} data-skin={i} title={s.displayName} hidden={!skins.all && i >= FIRST} onClick={() => { vid.current?.pause(); setPick({ skin: i, chroma: 0, playing: false }); }}>
+                      <button key={i} type="button" className={'vw-skin' + (pick?.skin === i ? ' is-on' : '')} data-skin={i} title={s.displayName} onClick={() => { vid.current?.pause(); setPick({ skin: i, chroma: 0, playing: false }); }}>
                         <img src={pic(s)} alt={s.displayName} loading="lazy" decoding="async" />
                         {tier && <img className="vw-tier" src={tier.icon} alt={tier.name} title={tier.name} loading="lazy" />}
                       </button>
                     );
                   })}
-                  {list.length > FIRST && !skins.all && <button type="button" className="vw-key vw-more" data-more onClick={() => setSkins(s => ({ ...s, all: true }))}>Show all {list.length}</button>}
                 </>
               )}
           </div>

@@ -4,11 +4,11 @@
 import '~/sections/ml/base.css'; // here and nowhere else, so the build always puts it before the pages' own styles
 import { GameLayout } from '~/shell/GameLayout';
 import type { Route } from './+types/layout';
-import { isRebuiltMl, ML, ML_PAGES } from './rebuilt';
+import { isRebuiltMl, ML } from './rebuilt';
 
 export async function loader() {
   const { sectionStyles } = await import('~/legacy/load.server');
-  return sectionStyles(ML + '/', ...ML_PAGES);
+  return sectionStyles(ML); // the lobby and every page under it: one left out would lose its web fonts
 }
 
 export const shouldRevalidate = () => false;

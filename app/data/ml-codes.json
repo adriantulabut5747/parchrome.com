@@ -1,0 +1,61 @@
+{
+  "_": "Swapped by hand. checked = the day the lists were read again. lists = the other sites: name, day of their last check, address. try and long = codes still worth typing, on = the lists that call them active. free = rewards without a code, gone from the page after 'to'. dead = codes the lists call expired, for the check box. adventure = codes of the other game, Mobile Legends: Adventure.",
+  "checked": "2026-12-24",
+  "lists": {
+    "pocket": ["Pocket Gamer","2026-12-23","https://www.pocketgamer.com/mobile-legends-bang-bang/redeem-codes/"],
+    "seru": ["Game Seru","2026-12-22","https://www.gameseru.id/3037/kode-redeem-ml-22-desember-incar-hadiah-gratis/"],
+    "dexerto": ["Dexerto","2026-12-21","https://www.dexerto.com/gaming/mobile-legends-bang-bang-codes-ml-diamonds-magic-dust-1740586/"],
+    "loop": ["GameLoop.gg","2026-12-19","https://gameloop.gg/articles/mobile-legends-codes-december-2026-current-mlbb-redeem-bang/"],
+    "buff": ["BuffBuff","2026-12-18","https://buffbuff.com/blog/mobile-legends-bang-bang-redeem-codes"],
+    "mmo": ["MMO Culture","2026-12-17","https://mmoculture.com/redeem-codes/mobile-legends-bang-bang-redeem-codes/"],
+    "stacks": ["BlueStacks","2026-12-10","https://www.bluestacks.com/blog/redeem-codes/mobile-legends-bang-bang-redeem-codes-en.html"],
+    "mmr": ["MMR Boost","2026-12-10","https://mmr-boost.com/blog/mobile-legends/mlbb-redeem-codes"],
+    "timesaver": ["Timesaver","2026-12-08","https://timesaver.gg/blog/mobile-legends-redeem-codes-october-2026"]
+  },
+  "try": [
+    {"code":"es721azy3","on":["pocket","seru","dexerto","loop","mmo","stacks","mmr","timesaver"]},
+    {"code":"se237hey1","on":["pocket","seru","dexerto","loop","mmo","stacks","mmr","timesaver"]},
+    {"code":"k0m3fvyza","on":["pocket","seru","dexerto","loop","mmo","mmr","timesaver"]}
+  ],
+  "long": [
+    {"code":"AANGEMOTES","on":["buff"],"note":"Only one list has it"},
+    {"code":"HIRERYZZANOW","on":["buff"],"note":"Only one list has it"},
+    {"code":"MLBBAang","on":["buff"],"note":"Only one list has it"},
+    {"code":"HOLAMLBB","on":["seru","timesaver"],"note":"New accounts only, may be over"}
+  ],
+  "free": [
+    {"hero":"Zilong","name":"Zilong \"Aang\"","how":"Earn Friend Coins in Friend Fest and trade them in its shop. Only where the Avatar skins are out.","from":"2026-12-16","to":"2027-01-17"},
+    {"hero":"Faramis","name":"Faramis Special skin","how":"Collect Team Coins in Team Gathering.","from":"2026-12-11","to":"2027-01-04"},
+    {"icon":"skins","name":"Epic skin of your choice","how":"Call back a friend who stopped playing.","from":"2026-12-04","to":"2027-01-02"},
+    {"icon":"stars","name":"Star protection","how":"Ranked matches give up to three times the star points. All heroes are free from Dec 28.","from":"2026-12-24","to":"2026-12-30"},
+    {"hero":"Dori","name":"Dori","how":"Buy her event pass with diamonds, then log in each day to get them back.","from":"2026-12-16","to":"2026-12-29"},
+    {"hero":"Natan","name":"Natan Elite skin","how":"Play matches during his event.","from":"2026-12-18","to":"2027-01-17"},
+    {"icon":"spells","name":"Elimination effect","how":"Free from its event, with an Aang chat line on top.","from":"2026-12-11","to":"2027-01-07"}
+  ],
+  "adventure": ["CZBR5822335"],
+  "dead": ["fa79ta3xz","ds720ayz9","e3144rgx2","60310eyz9","2y3vo2r3x","0nc9lhok9","3r83efok9","MRO20241209","oojms4okc","ny2pzck6bsdx233zt",
+    "Dynamo03","ma3n8hokb","ck73ahokb","h4vbc3okb","ghjqs4okb","89d2q9okb","MLBBRISING","MLBBSPEC","MROELITE","041a4fmxk",
+    "007a51mxk","MSCDarkNexus","dwfpg9lps","5uqhtvjr4","SUMMER0825","XM8ZAY","HGHM82","F43KLH","6A2AXM","VS5X65",
+    "T4XFXT","5PNU6H","7YEKK3","6DDZTC","JCCFR7","NSZTTX","MLA999","vuhzlrmkk","312ogcmkk","a692l6mkh",
+    "aphlqnlzi","r23m6ilzj","bigxy2lqh","MA7TT82229X","PX5AW52229Y","YG7ZZZ","qevb28hzd","1g7wk4hzc","x9v8k9hwt","imawr5hwv",
+    "o3jag4hga","c23m3bhol","5i24r9hga","cyhuwc38qj3222sex","WelcometoMSC2023","ztb44ks32z2h22r3r","vjffqud98tmb22sb8","wigwz1gkr","v399g9t35bcs22krk","yeagrbvvyn9q22mh9",
+    "tdau2xcp7nmb22k56","ej8zttp4tp4r22kfr","6xbht9csf","emqfv59yq4uj22k56","4tbn72x75cg922ka7","a46xiocsv","0a5nh1c4j","572tn5r8tu4t22jp4","4jhdms4pea4k22jp3","3b8dkxs5kqpn22jkk",
+    "qmyjrm6fjg7822jkm","zwebc2c8v","glw5g5c8v","urkipfc8v","h8h3c68mrpnx22jbt","RM0KDOC4J","OV00SXC4J","PolloCon2022","rek322nqnu5p22j7k","k2qw7m8g9b3r22hh8",
+    "5p3ucs25wxf722hhf","o6pw0gc6c","phrrht6srjya22hht","39x9gyvhz8uk22hhu","8fzqexekescu22hj7","ff82yhh8k56c22hj8","1i8sjqazo","3pk5yqsrmfbp22gak","4mr2eq3r7ybr22g52","62jm6f755hmh22g4w",
+    "ada3786vg82922g53","wshfea5pn4ja22g3v","n2nrwoa9n","imxo0ha9v","fastpwevdmu922fuk","1ztcqma9n","euu9pza9q","nq7g3mkupjbu22fza","atwajcaa6","4xu4c7w3cxt422fzb",
+    "my9sk3gkw4z822fz7","vtwbnh7zwquf22fz6","6h7p7k359mty22ftw","h8c2fn8zw3tx22fu4","ubevlj9rr","49ATS258Y2ZD22FMX","2rephr3g5nr422fn2","y667rnt24fh222ff5","EAKSUY228C","WEBELIEVE",
+    "v7w9dxmcxyhm22feu","xfzzdxp69ja922eze","cek4ntye649n22fmj","btd2q39kn28j22fmh","fndv8edb2jb422ff4","prqmgy6x2aa422ezd","dzzwfs8c5q9j22ezj","ejrkagkar25322f47","uk3p25qkdksq22ezk","mepjct6ewbgs22et7",
+    "j3gdbbsdx6x622evy","zmqa6n3sa3qr22et6","ffp788wrmwkp22evw","t3gq5y2ercq422edf","v9dy3np45wkx22e74","ya5wwjzj8bmf22e73","c26pvj2ejdhp22e72","2B37XNPPVXBM22EX8","vnzm6sp54x7722er6","x1v8m49dq",
+    "9v72xfszb4xb22eg5","3t9b8yxzphxr22eg6","is50058hz","gm7vca9aku2j22dty","nf2pxqkba5ba22dty","qhv8t3cze2qd22dty","f2tp5ht3988322cga","mio9cq8i0","76ez9w8i4","axnxfb8i1",
+    "g6uduyqv6njx22dey","e9d8dg2jtzht22dg9","z4f9vxjetac922dg4","prscdrtn3am722dew","STEVENHEXMAS","CLASHBASHINGXMAS","7tmaf59eqv5n22dg5","naysf92zdbsj22dx6","r57wftehjqyb22dx4","vfy8dnwsjpwy22dj2",
+    "85k9bhqx4brk22drj","my5urny6wsv822dhn","jf3fmsreke3922dph","43g9vmtmnwhj22dj4","xqz6w8qcmy9822cxw","baut3njr234r22d77","6v62gg7qhtyx22d4t","mlbbblackfriday","ypxwe83b2udw22d4r","mlbb11megasale",
+    "MCC10BVIEWS","csfu57pb8kyp22d4u","4brrwp7wqp2h22cgc","HAPPYMGL2000K","TOMYFRIENDS","MPLBRW3","9bx9b584m5se22cpy","2ghbw228lqs","qszm29yy4cmr22bkf","ovs2kbc228kj",
+    "fswj228knvd","v2rsqkv227mb","QVWCDH8UBVM422BXU","NCZKYQCPCRAY22BXT","QJSV7J3NMBHH22BXV","2zyrgf7jg","90m47t7jg","9eb2yhn5m8v522bxt","9dw2bna5j2zz22bxu","9y9y7exqkdxv22bxt",
+    "Keepitup","030dm77jg","ck3bcw9rc47622abu","eu3yequqx98722cb4","8k2u167jg","qj5jl77jg","omvh217jg","p91vnj7jg","r3cedb7jg","hag62qfga78y22cgw",
+    "fpg6qrcj3nbb22cgv","rjzqsp4y9rs622cnp","uh9wkvzkv8av22cnq","92vpan9p2tzh22bxv","mlbbtwitter","BESTMLBB2021","ingirumimusnocteetconsumimurigni","00NATAN00","ingirum","consumimur",
+    "nocteet","ye5u44c34n4y22bpy","6f4etqunne4s22bnv","WeekendOffer","515onboardwithMasterRamen","txfqcedbhqva2afw","b7udgtr2sq2r22bdc","MLBB20210618highawards","wpfw7t3wquzz22b6q","e73ew6apd4zv22b66",
+    "5vj8jfjddc3k22b6t","7e2v4r9vcc5a22b6t","79a7242gfucu22b6t","7chmv3fy66kq22b6t","Efn84r47ny6a22b6n","7d9wb7vg37hr22av6","Eaqm29kxbnk922b6m","5t8z8fth67wc22b6t","4nbpwtb3uybe22ad2","sy389fqgyjjd22afc",
+    "t6k6fd2uty5s22afb","fearless","MLBB515onBoardwithSkywee","sy389fqgyjj22afc","34ws5frwwxhe229dw","se94be2mm2dr22afc","7ztdzqz7t9e222ae3","wtgmc8ftreh222af7","phh7bkw8apzd22afc","ChouGift",
+    "iloveu","supporthero20kills","5eqjbc423k7t229z2","rnrvxqrpawjg229qs","fastestwin","usynpwgsm48a229mq","ctm83ncv5a22um0i1","7d82zdkwy9c9229qx","6bootswin","fu5mrxm5j7xc229zv",
+    "MLBBxDOMIXI","Carry555","NARUTOMOBA"]
+}

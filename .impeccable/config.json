@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "app/sections/codm/lobby.css"
+        ],
+        "createdAt": "2026-12-23T11:43:39.919Z",
+        "reason": "Claude: false positive, line 193 is the CSS border triangle of the play button on video thumbnails, not a card accent"
+      }
+    ]
+  }
+}

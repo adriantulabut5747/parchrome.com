@@ -15,6 +15,8 @@ export interface LegacyPage {
   meta: Array<{ name: string; content: string } | { property: string; content: string }>;
   bodyClass: string;
   gameNav: string | null; // section key in game-nav.json
+  /** An article: what it wears in its game's menu instead (allPages.ts; AppShell picks the side). */
+  inGame?: Pick<LegacyPage, 'gameNav' | 'secondary' | 'bottom' | 'more'>;
   styles: LegacyStyle[];
   scripts: LegacyScript[];
   jsonLd: string[]; // structured data from the old <head>

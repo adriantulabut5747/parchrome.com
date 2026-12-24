@@ -7,10 +7,12 @@
 // Scripts from other sites (Google's tag, counter.dev) load once and stay, as on a page load today.
 // Firebase isn't loaded here: the pages that keep likes ask ~/shell/feedback for Firestore.
 
-import { memo, useEffect, type ComponentType } from 'react';
+import { memo, useEffect, useLayoutEffect, useRef, type ComponentType } from 'react';
 import type { LegacyPage } from '~/legacy/types';
+import { track } from '~/shell/busy';
 import { bag } from './bag';
 import { WIRES } from './registry';
+import './articles.css';
 
 const external = new Set<string>();
 function loadOnce(src: string) {
@@ -31,6 +33,12 @@ const Once = memo(function Once({ C }: { C: ComponentType }) {
 });
 
 export function TabPage({ page, Body, Extras }: { page: LegacyPage; Body: ComponentType; Extras?: ComponentType }) {
+  // The loading screens wait for the page's code from before its first paint until it has run.
+  const ran = useRef(() => {});
+  useLayoutEffect(() => {
+    track(new Promise<void>(r => { ran.current = r; }));
+    return () => ran.current();
+  }, [page]);
   useEffect(() => {
     const b = bag();
     (async () => {
@@ -46,7 +54,7 @@ export function TabPage({ page, Body, Extras }: { page: LegacyPage; Body: Compon
         if (!m) continue;
         try { m.default(b); } catch (e) { console.error(e); }
       }
-    })();
+    })().finally(ran.current);
     return () => b.done();
   }, [page]);
   return (

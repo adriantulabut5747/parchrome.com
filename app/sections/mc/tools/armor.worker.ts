@@ -3,5 +3,6 @@ import { find } from './leather';
 import { near } from '../dyes';
 
 self.onmessage = (e: MessageEvent<{ cols: number[]; target: number }>) => {
-  postMessage(find(e.data.cols, e.data.target, near));
+  const { cols, target } = e.data;
+  postMessage({ target, best: find(cols, target, near) });
 };

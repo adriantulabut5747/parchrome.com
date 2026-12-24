@@ -1,0 +1,216 @@
+/* The Mob Generator on the shared bench (../bench.css). The page is plain markup that engine.ts runs, still dressed by the
+   old site's public/mc-tool.css (.mt-*, all built on the --mt-* colours below); this file puts it in the bench's look.
+   "#mobGen" outranks that sheet, whichever loads last. Red is Copy's alone here too. */
+
+#mobGen#mobGen.mt-wrap {
+  container: mb mtapp / inline-size; margin-top: 24px; padding: 0; color: #e6e7ea;
+  --mt-box: var(--lb-box); --mt-page: var(--lb-box); --mt-edge-dark: var(--lb-edge); --mt-edge-light: rgba(255, 255, 255, 0.07); --mt-line: rgba(255, 255, 255, 0.07);
+  --mt-ctl: #1b1c21; --mt-ctl-h: #24262d; --mt-sel: #363944; --mt-well: #0b0c0e; --mt-soft: #c9ccd2; --mt-muted: #a3a5ab;
+  --mt-accent: #363944; --mt-accent-h: #3d404c; --mt-accent-hi: transparent; --mt-accent-lo: transparent; --mt-accent-ink: #fff; --mt-red-edge: transparent;
+  --mt-bevel: var(--lb-btn); --mt-bevel-down: var(--lb-btn-down); --mt-bevel-red: none; --mt-well-edge: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+#mobGen :focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+#mobGen .mt-hint { font-size: 13px; line-height: 1.5; }
+
+/* ---- the preview ---- */
+#mobGen .mt-app { gap: 0; align-items: stretch; }
+#mobGen .mb-left { gap: 0; }
+#mobGen .mb-left > .mt-prev { flex: 1; display: flex; flex-direction: column; overflow: visible; }
+#mobGen .mt-stage { flex: 1; height: auto; min-height: 296px; /* Copy stays on a laptop's first screen */ background: radial-gradient(75% 70% at 50% 50%, rgba(11, 12, 14, 0) 35%, rgba(11, 12, 14, 0.8)), linear-gradient(0deg, rgba(11, 12, 14, 0.7), rgba(11, 12, 14, 0) 30%), var(--mt-stage) center 60% / cover, #0b0c0e; }
+#mobGen .mt-stage::before { display: none; }
+#mobGen .mt-hud { left: 24px; bottom: 16px; }
+#mobGen .mt-drag { right: 24px; bottom: 16px; color: #c9ccd2; text-shadow: 0 1px 4px #000; }
+#mobGen .mt-stats { border-top: 1px solid var(--mt-edge-light); }
+#mobGen .mt-st { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; padding: 12px 24px; }
+#mobGen .mt-st + .mt-st { border-left: 1px solid var(--mt-edge-light); }
+#mobGen .mt-st dt { font-size: 13px; }
+#mobGen .mt-st dd { font-size: 14.5px; font-weight: 600; }
+#mobGen .mt-st small { display: none; }
+
+/* ---- the command ---- */
+#mobGen .mt-cmd { display: block; padding: 16px 24px 24px; }
+#mobGen .mt-code { max-height: none; padding: 0; overflow: auto hidden; text-overflow: ellipsis; border: 0; border-radius: 0; background: none; box-shadow: none; font: 500 13.5px/1.4 ui-monospace, 'Cascadia Mono', Consolas, monospace; color: #f2f3f5; white-space: nowrap; word-break: normal; scrollbar-width: none; }
+#mobGen .mt-code span { font: inherit; color: inherit; }
+#mobGen .mt-code::-webkit-scrollbar { display: none; }
+#mobGen .mt-code:focus-visible { outline: 0; }
+#mobGen .mb-copy { width: auto; min-width: 124px; height: 52px; padding: 0 20px; border: 2px solid var(--lb-red-edge); background: var(--lb-red); box-shadow: var(--lb-btn-red); font-size: 15px; text-shadow: none; }
+#mobGen .mb-copy:hover { background: var(--lb-red-hover); }
+#mobGen .mb-copy.is-done { border-color: #0d2416; background: #2f6b46; }
+#mobGen .mt-cmd-opts { grid-template-columns: minmax(0, 1fr); }
+#mobGen .mt-ver-pick { display: grid; gap: 6px; }
+#mobGen .mt-sp { gap: 12px; }
+#mobGen .mt-notes li { padding: 0; font-size: 13px; line-height: 1.5; }
+#mobGen .mt-notes li::before { display: none; }
+
+/* ---- which mob ---- */
+#mobGen .mt-picker { padding: 0; border: 0; }
+#mobGen .mt-pick-toggle { flex: none; width: 100%; height: 60px; padding: 0 16px 0 10px; background: var(--lb-raise); }
+#mobGen .mt-pick-toggle:hover { background: var(--lb-raise-hover); }
+#mobGen .mt-pick-cur { gap: 0; }
+#mobGen .mt-pick-cur b { font-size: 15px; font-weight: 600; line-height: 1.4; }
+#mobGen .mt-pick-act { flex: none; font-size: 13.5px; }
+#mobGen .mb-acts .is-armed { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+/* ---- the five parts: an icon with its name under it ---- */
+#mobGen .mt-tabs { gap: 2px; margin: -8px 0 0; padding: 5px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+#mobGen .mt-tabs .mch-tab { display: grid; position: relative; grid-template-columns: auto; grid-template-rows: 22px auto; place-content: center; justify-items: center; gap: 6px; height: 64px; padding: 0 2px; font-size: 12.5px; }
+#mobGen .mt-tabs .mch-tab[hidden] { display: none; }
+#mobGen .mt-tabs .mch-tab img { width: 22px; height: 22px; }
+#mobGen .mt-tabs .mch-tab.is-on, #mobGen .mt-tabs .mch-tab.is-on:hover, #mobGen .mt-seg > button:is(.is-on, [aria-pressed='true']), #mobGen .mt-seg > button:is(.is-on, [aria-pressed='true']):hover { background: #2f323c; box-shadow: var(--lb-btn); color: #fff; }
+#mobGen .mt-n { min-width: 17px; height: 17px; padding: 0 5px; border-radius: 9px; background: rgba(255, 255, 255, 0.14); font-size: 11px; font-weight: 600; }
+#mobGen .mt-tabs .mt-n:not(:empty) { position: absolute; top: 5px; left: calc(50% + 7px); background: #535866; color: #fff; } /* on the icon's corner: the word keeps the whole tab */
+#mobGen .mt-seg { gap: 2px; margin: 0; padding: 5px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+#mobGen .mt-seg > button { height: 38px; padding: 0 6px; font-size: 13.5px; }
+
+/* ---- a part ---- */
+#mobGen .mt-pan { padding: 0; gap: 14px; }
+#mobGen .mt-stack { gap: 28px; }
+#mobGen .mt-lg { margin-bottom: 14px; font-size: 14.5px; font-weight: 600; }
+#mobGen .mt-lg::after { display: none; }
+#mobGen .mt-lg .mt-u { order: 0; margin: 0; }
+#mobGen .mt-u { color: #8b9099; }
+#mobGen .mt-in, #mobGen .mt-dd-btn { height: 42px; border: 0; border-radius: 6px; background-color: #0b0c0e; box-shadow: var(--lb-ring-well); font-size: 14px; font-weight: 500; }
+#mobGen .mt-in::placeholder { color: #8b9099; }
+#mobGen .mt-in:focus-visible, #mobGen .mt-dd.is-open .mt-dd-btn { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+#mobGen .mt-pop { border: 2px solid var(--lb-edge); background: var(--lb-box2); }
+#mobGen .mt-opt { min-height: 40px; }
+#mobGen .mt-opt[aria-selected='true']::after { border-color: #fff; border-width: 0 2px 2px 0; }
+#mobGen .mt-grid3 { grid-template-columns: repeat(auto-fill, minmax(max(150px, 34%), 1fr)); gap: 4px 16px; } /* never three: a long name needs half the row */
+#mobGen .mt-opts { gap: 14px 12px; }
+#mobGen .mt-opts > .mt-f:last-child:nth-child(odd) { grid-column: 1 / -1; }
+#mobGen .mt-link, #mobGen .mt-btn, #mobGen .mt-trick { height: 40px; border-radius: 6px; background: var(--lb-raise); font-size: 13.5px; }
+#mobGen :is(.mt-link, .mt-btn, .mt-trick):hover { background: var(--lb-raise-hover); }
+#mobGen .mt-loot .mt-link { height: 42px; }
+/* small words at the end of a row, like the bench's own */
+#mobGen .mt-bar { flex-wrap: nowrap; }
+#mobGen .mt-bar:has(> .mt-hint:empty) { margin-top: -10px; }
+#mobGen .mt-acts { flex: none; flex-wrap: nowrap; margin: 0 -8px 0 auto; }
+#mobGen .mt-bar .mt-link, #mobGen .mt-l-row .mt-link { flex: none; height: 34px; padding: 0 8px; background: none; box-shadow: none; font-size: 13px; color: #b4b7be; }
+#mobGen .mt-bar .mt-link:hover, #mobGen .mt-l-row .mt-link:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+
+/* switches: the words on the left, the switch on the right */
+#mobGen .mt-tg { flex-direction: row-reverse; justify-content: space-between; gap: 8px; min-height: 48px; font-size: 14px; font-weight: 500; color: #e6e7ea; }
+#mobGen .mt-sw { width: 44px; height: 26px; border-radius: 26px; background: var(--lb-well); box-shadow: var(--lb-ring-well); transition: background-color 0.18s ease; }
+#mobGen .mt-sw::after { top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #6d727d; box-shadow: none; }
+#mobGen .mt-tg input:checked + .mt-sw { background: #535866; box-shadow: inset 0 0 0 2px var(--lb-edge); }
+#mobGen .mt-tg input:checked + .mt-sw::after { background: #eceef1; box-shadow: none; transform: translateX(18px); }
+#mobGen .mt-tg:has(input:focus-visible) { outline-color: var(--lb-red-text); }
+#mobGen .mt-kid-in > * { margin-left: 16px; }
+
+/* ---- the name tag ---- */
+#mobGen .mt-ned { display: grid; overflow: visible; border: 0; background: none; }
+#mobGen .mt-ned-in { order: -1; height: 48px; padding: 0 14px; border: 0; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); font-size: 16px; }
+#mobGen .mt-ned-in:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; box-shadow: var(--lb-ring-well); }
+#mobGen .mt-ned-bar { gap: 6px; padding: 12px 0 0; }
+#mobGen .mt-ned-b { min-width: 38px; height: 38px; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); font-size: 14px; }
+#mobGen .mt-ned-b::after { display: none; }
+#mobGen .mt-ned-b[aria-pressed='true'] { background: #2f323c; box-shadow: var(--lb-ring-btn); color: #fff; }
+#mobGen .mt-ned-pal { display: block; padding: 14px 0 0; }
+#mobGen .mt-ned-pal > .mt-l { display: none; }
+/* no colour, then the twelve in two rows */
+#mobGen .mt-sws { grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 0; }
+#mobGen .mt-swc { border: 0; border-radius: 6px; box-shadow: inset 0 0 0 2px var(--lb-edge), inset 0 5px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.07); }
+#mobGen .mt-sws > .mt-swc { width: auto; height: 34px; aspect-ratio: auto; }
+#mobGen .mt-sws > .mt-swc--none { grid-row: span 2; height: auto; background: var(--lb-well); font-size: 14px; }
+#mobGen .mt-sws > .mt-swc--none:is([aria-pressed='true'], .is-on) { background: #2f323c; }
+#mobGen .mt-swc:is([aria-pressed='true'], .is-on):not(:focus-visible) { outline: 0; }
+#mobGen .mt-swc:is([aria-pressed='true'], .is-on) { box-shadow: inset 0 0 0 2px var(--lb-edge), inset 0 4px 0 rgba(255, 255, 255, 0.24), inset 0 -5px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.07); }
+#mobGen .mt-sws > .mt-swc:not(.mt-swc--none):is([aria-pressed='true'], .is-on) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23060708' fill-opacity='.82' stroke='none'/%3E%3Cpath d='M6 10.6 8.8 13.4l5.2-6'/%3E%3C/svg%3E") !important; background-position: 50% !important; background-repeat: no-repeat !important; background-size: 20px !important; }
+#mobGen .mt-tricks .mt-l { width: 100%; }
+#mobGen .mt-trick { line-height: 40px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+#mobGen .mt-trick:hover { background: #1a1b21; }
+#mobGen .mt-trick[aria-pressed='true'], #mobGen .mt-trick[aria-pressed='true']:hover { background: #2f323c; box-shadow: var(--lb-ring-btn); color: #c9ccd2; }
+
+/* ---- stats, enchantments: a row each, with a switch and its number ---- */
+#mobGen .mt-ticks { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0 28px; }
+#mobGen .mt-tick { grid-template-columns: minmax(0, 1fr) 64px; gap: 12px; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); background: none; }
+#mobGen .mt-tick:hover { background: none; }
+#mobGen .mt-tick label { flex-direction: row-reverse; justify-content: space-between; font-size: 14px; font-weight: 500; }
+#mobGen .mt-tick small { font-size: 12.5px; color: #8b9099; }
+/* one number a row: the game's own while it's off, yours once it's on */
+#mobGen .mt-tick .mt-def { grid-column: 2; justify-self: end; }
+#mobGen .mt-tick:has(:checked) .mt-def, #mobGen .mt-tick:not(:has(:checked)) .mt-num { display: none; }
+#mobGen .mt-tick input[type='checkbox'] { position: relative; width: 44px; height: 26px; border: 0; border-radius: 26px; background: var(--lb-well); box-shadow: var(--lb-ring-well); appearance: none; transition: background-color 0.18s ease; }
+#mobGen .mt-tick input[type='checkbox']::before { content: ''; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #6d727d; transition: transform 0.18s var(--lb-ease); }
+#mobGen .mt-tick input[type='checkbox']:checked { background: #535866; box-shadow: inset 0 0 0 2px var(--lb-edge); }
+#mobGen .mt-tick input[type='checkbox']:checked::before { transform: translateX(18px); background: #eceef1; }
+#mobGen .mt-tick .mt-num { height: 38px; padding: 0 6px; text-align: center; appearance: textfield; }
+#mobGen .mt-num::-webkit-inner-spin-button, #mobGen .mt-num::-webkit-outer-spin-button { margin: 0; appearance: none; }
+
+/* ---- slots and items ---- */
+#mobGen .mt-slots { grid-template-columns: repeat(var(--nm, 3), minmax(0, 1fr)); gap: 6px; }
+#mobGen .mt-slot { gap: 8px; padding: 12px 4px 10px; border: 0; border-radius: 6px; font-weight: 500; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+#mobGen .mt-slot :is(img, i) { padding: 0; background: none; box-shadow: none; }
+#mobGen .mt-slot i { box-sizing: border-box; border: 2px dashed rgba(255, 255, 255, 0.14); border-radius: 4px; }
+#mobGen .mt-it { border: 0; border-radius: 5px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+#mobGen .mt-it:hover, #mobGen .mt-slot:hover { background: #1a1b21; }
+#mobGen .mt-items { gap: 4px; }
+#mobGen :is(.mt-mob, .mt-slot, .mt-it)[aria-pressed='true'] { border-image: none; background: #363944; box-shadow: var(--lb-ring-btn); }
+#mobGen .mt-item { gap: 16px; padding-top: 20px; border-top-width: 1px; }
+#mobGen .mt-qty { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#mobGen .mt-step { height: 42px; border: 0; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); }
+#mobGen .mt-step .mt-in { height: 100%; box-shadow: none; background: none; }
+#mobGen .mt-step button { border-radius: 6px; background: none; box-shadow: none; }
+#mobGen .mt-step button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); }
+#mobGen .mt-fwx, #mobGen .mt-trade { border-radius: 6px; background: #1b1c21; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+#mobGen .mt-trade-row { gap: 8px; }
+#mobGen .mt-tslot-in > .mt-in { padding: 0 8px; font-size: 13px; }
+#mobGen .mt-li { border-radius: 6px; background: #1b1c21; }
+#mobGen .mt-stack-add { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 4px; }
+#mobGen .mt-stack-add .mt-btn { padding: 0 8px; }
+#mobGen .mt-x:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+
+/* ---- the dialogs ---- */
+#mobGen .mt-dlg { border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); }
+#mobGen .mt-dlg::backdrop { background: rgba(6, 7, 8, 0.78); backdrop-filter: none; }
+#mobGen .mt-dlg-h { font-weight: 600; }
+#mobGen :is(.mt-dlg-tools, .mt-rdlg-head) { border-bottom-width: 1px; }
+#mobGen :is(.mt-idlg-foot, .mt-rdlg-foot) { border-top-width: 1px; }
+#mobGen .mt-search input { height: 44px; border: 0; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); }
+#mobGen .mt-mobs .mt-grp + .mt-grp { border-top-width: 1px; }
+#mobGen .mt-mob { border: 0; border-radius: 5px; font-weight: 500; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); }
+#mobGen .mt-mobs .mt-mob { min-height: 40px; padding: 4px 12px 4px 8px; font-size: 13px; }
+#mobGen .mt-mobs .mt-grid { gap: 6px; }
+#mobGen .mt-rdlg-body { grid-auto-rows: max-content; gap: 24px; padding: 20px 24px; background: none; }
+#mobGen .mt-rdlg-body .mt-set { padding: 0; border: 0; }
+#mobGen .mt-rdlg-body .mt-prev { overflow: hidden; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+#mobGen .mt-rdlg-body .mt-stage { position: relative; top: auto; z-index: 0; height: 340px; border-radius: 8px 8px 0 0; }
+#mobGen .mt-rdlg-k { white-space: normal; }
+#mobGen .mt-btn--go { height: 44px; border: 0; background: var(--lb-raise); box-shadow: var(--lb-ring-btn); color: #fff; text-shadow: none; }
+#mobGen .mt-btn--go:hover { background: var(--lb-raise-hover); }
+
+/* ---- the old narrow layout, undone: the bench has its own ---- */
+#mobGen .mt-app .mt-cmd, #mobGen .mt-app .mt-prev { order: 0; }
+
+@container mb (min-width: 720px) {
+  #mobGen .mt-app { grid-template-columns: minmax(0, 1fr) clamp(340px, 44cqw, 460px); }
+  #mobGen .mb-left { position: sticky; top: calc(var(--topbar-height) + 60px); display: flex; }
+}
+@container mb (max-width: 719px) {
+  #mobGen .mt-app { display: flex; }
+}
+@media (max-width: 970px) {
+  #mobGen .mt-cmd { padding: 12px 16px 16px; }
+  @container mb (max-width: 719px) {
+    #mobGen .mb-left, #mobGen .mb-left > .mt-prev, #mobGen .mt-cmd { display: contents; }
+    #mobGen .mt-stage { height: 236px; min-height: 236px; flex: none; }
+    #mobGen .mt-app .mt-stats { display: none; } /* the hearts and Copy stay in reach */
+  }
+  #mobGen .mb-copy { min-width: 96px; padding: 0 14px; }
+  #mobGen .mt-hud { left: 16px; bottom: 12px; }
+  #mobGen .mt-drag { right: 16px; bottom: 12px; }
+  #mobGen .mt-st { padding: 10px 16px; }
+  #mobGen :is(.mt-seg > button, .mt-link, .mt-btn, .mt-trick, .mt-ned-b, .mt-dd-btn, .mt-num) { height: 44px; }
+  #mobGen .mt-in { height: 46px; font-size: 16px; } /* iOS zooms the page into any box under 16px */
+  #mobGen :is(.mt-search input, .mt-tick .mt-num, .mt-code) { font-size: 16px; }
+  #mobGen .mt-ned-b { min-width: 44px; }
+  #mobGen .mt-sws > .mt-swc:not(.mt-swc--none) { height: 42px; }
+  #mobGen .mt-ned-in { height: 50px; }
+  #mobGen .mt-rdlg-body { padding: 16px; }
+  #mobGen .mt-rdlg-body .mt-stage { height: 220px; min-height: 0; }
+  #mobGen .mt-rdlg-body .mt-stats { display: none; }
+}
+
+/* the ready mobs: photographs of the 3D preview, on the same ground as their box */
+.mb-ready-pic:has(> img[src*='.webp']) { padding: 0; }
+.mb-ready-pic > img[src*='.webp'] { display: block; width: 100%; height: auto; image-rendering: auto; }

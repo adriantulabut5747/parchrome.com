@@ -116,9 +116,12 @@ test('agent guides: every clip and smoke has a place on the map', async () => {
   for (const f of fs.readdirSync(dir).filter(f => !/^(index|types)\.ts$/.test(f))) guides[f.slice(0, -3)] = Object.values(await import(new URL(f, dir)))[0];
   const index = fs.readFileSync(new URL('index.ts', dir), 'utf8');
   const { videos } = json('lineups.json'), { maps } = json('maps.json'), { agents } = json('agents.json');
+  const { siteOf } = await import(new URL('types.ts', dir)), slugs = new Set(agents.map(a => a.slug));
+  assert.deepEqual([siteOf('Holding B'), siteOf('Stop a push on B', 'mid-courtyard'), siteOf('From B', 'a-main'), siteOf('Is anyone coming A? From B', [59, 20]), siteOf('Who is in mid?', 'mid-top')], ['B', 'B', 'A', 'A', 'Mid']);
   for (const [slug, g] of Object.entries(guides)) {
     assert.ok(index.includes(`from './${slug}'`), `${slug} is missing in guides/index.ts`);
     assert.deepEqual(g.kit.map(k => k.key).sort(), agents.find(a => a.slug === slug).abilities.map(a => a.key).filter(Boolean).sort());
+    for (const [who, team] of g.team) assert.ok(team.length && team.every(t => slugs.has(t)), `${slug}: ${who}`);
     const spotsOf = map => new Map(maps.find(m => m.slug === map).callouts.flatMap(c => c.items).map(c => [c.key, c.spots]));
     for (const [map, sides] of Object.entries(g.smokes?.maps || {})) {
       for (const s of [...sides.A, ...sides.D]) {
@@ -129,7 +132,11 @@ test('agent guides: every clip and smoke has a place on the map', async () => {
     for (const [map, sides] of Object.entries(g.clips)) {
       const rows = videos.filter(v => v.map === map && v.agent === slug).flatMap(v => v.rows), spots = spotsOf(map);
       for (const [side, clips] of Object.entries(sides)) {
+        const same = clips.map(c => [siteOf(c.text, c.to), c.key, c.text, c.from].join());
+        assert.equal(new Set(same).size, clips.length, `${slug} ${map} ${side}: two lineups read the same`);
         for (const a of clips) {
+          const site = siteOf(a.text, a.to);
+          assert.ok(site === 'Mid' || maps.find(m => m.slug === map).sites.includes(site), `${slug} ${map} ${a.text}: no ${site} site`);
           const row = rows.find(r => r[1] === a.at), name = `${map} ${a.at} ${a.text}`;
           assert.ok(row, name);
           assert.equal(row[3], a.key, name);

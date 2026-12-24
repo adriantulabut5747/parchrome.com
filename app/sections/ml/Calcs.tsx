@@ -1,15 +1,15 @@
 // The working sums a lobby can offer: win rate, stars and a hero roulette. Each is one box.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { withBase } from '~/shell/paths';
-import { DIVISIONS, MARKS, matchesTo, MYTHIC, TOP, winsNeeded } from './calc';
+import { MARKS, matchesTo, MYTHIC, rankAt, stepOf, STEPS, TOP, winsNeeded } from './calc';
 import { H, KINDS, kindsOf, plays, plural, win, type By } from './data';
-import { badge, calm, Face, KindIco, Swap } from './parts';
+import { Arrow, badge, calm, Face, KindIco, Swap, toolLink } from './parts';
 import './calcs.css';
 
 /** A number you can type. It takes effect while you type; leaving the box puts a number that is out of range back in it. */
-function Num({ label, value, min, max, dec, unit, on }: { label: string; value: number; min: number; max: number; dec?: boolean; unit?: string; on: (n: number) => void }) {
+export function Num({ label, value, min, max, dec, unit, on }: { label: string; value: number; min: number; max: number; dec?: boolean; unit?: string; on: (n: number) => void }) {
   const [draft, setDraft] = useState<string | null>(null);
-  const tidy = (n: number) => { const c = Math.min(max, Math.max(min, n)); return dec ? Math.round(c * 10) / 10 : Math.round(c); };
+  const tidy = (n: number) => { const c = Math.min(max, Math.max(min, n)); return dec ? Math.round(c * 100) / 100 : Math.round(c); };
   return (
     <span className="cx-num"><input type="text" inputMode={dec ? 'decimal' : 'numeric'} aria-label={label} autoComplete="off" value={draft ?? value} size={Math.max(3, String(max).length)}
       onFocus={e => e.target.select()} onKeyDown={e => e.key === 'Enter' && e.currentTarget.blur()}
@@ -18,14 +18,14 @@ function Num({ label, value, min, max, dec, unit, on }: { label: string; value: 
   );
 }
 /** Drag it or type it. `lo` and `hi` are what can be typed when that is more than the bar shows. */
-const Slide = ({ label, value, min, max, lo = min, hi = max, step = 1, unit, dec, on }: { label: string; value: number; min: number; max: number; lo?: number; hi?: number; step?: number; unit?: string; dec?: boolean; on: (n: number) => void }) => (
+export const Slide = ({ label, value, min, max, lo = min, hi = max, step = 1, unit, dec, on }: { label: string; value: number; min: number; max: number; lo?: number; hi?: number; step?: number; unit?: string; dec?: boolean; on: (n: number) => void }) => (
   <div className="cx-slide"><span>{label}<Num label={label} value={value} min={lo} max={hi} dec={dec} unit={unit} on={on} /></span><Bar label={label} value={value} min={min} max={max} step={step} text={value + (unit ?? '')} on={on} /></div>
 );
-const Bar = ({ label, value, min, max, step = 1, text, on }: { label: string; value: number; min: number; max: number; step?: number; text: string; on: (n: number) => void }) => (
-  <input type="range" min={min} max={max} step={step} value={value} aria-label={label} aria-valuetext={text} onChange={e => on(+e.target.value)} style={{ '--p': Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100)) + '%' } as CSSProperties} />
+export const Bar = ({ label, value, min, max, step = 1, text, on }: { label: string; value: number; min: number; max: number; step?: number; text: string; on: (n: number) => void }) => (
+  <input type="range" className="cx-bar" min={min} max={max} step={step} value={value} aria-label={label} aria-valuetext={text} onChange={e => on(+e.target.value)} style={{ '--p': Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100)) + '%' } as CSSProperties} />
 );
-const Box = ({ icon, name, children }: { icon: string; name: string; children: ReactNode }) => (
-  <article className="cx mb-box"><h3><img src={withBase(`/icons/ml/${icon}.svg`)} alt="" width="34" height="34" loading="lazy" />{name}</h3>{children}</article>
+const Box = ({ icon, name, page, children }: { icon: string; name: string; page: string; children: ReactNode }) => (
+  <article className="cx mb-box"><h3><a href={toolLink(page)}><img src={withBase(`/icons/ml/${icon}.svg`)} alt="" width="34" height="34" loading="lazy" />{name}<Arrow /></a></h3>{children}</article>
 );
 const Out = ({ big, children }: { big: ReactNode; children: ReactNode }) => <p className="cx-out mb-well" aria-live="polite"><b className="mb-num">{big}</b><span>{children}</span></p>;
 
@@ -33,7 +33,7 @@ export function WinRate() {
   const [m, setM] = useState(400), [now, setNow] = useState(48), [goal, setGoal] = useState(55);
   const won = Math.round((m * now) / 100), n = winsNeeded(m, (won / m) * 100, goal);
   return (
-    <Box icon="winrate" name="Win Rate Calculator">
+    <Box icon="winrate" name="Win Rate Calculator" page="win-rate-calculator">
       <Slide label="Matches played" value={m} min={10} max={5000} lo={1} hi={99999} step={10} on={setM} />
       <Slide label="Win rate now" value={now} min={20} max={90} lo={0} hi={100} dec unit="%" on={setNow} />
       <dl className="cx-rec mb-well" style={{ '--w': (won / m) * 100 + '%' } as CSSProperties}><div><dt>Wins so far</dt><dd className="mb-num">{won.toLocaleString('en-US')}</dd></div><div><dt>Losses so far</dt><dd className="mb-num">{(m - won).toLocaleString('en-US')}</dd></div></dl>
@@ -43,18 +43,26 @@ export function WinRate() {
   );
 }
 
+/** A rank and the stars in it. In Mythic the stars count on from 0, as in the game. */
+export function RankPick({ label, value, on }: { label: string; value: number; on: (star: number) => void }) {
+  const s = stepOf(value), low = s.at - s.from;
+  return (
+    <div className="cx-rank"><select aria-label={label} value={s.at} onChange={e => { const n = stepOf(+e.target.value); on(n.at + Math.min(value - s.at, n.from === n.at ? n.size - 1 : 0)); }}>{STEPS.map(d => <option key={d.at} value={d.at}>{d.name}</option>)}</select>
+      <Num label={label + ', stars'} value={value - s.from} min={low} max={low + s.size - 1} unit={value - s.from === 1 ? ' star' : ' stars'} on={n => on(s.from + n)} />
+    </div>
+  );
+}
+
 const GOALS = MARKS.slice(4);
 export function Stars() {
   const [from, setFrom] = useState(64), [rate, setRate] = useState(54), [goal, setGoal] = useState(MYTHIC);
-  const div = DIVISIONS.findLast(d => d.at <= from)!, to = MARKS.find(k => k.at === goal)!, n = matchesTo(from, goal, rate);
+  const to = MARKS.find(k => k.at === goal)!, n = matchesTo(from, goal, rate), here = rankAt(from);
   return (
-    <Box icon="stars" name="Star Calculator">
+    <Box icon="stars" name="Star Calculator" page="star-calculator">
       <div className="cx-slide">
         <span>You are here</span>
-        <div className="cx-rank"><select aria-label="Your rank" value={div.at} onChange={e => { const d = DIVISIONS.find(x => x.at === +e.target.value)!; setFrom(d.at + Math.min(from - div.at, d.size - 1)); }}>{DIVISIONS.map(d => <option key={d.at} value={d.at}>{d.name}</option>)}</select>
-            <Num label="Your stars in that rank" value={from - div.at} min={0} max={div.size - 1} unit={from - div.at === 1 ? ' star' : ' stars'} on={n => setFrom(div.at + n)} />
-        </div>
-        <Bar label="You are here" value={from} min={0} max={TOP - 1} text={`${div.name}, ${plural(from - div.at, 'star')}`} on={setFrom} />
+        <RankPick label="Your rank" value={from} on={setFrom} />
+        <Bar label="You are here" value={from} min={0} max={TOP - 1} text={`${here.name}, ${plural(here.stars, 'star')}`} on={setFrom} />
       </div>
       <Slide label="Your win rate" value={rate} min={45} max={80} lo={1} hi={100} dec unit="%" on={setRate} />
       <div className="cx-goals" role="group" aria-label="The rank you want">
@@ -88,7 +96,7 @@ export function Roulette({ start }: { start: number }) {
   };
   const h = H[hero], mine = kindsOf(hero, by), kind = KINDS[by].find(x => x.k === (mine.includes(want) ? want : mine[0]));
   return (
-    <Box icon="roulette" name="Hero Roulette">
+    <Box icon="roulette" name="Hero Roulette" page="hero-roulette">
       <Swap by={by} on={b => { setBy(b); setWant('All'); }} />
       <div className="cx-roles" role="group" aria-label={by === 'lane' ? 'Lane' : 'Role'}>
         {[{ k: 'All', name: 'All' }, ...KINDS[by]].map(({ k, name }) => <button key={k} type="button" aria-pressed={k === want} aria-label={name} title={name} onClick={() => setWant(k)}>{k === 'All' ? k : <KindIco n={k} by={by} />}</button>)}

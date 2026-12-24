@@ -4,15 +4,18 @@
 //   ver 2 = 1.21.5 and newer  white_banner[custom_name={"text":..},banner_patterns=[{pattern:cross,color:red}]]
 //   ver 1 = 1.20.5 - 1.21.4   same patterns; custom_name/lore are JSON in quotes: custom_name='{"text":..}'
 //   ver 0 = 1.16 - 1.20.4     white_banner{display:{Name:'..'},BlockEntityTag:{Patterns:[{Pattern:"cr",Color:14}]}}
-// By default a pattern click ADDS a layer; picking a layer in the list switches to editing that layer
-// (sel) until Done. Pattern list, names and which ones need a pattern item: 26.3 game files.
+// One thing is picked at a time (sel): the cloth, a layer, or the empty place after the last one. The colours and the
+// patterns change what's picked; a pattern on the empty place (or on the cloth) adds a layer, and picks it.
+// Pattern list, names and which ones need a pattern item: 26.3 game files. Styles: bench.css, banner.css.
 // Art: /minecrafticons/banner-sprite.png, one 20px column per tile in PATS order after the cloth and the
 // base mask; row 0 = banner face (20x40), row 40 = shield face (12x22). Each tile is greyscale and tinted
 // like the game does: texel x dye.
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ToolPage } from '../Hero';
-import { CopyBtn } from '../parts';
-import { u } from '../core';
+import { Ready } from '../Ready';
+import { Bench, Command, Craft, Fold, Group, Seg, Select, TARGETS } from '../Bench';
+import { copyText, u } from '../core';
+import './banner.css';
 
 // [id, name, pattern item ('' = none), old NBT code, 1 = needs 1.21]
 interface Pat { id: string; name: string; item: string; code: string; v: number; tile: number }
@@ -64,7 +67,10 @@ const sq = (t: string) => "'" + t.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + 
 const dyeId = (c: string) => DYES.map(d => d[0]).indexOf(c);
 const icon = (name: string) => <img src={u('/minecrafticons/items/' + name + '.png')} alt="" />;
 interface Layer { p: string; c: string }
-interface S { ver: number; shield: boolean; base: string; layers: Layer[]; sel: number; pick: string; fresh: number }
+/** sel: -1 = the cloth, 0.. = a layer, layers.length = the empty place. pick = the colour for the next layer, once one is chosen. */
+interface S { ver: number; shield: boolean; base: string; layers: Layer[]; sel: number; pick: string }
+const VERS = [[2, '1.21.5+'], [1, '1.20.5 – 1.21.4'], [0, '1.16 – 1.20.4']] as const;
+const design = (i: number) => ({ base: STARTERS[i][1], layers: STARTERS[i][2].map(([p, c]) => ({ p, c })) });
 
 // ---- drawing ----
 let sprite: HTMLImageElement | null = null;
@@ -75,7 +81,7 @@ function tile(n: number, color: string, shield: boolean) {
   if (cache[key]) return cache[key];
   const w = shield ? 12 : 20, h = shield ? 22 : 40, c = document.createElement('canvas');
   c.width = w; c.height = h;
-  const x = c.getContext('2d')!;
+  const x = c.getContext('2d', { willReadFrequently: true })!; // its pixels are read back: 42 tiles a colour, slow from the graphics card
   x.drawImage(sprite!, n * 20, shield ? 40 : 0, w, h, 0, 0, w, h);
   if (color) {
     const d = x.getImageData(0, 0, w, h), px = d.data, hx = HEX[color];
@@ -95,38 +101,32 @@ function paint(canvas: HTMLCanvasElement, base: string, layers: Layer[], shield:
   for (const l of layers) x.drawImage(tile(BY[l.p].tile, l.c, shield), 0, 0);
   return canvas;
 }
-function Paint({ base, layers, shield, ...rest }: { base: string; layers: Layer[]; shield: boolean } & React.CanvasHTMLAttributes<HTMLCanvasElement> & Record<`data-${string}`, string>) {
+function Paint({ base, layers, shield = false }: { base: string; layers: Layer[]; shield?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  useLayoutEffect(() => { paint(ref.current!, base, layers, shield); });
-  return <canvas ref={ref} {...rest} />;
+  const key = JSON.stringify([base, layers, shield]);
+  useLayoutEffect(() => { paint(ref.current!, base, layers, shield); }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
+  return <canvas ref={ref} className="bx-cloth" data-shield={shield || undefined} aria-hidden="true" />;
 }
 
 export function Banner() {
-  const [s, setS] = useState<S>({ ver: 2, shield: false, base: 'white', layers: [], sel: -1, pick: '', fresh: -1 });
+  const [s, setS] = useState<S>({ ver: 2, shield: false, ...design(5), sel: 3, pick: '' });
   const [name0, setName] = useState('');
   const [lore0, setLore] = useState('');
   const [tgt, setTgt] = useState('@p');
   const [ready, setReady] = useState(false);
-  const [linkSaid, setLinkSaid] = useState<string | null>(null);
-  const loreRef = useRef<HTMLTextAreaElement>(null);
-  const big = useRef<HTMLCanvasElement>(null);
-  const mini = useRef<HTMLCanvasElement>(null);
-  /** A change to the design; the "just added" mark goes unless the change sets it. */
-  const upd = (fn: (x: S) => Partial<S>) => setS(x => ({ ...x, fresh: -1, ...fn(x) }));
-  const ok = (p: Pat, ver = s.ver) => p.v <= ver;
+  const [linked, setLinked] = useState(false);
+  const set = (p: Partial<S>) => setS(x => ({ ...x, ...p }));
 
   // ---- start: read a shared design from the address, then load the art ----
   useEffect(() => {
-    const q: Record<string, string> = {};
-    for (const kv of location.hash.slice(1).split('&')) { const p = kv.split('='); if (p[0]) q[p[0]] = decodeURIComponent(p[1] || ''); }
-    const st: S = { ver: 2, shield: false, base: 'white', layers: [], sel: -1, pick: '', fresh: -1 };
-    if (q.v === '0' || q.v === '1') st.ver = +q.v;
-    st.shield = q.shield === '1';
-    if (q.name) setName(q.name.slice(0, 50));
-    if (q.lore) { loreRef.current!.value = q.lore; setLore(q.lore); }
-    if (HEX[q.base]) st.base = q.base;
-    if (q.l) st.layers = q.l.split(',').map(x => { const p = x.split('.'); return { p: p[0], c: p[1] }; }).filter(l => BY[l.p] && HEX[l.c] && BY[l.p].v <= st.ver).slice(0, MAX);
-    setS(st);
+    const q = new URLSearchParams(location.hash.slice(1));
+    if (HEX[q.get('base') || '']) {
+      const ver = q.get('v') === '0' ? 0 : q.get('v') === '1' ? 1 : 2;
+      const layers = (q.get('l') || '').split(',').map(x => { const [p, c] = x.split('.'); return { p, c }; }).filter(l => BY[l.p] && HEX[l.c] && BY[l.p].v <= ver).slice(0, MAX);
+      setS({ ver, shield: q.get('shield') === '1', base: q.get('base')!, layers, sel: layers.length, pick: '' });
+      setName((q.get('name') || '').slice(0, 50));
+      setLore(q.get('lore') || '');
+    }
     if (!sprite) { sprite = new Image(); sprite.src = u('/minecrafticons/banner-sprite.png?v=20261013'); }
     if (sprite.complete && sprite.naturalWidth) setReady(true);
     else sprite.addEventListener('load', () => setReady(true), { once: true });
@@ -134,7 +134,6 @@ export function Banner() {
 
   const name = name0.trim();
   const lore = lore0.split('\n').map(l => l.trim()).filter(Boolean);
-  const defaultName = s.shield ? 'Shield' : nice(s.base) + ' Banner';
   const command = () => {
     const item = s.shield ? 'shield' : s.base + '_banner';
     if (s.ver === 0) {
@@ -156,7 +155,7 @@ export function Banner() {
     if (s.layers.length) comp.push('banner_patterns=[' + s.layers.map(l => '{pattern:' + l.p + ',color:' + l.c + '}').join(',') + ']');
     return '/give ' + tgt + ' ' + item + (comp.length ? '[' + comp.join(',') + ']' : '');
   };
-  const cmd = ready ? command() : '';
+  const cmd = command();
   // the share link: the design in the address
   useEffect(() => {
     if (!ready) return;
@@ -166,54 +165,22 @@ export function Banner() {
       (lore.length ? '&lore=' + encodeURIComponent(lore.join('\n')) : '');
     history.replaceState(history.state, '', '#' + h);
   });
-  useLayoutEffect(() => {
-    if (!ready) return;
-    paint(big.current!, s.base, s.layers, s.shield);
-    paint(mini.current!, s.base, s.layers, s.shield); // phones: rides in the docked command bar
-  });
+  const share = () => copyText(location.href).then(() => { setLinked(true); setTimeout(() => setLinked(false), 1600); }, () => {});
 
-  const notes: string[] = [];
-  const same = s.layers.map((l, i) => (l.c === s.base ? i + 1 : 0)).filter(Boolean);
-  if (same.length) notes.push('Layer ' + same.join(', ') + " is the same colour as the base, so it doesn't show.");
-  if (s.layers.length > LOOM) notes.push("Banners with more than 6 layers only come from commands. A crafting table won't copy them, and the tooltip lists the first 6.");
-  if (s.layers.some(l => l.p === 'bricks' || l.p === 'curly_border')) notes.push('Field Masoned and Bordure Indented can only be made in a loom from 1.21.2.');
-  if (s.ver === 1 && s.layers.some(l => BY[l.p].v)) notes.push('Flow and Guster need 1.21 or newer.');
-
-  const cur = s.layers[s.sel];
-  const full = !cur && s.layers.length >= MAX;
-  // New layers default to white on a dark base, black on a light one, until a colour is picked.
-  const color = cur ? cur.c : s.pick || (DARK.indexOf(s.base) > -1 ? 'white' : 'black');
-  const n = s.layers.length;
-  const swatches = (cur0: string, onPick: (c: string) => void) => DYES.map(d => <button key={d[0]} type="button" className="mct-sw" data-color={d[0]} aria-pressed={d[0] === cur0} title={nice(d[0])} aria-label={nice(d[0])} style={{ background: '#' + d[1] }} onClick={() => onPick(d[0])} />);
-  const dot = (c: string) => <i className="bn-dot" style={{ background: '#' + HEX[c] }} />;
-  // Add mode: each pattern click stacks a new layer and stays in add mode. Edit mode: the click changes
-  // the layer being edited.
-  const pickPattern = (p: string) => setS(x => {
-    if (x.layers[x.sel]) return { ...x, fresh: -1, layers: x.layers.map((l, i) => (i === x.sel ? { ...l, p } : l)) };
-    if (x.layers.length < MAX) return { ...x, layers: [...x.layers, { p, c: color }], fresh: x.layers.length };
-    return x;
-  });
-  const tiles = (list: Pat[]) => list.filter(p => ok(p)).map(p => (
-    <button key={p.id} type="button" className="bn-pat" data-p={p.id} disabled={full} aria-pressed={!!cur && cur.p === p.id} title={p.name + (p.item ? ': needs the ' + p.item + ' Banner Pattern' : '')} onClick={() => pickPattern(p.id)}>
-      <Paint base={s.base} layers={[{ p: p.id, c: color }]} shield={s.shield} /><span>{p.name}</span>
-    </button>
-  ));
-  const layerAct = (i: number, a: string) => upd(x => {
-    const L = x.layers.slice();
-    let sel = x.sel;
-    if (a === 'del') {
-      L.splice(i, 1);
-      if (sel === i) sel = -1;
-      else if (sel > i) sel--;
-    } else {
-      // Moving keeps the editor on the same layer, wherever it lands.
-      const j = a === 'up' ? i - 1 : i + 1; // up = earlier in the list = drawn sooner
-      [L[i], L[j]] = [L[j], L[i]];
-      if (sel === i) sel = j;
-      else if (sel === j) sel = i;
-    }
-    return { layers: L, sel };
-  });
+  const n = s.layers.length, cur = s.layers[s.sel] as Layer | undefined, cloth = s.sel < 0, full = n >= MAX;
+  // a new layer is white on a dark cloth and black on a light one, until a colour is chosen for it
+  const next = s.pick || (DARK.includes(s.base) ? 'white' : 'black');
+  const color = cloth ? s.base : cur ? cur.c : next;
+  const swap = (p: Partial<Layer>) => set({ layers: s.layers.map((l, i) => (i === s.sel ? { ...l, ...p } : l)) });
+  const setColor = (c: string) => { if (cloth) set({ base: c }); else { set({ pick: c }); if (cur) swap({ c }); } };
+  const setPattern = (p: string) => { if (cur) swap({ p }); else if (!full) set({ layers: [...s.layers, { p, c: next }], sel: n }); };
+  const move = (by: number) => {
+    const layers = s.layers.slice(), j = s.sel + by;
+    [layers[s.sel], layers[j]] = [layers[j], layers[s.sel]];
+    set({ layers, sel: j });
+  };
+  const remove = () => { const layers = s.layers.filter((_, i) => i !== s.sel); set({ layers, sel: Math.min(s.sel, layers.length) }); };
+  const what = cloth ? 'cloth' : cur ? 'layer ' + (s.sel + 1) : 'next layer';
   // PNG: the design at 16x, pixel-sharp, with the Parchrome watermark across the bottom.
   const png = () => {
     const src = paint(document.createElement('canvas'), s.base, s.layers, s.shield);
@@ -236,181 +203,78 @@ export function Banner() {
     a.href = c.toDataURL('image/png');
     a.click();
   };
-  const linkTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const copyLink = () => (navigator.clipboard ? navigator.clipboard.writeText(location.href) : Promise.reject()).then(() => {
-    setLinkSaid('Link copied');
-    clearTimeout(linkTimer.current);
-    linkTimer.current = setTimeout(() => setLinkSaid(null), 1600);
-  }, () => {});
+  const act = (label: string, d: string, on: () => void, off: boolean) => <button type="button" title={label} aria-label={label} disabled={off} onClick={on}><svg className="mb-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg></button>;
 
   return (
-    <ToolPage title="Banner Editor">
-      <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Banner maker">
-        <div className="mch-frame">
-          <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">
-            <header className="mch-sec-head">
-              <div className="mch-sec-text">
-                <h3 className="mch-sec-title" id="mc-tool-t">Design the{' '}<em>banner.</em></h3>
-                <p className="mch-sec-sub">Pick a base colour, stack up to 16 patterns, then copy the command or follow the loom steps. Start from a ready design if you like.</p>
-              </div>
-            </header>
-            <div className="bn-starters" id="bnStarters" role="group" aria-label="Starter designs">
-              {ready ? STARTERS.map((d, i) => (
-                <button key={i} type="button" className="bn-starter" data-starter={i} onClick={() => upd(x => ({ base: d[1], layers: d[2].filter(l => ok(BY[l[0]], x.ver)).map(l => ({ p: l[0], c: l[1] })), sel: -1 }))}>
-                  <Paint base={d[1]} layers={d[2].map(l => ({ p: l[0], c: l[1] }))} shield={false} /><span>{d[0]}</span>
-                </button>
-              )) : null}
-            </div>
-            <div className="mct-gen">
-              <div className="mct-build">
-                <div className="mct-field">
-                  <h4 className="mct-label">Game version</h4>
-                  <div className="mch-chips" id="bnVer" role="group" aria-label="Game version">
-                    {([[2, '1.21.5 and newer'], [1, '1.20.5 – 1.21.4'], [0, '1.16 – 1.20.4']] as [number, string][]).map(([v, l], i) => <Fragment key={v}>{i ? ' ' : null}<button type="button" className="mch-chip" data-ver={v} aria-pressed={s.ver === v}
-                      onClick={() => upd(x => { const layers = x.layers.filter(ly => BY[ly.p].v <= v); return { ver: v, layers, sel: Math.min(x.sel, layers.length - 1) }; })}>{l}</button></Fragment>)}
-                  </div>
-                </div>
-                <div className="mct-field bn-row2">
-                  <div>
-                    <h4 className="mct-label">Make a</h4>
-                    <div className="mch-chips" id="bnKind" role="group" aria-label="Banner or shield">
-                      <button type="button" className="mch-chip" data-kind="banner" aria-pressed={!s.shield} onClick={() => upd(() => ({ shield: false }))}>Banner</button>{' '}
-                      <button type="button" className="mch-chip" data-kind="shield" aria-pressed={s.shield} onClick={() => upd(() => ({ shield: true }))}>Shield</button>
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="mct-label">Base colour{' '}<span id="bnBaseName">{ready ? nice(s.base) : ''}</span></h4>
-                    <div className="mct-colors bn-sw" id="bnBase" role="group" aria-label="Base colour">{swatches(s.base, c => upd(() => ({ base: c })))}</div>
-                  </div>
-                </div>
-                <div className="mct-field">
-                  <div className="mct-label-row">
-                    <h4 className="mct-label">Layers{' '}<span id="bnCount">{ready ? n + ' / ' + MAX : ''}</span></h4>{' '}
-                    <button type="button" className="mct-link" id="bnClear" hidden={ready && !n} onClick={() => upd(() => ({ layers: [], sel: -1 }))}>Remove all</button>
-                  </div>
-                  <p className="bn-help">Drawn top to bottom, so each new layer lands at the end and covers the ones above it. Click a layer to change it.</p>
-                  <ol className="bn-layers" id="bnLayers" aria-label="Layers, in drawing order">
-                    {ready ? <>
-                      <li className="bn-layer bn-layer--base"><span className="bn-layer-pick"><Paint data-thumb="base" base={s.base} layers={[]} shield={s.shield} /><span className="bn-layer-n" /><span className="bn-layer-txt"><b>Base colour</b><span>{dot(s.base)}{nice(s.base) + ', set above'}</span></span></span></li>
-                      {n ? null : <li className="bn-empty">No layers yet. Pick a colour and a pattern below to add the first one.</li>}
-                      {s.layers.map((l, i) => {
-                        const p = BY[l.p], tags = i >= LOOM || p.item;
-                        return (
-                          <li key={i} className={'bn-layer' + (i === s.sel ? ' is-sel' : '') + (i === s.fresh ? ' is-new' : '')} data-i={i}>
-                            <button type="button" className="bn-layer-pick" aria-pressed={i === s.sel} aria-label={'Layer ' + (i + 1) + ': ' + nice(l.c) + ' ' + p.name + (i === s.sel ? ', editing' : ', click to change')} onClick={() => upd(x => ({ sel: x.sel === i ? -1 : i }))}>
-                              <Paint data-thumb={String(i)} base={s.base} layers={[l]} shield={s.shield} /><span className="bn-layer-n">{i + 1}</span>
-                              <span className="bn-layer-txt"><b>{p.name}</b><span>{dot(l.c)}{nice(l.c)}</span>{tags ? <span className="mch-term-flags">{i >= LOOM ? <em className="is-block">Command only</em> : null}{p.item ? <em className="is-item">Pattern item</em> : null}</span> : null}</span>
-                              {i === s.sel ? <span className="bn-layer-state">Editing</span> : null}
-                            </button>
-                            <span className="bn-layer-acts">
-                              <button type="button" data-act="up" aria-label="Move layer up" disabled={i === 0} onClick={() => layerAct(i, 'up')}><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg></button>
-                              <button type="button" data-act="down" aria-label="Move layer down" disabled={i === n - 1} onClick={() => layerAct(i, 'down')}><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></svg></button>
-                              <button type="button" data-act="del" aria-label="Remove layer" onClick={() => layerAct(i, 'del')}><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
-                            </span>
-                          </li>
-                        );
-                      })}
-                    </> : null}
-                  </ol>
-                  <div className={'bn-editor' + (ready && cur ? ' is-edit' : '') + (ready && full ? ' is-full' : '')} id="bnEditor">
-                    <div className="bn-editor-head">
-                      <div>
-                        <h5 id="bnEdTitle">{ready && cur ? 'Editing layer ' + (s.sel + 1) : 'Add a layer'}</h5>
-                        <p id="bnEdSub">{!ready ? 'Pick a colour, then click a pattern. Each click adds a new layer on top.' : cur ? 'Colour and pattern changes apply to this layer. Click Done to go back to adding.' : full ? MAX + ' layers is the most the game draws. Remove one to add another.' : 'Pick a colour, then click a pattern. Each click adds a new layer at the end of the list.'}</p>
-                      </div>{' '}
-                      <button type="button" className="mch-copy bn-done" id="bnDone" hidden={!(ready && cur)} onClick={() => upd(() => ({ sel: -1 }))}><span>Done</span></button>
-                    </div>
-                    <h6 className="bn-sublabel">Colour{' '}<span id="bnColorName">{ready ? nice(color) : ''}</span></h6>
-                    <div className="mct-colors bn-sw" id="bnColor" role="group" aria-label="Layer colour">
-                      {ready ? swatches(color, c => upd(x => (x.layers[x.sel] ? { layers: x.layers.map((l, i) => (i === x.sel ? { ...l, c } : l)) } : { pick: c }))) : null}
-                    </div>
-                    <h6 className="bn-sublabel">Loom patterns</h6>
-                    <div className="bn-grid" id="bnGrid" role="group" aria-label="Loom patterns">{ready ? tiles(PATS.filter(p => !p.item)) : null}</div>
-                    <h6 className="bn-sublabel">Need a banner pattern item{' '}<span>Put the item in the loom too. You keep it.</span></h6>
-                    <div className="bn-grid" id="bnGridItem" role="group" aria-label="Patterns that need a banner pattern item">{ready ? tiles(PATS.filter(p => p.item)) : null}</div>
-                  </div>
-                </div>
-                <div className="mct-field">
-                  <h4 className="mct-label">Item</h4>
-                  <div className="bn-meta">
-                    <label className="bn-field" htmlFor="bnName">
-                      <span className="bn-field-label">Item name{' '}<span>optional</span></span>{' '}
-                      <input className="mct-input" id="bnName" type="text" maxLength={50} placeholder="Clan Flag" autoComplete="off" spellCheck="false" value={name0} onChange={e => setName(e.target.value)} />{' '}
-                      <span className="bn-hint">Shows instead of the default name, like{' '}<span id="bnDefName">{defaultName}</span>.</span>
-                    </label>{' '}
-                    <label className="bn-field" htmlFor="bnLore">
-                      <span className="bn-field-label">Lore{' '}<span>optional, one line each</span></span>{' '}
-                      <textarea className="mct-input" id="bnLore" rows={2} placeholder="Hoist it high" spellCheck="false" defaultValue="" ref={loreRef} onChange={e => setLore(e.target.value)} />{' '}
-                      <span className="bn-hint">Purple lines under the name in the tooltip.</span>
-                    </label>{' '}
-                    <label className="bn-field" htmlFor="bnTarget">
-                      <span className="bn-field-label">Give to</span>{' '}
-                      <select className="mct-input" id="bnTarget" value={tgt} onChange={e => setTgt(e.target.value)}>
-                        <option value="@p">@p, the nearest player</option>
-                        <option value="@s">@s, yourself</option>
-                        <option value="@a">@a, every player</option>
-                        <option value="@r">@r, a random player</option>
-                      </select>
-                    </label>
-                  </div>
-                </div>
-              </div>
-              <aside className="mct-out" aria-label="Result">
-                <div className="bn-stage">
-                  <canvas className={'bn-canvas' + (s.shield ? ' is-shield' : '')} id="bnCanvas" role="img" aria-label="Banner preview" ref={big} />
-                  <div className="bn-tip" id="bnTip" aria-label="In-game tooltip">
-                    {ready ? <>
-                      <b className={name ? undefined : 'is-default'}>{name || defaultName}</b>
-                      {s.layers.slice(0, LOOM).map((l, i) => <span key={i}>{nice(l.c) + ' ' + BY[l.p].name}</span>)}
-                      {lore.map((l, i) => <span key={'l' + i} className="is-lore">{l}</span>)}
-                    </> : null}
-                  </div>
-                  <div className="bn-acts">
-                    <button type="button" className="mch-copy" id="bnPng" onClick={png}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg><span>Save PNG</span></button>{' '}
-                    <button type="button" className={'mch-copy' + (linkSaid ? ' is-done' : '')} id="bnLink" onClick={copyLink}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></svg><span>{linkSaid || 'Copy link'}</span></button>
-                  </div>
-                </div>
-                <div className="mch-term mct-term">
-                  <code className="mct-code" id="bnCmd">{cmd}</code>{' '}
-                  <div className="mct-term-foot">
-                    <canvas className="bn-mini" id="bnMini" aria-hidden="true" ref={mini} />{' '}
-                    <span className="mct-meta" id="bnMeta" role="status" aria-live="polite">{ready ? <>{cmd.length + ' characters'}{cmd.length > 256 ? <>{' '}<span className="mch-term-flags"><em className="is-block">Command block only</em></span></> : null}</> : null}</span>{' '}
-                    <CopyBtn id="bnCopy" text={cmd} aria-label="Copy the command" />
-                  </div>
-                </div>
-                <p className="mct-note" id="bnNote">{ready ? notes.join(' ') : ''}</p>
-              </aside>
-            </div>
-          </section>
+    <ToolPage title="Banner Editor" intro="Stack patterns on a banner or a shield. Take it as a command, or make it step by step in a loom.">
+      <Bench label="Banner editor" className="mb--pin bx" left={<>
+        <div className="mb-stage" style={{ '--wall': `url(${u('/minecrafticons/blocks/spruce_planks.png')})` } as React.CSSProperties}>
+          <div className="bx-big" role="img" aria-label={`${nice(s.base)} ${s.shield ? 'shield' : 'banner'}: ${s.layers.map(l => nice(l.c) + ' ' + BY[l.p].name).join(', ') || 'no patterns'}`}>{ready && <Paint base={s.base} layers={s.layers} shield={s.shield} />}</div>
+          <div className="bx-kind"><Seg label="Banner or shield" value={+s.shield} items={[[0, 'Banner'], [1, 'Shield']]} pick={v => set({ shield: !!v })} /></div>
         </div>
-      </div>
-      {/* Survival: the loom steps for the current design. */}
-      <div className="mch-ch mch-ch--play" id="ch-survival" role="region" aria-label="Make it in survival">
-        <div className="mch-frame">
-          <section className="mch-sec" id="mc-survival" aria-labelledby="mc-survival-t">
-            <header className="mch-sec-head">
-              <div className="mch-sec-text">
-                <h3 className="mch-sec-title" id="mc-survival-t">Make it in{' '}<em>survival.</em></h3>
-                <p className="mch-sec-sub">One loom step per layer, bottom layer first. To wash off the top layer, use the banner on a cauldron of water.</p>
-              </div>
-            </header>
-            <ol className="bn-steps" id="bnSteps">
-              {ready ? <>
-                <li>{icon(s.base + '_wool')}{icon('stick')}<p><b>{'Craft a ' + nice(s.base) + ' Banner.'}</b>{' 6 ' + nice(s.base) + ' Wool across the top two rows of a crafting table, 1 Stick in the bottom middle.'}</p></li>
-                {s.layers.slice(0, LOOM).map((l, i) => {
-                  const p = BY[l.p];
-                  return (
-                    <li key={i}>{icon('loom')}{icon(l.c + '_dye')}{p.item ? icon((ITEM_FILE[p.id] || p.id) + '_banner_pattern') : null}<Paint data-step={String(i)} base={s.base} layers={s.layers.slice(0, i + 1)} shield={false} />
-                      <p><b>{'Loom, layer ' + (i + 1) + ':'}</b>{' the banner + ' + nice(l.c) + ' Dye' + (p.item ? ' + the ' + p.item + ' Banner Pattern (you keep it)' : '') + ', then pick '}<b>{p.name}</b>.</p></li>
-                  );
-                })}
-                {n > LOOM ? <li className="is-stop"><p><b>{'Layers ' + (LOOM + 1) + '–' + n + ' are command only.'}</b> A loom stops at 6 layers. Use the /give command above for the full design.</p></li> : null}
-                {s.shield ? <li>{icon('crafting_table')}<p><b>Put it on a shield:</b> the finished banner + a Shield anywhere in a crafting grid. The banner is used up; the shield keeps its durability and enchantments.</p></li> : null}
-              </> : null}
-            </ol>
-          </section>
-        </div>
-      </div>
+        <Command text={cmd}>
+          <Select label="Game version" value={s.ver} items={VERS} pick={v => { const layers = s.layers.filter(l => BY[l.p].v <= +v); set({ ver: +v, layers, sel: Math.min(s.sel, layers.length) }); }} />
+          <Select label="Give it to" value={tgt} items={TARGETS} pick={setTgt} />
+          <Fold title="Name and lore">
+            <label className="mb-field"><span>Name</span><input type="text" maxLength={50} placeholder="Clan Flag" autoComplete="off" spellCheck={false} value={name0} onChange={e => setName(e.target.value)} /></label>
+            <label className="mb-field"><span>Lore, one line each</span><textarea rows={2} placeholder="Hoist it high" spellCheck={false} value={lore0} onChange={e => setLore(e.target.value)} /></label>
+          </Fold>
+          <div className="bx-keys">
+            <button type="button" className="mb-key" disabled={!n} onClick={() => set({ layers: [], sel: 0, pick: '' })}>Start over</button>
+            <button type="button" className="mb-key" onClick={png}>Save picture</button>
+            <button type="button" className={'mb-key' + (linked ? ' is-done' : '')} onClick={share}>{linked ? 'Copied' : 'Copy link'}</button>
+          </div>
+        </Command>
+      </>}>
+        <Group title="Layers" note={cloth ? 'Cloth' : cur ? BY[cur.p].name : 'New layer'} acts={<>
+          {act('Move back', 'M19 12H5M11 6l-6 6 6 6', () => move(-1), !cur || s.sel === 0)}
+          {act('Move forward', 'M5 12h14M13 6l6 6-6 6', () => move(1), !cur || s.sel === n - 1)}
+          {act('Remove', 'M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13', remove, !cur)}
+        </>}>
+          <div className="bx-layers">
+            <button type="button" aria-label="Cloth" title="Cloth" aria-pressed={cloth} onClick={() => set({ sel: -1 })}>{ready && <Paint base={s.base} layers={[]} shield={s.shield} />}</button>
+            {ready && s.layers.map((l, i) => <button key={i} type="button" aria-label={`Layer ${i + 1}: ${nice(l.c)} ${BY[l.p].name}`} title={BY[l.p].name} aria-pressed={i === s.sel} onClick={() => set({ sel: i })}><Paint base={s.base} layers={[l]} shield={s.shield} /></button>)}
+            {!full && <button type="button" className="bx-new" aria-label="New layer" title="New layer" aria-pressed={s.sel === n} onClick={() => set({ sel: n })}><svg className="mb-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>}
+          </div>
+          {n > LOOM && <p className="mb-warn">A loom stops at {LOOM} layers. The rest only come with the command.</p>}
+        </Group>
+        <Group title={'Colour of the ' + what} note={nice(color)}>
+          <div className="mb-sws">
+            {DYES.map(([c, hex]) => <button key={c} type="button" className="mb-sw" style={{ '--c': '#' + hex } as React.CSSProperties} title={nice(c)} aria-label={nice(c)} aria-pressed={c === color} onClick={() => setColor(c)} />)}
+          </div>
+        </Group>
+        <Group title={cur ? 'Pattern of ' + what : 'Add a pattern'} note={cur ? BY[cur.p].name + (BY[cur.p].item ? ', needs its banner pattern item' : '') : full ? 'that’s the most, ' + MAX : undefined}>
+          <div className="bx-pats">
+            {ready && PATS.filter(p => p.v <= s.ver).map(p => <button key={p.id} type="button" title={p.name} aria-label={p.name} aria-pressed={cur?.p === p.id} disabled={!cur && full} onClick={() => setPattern(p.id)}><Paint base={s.base} layers={[{ p: p.id, c: cloth ? next : color }]} shield={s.shield} /></button>)}
+          </div>
+        </Group>
+      </Bench>
+
+      <section className="mb-more" aria-labelledby="bx-make">
+        <h2 className="ct-title" id="bx-make">Make it in survival</h2>
+        <p>One loom step for each layer, in this order.</p>
+        <ol className="bx-steps">
+          <li>
+            <Craft label={`Crafting table: 6 ${nice(s.base)} Wool in the top two rows, a stick at the bottom`} slots={[...Array.from({ length: 6 }, (_, i) => <span key={i}>{icon(s.base + '_wool')}</span>), null, icon('stick')]} />
+            <p><b>{nice(s.base)} Banner</b>6 {nice(s.base)} Wool and a stick, in a crafting table</p>
+          </li>
+          {s.layers.slice(0, LOOM).map((l, i) => {
+            const p = BY[l.p];
+            return (
+              <li key={i}>
+                <span className="bx-loom"><i className="mb-slot">{icon(l.c + '_dye')}</i>{p.item && <i className="mb-slot">{icon((ITEM_FILE[p.id] || p.id) + '_banner_pattern')}</i>}<svg className="mb-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>{ready && <Paint base={s.base} layers={s.layers.slice(0, i + 1)} />}</span>
+                <p><b>{p.name}</b>{nice(l.c)} Dye{p.item && ' and the ' + p.item + ' Banner Pattern, which you keep'}</p>
+              </li>
+            );
+          })}
+          {s.shield && <li><Craft label="Crafting table: the banner and a shield" slots={[ready && <Paint base={s.base} layers={s.layers.slice(0, LOOM)} />, icon('shield')]} /><p><b>Shield</b>The banner and a shield, in a crafting table</p></li>}
+        </ol>
+      </section>
+
+      <Ready id="bx-ready" cols={[8, 4, 2]} list={STARTERS.map((d, i) => ({
+        name: d[0], pic: ready && <span className="bx-ready"><Paint {...design(i)} /></span>,
+        load: () => { const x = design(i), layers = x.layers.filter(l => BY[l.p].v <= s.ver); set({ base: x.base, layers, sel: layers.length, pick: '' }); },
+      }))} />
     </ToolPage>
   );
 }

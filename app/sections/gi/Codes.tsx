@@ -6,7 +6,7 @@ import { Head, CopyKey, More, Primo } from './parts';
 import { GiMain } from './skeleton';
 import './codes.css';
 
-const SHOW = 24; // expired codes shown before "Show all"
+const WAITING = 24; // empty tiles held while the codes load
 // Reward icons the mail shows, by item name (yatta item ids).
 const ITEM: Record<string, string | number> = { Primogem: '/images/genshin/primogem.webp', Mora: 202, "Hero's Wit": 104003, "Adventurer's Experience": 104002, 'Mystic Enhancement Ore': 104013, 'Fine Enhancement Ore': 104012 };
 const ASSET_ITEM = (id: number) => 'https://gi.yatta.moe/assets/UI/UI_ItemIcon_' + id + '.png';
@@ -129,7 +129,6 @@ export function Codes() {
   const [claimed, setClaimed] = useState<string[]>([]);
   const [data, setData] = useState<{ active: Code[]; expired: Code[] } | 'failed' | null>(null);
   const [q, setQ] = useState('');
-  const [all, setAll] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     try { setClaimed((JSON.parse(localStorage.getItem('gi-codes-claimed') || '[]') as unknown[]).filter((x): x is string => typeof x === 'string')); } catch { /* the page works without it */ }
@@ -160,7 +159,6 @@ export function Codes() {
   const code = data === null ? null : active.find(c => c.primos) || active[0];
   const nq = norm(q);
   const hits = nq ? expired.filter(c => c.code.includes(nq)) : expired;
-  const list = nq || all ? hits : hits.slice(0, SHOW);
   // Klee answers the box.
   let msg: React.ReactNode = 'Not sure a code still works? Type it in the box and Klee checks it for you!';
   if (data && !expired.length) msg = 'Klee can\'t find the list of expired codes right now. Try again in a bit!';
@@ -460,14 +458,13 @@ export function Codes() {
                 <span id="cdCheck" aria-live="polite">{msg}</span>
               </p>
             </div>
-            {data === null || list.length ? (
+            {data === null || hits.length ? (
               <div className="gi-sheet" id="cdOld">
                 <ul className="cdb-old" data-gk={ok ? undefined : ''} inert={!ok}>
-                  {(ok ? list : Array<Code>(SHOW).fill(WAIT)).map((c, i) => (
+                  {(ok ? hits : Array<Code>(WAITING).fill(WAIT)).map((c, i) => (
                     <li key={ok ? c.code : i} className={nq && c.code === nq ? 'is-hit' : undefined}>{c.code}</li>
                   ))}
                 </ul>
-                {ok && !nq && !all && expired.length > SHOW ? <button type="button" className="cdb-more" id="cdMore" onClick={() => setAll(true)}>Show all {expired.length}</button> : null}
               </div>
             ) : null}
           </section>

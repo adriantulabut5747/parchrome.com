@@ -3,24 +3,27 @@
 // (always shown within 40 px of the top). Clash of Clans hides after 8 px, as
 // today. Ported from 11layout.js initHubNav (bottom bar) and "BOTTOM NAV AUTO-HIDE".
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { HubIcon } from './DesktopBar';
 import type { HubItem } from './nav';
-import { withBase } from './paths';
+import { normalizePage, withBase } from './paths';
 import { Raw } from './Raw';
 import { useShell } from './ShellContext';
 
 export function BottomBar() {
-  const { page, parts, nav, moreOpen, setMoreOpen } = useShell();
+  const { page, parts, nav, sub, current, moreOpen, setMoreOpen } = useShell();
   const ref = useRef<HTMLDivElement>(null);
-  const coc = page.key === 'coc' || page.key.startsWith('coc/');
-  useAutoHide(ref, coc ? 8 : 70, moreOpen);
+  useAutoHide(ref, page.bottom?.off ? 8 : 70, moreOpen);
+  // Clash of Clans' own markup has its page's link lit: move the light while another page is being opened.
+  useLayoutEffect(() => {
+    const on = sub?.tabs.find(t => t.active)?.name;
+    if (!page.bottom?.off || !on || current === normalizePage(page.path)) return;
+    const links = [...ref.current!.querySelectorAll('[style*="contents"] > .bn-item')], was = links.map(a => a.classList.contains('active'));
+    links.forEach(a => a.classList.toggle('active', a.textContent!.trim() === on));
+    return () => links.forEach((a, i) => a.classList.toggle('active', was[i]));
+  }, [page, sub, current]);
 
   if (!page.bottom) return null;
-  if (page.bottom.off) {
-    // Clash of Clans still ships its own bar markup until its section is rebuilt.
-    return <Raw ref={ref} className="bn-bar" id="bottomNav" data-hub-nav="off" html={parts.bottomHtml || ''} />;
-  }
   const items = nav?.bottom || [];
   const splitAt = Math.ceil(items.length / 2);
   const link = (item: HubItem) => item.href == null
@@ -28,6 +31,16 @@ export function BottomBar() {
     : <a key={item.name} href={item.href.startsWith('#') ? item.href : withBase(item.href)} className={'bn-item' + (item.active ? ' active' : '')}>
         <HubIcon item={item} /><span>{item.name}</span>
       </a>;
+
+  // Clash of Clans still ships its own bar markup until its section is rebuilt; its articles come after it.
+  if (page.bottom.off) {
+    return (
+      <div ref={ref} className="bn-bar" id="bottomNav" data-hub-nav="off">
+        <Raw style={{ display: 'contents' }} html={parts.bottomHtml || ''} />
+        {items.map(link)}
+      </div>
+    );
+  }
 
   return (
     <div ref={ref} className="bn-bar" id="bottomNav">

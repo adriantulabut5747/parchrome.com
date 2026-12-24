@@ -3,7 +3,7 @@
 // Sources: Supercell's release notes of Nov 16 2026 (squads, levels, Clan Castle 60, Heroic Spell) and the ids and camp
 // space (352) in about 5,000 TH19 attacks from the game's battle log, Dec 16-22 2026. Id 196 is the one never seen: it
 // sits between the Barch (195) and Wall Breaker (197) squads, which are numbered in unlock order.
-import { copyFileSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const at = (p) => new URL('../' + p, import.meta.url);
 const edit = (p, fn) => { const f = at('public/' + p), d = JSON.parse(readFileSync(f, 'utf8')); fn(d); writeFileSync(f, JSON.stringify(d)); };
 const put = (list, u) => { const i = list.findIndex((x) => x.id === u.id); if (i < 0) list.push(u); else list[i] = u; };
@@ -11,6 +11,14 @@ const put = (list, u) => { const i = list.findIndex((x) => x.id === u.id); if (i
 for (const f of readdirSync(at('app/sections/coc/art/')))
   if (/^(squad-|heroic-)/.test(f)) copyFileSync(at('app/sections/coc/art/' + f), at('public/clashofclans/coctools/units/' + f));
 copyFileSync(at('app/sections/coc/art/th19icon.webp'), at('public/icons/th19icon.webp'));
+// The TH19 pages: their armies, the Town Hall list with TH19 in it, and the pictures they use.
+mkdirSync(at('public/clashofclans/th19army/'), { recursive: true });
+for (const [from, to] of [
+  ['app/data/th19-army.json', 'th19-army.json'], ['app/data/coc-nav-data.json', 'coc-nav-data.json'],
+  ['app/sections/coc/art/barracks-th19.webp', 'clashofclans/th19army/barracks-th19.webp'],
+  ['app/sections/coc/art/nav-barracks-th19.webp', 'icons/coc-nav/barracks-th19.webp'], ['app/sections/coc/art/nav-th19.webp', 'icons/coc-nav/th19.webp'],
+  ['app/sections/coc/art/og-th19-army.jpg', 'og/th19-army.jpg'],
+]) copyFileSync(at(from), at('public/' + to));
 
 // [id, name, Town Hall, housing, picture, housing below TH19 when squad levels change it]
 const SQUADS = [

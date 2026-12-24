@@ -39,10 +39,10 @@ const isActive = (item: SideItem, current: string) => underPrefix(current, item.
 
 /** "# Assassins Creed" (the drawer's old label) -> "Assassin's Creed IV Black Flag" */
 const aaaName = (g: SideItem) => g.card?.name || g.name.replace(/^#\s*/, '');
-/** "Town Hall 16" -> "TH16": a group whose pages all have short names shows as a grid. */
+/** "Town Hall 16" -> "TH16": only the Town Halls sit two per row, every other page has its own (Adrian, Dec 23 2026). */
 const short = (name: string) => name.replace(/^Town Hall (\d+)$/, 'TH$1');
 const CHEV = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>;
-const isArticle = (x: SubTile) => !!x.img && /\/articles\//.test(x.img);
+const isArticle = (x: SubTile) => /\/articles\//.test(x.img || '') || /^\/articles\/./.test(x.href || '');
 // shortcut: per-picture sizes for Clash tool icons with wide empty margins; move into the nav data if more sections need it.
 const SCALE: Record<string, number> = {
   '/clashofclans/coctools/army-camp.webp': 1.55, '/icons/legend-trophy.webp': 1.35,
@@ -60,7 +60,7 @@ export function BrandStrip() {
 }
 
 export function DeskNav() {
-  const { current, sub, panelHidden } = useShell();
+  const { current, section, sub, panelHidden } = useShell();
   const [aaaOpen, setAaaOpen] = useSaved('pc-nav-aaa', false);
   const railRef = useRef<HTMLElement>(null);
   const [more, setMore] = useState(false); // the rail has more below
@@ -125,7 +125,7 @@ export function DeskNav() {
   const games = sidebar.games.concat(sidebar.upcoming || []);
 
   const railItem = (g: SideItem, cls: string, label: string) => {
-    const on = isActive(g, current);
+    const on = isActive(g, section);
     const inner = <>
       <img src={withBase(g.icon)} alt="" decoding="async" />
       <span className="rail-name">{label}</span>
@@ -140,7 +140,7 @@ export function DeskNav() {
   // A featured game's row, with the arrow that shows its pages here; the game you're in has its panel already.
   const gameRow = (g: SideItem) => {
     const { link } = g;
-    if (!link || isActive(g, current)) return railItem(g, 'rail-i', g.name);
+    if (!link || isActive(g, section)) return railItem(g, 'rail-i', g.name);
     const label = `Show ${g.name} pages`;
     return (
       // the art is on its way before the click
@@ -221,11 +221,11 @@ function SectionPanel({ sub, covered, back }: { sub: SubNav; covered: boolean; b
   const item = (x: SubTile, t: SubTab, cls: string, pinned = false) => {
     const label = short(x.name) === x.name ? x.name : `${short(x.name)} ${t.name}`; // "TH16 Layouts"
     const pic = cls.includes('is-text') ? undefined : <Pic img={x.img} svg={x.svg} className="sp-kpic" />;
-    const row = link(x.name, pinned ? label : short(x.name), x.href, x.on, cls, pic, pic && cls !== 'sp-cell' ? undefined : x.name);
+    const row = link(x.name, pinned ? label : short(x.name), x.href, x.on, cls, pic, pic && label === x.name ? undefined : x.name);
     if (!x.href) return row;
     const href = x.href, on = pins.includes(href), action = (on ? 'Unpin ' : 'Pin ') + label;
     return (
-      <div key={href} className={'sp-item' + (pinned && href === fresh ? ' is-new' : '')}>
+      <div key={href + x.name} className={'sp-item' + (pinned && href === fresh ? ' is-new' : '')}>
         {row}
         <button type="button" className={'sp-pin' + (on ? ' is-on' : '')} aria-label={action} title={action} tabIndex={x.on || pinned ? 0 : -1}
           onClick={() => { setFresh(on ? '' : href); setPins(p => on ? p.filter(h => h !== href) : [...p.filter(h => h !== href), href]); }}>
@@ -244,12 +244,12 @@ function SectionPanel({ sub, covered, back }: { sub: SubNav; covered: boolean; b
     if (!tiles?.length) return link(t.key, t.name, t.href, t.active, 'sp-row', pic);
     const id = sub.id.href + t.name;
     const open = !shut[id];
-    const grid = tiles.every(x => short(x.name).length <= 5);
     const onTile = tiles.some(x => x.on);
     const toggle = () => setShut(s => ({ ...s, [id]: open }));
     // Closed on the page you're on: the group's name marks the place instead.
     const rowCls = 'sp-row' + (t.active ? ' is-in' : '') + (onTile && !open ? ' is-here' : '');
-    const cls = grid ? 'sp-cell' : kidClass(tiles);
+    const cls = kidClass(tiles);
+    const grid = tiles.every(x => short(x.name) !== x.name);
     const soon = tiles.filter(x => !x.href), fold = soon.length > 1;
     // A group with no page of its own: its whole name opens and closes it.
     return (

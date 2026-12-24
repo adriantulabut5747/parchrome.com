@@ -1,0 +1,42 @@
+{
+  "title": "Crafting Table layout: what goes on the right?",
+  "question": "Same hero as the one you picked. The crafting grid is out, and these are three takes on the Piglin's barter. Each panel links to a real page.",
+  "options": [
+    {
+      "id": "loot",
+      "kind": "grounded",
+      "label": "Real Loot Table",
+      "kicker": "RECOMMENDED",
+      "thesis": "Throw gold, the Piglin rolls Minecraft's real barter table, and each of the 18 drops opens the page it belongs to.",
+      "palette": ["#141518", "#121317", "#c23b3b", "#ffaa00", "#24170b"],
+      "materials": ["the game's real drop odds", "gold-ringed drop slot", "18-slot collection"],
+      "viewport": "The last drop large with its real odds (Ender Pearl, 2.2%, opens the Seed Map), Throw gold and Open keys, and your 18-slot drop collection below.",
+      "risk": "A random page is fun, not fast; the Open key and the sidebar still take you straight there.",
+      "html": ".impeccable/mocks/decision/loot.html"
+    },
+    {
+      "id": "offers",
+      "kind": "grounded",
+      "label": "Trade Offers",
+      "thesis": "A trade screen: pick what you want (a tool, a world, a seed, a pack, a command) and pay its price in gold.",
+      "palette": ["#141518", "#101114", "#c23b3b", "#ffaa00"],
+      "materials": ["offer list with gold prices", "trade slots", "gold purse"],
+      "viewport": "Six offers with prices on the left, the trade slots and Trade key on the right, your gold under it.",
+      "risk": "Prices and a purse make people wonder if pages cost anything; everything stays free and the gold is only for fun.",
+      "html": ".impeccable/mocks/decision/offers.html"
+    },
+    {
+      "id": "chest",
+      "kind": "grounded",
+      "label": "Bastion Chest",
+      "thesis": "A chest the Piglin refills every day with four real picks: a world, a seed, a command and a shader.",
+      "palette": ["#141518", "#121317", "#ffaa00", "#2a0f5a"],
+      "materials": ["27-slot chest", "gold-ringed picks", "countdown to new loot"],
+      "viewport": "The chest's 27 slots with four picks ringed in gold among nuggets, the picked one opened below with Play, and the countdown to tomorrow's loot.",
+      "risk": "Less playful than throwing gold, but it gives a reason to come back every day.",
+      "html": ".impeccable/mocks/decision/chest.html"
+    }
+  ],
+  "steer": true,
+  "reroll": true
+}

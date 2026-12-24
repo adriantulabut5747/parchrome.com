@@ -5,9 +5,9 @@ import { COLS, HeroTable } from './Meta';
 import { Field, KindTabs, PerRank, RankTabs } from './parts';
 import { Top, useCard } from './tools';
 
-const DORI = ix('Dori'), SOME = 25;
+const DORI = ix('Dori');
 export function HeroStats() {
-  const [rank, setRank] = useState<Rank>(BEST), [by, setBy] = useState<By>('lane'), [kind, setKind] = useState('All'), [q, setQ] = useState(''), [col, setCol] = useState(0), [all, setAll] = useState(false);
+  const [rank, setRank] = useState<Rank>(BEST), [by, setBy] = useState<By>('lane'), [kind, setKind] = useState('All'), [q, setQ] = useState(''), [col, setCol] = useState(0);
   const [hero, show, card] = useCard(best(BEST), rank);
   const top = ranked(COLS[col][1], rank), list = top.filter(i => plays(i, kind) && H[i].n.toLowerCase().includes(q.trim().toLowerCase()));
   return (
@@ -19,9 +19,8 @@ export function HeroStats() {
       <section className="tl" aria-label="Every hero">
         <div className="tl-main mb-box">
           <div className="tl-bar"><Field label="Find a hero" hint="Find a hero" value={q} on={setQ} /><KindTabs by={by} setBy={setBy} value={kind} on={setKind} /></div>
-          <div className="nm nm--big"><HeroTable list={all ? list : list.slice(0, SOME)} top={top} rank={rank} by={by} col={col} setCol={setCol} value={hero} on={show} /></div>
+          <div className="nm nm--big"><HeroTable list={list} top={top} rank={rank} by={by} col={col} setCol={setCol} value={hero} on={show} /></div>
           {!list.length && <p className="tl-none">No hero fits that. Clear the search or pick another lane.</p>}
-          {!all && list.length > SOME && <button type="button" className="mb-key nm-more" onClick={() => setAll(true)}>Show all {list.length} heroes</button>}
         </div>
         {card}
       </section>

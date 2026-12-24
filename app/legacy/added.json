@@ -140,6 +140,146 @@
     ]
   },
   {
+    "from": "/articles/minecraft/returning-player",
+    "key": "articles/mobile-legends/gold-lane",
+    "path": "/articles/mobile-legends/gold-lane",
+    "title": "Gold Lane Guide: How to Play Gold Laner in Mobile Legends | Parchrome",
+    "description": "How to play the gold lane in Mobile Legends: stop getting solo killed, when to skip the Turtle, and how to win the late game.",
+    "gameNav": "articles-mobile-legends",
+    "canonical": "https://parchrome.netlify.app/articles/mobile-legends/gold-lane",
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left has-crumbs",
+      "leftHtml": "<img src=\"/icons/articles.svg\" alt=\"\" class=\"th-icon\" decoding=\"async\"><div class=\"secondary-content\"><a href=\"/articles/\">Articles</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=mobile-legends\">Mobile Legends</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><span aria-current=\"page\">Gold Lane</span></div><nav class=\"stb-crumbs\" aria-label=\"Breadcrumb\"><a href=\"/articles/\">Articles</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=mobile-legends\">Mobile Legends</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><span class=\"stb-crumb-name\" aria-current=\"page\">Gold Lane</span></nav>",
+      "hasCrumbs": true,
+      "hasDivider": true,
+      "hub": {
+        "off": true,
+        "label": "Article pages"
+      }
+    },
+    "scripts": [
+      {
+        "inline": "articles__minecraft__returning-player.0.js"
+      },
+      {
+        "src": "/article-cards.js?v=20261031logo"
+      }
+    ]
+  },
+  {
+    "from": "/articles/minecraft/returning-player",
+    "key": "articles/mobile-legends/exp-lane",
+    "path": "/articles/mobile-legends/exp-lane",
+    "title": "EXP Lane Guide: How to Play EXP Laner in Mobile Legends | Parchrome",
+    "description": "How to play the EXP lane in Mobile Legends: reach level 4 before the Turtle, cut the lane safely, and zone the enemy jungler.",
+    "gameNav": "articles-mobile-legends",
+    "canonical": "https://parchrome.netlify.app/articles/mobile-legends/exp-lane",
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left has-crumbs",
+      "leftHtml": "<img src=\"/icons/articles.svg\" alt=\"\" class=\"th-icon\" decoding=\"async\"><div class=\"secondary-content\"><a href=\"/articles/\">Articles</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=mobile-legends\">Mobile Legends</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><span aria-current=\"page\">EXP Lane</span></div><nav class=\"stb-crumbs\" aria-label=\"Breadcrumb\"><a href=\"/articles/\">Articles</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=mobile-legends\">Mobile Legends</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><span class=\"stb-crumb-name\" aria-current=\"page\">EXP Lane</span></nav>",
+      "hasCrumbs": true,
+      "hasDivider": true,
+      "hub": {
+        "off": true,
+        "label": "Article pages"
+      }
+    },
+    "scripts": [
+      {
+        "inline": "articles__minecraft__returning-player.0.js"
+      },
+      {
+        "src": "/article-cards.js?v=20261031logo"
+      }
+    ]
+  },
+  {
+    "from": "/articles/minecraft/returning-player",
+    "key": "articles/mobile-legends/mid-lane",
+    "path": "/articles/mobile-legends/mid-lane",
+    "title": "Mid Lane Guide: How to Play Mid Laner in Mobile Legends | Parchrome",
+    "description": "How to play the mid lane in Mobile Legends: why the first mid turret matters most, when to rotate, and which lane to help.",
+    "gameNav": "articles-mobile-legends",
+    "canonical": "https://parchrome.netlify.app/articles/mobile-legends/mid-lane",
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left has-crumbs",
+      "leftHtml": "<img src=\"/icons/articles.svg\" alt=\"\" class=\"th-icon\" decoding=\"async\"><div class=\"secondary-content\"><a href=\"/articles/\">Articles</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=mobile-legends\">Mobile Legends</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><span aria-current=\"page\">Mid Lane</span></div><nav class=\"stb-crumbs\" aria-label=\"Breadcrumb\"><a href=\"/articles/\">Articles</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=mobile-legends\">Mobile Legends</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><span class=\"stb-crumb-name\" aria-current=\"page\">Mid Lane</span></nav>",
+      "hasCrumbs": true,
+      "hasDivider": true,
+      "hub": {
+        "off": true,
+        "label": "Article pages"
+      }
+    },
+    "scripts": [
+      {
+        "inline": "articles__minecraft__returning-player.0.js"
+      },
+      {
+        "src": "/article-cards.js?v=20261031logo"
+      }
+    ]
+  },
+  {
+    "from": "/articles/minecraft/returning-player",
+    "key": "articles/mobile-legends/jungle",
+    "path": "/articles/mobile-legends/jungle",
+    "title": "Jungle Guide: How to Play Jungler in Mobile Legends | Parchrome",
+    "description": "How to play jungler in Mobile Legends: when to fight for the Turtle, when to give it away, and how to steal the enemy jungle.",
+    "gameNav": "articles-mobile-legends",
+    "canonical": "https://parchrome.netlify.app/articles/mobile-legends/jungle",
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left has-crumbs",
+      "leftHtml": "<img src=\"/icons/articles.svg\" alt=\"\" class=\"th-icon\" decoding=\"async\"><div class=\"secondary-content\"><a href=\"/articles/\">Articles</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=mobile-legends\">Mobile Legends</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><span aria-current=\"page\">Jungle</span></div><nav class=\"stb-crumbs\" aria-label=\"Breadcrumb\"><a href=\"/articles/\">Articles</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=mobile-legends\">Mobile Legends</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><span class=\"stb-crumb-name\" aria-current=\"page\">Jungle</span></nav>",
+      "hasCrumbs": true,
+      "hasDivider": true,
+      "hub": {
+        "off": true,
+        "label": "Article pages"
+      }
+    },
+    "scripts": [
+      {
+        "inline": "articles__minecraft__returning-player.0.js"
+      },
+      {
+        "src": "/article-cards.js?v=20261031logo"
+      }
+    ]
+  },
+  {
+    "from": "/articles/minecraft/returning-player",
+    "key": "articles/mobile-legends/roam",
+    "path": "/articles/mobile-legends/roam",
+    "title": "Roam Guide: How to Play Roamer in Mobile Legends | Parchrome",
+    "description": "How to play roamer in Mobile Legends: where to start with your hero, who to help first, and how to protect your team.",
+    "gameNav": "articles-mobile-legends",
+    "canonical": "https://parchrome.netlify.app/articles/mobile-legends/roam",
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left has-crumbs",
+      "leftHtml": "<img src=\"/icons/articles.svg\" alt=\"\" class=\"th-icon\" decoding=\"async\"><div class=\"secondary-content\"><a href=\"/articles/\">Articles</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=mobile-legends\">Mobile Legends</a><span class=\"sc-sep\" aria-hidden=\"true\">›</span><span aria-current=\"page\">Roam</span></div><nav class=\"stb-crumbs\" aria-label=\"Breadcrumb\"><a href=\"/articles/\">Articles</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><a href=\"/articles/?game=mobile-legends\">Mobile Legends</a><span class=\"stb-crumb-sep\" aria-hidden=\"true\">›</span><span class=\"stb-crumb-name\" aria-current=\"page\">Roam</span></nav>",
+      "hasCrumbs": true,
+      "hasDivider": true,
+      "hub": {
+        "off": true,
+        "label": "Article pages"
+      }
+    },
+    "scripts": [
+      {
+        "inline": "articles__minecraft__returning-player.0.js"
+      },
+      {
+        "src": "/article-cards.js?v=20261031logo"
+      }
+    ]
+  },
+  {
     "from": "/clash-royale/",
     "key": "mobile-legends/index",
     "path": "/mobile-legends/",
@@ -517,7 +657,7 @@
     "key": "mobile-legends/tier-list",
     "path": "/mobile-legends/tier-list",
     "title": "MLBB Tier List for Every Rank | Parchrome",
-    "description": "Mobile Legends tier list of all 134 heroes by win rate, picks or bans, for every rank and lane, from Moonton’s own numbers.",
+    "description": "Mobile Legends tier list of all 134 heroes by picks, win rate or bans, for every rank and lane, from Moonton’s own numbers.",
     "gameNav": "mobile-legends",
     "styles": [
       {
@@ -621,40 +761,963 @@
     }
   },
   {
-    "from": "/clash-royale/",
-    "key": "mobile-legends/hero-builds",
-    "path": "/mobile-legends/hero-builds",
-    "title": "MLBB Hero Builds: Items, Emblems and Spells | Parchrome",
-    "description": "The most used Mobile Legends builds for every hero and lane at Mythic, with core items, emblem, talents, battle spell and win rates.",
-    "gameNav": "mobile-legends",
-    "styles": [
-      {
-        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
-      },
-      {
-        "href": "/11layout.css"
-      },
-      {
-        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
-      }
-    ],
-    "secondary": {
-      "className": "secondary-top-bar",
-      "leftClass": "secondary-left",
-      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
-      "hasCrumbs": false,
-      "hasDivider": true,
-      "hub": {
-        "off": false,
-        "label": "Mobile Legends pages"
-      }
-    },
-    "more": {
-      "headerClass": "more-sheet-header mx-hdr",
-      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
-      "listClass": "more-list",
-      "selfBuilt": false
-    }
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/skins",
+    "path": "/mobile-legends/skins",
+    "title": "MLBB Skins: All 958 with Tier, Price and Release Date | Parchrome",
+    "description": "Every Mobile Legends skin with its whole painting, tier, series, release date and how to get it. Search by name, hero or collab."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/emblems",
+    "path": "/mobile-legends/emblems",
+    "title": "MLBB Emblems: The Best Set and Talents for Every Hero | Parchrome",
+    "description": "The emblem and talents Mythic players use on each of the 134 Mobile Legends heroes. What all 7 emblems and 26 talents do, and the most used sets in every lane."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes",
+    "path":"/mobile-legends/heroes/",
+    "title": "MLBB Heroes: Builds, Skills and Guides for All 134 | Parchrome",
+    "description": "Every Mobile Legends hero in one list. Open one for its best builds, emblem and spell, a video guide, every skill, combos and counters."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/miya",
+    "path": "/mobile-legends/heroes/miya",
+    "title": "Miya: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Miya in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Miya."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/balmond",
+    "path": "/mobile-legends/heroes/balmond",
+    "title": "Balmond: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Balmond in Mobile Legends: the best builds, emblem and battle spell for Jungle and EXP Lane, every skill, combos, a video guide, and who beats Balmond."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/saber",
+    "path": "/mobile-legends/heroes/saber",
+    "title": "Saber: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Saber in Mobile Legends: the best builds, emblem and battle spell for Jungle and Roam, every skill, combos, a video guide, and who beats Saber."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/alice",
+    "path": "/mobile-legends/heroes/alice",
+    "title": "Alice: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Alice in Mobile Legends: the best builds, emblem and battle spell for EXP Lane and Jungle, every skill, combos, a video guide, and who beats Alice."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/nana",
+    "path": "/mobile-legends/heroes/nana",
+    "title": "Nana: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Nana in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Nana."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/tigreal",
+    "path": "/mobile-legends/heroes/tigreal",
+    "title": "Tigreal: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Tigreal in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Tigreal."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/alucard",
+    "path": "/mobile-legends/heroes/alucard",
+    "title": "Alucard: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Alucard in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Alucard."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/karina",
+    "path": "/mobile-legends/heroes/karina",
+    "title": "Karina: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Karina in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Karina."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/akai",
+    "path": "/mobile-legends/heroes/akai",
+    "title": "Akai: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Akai in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Akai."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/franco",
+    "path": "/mobile-legends/heroes/franco",
+    "title": "Franco: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Franco in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Franco."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/bane",
+    "path": "/mobile-legends/heroes/bane",
+    "title": "Bane: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Bane in Mobile Legends: the best builds, emblem and battle spell for Jungle and EXP Lane, every skill, combos, a video guide, and who beats Bane."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/bruno",
+    "path": "/mobile-legends/heroes/bruno",
+    "title": "Bruno: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Bruno in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Bruno."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/clint",
+    "path": "/mobile-legends/heroes/clint",
+    "title": "Clint: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Clint in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Clint."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/rafaela",
+    "path": "/mobile-legends/heroes/rafaela",
+    "title": "Rafaela: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Rafaela in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Rafaela."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/eudora",
+    "path": "/mobile-legends/heroes/eudora",
+    "title": "Eudora: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Eudora in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Eudora."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/zilong",
+    "path": "/mobile-legends/heroes/zilong",
+    "title": "Zilong: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Zilong in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Zilong."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/fanny",
+    "path": "/mobile-legends/heroes/fanny",
+    "title": "Fanny: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Fanny in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Fanny."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/layla",
+    "path": "/mobile-legends/heroes/layla",
+    "title": "Layla: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Layla in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Layla."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/minotaur",
+    "path": "/mobile-legends/heroes/minotaur",
+    "title": "Minotaur: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Minotaur in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Minotaur."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/lolita",
+    "path": "/mobile-legends/heroes/lolita",
+    "title": "Lolita: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Lolita in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Lolita."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/hayabusa",
+    "path": "/mobile-legends/heroes/hayabusa",
+    "title": "Hayabusa: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Hayabusa in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Hayabusa."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/freya",
+    "path": "/mobile-legends/heroes/freya",
+    "title": "Freya: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Freya in Mobile Legends: the best builds, emblem and battle spell for EXP Lane and Jungle, every skill, combos, a video guide, and who beats Freya."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/gord",
+    "path": "/mobile-legends/heroes/gord",
+    "title": "Gord: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Gord in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Gord."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/natalia",
+    "path": "/mobile-legends/heroes/natalia",
+    "title": "Natalia: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Natalia in Mobile Legends: the best builds, emblem and battle spell for Jungle and Roam, every skill, combos, a video guide, and who beats Natalia."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/kagura",
+    "path": "/mobile-legends/heroes/kagura",
+    "title": "Kagura: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Kagura in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Kagura."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/chou",
+    "path": "/mobile-legends/heroes/chou",
+    "title": "Chou: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Chou in Mobile Legends: the best builds, emblem and battle spell for EXP Lane and Roam, every skill, combos, a video guide, and who beats Chou."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/sun",
+    "path": "/mobile-legends/heroes/sun",
+    "title": "Sun: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Sun in Mobile Legends: the best builds, emblem and battle spell for EXP Lane and Jungle, every skill, combos, a video guide, and who beats Sun."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/alpha",
+    "path": "/mobile-legends/heroes/alpha",
+    "title": "Alpha: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Alpha in Mobile Legends: the best builds, emblem and battle spell for Jungle and EXP Lane, every skill, combos, a video guide, and who beats Alpha."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/ruby",
+    "path": "/mobile-legends/heroes/ruby",
+    "title": "Ruby: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Ruby in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Ruby."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/yi-sun-shin",
+    "path": "/mobile-legends/heroes/yi-sun-shin",
+    "title": "Yi Sun-shin: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Yi Sun-shin in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Yi Sun-shin."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/moskov",
+    "path": "/mobile-legends/heroes/moskov",
+    "title": "Moskov: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Moskov in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Moskov."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/johnson",
+    "path": "/mobile-legends/heroes/johnson",
+    "title": "Johnson: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Johnson in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Johnson."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/cyclops",
+    "path": "/mobile-legends/heroes/cyclops",
+    "title": "Cyclops: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Cyclops in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Cyclops."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/estes",
+    "path": "/mobile-legends/heroes/estes",
+    "title": "Estes: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Estes in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Estes."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/hilda",
+    "path": "/mobile-legends/heroes/hilda",
+    "title": "Hilda: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Hilda in Mobile Legends: the best builds, emblem and battle spell for Roam and EXP Lane, every skill, combos, a video guide, and who beats Hilda."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/aurora",
+    "path": "/mobile-legends/heroes/aurora",
+    "title": "Aurora: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Aurora in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Aurora."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/lapu-lapu",
+    "path": "/mobile-legends/heroes/lapu-lapu",
+    "title": "Lapu-Lapu: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Lapu-Lapu in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Lapu-Lapu."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/vexana",
+    "path": "/mobile-legends/heroes/vexana",
+    "title": "Vexana: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Vexana in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Vexana."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/roger",
+    "path": "/mobile-legends/heroes/roger",
+    "title": "Roger: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Roger in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Roger."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/karrie",
+    "path": "/mobile-legends/heroes/karrie",
+    "title": "Karrie: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Karrie in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Karrie."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/gatotkaca",
+    "path": "/mobile-legends/heroes/gatotkaca",
+    "title": "Gatotkaca: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Gatotkaca in Mobile Legends: the best builds, emblem and battle spell for Roam and EXP Lane, every skill, combos, a video guide, and who beats Gatotkaca."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/harley",
+    "path": "/mobile-legends/heroes/harley",
+    "title": "Harley: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Harley in Mobile Legends: the best builds, emblem and battle spell for Jungle and Mid Lane, every skill, combos, a video guide, and who beats Harley."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/irithel",
+    "path": "/mobile-legends/heroes/irithel",
+    "title": "Irithel: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Irithel in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Irithel."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/grock",
+    "path": "/mobile-legends/heroes/grock",
+    "title": "Grock: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Grock in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Grock."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/argus",
+    "path": "/mobile-legends/heroes/argus",
+    "title": "Argus: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Argus in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Argus."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/odette",
+    "path": "/mobile-legends/heroes/odette",
+    "title": "Odette: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Odette in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Odette."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/lancelot",
+    "path": "/mobile-legends/heroes/lancelot",
+    "title": "Lancelot: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Lancelot in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Lancelot."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/diggie",
+    "path": "/mobile-legends/heroes/diggie",
+    "title": "Diggie: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Diggie in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Diggie."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/hylos",
+    "path": "/mobile-legends/heroes/hylos",
+    "title": "Hylos: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Hylos in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Hylos."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/zhask",
+    "path": "/mobile-legends/heroes/zhask",
+    "title": "Zhask: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Zhask in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Zhask."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/helcurt",
+    "path": "/mobile-legends/heroes/helcurt",
+    "title": "Helcurt: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Helcurt in Mobile Legends: the best builds, emblem and battle spell for Jungle and Roam, every skill, combos, a video guide, and who beats Helcurt."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/pharsa",
+    "path": "/mobile-legends/heroes/pharsa",
+    "title": "Pharsa: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Pharsa in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Pharsa."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/lesley",
+    "path": "/mobile-legends/heroes/lesley",
+    "title": "Lesley: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Lesley in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Lesley."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/jawhead",
+    "path": "/mobile-legends/heroes/jawhead",
+    "title": "Jawhead: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Jawhead in Mobile Legends: the best builds, emblem and battle spell for EXP Lane and Roam, every skill, combos, a video guide, and who beats Jawhead."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/angela",
+    "path": "/mobile-legends/heroes/angela",
+    "title": "Angela: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Angela in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Angela."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/gusion",
+    "path": "/mobile-legends/heroes/gusion",
+    "title": "Gusion: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Gusion in Mobile Legends: the best builds, emblem and battle spell for Jungle and Mid Lane, every skill, combos, a video guide, and who beats Gusion."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/valir",
+    "path": "/mobile-legends/heroes/valir",
+    "title": "Valir: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Valir in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Valir."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/martis",
+    "path": "/mobile-legends/heroes/martis",
+    "title": "Martis: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Martis in Mobile Legends: the best builds, emblem and battle spell for Jungle and EXP Lane, every skill, combos, a video guide, and who beats Martis."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/uranus",
+    "path": "/mobile-legends/heroes/uranus",
+    "title": "Uranus: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Uranus in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Uranus."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/hanabi",
+    "path": "/mobile-legends/heroes/hanabi",
+    "title": "Hanabi: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Hanabi in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Hanabi."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/chang-e",
+    "path": "/mobile-legends/heroes/chang-e",
+    "title": "Chang'e: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Chang'e in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Chang'e."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/kaja",
+    "path": "/mobile-legends/heroes/kaja",
+    "title": "Kaja: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Kaja in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Kaja."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/selena",
+    "path": "/mobile-legends/heroes/selena",
+    "title": "Selena: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Selena in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Selena."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/aldous",
+    "path": "/mobile-legends/heroes/aldous",
+    "title": "Aldous: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Aldous in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Aldous."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/claude",
+    "path": "/mobile-legends/heroes/claude",
+    "title": "Claude: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Claude in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Claude."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/vale",
+    "path": "/mobile-legends/heroes/vale",
+    "title": "Vale: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Vale in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Vale."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/leomord",
+    "path": "/mobile-legends/heroes/leomord",
+    "title": "Leomord: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Leomord in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Leomord."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/lunox",
+    "path": "/mobile-legends/heroes/lunox",
+    "title": "Lunox: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Lunox in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Lunox."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/hanzo",
+    "path": "/mobile-legends/heroes/hanzo",
+    "title": "Hanzo: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Hanzo in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Hanzo."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/belerick",
+    "path": "/mobile-legends/heroes/belerick",
+    "title": "Belerick: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Belerick in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Belerick."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/kimmy",
+    "path": "/mobile-legends/heroes/kimmy",
+    "title": "Kimmy: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Kimmy in Mobile Legends: the best builds, emblem and battle spell for Mid Lane and Gold Lane, every skill, combos, a video guide, and who beats Kimmy."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/thamuz",
+    "path": "/mobile-legends/heroes/thamuz",
+    "title": "Thamuz: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Thamuz in Mobile Legends: the best builds, emblem and battle spell for EXP Lane and Jungle, every skill, combos, a video guide, and who beats Thamuz."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/harith",
+    "path": "/mobile-legends/heroes/harith",
+    "title": "Harith: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Harith in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Harith."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/minsitthar",
+    "path": "/mobile-legends/heroes/minsitthar",
+    "title": "Minsitthar: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Minsitthar in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Minsitthar."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/kadita",
+    "path": "/mobile-legends/heroes/kadita",
+    "title": "Kadita: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Kadita in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Kadita."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/faramis",
+    "path": "/mobile-legends/heroes/faramis",
+    "title": "Faramis: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Faramis in Mobile Legends: the best builds, emblem and battle spell for Mid Lane and Roam, every skill, combos, a video guide, and who beats Faramis."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/badang",
+    "path": "/mobile-legends/heroes/badang",
+    "title": "Badang: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Badang in Mobile Legends: the best builds, emblem and battle spell for Roam and EXP Lane, every skill, combos, a video guide, and who beats Badang."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/khufra",
+    "path": "/mobile-legends/heroes/khufra",
+    "title": "Khufra: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Khufra in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Khufra."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/granger",
+    "path": "/mobile-legends/heroes/granger",
+    "title": "Granger: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Granger in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Granger."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/guinevere",
+    "path": "/mobile-legends/heroes/guinevere",
+    "title": "Guinevere: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Guinevere in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Guinevere."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/esmeralda",
+    "path": "/mobile-legends/heroes/esmeralda",
+    "title": "Esmeralda: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Esmeralda in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Esmeralda."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/terizla",
+    "path": "/mobile-legends/heroes/terizla",
+    "title": "Terizla: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Terizla in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Terizla."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/x-borg",
+    "path": "/mobile-legends/heroes/x-borg",
+    "title": "X.Borg: Build, Skills, Combos and Counters | Parchrome",
+    "description": "X.Borg in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats X.Borg."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/ling",
+    "path": "/mobile-legends/heroes/ling",
+    "title": "Ling: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Ling in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Ling."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/dyrroth",
+    "path": "/mobile-legends/heroes/dyrroth",
+    "title": "Dyrroth: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Dyrroth in Mobile Legends: the best builds, emblem and battle spell for EXP Lane and Jungle, every skill, combos, a video guide, and who beats Dyrroth."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/lylia",
+    "path": "/mobile-legends/heroes/lylia",
+    "title": "Lylia: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Lylia in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Lylia."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/baxia",
+    "path": "/mobile-legends/heroes/baxia",
+    "title": "Baxia: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Baxia in Mobile Legends: the best builds, emblem and battle spell for Jungle and Roam, every skill, combos, a video guide, and who beats Baxia."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/masha",
+    "path": "/mobile-legends/heroes/masha",
+    "title": "Masha: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Masha in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Masha."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/wanwan",
+    "path": "/mobile-legends/heroes/wanwan",
+    "title": "Wanwan: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Wanwan in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Wanwan."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/silvanna",
+    "path": "/mobile-legends/heroes/silvanna",
+    "title": "Silvanna: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Silvanna in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Silvanna."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/cecilion",
+    "path": "/mobile-legends/heroes/cecilion",
+    "title": "Cecilion: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Cecilion in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Cecilion."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/carmilla",
+    "path": "/mobile-legends/heroes/carmilla",
+    "title": "Carmilla: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Carmilla in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Carmilla."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/atlas",
+    "path": "/mobile-legends/heroes/atlas",
+    "title": "Atlas: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Atlas in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Atlas."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/popol-and-kupa",
+    "path": "/mobile-legends/heroes/popol-and-kupa",
+    "title": "Popol and Kupa: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Popol and Kupa in Mobile Legends: the best builds, emblem and battle spell for Jungle and Gold Lane, every skill, combos, a video guide, and who beats Popol and Kupa."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/yu-zhong",
+    "path": "/mobile-legends/heroes/yu-zhong",
+    "title": "Yu Zhong: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Yu Zhong in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Yu Zhong."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/luo-yi",
+    "path": "/mobile-legends/heroes/luo-yi",
+    "title": "Luo Yi: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Luo Yi in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Luo Yi."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/benedetta",
+    "path": "/mobile-legends/heroes/benedetta",
+    "title": "Benedetta: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Benedetta in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Benedetta."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/khaleed",
+    "path": "/mobile-legends/heroes/khaleed",
+    "title": "Khaleed: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Khaleed in Mobile Legends: the best builds, emblem and battle spell for Roam and EXP Lane, every skill, combos, a video guide, and who beats Khaleed."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/barats",
+    "path": "/mobile-legends/heroes/barats",
+    "title": "Barats: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Barats in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Barats."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/brody",
+    "path": "/mobile-legends/heroes/brody",
+    "title": "Brody: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Brody in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Brody."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/yve",
+    "path": "/mobile-legends/heroes/yve",
+    "title": "Yve: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Yve in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Yve."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/mathilda",
+    "path": "/mobile-legends/heroes/mathilda",
+    "title": "Mathilda: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Mathilda in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Mathilda."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/paquito",
+    "path": "/mobile-legends/heroes/paquito",
+    "title": "Paquito: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Paquito in Mobile Legends: the best builds, emblem and battle spell for EXP Lane and Jungle, every skill, combos, a video guide, and who beats Paquito."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/gloo",
+    "path": "/mobile-legends/heroes/gloo",
+    "title": "Gloo: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Gloo in Mobile Legends: the best builds, emblem and battle spell for Roam and EXP Lane, every skill, combos, a video guide, and who beats Gloo."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/beatrix",
+    "path": "/mobile-legends/heroes/beatrix",
+    "title": "Beatrix: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Beatrix in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Beatrix."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/phoveus",
+    "path": "/mobile-legends/heroes/phoveus",
+    "title": "Phoveus: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Phoveus in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Phoveus."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/natan",
+    "path": "/mobile-legends/heroes/natan",
+    "title": "Natan: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Natan in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Natan."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/aulus",
+    "path": "/mobile-legends/heroes/aulus",
+    "title": "Aulus: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Aulus in Mobile Legends: the best builds, emblem and battle spell for Jungle and EXP Lane, every skill, combos, a video guide, and who beats Aulus."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/aamon",
+    "path": "/mobile-legends/heroes/aamon",
+    "title": "Aamon: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Aamon in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Aamon."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/valentina",
+    "path": "/mobile-legends/heroes/valentina",
+    "title": "Valentina: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Valentina in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Valentina."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/edith",
+    "path": "/mobile-legends/heroes/edith",
+    "title": "Edith: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Edith in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Edith."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/floryn",
+    "path": "/mobile-legends/heroes/floryn",
+    "title": "Floryn: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Floryn in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Floryn."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/yin",
+    "path": "/mobile-legends/heroes/yin",
+    "title": "Yin: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Yin in Mobile Legends: the best builds, emblem and battle spell for Jungle and EXP Lane, every skill, combos, a video guide, and who beats Yin."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/melissa",
+    "path": "/mobile-legends/heroes/melissa",
+    "title": "Melissa: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Melissa in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Melissa."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/xavier",
+    "path": "/mobile-legends/heroes/xavier",
+    "title": "Xavier: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Xavier in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Xavier."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/julian",
+    "path": "/mobile-legends/heroes/julian",
+    "title": "Julian: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Julian in Mobile Legends: the best builds, emblem and battle spell for Jungle and EXP Lane, every skill, combos, a video guide, and who beats Julian."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/fredrinn",
+    "path": "/mobile-legends/heroes/fredrinn",
+    "title": "Fredrinn: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Fredrinn in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Fredrinn."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/joy",
+    "path": "/mobile-legends/heroes/joy",
+    "title": "Joy: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Joy in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Joy."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/novaria",
+    "path": "/mobile-legends/heroes/novaria",
+    "title": "Novaria: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Novaria in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Novaria."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/arlott",
+    "path": "/mobile-legends/heroes/arlott",
+    "title": "Arlott: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Arlott in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Arlott."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/ixia",
+    "path": "/mobile-legends/heroes/ixia",
+    "title": "Ixia: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Ixia in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Ixia."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/nolan",
+    "path": "/mobile-legends/heroes/nolan",
+    "title": "Nolan: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Nolan in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Nolan."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/cici",
+    "path": "/mobile-legends/heroes/cici",
+    "title": "Cici: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Cici in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Cici."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/chip",
+    "path": "/mobile-legends/heroes/chip",
+    "title": "Chip: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Chip in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Chip."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/zhuxin",
+    "path": "/mobile-legends/heroes/zhuxin",
+    "title": "Zhuxin: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Zhuxin in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Zhuxin."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/suyou",
+    "path": "/mobile-legends/heroes/suyou",
+    "title": "Suyou: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Suyou in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Suyou."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/lukas",
+    "path": "/mobile-legends/heroes/lukas",
+    "title": "Lukas: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Lukas in Mobile Legends: the best builds, emblem and battle spell for EXP Lane and Jungle, every skill, combos, a video guide, and who beats Lukas."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/kalea",
+    "path": "/mobile-legends/heroes/kalea",
+    "title": "Kalea: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Kalea in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Kalea."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/zetian",
+    "path": "/mobile-legends/heroes/zetian",
+    "title": "Zetian: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Zetian in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Zetian."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/obsidia",
+    "path": "/mobile-legends/heroes/obsidia",
+    "title": "Obsidia: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Obsidia in Mobile Legends: the best builds, emblem and battle spell for Gold Lane, every skill, combos, a video guide, and who beats Obsidia."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/sora",
+    "path": "/mobile-legends/heroes/sora",
+    "title": "Sora: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Sora in Mobile Legends: the best builds, emblem and battle spell for EXP Lane, every skill, combos, a video guide, and who beats Sora."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/marcel",
+    "path": "/mobile-legends/heroes/marcel",
+    "title": "Marcel: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Marcel in Mobile Legends: the best builds, emblem and battle spell for Roam, every skill, combos, a video guide, and who beats Marcel."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/hirara",
+    "path": "/mobile-legends/heroes/hirara",
+    "title": "Hirara: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Hirara in Mobile Legends: the best builds, emblem and battle spell for Jungle, every skill, combos, a video guide, and who beats Hirara."
+  },
+  {
+    "from": "/mobile-legends/",
+    "key": "mobile-legends/heroes/dori",
+    "path": "/mobile-legends/heroes/dori",
+    "title": "Dori: Build, Skills, Combos and Counters | Parchrome",
+    "description": "Dori in Mobile Legends: the best builds, emblem and battle spell for Mid Lane, every skill, combos, a video guide, and who beats Dori."
   },
   {
     "from": "/clash-royale/",
@@ -691,5 +1754,665 @@
       "listClass": "more-list",
       "selfBuilt": false
     }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/rank-tracker",
+    "path": "/mobile-legends/rank-tracker",
+    "title": "MLBB Rank Tracker: Your Rank, Stars and Climb | Parchrome",
+    "description": "Track your Mobile Legends rank. Sign in with a code from your game mail, see your rank, stars and highest rank, and watch your climb on a graph.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/strategy-planner",
+    "path": "/mobile-legends/strategy-planner",
+    "title": "MLBB Strategy Planner: Map, Routes and Team Plans | Parchrome",
+    "description": "Plan your Mobile Legends match on the map. Drag heroes to draw their routes, see who arrives in time for the Turtle and Lord, and send your team a link.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/win-rate-calculator",
+    "path": "/mobile-legends/win-rate-calculator",
+    "title": "MLBB Win Rate Calculator: Wins You Need for Your Goal | Parchrome",
+    "description": "See how many wins in a row reach the win rate you want in Mobile Legends, how many matches it takes when you lose some, and every win rate in one list.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/star-calculator",
+    "path": "/mobile-legends/star-calculator",
+    "title": "MLBB Star Calculator: Matches to Mythic and Every Rank | Parchrome",
+    "description": "See how many matches lie between your rank and Mythic, Honor, Glory or Immortal in Mobile Legends at your win rate, with good luck and with bad.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/battle-spells",
+    "path": "/mobile-legends/battle-spells",
+    "title": "MLBB Battle Spells: Cooldowns, Effects and Who Takes Them | Parchrome",
+    "description": "All 12 Mobile Legends battle spells with cooldowns, damage at every level, unlock levels, and the spell Mythic players take on each of the 134 heroes.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/ranks",
+    "path": "/mobile-legends/ranks",
+    "title": "MLBB Ranks in Order: Stars, Season Reset and Bans | Parchrome",
+    "description": "All 10 Mobile Legends ranks from Warrior to Mythical Immortal: the stars in every division, where the season reset puts you, bans, star protection and the best heroes for your rank.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/tier-list-maker",
+    "path": "/mobile-legends/tier-list-maker",
+    "title": "MLBB Tier List Maker: Rank Every Hero Your Way | Parchrome",
+    "description": "Make your own Mobile Legends tier list. Drag all 134 heroes into tiers, rename and color them, then send it as a link or a picture.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/name-maker",
+    "path": "/mobile-legends/name-maker",
+    "title": "MLBB Name Maker: Stylish Names, Symbols and Fonts | Parchrome",
+    "description": "Type a name and see it in 16 kinds of letters with symbols and frames, counted for Mobile Legends. With name ideas and color codes for your bio.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/codes",
+    "path": "/mobile-legends/codes",
+    "title": "MLBB Redeem Codes (December 2026) and How to Use Them | Parchrome",
+    "description": "Mobile Legends redeem codes still worth a try, with the date of each list, how to enter them on Moonton's page, and rewards that are free without a code.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/hero-roulette",
+    "path": "/mobile-legends/hero-roulette",
+    "title": "MLBB Hero Roulette: Random Hero, Team or 5 v 5 | Parchrome",
+    "description": "Roll a random Mobile Legends hero with a lane and a build, a team of five, or two teams for a custom match. Leave out the heroes you do not own.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/items",
+    "path": "/mobile-legends/items",
+    "title": "MLBB Items: Every Item, Price, Recipe and What to Buy | Parchrome",
+    "description": "All Mobile Legends items in plain words, with stats, prices and recipes. See what to buy against the enemy team, and add up a set of six before your match.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/clash-royale/",
+    "key": "mobile-legends/map",
+    "path": "/mobile-legends/map",
+    "title": "MLBB Map: Lanes, Jungle, Turtle and Lord Timers | Parchrome",
+    "description": "See what happens on the Mobile Legends map at every minute. Minions, buffs, Turtle, Lord and turrets on one clock, with every spawn and respawn time.",
+    "gameNav": "mobile-legends",
+    "styles": [
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Oxanium:wght@200..800&display=swap"
+      },
+      {
+        "href": "/11layout.css"
+      },
+      {
+        "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;500;600;700;800&display=swap"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<img src=\"/icons/mobilelegends.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Mobile Legends</div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": false,
+        "label": "Mobile Legends pages"
+      }
+    },
+    "more": {
+      "headerClass": "more-sheet-header mx-hdr",
+      "headerHtml": "<span class=\"mx-hdr-ico\"><img src=\"/icons/mobilelegends.webp\" alt=\"\"></span><span class=\"mx-hdr-text\"><span class=\"more-sheet-title\">All Mobile Legends Pages</span><span class=\"mx-hdr-count\"></span></span>\n          <button type=\"button\" class=\"more-sheet-close\" onclick=\"closeMoreMenu()\" aria-label=\"Close\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"><line x1=\"18\" y1=\"6\" x2=\"6\" y2=\"18\"></line><line x1=\"6\" y1=\"6\" x2=\"18\" y2=\"18\"></line></svg>\n          </button>",
+      "listClass": "more-list",
+      "selfBuilt": false
+    }
+  },
+  {
+    "from": "/coc/town-hall-18/army",
+    "key": "coc/town-hall-19/army",
+    "path": "/coc/town-hall-19/army",
+    "title": "CoC TH19 Army Comps | Clash of Clans | Parchrome",
+    "description": "Ranked TH19 CoC army comps, most of them built on Squads. Each one has a Copy Army link that loads it straight into Clash of Clans.",
+    "canonical": "https://parchrome.netlify.app/coc/town-hall-19/army",
+    "meta": [
+      {
+        "property": "og:site_name",
+        "content": "Parchrome"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "CoC TH19 Army Comps | Parchrome"
+      },
+      {
+        "property": "og:description",
+        "content": "Ranked TH19 CoC army comps, most of them built on Squads. Each one has a Copy Army link that loads it straight into Clash of Clans."
+      },
+      {
+        "property": "og:url",
+        "content": "https://parchrome.netlify.app/coc/town-hall-19/army"
+      },
+      {
+        "property": "og:image",
+        "content": "https://parchrome.netlify.app/og/th19-army.jpg"
+      },
+      {
+        "property": "og:image:width",
+        "content": "1200"
+      },
+      {
+        "property": "og:image:height",
+        "content": "630"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "A TH19 Clash of Clans army comp: heroes, troops and spells"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<picture><source media=\"(min-width: 971px)\" srcset=\"/icons/cocicon.jpg\"><img src=\"/clashofclans/th19army/barracks-th19.webp\" alt=\"TH19 Squad Barracks\" class=\"th-icon\"></picture>\n        <div class=\"secondary-content\">Townhall 19 Army Comps<span class=\"stb-page\" id=\"stbPage\"></span></div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": true,
+        "label": ""
+      }
+    },
+    "scripts": [
+      {
+        "src": "/legacy-js/thz-script.page-only.js"
+      },
+      {
+        "src": "/coc-events.js?v=20261211cl"
+      },
+      {
+        "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"
+      },
+      {
+        "src": "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"
+      },
+      {
+        "src": "/army-sheet.js?v=20261025c"
+      },
+      {
+        "src": "/th-layouts.js?v=20261211cl"
+      },
+      {
+        "src": "/coc-help.js?v=20261211cl"
+      },
+      {
+        "src": "/coc-more.js?v=20261028my"
+      },
+      {
+        "src": "/legacy-js/stb-hub-menus.js"
+      },
+      {
+        "src": "/coc-hub-menus.js"
+      },
+      {
+        "src": "/article-cards.js?v=20261031logo"
+      }
+    ]
+  },
+  {
+    "from": "/coc/town-hall-8/layouts",
+    "key": "coc/town-hall-19/layouts",
+    "path": "/coc/town-hall-19/layouts",
+    "title": "CoC TH19 Base Layouts | Clash of Clans | Parchrome",
+    "description": "TH19 CoC base layouts are coming soon. Base links work one Town Hall level up or down, so our TH18 layouts copy into a TH19 village in Clash of Clans.",
+    "canonical": "https://parchrome.netlify.app/coc/town-hall-19/layouts",
+    "meta": [
+      {
+        "property": "og:site_name",
+        "content": "Parchrome"
+      },
+      {
+        "property": "og:type",
+        "content": "website"
+      },
+      {
+        "property": "og:title",
+        "content": "CoC TH19 Base Layouts | Parchrome"
+      },
+      {
+        "property": "og:description",
+        "content": "TH19 CoC base layouts are coming soon. Base links work one Town Hall level up or down, so our TH18 layouts copy into a TH19 village in Clash of Clans."
+      },
+      {
+        "property": "og:url",
+        "content": "https://parchrome.netlify.app/coc/town-hall-19/layouts"
+      },
+      {
+        "property": "og:image",
+        "content": "https://parchrome.netlify.app/og/th19-army.jpg"
+      },
+      {
+        "property": "og:image:width",
+        "content": "1200"
+      },
+      {
+        "property": "og:image:height",
+        "content": "630"
+      },
+      {
+        "property": "og:image:alt",
+        "content": "A TH19 Clash of Clans army comp: heroes, troops and spells"
+      },
+      {
+        "name": "twitter:card",
+        "content": "summary_large_image"
+      }
+    ],
+    "secondary": {
+      "className": "secondary-top-bar",
+      "leftClass": "secondary-left",
+      "leftHtml": "<picture><source media=\"(min-width: 971px)\" srcset=\"/icons/cocicon.jpg\"><img src=\"/icons/th19icon.webp\" alt=\"TH19 Icon\" class=\"th-icon\"></picture>\n        <div class=\"secondary-content\">Townhall 19 Layouts<span class=\"stb-page\" id=\"stbPage\"></span></div>",
+      "hasCrumbs": false,
+      "hasDivider": true,
+      "hub": {
+        "off": true,
+        "label": ""
+      }
+    },
+    "scripts": [
+      {
+        "src": "/legacy-js/thz-script.page-only.js"
+      },
+      {
+        "src": "/coc-events.js?v=20261211cl"
+      },
+      {
+        "src": "/th-layouts.js?v=20261211cl"
+      },
+      {
+        "src": "/coc-help.js?v=20261211cl"
+      },
+      {
+        "src": "/coc-more.js?v=20261028my"
+      },
+      {
+        "src": "/legacy-js/stb-hub-menus.js"
+      },
+      {
+        "src": "/coc-hub-menus.js"
+      },
+      {
+        "src": "/article-cards.js?v=20261031logo"
+      }
+    ]
+  },
+  {
+    "from": "/minecraft/tools/repair",
+    "key": "minecraft/tools/recipes",
+    "path": "/minecraft/tools/recipes",
+    "title": "Minecraft Crafting Recipes: How to Make Every Item | Parchrome",
+    "description": "Search any Minecraft item to see how to craft, smelt or smith it, what you need for as many as you want, and everything it is used for.",
+    "canonical": "https://parchrome.netlify.app/minecraft/tools/recipes",
+    "scripts": []
+  },
+  {
+    "from": "/minecraft/tools/repair",
+    "key": "minecraft/tools/villager",
+    "path": "/minecraft/tools/villager",
+    "title": "Minecraft Villager Trades: Every Job, Level and Price | Parchrome",
+    "description": "What every Minecraft villager and the wandering trader buy and sell, at which level and for how many emeralds. Search any item to see who has it.",
+    "canonical": "https://parchrome.netlify.app/minecraft/tools/villager",
+    "scripts": []
+  },
+  {
+    "from": "/minecraft/tools/repair",
+    "key": "minecraft/tools/ores",
+    "path": "/minecraft/tools/ores",
+    "title": "Minecraft Ore Finder: Best Y Level for Every Ore | Parchrome",
+    "description": "The best height to mine diamonds, iron, gold, ancient debris and every other Minecraft ore, with how much of each lies at the height you are at.",
+    "canonical": "https://parchrome.netlify.app/minecraft/tools/ores",
+    "scripts": []
+  },
+  {
+    "from": "/minecraft/tools/repair",
+    "key": "minecraft/tools/selector",
+    "path": "/minecraft/tools/selector",
+    "title": "Minecraft Target Selector Generator: @e, @a, @p | Parchrome",
+    "description": "Pick who a Minecraft command should hit in plain words, see who it catches on a small field, and copy the @e or @a selector for it.",
+    "canonical": "https://parchrome.netlify.app/minecraft/tools/selector",
+    "scripts": []
+  },
+  {
+    "from": "/minecraft/tools/repair",
+    "key": "minecraft/tools/xp",
+    "path": "/minecraft/tools/xp",
+    "title": "Minecraft XP Calculator: Levels to Points | Parchrome",
+    "description": "How much experience any Minecraft level takes, and how many mobs, ores or bottles o’ enchanting that is.",
+    "canonical": "https://parchrome.netlify.app/minecraft/tools/xp",
+    "scripts": []
   }
 ]

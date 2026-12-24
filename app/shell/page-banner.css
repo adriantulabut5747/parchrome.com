@@ -90,7 +90,7 @@
 .pb .t18-dyk { max-width: 52ch; margin-top: 10px; }
 .pb .t18-dyk-fact { -webkit-line-clamp: 3; line-clamp: 3; }
 
-/* "Back to tools", top right. Phones: the icon alone (the words stay for screen readers). */
+/* "New search" on a player or clan (coc/tracker/page.ts), top right. Phones: the icon alone (the words stay for screen readers). */
 .pb-back {
   position: absolute;
   z-index: 1;

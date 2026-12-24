@@ -11,7 +11,7 @@ export const PAGE_SIZE = 12;
 export type Sort = 'popular' | 'alpha' | 'type';
 
 const SEARCH = <svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="2.2" /><line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>;
-const CHEVRON = (size: number) => <svg className={size === 14 ? 'codm-sort-chevron' : undefined} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>;
+const CHEVRON = <svg className="codm-sort-chevron" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>;
 
 /** Sorts a filtered list: popular = the file's own order, A-Z by name, type = in the tab order, then the file's. */
 export function sortList<T extends { name: string; type: string }>(list: T[], all: T[], sort: Sort, typeOrder: string[]): T[] {
@@ -49,7 +49,7 @@ export function SearchRow({ label, placeholder, query, setQuery, sort, setSort, 
       <div className={'codm-sort-wrap' + (open ? ' open' : '')} id="codmSortWrap" ref={wrap}>
         <button type="button" className="codm-sort-btn" id="codmSortBtn" onClick={() => setOpen(o => !o)}>
           <span id="codmSortLabel">{sortPrefix + sortLabels[sort]}</span>
-          {CHEVRON(14)}
+          {CHEVRON}
         </button>
         <div className="codm-sort-menu" id="codmSortMenu">
           {(Object.keys(sortLabels) as Sort[]).map(k => (
@@ -61,13 +61,6 @@ export function SearchRow({ label, placeholder, query, setQuery, sort, setSort, 
     </div>
   );
 }
-
-export const ViewMore = ({ more, onMore }: { more: boolean; onMore: () => void }) => (
-  <button className={'codm-viewmore-btn' + (more ? '' : ' hidden')} id="codmViewMoreBtn" onClick={onMore}>
-    <span>View More</span>
-    {CHEVRON(13)}
-  </button>
-);
 
 /** A card's screenshot; a missing one hides and its placeholder shows instead. */
 export function CardPic({ src, alt, placeholder, onZoom }: { src: string; alt: string; placeholder: ReactNode; onZoom: (src: string) => void }) {

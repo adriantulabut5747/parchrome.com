@@ -1,4 +1,4 @@
-// /minecraft/tools/repair: every way to repair an item, compared. From the 26.3 game files:
+// /minecraft/tools/repair: every way to repair an item, the best one first. From the 26.3 game files:
 //   durability   ToolMaterial (wood 59, stone 131, copper 190, iron 250, gold 32, diamond 1561, netherite 2031);
 //                armor = the material's multiplier x the piece (helmet 11, chestplate 16, leggings 15, boots 13);
 //                Items for the rest (elytra 432, mace 500, trident 250, ...)
@@ -8,9 +8,11 @@
 //   Mending                       2 durability per XP point
 // The bar colour is the game's: the hue runs from green to red as durability falls.
 import { useState } from 'react';
+import { Bench, Group, Range, Stepper, Switch } from '../Bench';
+import { itemPic, nice, pen, u } from '../core';
 import { ToolPage } from '../Hero';
-import { NumBox } from '../parts';
-import { nice, pen, u } from '../core';
+import './makers.css';
+import './repair.css';
 
 const TOOL: Record<string, [number, string, string]> = { wooden: [59, 'oak_planks', 'Planks'], stone: [131, 'cobblestone', 'Cobblestone'], copper: [190, 'copper_ingot', 'Copper Ingot'], iron: [250, 'iron_ingot', 'Iron Ingot'], golden: [32, 'gold_ingot', 'Gold Ingot'], diamond: [1561, 'diamond', 'Diamond'], netherite: [2031, 'netherite_ingot', 'Netherite Ingot'] };
 const ARM: Record<string, [number, string, string]> = { leather: [5, 'leather', 'Leather'], copper: [11, 'copper_ingot', 'Copper Ingot'], chainmail: [15, 'iron_ingot', 'Iron Ingot'], iron: [15, 'iron_ingot', 'Iron Ingot'], golden: [7, 'gold_ingot', 'Gold Ingot'], diamond: [33, 'diamond', 'Diamond'], netherite: [37, 'netherite_ingot', 'Netherite Ingot'] };
@@ -42,17 +44,32 @@ function barColor(d: number, m: number) {
   const rgb = [[1, q, 0], [1 - q, 1, 0], [0, 1, q], [0, 1 - q, 1], [q, 0, 1], [1, 0, 1 - q]][i];
   return 'rgb(' + rgb.map(v => Math.round(v * 255)).join(',') + ')';
 }
-const pct = (v: number) => Math.max(0, Math.min(100, v)) + '%';
-const Bar = ({ d, m, before }: { d: number; m: number; before?: number }) => (
-  <div className="rep-bar"><i style={{ width: pct(d / m * 100), background: barColor(d, m) }} />{before != null ? <s style={{ width: pct(before / m * 100) }} /> : null}</div>
-);
+const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
+const num = (n: number) => n.toLocaleString('en-US');
+const levels = (n: number) => n + (n === 1 ? ' level' : ' levels');
+const TOO_MUCH = 40; // Survival's "Too Expensive!"
+interface Way { key: string; name: string; img: string; after: number; cost: string; levels: number; note: string }
 
-interface Method { key: string; name: string; img: string; after: number; cost: number; costTxt: string; detail: string; warn: string }
+/** Every way that leaves the item better off, best first. */
+function ways(s: S): Way[] {
+  const m = maxOf(s), d = s.cur, dmg = m - d, mat = materialOf(s), what = nameOf(s.item).toLowerCase(), other = (/s$/.test(what) ? 'another pair of ' : 'another ') + what;
+  const list: Way[] = [];
+  if (mat) {
+    const per = Math.floor(m / 4), units = Math.ceil(dmg / per), cost = units + pen(s.uses);
+    list.push({ key: 'mat', name: units + ' ' + mat[1].toLowerCase() + (units > 1 && !/planks|cobblestone|leather/i.test(mat[1]) ? 's' : '') + ' on an anvil', img: itemPic(mat[0]), after: m, cost: levels(cost), levels: cost, note: '' });
+  }
+  const two = 2 + pen(s.uses);
+  list.push({ key: 'anvil', name: cap(other) + ' on an anvil', img: itemPic('anvil'), after: Math.min(m, d + s.other + Math.floor(m * 12 / 100)), cost: levels(two), levels: two, note: 'Enchantments on the second one cost extra' });
+  list.push({ key: 'grind', name: cap(other) + ' on a grindstone', img: itemPic('grindstone'), after: Math.min(m, d + s.other + Math.floor(m * 5 / 100)), cost: 'Free', levels: 0, note: s.enchanted ? 'Removes the enchantments' : 'A crafting table works too' });
+  const xp = Math.ceil(dmg / 2);
+  list.push({ key: 'mend', name: 'XP, if it has Mending', img: itemPic('experience_bottle'), after: m, cost: num(xp) + ' XP', levels: 0, note: 'About ' + (Math.ceil(xp / 7) === 1 ? '1 bottle' : Math.ceil(xp / 7) + ' bottles') + ' o’ enchanting' });
+  const best = (!s.enchanted ? 'grind' : list.find(x => /mat|anvil/.test(x.key) && x.levels < TOO_MUCH)?.key ?? 'grind');
+  return dmg ? list.sort((a, b) => +(b.key === best) - +(a.key === best)) : [];
+}
 
 export function Repair() {
   const [s, setS] = useState<S>({ item: GROUPS[0][1][1], mat: 'diamond', cur: 900, other: 900, uses: 0, enchanted: true });
   const set = (f: (s: S) => S) => setS(x => fix(f(x)));
-
   const pickItem = (item: Item) => set(x => {
     let mat = x.mat;
     if (item.kind === 'armor' && !ARM[mat]) mat = 'iron';
@@ -65,134 +82,72 @@ export function Repair() {
     return { ...x, mat, cur: Math.round(m * k), other: Math.round(m * 0.5) };
   });
 
-  const m = maxOf(s), d = s.cur, dmg = m - d, mat = materialOf(s), w = s.uses;
-  const methods: Method[] = [];
-  const g5 = Math.floor(m * 5 / 100), g12 = Math.floor(m * 12 / 100);
-  methods.push({ key: 'grind', name: 'Grindstone or crafting grid', img: '/minecrafticons/blocks/grindstone_side.png', after: Math.min(m, d + s.other + g5), cost: 0, costTxt: 'Free',
-    detail: 'Two ' + nameOf(s.item).toLowerCase() + 's + 5% bonus (' + g5 + ')', warn: s.enchanted ? 'Removes the enchantments (curses stay).' : '' });
-  const ac = 2 + pen(w) + pen(0);
-  methods.push({ key: 'anvil', name: 'Anvil, two items', img: '/minecrafticons/blocks/anvil_top.png', after: Math.min(m, d + s.other + g12), cost: ac, costTxt: ac + ' levels',
-    detail: 'Two items + 12% bonus (' + g12 + ')', warn: 'Plus the cost of any enchantments on the second item.' });
-  if (mat) {
-    const per = Math.floor(m / 4);
-    let units = 0, left = dmg;
-    while (left > 0 && units < 64) { left -= Math.min(left, per); units++; }
-    const mc = units + pen(w);
-    methods.push({ key: 'mat', name: 'Anvil, ' + mat[1].toLowerCase(), img: '/minecrafticons/items/' + mat[0] + '.png', after: m, cost: mc, costTxt: units ? mc + ' levels' : 'Not needed',
-      detail: units ? units + ' × ' + mat[1] + ' (each fixes up to ' + per + ')' : 'Already full', warn: mc >= 40 ? 'Too Expensive! in Survival.' : '' });
-  }
-  const xp = Math.ceil(dmg / 2);
-  methods.push({ key: 'mend', name: 'Mending', img: '/minecrafticons/items/experience_bottle.png', after: m, cost: -1, costTxt: xp + ' XP points',
-    detail: xp ? 'About ' + Math.ceil(xp / 7) + ' Bottles o’ Enchanting (3 to 11 XP each)' : 'Already full', warn: 'Needs the Mending enchantment on the item.' });
-  const useful = methods.filter(x => x.after > d);
-  let best = (useful.find(x => x.key === 'mat' && x.cost < 40) || useful.find(x => x.key === 'anvil' && x.cost < 40) || useful[0])?.key;
-  if (!s.enchanted && useful.some(x => x.key === 'grind')) best = 'grind';
-
+  const m = maxOf(s), list = ways(s), best = list[0], what = nameOf(s.item).toLowerCase();
   const mats = s.item.kind === 'tool' ? Object.keys(TOOL) : s.item.kind === 'armor' ? Object.keys(ARM) : [];
   const title = s.item.kind ? nice(s.mat + ' ' + s.item.id) : nameOf(s.item);
 
   return (
-    <ToolPage title="Tool Repair">
-      <div className="mch-ch mch-ch--surface" id="ch-tool" role="region" aria-label="Tool repair calculator">
-        <div className="mch-frame">
-          <section className="mch-sec" id="mc-tool" aria-labelledby="mc-tool-t">
-            <header className="mch-sec-head">
-              <div className="mch-sec-text">
-                <h3 className="mch-sec-title" id="mc-tool-t">Fix it the cheap{' '}<em>way.</em></h3>
-                <p className="mch-sec-sub">Set how worn your item is. Every way to repair it is compared on the right, with what it costs.</p>
-              </div>
-            </header>
-            <div className="mct-gen pt-gen">
-              <div className="mct-build pt-build">
-                <div className="pt-panel">
-                  <h4 className="pt-h">Item</h4>
-                  <div className="pt-browse" id="repItems">
-                    {GROUPS.map(([name, items]) => (
-                      <div key={name} className="pt-group"><h5 className="pt-group-h">{name}</h5><div className="pt-slots rep-grid">
-                        {items.map(it => (
-                          <button key={it.id} type="button" className="pt-slot rep-it" data-item={it.id} aria-pressed={s.item === it} title={nameOf(it)} onClick={() => pickItem(it)}>
-                            <img src={u(iconOf(it, it.kind === 'armor' ? 'iron' : 'diamond'))} alt="" /><span>{nameOf(it)}</span>
-                          </button>
-                        ))}
-                      </div></div>
-                    ))}
-                  </div>
-                  <div id="repMatWrap" hidden={!mats.length}>
-                    <span className="pt-lbl">Material</span>{' '}
-                    <div className="pt-slots rep-mats" id="repMat" role="group" aria-label="Material">
-                      {mats.map(k => (
-                        <button key={k} type="button" className="pt-slot rep-mat" data-mat={k} aria-pressed={s.mat === k} onClick={() => pickMat(k)}>
-                          <img src={u(iconOf(s.item, k))} alt="" /><span>{nice(k === 'golden' ? 'gold' : k === 'wooden' ? 'wood' : k)}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <div className="pt-panel">
-                  <h4 className="pt-h">Durability</h4>
-                  <div className="cir-size">
-                    <label className="pt-lbl" htmlFor="repCurN">Your item now</label>{' '}
-                    <div className="cir-range">
-                      <input type="range" id="repCur" min="1" max={m} value={s.cur} aria-label="Durability now" onChange={e => set(x => ({ ...x, cur: +e.target.value }))} />
-                      <NumBox className="pt-input" id="repCurN" min="1" max={m} value={s.cur} aria-label="Durability now, number" onCommit={v => set(x => ({ ...x, cur: +v || 1 }))} />
-                    </div>
-                    <div className="pt-filter rep-quick" id="repQuick" role="group" aria-label="Quick set">
-                      {['0.1', '0.25', '0.5', '0.75'].map(q => (
-                        <button key={q} type="button" data-q={q} onClick={() => set(x => ({ ...x, cur: Math.max(1, Math.round(maxOf(x) * +q)) }))}>{+q * 100}%</button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="cir-size">
-                    <label className="pt-lbl" htmlFor="repOtherN">A second one to combine with</label>{' '}
-                    <div className="cir-range">
-                      <input type="range" id="repOther" min="1" max={m} value={s.other} aria-label="Second item durability" onChange={e => set(x => ({ ...x, other: +e.target.value }))} />
-                      <NumBox className="pt-input" id="repOtherN" min="1" max={m} value={s.other} aria-label="Second item durability, number" onCommit={v => set(x => ({ ...x, other: +v || 1 }))} />
-                    </div>
-                  </div>
-                  <div className="cir-size">
-                    <label className="pt-lbl" htmlFor="repUses">Times it has been on an anvil:{' '}<b id="repUsesV">{s.uses} (+{pen(s.uses)} levels)</b></label>{' '}
-                    <input type="range" className="cir-layer" id="repUses" min="0" max="6" value={s.uses} onChange={e => set(x => ({ ...x, uses: +e.target.value }))} />
-                  </div>{' '}
-                  <label className="pt-toggle"><input type="checkbox" id="repEnch" checked={s.enchanted} onChange={e => set(x => ({ ...x, enchanted: e.target.checked }))} /><span />It has enchantments I want to keep</label>
-                </div>
-                <div className="pt-panel rep-tips">
-                  <h4 className="pt-h">Tips</h4>
-                  <ul>
-                    <li><b>Mending first.</b>{' '}An item with Mending repairs itself from XP orbs, 2 durability per point. Hold it while you farm XP and you never need an anvil.</li>
-                    <li><b>Use materials, not a second item.</b>{' '}On an anvil, one unit of the material fixes a quarter of the item for 1 level, cheaper than giving up a second item.</li>
-                    <li><b>Watch the prior work.</b>{' '}Every anvil job doubles the next one's base cost (+1, +3, +7, +15, +31). After about six jobs the item hits Too Expensive.</li>
-                    <li><b>Rename on a job you're already doing.</b>{' '}Renaming costs 1 level and doesn't add an anvil use if you do it in the same job.</li>
-                    <li><b>Grindstones are free but wipe enchantments.</b>{' '}Fine for plain tools; never for gear with Mending or Protection.</li>
-                    <li><b>Wood, stone and gold are cheap to remake.</b>{' '}Crafting a new one is often quicker than repairing it.</li>
-                  </ul>
-                </div>
-              </div>
-              <aside className="mct-out pt-out" aria-label="Repair options">
-                <div className="rep-head" id="repHead">
-                  <span className="pt-slot rep-icon"><img src={u(iconOf(s.item, s.mat))} alt="" />{d < m ? <span className="rep-mini"><i style={{ width: Math.round(d / m * 13) / 13 * 100 + '%', background: barColor(d, m) }} /></span> : null}</span>
-                  <div><b>{title}</b><span>{d} / {m} ({Math.round(d / m * 100)}%)</span></div>
-                  <Bar d={d} m={m} />
-                </div>
-                <ol className="rep-methods" id="repMethods">
-                  {methods.map(x => (
-                    <li key={x.key} className={'rep-method' + (x.key === best ? ' is-best' : '')}>
-                      <div className="rep-m-head"><img src={u(x.img)} alt="" /><b>{x.name}</b>{x.key === best ? <em>Best here</em> : null}<strong>{x.costTxt}</strong></div>
-                      <Bar d={x.after} m={m} before={d} />
-                      <div className="rep-m-foot"><span>{x.after} / {m} <small>+{x.after - d}</small></span><small>{x.detail}</small></div>
-                      {x.warn ? <p className="rep-warn">{x.warn}</p> : null}
-                    </li>
-                  ))}
-                </ol>
-                <p className="crd-hint rep-nomat" id="repNoMat" hidden={!!mat}>{mat ? '' : nameOf(s.item) + ' has no repair material: combine two of them, or use Mending.'}</p>
-                <ul className="pt-notes">
-                  <li>Durability values are Java Edition 26.3. The grey part of each bar is what the item had before.</li>
-                  <li>A job of 40 levels or more shows Too Expensive! in Survival.</li>
-                </ul>
-              </aside>
-            </div>
+    <ToolPage title="Repair Calculator" intro="Set how worn your item is and see the cheapest repair.">
+      <Bench label="Tool repair calculator" className="mb--pin rp" left={<>
+        <div className="mb-stage rp-stage" style={{ '--wall': `url(${u('/minecrafticons/blocks/polished_deepslate.png')})` } as React.CSSProperties}>
+          <div className="rp-item">
+            <img src={u(iconOf(s.item, s.mat))} alt="" />
+            <b>{title}</b>
+            <span className="rp-bar"><i style={{ width: s.cur / m * 100 + '%', background: barColor(s.cur, m) }} /></span>
+            <p>{num(s.cur)} of {num(m)} durability</p>
+            {best && <p className="rp-best">{best.name}<em>{best.cost}</em></p>}
+          </div>
+        </div>
+        <div className="rp-ways">
+          <h2>{best ? 'Ways to repair it' : 'Nothing to repair'}</h2>
+          {!best && <p className="mb-hint">It is at full durability.</p>}
+          <ol>
+            {list.map((x, i) => (
+              <li key={x.key} data-best={i === 0 || undefined}>
+                <span className="mb-slot"><img src={x.img} alt="" /></span>
+                <div><b>{x.name}</b><small>{[i === 0 && 'Best for this item', x.after < m && `Only up to ${num(x.after)}`, x.note].filter(Boolean).join('. ')}</small></div>
+                <strong>{x.cost}{x.levels >= TOO_MUCH && <small>Too expensive in Survival</small>}</strong>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </>}>
+        <Group title="Item" note={nameOf(s.item)}>
+          <div className="mk-chest rp-items">
+            {ITEMS.map(it => <button key={it.id} type="button" className="mk-cell" data-item={it.id} aria-pressed={s.item === it} aria-label={nameOf(it)} title={nameOf(it)} onClick={() => pickItem(it)}><img src={u(iconOf(it, it.kind === 'armor' ? 'iron' : 'diamond'))} alt="" /></button>)}
+            <span className="mk-cell" />
+          </div>
+        </Group>
+        {mats.length > 0 && <Group title="Material" note={nice(s.mat === 'golden' ? 'gold' : s.mat === 'wooden' ? 'wood' : s.mat)}>
+          <div className="mk-chest mk-chest--row">
+            {mats.map(k => <button key={k} type="button" className="mk-cell" data-mat={k} aria-pressed={s.mat === k} aria-label={nice(k)} title={nice(k)} onClick={() => pickMat(k)}><img src={u(iconOf(s.item, k))} alt="" /></button>)}
+          </div>
+        </Group>}
+        <Group title="Durability left">
+          <Range label={'Your ' + what} value={s.cur} min={1} max={m} set={cur => set(x => ({ ...x, cur }))} />
+          <Range label={'Another ' + (/s$/.test(what) ? 'pair' : 'one') + ' to combine with it'} value={s.other} min={1} max={m} set={other => set(x => ({ ...x, other }))} />
+        </Group>
+        <Group title="Its past">
+          <div className="mb-switch"><span>Past anvil uses<small>{s.uses ? `Adds ${levels(pen(s.uses))} to each anvil job` : 'Each one makes the next cost more'}</small></span><Stepper label="Past anvil uses" value={s.uses} max={6} set={uses => set(x => ({ ...x, uses }))} /></div>
+          <Switch label="It has enchantments to keep" on={s.enchanted} set={enchanted => set(x => ({ ...x, enchanted }))} />
+        </Group>
+      </Bench>
+      <section className="mb-more" aria-labelledby="rp-all">
+        <h2 className="ct-title" id="rp-all">How long everything lasts</h2>
+        <p>Blocks broken, hits or uses until it breaks. Unbreaking III makes a tool last about four times as long.</p>
+        <div className="mb-lists">
+          <section className="mb-list"><h3><img src={itemPic('diamond_pickaxe')} alt="" />Any tool or sword</h3>
+            <ul className="rp-bars">{Object.entries(TOOL).sort((a, b) => b[1][0] - a[1][0]).map(([k, [n, mat]]) => <li key={k} style={{ '--n': n / TOOL.netherite[0] } as React.CSSProperties}><img src={itemPic(mat)} alt="" /><b>{nice(k === 'golden' ? 'gold' : k === 'wooden' ? 'wood' : k)}</b><i /><span>{num(n)}</span></li>)}</ul>
+          </section>
+          <section className="mb-list"><h3><img src={itemPic('diamond_chestplate')} alt="" />Armor</h3>
+            <table className="rp-table"><thead><tr><td />{Object.keys(SLOT).map(k => <th key={k} scope="col"><img src={itemPic('iron_' + k)} alt={nice(k)} title={nice(k)} /></th>)}</tr></thead>
+              <tbody>{Object.entries(ARM).sort((a, b) => b[1][0] - a[1][0]).map(([k, [n]]) => <tr key={k}><th scope="row">{nice(k === 'golden' ? 'gold' : k)}</th>{Object.values(SLOT).map(x => <td key={x}>{num(n * x)}</td>)}</tr>)}</tbody></table>
+          </section>
+          <section className="mb-list"><h3><img src={itemPic('elytra')} alt="" />Everything else</h3>
+            <ul className="rp-other">{GROUPS[2][1].slice().sort((a, b) => b.max! - a.max!).map(it => <li key={it.id}><img src={itemPic(it.id)} alt="" /><b>{nameOf(it)}</b><span>{num(it.max!)}</span></li>)}</ul>
           </section>
         </div>
-      </div>
+      </section>
     </ToolPage>
   );
 }

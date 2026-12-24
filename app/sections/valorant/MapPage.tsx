@@ -3,11 +3,11 @@
 // scripts/valorant-maps.py; the callout lighting, the pool badge and the tray
 // scroll were valorant-maps.js.
 
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { u } from './format';
 import { Banner } from './Banner';
 import { MAP_ICON, mapPic, maps, modeInfo, modeName, useRankedPool, when, type CalloutGroup, type VMap } from './maps';
-import { Section } from './Section';
+import { Section, useTray } from './Section';
 
 const groupCode = (title: string) => (/^[ABC] site$/.test(title) ? title[0] : title);
 
@@ -77,20 +77,7 @@ export function MapPage({ m }: { m: VMap }) {
   const name = m.name;
   const inPool = live ? live.has(name) : undefined;
 
-  // The tray of maps scrolls itself so this map's tab is in view (Ascent sits far right).
-  const tray = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    // Again once the web fonts are in, since they change the tabs' widths (today's
-    // page measured before that, so it stopped short of the middle).
-    const centre = () => {
-      const here = tray.current?.querySelector<HTMLElement>(':scope > [aria-current="page"]');
-      if (here) here.parentElement!.scrollLeft = here.offsetLeft - (here.parentElement!.clientWidth - here.offsetWidth) / 2;
-    };
-    centre();
-    let on = true;
-    document.fonts?.ready.then(() => on && centre());
-    return () => { on = false; };
-  }, [m]);
+  const tray = useTray(m);
 
   const groups = m.callouts;
   const placed = groups.some(g => g.items.some(c => c.spots.length));

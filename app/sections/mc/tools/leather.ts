@@ -12,43 +12,38 @@ export function scale(r: number, g: number, b: number, mx: number, n: number) {
   return (ch(ar) << 16) | (ch(ag) << 8) | ch(ab);
 }
 
-export function mix(base: number | null, dyes: number[]) {
-  let r = 0, g = 0, b = 0, mx = 0, n = 0;
-  const add = (c: number) => { const R = (c >> 16) & 255, G = (c >> 8) & 255, B = c & 255; mx += Math.max(R, G, B); r += R; g += G; b += B; n++; };
-  if (base != null) add(base);
-  dyes.forEach(add);
-  return n ? scale(r, g, b, mx, n) : base;
+/** The colour new leather comes out in, from the dyes put in with it. */
+export function mix(dyes: number[]) {
+  let r = 0, g = 0, b = 0, mx = 0;
+  for (const c of dyes) { const R = (c >> 16) & 255, G = (c >> 8) & 255, B = c & 255; mx += Math.max(R, G, B); r += R; g += G; b += B; }
+  return scale(r, g, b, mx, dyes.length);
 }
 
-/** One mix: how many of each of the 16 dyes, per craft. */
-export interface Mix { d: number; color: number; steps: number[][]; n: number }
+/** One craft: how many of each of the 16 dyes (n in all) and the colour it gives. */
+export interface Mix { d: number; color: number; dyes: number[]; n: number }
 
-/** The best dye mixes for a colour: every mix of 1 to 8 dyes on new armor (735,000), then 1 to 3
- *  more dyes on each of the best few for a second craft. */
-export function find(cols: number[], target: number, near: (a: number, b: number) => number): Mix[] {
-  const best: Mix[] = [];
-  const keep = (list: Mix[], item: Mix, size: number) => {
-    for (let k = 0; k < list.length; k++) if (list[k].color === item.color) { if (item.n < list[k].n) list[k] = item; return; }
-    if (list.length >= size && item.d >= list[list.length - 1].d) return;
-    list.push(item); list.sort((a, b) => a.d - b.d);
-    if (list.length > size) list.pop();
+const KEEP = 12; // per list, for the caller to rank by a better colour distance
+/** The closest mixes for a colour, by number of dyes: [n] = n dyes on new armor, 1 to 8 (all 735,000 tried).
+ *  A second craft on top was measured too: it never came closer than one craft with the right dyes. */
+export function find(cols: number[], target: number, near: (a: number, b: number) => number): Mix[][] {
+  const out: Mix[][] = Array.from({ length: 9 }, () => []);
+  const dyes: number[] = new Array(16).fill(0);
+  const hit = (color: number, n: number) => {
+    const list = out[n], d = near(color, target);
+    if ((list.length >= KEEP && d >= list[KEEP - 1].d) || list.some(x => x.color === color)) return;
+    list.push({ d, color, dyes: dyes.slice(), n });
+    list.sort((a, b) => a.d - b.d);
+    if (list.length > KEEP) list.pop();
   };
-  const counts: number[] = new Array(16).fill(0);
-  const walk = (i: number, left: number, r: number, g: number, b: number, mx: number, n: number, min: number, hit: (c: number, n: number) => void) => {
-    if (n > min) hit(scale(r, g, b, mx, n), n);
-    if (i === 16 || left === 0) return;
+  const walk = (i: number, left: number, r: number, g: number, b: number, mx: number, n: number) => {
+    if (i === 16 || left === 0) { if (n) hit(scale(r, g, b, mx, n), n); return; }
+    const c = cols[i], R = (c >> 16) & 255, G = (c >> 8) & 255, B = c & 255, M = Math.max(R, G, B);
     for (let k = 0; k <= left; k++) {
-      counts[i] = k;
-      const c2 = cols[i], R = (c2 >> 16) & 255, G = (c2 >> 8) & 255, B = c2 & 255, M = Math.max(R, G, B);
-      walk(i + 1, left - k, r + R * k, g + G * k, b + B * k, mx + M * k, n + k, min, hit);
+      dyes[i] = k;
+      walk(i + 1, left - k, r + R * k, g + G * k, b + B * k, mx + M * k, n + k);
     }
-    counts[i] = 0;
+    dyes[i] = 0;
   };
-  walk(0, 8, 0, 0, 0, 0, 0, 0, (c, n) => keep(best, { d: near(c, target), color: c, steps: [counts.slice()], n }, 60));
-  const two = best.slice();
-  for (const base of best) {
-    const R0 = (base.color >> 16) & 255, G0 = (base.color >> 8) & 255, B0 = base.color & 255, M0 = Math.max(R0, G0, B0);
-    walk(0, 3, R0, G0, B0, M0, 1, 1, (c, n) => keep(two, { d: near(c, target), color: c, steps: [base.steps[0], counts.slice()], n: base.n + n - 1 }, 60));
-  }
-  return two;
+  walk(0, 8, 0, 0, 0, 0, 0);
+  return out;
 }

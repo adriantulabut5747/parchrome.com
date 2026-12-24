@@ -160,7 +160,7 @@ export function wrap<R extends Run>(runs: R[], max: number) {
       if (p === '\n') { lines.push([]); w = 0; continue; }
       if (!p) continue;
       const pw = width([{ text: p, bold: r.bold }]);
-      if (w + pw > max && w > 0 && p !== ' ') { lines.push([]); w = 0; }
+      if (w + pw > max && w > 0 && p !== ' ') { const l = lines[lines.length - 1]; if (l[l.length - 1]?.text === ' ') l.pop(); lines.push([]); w = 0; } // the game drops the space it breaks at
       if (p === ' ' && w === 0 && lines[lines.length - 1].length) continue;
       lines[lines.length - 1].push({ ...r, text: p });
       w += pw;

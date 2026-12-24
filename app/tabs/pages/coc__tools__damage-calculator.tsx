@@ -2,11 +2,13 @@
 // It's drawn once; the page's own code (its modules in ../wires) fills it in after it shows.
 
 import { ToolBanner } from '~/sections/coc/Banner';
+import '~/sections/coc/tracker/record.css';
+import '~/sections/coc/damage-calc.css';
 
 export function Body() {
   return (
     <>
-      <div className="coc-content">
+      <div className="coc-content dc-page">
         <ToolBanner title="Damage calculator" icon="/clashofclans/buildings/cannon/15.webp" about="Spell damage">
           Pick your spells and hero equipment, and see what they leave of every building and hero.
         </ToolBanner>
@@ -45,16 +47,7 @@ export function Body() {
             <div className="dc-attack-body" id="dcAttackBody">
               <div className="dc-attack-inner">
                 <header className="dc-head">
-                  <div>
-                    <h2 className="dc-title" id="dc-attack-title">Your attack</h2>
-                    <div className="cv-say">
-                      <img className="cv-face" src="/images/coc/villager/face-flat.webp" alt="" width="44" height="44" decoding="async" />
-                      <p>
-                        <b>Villager</b>
-                        Choose the spells and hero equipment you’re bringing. Each starts at your Town Hall’s max level, and you can lower it.
-                      </p>
-                    </div>
-                  </div>
+                  <h2 className="dc-title" id="dc-attack-title">Your attack</h2>
                   <div className="am-ths" id="dcThs" />
                 </header>
                 <div className="dc-kit" id="dcKit" />
@@ -68,27 +61,23 @@ export function Body() {
             </div>
           </section>
           <section className="am dc-targets" aria-labelledby="dc-targets-title">
-            <header className="dc-head">
-              <div>
-                <h2 className="dc-title" id="dc-targets-title">Targets</h2>
-                <div className="cv-say">
-                  <img className="cv-face" src="/images/coc/villager/face-flat.webp" alt="" width="44" height="44" decoding="async" />
-                  <p>
-                    <b>Villager</b>
-                    Every building and hero at your Town Hall, with the hitpoints your attack leaves and whether it’s destroyed. Tap a card to see each spell’s damage, or its level to change it.
-                  </p>
-                </div>
-              </div>
-            </header>
-            <div className="dc-bar">
-              <div className="dc-cats" id="dcCats" role="tablist" aria-label="Target type" />
-              <div className="dc-find">
+            <h2 className="dc-title" id="dc-targets-title">Targets</h2>
+            <p className="dc-sub">
+              The hitpoints your attack leaves at <span id="dcAt">Town Hall 18</span>. Pick a card to see each attack’s damage.
+              <span className="dc-ph" id="dcTold">Tap the red + to add your attack.</span>
+            </p>
+            {/* The filters are the tracker's (coc/tracker/record.css, .tk-*). */}
+            <div className="dc-bar tk">
+              <div className="tk-tray" id="dcCats" role="group" aria-label="Target type" />
+              <div className="tk-look">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 16.5L21 21M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0z" /></svg>
                 <label className="am-vh" htmlFor="dcSearch">Search targets</label>
-                {' '}
-                <input id="dcSearch" className="dc-search" type="search" placeholder="Search buildings" autoComplete="off" spellCheck="false" />
-                {' '}
-                <button type="button" className="dc-sort" id="dcSort" aria-pressed="false" />
+                <input id="dcSearch" type="search" placeholder="Search" autoComplete="off" spellCheck="false" />
               </div>
+              <button type="button" className="tk-key" id="dcSort" aria-pressed="false" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h5" /></svg>
+                <span>Most damaged</span>
+              </button>
             </div>
             <div className="dc-grid" id="dcGrid" aria-busy="true">
               <div className="dc-skel" />
@@ -98,7 +87,7 @@ export function Body() {
               <div className="dc-skel" />
               <div className="dc-skel" />
             </div>
-            <p className="dc-foot" id="dcFoot" />
+            <div className="dc-foot" id="dcFoot" />
           </section>
         </div>
       </div>

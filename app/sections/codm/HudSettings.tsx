@@ -18,7 +18,7 @@ const FINGER_ORDER: Finger[] = ['lt', 'rt', 'li', 'ri'];
 
 // x and y = the button's centre in % of the screen, size = its width in % of the screen's width.
 const MOVE: Btn = { name: 'Move', x: 15, y: 66, size: 17, finger: 'lt', big: true };
-const LAYOUTS: Record<Count, { name: string; tab: string; text: string; mode: string; buttons: Btn[] }> = {
+export const LAYOUTS: Record<Count, { name: string; tab: string; text: string; mode: string; buttons: Btn[] }> = {
   2: {
     name: 'Two thumbs',
     tab: '2 fingers',

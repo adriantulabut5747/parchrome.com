@@ -54,7 +54,8 @@ const MIN = 0.5;
 /** Best first. By wins, heroes with too few games go last, so a lucky streak can't lead. */
 export const ranked = (f: typeof win, r: Rank) => [...ALL].sort((a, b) => (f === win ? +few(a, r) - +few(b, r) : 0) || f(b, r) - f(a, r));
 export const bans = (r: Rank, n: number) => ranked(ban, r).slice(0, n);
-export const best = (r: Rank) => ranked(win, r).find(i => pick(i, r) >= MIN)!;
+/** The strongest hero at a rank, or in one lane, going by each hero's main lane so nobody is named twice. */
+export const best = (r: Rank, lane?: Lane) => ranked(win, r).find(i => pick(i, r) >= MIN && (!lane || H[i].l[0] === lane))!;
 /** The last 3 days against the last 30 at the same rank, heroes with enough picks only. */
 export const movers = (n: number, r: Rank) => {
   const m = ALL.filter(i => pick(i, r) >= MIN).map(i => [i, +(win(i, r) - MONTH[r][i]).toFixed(1)] as [number, number]).sort((a, b) => b[1] - a[1]);
@@ -67,7 +68,7 @@ export const usual = (i: number, r: Rank) => MONTH[r][i];
 export type Sort = 'pick' | 'win' | 'ban';
 export const TIERS = ['S', 'A', 'B', 'C', 'D', 'E'];
 export const SORTS: Record<Sort, { tab: string; f: typeof win; from: number[] }> = {
-  pick: { tab: 'Most picked', f: pick, from: [2, 1.2, 0.8, 0.5, 0.25, 0] },
+  pick: { tab: 'Most picked', f: pick, from: [2, 1.5, 1, 0.5, 0.25, 0] },
   win: { tab: 'Win rate', f: win, from: [54, 52, 50, 48, 46, 0] },
   ban: { tab: 'Most banned', f: ban, from: [30, 10, 4, 1.5, 0.5, 0] },
 };
