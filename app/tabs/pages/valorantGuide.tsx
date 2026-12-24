@@ -61,5 +61,8 @@ export const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) =
   </table></div>
 );
 export const Start = ({ steps }: { steps: string[] }) => <div className="ap-note"><b>Quick Start</b>{' '}<ol>{steps.map(s => <li key={s}>{s}</li>)}</ol></div>;
+/** A picture with one plain line under it. A phone screenshot is 20:9, so the frame is too. */
+export const Fig = ({ src, alt, children }: { src: string; alt: string; children: string }) =>
+  <figure className="ap-fig"><img src={u(src)} width="1600" height="720" alt={alt} loading="lazy" decoding="async" /><figcaption>{children}</figcaption></figure>;
 /** A link in the text to one of our pages: plain words, no icon or box (Adrian, Dec 23 2026). */
 export const To = ({ href, children }: { href: string; children: ReactNode }) => <a href={u(href)}>{children}</a>;
