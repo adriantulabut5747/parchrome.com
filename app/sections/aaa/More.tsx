@@ -1,0 +1,40 @@
+// Four smaller parts every game has: tips before you start, where players stop, what an item is for, and a challenge.
+import { useState, type ReactNode } from 'react';
+import { Icon, Key, matches, None, Search, Seg, to } from './ui';
+
+/** Short tips, spoiler-free. [title, text] */
+export const Tips = ({ tips }: { tips: readonly (readonly [title: string, text: ReactNode])[] }) => (
+  <ol className="aa-tips">{tips.map(([b, text]) => <li key={b} className="aa-box"><b>{b}</b><p>{text}</p></li>)}</ol>
+);
+
+/** Where players stop: the share of Steam players who got that far, and the guide that gets you past it. */
+export interface Stop { name: string; /** Percent of Steam players: 20.8 */ pct: number; what: ReactNode; href?: string; link?: string }
+export const Stops = ({ stops }: { stops: readonly Stop[] }) => (
+  <ol className="aa-box aa-stops">{stops.map(s => (
+    <li key={s.name}><div className="aa-stops-n"><b>{s.pct}%</b><i aria-hidden="true"><u style={{ width: s.pct + '%' }} /></i></div><div><b>{s.name}</b><p>{s.what}</p></div>{s.href && <a className="aa-key is-small" {...to(s.href)}>{s.link ?? 'Get past it'}<Icon n="go" /></a>}</li>
+  ))}</ol>
+);
+
+/** What is this item for: tap one and see who wants it or what it does. */
+export interface Item { name: string; kind?: string; img?: string; /** What it does, or who wants it. */ use: ReactNode; /** Where it comes from. */ from?: ReactNode; keep?: 'keep' | 'sell' | 'use'; also?: string; href?: string; link?: string }
+export function ItemFor({ items, what = 'items' }: { items: readonly Item[]; what?: string }) {
+  const [q, setQ] = useState(''), [kind, setKind] = useState(''), [on, pick] = useState(items[0].name), kinds = [...new Set(items.flatMap(x => x.kind ?? []))];
+  const list = items.filter(x => (!kind || x.kind === kind) && matches([x.name, x.kind, x.also].join(' '), q)), it = list.find(x => x.name === on) ?? list[0];
+  return (
+    <div className="aa-item">
+      <div className="aa-tools"><Search what={items.length + ' ' + what} value={q} set={setQ} />{kinds.length > 1 && <Seg label="Kind" items={[['', 'All'], ...kinds.map(k => [k, k] as const)]} value={kind} pick={setKind} />}</div>
+      {it ? <div className="aa-item-row">
+        <ul className="aa-item-l">{list.map(x => <li key={x.name}><button type="button" aria-pressed={x === it} onClick={() => pick(x.name)}>{x.img && <img src={x.img} alt="" loading="lazy" width="32" height="32" />}{x.name}</button></li>)}</ul>
+        <article className="aa-box aa-item-c" aria-live="polite"><h3>{it.name}</h3>{it.keep && <small className="aa-tag">{it.keep === 'keep' ? 'Keep it' : it.keep === 'sell' ? 'Safe to sell' : 'Use it'}</small>}<div>{it.use}</div>{it.from && <dl><div><dt>Where it comes from</dt><dd>{it.from}</dd></div></dl>}{it.href && <a className="aa-link" {...to(it.href)}>{it.link ?? 'Read more'}<Icon n="go" /></a>}</article>
+      </div> : <None clear={() => { setQ(''); setKind(''); }}>Nothing fits that.</None>}
+    </div>
+  );
+}
+
+/** One tap for a new way to play it again. */
+export interface Dare { name: string; rules: ReactNode; hard?: string }
+export function Challenge({ dares }: { dares: readonly Dare[] }) {
+  const [i, set] = useState(0), d = dares[i];
+  const next = () => set(n => (n + 1 + Math.floor(Math.random() * (dares.length - 1))) % dares.length);
+  return <div className="aa-box aa-dare"><div key={i} aria-live="polite"><h3>{d.name}{d.hard && <small className="aa-tag">{d.hard}</small>}</h3><div>{d.rules}</div></div><Key red icon="dice" onClick={next}>Another one</Key></div>;
+}
