@@ -233,6 +233,8 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
 - Arrow keys that do nothing in a panel that just opened: it opens with its X in focus, outside the part that listens for them.
 - A link inside an opened card ("Series") that adds to the filters already on: one result where the visitor expects the whole series.
 - A guess written as a fact where the source is silent ("Came with an event" for 228 skins it only calls limited): say what the source says.
+- A filter that stays on screen, tapped far down a list: the new list is shorter and the visitor lands at the footer. Start it from its top
+  (`useBackUp` in `app/sections/ml/useLook.ts`), after the new list is drawn, not before.
 - A panel with its own width from 701 up while tablets get the bottom sheet up to 970: a gap down one side at 768.
 
 ## 4. Rate it

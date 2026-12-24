@@ -7,6 +7,7 @@ import { ban, BEST, few, H, ix, pick, plays, RANKS, rankName, ranked, slug, usua
 import { beats, losesTo } from './pairs';
 import { Arrow, badge, Face, Field, HeroFind, KindTabs, heroLink, LaneIco, Say, splash, toolLink } from './parts';
 import './tools.css';
+import './phone.css';
 
 /** Title, one sentence, the page's main control and a line from Dori, over a hero's own splash art, or over a wide picture (`pic`, 16:9). */
 export const Top = ({ title, sub, art, pic, say, children }: { title: string; sub: ReactNode; art?: string; pic?: string; say?: ReactNode; children?: ReactNode }) => (
