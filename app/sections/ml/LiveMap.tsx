@@ -6,6 +6,7 @@ import { Beast, Close, Land, Swirl } from './Land';
 import { along, clock, length, smooth, TURRETS, turretName, type Pt } from './plan';
 import { BASE, comes, END, MINIONS, moment, MOMENTS, ROADS, THINGS, TOWERS, waves, type Taken } from './things';
 import { PC, PHONE, see, type View } from './view';
+import { useLook } from './useLook';
 import './plan.css';
 import './map.css';
 
@@ -20,7 +21,7 @@ const side = (o: { p: Pt; foe?: boolean }, x: { at: unknown[]; k: string }) => (
 type Sel = { kind: 'thing'; id: string } | { kind: 'tower'; id: string } | { kind: 'base'; id: string } | null;
 
 export function LiveMap() {
-  const [t, setT] = useState(120), [on, setOn] = useState(false), [fast, setFast] = useState(true), [sel, setSel] = useState<Sel>(null), [taken, setTaken] = useState<Taken>({});
+  const [t, setT] = useState(120), [on, setOn] = useState(false), [fast, setFast] = useState(true), [sel, setSel] = useState<Sel>(null), { look, root } = useLook('mb pl mp'), [taken, setTaken] = useState<Taken>({});
   const now = useRef(120), slide = useRef<HTMLInputElement>(null), face = useRef<HTMLElement>(null), board = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), view = useRef<View>(PC), top = useRef<HTMLElement>(null);
 
   const draw = useCallback(() => { // the minions, the clock and the slider move without React
@@ -80,7 +81,7 @@ export function LiveMap() {
   }, [from, t, taken]);
 
   return (
-    <div className="mb pl mp">
+    <div {...root}>
       <section className="pl-top" aria-labelledby="mpT" ref={top}>
         <header className="pl-head"><h1 className="tp-t" id="mpT">Map and timers</h1></header>
         <div className="pl-board" ref={board} onClick={tap}>
@@ -109,7 +110,7 @@ export function LiveMap() {
           : <p>Nothing new. Everything is on the map, and it comes down to the next fight.</p>}
       </section>
 
-      <Everything show={show} />
+      <Everything show={show} keys={look === 'b'} />
       <span className="sr" aria-live="polite">{on ? '' : `${clock(t)}. ${k < 0 ? '' : MOMENTS[k].say}`}</span>
     </div>
   );
@@ -167,10 +168,13 @@ const Group = ({ name, list, show }: { name: string; list: typeof THINGS; show: 
 );
 
 /** The whole list. It never changes, so the running clock leaves it alone. */
-const Everything = memo(function Everything({ show }: { show: (s: Sel) => void }) {
+const Everything = memo(function Everything({ show, keys }: { show: (s: Sel) => void; keys?: boolean }) {
+  const [at, setAt] = useState(0);
   return (
-    <section className="mp-all" aria-labelledby="mpA">
+    <section className="mp-all" data-at={at} aria-labelledby="mpA">
       <h2 className="pl-h" id="mpA">Everything on the map</h2>
+      {keys && <><div className="lo-keys ph-only" role="group" aria-label="Where on the map">{['River', 'Jungle', 'Lanes'].map((n, k) => <button key={n} type="button" aria-pressed={k === at} onClick={() => setAt(k)}>{n}</button>)}</div>
+        <p className="mp-cols ph-only" aria-hidden="true"><span>First</span><span>{at === 2 ? 'Every' : 'Back after'}</span></p></>}
       <div>
         <Group name="River" list={THINGS.slice(0, 5)} show={show} />
         <Group name="Jungle" list={THINGS.slice(5)} show={show} />

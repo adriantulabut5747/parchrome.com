@@ -8,6 +8,7 @@ import { plural, TAKEN } from './data';
 import { Arrow, badgeOf, Head, Say, Tabs, toolLink } from './parts';
 import { account, keep, NOBODY, profile, read, seen, sendCode, signIn, signOut, typed, undone, type Fail, type Log, type Saved, type Who } from './rank';
 import { WarRoom } from './WarRoom';
+import { useLook } from './useLook';
 import './rank.css';
 
 const SAYS: Record<Fail, string> = {
@@ -128,7 +129,8 @@ const since = (log: Log, from: number): Log => { const k = log.findLastIndex(p =
 const steps = (log: Log) => log.slice(1).map(([, id], k) => rankOf(id)!.star - rankOf(log[k][1])!.star);
 const Fact = ({ name, children }: { name: string; children: ReactNode }) => <div><dt>{name}</dt><dd>{children}</dd></div>;
 
-const Story = memo(function Story({ log, now, sample }: { log: Log; now: number; sample: boolean }) {
+const Story = memo(function Story({ log, now, sample, few }: { log: Log; now: number; sample: boolean; few?: boolean }) {
+  const [every, setEvery] = useState(false); // choice B: the last five changes, then a key for all
   const [span, setSpan] = useState<Span>('all'), part = span === 'all' ? log : since(log, now - +span * DAY), by = steps(part), up = by.filter(n => n > 0).reduce((a, b) => a + b, 0), down = -by.filter(n => n < 0).reduce((a, b) => a + b, 0);
   const next = nextOf(log.at(-1)![1]), pace = (up - down) / Math.max(1, (now - part[0][0]) / DAY), eta = next && pace > 0 ? now + (Math.max(1, next.left) / pace) * DAY : 0;
   const best = part.reduce((a, b) => (rankOf(b[1])!.star > rankOf(a[1])!.star ? b : a));
@@ -143,7 +145,8 @@ const Story = memo(function Story({ log, now, sample }: { log: Log; now: number;
           <Fact name="Highest"><b>{full(best[1])}</b></Fact><Fact name={next ? `${next.name} at this pace` : 'Next rank'}><b>{!next ? 'None left' : !eta ? 'Not like this' : eta - now > 365 * DAY ? 'Over a year' : `About ${day(eta)}`}</b></Fact>
         </dl>
         <Climb key={span} log={part} now={now} />
-        <ol className="rk-log">{rows.map(r => <li key={r.t}><Badge name={rankOf(r.id)!.name} s={36} /><b>{full(r.id)}</b><span className={r.by == null ? '' : r.by < 0 ? 'is-down' : 'is-up'}>{r.by == null ? 'First look' : move(r.by)}</span><time>{time(r.t)}</time></li>)}</ol>
+        <ol className={'rk-log' + (few && !every ? ' is-few' : '')}>{rows.map(r => <li key={r.t}><Badge name={rankOf(r.id)!.name} s={36} /><b>{full(r.id)}</b><span className={r.by == null ? '' : r.by < 0 ? 'is-down' : 'is-up'}>{r.by == null ? 'First look' : move(r.by)}</span><time>{time(r.t)}</time></li>)}</ol>
+        {few && !every && rows.length > 5 && <button type="button" className="mb-key rk-every ph-only" onClick={() => setEvery(true)}>All {rows.length} changes</button>}
       </div>}
     </section>
   );
@@ -167,7 +170,7 @@ const SHOW = [1, 1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1];
 const example = (now: number): Log => { let s = 90; return [[now - (SHOW.length + 1) * 0.8 * DAY, idOf(s)], ...SHOW.map((d, k) => [now - (SHOW.length - k) * 0.8 * DAY, idOf(s += d)] as [number, number])]; };
 
 export function RankTracker() {
-  const on = useHydrated(), saved = useMemo(() => (on ? read() : NOBODY), [on]), today = useMemo(() => (on ? Date.now() : TAKEN), [on]);
+  const { look: choice, root } = useLook('mb lw rk'), on = useHydrated(), saved = useMemo(() => (on ? read() : NOBODY), [on]), today = useMemo(() => (on ? Date.now() : TAKEN), [on]);
   const [mine, setMine] = useState<Saved>(), [busy, setBusy] = useState(false), [note, setNote] = useState(''), [form, setForm] = useState(false), [way, setWay] = useState<'code' | 'hand'>('code'), [lost, setLost] = useState(false);
   const me = mine ?? saved, put = (s: Saved) => setMine(keep(s)), who = me.who, hand = who?.id === 0;
   const look = async (pass: string) => put(seen(read(), pass, await profile(pass), Date.now()));
@@ -187,7 +190,7 @@ export function RankTracker() {
   const say = sample ? 'I only look at your rank. I never ask for a password. N-\u2060never ever.' : !r ? 'No rank? That is f-fine. Everyone starts there.' : !last ? 'Saved. Now go and play. I will w-wait here.' : last > 0 ? 'You went up. I saw it. I was w-watching.' : 'It is only one red lamp. The next one is y-yours.';
   const code = <SignIn who={hand ? null : who} note={form ? '' : note} on={async pass => { await look(pass); setForm(false); setNote(''); }} back={who ? () => setForm(false) : undefined} />;
   return (
-    <div className="mb lw rk">
+    <div {...root}>
       <WarRoom title="Rank tracker" sub="See your rank, then watch your climb." lamps={lamps} board={<Board id={rank} sample={sample} />}>
         <div className="lw-form mb-box">
           {!who || form ? <>
@@ -203,7 +206,7 @@ export function RankTracker() {
         </div>
         <Say>{say}</Say>
       </WarRoom>
-      {(sample || own.length > 0) && <Story log={log} now={now} sample={sample} />}
+      {(sample || own.length > 0) && <Story log={log} now={now} sample={sample} few={choice === 'b'} />}
       <p className="tl-note tl-note--page">Win rate and past matches are missing because Moonton closed the service that shared them on June 30, 2026. Signing out keeps your graph. Data from <a href="https://arena.rone.dev" target="_blank" rel="noopener">Rone Arena API</a>. Game data © Moonton. Parchrome is not part of Moonton.</p>
     </div>
   );

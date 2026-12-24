@@ -39,7 +39,7 @@
 /* ---------- what to roll ---------- */
 .hr { overflow-anchor: none; } /* the list of a new team must not push the board out of sight */
 .hr .lw-form { gap: 14px; }
-.hr .cx-roles .mb-ico { width: 22px; height: 22px; }
+.hr .cx-roles .mb-ico { display: block; width: 22px; height: 22px; } /* phones hide the lane icons beside a name: here there is none */
 .hr-set > span { display: flex; align-items: center; justify-content: space-between; height: 22px; margin-bottom: 6px; font: 500 14.5px/1.2 'Sora', sans-serif; color: #d4d6da; }
 .hr-set > span i { flex: 1; margin-left: 8px; font-style: normal; font-weight: 400; font-size: 13.5px; color: #a2a7b0; }
 .hr-set .mb-tabs { display: flex; } .hr-set .cx-roles { padding: 4px 0; }

@@ -4,7 +4,8 @@ import builds from '~/data/ml-builds.json';
 import { useHydrated } from '~/shell/useHydrated';
 import { ban, BEST, few, H, ix, KINDS, LANES, pick, plays, plural, ranked, win, type By, type Lane } from './data';
 import { emblem } from './emblems';
-import { calm, Face, Field, Head, heroLink, KindIco, LaneIco, Say, splash, Swap, Tabs } from './parts';
+import { calm, Face, Field, Head, heroLink, KindIco, KindTabs, LaneIco, Say, splash, Swap, Tabs } from './parts';
+import { useLook, type Look } from './useLook';
 import { WarRoom } from './WarRoom';
 import './roulette.css';
 
@@ -49,14 +50,15 @@ function useOut() {
 }
 
 /** Every hero, to leave out or put back. On its own, so the lamps of a roll don't redraw it. */
-const Wheel = memo(function Wheel({ out, setOut }: { out: Set<number>; setOut: (l: Iterable<number>) => void }) {
-  const [q, setQ] = useState(''), list = ABC.filter(i => H[i].n.toLowerCase().includes(q.trim().toLowerCase()));
+const Wheel = memo(function Wheel({ out, setOut, look }: { look: Look; out: Set<number>; setOut: (l: Iterable<number>) => void }) {
+  const [q, setQ] = useState(''), [by, setBy] = useState<By>('lane'), [kind, setKind] = useState('Roam'), t = q.trim().toLowerCase(), list = ABC.filter(i => (look === 'b' && !t ? plays(i, kind) : H[i].n.toLowerCase().includes(t)));
   const flip = (id: number) => { const s = new Set(out); if (!s.delete(id)) s.add(id); setOut(s); };
   return (
     <section className="mb-sec" id="wheel" aria-labelledby="hrW">
       <Head id="hrW" title="Heroes in the wheel" sub="Tap a hero you do not own to leave them out."
         action={<div className="lw-set"><button type="button" className="mb-key" disabled={!out.size} onClick={() => setOut([])}>All in</button><button type="button" className="mb-key" disabled={out.size === H.length} onClick={() => setOut(H.map(x => x.id))}>All out</button></div>} />
       <div className="hr-wheel mb-box"><Field label="Find a hero" hint="Find a hero" value={q} on={setQ} />
+        {look === 'b' && <div className="ph-only"><KindTabs by={by} setBy={setBy} value={t ? 'All' : kind} on={k => { setKind(k); setQ(''); }} /></div>}
         <ul>{list.map(i => <li key={i}><button type="button" aria-pressed={!out.has(H[i].id)} onClick={() => flip(H[i].id)}><Face i={i} s={52} /><span>{H[i].n}</span></button></li>)}
           {!list.length && <li className="hg-none">No hero is called that. Check the spelling.</li>}</ul></div>
     </section>
@@ -71,6 +73,7 @@ function word(c: Card): string {
 }
 
 export function RoulettePage() {
+  const { look, root } = useLook('mb lw hr');
   const [size, setSize] = useState<Size>('one'), [by, setBy] = useState<By>('lane'), [want, setWant] = useState('All'), [each, setEach] = useState<'each' | 'any'>('each');
   const [mood, setMood] = useState<Mood>('all'), [again, setAgain] = useState<'yes' | 'no'>('yes'), [used, setUsed] = useState<number[]>([]), [out, setOut] = useOut();
   const [cards, setCards] = useState<Card[]>(() => { const i = ranked(win, BEST).find(x => !few(x, BEST) && x !== ix('Dori'))!; return [card(i, H[i].l[0])]; }), [step, setStep] = useState(0);
@@ -118,7 +121,7 @@ export function RoulettePage() {
   const say = !rolled ? (one ? `${h.n} just happens to stand here. Roll for your own.` : 'The board is ready. I w-will not look.') : spin ? 'Wait for it...'
     : one ? word(first) : cards.length ? (cards.some(c => H[c.hero].n === 'Dori') ? 'I am on the list? N-nobody told me.' : size === 'team' ? 'That is your team. Tap the arrows if someone does not fit.' : 'Blue on top, red below. Please be n-nice to each other.') : 'The board is ready. I w-will not look.';
   return (
-    <div className="mb lw hr">
+    <div {...root}>
       <WarRoom title="Hero roulette" sub="Let it pick a hero, a team, or a whole 5 v 5." lamps={lamps} board={<>
         {one ? (first.spin ? <div className="hr-one"><Reel key={first.hero} to={first.hero} pool={wheel} ms={2600} wide done={() => land(0)} /></div> : (
           <div className="hr-one"><a className="hr-pic" href={heroLink(first.hero)} aria-label={`${h.n}, open the guide`}><img src={splash(first.hero)} alt="" width="460" height="460" /></a>
@@ -153,7 +156,7 @@ export function RoulettePage() {
         </section>
       )}
 
-      <Wheel out={out} setOut={setOut} />
+      <Wheel out={out} setOut={setOut} look={look} />
     </div>
   );
 }

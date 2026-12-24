@@ -1,6 +1,6 @@
 /* The phone layouts Adrian picked (Dec 24 2026), on the pages whose .mb is also .ph. Phones only: PC and upright tablets keep the pages as they are. */
 .mb :is(.skn-more-y, .tl-jump) { display: none; }
-@media (min-width: 760.02px) { .mb .ph-only { display: none !important; } .mb.hx .hx-keys + .hx-sec { margin-top: 8px; } }
+@media (min-width: 760.02px) { .mb.hx .hx-keys + .hx-sec { margin-top: 8px; } }
 @media (min-width: 760.02px) and (max-width: 970px) { .mb.hx .hx-keys + .hx-sec { margin-top: 0; } }
 
 @media (max-width: 760px) {

@@ -225,6 +225,9 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
   restyled the page up to `html` and laid it all out again, 167 ms a letter on a slow phone. Keep the element, change its text.
 - A meter that moves by `width`: a layout of the whole page on every frame. Use `transform: scaleX()`.
 - Text shrunk to fit that still ends in dots, being 0.2px too wide while `scrollWidth` says it fits: leave 2px, and look at the picture.
+- A part meant for phones only whose hide rule sits in a style file that one page doesn't load: the lobby showed a row of phone keys on PC. Compare every
+  page's boxes with the build before, at 768, 970 and 1440 too.
+- A row of empty boxes where icons belong: a rule for another page ("hide the icon beside its name") also hit keys that have only the icon.
 - The last screenshots and complaints he sent: compare with each, one by one.
 - A page in the wrong font: a new page with its own route can miss its section's style list, and everything is then drawn in Arial, which is
   narrower. Read `[...document.fonts].filter(f => f.status === 'loaded')` before measuring any text.
