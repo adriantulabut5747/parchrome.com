@@ -9,7 +9,6 @@ import { SkinLook } from './SkinLook';
 import type { Skin } from './skin';
 import { Lanes, plus, Top } from './tools';
 import { useBackUp } from './useBackUp';
-import { useLook } from './useLook';
 import './hero.css';
 
 // Moonton's own lines run long; these say what the spell is for
@@ -109,27 +108,21 @@ function Skins({ all }: { all: Skin[] }) {
   );
 }
 
-/** Phones: the keys for the page's parts stay under the top bar. In choice B they show one part at a time. */
-function useParts(look?: 'a' | 'b') {
+/** Phones show one part of the guide at a time. A link to a part ("the video shows a full set") opens it. */
+function usePart() {
   const [part, setPart] = useState('build');
-  useEffect(() => { // a link to a part ("the video shows a full set") opens it
+  useEffect(() => {
     const read = () => { const k = location.hash.slice(1); if (JUMP.some(j => j[0] === k)) setPart(k); };
     read(); addEventListener('hashchange', read); return () => removeEventListener('hashchange', read);
   }, []);
-  useEffect(() => { // as you read on, the key of the part you are in stands up
-    if (look !== 'a') return;
-    const eye = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) setPart(e.target.id || 'build'); }), { rootMargin: '-30% 0px -69% 0px' });
-    document.querySelectorAll('.hx > .tp, .hx-sec').forEach(e => eye.observe(e)); return () => eye.disconnect();
-  }, [look]);
   return [part, setPart] as const;
 }
 
 export function Hero({ i, g }: { i: number; g: HeroGuide }) {
-  const { look, root } = useLook('mb hx'), [part, setPart] = useParts(look), [skill, setSkill] = useState(0), box = useBackUp<HTMLDivElement>(look === 'b' ? part : '');
-  const spells = g.skills.flatMap(s => s.list.map((x, k) => ({ s, x, k })));
+  const [part, setPart] = usePart(), box = useBackUp<HTMLDivElement>(part);
   const { n, r } = H[i], [weak, strong, assist] = g.tips, has = (k: string) => (k === 'video' ? g.videos.length > 0 : k !== 'skins' || g.skins.length > 1); // a new hero has only its own look
   return (
-    <div {...root} data-part={part}>
+    <div className="mb hx ph" data-part={part}>
       <Top title={n} art={n} sub={g.line}>
         <p className="hx-tags"><span>{r.join(', ')}</span><Lanes i={i} /></p>
         <dl className="hx-n">
@@ -139,18 +132,17 @@ export function Hero({ i, g }: { i: number; g: HeroGuide }) {
         <nav className="mb-tabs hx-jump" aria-label="On this page">{JUMP.map(([k, t]) => has(k) && <a key={k} className="mb-tab" href={'#' + k}>{t}</a>)}</nav>
       </Top>
 
-      {look && <><div ref={box} className="hx-at ph-only" /><nav className="hx-keys ph-only" aria-label="On this page">{JUMP.map(([k, t]) => has(k) && (look === 'a' ? <a key={k} href={'#' + k} aria-current={k === part || undefined}>{t}</a>
-        : <button key={k} type="button" aria-pressed={k === part} onClick={() => setPart(k)}>{t}</button>))}</nav></>}
+      <div ref={box} className="hx-at ph-only" /><nav className="hx-keys ph-only" aria-label="On this page">{JUMP.map(([k, t]) => has(k) && (
+        <button key={k} type="button" aria-pressed={k === part} onClick={() => setPart(k)}>{t}</button>))}</nav>
       <Build i={i} g={g} />
       {has('video') && <Videos n={n} list={g.videos} />}
 
       <Sec id="skills" title="Skills." sub="Numbers are for a skill at level 1.">
         <div className="hx-order mb-box"><h3>Level these first</h3><ol>{g.order.map(s => <li key={s.label}><Pic src={s.pic} s={44} /><p><b>{s.label}</b>{s.n}</p></li>)}</ol></div>
-        {look === 'a' && <div className="hx-pick ph-only" role="group" aria-label="Skill">{spells.map(({ s, x, k }, j) => <button key={s.label + k} type="button" aria-pressed={j === skill} aria-label={x.n} onClick={() => setSkill(j)}><Pic src={x.pics[0]} s={44} /><b>{s.label}{x.again ? ' again' : ''}</b></button>)}</div>}
         <ul className="hx-skills mb-box">
-          {spells.map(({ s, x, k }, j) => (
-            <li key={s.label + k} className={j === skill ? 'is-one' : undefined}><span>{x.pics.map(p => <Pic key={p} src={p} s={x.pics.length > 1 ? 48 : 64} />)}</span><div><h3>{x.n}</h3><small>{[s.label + (x.again ? ', second form' : ''), x.cost].filter(Boolean).join('. ')}</small><Words text={x.words} /></div></li>
-          ))}
+          {g.skills.map(s => s.list.map((x, k) => (
+            <li key={s.label + k}><span>{x.pics.map(p => <Pic key={p} src={p} s={x.pics.length > 1 ? 48 : 64} />)}</span><div><h3>{x.n}</h3><small>{[s.label + (x.again ? ', second form' : ''), x.cost].filter(Boolean).join('. ')}</small><Words text={x.words} /></div></li>
+          )))}
         </ul>
       </Sec>
 

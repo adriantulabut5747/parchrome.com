@@ -11,7 +11,6 @@ import { Arrow, calm, Face, Field, Head, heroLink, KindTabs, LaneIco, splash, Ta
 import { LEVELS, ready, SPELLS, strike, TALENT, VIDEO, wait, type Spell } from './spells';
 import type { Taker } from './spells.server';
 import { Chooser, Top } from './tools';
-import { useLook } from './useLook';
 import './spells.css';
 
 const art = import.meta.glob<string>('./art/b/{s*,t821}.webp', { eager: true, query: '?url', import: 'default' });
@@ -40,6 +39,7 @@ function Detail({ s, on, level, setLevel, minute, setMinute }: { s: Spell; on: b
   );
 }
 
+const phone = () => matchMedia('(max-width: 760px)').matches;
 const YOUTUBE = 'https://www.youtube-nocookie.com', LEAD = 1.5;
 /** The spell cast in the game. All twelve are parts of one YouTube video, so its player stays: a new spell jumps to its part, and a part
  *  repeats. After a jump YouTube shows its own title for three seconds, so it starts a little early, behind the still, and over the spell's
@@ -174,8 +174,8 @@ function Simulator() {
 }
 
 /** Every hero under the spell most Mythic players take on them; the small picture is the second one they use. */
-function Everyone({ takers, only, setOnly, look }: { takers: Taker[]; only: number | null; setOnly: (i: number | null) => void; look?: 'a' | 'b' }) {
-  const [all, setAll] = useState<number[]>([]), [at, setAt] = useState<number | null>(null); // phones: the spells with every hero open, and the one spell that shows
+function Everyone({ takers, only, setOnly }: { takers: Taker[]; only: number | null; setOnly: (i: number | null) => void }) {
+  const [at, setAt] = useState<number | null>(null); // phones show one spell's heroes
   const [q, setQ] = useState(''), [by, setBy] = useState<By>('lane'), [kind, setKind] = useState('All');
   const fits = ([i, l]: Taker) => (kind === 'All' || (by === 'lane' ? l === kind : plays(i, kind))) && H[i].n.toLowerCase().includes(q.trim().toLowerCase());
   const rows = SPELLS.map((s, k) => ({ s, k, list: takers.filter(t => t[2][0][0] === k && fits(t)).sort((a, b) => H[a[0]].n.localeCompare(H[b[0]].n)) })).filter(r => r.list.length && (only === null || r.k === only)).sort((a, b) => b.list.length - a.list.length);
@@ -186,12 +186,11 @@ function Everyone({ takers, only, setOnly, look }: { takers: Taker[]; only: numb
       <div className="bs-all mb-box">
         <div className="bs-bar"><Field label="Find a hero" hint="Find a hero" value={q} on={setQ} /><KindTabs by={by} setBy={setBy} value={kind} on={setKind} />
           {only !== null && <button type="button" className="mb-key" onClick={() => setOnly(null)}>Show every spell</button>}
-          {look === 'b' && <div className="bs-keys ph-only" role="group" aria-label="Spell">{rows.map(({ s, k, list }) => <button key={k} type="button" aria-pressed={k === one} aria-label={s.n} onClick={() => setAt(k)}><Ico s={s} size={38} /><b className="mb-num">{list.length}</b></button>)}</div>}</div>
+          <div className="bs-keys ph-only" role="group" aria-label="Spell">{rows.map(({ s, k, list }) => <button key={k} type="button" aria-pressed={k === one} aria-label={s.n} onClick={() => setAt(k)}><Ico s={s} size={38} /><b className="mb-num">{list.length}</b></button>)}</div></div>
         {rows.map(({ s, k, list }) => (
-          <div className={'tr bs-row' + (all.includes(k) ? '' : ' is-short') + (k === one ? ' is-one' : '')} key={s.k}>
+          <div className={'tr bs-row' + (k === one ? ' is-one' : '')} key={s.k}>
             <h3><Ico s={s} size={52} /><span>{s.n}<small>{plural(list.length, 'pick')}</small></span></h3>
             <ul>{list.map(([i, l, sp]) => <li key={i + l}><a href={heroLink(i)} aria-label={`${H[i].n}, ${l}, ${sp.map(x => SPELLS[x[0]].n).join(', then ')}`}><span><Face i={i} s={52} />{sp[1] && <Ico s={SPELLS[sp[1][0]]} size={24} />}</span><b>{H[i].n}</b>{H[i].l.length > 1 && <small>{l}</small>}</a></li>)}</ul>
-            {look === 'a' && list.length > 10 && !all.includes(k) && <button type="button" className="mb-key ph-only" onClick={() => setAll([...all, k])}>All {list.length}</button>}
           </div>
         ))}
         {!rows.length && <p className="tl-none">No hero fits that. Clear the search or pick another lane.</p>}
@@ -201,7 +200,6 @@ function Everyone({ takers, only, setOnly, look }: { takers: Taker[]; only: numb
 }
 
 export function Spells({ takers, taken }: { takers: Taker[]; taken: string }) {
-  const { look, root } = useLook('mb bs');
   const [q, setQ] = useSearchParams(), hydrated = useHydrated(), [level, setLevel] = useState(15), [minute, setMinute] = useState(12), [only, setOnly] = useState<number | null>(null);
   const stage = useRef<HTMLElement>(null);
   const get = (k: string) => (hydrated && q.get(k)) || '', put = (o: Record<string, string>) => setQ(o, { replace: true, preventScrollReset: true });
@@ -209,27 +207,26 @@ export function Spells({ takers, taken }: { takers: Taker[]; taken: string }) {
   const asked = SPELLS.findIndex(s => s.k === get('spell')), at = asked >= 0 ? asked : lane ? lane[2][0][0] : 0;
   const users = takers.filter(t => t[2].some(x => x[0] === at)).map(t => [t, t[2].find(x => x[0] === at)![2]] as const).sort((a, b) => b[1] - a[1]).map(x => x[0]);
   const who = lane ?? users[0], names = (l: Taker[]) => [...new Set(l.map(t => t[0]))], firsts = names(users.filter(t => t[2][0][0] === at)); // a hero with two lanes counts once
-  // choice B: the open row above closes as this one opens, so the picked row goes to the top of the screen
+  // on phones the open row above closes as this one opens, so the picked row goes to the top of the screen
   const was = useRef(at);
   useLayoutEffect(() => {
     if (was.current === at) return;
     was.current = at;
-    if (look === 'b' && matchMedia('(max-width: 760px)').matches) stage.current?.querySelector('.bs-tray [aria-pressed="true"]')?.scrollIntoView();
-  }, [at, look]);
-  const show = (o: Record<string, string>) => { put(o); if (look !== 'b') stage.current?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); };
+    if (phone()) stage.current?.querySelector('.bs-tray [aria-pressed="true"]')?.scrollIntoView();
+  }, [at]);
+  const show = (o: Record<string, string>) => { put(o); if (!phone()) stage.current?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); };
   const open = (i: number) => show({ spell: SPELLS[i].k });
   const pickHero = (i: number) => show({ hero: slug(i) });
   return (
-    <div {...root}>
+    <div className="mb bs ph">
       <Top title="Battle spells" art="Valir" sub="See each of the 12 in the game, how long until it is ready again, and who takes it. Pick your hero to see theirs.">
         <Chooser label="Pick your hero" hint="Your hero" value={hero} on={pickHero} />
       </Top>
       <section className="bs-stage mb-box" ref={stage} aria-label="The spells" style={{ '--at': at * 2 + 1 } as CSSProperties}>
         <div className="bs-tray" role="group" aria-label="Battle spells">
-          {SPELLS.map((s, i) => <button key={s.k} type="button" aria-pressed={i === at} style={{ '--i': i * 2 } as CSSProperties} onClick={() => put({ spell: s.k })}><Ico s={s} size={52} /><span>{s.n}</span>{look === 'b' && <><small className="ph-only">{s.line}</small><em className="mb-num ph-only">{s.cd} s</em></>}</button>)}
+          {SPELLS.map((s, i) => <button key={s.k} type="button" aria-pressed={i === at} style={{ '--i': i * 2 } as CSSProperties} onClick={() => put({ spell: s.k })}><Ico s={s} size={52} /><span>{s.n}</span><small className="ph-only">{s.line}</small><em className="mb-num ph-only">{s.cd} s</em></button>)}
         </div>
         <div className="bs-show">
-          {look === 'a' && <p className="bs-now ph-only"><b>{SPELLS[at].n}</b>{SPELLS[at].line}</p>}
           <div className="bs-words" aria-live="polite">{SPELLS.map((s, i) => <Detail key={s.k} s={s} on={i === at} level={level} setLevel={setLevel} minute={minute} setMinute={setMinute} />)}</div>
           <Clip s={SPELLS[at]} />
           <aside className="bs-who">
@@ -245,7 +242,7 @@ export function Spells({ takers, taken }: { takers: Taker[]; taken: string }) {
         </footer>
       </section>
       <Waits open={open} />
-      <Everyone takers={takers} only={only} setOnly={setOnly} look={look} />
+      <Everyone takers={takers} only={only} setOnly={setOnly} />
       <Simulator />
       <p className="tl-note tl-note--page">Spells as of patch 2.2.38. Builds of Mythic players were checked on {new Date(taken).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })}. Build data from <a href="https://arena.rone.dev" target="_blank" rel="noopener">Rone Arena API</a>. Game data © Moonton.</p>
     </div>

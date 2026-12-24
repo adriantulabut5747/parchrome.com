@@ -9,7 +9,6 @@ import { against, bySlug, coreOf, EXAMPLE, fits, free, GROUPS, intoOf, item, ITE
 import { Face, Field, heroLink, KindIco, splash, Tabs } from './parts';
 import { Chooser, HeroGrid, Sheet, Top } from './tools';
 import { useBackUp } from './useBackUp';
-import { useLook } from './useLook';
 import './items.css';
 
 type View = 'shop' | 'team' | 'set';
@@ -37,11 +36,11 @@ function Shelf({ on, picked, inSet, only, q, setQ, kind, setKind, main, say }: {
       <Tabs label="Shelf" items={kinds.map(k => [k, k])} value={kinds.includes(kind) ? kind : 'All'} on={setKind} />
     </div>
     {groups.map(g => (
-      <div key={g.name} className={'iq-group' + (say && g.list.some(x => SAY[x.id]) ? ' is-say' : '')}><H3>{g.name}{g.note && <small>{g.note}</small>}</H3>
+      <div key={g.name} className={'iq-group' + (say && g.list.some(fits) ? ' is-say' : '')}><H3>{g.name}{g.note && <small>{g.note}</small>}</H3>
         <ul>{g.list.map(x => (
           <li key={x.id}><button type="button" aria-pressed={picked(x)} onClick={() => on(x)}>
             <span className="iq-ico"><Pic x={x} s={60} />{inSet?.includes(x.id) && <svg viewBox="0 0 24 24" role="img" aria-label="In your set"><path d="m6 12.500 4 4 8-9" /></svg>}</span>
-            <b>{x.n}</b>{say && SAY[x.id] && <small className="ph-only">{SAY[x.id].match(/^.+?\.(?= |$)/)?.[0] ?? SAY[x.id]}</small>}{stat ? <em className="mb-num">{much(statIn(x, stat))}</em> : x.gold > 0 && <Gold n={x.gold} />}
+            <b>{x.n}</b>{say && fits(x) && SAY[x.id] && <small className="ph-only">{SAY[x.id].match(/^.+?\.(?= |$)/)?.[0] ?? SAY[x.id]}</small>}{stat ? <em className="mb-num">{much(statIn(x, stat))}</em> : x.gold > 0 && <Gold n={x.gold} />}
           </button></li>
         ))}</ul>
       </div>
@@ -94,7 +93,6 @@ function Total({ set, clear }: { set: number[]; clear: () => void }) {
 const known = (s: string | null) => (s ?? '').split(',').map(w => bySlug(w)).filter((x): x is Item => !!x && fits(x)).reduce<number[]>((l, x) => (l.includes(x.id) ? l : toggle(l, x.id)), []);
 
 export function ItemsPage() {
-  const { look: choice, root } = useLook('mb iq');
   const [p, setP] = useSearchParams(), on = useHydrated(), get = (k: string) => (on && p.get(k)) || '';
   const put = (o: Record<string, string>) => setP(was => { for (const [k, v] of Object.entries(o)) if (v) was.set(k, v); else was.delete(k); return was; }, { replace: true, preventScrollReset: true });
   const [kept, setKept] = useState<Kept>({ set: null, foes: EXAMPLE, role: 'Marksman' }), [id, setId] = useState(FIRST), [at, setAt] = useState(0), [open, setOpen] = useState<'' | 'card' | 'foe' | 'pick'>('');
@@ -127,14 +125,14 @@ export function ItemsPage() {
   const tabs: [View, ReactNode][] = [['shop', 'All items'], ['team', 'Enemy team'], ['set', <>My set{set.length > 0 && <i className="iq-n mb-num">{set.length}</i>}</>]];
 
   return (
-    <div {...root}>
+    <div className="mb iq ph">
       <Top title="Items" art="Terizla" sub={`What all ${WHOLE} items and boots do, in plain words. See what to buy against the team you are facing, and add up a set of six.`}>
         <Tabs label="Items" className="iq-views" items={tabs} value={view} on={show} />
       </Top>
 
       {view === 'shop' && (
         <section className="iq-two iq-shop" aria-label="All items">
-          <div ref={list}><Shelf main say={choice === 'b'} on={x => look(x.id)} picked={x => x.id === id} inSet={set} q={q} setQ={setQ} kind={kind} setKind={setKind} /></div>
+          <div ref={list}><Shelf main say on={x => look(x.id)} picked={x => x.id === id} inSet={set} q={q} setQ={setQ} kind={kind} setKind={setKind} /></div>
           <aside className="iq-side mb-box" ref={side}>{card}</aside>
         </section>
       )}

@@ -6,7 +6,6 @@ import { finalIn, H, plural, type Lane } from './data';
 import { Arrow, Face, LaneIco, Tabs, useNow, useToday } from './parts';
 import { Top } from './tools';
 import { useBackUp } from './useBackUp';
-import { useLook } from './useLook';
 
 interface Map5 { w: number; len: string; v?: string; p: number[][]; b: number[][] }
 interface Match { s: string; t: number; bo: number; a: number; b: number; won: number[]; done: boolean; maps: Map5[] }
@@ -104,12 +103,12 @@ const Heroes = () => (
 
 type Tab = 'matches' | 'teams' | 'heroes';
 export function M8() {
-  const [tab, setTab] = useState<Tab>('matches'), { look, root } = useLook('mb'), box = useBackUp<HTMLElement>(tab), left = finalIn(useToday());
+  const [tab, setTab] = useState<Tab>('matches'), box = useBackUp<HTMLElement>(tab), left = finalIn(useToday());
   return (
-    <div {...root}>
+    <div className="mb ph">
       <Top title="M8 Worlds" art="Paquito" sub="The Mobile Legends world championship. 23 teams, one million dollars, and the first M Series held in Europe." say={left >= 0 ? `The grand final is ${left ? `in ${plural(left, 'day')}` : 'today'}. I have my b-\u2060banner ready.` : 'It is over. I am still a bit shaky.'} />
       <section className="m8" aria-label="M8 World Championship" ref={box}>
-        {look === 'a' && <Steps />}<Track />
+        <Steps /><Track />
         <Tabs label="M8" items={[['matches', 'Matches'], ['teams', 'Teams'], ['heroes', 'Heroes']] as [Tab, string][]} value={tab} on={setTab} className="m8-tabs" />
         {tab === 'matches' ? <Matches /> : tab === 'teams' ? <Teams /> : <Heroes />}
         <p className="tl-note">Results and rosters from <a href="https://liquipedia.net/mobilelegends/M8_World_Championship" target="_blank" rel="noopener">Liquipedia</a> under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, last updated {date(Date.parse(raw.taken), 'UTC')}.</p>

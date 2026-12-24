@@ -9,7 +9,6 @@ import { best, H, LANES, PATCH, plural, SEASON, win, type Rank } from './data';
 import { RESET, resetOf, RULES, tierOf } from './ladder';
 import { Arrow, badge, badgeOf, calm, Head, heroLink, LaneIco, splash, toolLink } from './parts';
 import type { Room, Scene } from './room';
-import { useLook } from './useLook';
 import './ranks.css';
 
 const art = import.meta.glob<string>('./art/stairs/*.webp', { eager: true, query: '?url', import: 'default' });
@@ -52,17 +51,16 @@ const Pips = ({ of, full }: { of: number; full: number }) => <i className="rs-pi
 const Badge = ({ name, size = 44 }: { name: string; size?: number }) => <img src={badgeOf(name)} alt="" width={size} height={size} loading="lazy" decoding="async" />;
 
 export function RanksPage() {
-  const { look, root } = useLook('mb rs'), [whole, setWhole] = useState(false);
   const [q] = useSearchParams(), hydrated = useHydrated(), [typed, setStar] = useState<number>();
   const given = hydrated && /^\d{1,3}$/.test(q.get('stars') ?? '') ? Math.min(TOP + 399, +q.get('stars')!) : null; // the rank tracker can send your own
   const star = typed ?? given ?? 64, tier = tierOf(star), here = rankAt(star), next = MARKS[tier + 1], rule = RULES[tier], lands = resetOf(star);
   const data = DATA[Math.min(4, Math.max(0, tier - 4))], heroes = LANES.map(l => [l, best(data, l.k)] as const), friends = [tier - 1, tier, tier + 1].filter(i => MARKS[i]);
   return (
-    <div {...root}>
+    <div className="mb rs ph">
       <section className="rs-top" aria-labelledby="rsT">
         <header className="rs-head"><h1 className="tp-t" id="rsT">Ranks</h1><p className="tp-sub">Tap your rank to see its rules and where the next season puts you.</p></header>
         <Stairs tier={tier} on={setStar} />
-        {look === 'b' && <div className="rs-keys ph-only" role="group" aria-label="Your rank">{MARKS.map((m, i) => <button key={m.name} type="button" aria-pressed={i === tier} onClick={() => setStar(m.at)}><Badge name={m.name} size={36} /><b>{i === 3 ? 'GM' : brief(m.name)}</b></button>)}</div>}
+        <div className="rs-keys ph-only" role="group" aria-label="Your rank">{MARKS.map((m, i) => <button key={m.name} type="button" aria-pressed={i === tier} onClick={() => setStar(m.at)}><Badge name={m.name} size={36} /><b>{i === 3 ? 'GM' : brief(m.name)}</b></button>)}</div>
         <div className="rs-you">
           <p aria-live="polite"><b>{here.name}</b><span>{next ? <><i className="mb-num">{next.at - star}</i> {next.at - star === 1 ? 'star' : 'stars'} to {next.name}{tier < 5 && <>, <i className="mb-num">{MYTHIC - star}</i> to Mythic</>}</> : 'The highest rank there is'}</span></p>
           <RankPick label="Your rank" value={star} on={setStar} />
@@ -101,10 +99,9 @@ export function RanksPage() {
 
       <section className="mb-sec" aria-labelledby="rsR">
         <Head id="rsR" title="When the season ends." sub={`Season ${SEASON} began on December 16, and a season lasts about three months. Then everyone moves down and climbs again.`} />
-        <ul className="rs-reset mb-box">{RESET.map((r, k) => (
-          <li key={r.at} className={(r === lands ? 'is-you' : '') + (whole || Math.abs(k - RESET.indexOf(lands)) < 3 ? '' : ' is-far') || undefined} aria-current={r === lands || undefined}><span><Badge name={r.name} size={36} />{brief(r.name)}</span><Arrow />{r.low ? <span><Badge name={r.low} size={36} /><span>{r.low}{r.high && <> to <i>{r.high.startsWith(r.low.split(' ')[0]) ? r.high.split(' ')[1] : r.high}</i></>}</span></span> : <span>Same rank, 0 stars</span>}</li>
+        <ul className="rs-reset mb-box">{RESET.map(r => (
+          <li key={r.at} className={r === lands ? 'is-you' : undefined} aria-current={r === lands || undefined}><span><Badge name={r.name} size={36} />{brief(r.name)}</span><Arrow />{r.low ? <span><Badge name={r.low} size={36} /><span>{r.low}{r.high && <> to <i>{r.high.startsWith(r.low.split(' ')[0]) ? r.high.split(' ')[1] : r.high}</i></>}</span></span> : <span>Same rank, 0 stars</span>}</li>
         ))}</ul>
-        {look === 'a' && !whole && <button type="button" className="mb-key rs-all ph-only" onClick={() => setWhole(true)}>Every rank</button>}
         <p className="tl-note">Moonton gives no list for this, so it comes from players. They agree up to Epic II. Above that their lists differ, so you see the lowest and the highest place.</p>
       </section>
 
