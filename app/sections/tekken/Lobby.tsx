@@ -1,16 +1,15 @@
 // The Tekken lobby. Tekken 8 and Tekken 7 are different games, so a switch in the banner changes the whole page
 // and their numbers never mix. Law runs it: he has the line under every title.
 import './lobby.css';
+import './phone.css';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
 import { withBase } from '~/shell/paths';
 import { by, ICONS, LINEUP, NEWEST, pageOf, TOOLS, type Game, type Tool } from './data';
 import { Fighters } from './Fighters';
 import { Highlights } from './Highlights';
-import { useParts, type Part } from './PartKeys';
 import { pic, Section } from './parts';
 import { ComboMaker, Ranks } from './Tools';
-import { useLook } from './useLook';
 
 const MAIN = by.kazuya, NUDGE: Record<string, number> = { king: -7, law: 5, heihachi: -4 }; // moves a face to the middle of its panel, in % of the picture
 
@@ -71,13 +70,9 @@ const Icons = () => (
   </Section>
 );
 
-const PARTS: Record<Game, Part[]> = {
-  8: [['Fighters', 'fighters', 'new'], ['Combo', 'combo'], ['Ranks', 'ranks'], ['Icons', 'icons'], ['Watch', 'highlights'], ['Tools', 'tools']],
-  7: [['Watch', 'highlights'], ['Combo', 'combo'], ['Changed', 'changed'], ['Tools', 'tools']],
-};
 const ONLY8 = ['#fighters', '#new', '#icons', '#ranks'];
 export function Lobby() {
-  const [game, setGame] = useState<Game>('8'), [q, setQ] = useState(''), look = useLook(), { at, keys } = useParts(PARTS[game], look === 'b');
+  const [game, setGame] = useState<Game>('8'), [q, setQ] = useState('');
   // The menu links to sections that only Tekken 8 has: from the Tekken 7 side they bring the page back first.
   // Instant, because the router scrolls to the same place a moment later and would cut a smooth one short.
   useEffect(() => {
@@ -89,9 +84,8 @@ export function Lobby() {
     setGame(g);
   };
   return (
-    <div className="tk" data-look={look} data-part={at}>
+    <div className="tk ph">
       <Banner game={game} setGame={change} />
-      {keys}
       <Highlights key={game} game={game} />
       <Pages game={game} />
       {game === '7' && <Changed />}

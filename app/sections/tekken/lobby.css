@@ -290,5 +290,5 @@ html, body { touch-action: pan-x pan-y; overscroll-behavior: contain; }
 }
 @media (prefers-reduced-motion: reduce) { .tk *, .tk *::before, .tk *::after { animation: none !important; transition: none !important; } }
 
-/* ---------- on phones only (looks.css) ---------- */
+/* ---------- on phones only (phone.css) ---------- */
 .tk .tk-rest { display: none; }

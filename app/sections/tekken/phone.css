@@ -1,0 +1,77 @@
+/* Phones: every section stays, each as short as it goes. Loaded after lobby.css and fighter.css. */
+@media (max-width: 760px) {
+  .tk.ph .tk-sec { margin-top: 40px; }
+  .tk.ph .tk-say { margin: 10px 0 12px; } .tk.ph .tk-say p { padding: 7px 12px 8px; font-size: 13px; }
+  .tk.ph .tk-rest { display: flex; width: 100%; margin-top: 10px; }
+
+  .tk.ph .tk-cmd s { font-size: max(11px, calc(var(--k) * 0.46 + 1px)); padding: 0 6px; }
+
+  /* ---------- fighter: banner, game plan ---------- */
+  .tk.ph .tf { --h: 350px; padding-bottom: 22px; }
+  .tk.ph .tf h1 { margin: 10px 0 12px; } .tk.ph .tf-who > p:not(.tf-style) { font-size: 15px; line-height: 1.5; } .tk.ph .tf .lu-keys { margin-top: 16px; }
+  .tk.ph .tf-facts { gap: 14px 12px; margin-top: 20px; } .tk.ph .tf-facts > div { gap: 5px; padding-left: 11px; } .tk.ph .tf-facts b { font-size: 25px; } .tk.ph .tf-facts dt { font-size: 12px; text-wrap: balance; line-height: 1.35; }
+  .tk.ph .tf-plan { gap: 8px; } .tk.ph .tf-side { padding: 14px; } .tk.ph .tf-side h3 { padding-bottom: 9px; font-size: 15px; }
+  .tk.ph .tf-side li { margin-top: 11px; } .tk.ph .tf-side li b { font-size: 14px; } .tk.ph .tf-side li p { margin-top: 3px; font-size: 13px; line-height: 1.5; }
+
+  /* ---------- fighter: learn first, one box of rows ---------- */
+  .tk.ph .tf-learn { gap: 0; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+  .tk.ph .tf-learn li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3px 12px; padding: 12px; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .tk.ph .tf-learn li + li { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .tk.ph .tf-learn .tk-cmd.is-big { --k: 26px; grid-area: 1 / 2 / 3 / 3; justify-content: flex-end; max-width: 150px; min-height: 0; gap: 4px; } .tk.ph .tf-learn .is-big .tk-limb { gap: 2px; padding: 4px; }
+  .tk.ph .tf-learn h3 { margin: 0; font-size: 15px; } .tk.ph .tf-learn small { grid-row: 2; margin: 0; font-size: 12.5px; }
+  .tk.ph .tf-st { display: flex; grid-column: 1 / -1; gap: 18px; margin: 7px 0 0; padding: 0; border: 0; } .tk.ph .tf-st > div { display: flex; align-items: baseline; gap: 6px; } .tk.ph .tf-st dd { margin: 0; font-size: 15px; }
+  .tk.ph .tf-learn p { display: none; }
+
+  /* ---------- fighter: punish ---------- */
+  .tk.ph .tf-pu-gap { grid-template-columns: repeat(6, 1fr) 1.15fr; gap: 2px; padding: 4px; } .tk.ph .tf-pu-gap button { min-height: 44px; font-size: 16px; } .tk.ph .tf-pu-gap button:last-child { grid-column: auto; }
+  .tk.ph .tf-pu-gap span { font-size: 0; } .tk.ph .tf-pu-gap span::after { content: '+'; font: 800 16px/1 var(--ox); }
+  .tk.ph .tf-pu-gap button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); }
+  .tk.ph .tf-pu-out { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; } .tk.ph .tf-pu-a { padding: 13px 12px; } .tk.ph .tf-pu-a h3 { font-size: 15px; }
+  .tk.ph .tf-pu-a small { margin: 3px 0 10px; font-size: 12.5px; } .tk.ph .tf-pu-a .tk-cmd.is-big { --k: 28px; gap: 4px; } .tk.ph .tf-pu-a .is-big .tk-limb { gap: 2px; padding: 5px; }
+  .tk.ph .tf-pu-a > b { margin-top: 10px; font-size: 14px; } .tk.ph .tf-pu-a p { margin-top: 4px; font-size: 13px; } .tk.ph .tf-pu-a .tf-pu-easy { gap: 6px; margin-top: 10px; padding-top: 10px; }
+
+  /* ---------- fighter: combos ---------- */
+  .tk.ph .tf-cb { padding: 10px 12px 12px; }
+  .tk.ph :is(.tf-cb-tabs, .tf-mv-by) { flex-wrap: wrap; gap: 5px; margin-inline: 0; padding: 0; overflow: visible; } .tk.ph :is(.tf-cb-tabs, .tf-mv-by) button { flex: 1 0 auto; justify-content: center; min-height: 42px; padding: 0 11px; font-size: 12.5px; }
+  .tk.ph :is(.tf-cb-tabs, .tf-mv-by) button[aria-pressed='true'] { box-shadow: var(--lb-btn); }
+  .tk.ph .tf-cb-from { gap: 6px; min-height: 0; margin: 12px 0 2px; font-size: 13px; }
+  .tk.ph .tf-cb li { grid-template-columns: minmax(0, 1fr) auto 84px; gap: 9px 12px; padding: 11px 0; } .tk.ph .tf-cb-d { font-size: 23px; }
+  .tk.ph .tf-cb-c { gap: 7px 10px; } .tk.ph .tf-key { gap: 7px 14px; font-size: 12.5px; }
+
+  /* ---------- fighter: how to beat them ---------- */
+  .tk.ph .tk-h3 { margin: 22px 0 10px; font-size: 15px; }
+  .tk.ph .tf-vs { gap: 0; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); } .tk.ph .tf-vs li { padding: 12px 14px; border: 0; border-radius: 0; background: none; box-shadow: none; } .tk.ph .tf-vs li + li { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .tk.ph .tf-vs b { font-size: 14px; } .tk.ph .tf-vs p { margin-top: 3px; font-size: 13px; line-height: 1.5; }
+  .tk.ph .tf-un { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .tk.ph .tf-un li { align-items: flex-start; gap: 6px; padding: 10px; } .tk.ph .tf-un strong { width: auto; min-width: 38px; font-size: 21px; } .tk.ph .tf-un small { margin-top: 5px; font-size: 12px; } .tk.ph .tf-un li > div { min-width: 0; }
+
+  /* ---------- fighter: every move, the first fifteen until the key is tapped ---------- */
+  .tk.ph .tk-find { margin-bottom: 8px; } .tk.ph .tk-find input { min-height: 48px; } .tk.ph .tk-find svg { top: 14px; }
+  .tk.ph .tf-mv-by { margin-bottom: 8px; }
+  .tk.ph .tf-mv td { padding-block: 7px; } .tk.ph .tf-mv th { padding-block: 8px; } .tk.ph .tf-mv small { margin-top: 4px; font-size: 12.5px; }
+  .tk.ph .tf-mv table:has(+ .tk-rest) tr:nth-child(n + 16) { display: none; } .tk.ph .tf-mv > .tk-rest { width: calc(100% - 12px); margin: 8px 6px 0; } .tk.ph .tf-mv > .tk-rest + p { display: none; }
+
+  /* ---------- lobby: banner, videos ---------- */
+  .tk.ph .lu { --h: 285px; padding-bottom: 18px; } .tk.ph .lu-in { margin-top: 8px; } .tk.ph .lu h1 { margin-top: 6px; } .tk.ph .lu p { margin: 14px 0; } .tk.ph .lu p b { margin-bottom: 5px; font-size: 24px; }
+  .tk.ph .vd { gap: 8px; } .tk.ph .vd-big { padding: 6px; } .tk.ph .vd-big .vd-t { padding: 11px 8px 8px; } .tk.ph .vd-big .vd-t b { font-size: 15px; } .tk.ph .vd-big .vd-t small { margin-top: 5px; font-size: 12.5px; }
+  .tk.ph .vd-list { display: grid; grid: none / minmax(0, 1fr); gap: 6px; margin: 0; padding: 0; overflow: visible; }
+  .tk.ph .vd-c { display: grid; grid-template-columns: 96px minmax(0, 1fr); padding: 5px; } .tk.ph .vd-c .vd-t { padding: 0 6px 0 0; } .tk.ph .vd-c .vd-t b { min-height: 0; } .tk.ph .vd-c .vd-p i { width: 30px; height: 22px; } .tk.ph .vd-c .vd-p svg { width: 14px; }
+  .tk.ph .vd .tk-rest { margin: 0; } .tk.ph .vd-list:has(+ .tk-rest) > :nth-child(n + 4) { display: none; }
+
+  /* ---------- lobby: tools ---------- */
+  .tk.ph .pg { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .tk.ph .pg a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 82px; padding: 10px 4px; text-align: center; } .tk.ph .pg b { margin: 0; font-size: 12.5px; } .tk.ph .pg :is(small, span) { display: none; } .tk.ph .pg img { width: 30px; height: 30px; }
+  .tk.ph .pg-soon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; margin-top: 14px; font-size: 13px; } .tk.ph .pg-soon b { grid-column: 1 / -1; }
+
+  /* ---------- lobby: fighters, new ones ---------- */
+  .tk.ph .tk-cast { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; } .tk.ph .tk-cast b { padding: 20px 0 7px; font-size: 11px; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; }
+  .tk.ph .nw { gap: 6px; } .tk.ph .nw article { min-height: 172px; } .tk.ph .nw p { margin-top: 4px; font-size: 12px; text-wrap: balance; }
+
+  /* ---------- lobby: combo maker, icons, ranks ---------- */
+  .tk.ph .cm-out { min-height: 84px; padding: 12px; gap: 8px; } .tk.ph .cm-out .is-big { --k: 30px; gap: 5px; } .tk.ph .cm .tk-seg { width: 100%; } .tk.ph .cm .tk-seg button { flex: 1 1 auto; min-height: 40px; padding: 0 6px; }
+  .tk.ph .ic { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .tk.ph .ic li { display: block; padding: 10px; } .tk.ph .ic img { float: left; width: 26px; height: 26px; margin-right: 9px; border-radius: 5px; }
+  .tk.ph .ic p { font-size: 12.5px; line-height: 1.45; } .tk.ph .ic b { margin-bottom: 6px; font-size: 13px; line-height: 26px; white-space: nowrap; }
+  .tk.ph .lad-top { gap: 6px; padding: 12px 14px; } .tk.ph .lad-top img { width: 170px; height: 85px; }
+  /* the ladder never swipes: your rank and the ones beside it */
+  .tk.ph .lad-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 6px; overflow: visible; } .tk.ph .lad-row button { width: 100%; padding: 7px 0; } .tk.ph .lad-row img { width: 100%; height: auto; } .tk.ph .lad-row span { font-size: 11.5px; }
+  .tk.ph .lad-row li:not(:has([aria-pressed='true']), :has(+ li [aria-pressed='true']), :has(+ li + li [aria-pressed='true']), li:has([aria-pressed='true']) + li, li:has([aria-pressed='true']) + li + li) { display: none; }
+}
+@media (max-width: 380px) { .tk.ph .tk-cast b { letter-spacing: -0.075em; } }

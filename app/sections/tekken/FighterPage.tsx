@@ -2,11 +2,10 @@
 // The words and combos are in data/tekken/<fighter>.json; every number about a move comes from the move table.
 import './lobby.css';
 import './fighter.css';
+import './phone.css';
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { withBase } from '~/shell/paths';
 import { MOVES_DAY } from './data';
-import { useParts, type Part } from './PartKeys';
-import { useLook } from './useLook';
 import { levels, search, total, type Fighter, type Move } from './moves';
 import { Cmd, first, Frames, pic, Rest, Section } from './parts';
 
@@ -171,14 +170,11 @@ function Moves({ f, moves, guide }: { f: Fighter; moves: Move[]; guide: Guide })
   );
 }
 
-const PARTS: Part[] = [['Plan', 'plan'], ['Learn', 'learn'], ['Punish', 'punish'], ['Combos', 'combos'], ['Beat', 'versus'], ['Moves', 'moves']];
-
 export function FighterPage({ f, guide, moves }: { f: Fighter; guide: Guide; moves: Move[] }) {
-  const move = (cmd: string) => moves.find(m => m[0] === cmd)!, look = useLook(), { at, keys } = useParts(PARTS, look === 'b');
+  const move = (cmd: string) => moves.find(m => m[0] === cmd)!;
   return (
-    <div className="tk" data-look={look} data-part={at}>
+    <div className="tk ph">
       <Banner f={f} guide={guide} />
-      {keys}
       <Section id="plan" title="Game plan" say="What this fighter is great at, and what will get you hit.">
         <div className="tf-plan"><Lines title="Strong" list={guide.good} /><Lines title="Weak" list={guide.bad} bad /></div>
       </Section>
