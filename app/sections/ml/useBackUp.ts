@@ -6,7 +6,8 @@ export function useBackUp<T extends HTMLElement>(picked: string) {
   useLayoutEffect(() => {
     if (was.current === picked) return;
     was.current = picked;
-    if (matchMedia('(max-width: 760px)').matches && box.current!.getBoundingClientRect().top < 84) box.current!.scrollIntoView();
+    const el = box.current;
+    if (el && matchMedia('(max-width: 760px)').matches && el.getBoundingClientRect().top < 84) el.scrollIntoView();
   }, [picked]);
   return box;
 }

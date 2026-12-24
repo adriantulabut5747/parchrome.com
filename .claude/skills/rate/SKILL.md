@@ -235,6 +235,7 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
 - A guess written as a fact where the source is silent ("Came with an event" for 228 skins it only calls limited): say what the source says.
 - A filter that stays on screen, tapped far down a list: the new list is shorter and the visitor lands at the footer. Start it from its top
   (`useBackUp` in `app/sections/ml/useBackUp.ts`), after the new list is drawn, not before.
+- A list where one row opens and the open one above it closes: the page shortens over the tap and the picked row lands off the screen. Tap the last row.
 - A panel with its own width from 701 up while tablets get the bottom sheet up to 970: a gap down one side at 768.
 
 ## 4. Rate it

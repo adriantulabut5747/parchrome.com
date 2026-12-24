@@ -5,6 +5,8 @@ import { useHydrated } from '~/shell/useHydrated';
 import { finalIn, H, plural, type Lane } from './data';
 import { Arrow, Face, LaneIco, Tabs, useNow, useToday } from './parts';
 import { Top } from './tools';
+import { useBackUp } from './useBackUp';
+import { useLook } from './useLook';
 
 interface Map5 { w: number; len: string; v?: string; p: number[][]; b: number[][] }
 interface Match { s: string; t: number; bo: number; a: number; b: number; won: number[]; done: boolean; maps: Map5[] }
@@ -21,6 +23,16 @@ const STAGES: [name: string, where: string, how: string, from: number, to: numbe
   ['Grand final', 'Ora Arena, Istanbul', 'First to 4 wins. The winner takes $320,000', Date.UTC(2027, 0, 23), Date.UTC(2027, 0, 23)],
 ];
 const DAY = 864e5, date = (t: number, tz?: string) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: tz });
+/** The four stages side by side; the one that is on, or comes next, is told in full until another is tapped. */
+const Steps = () => {
+  const now = useToday(), next = STAGES.findIndex(s => now < s[4] + DAY), [picked, setPicked] = useState<number>(), at = picked ?? (next < 0 ? 3 : next), [, where, how, from, to] = STAGES[at], left = Math.ceil((from - now) / DAY);
+  return (
+    <div className="m8-steps ph-only">
+      <div role="group" aria-label="Stages">{STAGES.map(([n, , , a], k) => <button key={n} type="button" aria-pressed={k === at} className={next < 0 || k < next ? 'is-past' : ''} onClick={() => setPicked(k)}><small>{date(a, 'UTC')}</small><b>{n}</b></button>)}</div>
+      <p aria-live="polite"><b>{where}<em>{left > 0 ? `In ${plural(left, 'day')}` : now >= to + DAY ? 'Played' : 'On now'}</em></b>{how}</p>
+    </div>
+  );
+};
 const Track = () => {
   const now = useToday();
   return (
@@ -42,10 +54,10 @@ const Group = ({ g }: { g: string }) => (
 );
 const round = (m: Match) => `${m.s}, ${m.bo > 1 ? `best of ${m.bo}` : 'one game each'}`, route = (t: number) => `${nth(TEAMS[t].via[1])} in ${TEAMS[t].via[0]}`;
 const Picks = ({ l }: { l: number[] }) => <span className="m8-five">{l.map(i => <Face key={i} i={i} s={34} />)}</span>;
-const Result = ({ m }: { m: Match }) => {
+const Result = ({ m, day }: { m: Match; day?: string }) => {
   const Side = (t: number, k: number) => <b className={m.won[k] > m.won[1 - k] ? 'is-win' : ''}>{TEAMS[t].n}</b>;
   return (
-    <li><details><summary><small>{date(m.t, 'Asia/Bangkok')}<span>{m.s}</span></small>{Side(m.a, 0)}<em className="mb-num">{m.won.map((n, k) => <i key={k} className={n > m.won[1 - k] ? 'is-win' : ''}>{n}</i>)}</em>{Side(m.b, 1)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary>
+    <li data-day={day}><details><summary><small>{date(m.t, 'Asia/Bangkok')}<span>{m.s}</span></small>{Side(m.a, 0)}<em className="mb-num">{m.won.map((n, k) => <i key={k} className={n > m.won[1 - k] ? 'is-win' : ''}>{n}</i>)}</em>{Side(m.b, 1)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></summary>
       <ol>{m.maps.map((x, k) => (
         <li key={k}><small>Game {k + 1}<span className="mb-num">{x.len}</span></small>
           {[0, 1].map(s => <div key={s} className={x.w === s + 1 ? 'is-win' : ''}><b>{TEAMS[s ? m.b : m.a].n}</b><Picks l={x.p[s]} /><span className="sr">{x.p[s].map(i => H[i].n).join(', ')}</span></div>)}
@@ -53,6 +65,7 @@ const Result = ({ m }: { m: Match }) => {
       ))}</ol></details></li>
   );
 };
+const day = (m: Match) => `${date(m.t, 'Asia/Bangkok')}, ${m.s}`;
 function Matches() {
   const now = useNow(), here = useHydrated(), next = ALL.filter(m => !m.done && m.t > now - DAY / 4).slice(0, 8), one = next.every(m => m.s === next[0].s && m.bo === next[0].bo), done = ALL.filter(m => m.done).reverse();
   const at = (t: number, o: Intl.DateTimeFormatOptions) => new Date(t).toLocaleString('en-US', { ...o, timeZone: here ? undefined : 'Europe/Istanbul' });
@@ -61,7 +74,7 @@ function Matches() {
       {next.length > 0 && <><header className="m8-h"><h2>Next matches</h2><p>{one && `${round(next[0])}. `}Shown in {here ? 'your own' : 'Istanbul'} time.</p></header>
         <ol className="m8-next">{next.map(m => <li key={m.t}><small><b className="mb-num">{at(m.t, { hour: 'numeric', minute: '2-digit' })}</b>{at(m.t, { weekday: 'short', month: 'short', day: 'numeric' })}</small><div>{!one && <span>{round(m)}</span>}{[m.a, m.b].map(t => <p key={t}><b>{TEAMS[t].n}</b><i>{route(t)}</i></p>)}</div></li>)}</ol></>}
       <header className="m8-h"><h2>Results</h2><p>Open a match for the picks and the video.</p></header>
-      <ol className="m8-res mb-box">{done.map(m => <Result key={m.t} m={m} />)}</ol>
+      <ol className="m8-res mb-box">{done.map((m, k) => <Result key={m.t} m={m} day={k && day(done[k - 1]) === day(m) ? undefined : day(m)} />)}</ol>
       <header className="m8-h"><h2>Wild Card groups</h2></header>
       <div className="m8-groups"><Group g="Group A" /><Group g="Group B" /></div>
     </>
@@ -91,12 +104,12 @@ const Heroes = () => (
 
 type Tab = 'matches' | 'teams' | 'heroes';
 export function M8() {
-  const [tab, setTab] = useState<Tab>('matches'), left = finalIn(useToday());
+  const [tab, setTab] = useState<Tab>('matches'), { look, root } = useLook('mb'), box = useBackUp<HTMLElement>(tab), left = finalIn(useToday());
   return (
-    <div className="mb">
+    <div {...root}>
       <Top title="M8 Worlds" art="Paquito" sub="The Mobile Legends world championship. 23 teams, one million dollars, and the first M Series held in Europe." say={left >= 0 ? `The grand final is ${left ? `in ${plural(left, 'day')}` : 'today'}. I have my b-\u2060banner ready.` : 'It is over. I am still a bit shaky.'} />
-      <section className="m8" aria-label="M8 World Championship">
-        <Track />
+      <section className="m8" aria-label="M8 World Championship" ref={box}>
+        {look === 'a' && <Steps />}<Track />
         <Tabs label="M8" items={[['matches', 'Matches'], ['teams', 'Teams'], ['heroes', 'Heroes']] as [Tab, string][]} value={tab} on={setTab} className="m8-tabs" />
         {tab === 'matches' ? <Matches /> : tab === 'teams' ? <Teams /> : <Heroes />}
         <p className="tl-note">Results and rosters from <a href="https://liquipedia.net/mobilelegends/M8_World_Championship" target="_blank" rel="noopener">Liquipedia</a> under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, last updated {date(Date.parse(raw.taken), 'UTC')}.</p>

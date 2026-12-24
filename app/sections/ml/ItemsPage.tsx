@@ -8,6 +8,8 @@ import { BEST, H, pick, ranked } from './data';
 import { against, bySlug, coreOf, EXAMPLE, fits, free, GROUPS, intoOf, item, ITEMS, itemSlug, ROLES, SAY, shelf, SHELVES, SLOTS, statIn, statOf, TAKEN, toggle, total, type Item, type Role } from './items';
 import { Face, Field, heroLink, KindIco, splash, Tabs } from './parts';
 import { Chooser, HeroGrid, Sheet, Top } from './tools';
+import { useBackUp } from './useBackUp';
+import { useLook } from './useLook';
 import './items.css';
 
 type View = 'shop' | 'team' | 'set';
@@ -26,7 +28,7 @@ const Cross = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10
 const Plus = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>;
 
 /** Every item with a search and the shelves. `picked` are the ones marked, `only` leaves out what can't be chosen here. */
-function Shelf({ on, picked, inSet, only, q, setQ, kind, setKind, main }: { on: (x: Item) => void; picked: (x: Item) => boolean; inSet?: number[]; only?: (x: Item) => boolean; q: string; setQ: (q: string) => void; kind: string; setKind: (k: string) => void; main?: boolean }) {
+function Shelf({ on, picked, inSet, only, q, setQ, kind, setKind, main, say }: { on: (x: Item) => void; picked: (x: Item) => boolean; inSet?: number[]; only?: (x: Item) => boolean; q: string; setQ: (q: string) => void; kind: string; setKind: (k: string) => void; main?: boolean; say?: boolean }) {
   const kinds = only ? SHELVES.filter(k => k !== 'Parts') : SHELVES, stat = statOf(q);
   const groups = shelf(kinds.includes(kind) ? kind : 'All', q).map(g => ({ ...g, list: only ? g.list.filter(only) : g.list })).filter(g => g.list.length), H3 = main ? 'h2' : 'h3';
   return <>
@@ -35,11 +37,11 @@ function Shelf({ on, picked, inSet, only, q, setQ, kind, setKind, main }: { on: 
       <Tabs label="Shelf" items={kinds.map(k => [k, k])} value={kinds.includes(kind) ? kind : 'All'} on={setKind} />
     </div>
     {groups.map(g => (
-      <div key={g.name} className="iq-group"><H3>{g.name}{g.note && <small>{g.note}</small>}</H3>
+      <div key={g.name} className={'iq-group' + (say && g.list.some(x => SAY[x.id]) ? ' is-say' : '')}><H3>{g.name}{g.note && <small>{g.note}</small>}</H3>
         <ul>{g.list.map(x => (
           <li key={x.id}><button type="button" aria-pressed={picked(x)} onClick={() => on(x)}>
             <span className="iq-ico"><Pic x={x} s={60} />{inSet?.includes(x.id) && <svg viewBox="0 0 24 24" role="img" aria-label="In your set"><path d="m6 12.500 4 4 8-9" /></svg>}</span>
-            <b>{x.n}</b>{stat ? <em className="mb-num">{much(statIn(x, stat))}</em> : x.gold > 0 && <Gold n={x.gold} />}
+            <b>{x.n}</b>{say && SAY[x.id] && <small className="ph-only">{SAY[x.id].match(/^.+?\.(?= |$)/)?.[0] ?? SAY[x.id]}</small>}{stat ? <em className="mb-num">{much(statIn(x, stat))}</em> : x.gold > 0 && <Gold n={x.gold} />}
           </button></li>
         ))}</ul>
       </div>
@@ -92,10 +94,11 @@ function Total({ set, clear }: { set: number[]; clear: () => void }) {
 const known = (s: string | null) => (s ?? '').split(',').map(w => bySlug(w)).filter((x): x is Item => !!x && fits(x)).reduce<number[]>((l, x) => (l.includes(x.id) ? l : toggle(l, x.id)), []);
 
 export function ItemsPage() {
+  const { look: choice, root } = useLook('mb iq');
   const [p, setP] = useSearchParams(), on = useHydrated(), get = (k: string) => (on && p.get(k)) || '';
   const put = (o: Record<string, string>) => setP(was => { for (const [k, v] of Object.entries(o)) if (v) was.set(k, v); else was.delete(k); return was; }, { replace: true, preventScrollReset: true });
   const [kept, setKept] = useState<Kept>({ set: null, foes: EXAMPLE, role: 'Marksman' }), [id, setId] = useState(FIRST), [at, setAt] = useState(0), [open, setOpen] = useState<'' | 'card' | 'foe' | 'pick'>('');
-  const [q, setQ] = useState(''), [kind, setKind] = useState('All'), side = useRef<HTMLElement>(null);
+  const [q, setQ] = useState(''), [kind, setKind] = useState('All'), side = useRef<HTMLElement>(null), list = useBackUp<HTMLDivElement>(kind);
   const view: View = get('view') === 'team' ? 'team' : get('view') === 'set' ? 'set' : 'shop', wanted = get('item'), linked = get('set');
   const keep = (o: Partial<Kept>) => { const n = { ...kept, ...o }; setKept(n); try { sessionStorage.setItem(KEY, JSON.stringify(n)); } catch { /* storage is off */ } };
   // a look at a hero's page and back must not empty the set
@@ -124,14 +127,14 @@ export function ItemsPage() {
   const tabs: [View, ReactNode][] = [['shop', 'All items'], ['team', 'Enemy team'], ['set', <>My set{set.length > 0 && <i className="iq-n mb-num">{set.length}</i>}</>]];
 
   return (
-    <div className="mb iq">
+    <div {...root}>
       <Top title="Items" art="Terizla" sub={`What all ${WHOLE} items and boots do, in plain words. See what to buy against the team you are facing, and add up a set of six.`}>
         <Tabs label="Items" className="iq-views" items={tabs} value={view} on={show} />
       </Top>
 
       {view === 'shop' && (
         <section className="iq-two iq-shop" aria-label="All items">
-          <div><Shelf main on={x => look(x.id)} picked={x => x.id === id} inSet={set} q={q} setQ={setQ} kind={kind} setKind={setKind} /></div>
+          <div ref={list}><Shelf main say={choice === 'b'} on={x => look(x.id)} picked={x => x.id === id} inSet={set} q={q} setQ={setQ} kind={kind} setKind={setKind} /></div>
           <aside className="iq-side mb-box" ref={side}>{card}</aside>
         </section>
       )}

@@ -1,5 +1,5 @@
 // Emblems: the set Mythic players take on a hero, held in a stone shrine, and every emblem and talent beside it to swap in.
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useHydrated } from '~/shell/useHydrated';
 import { BEST, H, LANES, pick, ranked, slug, type Lane } from './data';
@@ -8,16 +8,20 @@ import type { Taker } from './emblems.server';
 import { calm, Face, Head, heroLink, LaneIco, Tabs } from './parts';
 import { Chooser, Top } from './tools';
 import shrine from './art/shrine/shrine.webp';
+import { useLook } from './useLook';
 import './emblems.css';
 
 const art = import.meta.glob<string>('./art/b/{e,t}*.webp', { eager: true, query: '?url&no-inline', import: 'default' });
 const light = import.meta.glob<string>('./art/shrine/light-*.webp', { eager: true, query: '?url&no-inline', import: 'default' });
-const TIER = ['First talent', 'Second talent', 'Core talent'], FIRST = ranked(pick, BEST)[0];
+const PART = ['Emblem', 'First', 'Second', 'Core'], TIER = ['First talent', 'Second talent', 'Core talent'], FIRST = ranked(pick, BEST)[0];
 /** A talent has the colour of the emblem it came with: 531 is an Assassin's, 20005. */
 const color = (id: number) => (emblem(id) ?? emblem(20000 + Math.floor(id / 100)))!.color;
 const name = (id: number) => (emblem(id) ?? talent(id))!.n;
 /** `named` where no word stands beside it. */
 const Icon = ({ id, s, named }: { id: number; s: number; named?: boolean }) => <img src={art[`./art/b/${id > 2e4 ? 'e' : 't'}${id}.webp`]} alt={named ? name(id) : ''} title={named ? name(id) : undefined} width={s} height={s} decoding="async" />;
+
+/** Everything the set adds up to. */
+const Sum = ({ set, className }: { set: Set4; className?: string }) => <dl className={className}>{total(emblem(set[0])!, talent(set[1])!).map(([n, v, unit]) => <div key={n + unit}><dt>{n}</dt><dd className="mb-num">+{v}{unit}</dd></div>)}</dl>;
 
 /** The set in the stone. Each part lights its place in its own colour, as in the game. */
 const Shrine = ({ set }: { set: Set4 }) => (
@@ -27,11 +31,12 @@ const Shrine = ({ set }: { set: Set4 }) => (
     <div className="em-mark" key={set[0]}><Icon id={set[0]} s={288} /></div>
     <h2>{name(set[0])}</h2>
     <ol>{set.slice(1).map((id, k) => <li key={k}><span key={id}><Icon id={id} s={144} /></span><b>{name(id)}</b></li>)}</ol>
-    <dl>{total(emblem(set[0])!, talent(set[1])!).map(([n, v, unit]) => <div key={n + unit}><dt>{n}</dt><dd className="mb-num">+{v}{unit}</dd></div>)}</dl>
+    <Sum set={set} />
   </div>
 );
 
 export function EmblemsPage({ takers, taken }: { takers: Taker[]; taken: string }) {
+  const { look, root } = useLook('mb em'), [part, setPart] = useState(0);
   const [q, setQ] = useSearchParams(), on = useHydrated(), ask = (k: string) => (on ? q.get(k) : null);
   const found = H.findIndex((_, k) => slug(k) === ask('hero')), i = found < 0 ? FIRST : found, { l: lanes, n } = H[i], lane = lanes.find(l => l.toLowerCase() === ask('lane')) ?? lanes[0];
   const sets = takers.find(t => t[0] === i && t[1] === lane)![2], set = read(ask('set')) ?? sets[0][0], most = Math.max(...sets.map(s => s[1]));
@@ -41,7 +46,7 @@ export function EmblemsPage({ takers, taken }: { takers: Taker[]; taken: string 
   const who = players(takers, set), byLane = useMemo(() => LANES.map(l => common(takers, l.k)), [takers]);
   const swap = (k: number, id: number) => go(i, lane, set.map((x, j) => (j === k ? id : x)) as Set4);
   return (
-    <div className="mb em">
+    <div {...root}>
       <Top title="Emblems" art="Gusion" sub="Pick your hero and get the emblem and talents Mythic players use. Swap any part to make your own set.">
         <Chooser label="Your hero" hint="Your hero" value={i} on={h => go(h, H[h].l[0])} />
       </Top>
@@ -49,6 +54,7 @@ export function EmblemsPage({ takers, taken }: { takers: Taker[]; taken: string 
       <section className="em-bench" id="set" aria-label="Your set">
         <div className="em-side">
           <Shrine set={set} />
+          {look === 'a' && <Sum set={set} className="em-sum ph-only" />}
           <h3 id="emBy">Who plays this set</h3>
           {who.length > 0 ? <ul className="em-faces" aria-labelledby="emBy">{who.map(p => <li key={p.i}><button type="button" title={H[p.i].n} aria-pressed={p.i === i} onClick={() => show(p.i, p.l, set)}><Face i={p.i} s={44} /><span>{H[p.i].n.replace(/( \w+-)/, '$1\u2060') /* keeps the "Sun-shin" of Yi Sun-shin on one line */}</span></button></li>)}</ul>
             : <p className="em-faces">No hero at Mythic plays exactly these four.</p>}
@@ -65,19 +71,21 @@ export function EmblemsPage({ takers, taken }: { takers: Taker[]; taken: string 
             ))}
           </div>
         </div>
-        <div className="em-all">
+        {look === 'b' && <div className="em-parts4 ph-only" role="group" aria-label="Part to change">{PART.map((p, k) => <button key={p} type="button" aria-pressed={k === part} onClick={() => setPart(k)}><Icon id={set[k]} s={34} /><b>{p}</b></button>)}</div>}
+        <div className="em-all" data-part={part}>
           <h3 id="em0">Emblem<b aria-hidden="true">{name(set[0])}</b></h3>
-          <div className="em-seven" role="group" aria-labelledby="em0">{EMBLEMS.map(e => <button key={e.id} type="button" aria-pressed={e.id === set[0]} title={effect(e)} onClick={() => swap(0, e.id)}><Icon id={e.id} s={52} /><b>{e.n}</b></button>)}</div>
+          <div className="em-seven" role="group" aria-labelledby="em0">{EMBLEMS.map(e => <button key={e.id} type="button" aria-pressed={e.id === set[0]} title={effect(e)} onClick={() => swap(0, e.id)}><Icon id={e.id} s={52} /><b>{e.n}</b>{look === 'b' && <small className="ph-only">{effect(e)}</small>}</button>)}</div>
           {TIER.map((t, k) => (
             <div key={t}>
               <h3 id={`em${k + 1}`}>{t}</h3>
               <div className={'em-list is-' + k} role="group" aria-labelledby={`em${k + 1}`}>
                 {TALENTS.filter(x => x.tier === k).map(x => (
                   <button key={x.id} type="button" aria-pressed={x.id === set[k + 1]} onClick={() => swap(k + 1, x.id)}>
-                    <Icon id={x.id} s={44} /><span><b>{x.n}{x.cd && <small>Every <i className="mb-num">{x.cd} s</i></small>}</b>{x.t?.replace(/(\d) (?=second)/g, '$1\u00a0') ?? x.stats!.map(s => <i key={s[0]}>{stat(s)}</i>)}</span>
+                    <Icon id={x.id} s={44} /><span><b>{x.n}{x.cd && <small>Every <i className="mb-num">{x.cd} s</i></small>}</b><span className="em-does">{x.t?.replace(/(\d) (?=second)/g, '$1\u00a0') ?? x.stats!.map(s => <i key={s[0]}>{stat(s)}</i>)}</span></span>
                   </button>
                 ))}
               </div>
+              {look === 'a' && <p className="em-told ph-only" aria-live="polite"><b>{name(set[k + 1])}</b>{effect(talent(set[k + 1])!)}</p>}
               {!k && <p className="tl-note">Adaptive becomes Physical or Magic, whichever your hero has more of. Hybrid counts for both.</p>}
             </div>
           ))}
