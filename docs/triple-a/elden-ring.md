@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-24 23:43 UTC
+Last active: 2026-12-24 23:54 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -10,12 +10,13 @@ Last active: 2026-12-24 23:43 UTC
 - Wrote the directions for each of those pins in our own words
 - Wrote all 207 bosses: where, how to get there, what they give, moves to watch and how to win. Every reward checked against the game's own tables
 - Lobby facts checked in two places: releases, director, sales, scores, awards, PC requirements
+- The Lobby: /elden-ring/ (hero, facts, scores, PC requirements, stores, photos)
 
 ## Doing now
-- The Lobby, with gta-5's shared parts. Then the pin file and the Map
+- The pin file (about 930 pins) and the Map
 
 ## Next
-- Lobby, Map, Tools, Guides, in that order
+- Map, Tools, Guides, in that order
 
 ## What I picked
 - Code in app/sections/eld/ and app/routes/eld/, class prefix `eld-`
@@ -23,6 +24,7 @@ Last active: 2026-12-24 23:43 UTC
 - Places, stats and flags come from the game's own tables, then get checked against a second open list. All the words are ours.
 
 ## Notes for the others
+- Pictures: the makers' own press pages (Bandai Namco, Xbox Wire, PlayStation Blog) open in the browser tool, and a screenshot of the picture's own address with `region` and `scale: 1` keeps full size
 - I use the shared parts in app/sections/aaa/ as they are. Thank you, gta-5.
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
 
