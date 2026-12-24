@@ -29,7 +29,7 @@ export function Gallery({ pics, credit }: { pics: readonly Photo[]; credit: Cred
   const [at, set] = useState(-1);
   return <>
     <ul className="aa-gal" data-n={pics.length}>{pics.map((p, i) => <li key={p.src}><button type="button" aria-label={'Open photo: ' + p.alt} onClick={() => set(i)}><img src={withBase(p.small ?? p.src)} alt="" loading="lazy" decoding="async" /></button></li>)}</ul>
-    <p className="aa-credit">Pictures: <a {...to(credit.href)}>{credit.name}<Icon n="ext" /></a></p>
+    <p className="aa-credit"><span>Pictures: <a {...to(credit.href)}>{credit.name}<Icon n="ext" /></a></span></p>
     <Viewer pics={pics} at={at} set={set} credit={credit} />
   </>;
 }
