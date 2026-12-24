@@ -1,7 +1,6 @@
 // /minecraft/java/data-packs: the packs in app/data/mc/datapacks.json, small Vanilla Tweaks picks, how to add one and the four
 // commands that run them.
 import { useState } from 'react';
-import { u } from '../core';
 import { useCmdModal, type Cmd } from '../hub/parts';
 import { CmdRows } from './Commands';
 import { TAGS } from './find';
@@ -30,7 +29,7 @@ const HOW: Record<(typeof WHERE)[number][0], React.ComponentProps<typeof Steps>[
   ],
 };
 
-const icon = (n: string) => u(`/minecrafticons/items/${n}.png`);
+const icon = (n: string) => `/minecrafticons/items/${n}.png`; // CmdRows puts the site's folder in front
 const CMDS: Cmd[] = [
   { name: 'List your packs', note: 'Every pack in this world, on or off.', cmd: '/datapack list', icon: icon('knowledge_book') },
   { name: 'Load changes', note: 'Reads new packs and edited files.', cmd: '/reload', icon: icon('repeating_command_block') },

@@ -28,13 +28,16 @@ if (nested && fs.existsSync(nested)) {
     fs.rmSync(from, { recursive: true, force: true });
   };
   merge(nested, client);
-  // today's stylesheets (copied from public/, not Vite's own assets/) point at root addresses: url(/images/...)
+  // today's stylesheets (copied from public/, not Vite's own assets/) point at root addresses: url(/images/...),
+  // and so do pages whose address skipped withBase: src="/icons/...". root.tsx mends those only after a first failed request.
   const base = '/' + sub;
-  const rootUrl = new RegExp(`(url\\(\\s*["']?)/(?!/|${sub.replace(/[.]/g, '\\.')}/)`, 'g');
+  const root = `/(?!/|${sub.replace(/[.]/g, '\\.')}/)`;
+  const rootUrl = new RegExp(`(url\\(\\s*(?:["']|&#x27;|&quot;)?)${root}`, 'g');
+  const rootAttr = new RegExp(`(\\s(?:src|href|srcset|poster)=")${root}`, 'gi');
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => {
     const f = path.join(d, e.name);
     if (e.isDirectory()) return e.name === 'assets' && d === client ? null : walk(f);
-    if (e.name.endsWith('.css')) fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(rootUrl, `$1${base}/`));
+    if (/\.(css|html)$/.test(e.name)) fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(rootUrl, `$1${base}/`).replace(rootAttr, `$1${base}/`));
   });
   walk(client);
   // GitHub Pages skips files and folders that start with "_" unless Jekyll is off
