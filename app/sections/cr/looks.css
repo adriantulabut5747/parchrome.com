@@ -28,7 +28,7 @@
   .ry[data-look] .ry-ss > img { aspect-ratio: 5 / 2; } .ry[data-look] .ry-ss > div { padding: 14px; } .ry[data-look] .ry-ss > img + div { padding-top: 0; } .ry[data-look] .ry-ss h3 + p { margin-top: 8px; font-size: 13px; }
   .ry[data-look] .ry-ev { margin-top: 12px; }
   .ry[data-look] .ry-ev li { grid-template-columns: 142px minmax(0, 1fr) 106px; gap: 8px; height: 30px; padding: 0; } .ry[data-look] .ry-ev li i { grid-area: auto; } .ry[data-look] .ry-ev li b { font-size: 13px; } .ry[data-look] .ry-ev li small { font-size: 12.5px; text-align: right; }
-  .ry[data-look] .ry-ev > p { margin: 4px 114px 0 150px; } .ry[data-look] .ry-ev > p span { font-size: 0; } /* the first and last day are said above */
+  .ry[data-look] .ry-ev > p { min-height: 17px; margin: 4px 114px 0 150px; } .ry[data-look] .ry-ev > p span { font-size: 0; } /* the first and last day are said above */
   .ry[data-look] .ry-bal { margin-top: 8px; padding: 10px 12px 12px; } .ry[data-look] .ry-bal h3 { font-size: 14.5px; } .ry[data-look] .ry-bal header { gap: 8px; }
   .ry[data-look] .ry-bal ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; } .ry[data-look] .ry-bal li { grid-template-columns: 38px minmax(0, 1fr); align-items: start; gap: 9px; }
   .ry[data-look] .ry-bal li b { font-size: 13px; } .ry[data-look] .ry-bal em { margin-top: 2px; font-size: 12.5px; } .ry[data-look] .ry-bal li small { font-size: 12px; }
