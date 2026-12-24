@@ -6,9 +6,8 @@ import { withBase } from '~/shell/paths';
 import { BEST, few, H, plays, plural, SORTS, tiers, win, type By, type Sort } from './data';
 import { COLOURS, fresh, MAX_ROWS, NAME_MAX, pack, placed, put, SETS, SIZES, swapRows, TITLE_MAX, unpack, type List, type Row } from './maker';
 import { savePicture } from './makerPicture';
-import { Face, Field, KindTabs, Say, Tabs } from './parts';
+import { Face, Field, KindTabs, Rest, Say, Tabs } from './parts';
 import { Sheet, Top } from './tools';
-import { useLook } from './useLook';
 import './maker.css';
 
 const IDS = H.map(h => h.id), ABC = H.map((_, i) => i).sort((a, b) => H[a].n.localeCompare(H[b].n)), KEY = 'ml-tier-lists', OFF = -1;
@@ -76,10 +75,10 @@ function useDrag(list: List, drop: (a: Aim) => void) {
 const Tile = memo(({ i, s, name, on, dim, tap, grab }: { i: number; s: number; name: boolean; on?: boolean; dim?: boolean; tap: (i: number, el: HTMLElement) => void; grab: (e: Press<HTMLElement>, i: number) => void }) => (
   <li className={dim ? 'is-dim' : ''}><button type="button" data-h={i} title={name ? undefined : H[i].n} aria-label={H[i].n} aria-pressed={on} onPointerDown={e => grab(e, i)} onClick={e => tap(i, e.currentTarget)} onContextMenu={e => e.preventDefault()}><Face i={i} s={s} />{name && <b>{H[i].n.replace(/( \w+)-/, '$1-\u2060')}</b>}</button></li>
 ));
-const TierRow = memo(({ r, k, open, on, held, dim, size, names, tap, grab, choose, edit }: { r: Row; k: number; /** the one tier phones show while heroes are added */ open: boolean; on: boolean; held: number | null; dim: number | null; size: number; names: boolean; tap: (i: number, el: HTMLElement) => void; grab: (e: Press<HTMLElement>, i: number) => void; choose: (k: number) => void; edit: (k: number) => void }) => {
+const TierRow = memo(({ r, k, on, held, dim, size, names, tap, grab, choose, edit }: { r: Row; k: number; on: boolean; held: number | null; dim: number | null; size: number; names: boolean; tap: (i: number, el: HTMLElement) => void; grab: (e: Press<HTMLElement>, i: number) => void; choose: (k: number) => void; edit: (k: number) => void }) => {
   const long = Math.max(...label(r, k).split(' ').map(w => w.length));
   return (
-    <section className={'mk-row' + (on ? ' is-on' : '') + (open ? ' is-open' : '') + (names ? ' has-names' : '')} data-row={k} style={{ ...paint(r.c), '--long': long, '--f': SIZES[size][1] + 'px' } as CSSProperties} aria-label={`${label(r, k)}, ${plural(r.h.length, 'hero').replace('heros', 'heroes')}`}>
+    <section className={'mk-row' + (on ? ' is-on' : '') + (names ? ' has-names' : '')} data-row={k} style={{ ...paint(r.c), '--long': long, '--f': SIZES[size][1] + 'px' } as CSSProperties} aria-label={`${label(r, k)}, ${plural(r.h.length, 'hero').replace('heros', 'heroes')}`}>
       <div className="mk-tier">
         <button type="button" className={'mk-name' + (r.name.trim().length < 3 && r.name.trim() ? ' is-big' : '')} aria-pressed={on} title="Put the next heroes here" onClick={() => choose(k)}><span>{label(r, k)}</span></button>
         <button type="button" className="mk-edit" aria-label={`Change ${label(r, k)}`} title="Name, color and place" onClick={() => edit(k)}><I n="edit" /></button>
@@ -99,7 +98,6 @@ function verdict(l: List) {
 }
 
 export function MakerPage() {
-  const { look, root } = useLook('mb'), [part, setPart] = useState('Add heroes');
   const { now: list, past, next, touched, put: change, load, undo, redo } = useHistory(), id = useRef(''), [mine, setMine] = useState<Kept[]>([]);
   const [to, setTo] = useState(0), [held, setHeld] = useState<number | null>(null), [sheet, setSheet] = useState<'lists' | number | null>(null), [said, setSaid] = useState<'link' | 'busy' | 'fail' | ''>('');
   const [q, setQ] = useState(''), [by, setBy] = useState<By>('lane'), [kind, setKind] = useState('All'), pool = useRef<HTMLDivElement>(null), [near, setNear] = useState(false);
@@ -117,7 +115,6 @@ export function MakerPage() {
     const all = [{ id: id.current, at: Date.now(), q: pack(list, IDS) }, ...kept().filter(x => x.id !== id.current)]; setMine(all);
     try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* private window: the list lasts until the page closes */ }
   }, [list, touched]);
-  useEffect(() => { if (look === 'b') setKind('Roam'); }, [look]); // one lane is short enough to see whole
   useEffect(() => { const o = new IntersectionObserver(e => setNear(e[0].isIntersecting), { rootMargin: '0px 0px -35%' }); o.observe(pool.current!); return () => o.disconnect(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** The board above the list of heroes grows and shrinks. The hero list stays where it is on the screen. */
@@ -139,7 +136,7 @@ export function MakerPage() {
   const heroes = ABC.filter(i => !used.has(i) && plays(i, kind) && H[i].n.toLowerCase().includes(q.trim().toLowerCase())), line = verdict(list);
   const setRow = (k: number, r: Partial<Row>, box?: string) => change(l => ({ ...l, rows: l.rows.map((x, n) => (n === k ? { ...x, ...r } : x)) }), box);
   return (
-    <div {...root} data-part={part}>
+    <div className="mb ph mkr">
       <Top title="Tier list maker" art="Kagura" sub="Put heroes in your own order. Then send it as a link or a picture." say="Tap a tier, then the heroes who belong in it. You can drag them too.">
         <div className="mk-start"><button type="button" className="mb-key" onClick={() => open(live('win'), '', true)}>Start from our list</button><button type="button" className="mb-key" onClick={() => setSheet('lists')}>More lists</button></div>
       </Top>
@@ -151,9 +148,7 @@ export function MakerPage() {
             <button type="button" className="mb-key mb-key--red" disabled={said === 'busy'} onClick={save}>Save picture</button>
           </div>
           {said === 'fail' && <p className="mk-fail" role="alert">The picture could not be made. Try again, or take a screenshot.</p>}
-          {look === 'b' && <><div className="lo-keys mk-parts ph-only" role="group" aria-label="What to show">{['Add heroes', 'Whole list'].map(n => <button key={n} type="button" aria-pressed={n === part} onClick={() => setPart(n)}>{n}</button>)}</div>
-            <div className="mk-keys mk-tiers ph-only" role="group" aria-label="Tier the heroes go to">{list.rows.map((r, k) => <button key={k} type="button" style={paint(r.c)} aria-pressed={k === target} onClick={() => { setHeld(null); setTo(k); }}>{label(r, k)}<small className="mb-num">{r.h.length}</small></button>)}</div></>}
-          {shown.rows.map((r, k) => <TierRow key={k} r={r} k={k} open={k === target} on={held === null && !aim && k === target} held={held} dim={aim?.hero ?? null} size={list.size} names={list.names} tap={take} grab={drag.grab} choose={choose} edit={edit} />)}
+          {shown.rows.map((r, k) => <TierRow key={k} r={r} k={k} on={held === null && !aim && k === target} held={held} dim={aim?.hero ?? null} size={list.size} names={list.names} tap={take} grab={drag.grab} choose={choose} edit={edit} />)}
           <div className="mk-foot">
             <div className="mk-steps">
               <button type="button" className="mb-key" disabled={list.rows.length >= MAX_ROWS} onClick={() => { change(l => ({ ...l, rows: [...l.rows, { name: '', c: 3, h: [] }] })); setSheet(list.rows.length); }}><I n="plus" />Add tier</button>
@@ -180,6 +175,7 @@ export function MakerPage() {
             {heroes.map(i => <Tile key={i} i={i} s={52} name dim={aim?.hero === i} tap={add} grab={drag.grab} />)}
             {!heroes.length && left > 0 && <li className="mk-none">{q ? 'No free hero is called that.' : `Every ${kind} hero is placed.`}</li>}
           </ul>
+          {kind === 'All' && !q && heroes.length > 40 && <Rest>All {heroes.length} heroes</Rest>}
         </div>
       </div>
       <div className={'mk-ghost' + (aim ? ' is-on' : '')} ref={drag.ghost} aria-hidden="true">{aim && <Face i={aim.hero} s={64} />}</div>

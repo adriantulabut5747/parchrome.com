@@ -67,12 +67,3 @@ export function Lamps({ wins, on, near }: { wins: number; on: (n: number) => voi
       onClick={e => { if (dragged.current) return; const k = at(e); on(k === wins ? k - 1 : k); }} />
   );
 }
-
-/** Phones, choice B of the calculators: pick how often you win, and see every goal for that. The first one is yours. */
-export const Paces = ({ label, paces, at, on, children }: { label: string; paces: number[]; at: number; on: (k: number) => void; children: ReactNode }) => (
-  <div className="lw-paces ph-only">
-    <h3>If you win</h3>
-    <div className="lo-keys" role="group" aria-label={label}>{paces.map((p, k) => <button key={k} type="button" aria-pressed={k === at} onClick={() => on(k)}><b className="mb-num">{+p.toFixed(1)}%</b>{!k && <small>You</small>}</button>)}</div>
-    {children}
-  </div>
-);

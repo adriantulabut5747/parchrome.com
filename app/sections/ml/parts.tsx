@@ -94,6 +94,12 @@ export const KindTabs = ({ by, setBy, value, on }: { by: By; setBy: (b: By) => v
 
 const Glass = () => <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>;
 /** A plain search field that narrows the list next to it. */
+/** Phones: put it right after a long list and `phone.css` cuts that list short, until it is tapped. */
+export function Rest({ children }: { children: ReactNode }) {
+  const [all, setAll] = useState(false);
+  return all ? null : <button type="button" className="mb-key ph-rest ph-only" onClick={() => setAll(true)}>{children}</button>;
+}
+
 export const Field = ({ label, hint, value, on }: { label: string; hint: string; value: string; on: (q: string) => void }) => (
   <div className="mb-field"><Glass /><input type="search" value={value} placeholder={hint} aria-label={label} autoComplete="off" spellCheck={false} onChange={e => on(e.target.value)} /></div>
 );

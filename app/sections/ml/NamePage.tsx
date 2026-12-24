@@ -4,11 +4,9 @@ import { copyText } from '~/sections/codm/util';
 import { H, ix } from './data';
 import { BIO_MAX, bio, fits, FRAMES, GAPS, IDEAS, make, SIGNS, size, STYLES, type Look } from './names';
 import { InGame, Named } from './InGame';
-import { calm, Head, HeroFind, splash, Tabs } from './parts';
-import { PartKeys } from './PartKeys';
+import { calm, Head, HeroFind, Rest, splash, Tabs } from './parts';
 import { Top } from './tools';
 import { KINDS, twists, type Kind } from './twist';
-import { useLook } from './useLook';
 import './names.css';
 
 const KEY = 'ml-names', EXAMPLE = 'Skylark', SQUAD = 'PAR', LONGEST = 24, SHOWN = 11;
@@ -38,11 +36,7 @@ function Twists({ root, text, on }: { root: string; text: string; on: (s: string
   );
 }
 
-/** What choice B opens one at a time. Letters, frames and signs are parts of one box (`data-p`). */
-const PARTS = ['Twists', 'Letters', 'Frame', 'Signs', 'See it', 'Bio'];
-
 export function NamePage() {
-  const { look: choice, root: page } = useLook('mb'), [part, setPart] = useState(PARTS[0]);
   const [text, setText] = useState(EXAMPLE), [look, setLook] = useState<Look>({ style: 0, frame: 1, gap: 'space', taken: false }), [squad, setSquad] = useState(SQUAD), [hero, setHero] = useState(ix('Fanny')), [mine, setMine] = useState<string[]>([]), [said, setSaid] = useState('');
   const [mood, setMood] = useState(Object.keys(IDEAS)[0]), [line, setLine] = useState('Main Fanny, feed Fanny'), [paints, setPaints] = useState<string[]>([COLOURS[4]]), [each, setEach] = useState(false);
   // the twists stay those of the name that was typed, whichever of them is in use
@@ -66,14 +60,13 @@ export function NamePage() {
   const copyKey = <button type="button" className="mb-key mb-key--red" onClick={() => copy(name, 'main')}><I n={said === 'main' ? 'ok' : 'copy'} />{said === 'main' ? 'Copied' : <>Copy<span>name</span></>}</button>;
   const light = STYLES.map((_, k) => k).filter(k => !STYLES[k].heavy), heavy = STYLES.map((_, k) => k).filter(k => STYLES[k].heavy);
   return (
-    <div {...page} data-part={part}>
+    <div className="mb ph nkr">
       <Top title="Name maker" art="Ling" sub="Type a name, pick a twist and its letters, paste it in the game." say={"Type your name and I will twist it. I count the letters too, v-\u2060very carefully."}>
         <div className="nk-type">
           <label className="mb-field"><span className="sr">Your name</span><input ref={input} type="text" value={text} maxLength={LONGEST} placeholder="Type your name" autoComplete="off" autoCapitalize="off" spellCheck={false} onFocus={e => { if (text === EXAMPLE) e.target.select(); }} onChange={e => typed(e.target.value)} /></label>
           <button type="button" className="mb-key" onClick={dice}><I n="dice" />Surprise me</button>
         </div>
       </Top>
-      {choice === 'b' && <PartKeys names={PARTS} at={part} on={setPart}><div className="nk-stay"><b><Named name={name} tag={tag} /></b><small className={'is-' + fit}>{n} {n === 1 ? 'sign' : 'signs'}</small>{copyKey}</div></PartKeys>}
       <div className="nk">
         <Twists root={root} text={text.trim() || EXAMPLE} on={setText} />
         <section className="nk-more nk-det mb-box" aria-labelledby="nkD"><h2 className="nk-h" id="nkD">Details</h2>
@@ -91,26 +84,26 @@ export function NamePage() {
 
       <InGame name={useSettled(name)} tag={useSettled(tag)} hero={hero} />
 
-      <section className="mb-sec nk-letters" aria-labelledby="nkL">
+      <section className="mb-sec" aria-labelledby="nkL">
         <Head id="nkL" title="Change the letters" sub="One tap changes the whole name, here and on every screen above." />
         <div className="nk-main mb-box">
           <div className="nk-bar"><b><Named name={name} tag={tag} /></b><small className={'is-' + fit}>{n} {n === 1 ? 'sign' : 'signs'}</small>{copyKey}</div>
-          <section data-p="Letters"><h3 className="nk-h">Letters</h3><ul className="nk-list">{light.map(Row)}</ul></section>
-          <section data-p="Frame"><h3 className="nk-h">Frame</h3><div className="nk-frames" role="group" aria-label="Frame">{FRAMES.map(([a, b], k) => <button key={k} type="button" aria-pressed={k === look.frame} onClick={() => set({ frame: k })}>{k ? <>{a}<i>Aa</i>{b}</> : 'None'}</button>)}</div></section>
-          <section className="is-wide" data-p="Letters"><h3 className="nk-h">Heavy letters</h3><p className="nk-sub">Each one counts double, and an old phone may show empty boxes.</p><ul className="nk-list">{heavy.map(Row)}</ul></section>
-          <section className="is-wide nk-gap" data-p="Frame"><h3 className="nk-h">Between words</h3><Tabs label="Between words" items={GAPS.map(g => [g[0], g[1]])} value={look.gap} on={gap => set({ gap })} /></section>
-          <section className="is-wide" data-p="Signs"><h3 className="nk-h">Signs</h3><p className="nk-sub">A tap puts one in your name, where the cursor is.</p><div className="nk-signs" role="group" aria-label="Signs">{SIGNS.map(c => <button key={c} type="button" onPointerDown={e => { if (e.pointerType === 'mouse') e.preventDefault(); }} onClick={() => sign(c)}>{c}</button>)}</div></section>
+          <section><h3 className="nk-h">Letters</h3><ul className="nk-list">{light.map(Row)}</ul></section>
+          <section><h3 className="nk-h">Frame</h3><div className="nk-frames" role="group" aria-label="Frame">{FRAMES.map(([a, b], k) => <button key={k} type="button" aria-pressed={k === look.frame} onClick={() => set({ frame: k })}>{k ? <>{a}<i>Aa</i>{b}</> : 'None'}</button>)}</div><Rest>All {FRAMES.length} frames</Rest></section>
+          <section className="is-wide"><h3 className="nk-h">Heavy letters</h3><p className="nk-sub">Each one counts double, and an old phone may show empty boxes.</p><ul className="nk-list">{heavy.map(Row)}</ul></section>
+          <section className="is-wide nk-gap"><h3 className="nk-h">Between words</h3><Tabs label="Between words" items={GAPS.map(g => [g[0], g[1]])} value={look.gap} on={gap => set({ gap })} /></section>
+          <section className="is-wide"><h3 className="nk-h">Signs</h3><p className="nk-sub">A tap puts one in your name, where the cursor is.</p><div className="nk-signs" role="group" aria-label="Signs">{SIGNS.map(c => <button key={c} type="button" onPointerDown={e => { if (e.pointerType === 'mouse') e.preventDefault(); }} onClick={() => sign(c)}>{c}</button>)}</div><Rest>All {SIGNS.length} signs</Rest></section>
           <p className="nk-note">Moonton shows no list of allowed letters. Paste the name in the friend search first. If it looks right there, it is worth a Rename Card.</p>
         </div>
       </section>
 
-      <section className="mb-sec nk-need" aria-labelledby="nkI">
+      <section className="mb-sec" aria-labelledby="nkI">
         <Head id="nkI" title="Need a name?" sub="Tap one to try it. All of them leave room for a frame." />
         <Tabs label="Kind of name" className="nk-moods" items={Object.keys(IDEAS).map(k => [k, k])} value={mood} on={setMood} />
         <ul className="nk-ideas">{IDEAS[mood].map(s => <li key={s}><button type="button" aria-pressed={s === text} onClick={() => use(s)}>{s}</button></li>)}</ul>
       </section>
 
-      <section className="mb-sec nk-color" aria-labelledby="nkB">
+      <section className="mb-sec" aria-labelledby="nkB">
         <Head id="nkB" title="Color your bio" sub="A color mark in front of a word paints it. Players use it in the bio on their profile. In names it rarely works." />
         <div className="nk-bio mb-box">
           <div className="nk-more">

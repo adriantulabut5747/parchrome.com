@@ -5,8 +5,7 @@ import { goalsFrom, rateAfter, winsNeeded } from './calc';
 import { Num, Slide } from './Calcs';
 import { plural } from './data';
 import { Head, Say, Tabs } from './parts';
-import { useLook, type Look } from './useLook';
-import { burning, games, glow, Lamps, num, Out, Paces, soon, WarRoom } from './WarRoom';
+import { burning, games, glow, Lamps, num, Out, soon, WarRoom } from './WarRoom';
 
 const pct = (n: number) => +n.toFixed(2);
 type Ask = 'goal' | 'next';
@@ -14,8 +13,8 @@ type Ask = 'goal' | 'next';
 const PACES = [60, 70, 80, 90, 100, 50], SPANS = [5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 1000];
 const short = new Intl.NumberFormat('en-US', { notation: 'compact', maximumSignificantDigits: 3 });
 /** Every goal (or every number of matches) down, how often you win across. A cell is lit like the board: the sooner you get there, the brighter. */
-const Every = memo(function Every({ ask, m, won, goal, pace, more, day, look }: { ask: Ask; m: number; won: number; goal: number; pace: number; more: number; day: number; look: Look }) {
-  const [step, setStep] = useState<'0.5' | '1' | '5'>('1'), [unit, setUnit] = useState<'matches' | 'days'>('matches'), [whole, setWhole] = useState(false), [at, setAt] = useState(0);
+const Every = memo(function Every({ ask, m, won, goal, pace, more, day }: { ask: Ask; m: number; won: number; goal: number; pace: number; more: number; day: number }) {
+  const [step, setStep] = useState<'0.5' | '1' | '5'>('1'), [unit, setUnit] = useState<'matches' | 'days'>('matches'), [whole, setWhole] = useState(false);
   const now = (won / m) * 100, aim = ask === 'goal', mine = aim ? goal : more;
   const rows = aim ? goalsFrom(now, +step, goal) : [...new Set([...SPANS, more])].sort((a, b) => a - b);
   const tables = 2 * Math.ceil(rows.length / 26), size = Math.ceil(rows.length / tables); // short ones, so the heading is in sight on a phone too
@@ -30,13 +29,12 @@ const Every = memo(function Every({ ask, m, won, goal, pace, more, day, look }: 
     <table key={key} className="mb-num">
       <thead>
         <tr><th scope="col" rowSpan={2}>{aim ? 'Win rate' : 'After'}</th><th scope="colgroup" colSpan={6}>{aim ? `${unit === 'days' ? 'Days' : 'Matches'} it takes if you win` : 'Your win rate if you win'}</th></tr>
-        <tr><th scope="col" className="is-you" ><small>You</small>{+pace.toFixed(1)}%</th>{paces.slice(1).map(p => <th key={p} scope="col">{p}%</th>)}</tr>
+        <tr><th scope="col" className="is-you"><small>You</small>{+pace.toFixed(1)}%</th>{paces.slice(1).map(p => <th key={p} scope="col">{p}%</th>)}</tr>
       </thead>
       <tbody>{part.map(r => <tr key={r} className={r === mine ? 'is-on' : undefined}><th scope="row">{aim ? r + '%' : long(r)}</th>{paces.map((p, k) => cell(r, p, k))}</tr>)}</tbody>
     </table>
   );
-  const near = Math.max(0, Math.min(rows.length - 12, rows.indexOf(mine) - 7)), p = paces[at]; // choice A: the twelve rows round yours. B: one pace, every row a tile
-  const tiles = rows.map(r => ({ r, n: aim ? winsNeeded(m, now, r, p) : r, to: rateAfter(m, won, r, p) })), never = tiles.find(x => x.n === null);
+  const near = Math.max(0, Math.min(rows.length - 12, rows.indexOf(mine) - 7)); // phones: the twelve rows round yours
   return (
     <section className={'mb-sec lw-list' + (whole ? ' is-whole' : '')} aria-labelledby="lwE">
       <Head id="lwE" title={aim ? 'Every win rate' : 'Where it can go'}
@@ -45,11 +43,7 @@ const Every = memo(function Every({ ask, m, won, goal, pace, more, day, look }: 
           <Tabs label="Count in" items={[['matches', 'Matches'], ['days', 'Days']]} value={unit} on={setUnit} />
           {aim && <Tabs label="Steps between the win rates" items={[['0.5', '0.5%'], ['1', '1%'], ['5', '5%']]} value={step} on={setStep} />}
         </div>} />
-      {look === 'a' && !whole && rows.length > 0 && <div className="lw-every lw-near ph-only">{Rows(rows.slice(near, near + 12))}{rows.length > 12 && <button type="button" className="mb-key" onClick={() => setWhole(true)}>All {rows.length} win rates</button>}</div>}
-      {look === 'b' && rows.length > 0 && <Paces label="How often you win" paces={paces} at={at} on={setAt}>
-        <ul className="lw-tiles mb-num">{tiles.filter(x => x.n !== null).map(x => <li key={x.r} className={(x.r === mine ? 'is-on' : '') + (!aim && x.to < now ? ' is-down' : '')} style={aim ? soon(x.n!) : glow(Math.abs(x.to - now) / 12)}><small>{aim ? x.r + '%' : 'After ' + long(x.r)}</small><b>{aim ? long(x.n!) : x.to.toFixed(1) + '%'}</b></li>)}</ul>
-        {never && <p className="lw-never">Winning {+p.toFixed(1)}% of your matches never gets you to {never.r}%.</p>}
-      </Paces>}
+      {!whole && rows.length > 0 && <div className="lw-every lw-near ph-only">{Rows(rows.slice(near, near + 12))}{rows.length > 12 && <button type="button" className="mb-key" onClick={() => setWhole(true)}>All {rows.length} win rates</button>}</div>}
       {rows.length ? <div className="lw-every">
         {Array.from({ length: tables }, (_, i) => rows.slice(i * size, (i + 1) * size)).map((part, i) => part.length > 0 && Rows(part, i))}
       </div> : <p className="lw-top99 mb-box">You already win more than 99%. There is nothing above it.</p>}
@@ -58,7 +52,6 @@ const Every = memo(function Every({ ask, m, won, goal, pace, more, day, look }: 
 });
 
 export function WinRatePage() {
-  const { look, root } = useLook('mb lw');
   const [ask, setAsk] = useState<Ask>('goal'), [m, setM] = useState(400), [now, setNow] = useState(48), [goal, setGoal] = useState(55), [more, setMore] = useState(50), [pace, setPace] = useState(100), [day, setDay] = useState(5);
   const [near, setNear] = useState(-1), [mine, setMine] = useState(false);
   const own = (set: (n: number) => void) => (n: number) => { set(n); setMine(true); };
@@ -81,7 +74,7 @@ export function WinRatePage() {
   const [list, setList] = useState({ ask, m, won, goal, pace, more, day }); // the long list follows once a slider rests, so a drag never waits for it
   useEffect(() => { const t = setTimeout(() => setList({ ask, m, won, goal, pace, more, day }), 120); return () => clearTimeout(t); }, [ask, m, won, goal, pace, more, day]);
   return (
-    <div {...root}>
+    <div className="mb lw ph">
       <WarRoom title="Win rate calculator" sub="See what your goal takes, or where you end up." lamps={burning(pace / 10, near)}
         board={<><Lamps wins={pace / 10} on={own(k => setPace(k * 10))} near={setNear} /><Out big={big} name={name}>{line}</Out></>}>
         <form className="lw-form mb-box" aria-label="Your numbers" onSubmit={e => e.preventDefault()}>
@@ -96,7 +89,7 @@ export function WinRatePage() {
         </form>
         <Say>{say}</Say>
       </WarRoom>
-      <Every {...list} look={look} />
+      <Every {...list} />
     </div>
   );
 }

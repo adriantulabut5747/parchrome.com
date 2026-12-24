@@ -10,8 +10,8 @@ import { Roulette, Stars, WinRate } from './Calcs';
 import { ban, bans, best as bestAt, BEST, finalIn, H, ix, LANES, movers, PATCH, pick, plural, ranked, rankName, SEASON, seasonDay, shortRank, win, type Lane, type Rank } from './data';
 import { Events } from './Events';
 import { Bans, Numbers, TierList } from './Meta';
-import { Arrow, badge, calm, cutout, Face, GROUPS, Head, HeroFind, LaneIco, Say, splash, toolLink, useToday, useSeen } from './parts';
-import { useLook } from './useLook';
+import { Arrow, badge, calm, cutout, Face, GROUPS, Head, HeroFind, LaneIco, Rest, Say, splash, toolLink, useSeen, useToday } from './parts';
+import './phone.css';
 import './lobby.css';
 
 const DORI = ix('Dori');
@@ -144,6 +144,7 @@ function Cast({ rank }: { rank: Rank }) {
           </div></li>
         ); })}
       </ul>
+      <Rest>All {CAST.length} newest heroes</Rest>
     </section>
   );
 }
@@ -168,20 +169,11 @@ const Movers = ({ rank }: { rank: Rank }) => {
   );
 };
 
-/** The lobby's parts, and the sections in each. Choice B shows one part at a time. */
-const PARTS: [string, string[]][] = [['Pages', ['tools']], ['Tiers', ['tiers']], ['Bans', ['bans']], ['Stats', ['numbers', 'movers']], ['Try', ['try']], ['News', ['events', 'cast']]];
 export function Lobby() {
-  const [rank, setRank] = useState<Rank>(BEST), p = { rank, setRank }, { look, root } = useLook('mb mb-c'), [part, setPart] = useState('Pages'), box = useRef<HTMLDivElement>(null);
-  const open = (name: string) => { setPart(name); requestAnimationFrame(() => box.current?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' })); };
-  useEffect(() => { // the cards in the banner link to sections, which may be in a part that is closed
-    if (look !== 'b') return;
-    const read = () => { const to = PARTS.find(x => x[1].includes(location.hash.slice(1))); if (to) open(to[0]); };
-    read(); addEventListener('hashchange', read); return () => removeEventListener('hashchange', read);
-  }, [look]);
+  const [rank, setRank] = useState<Rank>(BEST), p = { rank, setRank };
   return (
-    <div {...root} data-part={part}>
+    <div className="mb mb-c ph">
       <Banner rank={rank} />
-      {look === 'b' && <><div ref={box} className="lo-at ph-only" /><nav className="lo-keys lo-parts ph-only" aria-label="On this page">{PARTS.map(([name]) => <button key={name} type="button" aria-pressed={name === part} onClick={() => open(name)}>{name}</button>)}</nav></>}
       <Tools rank={rank} /><TierList {...p} /><Bans {...p} /><Numbers {...p} /><Try /><Cast rank={rank} /><Movers rank={rank} /><Events />
     </div>
   );

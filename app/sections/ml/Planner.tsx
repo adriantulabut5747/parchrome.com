@@ -10,7 +10,6 @@ import { Face, LaneIco } from './parts';
 import { addStep, at as where, beast, clock, copyInk, CROSS, dropStep, fromCode, INKS, MARKS, MAX, newPlan, pack, parseClock, putAt, setHero, setStep, setTime, slotFor, stay, takeOff, toCode, trip, unpack, type Plan, type Pt } from './plan';
 import { READY } from './plans';
 import { HeroGrid, Sheet } from './tools';
-import { useLook } from './useLook';
 import './plan.css';
 
 const IDS = H.map(h => h.id), KEY = 'ml-plans', DRAFT = 'ml-draft'; // the draft helper keeps its picks there
@@ -58,7 +57,7 @@ export function Planner() {
   const id = useRef(''), top = useRef<HTMLElement>(null), root = useRef<HTMLDivElement>(null), board = useRef<BoardHandle>(null), ghost = useRef<HTMLDivElement>(null), from = useRef(''), own = useRef(false);
   own.current = touched;
   const k = Math.min(at, plan.steps.length - 1), step = plan.steps[k], close = useCallback(() => setSheet(null), []);
-  const { look, root: choice } = useLook('mb pl'), [lane, setLane] = useState(0);
+  const [lane, setLane] = useState(0);
   const say = (text: string, undoIt?: () => void) => setNote({ text, undo: undoIt });
 
   const open = useCallback((p: Plan, name = '') => { id.current = name || fresh(); load(p); setAt(Math.min(1, p.steps.length - 1)); setSel(null); setPlaying(false); setTool('move'); }, [load]);
@@ -189,7 +188,7 @@ export function Planner() {
   );
 
   return (
-    <div {...choice} className={choice.className + (read ? ' is-one' : '') + (full ? ' is-full' : '') + (carry ? ' is-carrying' : '')} ref={root}>
+    <div className={'mb pl ph' + (read ? ' is-one' : '') + (full ? ' is-full' : '') + (carry ? ' is-carrying' : '')} ref={root}>
       <section className="pl-top" aria-labelledby="plT" ref={top}>
         <header className="pl-head"><h1 className="tp-t" id="plT">Strategy planner</h1></header>
         <Board plan={plan} k={k} tool={tool} pen={pen} sel={sel} me={me} playing={playing} full={full} handle={board} onPlan={put} onSel={setSel} onStep={onStep} onEnd={onEnd} />
@@ -211,7 +210,7 @@ export function Planner() {
         {me !== null ? <Mine plan={plan} me={me} k={k} on={go} /> : <>
           <div>
             <h2 className="pl-h" id="plO">What everyone does by {clock(step.t)}</h2>
-            {look === 'b' && <div className="lo-keys pl-pick ph-only" role="group" aria-label="Whose order">{LANES.map((l, i) => { const h = plan.hero[i]; return <button key={l.k} type="button" aria-pressed={i === lane} onClick={() => setLane(i)}>{h === null ? <LaneIco n={l.k} /> : <Face i={h} s={32} />}<span>{h === null ? l.k : H[h].n}</span>{step.say[i] && <i className="pl-has" role="img" aria-label="has an order" />}</button>; })}</div>}
+            <div className="lo-keys pl-pick ph-only" role="group" aria-label="Whose order">{LANES.map((l, i) => { const h = plan.hero[i]; return <button key={l.k} type="button" aria-pressed={i === lane} onClick={() => setLane(i)}>{h === null ? <LaneIco n={l.k} /> : <Face i={h} s={32} />}<span>{h === null ? l.k : H[h].n}</span>{step.say[i] && <i className="pl-has" role="img" aria-label="has an order" />}</button>; })}</div>
             <ul className="pl-list mb-box">{LANES.map((l, i) => {
               const h = plan.hero[i], q = trips[i];
               return (

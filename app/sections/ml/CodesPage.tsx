@@ -6,9 +6,7 @@ import { withBase } from '~/shell/paths';
 import { day, daysTo, lookUp, type Answer, type Code, type Data } from './codes';
 import { ix, plural } from './data';
 import { Arrow, Face, Head, Say, useToday } from './parts';
-import { PartKeys } from './PartKeys';
 import { Top } from './tools';
-import { useLook } from './useLook';
 import './codes.css';
 
 const D = raw as unknown as Data, LISTS = Object.keys(D.lists).length, FORM = 'https://www.mobilelegends.com/redeem', KEY = 'ml-codes';
@@ -33,10 +31,7 @@ const SAY: Record<Answer['kind'], string> = { try: 'Oh! I have that one in my no
 const COPY = 'M9 9h11v11H9zM5 15H4V4h11v1', OK = 'M5 12.5l4.5 4.5L19 7.5';
 const I = ({ d }: { d: string }) => <svg className="cd-i" viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 
-const PARTS = ['Codes', 'Redeem', 'Check', 'Free'];
-
 export function CodesPage() {
-  const { look, root } = useLook('mb'), [part, setPart] = useState(PARTS[0]);
   const [marks, setMarks] = useState<Record<string, Mark>>({}), [said, setSaid] = useState(''), [last, setLast] = useState(D.try[0].code), [step, setStep] = useState(0), [q, setQ] = useState(''), today = useToday(), timer = useRef(0);
   useEffect(() => { setMarks(kept()); return () => clearTimeout(timer.current); }, []);
   const copy = (c: string) => copyText(c, () => { setSaid(c); setLast(c); setStep(0); clearTimeout(timer.current); timer.current = window.setTimeout(() => setSaid(''), 1800); });
@@ -51,9 +46,8 @@ export function CodesPage() {
   );
   const at = (k: string) => (STEPS[step][2].includes(k) ? 'is-on' : undefined);
   return (
-    <div {...root} data-part={part}>
+    <div className="mb ph cdr">
       <Top title="Redeem codes" art="Harley" sub={`Codes worth a try, checked ${day(D.checked)}. And what is free without one.`} say={'I can\'t promise they work. But I made n-\u2060none of them up.'} />
-      {look === 'b' && <PartKeys names={PARTS} at={part} on={setPart} />}
       <div className="cd">
         <section className="cd-list mb-box" aria-labelledby="cdT">
           <h2 className="cd-h" id="cdT">Worth a try</h2>
@@ -83,7 +77,7 @@ export function CodesPage() {
         <div className="cd-why mb-box"><h2 className="cd-h">Why a code fails</h2><dl>{WHY.map(([t, s]) => <div key={t}><dt>{t}</dt><dd>{s}</dd></div>)}</dl></div>
       </section>
 
-      {free.length > 0 && <section className="mb-sec cd-gifts" aria-labelledby="cdF">
+      {free.length > 0 && <section className="mb-sec" aria-labelledby="cdF">
         <Head id="cdF" title="Free without a code" sub="These come from events in the game right now. They are worth more than any code." />
         <ul className="cd-free">{free.map(f => { const left = daysTo(f.to, today), wait = daysTo(f.from, today); return (
           <li key={f.name} className="mb-box">{f.hero ? <Face i={ix(f.hero)} s={56} /> : <img src={withBase(`/icons/ml/${f.icon}.svg`)} alt="" width="48" height="48" loading="lazy" />}<div><h3>{f.name}</h3><p>{f.how}</p><small className={left < 4 && wait <= 0 ? 'is-soon' : ''}>{wait > 0 ? `Starts ${day(f.from)}` : left ? `Until ${day(f.to)}, ${plural(left, 'day')} left` : 'Last day today'}</small></div></li>); })}</ul>

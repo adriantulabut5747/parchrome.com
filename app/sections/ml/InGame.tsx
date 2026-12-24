@@ -79,7 +79,7 @@ function Profile({ me }: { me: Player }) {
 export const InGame = memo(function InGame({ name, tag, hero }: { name: string; tag: string; hero: number }) {
   const [scene, setScene] = useState<Scene>('load'), [who, setWho] = useState<Who>('team'), me = { hero, name, tag, flag: 0 }, sides = teams(me, who);
   return (
-    <section className="mb-sec ig-sec" aria-labelledby="igT">
+    <section className="mb-sec" aria-labelledby="igT">
       <Head id="igT" title="See it in the game" sub="Pick a screen, and who is looking at it." />
       <div className="ig mb-box">
         <div className="ig-bars"><Tabs label="Screen" items={SCENES} value={scene} on={setScene} />{scene === 'profile' ? <p>Everyone sees the same here.</p> : <div><b>Seen by</b><Tabs label="Seen by" items={WHO} value={who} on={setWho} /></div>}</div>
