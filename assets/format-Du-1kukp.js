@@ -1,0 +1,1 @@
+import{i as e}from"./paths-C29qnkVH.js";var t=t=>e(t),n=`January February March April May June July August September October November December`.split(` `);function r(e,t=!1){let[r,i,a]=e.split(`-`).map(Number),o=n[i-1];return`${t?o:o.slice(0,3)} ${a}, ${r}`}var i=e=>/^\d/.test(e)?`Patch ${e}`:e,a=e=>e;export{a as i,i as n,t as r,r as t};

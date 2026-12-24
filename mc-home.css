@@ -665,7 +665,7 @@ body.mc-home ::selection {
   color: var(--mch-dim);
 }
 .mch-mod .mch-src {
-  margin-top: 2px;
+  margin-top: auto; /* the source sits on the card's floor, level across a row whether the name takes 1 line or 2 */
 }
 .mch-panel-foot {
   display: flex;
@@ -4685,8 +4685,8 @@ body.mc-home .mch .mch-mods--row .mch-src {
   align-items: center;
   align-self: flex-start;
   gap: 7px;
-  margin: 10px 12px 12px;
-  padding: 0;
+  margin: auto 12px 12px;
+  padding: 10px 0 0;
   border: 0;
   background: none;
 }
@@ -4718,7 +4718,8 @@ body.mc-home .mch .mch-src b {
     font-size: 12px;
   }
   body.mc-home .mch .mch-mods--row .mch-src {
-    margin: 8px 10px 10px;
+    margin: auto 10px 10px;
+    padding-top: 8px;
   }
 }
 
@@ -8478,8 +8479,8 @@ body.mc-home .mch .mch-mods--cards .mch-scard-tags i {
 }
 body.mc-home .mch .mch-mods--cards .mch-src {
   gap: 7px;
-  margin-top: 10px;
-  padding: 0;
+  margin-top: auto;
+  padding: 10px 0 0;
   border: 0;
   background: none;
   box-shadow: none;

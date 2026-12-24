@@ -291,7 +291,7 @@
     "name": "Genshin Impact",
     "short": "Genshin",
     "home": "/genshin-impact/",
-    "_groups": "Oct 24 2026: Lobby (a plain link, no menu) + Events / Database / Tools. A group with \"link\" goes to that page (its group page: banner + one card per page, genshin-discover.js; hover = the menu on desktop); \"pages\" = its menu rows and More-sheet tiles, the group page first (\"All events\" / \"Full database\" / \"All tools\"); \"desc\" = its card line there. Page icons = real in-game art in /images/genshin/nav/ (Nations hotlinks the wiki's Mondstadt emblem: Fandom blocks bots, so no local copy). Group icons stay white (seelie traces; Lobby = a drawn Mondstadt windmill, its sails .gi-mill spin on hover: genshin.css). \"pages\" below the groups is only the home page's Featured tiles (11layout.js buildGroups).",
+    "_groups": "Oct 24 2026: Lobby (a plain link, no menu) + Events / Database / Tools. A group with \"link\" goes to that page (its group page: banner + one card per page, genshin-discover.js; hover = the menu on desktop); \"pages\" = its menu rows and More-sheet tiles, the group page first (\"All events\" / \"Full database\" / \"All tools\"); \"desc\" = its card line there. Page icons = real in-game art in /images/genshin/nav/ (Nations = the Mondstadt emblem, saved from the wiki Dec 21 2026: the hotlink stopped loading). Group icons stay white (seelie traces; Lobby = a drawn Mondstadt windmill, its sails .gi-mill spin on hover: genshin.css). \"pages\" below the groups is only the home page's Featured tiles (11layout.js buildGroups).",
     "groups": [
       {
         "name": "Lobby",
@@ -386,7 +386,7 @@
           {
             "name": "Nations",
             "link": "/genshin-impact/nations",
-            "icon": "https://static.wikia.nocookie.net/gensin-impact/images/8/80/Emblem_Mondstadt.png/revision/latest/scale-to-width-down/64?cb=20201116194623",
+            "icon": "/images/genshin/nav/nations.webp",
             "desc": "Nations of Teyvat: people, bosses, farms, specialties."
           },
           {

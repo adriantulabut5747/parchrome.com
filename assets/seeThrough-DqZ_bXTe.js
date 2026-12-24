@@ -1,0 +1,1 @@
+function e(e){let t=document.createElement(`canvas`).getContext(`2d`);return t?.drawImage(e,0,0),!!t&&t.getImageData(0,0,1,1).data[3]<128}export{e as t};

@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{K as t}from"./utils-qATIkrIa.js";var n=e(t(),1),r=(0,n.createContext)(null);function i(){let e=(0,n.useContext)(r);if(!e)throw Error(`useShell outside AppShell`);return e}var a=`(max-width: 970px)`,o=`(min-width: 971px)`;export{i,a as n,r,o as t};

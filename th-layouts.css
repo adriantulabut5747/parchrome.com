@@ -947,6 +947,32 @@ html.loaded {
   color: var(--t18-text);
   text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
 }
+/* Secondary palette (Dec 21 2026, Adrian): the ivory eyebrow of /coc/'s hero, over a tool banner's title.
+   Two parts, a red diamond between; digits in Oxanium (the title face's 8 reads as a B). */
+.tb-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 0 0 12px;
+  font: 900 clamp(10px, 0.9vw, 13px)/1 'Orbitron Title', sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lb-ivory);
+  text-shadow: var(--lb-ivory-glow);
+}
+.tb-kicker span { display: inline-flex; align-items: center; gap: 0.3em; font-family: inherit; white-space: nowrap; }
+.tb-kicker span + span { color: var(--lb-ivory-dim); }
+.tb-kicker b { font: 800 1em/1 'Oxanium', sans-serif; letter-spacing: 0.12em; }
+.tb-kicker span + span::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.4em;
+  background: var(--lb-red);
+  transform: rotate(45deg);
+}
 /* Named in full: a broader rule elsewhere sets <em> in Oxanium. */
 .tb-title em {
   font-family: 'Orbitron Title', sans-serif;
@@ -1161,12 +1187,12 @@ html.loaded {
 .t18-dyk-label {
   display: block;
   margin-bottom: 6px;
-  font-family: 'Oxanium', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  /* Secondary palette (Dec 21 2026, Adrian): the ivory eyebrow, where Genshin's hero has "Klee's guide to". */
+  font: 900 10px/1 'Orbitron Title', sans-serif;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #787575; /* red, lighter than the accent: #c23b3b is ~3.9:1 here, too faint at 10px; this is ~5.4:1 */
+  color: var(--lb-ivory);
+  text-shadow: var(--lb-ivory-glow);
 }
 .t18-dyk-stage {
   display: grid;
@@ -2167,4 +2193,14 @@ html.loaded {
     position: absolute;
     inset: -14px -40px;
   }
+}
+
+/* Dec 21 2026, Adrian: desktop no longer needs the Layouts / Army / Tools tabs (the sidebar and the top bar's trail
+   cover it); phones keep them. */
+@media (min-width: 971px) {
+  /* data-role: only the section tabs; the tier list's Troops / Equipment switch is a .first-layer too. */
+  .coc-content .first-layer[data-role="first-layer"],
+  .coc-content .first-layer[data-role="first-layer"] + .tl-rule { display: none; }
+  /* Hero -> Town Hall row: the 32px the tabs used to take (the desktop spacing scale). */
+  .coc-content .first-layer[data-role="first-layer"] + .second-layer-container { margin-top: 32px; }
 }

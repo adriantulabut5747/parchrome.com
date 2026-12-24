@@ -315,6 +315,9 @@
 .tl[data-type='equipment'] .tl-tile.tl-epic {
   background: radial-gradient(120% 90% at 50% 0%, #6e3aa6 0%, #3f2068 60%, #2c1649 100%);
 }
+.tl[data-type='equipment'] .tl-tile.tl-legendary {
+  background: radial-gradient(120% 90% at 50% 0%, #b8891a 0%, #6e5210 60%, #4a370b 100%);
+}
 .tl-tile[hidden] {
   display: none;
 }

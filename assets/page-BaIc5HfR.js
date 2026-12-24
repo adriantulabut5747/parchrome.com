@@ -1,0 +1,1 @@
+import{t as e}from"./meta-CmawNKqr.js";var t=t=>e(t?.page);export{t};

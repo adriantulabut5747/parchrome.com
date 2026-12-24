@@ -1,0 +1,1 @@
+var e=`/parchrome.com/assets/lord-DqG9haRy.webp`;export{e as t};

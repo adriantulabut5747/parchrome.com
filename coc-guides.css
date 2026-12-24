@@ -353,6 +353,12 @@ select.gd-input {
 .eq-chip.is-common {
   --rar: 58, 140, 235;
 }
+/* Legendary (Dec 2026, the Blizzard Axe): the game's gold. */
+.gd-eq.is-legendary,
+.eq-dlg.is-legendary,
+.eq-chip.is-legendary {
+  --rar: 245, 188, 40;
+}
 .gd-eq-tools {
   display: flex;
   flex-direction: column;

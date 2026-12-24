@@ -1,6 +1,17 @@
 {
   "townhalls": [
     {
+      "id": "th19",
+      "label": "TH19",
+      "layoutHref": "/coc/town-hall-19/layouts",
+      "layoutIcon": "/icons/th19icon.webp",
+      "armyHref": "/coc/town-hall-19/army",
+      "armyIcon": "/clashofclans/th19army/barracks-th19.webp",
+      "navIcon": "/icons/coc-nav/th19.webp",
+      "navArmyIcon": "/icons/coc-nav/barracks-th19.webp",
+      "activeOn": ["/coc/town-hall-19/layouts", "/coc/town-hall-19/army"]
+    },
+    {
       "id": "th18",
       "label": "TH18",
       "layoutHref": "/coc/town-hall-18/layouts",

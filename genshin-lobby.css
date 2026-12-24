@@ -20,7 +20,7 @@
    centred top to bottom on the left over a soft dark halo. Embers are placed
    in picture fractions (--x), so they follow the fire at every width. */
 .gi-hero {
-  --hh: clamp(600px, calc(100vh - 150px), 800px);
+  --hh: clamp(560px, calc(100vh - 190px), 760px);
   --iw: calc(var(--hh) * 1.7636);
   --ir: calc(var(--coc-side) + 360px + 4px - var(--iw) * 0.12);
   /* Hero accent = Klee's hat red (Oct 27 2026): the low-saturation site red read as brown
@@ -297,7 +297,7 @@ a.gi-today-cell:hover { background: rgba(255, 255, 255, 0.04); }
    band (--hh) slid 6% left, the copy centred on it, and the Today panel a
    three-cell strip over the art's faded foot. */
 @media (max-width: 1440px) {
-  .gi-hero { --hh: clamp(640px, calc(100vh - 100px), 820px); --ir: calc(100% - var(--iw) * 0.94); background: transparent; }
+  .gi-hero { --hh: clamp(600px, calc(100vh - 140px), 780px); --ir: calc(100% - var(--iw) * 0.94); background: transparent; }
   .gi-hero::before { bottom: auto; height: var(--hh); }
   .gi-hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 72px; padding-bottom: 120px; }
   .gi-hero-main { display: flex; flex-direction: column; justify-content: center; min-height: calc(var(--hh) - 72px - 110px); }
@@ -373,16 +373,6 @@ a.gi-today-cell:hover { background: rgba(255, 255, 255, 0.04); }
 /* ---- PLAYER LOOKUP: the box is shared (genshin.css "PLAYER LOOKUP BOX") ---- */
 /* First section under the hero (Oct 22 2026): it rides up over the hero's faded foot. */
 
-/* ---- EVENTS ROW --------------------------------------------------------- */
-.gi-ev { flex: 0 0 calc((100% - 32px) / 3); scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; }
-/* Event banners are the game's 1080x390 art with the title baked in: show all of it. */
-.gi-ev-media { position: relative; aspect-ratio: 1080 / 390; background: #15161a; overflow: hidden; border-bottom: 2px solid rgba(var(--gi-acc-rgb), 0.5); }
-.gi-ev-media img { width: 100%; height: 100%; object-fit: cover; }
-.gi-ev-body { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; flex: 1; }
-.gi-ev-name { font: 800 15px/1.3 'Sora', sans-serif; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.gi-ev-desc { font-size: 12px; line-height: 1.55; color: var(--gi-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.gi-ev-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 6px; }
-
 /* ---- ENDGAME (Oct 23 2026): the box under the hero = the old Player lookup box (.gi-look,
    genshin.css: moonlit shore), its right column one sunken row per mode. */
 /* The moon and the figure on the shore (~59% / ~55% across the picture) sit under Klee:
@@ -407,22 +397,6 @@ a.gi-today-cell:hover { background: rgba(255, 255, 255, 0.04); }
 .gi-eg-name { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .gi-eg-name h3 { font: 800 15px/1.2 'Sora', sans-serif; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gi-eg-stat { display: flex; flex-direction: column; gap: 6px; }
-
-/* Redeem codes on phones (Adrian: "really really more compact"): one slim row per code --
-   code, Primogems, then Copy / Redeem as icon keys. No rewards line. /genshin-impact/codes
-   keeps the full rows. */
-@media (max-width: 970px) {
-  #giCodes { gap: 6px; }
-  #giCodes .gi-code { flex-wrap: nowrap; gap: 10px; padding: 7px 7px 7px 12px; }
-  #giCodes .gi-code-text { flex: 1 1 auto; }
-  #giCodes .gi-code-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; }
-  #giCodes .gi-code-rw { display: none; }
-  #giCodes .gi-code .gi-primo { font-size: 12px; }
-  #giCodes .gi-code-acts { flex: none; gap: 4px; }
-  #giCodes .gi-code-acts .gi-key { width: 34px; height: 34px; padding: 0; gap: 0; font-size: 0; }
-  #giCodes .gi-code-acts .gi-key span { display: none; }
-  #giCodes .gi-code-acts .gi-key svg { width: 15px; height: 15px; }
-}
 
 /* ---- FARM TODAY (Oct 22 2026): its own band (.gi-city, the floating city) ----
    One .gi-grp card per nation, its namecard on top: talent book(s) + who uses
@@ -454,13 +428,12 @@ a.gi-today-cell:hover { background: rgba(255, 255, 255, 0.04); }
 
 /* ---- DESKTOP NARROW ----------------------------------------------------- */
 @media (max-width: 1280px) and (min-width: 971px) {
-  .gi-ev { flex-basis: calc((100% - 16px) / 2); }
   .gi-fc { flex-basis: calc((100% - 32px) / 3); }
 }
 
 /* ---- PHONES ------------------------------------------------------------- */
 @media (max-width: 970px) {
-  .gi-ev, .gi-fc { flex-basis: 84%; }
+  .gi-fc { flex-basis: 84%; }
 }
 
 /* ============================================================
@@ -469,38 +442,6 @@ a.gi-today-cell:hover { background: rgba(255, 255, 255, 0.04); }
    Same idea as Minecraft's "Install a world": the picture is drawn in the
    page (HTML/SVG, aria-hidden) and the real instructions sit beside it.
    ============================================================ */
-
-/* ---- NATIONS: full-bleed band on the nation's namecard -------------------- */
-.gi-nat { position: relative; isolation: isolate; margin-top: 96px; padding: 72px 0 80px; overflow: hidden; border-block: 1px solid rgba(255, 255, 255, 0.07); }
-.gi-nat-bg { position: absolute; inset: 0; z-index: -2; background: var(--nat-img, none) center 40% / cover; transform: scale(1.04); }
-.gi-nat::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(60% 70% at 0% 100%, rgba(var(--gi-acc-rgb), 0.16), transparent 70%),
-    linear-gradient(90deg, rgba(10, 10, 11, 0.97) 0%, rgba(10, 10, 11, 0.86) 38%, rgba(10, 10, 11, 0.45) 75%, rgba(10, 10, 11, 0.3) 100%),
-    linear-gradient(180deg, #0a0a0b 0%, rgba(10, 10, 11, 0) 22%, rgba(10, 10, 11, 0) 78%, #0a0a0b 100%);
-}
-.gi-nat .gi-tray { margin-bottom: 36px; }
-.gi-nat .gi-tab img { width: 18px; height: 18px; border-radius: 0; object-fit: contain; }
-.gi-nat-body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: 48px; align-items: start; }
-.gi-nat-body > div:first-child { min-width: 0; }
-.gi-nat-name { white-space: nowrap; font: 900 calc(clamp(34px, 3.8vw, 64px) + 2px)/1 'Orbitron Title', sans-serif; text-transform: uppercase; color: #fff; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.6); }
-.gi-nat-ideal { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; font-size: 15px; color: #c9ccd2; }
-.gi-nat-ideal span { display: flex; align-items: center; gap: 10px; }
-.gi-nat-ideal img { width: 26px; height: 26px; }
-.gi-nat-ideal b { color: #fff; }
-.gi-nat-count { display: flex; align-items: baseline; gap: 10px; margin-top: 28px; }
-.gi-nat-count b { font: 900 39px/1 'Orbitron', sans-serif; color: #fff; }
-.gi-nat-count span { font-size: 13px; color: var(--gi-muted); }
-.gi-nat-all { height: 52px; margin-top: 32px; padding: 0 26px 2px; font-size: 15px; }
-.gi-nat-all svg { width: 16px; height: 16px; }
-.gi-nat-chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 14px 10px; }
-.gi-nat-chars figure { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
-.gi-nat-chars .gi-tile { width: 100%; height: auto; aspect-ratio: 1; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45); }
-.gi-nat-chars figcaption { width: 100%; font-size: 11px; font-weight: 600; color: #d7d9dd; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ---- REACTIONS: the wheel's look moved to genshin-reactions.css (Oct 26 2026, shared with the
    Reactions chart); the phone tweaks below ("COMPACT") stay here. */
@@ -553,46 +494,6 @@ a.gi-today-cell:hover { background: rgba(255, 255, 255, 0.04); }
   .rx-list::-webkit-scrollbar { display: none; }
   .rx-list button { flex: none; padding: 6px 9px; font-size: 10px; }
   .rx-mode-note { display: none; }
-
-  /* Nations: a smaller name, the facts on one line, the characters a three-row
-     carousel you swipe (the band no longer grows with the roster). */
-  /* Oct 27 2026 (Adrian: "so big"): a slim nation tray and no Archon/Ideal line on phones;
-     the point here is "a build for every character", so the faces get the room. */
-  .gi-nat { padding: 28px 0 32px; }
-  .gi-nat .gi-tray { margin-bottom: 14px; padding: 3px; }
-  .gi-nat .gi-tab { gap: 6px; min-height: 30px; padding: 0 10px; font-size: 10px; letter-spacing: 0.08em; }
-  .gi-nat .gi-tab img { width: 14px; height: 14px; }
-  .gi-nat-body { gap: 16px; }
-  .gi-nat-name { font-size: calc(30px + 2px); }
-  .gi-nat-ideal { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13px; }
-  .gi-nat-ideal img { width: 20px; height: 20px; }
-  .gi-nat-count { margin-top: 10px; }
-  .gi-nat-count b { font-size: 24px; }
-  .gi-nat-chars {
-    grid-template-columns: none;
-    grid-template-rows: repeat(3, auto);
-    grid-auto-flow: column;
-    grid-auto-columns: 60px;
-    gap: 10px 8px;
-    margin-right: calc(-1 * var(--coc-side));
-    padding-right: var(--coc-side);
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-  .gi-nat-chars::-webkit-scrollbar { display: none; }
-  .gi-nat-chars figure { scroll-snap-align: start; }
-  /* The count sits beside the name, small, so the name stays the loud part; the
-     "View all characters" link (.gi-all, quiet on phones) goes under the faces. */
-  .gi-nat-body { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 12px; }
-  .gi-nat-info { display: contents; }
-  .gi-nat-name { grid-area: 1 / 1; margin-bottom: 12px; font-size: calc(20px + 2px); }
-  .gi-nat-count { grid-area: 1 / 2; gap: 5px; margin: 0; }
-  .gi-nat-count b { font: 700 11px/1 'Sora', sans-serif; }
-  .gi-nat-count span { font-size: 12px; }
-  .gi-nat-ideal { display: none; }
-  .gi-nat-chars { grid-area: 3 / 1 / 4 / -1; }
-  .gi-nat-all { grid-area: 4 / 1 / 5 / -1; justify-self: start; margin-top: 12px; }
 
   /* Endgame (Adrian: "drop the background image... compress"): no picture, title + link on
      one line, one tight row per mode (name + dates | countdown | Primogems, no labels). */
@@ -704,11 +605,12 @@ a.gi-today-cell:hover { background: rgba(255, 255, 255, 0.04); }
 .gm-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .gm-txt b { font: 900 calc(20px + 2px)/1.1 'Orbitron Title', sans-serif; text-transform: uppercase; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
 .gm-txt span { font-size: 12.5px; line-height: 1.5; color: #c3c6cc; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8); }
-.gm-go { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; transition: transform 0.25s var(--gi-ease); }
+/* A plain arrow (Dec 21 2026, Adrian: the boxed buttons were too busy next to the icon); it lights up on hover. */
+.gm-go { display: grid; place-items: center; width: 24px; height: 24px; color: rgba(255, 255, 255, 0.5); transition: color 0.2s ease, transform 0.25s var(--gi-ease); }
 .gm-go svg, .gm-grp-head svg:last-child { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .gm-card:hover::before { opacity: 0.8; transform: scale(1.04); }
-.gm-card:hover .gm-go { transform: translateX(3px); }
-.gm-card:focus-visible, .gm-row:focus-visible, .gm-grp-head:focus-visible, .gi-nat-c:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gm-card:hover .gm-go, .gm-card:focus-visible .gm-go { color: #fff; transform: translateX(3px); }
+.gm-card:focus-visible, .gm-row:focus-visible, .gm-grp-head:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (hover: hover) {
   .gm-card:hover { transform: translateY(-3px); box-shadow: var(--lb-shadow-hover); }
 }
@@ -743,16 +645,11 @@ a.gm-row:hover { background: rgba(255, 255, 255, 0.05); color: #fff; }
   .gm-ic { width: 44px; height: 44px; }
   .gm-ic img { width: 30px; height: 30px; }
   .gm-txt b { font-size: calc(17px + 2px); }
-  .gm-go { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; }
+  .gm-go { position: absolute; top: 26px; right: 16px; }
   .gm-grp-head { padding: 12px 16px; }
   .gm-rows { padding: 6px 8px; }
   .gm-row { padding: 5px 8px; }
 }
-
-/* ---- CHARACTER BUILD GUIDES: every face opens that character's page ---- */
-.gi-nat-c { display: block; min-width: 0; color: inherit; text-decoration: none; }
-.gi-nat-c .gi-tile { transition: transform 0.2s var(--gi-ease); }
-.gi-nat-c:hover .gi-tile { transform: translateY(-3px); }
 
 /* ---- KLEE PIECES: laptops + phones ---- */
 @media (max-width: 970px) {

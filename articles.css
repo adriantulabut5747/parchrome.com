@@ -1154,10 +1154,11 @@ body { height: 100vh; background: var(--bg-main); color: var(--text-main); displ
 .ap-tier-e { --t: 84, 156, 232; }
 .ap-tier-f { --t: 160, 116, 232; }
 .ap-tiers td:first-child { width: 1%; }
-.ap-def img.ap-eq-common, .ap-def img.ap-eq-epic { padding: 3px; border-radius: 0; }
+.ap-def img.ap-eq-common, .ap-def img.ap-eq-epic, .ap-def img.ap-eq-legendary { padding: 3px; border-radius: 0; }
 img.ap-eq-common { background: radial-gradient(120% 90% at 50% 0%, #2f5c9c 0%, #1b3560 60%, #142645 100%); }
 img.ap-eq-epic { background: radial-gradient(120% 90% at 50% 0%, #6e3aa6 0%, #3f2068 60%, #2c1649 100%); }
-.ap-chip img.ap-eq-common, .ap-chip img.ap-eq-epic { padding: 3px; object-fit: contain; }
+img.ap-eq-legendary { background: radial-gradient(120% 90% at 50% 0%, #b8891a 0%, #6e5210 60%, #4a370b 100%); }
+.ap-chip img.ap-eq-common, .ap-chip img.ap-eq-epic, .ap-chip img.ap-eq-legendary { padding: 3px; object-fit: contain; }
 /* "Pairs Worth Maxing": two chips joined by a plus, one pair per row. */
 .ap-pairs { display: grid; gap: 18px; }
 .ap-pair-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -1487,7 +1488,7 @@ img.ap-eq-epic { background: radial-gradient(120% 90% at 50% 0%, #6e3aa6 0%, #3f
 .ap-tb-icons img { border-radius: 2px; }
 .ap-tb-icons a:hover { border-color: var(--lb-edge); background: var(--lb-raise-hover); }
 .ap-tier { border: 2px solid var(--lb-edge); border-radius: var(--lb-r); box-shadow: var(--lb-btn); }
-.ap-def img.ap-eq-common, .ap-def img.ap-eq-epic { border: 2px solid var(--lb-edge); border-radius: 4px; }
+.ap-def img.ap-eq-common, .ap-def img.ap-eq-epic, .ap-def img.ap-eq-legendary { border: 2px solid var(--lb-edge); border-radius: 4px; }
 
 /* Keys: every clickable thing in the body. */
 .ap-body a.ap-tool,

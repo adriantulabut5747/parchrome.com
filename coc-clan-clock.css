@@ -270,6 +270,11 @@
    page text for search engines. The questions differ per page; margins
    are set by each page. */
 .t18-faq-label::before{ display:none; }   /* no pulsing "live" dot: nothing here is live */
+/* Secondary palette (Dec 21 2026, Adrian): the FAQ's eyebrow in the ivory, as the other CoC eyebrows. */
+.t18-faq-label{
+  font:900 clamp(10px, 0.82vw, 12px)/1 'Orbitron Title', sans-serif;
+  letter-spacing:0.24em; color:var(--lb-ivory); text-shadow:var(--lb-ivory-glow);
+}
 .t18-faq-list{
   display:grid;
   gap:10px;
@@ -397,15 +402,17 @@
   margin: 0 0 20px;
 }
 .t18-band-head { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+/* Secondary palette (Dec 21 2026, Adrian): the ivory eyebrow of the CoC hero; the red dot stays, the clocks are live. */
 .t18-band-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   margin: 0;
-  font: 700 10px/1 'Oxanium', sans-serif;
-  letter-spacing: 2.2px;
+  font: 900 clamp(10px, 0.82vw, 12px)/1 'Orbitron Title', sans-serif;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #8b9099;
+  color: var(--lb-ivory);
+  text-shadow: var(--lb-ivory-glow);
 }
 .t18-band-kicker::before {
   content: '';
@@ -482,10 +489,12 @@ html body .t18-band .cc-label::before { display: none; }
 .t18-band .t18-clock-text {
   gap: 8px;
 }
+/* Clock titles in the secondary ivory (Dec 21 2026, Adrian). */
 .t18-band .t18-tag-name {
-  font-size: 10px;
-  letter-spacing: 1.4px;
-  color: #9aa0a8;
+  font: 900 10px/1.1 'Orbitron Title', sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--lb-ivory);
+  text-shadow: var(--lb-ivory-glow);
 }
 .t18-clock-line {
   display: flex;

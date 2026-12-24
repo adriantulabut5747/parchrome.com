@@ -1,1 +1,0 @@
-import{G as e,a as t}from"./components-CVjgfEwk.js";var n=t(function(){throw e(`Not found`,{status:404})});export{n as default};
