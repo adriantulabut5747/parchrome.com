@@ -1,6 +1,6 @@
 # GTA 5: status
 
-**Last active: 2026-12-25 08:21 UTC**
+**Last active: 2026-12-25 08:23 UTC**
 
 This session also built the shared parts in `app/sections/aaa/`.
 
@@ -27,7 +27,7 @@ Adrian's words: "Go add those screenshots and images, you lack images here, icon
 ## /rate, Dec 25, second round (each page looked at as a picture, phone and PC, beside the Tekken and Minecraft pages)
 Pictures, icons and clarity count in full now.
 - **10**: Lobby, Tools, Secrets, Rare cars, Missions, Cheats, Heist planner, What is it for, the Guides page, First hours, Tips, Mistakes, Money, Collectibles, Rampages, Epsilon, Achievements, Coming back, Endings, 100%.
-- **9**: Map (the pins are icons, but only 24 of the 505 places have a picture of their own; most of the others play a video from the right second), Murder mystery (four walls show the words and the map from above, not the wall itself), Stock market and Mods (much to read by nature), Stores and Stunt jumps (a list of places, no picture of each), Gold medals, Controls, Can I run it, Fix my game.
+- **9**: Map (the pins are icons, but 35 of the 505 places show a video of their own and 255 play one from the right second, the rest have words only), Murder mystery (four walls show the words and the map from above, not the wall itself), Stock market and Mods (much to read by nature), Stores and Stunt jumps (a list of places, no picture of each), Gold medals, Controls, Can I run it, Fix my game.
 - **8**: Save check (GTA 5 locks its saves, so it is ticked by hand) and Save files (the downloads are still placeholders).
 - What would lift the 9s: own screenshots (`gta-5-shots.md`) or fan wiki pictures, which is Adrian's choice.
 
