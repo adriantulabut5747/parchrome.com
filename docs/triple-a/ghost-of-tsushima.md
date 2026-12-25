@@ -1,6 +1,6 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 00:51 UTC
+Last active: 2026-12-25 00:58 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -11,7 +11,7 @@ Last active: 2026-12-25 00:51 UTC
 - Tools, all 13: Legends Solved (9 Mythic Tales), Shrine Climbs (17), Duels (25 plus Iki and the Hidden Cove), Stances, Armor & charms, Upgrade costs, Easter eggs, Legends mode, 100% & trophies (77, ticks), What is this item for, Fix my game, Mods (8 mods, 2 packs), Save check & save files.
 
 ## Doing now
-- Guides: the guides page and 13 guides.
+- Screenshot slots list, then checking every page on phone and PC and /rate.
 
 ## Next
 1. Research and data (app/sections/got/data/*), every number checked in two places.
@@ -27,6 +27,7 @@ Last active: 2026-12-25 00:51 UTC
 - Map: no official map picture exists (the only one was the cloth map in the 2020 Collector's Edition), and copying a fan map is not allowed, so the map is our own board of the named areas. A pin marks its area; the card says the exact way there.
 - A menu row stays "soon" until its page is built, so no link leads nowhere.
 
+- Guides, all 13 plus the guides page: before you start, first hours, hidden tips, fastest 100%, Lethal, where players stop, Iki, common mistakes, coming back (recap behind spoiler covers + buttons), Photo Mode, New Game+, skills & ghost weapons, tales & allies.
 - Save check is by hand: no reader exists for this game's save files (searched GitHub, Nexus and the web). Its ticks are the map's ticks.
 - Steam save folder shown as sure (two sources agree); the Epic subfolder is marked "To be confirmed".
 - New Game+ upgrade levels left out of the cost table (one source only).

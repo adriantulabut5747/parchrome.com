@@ -63,7 +63,7 @@ export function Armor() {
       </Section>
       <Section id="charms" title="Charms worth a slot" sub="Major charms change how you play. Most come from Shinto shrine climbs.">
         <ul className="got-armor">{CHARMS.map(([n, d, w]) => <li key={n} className="aa-box"><h3>{n}</h3><p>{d}</p><dl><div><dt>Where</dt><dd>{w}</dd></div></dl></li>)}</ul>
-        <p className="aa-note got-gap">Each fox den you follow adds a charm slot, and the last dens give the two fox charms above. The shrine climbs are on our <a {...to(`${HOME}/tools/shrines`)}>shrines page</a>.</p>
+        <p className="aa-note got-gap">Fox dens give charms, some of them open new charm slots, and the last dens give the two fox charms above. The shrine climbs are on our <a {...to(`${HOME}/tools/shrines`)}>shrines page</a>.</p>
       </Section>
     </GotPage>
   );
