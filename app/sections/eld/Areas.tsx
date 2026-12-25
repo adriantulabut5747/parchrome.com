@@ -25,7 +25,7 @@ function AreaRow({ a, n }: { a: Area; n: number }) {
       <details>
         <summary>
           <span className="eld-it"><b>{a.n}{a.story && <span className="aa-tag">Story</span>}</b><small>{a.line}</small></span>
-          <span className="eld-hit eld-lv">{a.lv ?? a.bless}<small>{a.up ? 'weapon ' + a.up : 'blessing'}</small></span>
+          <span className="eld-hit eld-lv">{a.lv ? 'Level ' + a.lv : 'Blessing ' + a.bless}{a.up && <small>weapon {a.up}</small>}</span>
           <Icon n="chev" className="aa-chev" />
         </summary>
         <div className="aa-pin-more">
@@ -61,7 +61,7 @@ function Things({ list }: { list: readonly { id: string; name: string; how: stri
         <li key={p.id} className={t.has(p.id) ? 'is-done' : ''}>
           <Tick id={p.id} name={p.name} say="I have it" />
           <details>
-            <summary><span className="eld-it"><b>{p.name.replace(/'/g, '’')}</b><small>{p.gets?.replace(/'/g, '’').replace(/\.$/, '')}</small></span><Icon n="chev" className="aa-chev" /></summary>
+            <summary><span className="eld-it"><b>{p.name.replace(/'/g, '’')}</b><small>{p.gets?.replace(/'/g, '’')}</small></span><Icon n="chev" className="aa-chev" /></summary>
             <div className="aa-pin-more"><dl><Row k="Where" v={p.how.replace(/'/g, '’')} /></dl></div>
           </details>
           <PinGo id={p.id} name={p.name} />
@@ -77,7 +77,7 @@ function Bells() {
 
 export function Areas() {
   return (
-    <Page game={ELD} className="eld-page" checked={CHECKED} title="Where to go next" art="/aaa/elden-ring/photos/stormveil.webp" intro="Every area in the order most players can handle it, with a level and a weapon to aim for. Plus early runes and upgrade stones." sources={SOURCES}>
+    <Page game={ELD} className="eld-page" checked={CHECKED} noButtons title="Where to go next" art="/aaa/elden-ring/photos/stormveil.webp" intro="Every area in the order most players can handle it, with a level and a weapon to aim for. Plus early runes and upgrade stones." sources={SOURCES}>
       <Section id="route" title="The areas in order" sub="If a place hurts too much, go one row up and come back stronger. In the Land of Shadow your blessing counts, not your level."><Route /></Section>
       <Section id="runes" title="Runes while you’re still weak" sub="Four places that pay well for how little they ask.">
         <ol className="eld-runes">{RUNES.map(r => <li key={r.n} className="aa-box eld-pad"><h3>{r.n}</h3><p className="eld-runes-get"><b>{r.get}</b><span>{r.when}</span></p><p>{r.how}</p><a className="aa-key is-small" {...to(mapPin(r.pin))}><Icon n="pin" />Show on the map</a></li>)}</ol>

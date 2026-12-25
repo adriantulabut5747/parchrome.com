@@ -101,3 +101,18 @@ const pins = (test: (p: Pin) => boolean) => (RAW as (Pin & { how: string; gets?:
 export const BELLS = [['Normal weapons', 'ksmith-'], ['Somber weapons', 'ksomber-'], ['Spirit ashes', 'kglove-'], ['Special spirit ashes', 'kghost-']].map(([name, at]) => ({ name, list: pins(p => p.id.startsWith(at)) }));
 export const WHET = ['kwhetstone', 'kiron-whetblade', 'kglint-whetblade', 'khot-whetblade', 'ksacred-whetblade', 'kblack-whetblade'].map(id => pins(p => p.id === id)[0]);
 export const GREAT = pins(p => p.kind === 'rune');
+
+/** Boss areas that hold more than one stop of the route. */
+const WIDE: Record<string, string[]> = {
+  'Siofra River': ['Siofra River', 'Nokron, Eternal City'], 'Ainsel River': ['Ainsel River', 'Lake of Rot'], 'Gravesite Plain': ['Gravesite Plain', 'Belurat, Tower Settlement', 'Castle Ensis'], 'Scadu Altus': ['Scadu Altus', 'Shadow Keep'],
+};
+const span = (list: (string | undefined)[]) => {
+  const parts = list.filter((x): x is string => !!x), from = parts[0]?.split(' ')[0], last = parts.at(-1)?.split(' to ').at(-1);
+  return parts.length < 2 ? parts[0] : `${from} to ${last}`;
+};
+/** The level that suits an area of the boss list, in the numbers the route uses. */
+export function levelOf(name: string) {
+  const names = WIDE[name] ?? [name.replace(/'/g, '’')], hit = [...LANDS, ...SHADOW].filter(a => a.on.some(x => names.includes(x)));
+  const lv = span(hit.map(a => a.lv)), up = span(hit.map(a => a.up)), bless = span(hit.map(a => a.bless));
+  return lv ? `Level ${lv}, weapon ${up}` : bless && `Scadutree Blessing ${bless}`;
+}
