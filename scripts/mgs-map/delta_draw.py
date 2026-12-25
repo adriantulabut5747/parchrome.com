@@ -112,7 +112,7 @@ def main():
     a, n = board(id, name, sub, rows, n); out += a
   lost = {q['plate'] for q in D.P} - set(P); assert not lost, lost
   order = {q['id']: i for i, q in enumerate(D.P)}; out.sort(key=lambda t: order[t[0]['id']])
-  keep = ['id', 'kind', 'sheet', 'area', 'name', 'how', 'gets', 'needs', 'also', 'more', 'lose']
+  keep = ['id', 'kind', 'sheet', 'area', 'name', 'how', 'gets', 'needs', 'also', 'video', 'more', 'lose']
   rows = [{**{a: q[a] for a in keep if q.get(a)}, 'x': round(x, 4), 'y': round(y, 4)} for q, x, y in out]
   (DATA / 'map-delta.json').write_text('[\n' + ',\n'.join(json.dumps(p, ensure_ascii=False) for p in rows) + '\n]\n')
   from collections import Counter; print(len(rows), 'pins in map-delta.json', dict(Counter(q['kind'] for q in rows)))
