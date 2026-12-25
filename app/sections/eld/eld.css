@@ -111,7 +111,7 @@
 .eld-spot > i { position: absolute; display: grid; place-items: center; min-width: 26px; height: 26px; margin-top: -13px; padding: 0 6px; transform: translateX(-50%); border-radius: 7px; background: #c23b3b; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 2px #0a0a0b; font: 700 14px/1 'Sora', sans-serif; color: #fff; }
 /* Twice as wide as high: in the text of a guide, and on top of a boss at a glance */
 .eld-spot.is-wide img { aspect-ratio: 2 / 1; }
-.aa-read section > .eld-spot + * { margin-top: 16px; }
+.aa-read :is(section, section > div:not([class])) > .eld-spot + * { margin-top: 16px; }
 .eld-foe > .eld-spot { grid-column: 1 / -1; margin: 10px 0 10px 10px; }
 .eld-spot-p { position: absolute; width: 34px; height: 34px; margin: -33px 0 0 -17px; fill: #e7c978; stroke: #0a0a0b; stroke-width: 1.8; paint-order: stroke; }
 .eld-spot-p circle { fill: #0a0a0b; stroke: none; }
