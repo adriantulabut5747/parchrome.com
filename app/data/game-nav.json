@@ -790,7 +790,11 @@
       { "name": "Map", "link": "/gta-5/map", "icon": "<path d=\"M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z\"/><path d=\"M9 5v12M15 7v12\"/>", "pages": [] },
       { "name": "Tools", "link": "/gta-5/tools/", "icon": "<path d=\"M4 7h8M16 7h4M4 12h3M11 12h9M4 17h10M18 17h2\"/><circle cx=\"14\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"12\" r=\"2\"/><circle cx=\"16\" cy=\"17\" r=\"2\"/>", "pages": [
         {"name": "Cheats", "link": "/gta-5/tools/cheats", "icon": "<path d=\"M7 8h10a4 4 0 0 1 4 3.6l.5 3.6a2.3 2.3 0 0 1-4.2 1.5L15.5 14h-7l-1.8 2.7a2.3 2.3 0 0 1-4.2-1.5l.5-3.6A4 4 0 0 1 7 8z\"/><path d=\"M8 10v3M6.5 11.5h3M15.5 11.5h.01M17.5 11.5h.01\"/>", "sub": "Every code for your console, PC or phone."},
-        {"name": "Heist Planner", "link": "/gta-5/tools/heists", "icon": "<path d=\"M4 8h16v11H4z\"/><path d=\"M9 8V5.5h6V8\"/><path d=\"M12 12v3\"/>", "sub": "Every plan and crew, with what you take home."}
+        {"name": "Heist Planner", "link": "/gta-5/tools/heists", "icon": "<path d=\"M4 8h16v11H4z\"/><path d=\"M9 8V5.5h6V8\"/><path d=\"M12 12v3\"/>", "sub": "Every plan and crew, with what you take home."},
+        {"name": "Stock Market", "link": "/gta-5/tools/stocks", "icon": "<path d=\"M4 19V5\"/><path d=\"M4 19h16\"/><path d=\"m7 15 4-4 3 3 5.5-6.5\"/><path d=\"M15.5 7.5h4v4\"/>", "sub": "What to buy before each Lester mission."},
+        {"name": "Rare Cars", "link": "/gta-5/tools/rare-cars", "icon": "<path d=\"M4 14.5 6 9.5h12l2 5v4H4z\"/><path d=\"M4 14.5h16\"/><path d=\"M7.5 18.5V20M16.5 18.5V20M7 16.7h.01M17 16.7h.01\"/>", "sub": "Where and when each one appears."},
+        {"name": "Secrets", "link": "/gta-5/tools/secrets", "icon": "<path d=\"M12 4.5c4.4 0 8 1.6 8 3.5s-3.6 3.5-8 3.5S4 9.9 4 8s3.6-3.5 8-3.5z\"/><path d=\"M8 5.5a4 4 0 0 1 8 0\"/><path d=\"m8.5 11.5-3 8M15.5 11.5l3 8M12 12v4\"/>", "sub": "UFOs, the ghost, the mural and the Hatch."},
+        {"name": "Murder Mystery", "link": "/gta-5/tools/murder-mystery", "icon": "<path d=\"M10.5 4.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z\"/><path d=\"M15 15l5 5\"/><path d=\"M8.5 9.5h4M8.5 12h2.5\"/>", "sub": "Solved step by step, with the reward."}
       ] }
     ]
   },
