@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 05:40 UTC
+Last active: 2026-12-25 06:00 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -36,11 +36,12 @@ Last active: 2026-12-25 05:40 UTC
 - Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 
 ## Doing now
-- Update of the test site after 05:48 UTC, with three small helpers players look for: how many runes a level costs and how heavy you can go (guide Where your levels should go), and who you can meet without a password (guide Play with a friend). Then armor sets on the All items page, each with where to get it, and rating each page. Fixed on the way: names use the same curly apostrophe everywhere, the pin key of an open row stays at the top, quest steps name their grace, the staves and seals say what their number means
-- New on the map: a pin in an area that is closed at first says what you need to get in, and every grace says the level for its area. One Golden Seed was in the wrong place and has moved (Grand Cloister, in the Lake of Rot)
+- Armor sets for the All items page: 230 rows, each with where to get it, weight and poise. Going into the page now
+- Checked every item with a pin a third time, against where the thing that drops it really stands. Eight were off and are fixed: Magic Downpour (Carian Study Hall), Order Healing (Nokron), Great Oracular Bubble (Siofra River), Antspur Rapier, Gavel of Haima, Demi-Human Queen’s Staff, Crystal Burst, Bloody Slash. One Golden Seed pin moved 70 m
+- Then the last looks on PC and phone, and rating each page
 
 ## Next
-- Look at the update of 04:48 UTC on PC and phone, the other games' pages too, then /rate on every page
+- Armor sets on the test site after 06:48 UTC, then /rate on every page
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
