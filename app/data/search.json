@@ -564,6 +564,7 @@
         {"name": "GTA 5 Lobby", "tags": "Map · Cheats · Heists · Mods", "link": "/gta-5/", "k": "gta gta5 gtav grand theft auto rockstar"},
         {"name": "GTA 5 Map", "tags": "Spaceship parts · Letter scraps · Stunt jumps", "link": "/gta-5/map", "k": "collectibles locations peyote mosaics"},
         {"name": "GTA 5 Tools", "tags": "Every tool", "link": "/gta-5/tools/", "k": "gta5"},
+        {"name": "GTA 5 Guides", "tags": "Every guide", "link": "/gta-5/guides/", "k": "gta5 articles"},
         {"name": "GTA 5 Cheats", "tags": "Every code for your console, PC or phone", "link": "/gta-5/tools/cheats", "k": "gta5 cheats"},
         {"name": "GTA 5 Heist Planner", "tags": "Every plan and crew, with what you take home", "link": "/gta-5/tools/heists", "k": "gta5 heist planner"},
         {"name": "GTA 5 Stock Market", "tags": "What to buy before each Lester mission", "link": "/gta-5/tools/stocks", "k": "gta5 stock market"},
@@ -574,7 +575,23 @@
         {"name": "GTA 5 Can I Run It", "tags": "Check your PC, and pick Legacy or Enhanced", "link": "/gta-5/tools/can-i-run-it", "k": "gta5 can i run it"},
         {"name": "GTA 5 Fix My Game", "tags": "Crashes, stutter, weak PCs and Steam Deck", "link": "/gta-5/tools/fix", "k": "gta5 fix my game"},
         {"name": "GTA 5 Save Check", "tags": "See what you still miss for 100%", "link": "/gta-5/tools/save-check", "k": "gta5 save check"},
-        {"name": "GTA 5 Save Files", "tags": "Where your saves are, and how to swap them", "link": "/gta-5/tools/save-files", "k": "gta5 save files"}
+        {"name": "GTA 5 Save Files", "tags": "Where your saves are, and how to swap them", "link": "/gta-5/tools/save-files", "k": "gta5 save files"},
+        {"name": "GTA 5 What Is It For", "tags": "Tap a find and see what it does", "link": "/gta-5/tools/items", "k": "gta5 what is it for"},
+        {"name": "First Hours", "tags": "What to do first, and what can wait", "link": "/gta-5/guides/first-hours", "k": "gta5 gta guide"},
+        {"name": "Tips", "tags": "Short ones the game never tells you", "link": "/gta-5/guides/tips", "k": "gta5 gta guide"},
+        {"name": "Common Mistakes", "tags": "Four of them can’t be undone", "link": "/gta-5/guides/mistakes", "k": "gta5 gta guide"},
+        {"name": "Controls", "tags": "Every button, drawn as yours", "link": "/gta-5/guides/shortcuts", "k": "gta5 gta guide"},
+        {"name": "Getting Rich", "tags": "What pays, and what is worth buying", "link": "/gta-5/guides/money", "k": "gta5 gta guide"},
+        {"name": "The Endings", "tags": "What each choice costs. Spoilers stay hidden", "link": "/gta-5/guides/endings", "k": "gta5 gta guide"},
+        {"name": "Road to 100%", "tags": "What counts, in the quickest order", "link": "/gta-5/guides/100-percent", "k": "gta5 gta guide"},
+        {"name": "Collectibles", "tags": "What they are for and where to start", "link": "/gta-5/guides/collectibles", "k": "gta5 gta guide"},
+        {"name": "Stunt Jumps", "tags": "All 50, with a list to tick", "link": "/gta-5/guides/stunt-jumps", "k": "gta5 gta guide"},
+        {"name": "Rampages", "tags": "All five, with gold", "link": "/gta-5/guides/rampages", "k": "gta5 gta guide"},
+        {"name": "Store Robberies", "tags": "Do it clean, and don’t lose count", "link": "/gta-5/guides/stores", "k": "gta5 gta guide"},
+        {"name": "Gold Medals", "tags": "Flight school, shooting, races, triathlon", "link": "/gta-5/guides/gold-medals", "k": "gta5 gta guide"},
+        {"name": "Achievements", "tags": "The quick ones, and the ones you can miss", "link": "/gta-5/guides/achievements", "k": "gta5 gta guide"},
+        {"name": "Epsilon Program", "tags": "Eight missions and $2.1 million", "link": "/gta-5/guides/epsilon", "k": "gta5 gta guide"},
+        {"name": "Coming Back", "tags": "The buttons and the story so far", "link": "/gta-5/guides/coming-back", "k": "gta5 gta guide"}
       ]
     },
     {

@@ -177,7 +177,6 @@
 .g5-spot:hover img { transform: scale(1.05); }
 .g5-spot svg { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -35px 0 0 -19px; fill: #d13c3c; stroke: #fff; stroke-width: 1.4; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6)); }
 .g5-spot circle { fill: #fff; stroke: none; }
-.g5-stack .aa-puz + .aa-puz { margin-top: 12px; }
 .g5-link { transition: background-color 0.15s; } .g5-link:hover { background: var(--lb-box-hover); }
 .g5-dim { color: var(--dim); }
 .g5-cars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -227,3 +226,15 @@
 .aa-fold + .g5-more, .aa-box + .g5-more { margin-top: 16px; }
 .g5-fix { grid-template-columns: 250px minmax(0, 1fr); } .g5-fix .aa-item-l { grid-template-columns: minmax(0, 1fr); } .g5-fix .aa-steps { margin-top: 16px; } .g5-fix h3 { margin-bottom: 4px; } .g5-fix .aa-paste { margin-top: 8px; } .g5-pad .g5-more { margin-top: 18px; }
 @container aa (max-width: 760px) { .g5-fix { grid-template-columns: minmax(0, 1fr); } .g5-fix .aa-item-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* guides */
+.g5-num { font: 700 16px/1.4 'Oxanium', sans-serif; color: #f2f3f5; font-variant-numeric: tabular-nums; }
+.g5-done { font-size: 14.5px; color: var(--dim); } .g5-done b { font: 700 22px/1 'Oxanium', sans-serif; color: #f2f3f5; } .aa-read section > .g5-done + .g5-done { margin-top: 4px; }
+.g5-plist { padding: 4px 16px; }
+.aa-read .g5-tight td { font-variant-numeric: tabular-nums; } .aa-read .g5-tight td small { display: block; font-size: 13px; color: var(--dim); } .aa-read .g5-tight td b { color: #f2f3f5; }
+.aa-read tbody th { width: 38%; font-weight: 600; color: #f2f3f5; }
+.g5-ach li { position: relative; padding: 13px 74px 13px 0; border-top: 1px solid rgba(255, 255, 255, 0.09); } .g5-ach li:first-child { border-top: 0; } .g5-ach b { color: #f2f3f5; } .g5-ach small { position: absolute; top: 15px; right: 0; font: 600 15px/1.3 'Oxanium', sans-serif; color: #b9bcc3; }
+.aa-read section > .g5-ach > li { padding-left: 0; } .aa-read section > .g5-ach > li + li { margin-top: 0; }
+@container aa (max-width: 460px) { .aa-read .g5-tight { font-size: 13px; } .aa-read .g5-tight :is(th, td) { padding-right: 8px; } .g5-plist { padding: 4px 12px; } }
+.g5-stack { display: grid; gap: 12px; } .g5-stack .aa-puz + .aa-puz { margin-top: 0; }
+@container aa (min-width: 761px) { .aa-read .aa-puz.has-pic { grid-template-columns: minmax(0, 1fr) minmax(0, 250px); gap: 20px; } }
