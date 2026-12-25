@@ -36,6 +36,9 @@ export function Tick({ id, name, say = 'Done' }: { id: string; name: string; say
 }
 export const Row = ({ k, v }: { k: string; v?: ReactNode }) => (v ? <div><dt>{k}</dt><dd>{v}</dd></div> : null);
 
+/** A link inside a text: `tools/quests#ranni`, or a whole address. */
+export const L = ({ at, children }: { at: string; children: ReactNode }) => <a {...to(/^(https?:|\/|#)/.test(at) ? at : '/elden-ring/' + at)}>{children}</a>;
+
 /** How much of a list is ticked: a number and a thin bar. */
 export function Done({ ids, what }: { ids: readonly string[]; what: string }) {
   const t = useTicks(), n = t.count(ids as string[]);

@@ -124,7 +124,6 @@
 .eld-end header { display: flex; align-items: center; gap: 14px; }
 .eld-end h3, .eld-pad h3 { font: 700 18px/1.3 'Sora', sans-serif; color: #f2f3f5; }
 .eld-end h3 small { display: block; margin-top: 3px; font: 500 13px/1.4 'Sora', sans-serif; color: var(--dim); }
-.eld-end-i { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); color: var(--dim); }
 .eld-end dl { display: grid; gap: 8px; font-size: 14.5px; line-height: 1.55; }
 .eld-end dl > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
 .eld-end dt { color: var(--dim); }
@@ -263,3 +262,31 @@
 .eld-no { color: var(--dim); }
 @container aa (max-width: 860px) { .eld-runes { grid-template-columns: minmax(0, 1fr); } }
 @container aa (max-width: 560px) { .eld-lv { min-width: 74px; font-size: 14px; } .eld-lv small { font-size: 11.5px; } .eld-stones { padding: 2px 16px; } }
+
+/* The 100% checklist */
+.eld-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; padding: 8px; }
+.eld-board a { display: grid; gap: 6px; min-height: 44px; padding: 14px; border-radius: 6px; color: inherit; transition: background-color 0.15s; }
+.eld-board a:hover { background: var(--lb-row); }
+.eld-board span { font-size: 13.5px; color: var(--dim); }
+.eld-board b { font: 800 26px/1 'Oxanium', sans-serif; font-variant-numeric: tabular-nums; color: #fff; }
+.eld-board small { font: 500 13.5px/1 'Sora', sans-serif; color: var(--dim); }
+.eld-board i { height: 8px; margin-top: 4px; overflow: hidden; border-radius: 4px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.eld-board u { display: block; height: 100%; border-radius: 4px; background: #3d8a5a; transform-origin: 0 50%; transition: transform 0.4s var(--lb-ease); }
+.eld-cups li > em { flex: none; align-self: center; min-width: 52px; font: 600 14px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; text-align: right; color: var(--dim); }
+.eld-cup-miss { display: flex !important; gap: 7px; color: var(--lb-red-text) !important; }
+.eld-cup-miss .aa-i { flex: none; width: 15px; height: 15px; margin-top: 2px; }
+.eld-all { padding: 18px 20px; }
+:is(.eld-route, .eld-runes, .eld-stones, .eld-cups) + .aa-note { margin-top: 14px; }
+
+/* Fix my game: what is wrong on the left, the steps on the right */
+.eld-fix { grid-template-columns: 250px minmax(0, 1fr); }
+.eld-fix .aa-item-l { grid-template-columns: minmax(0, 1fr); }
+.eld-fix .aa-steps { margin-top: 16px; }
+.eld-pad .aa-paste { margin-top: 8px; }
+.eld-more { margin-top: 18px; }
+.eld-more > p { max-width: 74ch; font-size: 14.5px; line-height: 1.6; color: var(--dim); }
+.eld-set { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 22px; padding: 4px 16px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.eld-set > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; font-size: 14px; }
+.eld-set dt { color: var(--dim); }
+.eld-set dd { margin: 0; font-weight: 600; color: #f2f3f5; }
+@container aa (max-width: 760px) { .eld-fix { grid-template-columns: minmax(0, 1fr); } .eld-fix .aa-item-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -61,3 +61,44 @@ test('every class adds up, and every build can use what it is told to carry', as
     }
   }
 });
+
+// The lists import each other the way Vite reads them, so they are bundled first.
+const bundle = async file => {
+  const { rolldown } = await import('rolldown');
+  const b = await rolldown({ input: new URL('../app/sections/eld/' + file, import.meta.url).pathname, logLevel: 'silent' }), { output } = await b.generate({ format: 'esm' });
+  return import('data:text/javascript;base64,' + Buffer.from(output[0].code).toString('base64'));
+};
+const IDS = json('saveids.json'), KNOWN = new Set([...Object.keys(IDS.f), ...Object.values(IDS.i).flat()]);
+const player = (ids, items = [], more = []) => { const on = new Set([...ids.flatMap(id => [IDS.f[id]].flat().slice(0, 1)), ...more]); return { flag: b => on.has(b), items: new Set(items), stats: [], hours: 0 }; };
+
+test('the save check has a mark in the save for every line it shows', async () => {
+  const { groups } = await bundle('hundred.ts'), lines = groups(true).flatMap(g => g.items);
+  assert.equal(new Set(lines.map(x => x.id)).size, lines.length - (9 + 8 + 6 + 7)); // the 30 legendary items stand in two lists
+  assert.deepEqual(lines.filter(x => !KNOWN.has(x.id)).map(x => x.id), ['q-boc-7']);
+  for (const x of lines) assert.ok(x.how && !/undefined|\.\./.test(x.how) && x.href, x.id + ': ' + x.how);
+  const n = Object.fromEntries(groups(true).map(g => [g.id, g.items.length]));
+  assert.deepEqual([n.graces, n.bosses, n.quests, n.talismans, n.cookbooks, n.paintings], [414, 207, 49, 154, 104, 10]);
+});
+test('a save ticks what it holds and nothing else', async () => {
+  const { bestLevel, doneIn, journey } = await bundle('check.ts');
+  assert.equal(doneIn(player([]), IDS).size, 0);
+  assert.deepEqual([...doneIn(player(['b10000850']), IDS)].sort(), ['b10000850', 'xb10000850']); // Margit and his achievement
+  const key = id => Object.keys(IDS.i).find(k => [IDS.i[k]].flat().includes(id));
+  const club = 'w' + (+key('iw-giant-crusher').slice(1) + 325); // Heavy, +25
+  const got = doneIn(player([], [club]), IDS);
+  assert.ok(got.has('iw-giant-crusher') && got.has('xarm')); assert.equal(bestLevel(player([], [club]), IDS), 25);
+  assert.equal(doneIn(player([], ['w' + (+key('iw-giant-crusher').slice(1) + 24)]), IDS).has('xarm'), false);
+  assert.ok(doneIn(player([], ['w' + (+key('iw-moonveil').slice(1) + 10)]), IDS).has('xarm')); // somber stops at +10
+  const legends = ['iw-bolt-of-gransax', 'iw-dark-moon-greatsword', 'iw-devourers-scepter', 'iw-eclipse-shotel', 'iw-golden-order-greatsword', 'iw-grafted-blade-greatsword', 'iw-marais-executioners-sword', 'iw-ruins-greatsword', 'iw-sword-of-night-and-flame'].map(key);
+  assert.ok(doneIn(player([], legends), IDS).has('xarms')); assert.equal(doneIn(player([], legends.slice(1)), IDS).has('xarms'), false);
+  assert.equal(journey(player([]), IDS), 1); assert.equal(journey(player(['journey-2', 'journey-3']), IDS), 3);
+});
+test('a later quest step means the ones before it', async () => {
+  const { doneIn } = await bundle('check.ts'), late = Object.keys(IDS.f).filter(id => id.startsWith('q-ranni-')).sort((a, b) => +a.split('-')[2] - +b.split('-')[2]).at(-1);
+  const got = doneIn(player([late]), IDS), q = json('quests.json').find(x => x.id === 'ranni');
+  q.s.forEach((s, i) => { if (!s.o && i < +late.split('-')[2]) assert.ok(got.has(`q-ranni-${i + 1}`), 'step ' + (i + 1)); });
+});
+test('a file that is not a save is turned away', async () => {
+  const { readSave } = await import('../app/sections/eld/save.ts');
+  assert.throws(() => readSave(new ArrayBuffer(100))); assert.throws(() => readSave(new ArrayBuffer(0x1c00000)));
+});
