@@ -17,7 +17,7 @@ const GROUPS: SaveGroup[] = KINDS.map(([k, name]) => {
 
 export function SaveCheck() {
   return (
-    <GotPage title="Save check" art={ART('ride')} intro="Everything there is to find on Tsushima and Iki, ticked off as you go. The ticks are shared with the map." sources={sources(SRC.saves)}>
+    <GotPage title="Save check" art={ART('foxden')} intro="Everything there is to find on Tsushima and Iki, ticked off as you go. The ticks are shared with the map." sources={sources(SRC.saves)}>
       <Section id="check" title="What is still missing?" sub="Tick a place here or on the map; both show it. Each row opens its pin.">
         <Check groups={GROUPS} why={<>No tool can read this game's save files yet, on PC or PlayStation, so this list is ticked by hand. Nothing you tick leaves this device.</>} />
         <p className="aa-note got-gap">The trophies have a list of their own on the <Go href="tools/checklist">100% page</Go>, and your save folder is on <Go href="tools/save-files">save files</Go>.</p>

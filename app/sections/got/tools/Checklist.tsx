@@ -43,7 +43,7 @@ export function Checklist() {
   const [g, setG] = useState<Group>('base'), [q, setQ] = useState('');
   const list = TROPHIES.filter(t => (!g || t.group === g) && matches(t.name + ' ' + t.text, q)), got = mine.count(list.map(t => t.id));
   return (
-    <GotPage title="100% & trophies" art={ART('coast')} intro="Nothing in Ghost of Tsushima can be missed for good. Here is what the platinum needs, every collectible with your own ticks from the map, and all 77 trophies." sources={sources(SRC.trophies)}>
+    <GotPage title="100% & trophies" art={ART('grass')} intro="Nothing in Ghost of Tsushima can be missed for good. Here is what the platinum needs, every collectible with your own ticks from the map, and all 77 trophies." sources={sources(SRC.trophies)}>
       <Section id="short" title="The platinum in short">
         <div className="got-four"><Tips tips={[
           ['Nothing is missable', 'Every duel, tale and collectible stays open after the story. Story missions can’t be replayed, but you can’t skip their trophies either.'],

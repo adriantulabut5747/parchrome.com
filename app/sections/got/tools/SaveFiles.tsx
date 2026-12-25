@@ -5,7 +5,7 @@ import SRC from '../data/sources.json';
 
 export function SaveFiles() {
   return (
-    <GotPage title="Save files" art={ART('ride')} intro="Where your save lives on PC, how to put another one in without losing yours, and ready saves to start from." sources={sources(SRC.saves)}>
+    <GotPage title="Save files" art={ART('fox')} intro="Where your save lives on PC, how to put another one in without losing yours, and ready saves to start from." sources={sources(SRC.saves)}>
       <Section id="files" title="Save files" sub="Ready saves to start from, and where they go.">
         <Files
           files={[

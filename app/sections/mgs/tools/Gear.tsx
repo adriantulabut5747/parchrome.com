@@ -50,7 +50,7 @@ export function Gear() {
           ['Get an FOB later', 'It opens after Mission 22. A second base means more room and two more dispatch missions at once.'],
         ]} /></div>
       </Section>
-      <Section id="money" title="Quick money and material">
+      <Section id="money" title="Quick money and materials">
         <Tips tips={[
           ['Target practice', 'Each platform has a shooting range Side Op. It takes a minute and pays about 30,000 GMP.'],
           ['Search new decks', 'Every new deck has diamonds lying around. Walk it once.'],

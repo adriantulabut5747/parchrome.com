@@ -13,7 +13,7 @@ export const VSideOps = () => (
     lead={<p><b>In short:</b> interpreters first, then skilled soldiers, then the gunsmith. Yellow ones move the story on. Leave the rest for later.</p>}
     parts={[
       { id: 'first', title: 'Do these first', body: <>
-        <table><thead><tr><th>No.</th><th>Side Op</th><th>Why</th></tr></thead><tbody>{FIRST.map(([a, b, c]) => <tr key={a}><td>{a}</td><td><b>{b}</b></td><td>{c}</td></tr>)}</tbody></table>
+        <table><thead><tr><th>No.</th><th>Side Op</th><th>Why</th></tr></thead><tbody>{FIRST.map(([a, b, c]) => <tr key={a}><td className="mg-nb">{a}</td><td><b>{b}</b></td><td>{c}</td></tr>)}</tbody></table>
         <p>The skilled soldiers are all <L at="map?game=v&kind=soldier">on the map</L>, with where each one stands.</p>
       </> },
       { id: 'smith', title: 'The gunsmith, step by step', body: <ol>
@@ -23,7 +23,7 @@ export const VSideOps = () => (
         <li>Then open Mother Base, Customize, Weapons in the helicopter. You can put a silencer or a better scope on nearly any gun.</li>
       </ol> },
       { id: 'money', title: 'For money', body: <>
-        <table><thead><tr><th>No.</th><th>What</th><th>Pays</th></tr></thead><tbody>{MONEY.map(([a, b, c]) => <tr key={a}><td>{a}</td><td><b>{b}</b></td><td>{c}</td></tr>)}</tbody></table>
+        <table><thead><tr><th>No.</th><th>What</th><th>Pays</th></tr></thead><tbody>{MONEY.map(([a, b, c]) => <tr key={a}><td className="mg-nb">{a}</td><td><b>{b}</b></td><td>{c}</td></tr>)}</tbody></table>
         <p>Side Ops can be done again. The tank units pay twice: send the tanks home with a balloon and you can use or sell them.</p>
       </> },
       { id: 'story', title: 'The yellow ones', body: <>

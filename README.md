@@ -487,7 +487,7 @@ Nothing here is for GTA Online, and there is nothing about GTA 6.
 and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, status in `docs/triple-a/ghost-of-tsushima.md`.
 
 - Pictures are Sony's own PlayStation Store and PlayStation Blog screenshots, cut free of their black film bars and kept in
-  `public/aaa/ghost-of-tsushima/photos/` (full size and `-s` for cards; `pic()` in `sections/got/core.tsx`), credited on the page. No official map picture exists, so the four map boards in `public/aaa/ghost-of-tsushima/map/`
+  `public/aaa/ghost-of-tsushima/photos/` (full size and `-s` for cards; `pic()`, `Fig` and the list `KEYS` in `sections/got/core.tsx`), credited on the page: Store pictures, Sucker Punch's Photo Mode gallery and the Legends art. Our own drawings of each material are in `public/aaa/ghost-of-tsushima/icons/`. No official map picture exists, so the four map boards in `public/aaa/ghost-of-tsushima/map/`
   are our own, drawn by `python3 scripts/got-map.py` from `sections/got/data/places.json`, which also writes `pins.json`.
 - Every fact sits in `sections/got/data/` with its sources (`sources.json`); each page lists them at the bottom.
 - Your own screenshots: drop `app/sections/aaa/shots/ghost-of-tsushima/<name>.webp`; the names are in
@@ -537,6 +537,26 @@ and 28 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, s
   (`pc-aaa-hollow-knight-found`).
 - Your own screenshots: drop `app/sections/aaa/shots/hollow-knight/<name>.webp`; names in `docs/triple-a/hollow-knight-shots.md`.
 - `node --test tests/hk-save.test.mjs tests/hk.test.mjs` checks the save reader, the counts, the links and that every picture exists.
+
+## Metal Gear
+
+`/metal-gear/` holds Metal Gear Solid V and Metal Gear Solid Delta: Snake Eater: the lobby, the maps, 16 tools and 17 guides, built on the
+shared Triple A parts (`sections/aaa/`). Code in `routes/mgs/` and `sections/mgs/`, class prefix `mg-`, status in `docs/triple-a/metal-gear.md`.
+
+- One switch picks the game (`useWhich()` in `core.tsx`, drawn by the shared `GameTabs`). `?game=delta` in a link wins. A page about one game
+  sets that game when it opens. In data and pin names `v` is Metal Gear Solid V and `delta` or `d-` is Snake Eater.
+- **Maps**: Konami has no map picture to use, so the ten boards in `public/aaa/metal-gear/map/` are our own, drawn by
+  `cd scripts/mgs-map && python3 draw.py v` (or `delta`), which also writes `data/map-v.json` and `data/map-delta.json`. The other tools read
+  names, places and videos from those files, so a fix in one spot shows everywhere.
+- **Pins** have fixed names, used in links (`/metal-gear/map?game=delta&pin=<name>`), in ticks and in the save check. Never rename one, or people lose that tick.
+- **Save check** is ticked by hand for both games: the V saves can be opened, but nobody has proven what each number in them means.
+  Its ticks are the map's ticks (`pc-aaa-metal-gear-found`); the trophies have their own.
+- **A new guide**: a file in `guides/`, its line in `guides/list.ts` (title, line and picture live only there), a route file in `routes/mgs/guides/`,
+  and the usual entries in `routes.ts`, `added.json`, `search.json` and `game-nav.json`.
+- Pictures are Konami's own, credited on the page. The signs on the items page are ours (`public/aaa/metal-gear/kind/`).
+- Your own screenshots: drop `app/sections/aaa/shots/metal-gear/<name>.webp`; names in `docs/triple-a/metal-gear-shots.md`.
+- What guides disagree about is said on the page, or left out and listed under "Not proven" in the status file.
+- `node --test tests/mgs.test.mjs` checks the counts, the pins, the links and that every picture exists.
 
 ## Phone menus
 

@@ -2,6 +2,10 @@
 
 Put a picture in `app/sections/aaa/shots/ghost-of-tsushima/` with the file name below (`.webp`, `.jpg` or `.png`) and it shows up by itself: on the map card of that place, and on its tool card where it has one (Mythic Tales, shrine climbs, and the three PlayStation shrines on the easter eggs page, listed under Forgotten shrines). An empty slot shows nothing. Best size: 1280 x 720 or larger, 16:9, the screen cleared of text (the Toggle HUD mod on PC, or Photo Mode).
 
+## Pictures already on the pages
+
+Sony's own pictures are in `public/aaa/ghost-of-tsushima/photos/`: 7 from the PlayStation Store page of the Director's Cut, 17 from Sucker Punch's Photo Mode gallery on the PlayStation Blog, and the Legends key art and four class pictures from PlayStation's Legends page. They are the banners, the guide cards, the lobby photos and the pictures inside the guides. None of them shows one exact place on the map, so the slots below stay empty until someone takes a screenshot there: fan sites' screenshots are not ours to copy.
+
 ## Mythic Tales
 
 Where the tale starts: the storyteller or the first clue, with a landmark in view.

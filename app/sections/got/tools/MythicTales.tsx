@@ -86,7 +86,7 @@ const List = ({ list }: { list: Puzzle[] }) => <div className="got-puz">{list.ma
 
 export function MythicTales() {
   return (
-    <GotPage title="Legends solved" art={ART('duel')} intro="Every Mythic Tale on Tsushima and Iki: what the clue really points to, where it starts, each step and what you earn." sources={SOURCES}>
+    <GotPage title="Legends solved" art={ART('lilies')} intro="Every Mythic Tale on Tsushima and Iki: what the clue really points to, where it starts, each step and what you earn." sources={SOURCES}>
       <Section id="how" title="How a Mythic Tale works" sub="Answer first on every card. Tick a tale when it is done; the tick stays on this device.">
         <Missable title="No Mythic Tale can be lost for good">Each one stays open after the story ends. Only Yamato’s life in Tadayori’s tale can fail, and that just means a reload.</Missable>
       </Section>
