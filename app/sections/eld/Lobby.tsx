@@ -28,7 +28,7 @@ const DARES = [
 
 export function Lobby() {
   return (
-    <Page game={ELD} checked={CHECKED} sources={LOBBY_SOURCES} noButtons noSpoilers hero={
+    <Page game={ELD} className="eld-page" checked={CHECKED} sources={LOBBY_SOURCES} noButtons noSpoilers hero={
       <Hero name="Elden" red="Ring" art="/aaa/elden-ring/hero.webp" phone="/aaa/elden-ring/hero-phone.webp"
         text="Every grace, boss, seed and quest of the Lands Between and the Land of Shadow. Find your way, beat what stops you, and miss nothing."
         keys={[['Browse tools', '/elden-ring/tools/'], ['Open the map', '/elden-ring/map']]}
@@ -36,7 +36,7 @@ export function Lobby() {
     }>
       <Section id="tools" title="Every tool" sub="Free, with nothing to install." all={['All tools', '/elden-ring/tools/']}><ToolIndex /></Section>
       <Section id="guides" title="Newest guides" sub="In plain words, checked in two places." all={['All guides', '/elden-ring/guides/']}><GuideCards guides={READ.map(g => card(find(g)))} /></Section>
-      <Section id="before" title="Before you start" sub="Four things for the first hour. No spoilers." all={['The first five hours', '/elden-ring/guides/first-hours']}><div className="eld-four"><Tips tips={START} /></div></Section>
+      <Section id="before" title="Before you start" sub="Four things for the first hour. No spoilers." all={['The first five hours', '/elden-ring/guides/first-hours']}><Tips tips={START} /></Section>
       <Section id="stops" title="Where players stop" sub="The share of Steam players who beat each one. The lower it is, the more people gave up there."><Stops stops={STOPS} /></Section>
       <Section id="dare" title="Bored? Try this" sub="A challenge for your next run."><Challenge dares={DARES} /></Section>
       <Section id="facts" title="About the game" sub="The Elden Ring is broken and its pieces have gone to warring demigods. You are a Tarnished, called back to put it together and take the throne."><Facts items={FACTS} releases={RELEASES} scores={SCORES} /></Section>

@@ -77,7 +77,7 @@ function Bells() {
 
 export function Areas() {
   return (
-    <Page game={ELD} checked={CHECKED} title="Where to go next" art="/aaa/elden-ring/photos/stormveil.webp" intro="Every area in the order most players can handle it, with a level and a weapon to aim for. Plus early runes and upgrade stones." sources={SOURCES}>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Where to go next" art="/aaa/elden-ring/photos/stormveil.webp" intro="Every area in the order most players can handle it, with a level and a weapon to aim for. Plus early runes and upgrade stones." sources={SOURCES}>
       <Section id="route" title="The areas in order" sub="If a place hurts too much, go one row up and come back stronger. In the Land of Shadow your blessing counts, not your level."><Route /></Section>
       <Section id="runes" title="Runes while you’re still weak" sub="Four places that pay well for how little they ask.">
         <ol className="eld-runes">{RUNES.map(r => <li key={r.n} className="aa-box eld-pad"><h3>{r.n}</h3><p className="eld-runes-get"><b>{r.get}</b><span>{r.when}</span></p><p>{r.how}</p><a className="aa-key is-small" {...to(mapPin(r.pin))}><Icon n="pin" />Show on the map</a></li>)}</ol>

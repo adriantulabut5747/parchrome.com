@@ -96,7 +96,7 @@ export function Puzzles() {
   // The map's cards link here by the puzzle's id.
   useEffect(() => { const id = decodeURIComponent(location.hash.slice(1)); if (id) document.getElementById(id)?.scrollIntoView(); }, []);
   return (
-    <Page game={ELD} checked={CHECKED} title="Puzzles and secrets" art="/aaa/elden-ring/photos/raya-lucaria.webp" intro="Every tower, fire, painting and fake wall. The answer comes first, then the exact spot." sources={SOURCES} noButtons noSpoilers>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Puzzles and secrets" art="/aaa/elden-ring/photos/raya-lucaria.webp" intro="Every tower, fire, painting and fake wall. The answer comes first, then the exact spot." sources={SOURCES} noButtons noSpoilers>
       <List />
       <Section id="tips" title="Good to know">
         <Tips tips={[

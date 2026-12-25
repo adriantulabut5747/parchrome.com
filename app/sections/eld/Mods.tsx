@@ -9,7 +9,7 @@ const SOURCES = [
   ['PC Gamer: the best mods', 'https://www.pcgamer.com/elden-ring-mods'], ['Windows Central: anti-cheat off and on', 'https://www.windowscentral.com/how-disable-anti-cheat-elden-ring'], ['me3', 'https://github.com/garyttierney/me3/releases'],
 ] as const;
 export const Mods = () => (
-  <Page game={ELD} checked={CHECKED} title="Mods" art="/aaa/elden-ring/photos/fire-spirit.webp" intro="The best mods for Elden Ring on PC. What each one does, what it needs, and four packs that work together." sources={SOURCES} noButtons noSpoilers>
+  <Page game={ELD} className="eld-page" checked={CHECKED} title="Mods" art="/aaa/elden-ring/photos/fire-spirit.webp" intro="The best mods for Elden Ring on PC. What each one does, what it needs, and four packs that work together." sources={SOURCES} noButtons noSpoilers>
     <Section id="first" title="Before the first mod" sub="Five minutes that keep your game and your account safe.">
       <Missable title="Never go online with a mod">Mods need the anti-cheat off. If you go online with a mod, or with a save that a mod changed, you can get banned. Only Seamless Co-op goes online, on its own servers.</Missable>
       <div className="aa-box eld-pad eld-gap"><Steps steps={[

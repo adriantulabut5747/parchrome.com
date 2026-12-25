@@ -37,7 +37,7 @@ export function FixPage() {
   const [on, pick] = useState('start'), f = FIXES.find(x => x.id === on)!;
   useEffect(() => { const h = location.hash.slice(1); if (FIXES.some(x => x.id === h)) pick(h); }, []);
   return (
-    <Page game={ELD} checked={CHECKED} title="Fix my game" art="/aaa/elden-ring/photos/volcano-manor.webp" intro="Pick what is wrong, then go down the steps. Try the game after each one and stop when it works." sources={SOURCES} noButtons noSpoilers>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Fix my game" art="/aaa/elden-ring/photos/volcano-manor.webp" intro="Pick what is wrong, then go down the steps. Try the game after each one and stop when it works." sources={SOURCES} noButtons noSpoilers>
       <Section id="problem" title="What is wrong" sub="PC, Steam Deck and consoles.">
         <div className="aa-item-row eld-fix">
           <ul className="aa-item-l">{FIXES.map(x => <li key={x.id}><button type="button" aria-pressed={x.id === on} onClick={() => { pick(x.id); history.replaceState(null, '', '#' + x.id); }}>{x.name}</button></li>)}</ul>

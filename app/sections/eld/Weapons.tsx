@@ -76,7 +76,7 @@ function List() {
 
 export function Weapons() {
   return (
-    <Page game={ELD} checked={CHECKED} title="Best weapon for you" art="/aaa/elden-ring/photos/troll.webp" intro="Put in your stats. See which weapon hits hardest for you, and where to pick it up." sources={SOURCES} noButtons>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Best weapon for you" art="/aaa/elden-ring/photos/troll.webp" intro="Put in your stats. See which weapon hits hardest for you, and where to pick it up." sources={SOURCES} noButtons>
       <Section id="list" title="What hits hardest" sub="The number is the attack power your equip screen shows. The colors are the kinds of damage in it."><List /></Section>
       <Section id="tips" title="Read the number right" sub="The biggest number is not always the best weapon.">
         <Tips tips={[

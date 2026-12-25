@@ -95,7 +95,7 @@ export function Quests() {
   // A link to one quest opens it.
   useEffect(() => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); } }, []);
   return (
-    <Page game={ELD} checked={CHECKED} title="Quests" art="/aaa/elden-ring/photos/melina.webp" intro="All 49 quests, one step at a time. A red line marks every step you can lose." sources={SOURCES} noButtons>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Quests" art="/aaa/elden-ring/photos/melina.webp" intro="All 49 quests, one step at a time. A red line marks every step you can lose." sources={SOURCES} noButtons>
       <Section id="before" title="Before you go on" sub="Eight moments in the game, and four in the expansion, end quests for good. Pick the one you are about to do."><Before /></Section>
       <Section id="list" title="Every quest" sub="Tick a step and the ones before it are ticked too. The pin shows the nearest grace."><List /></Section>
       <Section id="tips" title="How quests work here">

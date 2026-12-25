@@ -14,7 +14,7 @@ const PC = 'Elden Ring on Steam', FILES: SaveFile[] = [
   { name: 'Everything found', progress: 'Every item of the 100% checklist, for trying out builds', version: PC },
 ];
 export const SaveFilesPage = () => (
-  <Page game={ELD} checked={CHECKED} title="Save files" art="/aaa/elden-ring/photos/ant-cave.webp" intro="Start where you want, or share your own game. The downloads are on their way. The folder and the steps below already work." sources={SOURCES} noButtons noSpoilers>
+  <Page game={ELD} className="eld-page" checked={CHECKED} title="Save files" art="/aaa/elden-ring/photos/ant-cave.webp" intro="Start where you want, or share your own game. The downloads are on their way. The folder and the steps below already work." sources={SOURCES} noButtons noSpoilers>
     <Section id="files" title="Get a save" sub="PC only. A console doesn’t let you swap save files.">
       <SaveFiles files={FILES} places={[{ name: 'Steam on Windows', path: '%APPDATA%\\EldenRing\\<Steam ID>\\ER0000.sl2', sure: false }]}
         warn="All ten characters are in this one file. A new file takes the place of all of them. Play offline with a downloaded save: the game’s anti-cheat can ban you for one that was changed."

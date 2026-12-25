@@ -72,7 +72,7 @@ function List() {
 
 export function Builds() {
   return (
-    <Page game={ELD} checked={CHECKED} title="Best builds" art="/aaa/elden-ring/photos/nights-cavalry.webp" intro="Six ways to play, each one early, in the middle and late. What to raise, what to carry, and where it lies." sources={SOURCES} noButtons>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Best builds" art="/aaa/elden-ring/photos/nights-cavalry.webp" intro="Six ways to play, each one early, in the middle and late. What to raise, what to carry, and where it lies." sources={SOURCES} noButtons>
       <Section id="list" title="Pick how you want to fight"><List /></Section>
       <Section id="stats" title="What each stat does" sub="Every stat has a point where one more level gives you much less. Stop there and raise something else.">
         <div className="aa-box eld-caps"><dl>{CAPS.map(([n, what, cap]) => <div key={n}><dt>{n}<small>{what}</small></dt><dd>{cap}</dd></div>)}</dl></div>

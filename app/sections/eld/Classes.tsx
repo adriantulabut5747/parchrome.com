@@ -55,7 +55,7 @@ function List() {
 
 export function Classes() {
   return (
-    <Page game={ELD} checked={CHECKED} title="Starting classes" art="/aaa/elden-ring/photos/jars.webp" intro="Your class is only where you start. Any class can become anything. Pick the one that is closest to what you want." sources={SOURCES} noButtons noSpoilers>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Starting classes" art="/aaa/elden-ring/photos/jars.webp" intro="Your class is only where you start. Any class can become anything. Pick the one that is closest to what you want." sources={SOURCES} noButtons noSpoilers>
       <Section id="list" title="Which one to pick" sub="Choose what you want to play, and the classes line up by how soon each one gets there."><List /></Section>
       <Section id="tips" title="Before you choose" sub="Three things nobody tells you at the first screen.">
         <Tips tips={[

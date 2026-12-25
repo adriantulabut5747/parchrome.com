@@ -30,7 +30,7 @@ export function useOpenList() {
   }, []);
 }
 
-const SHORT = { graces: 'Sites of Grace', bosses: 'Bosses', quests: 'Quests', talismans: 'Talismans', weapons: 'Weapons', spells: 'Spells', cookbooks: 'Cookbooks' };
+const SHORT = { graces: 'Sites of Grace', maps: 'Map pieces', bosses: 'Bosses', quests: 'Quests', talismans: 'Talismans', weapons: 'Weapons', spells: 'Spells', cookbooks: 'Cookbooks' };
 function Board() {
   const t = useTicks(), list = useMemo(() => groups(false), []);
   const rows = [...BOARD.map(id => ({ id: '#save-' + id, name: SHORT[id], ids: list.find(g => g.id === id)!.items.map(x => x.id) })), { id: '#cups', name: 'Achievements', ids: CUPS.map(x => x.id) }];
@@ -67,7 +67,7 @@ export function Checklist() {
   const [open] = useSpoilers(), list = useMemo(() => groups(open), [open]);
   useSame(); useOpenList();
   return (
-    <Page game={ELD} checked={CHECKED} title="100% checklist" art="/aaa/elden-ring/photos/giant.webp" intro="Everything there is to beat, find and own. Tick what you have. It stays on this device, and it is the same list as on the map."
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="100% checklist" art="/aaa/elden-ring/photos/giant.webp" intro="Everything there is to beat, find and own. Tick what you have. It stays on this device, and it is the same list as on the map."
       sources={[...LIST_SOURCES, ['Game Checklists: all 42 achievements', 'https://game-checklists.com/elden-ring/all-achievements/'], ['SteamVault: how many players have each one', 'https://steamvault.dev/guides/game/1245620']]} noButtons>
       <Section id="far" title="How far are you" sub="Press one to open its list."><Board /></Section>
       <Section id="cups" title="All 42 achievements" sub="From the one most players have to the rarest. One character can get them all in three journeys, or in one with a copy of the save before the last boss."><Cups /></Section>

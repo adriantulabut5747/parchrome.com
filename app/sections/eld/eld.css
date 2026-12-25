@@ -11,6 +11,8 @@
 /* ---------- a list with its progress ---------- */
 .eld-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin: 0 2px 12px; }
 .eld-bar .aa-link { min-height: 44px; }
+/* a link in the middle of a sentence keeps the lines even; its tap area stays 44px (the shared ::after) */
+.eld-page :is(.aa-steps, p) .aa-link { display: inline; min-height: 0; font-size: inherit; }
 .eld-done { flex: 1 1 260px; display: flex; align-items: center; gap: 7px; max-width: 460px; font-size: 13.5px; color: var(--dim); white-space: nowrap; }
 .eld-done b { color: #f2f3f5; font-variant-numeric: tabular-nums; }
 .eld-done i { flex: 1; min-width: 60px; height: 8px; margin-left: 9px; border-radius: 4px; background: var(--lb-well); box-shadow: var(--lb-ring-well); overflow: hidden; }
@@ -347,5 +349,9 @@
   .eld-status td:nth-child(4)::before { content: 'Cure: '; color: var(--dim); }
 }
 
-/* The lobby: four tips, two by two */
-@container aa (min-width: 560px) { .eld-four > .aa-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* no card left alone in the last row: three across only when that fills every row, else two with an odd last one full width */
+@container aa (min-width: 861px) {
+  .eld-page .aa-tips:not(:has(> li:nth-child(3n):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eld-page .aa-tips:not(:has(> li:nth-child(3n):last-child)) > li:nth-child(odd):last-child { grid-column: 1 / -1; }
+  .eld-page .aa-cards:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

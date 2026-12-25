@@ -86,7 +86,7 @@ function List() {
 
 export function Items() {
   return (
-    <Page game={ELD} checked={CHECKED} title="Items" art="/aaa/elden-ring/photos/carriage.webp" intro="Every weapon, talisman, Ash of War, Spirit Ash and spell, and exactly where to pick it up." sources={SOURCES} noButtons>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Items" art="/aaa/elden-ring/photos/carriage.webp" intro="Every weapon, talisman, Ash of War, Spirit Ash and spell, and exactly where to pick it up." sources={SOURCES} noButtons>
       <Section id="list" title="Find an item" sub="Search a name, a place or what it does. The arrow opens it on the map."><List /></Section>
       <Section id="tips" title="Good to know" sub="Small things that save runes and stones.">
         <Tips tips={[

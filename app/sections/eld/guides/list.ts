@@ -7,6 +7,7 @@ export const START: readonly Entry[] = [
   ['first-hours', 'Your first five hours', 'Where to go first, and what to pick up on the way', 'erdtree'],
   ['common-mistakes', 'Twelve mistakes new players make', 'Each one with the easy fix', 'black-knight'],
   ['hidden-mechanics', 'What the game never tells you', 'Stance, sneak hits, rain, and other hidden rules', 'ant-cave'],
+  ['levels', 'Where your levels should go', 'Every stat, and where it stops paying off', 'rider'],
 ];
 /** Where players stop, by the share of Steam players who got past it. */
 export const HARD: readonly Entry[] = [
@@ -18,12 +19,12 @@ export const HARD: readonly Entry[] = [
   ['maliketh', 'How to beat Maliketh', 'The black blade that eats your health', 'raya-lucaria'],
   ['malenia', 'How to beat Malenia', 'The hardest fight in the main game', 'duel'],
   ['placidusax', 'How to find and beat Placidusax', 'A dragon most players never see', 'leap'],
+  ['blessings', 'Scadutree Blessings', 'The levels of the expansion, and how many for each boss', 'castle'],
   ['messmer', 'How to beat Messmer', 'Fire, spears and snakes', 'forge'],
   ['bayle', 'How to beat Bayle', 'The dragon on top of the mountain', 'black-sun'],
   ['last-dlc-boss', 'The last boss of the expansion', 'The fight that stops most players', 'horned'],
 ];
 export const MORE: readonly Entry[] = [
-  ['levels', 'Where your levels should go', 'Every stat, and where it stops paying off', 'rider'],
   ['farming', 'The best places to farm runes', 'Early, middle and late', 'carriage'],
   ['flasks', 'Flasks and the Wondrous Physick', 'More drinks, stronger drinks, and the best mix', 'jars'],
   ['spirit-ashes', 'Spirits that fight for you', 'How to call them, and the best eight', 'fire-spirit'],
@@ -34,7 +35,6 @@ export const MORE: readonly Entry[] = [
   ['missables', 'Everything you can miss', 'What to do before each point of no return', 'melina'],
   ['coming-back', 'Coming back to Elden Ring', 'The story so far, your buttons, and where to pick up', 'sun-leap'],
   ['dlc-start', 'Start Shadow of the Erdtree', 'What opens it, and what to do first', 'wanderer'],
-  ['blessings', 'Scadutree Blessings', 'The levels of the expansion, and how many for each boss', 'castle'],
   ['new-game-plus', 'New Game Plus', 'What you keep, what you lose, and when to start it', 'volcano-manor'],
   ['fastest-100', 'The fastest way to 100%', 'All 42 achievements in one playthrough', 'nights-cavalry'],
 ];
