@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 13:39 UTC
+Last active: 2026-12-25 13:42 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -62,7 +62,7 @@ Last active: 2026-12-25 13:39 UTC
 - **The other games:** metal-gear’s look at all 726 pages on this shared build found nothing moved. The tests of all 16 files pass
 
 ## Doing now
-- Looked at every new part of the 13:25 update. Six small things are fixed on this branch: one card stood alone on the Guides page on PC, the lobby's Newest guides left out the newest one, the six stores stood in uneven rows, two keys broke over two lines in Coming Back, short tip cards had a gap in the middle, and the two rivers had weapon levels that two lists contradict. They go up with the last update after 14:25 UTC (once an hour at most)
+- Looked at every new part of the 13:25 update. Small things are fixed on this branch: one card stood alone on the Guides page on PC, the lobby's Newest guides left out the newest one, the six stores stood in uneven rows, two keys broke over two lines in Coming Back, short tip cards had a gap in the middle, and a few levels did not say the same on every page (the two rivers, Nokron, the Haligtree, Shadow Keep, Maliketh, Malenia). Six lists were compared for those. They go up with the last update after 14:25 UTC (once an hour at most)
 
 ## Next
 - That update, one look at it, then the final report
