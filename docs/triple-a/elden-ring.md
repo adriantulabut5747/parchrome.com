@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 13:27 UTC
+Last active: 2026-12-25 13:33 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -62,10 +62,10 @@ Last active: 2026-12-25 13:27 UTC
 - **The other games:** metal-gear’s look at all 726 pages on this shared build found nothing moved. The tests of all 16 files pass
 
 ## Doing now
-- Test site updated 13:25 UTC with the 29th guide (tarnished-pack), the quick questions and six small fixes. I am looking at every new part of it on PC and phone sizes now
+- Looked at every new part of the 13:25 update. Two things to fix: one card stood alone on the Guides page on PC, and the lobby's Newest guides left out the newest one. Both are fixed on this branch and go up with the last update after 14:25 UTC (once an hour at most)
 
 ## Next
-- The ratings and the final report
+- That update, one look at it, then the final report
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
