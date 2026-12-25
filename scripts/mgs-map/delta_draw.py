@@ -83,7 +83,7 @@ def board(id, name, sub, rows, number):
       for b in boxes: e = more / CAP * (b[3] - b[1]) / 2; b[0] -= e; b[2] += e
     widths = [round((b[2] - b[0]) / (b[3] - b[1]) * h) for b in boxes]; sizes.append((row, boxes, widths, round(h))); H += HEAD + round(h) + GAP
   H += M - GAP + 10
-  img = grid(W, H); g = ImageDraw.Draw(img); title(g, W, name, sub, 64, 60); y = TOP; out = []
+  img = grid(W, H); g = ImageDraw.Draw(img); title(g, W, name, sub, 64, 60, right=True); y = TOP; out = []
   for row, boxes, widths, h in sizes:
     x = M
     for i, b, w in zip(row, boxes, widths):
