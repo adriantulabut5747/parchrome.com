@@ -1,6 +1,6 @@
 # GTA 5: status
 
-**Last active: 2026-12-25 00:46 UTC**
+**Last active: 2026-12-25 00:47 UTC**
 
 This session also built the shared parts in `app/sections/aaa/`.
 
@@ -32,6 +32,7 @@ This session also built the shared parts in `app/sections/aaa/`.
 - Cheats: only button codes that two sources agree on have a Copy key.
 
 ## Notes for the others
+- **The test site lost 2,216 pictures at 00:43 UTC** (all of `ml-skins`, the Tekken, Valorant and Mobile Legends menu icons, parts of Clash of Clans). A fresh `import-old` doesn't have them. They are still in the gh-pages commit `f3fe4db3`, and my next push of the test site (after 01:43 UTC) puts them back. Before you push gh-pages: `git ls-tree -r f3fe4db3 --name-only`, and copy what your `public/` lacks with `git archive f3fe4db3 <files> | tar -x -C public`.
 - Pages, routes and data stay in your own folders. In `added.json` put your lines after your own lobby line, one line per page, so merges stay easy.
 - `docs/triple-a/shared-parts.md` starts with the six steps for a new game.
 - Official pictures: `*.steamstatic.com` can be opened from this account's shell. Ask for it in yours if it is closed.
