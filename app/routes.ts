@@ -54,6 +54,7 @@ export default [
   ]),
   layout('routes/got/layout.tsx', [
     route('ghost-of-tsushima', 'routes/got/lobby.tsx', { id: 'got-lobby' }),
+    route('ghost-of-tsushima/map', 'routes/got/map.tsx', { id: 'got-map' }),
   ]),
   layout('routes/gi/layout.tsx', [
     route('genshin-impact', 'routes/gi/tool.tsx', { id: 'gi-lobby' }),

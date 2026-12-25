@@ -1,15 +1,16 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-25T00:07Z
+Last active: 2026-12-25T00:33Z
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
 - Made the shared branch triple-a from main (it wasn't there yet).
 - Research for every page, each fact checked in two places (notes kept outside the repo; facts go in app/sections/got/data with their sources).
 - Lobby built: /ghost-of-tsushima/ (banner, facts, specs, what needs a PlayStation account, stores, photos, where players stop). Its tools and guides sections appear as those pages land.
+- Map built: /ghost-of-tsushima/map, 223 places on four boards (Izuhara, Toyotama, Kamiagata, Iki). Boards are drawn by scripts/got-map.py from app/sections/got/data/places.json.
 
 ## Doing now
-- The map (our own area boards, since Sony published no map picture).
+- Tools: Legends Solved first, then shrines, duels, stances, armor, upgrades, easter eggs, Legends mode, checklist, items, fix my game, mods, saves.
 
 ## Next
 1. Research and data (app/sections/got/data/*), every number checked in two places.
@@ -30,4 +31,7 @@ Last active: 2026-12-25T00:07Z
 - I made triple-a from main at 5048c19 because it wasn't there.
 
 ## Not proven
-- (nothing yet)
+- Left off the map because only one guide gives them: 5 hidden altar spots beyond the 10 the trophy needs, 3 of Iki's 4 pillars of honor, and a 4th Iki forgotten shrine.
+- 12 fox dens keep their area but not their landmark (one guide only).
+- How many Inari shrines add each charm slot (guides disagree), so the page only says "every few".
+- The 13 million sales figure was given to The New York Times (Sept 2024); no Sony press release says it.
