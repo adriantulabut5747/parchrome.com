@@ -58,7 +58,7 @@ export const CAMOS: Skin[] = [
   S(15, 'Spider', 'found', 'Drain The Fear’s STAMINA.', 'Very strong cover, but it eats your own STAMINA.', 'd-camo-spider'),
   S(16, 'Moss', 'found', 'Hold up The End.', 'STAMINA comes back in sunlight.', 'd-camo-moss'),
   S(17, 'Fire', 'found', 'Drain The Fury’s STAMINA.', 'Halves damage from fire and explosions.', 'd-camo-fire'),
-  S(18, 'Spirit', 'found', 'Walk The Sorrow’s river to its end.', 'Silent steps, and a choke hold drains the enemy to feed you.', 'd-camo-spirit'),
+  S(18, 'Spirit', 'found', 'Walk The Sorrow’s river to its end.', 'Silent steps, and choking an enemy refills your STAMINA.', 'd-camo-spirit'),
   S(19, 'Cold War', 'found', 'Drain Volgin’s STAMINA and pick it up at once.', 'Soviet soldiers wait a moment before they shoot.', 'd-camo-cold-war'),
   S(20, 'Snake', 'found', 'Drain The Boss’s STAMINA and pick it up before the scene.', 'Good on almost any ground. The best one to own.', 'd-camo-snake'),
   S(21, 'GA-KO', 'found', 'Chyornyj Prud, in the shallow water by the northeast exit.', 'You hear frogs and ducks that are near.', 'd-camo-gako'),

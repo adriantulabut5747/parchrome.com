@@ -2,6 +2,7 @@
 // left, like the GTA 5 ones (gta-icons.mjs). The plain ones both games need are copied from there. They are committed.
 // Usage: node scripts/mgs-icons.mjs
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import SWATCHES from './mgs-swatches.mjs';
 const OUT = new URL('../public/aaa/metal-gear/icons/', import.meta.url), GTA = new URL('../public/aaa/gta-5/icons/', import.meta.url); mkdirSync(OUT, { recursive: true });
 const C = { iv: ['#fffaf2', '#cfc6b8'], wt: ['#ffffff', '#c9d2de'], st: ['#b4bcc9', '#5d6472'], ds: ['#545b69', '#2a2e38'], bk: ['#3a3f4a', '#16181d'], rd: ['#f4645c', '#a32428'], dr: ['#8a282b', '#481213'], gd: ['#ffdc85', '#c07f22'], gn: ['#7ddc8a', '#2b8a47'], dg: ['#2f7d46', '#123d22'], ol: ['#8f9a5b', '#4b5430'], do: ['#5d6640', '#2e3421'], bl: ['#74c0ff', '#2468c9'], db: ['#2f62ad', '#132c57'], or: ['#ffb057', '#cf5a1c'], pu: ['#b18cff', '#5b34b8'], br: ['#c08a55', '#6b4120'], db2: ['#7a5330', '#3d2612'], cb: ['#dcae74', '#a8743c'], sk: ['#f0c39b', '#b57a4e'], cy: ['#b9fbff', '#2aa7c4'], ye: ['#fff27a', '#e0a512'], pk: ['#ff9ac4', '#c03f79'] };
 const g = k => `url(#${k})`, col = k => k[0] === '#' ? k : g(k), INK = '#16181d';
@@ -122,6 +123,7 @@ const I = {
   worm: c('#1a0f2e', 24, 24, 21) + `<path d="M24 24c0-3 5-3 5 1 0 6-11 6-11-1 0-9 17-9 17 1 0 13-24 12-24-1C11 8 41 9 41 25" fill="none" stroke="${g('pu')}" stroke-width="4" stroke-linecap="round"/>` + c('wt', 24, 24, 2.500) + star('wt', 11, 11, 3, 0.250) + star('wt', 38, 38, 3, 0.250),
   hush: p('ds', 'M24 5C12 5 4 12 4 22c0 6 3 10 8 13l-2 9 10-6h4c12 0 20-7 20-16S36 5 24 5z') + l('iv', 'M15 22h.01M24 22h.01M33 22h.01', 5.500),
 };
+Object.assign(I, SWATCHES);
 const SAME = ['100-percent', 'achievements', 'aim', 'camera', 'can-i-run-it', 'clock', 'coming-back', 'cpu', 'crash', 'deck', 'eye', 'fire', 'first-hours', 'fix', 'flashlight', 'fruit', 'ghost', 'gift', 'gold-medals', 'gpu', 'guides', 'heart', 'heli', 'ice', 'items', 'key', 'map', 'mistakes', 'mods', 'moon', 'mountain', 'night', 'people', 'phone', 'pin', 'ram', 'run', 'save-check', 'save-files', 'screen', 'shield', 'slow', 'sound', 'ssd', 'stungun', 'sun', 'swim', 'tips', 'tools', 'truck', 'windows', 'bag', 'cash', 'jump', 'house', 'star-plus'];
 for (const [name, body] of Object.entries(I)) writeFileSync(new URL(name + '.svg', OUT), `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><defs>${defs(body)}</defs>${body}</svg>`);
 for (const name of SAME) copyFileSync(new URL(name + '.svg', GTA), new URL(name + '.svg', OUT));

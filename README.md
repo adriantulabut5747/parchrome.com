@@ -554,7 +554,8 @@ shared Triple A parts (`sections/aaa/`). Code in `routes/mgs/` and `sections/mgs
 - **A new guide**: a file in `guides/`, its line in `guides/list.ts` (title, line and picture live only there), a route file in `routes/mgs/guides/`,
   and the usual entries in `routes.ts`, `added.json`, `search.json` and `game-nav.json`.
 - Pictures are Konami's own, credited on the page. The painted icons in `public/aaa/metal-gear/icons/` are ours: draw or change one in
-  `scripts/mgs-icons.mjs` and run it. `signs.tsx` shows them (`Ico`, `Face`, `Sec`, `Tips`), `looks.ts` gives each part of a guide its icon and
+  `scripts/mgs-icons.mjs` and run it. The 59 camos and 25 face paints are in
+  `scripts/mgs-swatches.mjs` (`c-…` and `f-…`), and `swatch()` in `data/icons.ts` finds one by its name. `signs.tsx` shows them (`Ico`, `Face`, `Sec`, `Tips`), `looks.ts` gives each part of a guide its icon and
   picture, `data/icons.ts` gives each item, trophy and build its icon.
 - Your own screenshots: drop `app/sections/aaa/shots/metal-gear/<name>.webp`; names in `docs/triple-a/metal-gear-shots.md`.
 - What guides disagree about is said on the page, or left out and listed under "Not proven" in the status file.
