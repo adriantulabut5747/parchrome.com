@@ -89,7 +89,8 @@
 .got-altars li::before { content: counter(alt); font: 700 12px/1.7 var(--orb); color: var(--dim); }
 
 /* 100% counts and trophies */
-.got-count-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.got-count-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@container aa (min-width: 560px) { .got-count-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .got-count-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; padding: 14px 16px; min-height: 44px; color: inherit; text-decoration: none; }
 .got-count-list b { font-weight: 700; color: #fff; }
 .got-count-list span { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--dim); }

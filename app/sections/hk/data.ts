@@ -16,7 +16,7 @@ export const LOBBY: Record<Which, LobbyData> = {
     skip: ['sea-of-sorrow', 'last-judge', 'crests', 'songs', 'wishes', 'reelbugs'].map(x => '/hollow-knight/tools/' + x),
     about: 'You explore Hallownest, a ruined kingdom under the town of Dirtmouth. New abilities open old paths, so the way you could not go is usually the way to come back to.',
     facts: {
-      items: [['Made by', 'Team Cherry'], ['Music by', 'Christopher Larkin'], ['Built with', 'Unity'], ['Copies sold', 'More than 15 million'], ['Expansions', 'Four, all free: Hidden Dreams, The Grimm Troupe, Lifeblood and Godmaster']],
+      items: [['Made by', 'Team Cherry'], ['Music by', 'Christopher Larkin'], ['Built with', 'Unity'], ['Copies sold', 'More than 15 million'], ['Age rating', 'Everyone 10+ (ESRB), PEGI 7'], ['Expansions', 'Four, all free: Hidden Dreams, The Grimm Troupe, Lifeblood and Godmaster']],
       releases: [
         { date: '2017-02-24', on: 'PC' }, { date: '2018-06-12', on: 'Nintendo Switch' }, { date: '2018-09-25', on: 'PS4 and Xbox One' },
         { date: '2026-02-05', on: 'Switch 2, PS5 and Xbox Series X|S', what: 'A free upgrade if you own it on the older console' },
@@ -32,12 +32,14 @@ export const LOBBY: Record<Which, LobbyData> = {
       { name: 'GOG', href: 'https://www.gog.com/en/game/hollow_knight', note: 'PC, no launcher needed' },
       { name: 'PlayStation', href: 'https://www.playstation.com/en-us/games/hollow-knight-voidheart-edition/', note: 'Voidheart Edition' },
       { name: 'Xbox', href: 'https://www.xbox.com/en-US/games/store/1/9MW9469V91LM', note: 'Voidheart Edition' },
+      { name: 'Nintendo', href: 'https://www.nintendo.com/us/store/products/hollow-knight-switch/', note: 'Switch' },
     ],
     sources: [
       ['Game Informer: PC, PS4 and Xbox One dates', 'https://www.gameinformer.com/2018/09/11/hollow-knight-coming-to-ps4-and-xbox-one-later-this-month'], ['Game8: release dates', 'https://game8.co/articles/release-dates/hollow-knight-release-date-and-time'],
       ['Team Cherry: the 2026 upgrade', 'https://www.teamcherry.com.au/blog/hollowknightupgraded'], ['Gematsu: PS5, Xbox Series and Switch 2', 'https://www.gematsu.com/2026/02/hollow-knight-for-ps5-xbox-series-and-switch-2-now-available-alongside-latest-update'],
       ['KitGuru: 15 million sold', 'https://www.kitguru.net/tech-news/mustafa-mahmoud/hollow-knight-has-sold-over-15-million-copies/'], ['Metacritic: PC', 'https://www.metacritic.com/game/hollow-knight/critic-reviews/?platform=pc'],
       ['Steam: Hollow Knight', 'https://store.steampowered.com/app/367520/Hollow_Knight/'], ['Hone: system requirements', 'https://hone.gg/system-requirements/hollow-knight'],
+      ['ESRB: Hollow Knight', 'https://www.esrb.org/ratings/36112/hollow-knight/'], ['GamesRadar: PEGI rating', 'https://www.gamesradar.com/games/action/hollow-knight-gets-pegi-rating-for-a-switch-2-edition-hours-before-nintendo-direct-and-fans-are-hoping-for-a-shadowdrop-thats-1-game-for-the-showcase'],
     ],
   },
   ss: {
@@ -58,7 +60,12 @@ export const LOBBY: Record<Which, LobbyData> = {
       min: { System: 'Windows 10 (21H1)', Processor: 'Intel Core i3-3240 or AMD FX-4300', Memory: '4 GB', 'Graphics card': 'GeForce GTX 560 Ti (1 GB) or Radeon HD 7750 (1 GB)', Storage: '8 GB' },
       rec: { System: 'Windows 10', Processor: 'Intel Core i5-3470', Memory: '8 GB', 'Graphics card': 'GeForce GTX 1050 (2 GB) or Radeon R9 380 (2 GB)', Storage: '8 GB' } }],
     specsSay: 'Almost the same as the first game.',
-    stores: [{ name: 'Steam', href: 'https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/', note: 'PC' }],
+    stores: [
+      { name: 'Steam', href: 'https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/', note: 'PC' },
+      { name: 'PlayStation', href: 'https://store.playstation.com/en-us/concept/10005908', note: 'PS4 and PS5' },
+      { name: 'Xbox', href: 'https://www.xbox.com/en-US/games/store/-/9N116V0599HB', note: 'Also on Game Pass' },
+      { name: 'Nintendo', href: 'https://www.nintendo.com/us/store/products/hollow-knight-silksong-switch/', note: 'Switch' },
+    ],
     sources: [
       ['Gematsu: release date and platforms', 'https://www.gematsu.com/2025/08/hollow-knight-silksong-launches-september-4'], ['Tribune: platforms', 'https://tribune.com.pk/story/2562428/hollow-knight-silksong-platforms-and-pc-requirements-confirmed'],
       ['Gematsu: Sea of Sorrow', 'https://www.gematsu.com/2026/11/hollow-knight-silksong-free-expansion-sea-of-sorrow-launches-december-11'], ['Shacknews: Sea of Sorrow', 'https://www.shacknews.com/article/151497/hollow-knight-silksong-sea-of-sorrow-expansion-release-date'],
