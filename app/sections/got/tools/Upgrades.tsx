@@ -44,7 +44,7 @@ export function Upgrades() {
         <ul className="aa-tips got-rules">
           <li className="aa-box"><b>Steel and gold</b><p>These hold the katana back. Gold comes from freeing Mongol strongholds; steel from outposts and their tents. Free every camp you pass.</p></li>
           <li className="aa-box"><b>Wax wood</b><p>Only Shinto shrine climbs give it. The two top levels of each bow need six in all.</p></li>
-          <li className="aa-box"><b>Silk</b><p>Character tales, like Ishikawa's and Lady Masako's, and the trappers. Save it for the last armor level.</p></li>
+          <li className="aa-box"><b>Silk</b><p>Character tales, like Ishikawa's and Lady Masako's. Save it for the last armor level.</p></li>
           <li className="aa-box"><b>Supplies</b><p>Everything costs them. Get the Charm of Inari early: it adds to everything you pick up.</p></li>
         </ul>
         <p className="got-gap"><a className="aa-key is-small" {...to(`${HOME}/tools/items`)}>Every material and what it is for</a></p>
