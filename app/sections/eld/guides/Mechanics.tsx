@@ -2,7 +2,7 @@ import { Btn } from '~/sections/aaa';
 import { At, EldGuide, L } from './bits';
 
 export const Mechanics = () => (
-  <EldGuide slug="hidden-mechanics" next={['common-mistakes', 'status-effects', 'levels']} buttons
+  <EldGuide slug="hidden-mechanics" next={['common-mistakes', 'status-effects', 'levels']} buttons calm
     intro="Rules the game follows all the time and never explains."
     lead={<p><b>In short:</b> every enemy has a hidden stance bar. Empty it and you get a free hit from the front. Jump attacks, charged attacks and guard counters empty it fastest.</p>}
     parts={[

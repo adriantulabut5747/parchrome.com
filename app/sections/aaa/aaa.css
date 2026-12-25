@@ -471,7 +471,7 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 
 /* ---------- a guide ---------- */
 .aa-guide { display: grid; grid-template-columns: 220px minmax(0, 720px); justify-content: center; gap: 56px; margin-top: 40px !important; }
-.aa-toc { align-self: start; padding: 4px 0 0 18px; border-left: 2px solid rgba(255, 255, 255, 0.09); }
+.aa-toc { position: sticky; top: calc(var(--topbar-height, 52px) + 32px); align-self: start; max-height: calc(100vh - var(--topbar-height, 52px) - 64px); padding: 4px 0 0 18px; border-left: 2px solid rgba(255, 255, 255, 0.09); overflow-y: auto; scrollbar-width: none; } /* it stays beside the text you read */
 .aa-toc > b { font-size: 13px; color: #c9ccd2; }
 .aa-toc li { margin-top: 2px; }
 .aa-toc a { display: block; padding: 6px 0; font-size: 13.5px; line-height: 1.45; color: var(--dim); }

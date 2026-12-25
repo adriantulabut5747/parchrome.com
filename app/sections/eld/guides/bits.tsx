@@ -14,7 +14,7 @@ export const TABLES = ['The game’s own tables, read with an open tool', 'https
 /** A place's name inside a text that opens it on the map. */
 export const At = ({ pin, children }: { pin: string; children: ReactNode }) => <a className="eld-at" {...to(mapPin(pin))}>{children}<Icon n="pin" /></a>;
 
-interface Props { slug: string; intro: string; lead: ReactNode; parts: readonly GuidePart[]; sources: readonly Source[]; /** Two or three guides to read after this one. */ next: readonly string[]; buttons?: boolean; calm?: boolean }
+interface Props { slug: string; intro: string; lead: ReactNode; parts: readonly GuidePart[]; sources: readonly Source[]; /** Two or three guides to read after this one. */ next: readonly string[]; buttons?: boolean; /** Nothing in it is hidden, so it needs no spoiler switch. */ calm?: boolean }
 export function EldGuide({ slug, next, buttons, calm, ...rest }: Props) {
   const [, title, , pic] = find(slug);
   return (
@@ -55,7 +55,7 @@ interface Fight extends Pick<Props, 'slug' | 'intro' | 'lead' | 'sources' | 'nex
 }
 /** Every boss guide has the same six parts, so you know where to look the second time. */
 export const BossGuide = ({ boss, level, ready, open, first, second, hit, stuck, prize, extra = [], ...rest }: Fight) => (
-  <EldGuide {...rest} parts={[
+  <EldGuide {...rest} calm={!BOSSES.find(x => x.id === boss)!.veil} parts={[
     { id: 'glance', title: 'At a glance', body: <Foe id={boss} level={level} /> },
     ...extra,
     { id: 'ready', title: 'Before you go in', body: ready },

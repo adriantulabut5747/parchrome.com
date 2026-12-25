@@ -10,10 +10,10 @@ function Ends({ at }: { at: string }) {
   const t = useTicks(), hits = QUESTS.flatMap(q => { const s = q.s.flatMap((x, n) => (x.x?.includes(at) ? [stepId(q, n)] : [])); return s.length ? [{ q, done: s.every(id => t.has(id)) }] : []; });
   return <p className="eld-closing"><b>Finish these people first:</b> {hits.map(({ q, done }, i) => <span key={q.id} className={done ? 'is-done' : undefined}>{i > 0 && ', '}<L at={'tools/quests#' + q.id}>{q.n}</L></span>)}.</p>;
 }
-const Point = ({ at, title, children }: { at: string; title: string; children: ReactNode }) => <Missable title={title} before={MOMENT.get(at)!.v}>{children}<Ends at={at} /></Missable>;
+const Point = ({ at, title, children }: { at: string; title: string; children: ReactNode }) => <Missable title={title} before={'you ' + MOMENT.get(at)!.v}>{children}<Ends at={at} /></Missable>;
 const Take = ({ names }: { names: readonly string[] }) => {
   const [open] = useSpoilers();
-  return <ul className="aa-box aa-list eld-take">{names.map(n => { const g = GEAR.find(x => x.n === n)!; return <li key={n}><Tick id={g.id} name={n} say="Found" /><span><b>{n}</b><small>{cover(g.w, open).replace(/ Take it before the capital burns/, '')}</small></span></li>; })}</ul>;
+  return <ul className="aa-box aa-list eld-take">{names.map(n => { const g = GEAR.find(x => x.n === n)!; return <li key={n}><Tick id={g.id} name={n} say="Found" /><span><b>{n}</b><small>{cover(g.w, open).replace(/\. Take it before the capital burns/, '')}</small></span></li>; })}</ul>;
 };
 export const Missables = () => (
   <EldGuide slug="missables" next={['fastest-100', 'new-game-plus', 'coming-back']}

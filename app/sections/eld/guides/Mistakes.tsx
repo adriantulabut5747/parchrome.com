@@ -17,7 +17,7 @@ const LIST: readonly (readonly [string, ReactNode])[] = [
   ['Staying at one boss all night', <>Everything else on the map makes you stronger. Leave, come back with three more levels and one more flask, and it is a different fight.</>],
 ];
 export const Mistakes = () => (
-  <EldGuide slug="common-mistakes" next={['first-hours', 'hidden-mechanics', 'levels']} buttons
+  <EldGuide slug="common-mistakes" next={['first-hours', 'hidden-mechanics', 'levels']} buttons calm
     intro="Nearly everyone makes the first four. Fix those and the game gets much kinder."
     lead={<p><b>In short:</b> more Vigor, fewer hits in a row, one weapon at a time, and walk away when a door is too hard.</p>}
     parts={[

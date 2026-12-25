@@ -9,7 +9,7 @@ function Gives({ cups }: { cups: string }) {
   return <ul className="eld-gives">{cups.split(' ').map(id => { const c = BY.get('x' + id)!, done = !!c.of && c.of.filter(x => t.has(x)).length >= (c.any ?? c.of.length); return <li key={id} className={done ? 'is-done' : undefined}><a {...to(c.href && !c.href.startsWith('#') ? c.href : '/elden-ring/tools/checklist' + (c.href ?? ''))}>{done && <Icon n="check" />}{c.name}</a></li>; })}</ul>;
 }
 export const Fastest100 = () => (
-  <EldGuide slug="fastest-100" next={['missables', 'hidden-places', 'new-game-plus']}
+  <EldGuide slug="fastest-100" next={['missables', 'hidden-places', 'new-game-plus']} calm
     intro="42 achievements, one character, one playthrough. The trick is a copy of your save right before the ending."
     lead={<p><b>In short:</b> clear the map in the order below, take the Bolt of Gransax out of the capital before it burns, and copy your save after the last boss. Then load that copy for each of the three endings, with the Frenzied Flame last. Most players need 60 to 100 hours.</p>}
     parts={[

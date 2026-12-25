@@ -10,7 +10,7 @@ const RUNES: readonly (readonly [string, string, ReactNode, ReactNode])[] = [
   ['Malenia', 'rmalenia-s-great-rune', <>Win back lost health by hitting right after. Red flasks heal less.</>, <>The Isolated Divine Tower. A chest at the top of a ruined tower on the west side of the Weeping Peninsula throws you to a roof in the capital. Sneak left past the sleeping golem there, and take the portal.</>],
 ];
 export const GreatRunes = () => (
-  <EldGuide slug="great-runes" next={['levels', 'godrick', 'new-game-plus']}
+  <EldGuide slug="great-runes" next={['levels', 'godrick', 'new-game-plus']} calm
     intro="You carry a big power and may not even have switched it on."
     lead={<p><b>In short:</b> beat a lord, light the rune at the top of a tower, put it on at a grace, then use a Rune Arc. It works until you die.</p>}
     parts={[

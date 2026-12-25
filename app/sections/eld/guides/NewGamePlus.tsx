@@ -1,7 +1,7 @@
 import { At, EldGuide, L } from './bits';
 
 export const NewGamePlus = () => (
-  <EldGuide slug="new-game-plus" next={['missables', 'fastest-100', 'great-runes']}
+  <EldGuide slug="new-game-plus" next={['missables', 'fastest-100', 'great-runes']} calm
     intro="Play the whole story again with the character you built. You can’t come back from it, so look around first."
     lead={<p><b>In short:</b> you keep your level, your gear and your spells. You lose your graces, your Great Runes, your key items and every quest. The game asks you after the ending, and you can say no and do it later.</p>}
     parts={[

@@ -2,7 +2,7 @@ import { At, EldGuide, L } from './bits';
 import { RUNES } from '../areaList';
 
 export const Farming = () => (
-  <EldGuide slug="farming" next={['levels', 'flasks', 'hidden-places']}
+  <EldGuide slug="farming" next={['levels', 'flasks', 'hidden-places']} calm
     intro="Four places, from the first hour to the end. You rarely need more than one evening of this."
     lead={<p><b>In short:</b> early, the rolling ball at Lenne’s Rise. Later, the ledge at Mohgwyn Palace. Nothing else in the main game comes close.</p>}
     parts={[

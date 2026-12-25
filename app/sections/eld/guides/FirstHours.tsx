@@ -1,7 +1,7 @@
 import { At, EldGuide, L } from './bits';
 
 export const FirstHours = () => (
-  <EldGuide slug="first-hours" next={['common-mistakes', 'margit', 'levels']}
+  <EldGuide slug="first-hours" next={['common-mistakes', 'margit', 'levels']} calm
     intro="One good way through the first area. No story spoilers, only places."
     lead={<p><b>In short:</b> get your horse, your flasks, a few smithing stones and one weapon you like. Then clear the south before you try the castle in the north.</p>}
     parts={[

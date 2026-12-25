@@ -5,7 +5,7 @@ import { At, EldGuide, L, TABLES } from './bits';
 type Best = readonly [icon: number, name: string, cost: string, body: ReactNode];
 const Best = ({ list }: { list: readonly Best[] }) => <ul className="eld-best">{list.map(([i, n, c, b]) => <li key={n}><Pic i={i} size={56} /><div><b>{n}</b><small>{c}</small><p>{b}</p></div></li>)}</ul>;
 export const SpiritAshes = () => (
-  <EldGuide slug="spirit-ashes" next={['flasks', 'godrick', 'hidden-mechanics']}
+  <EldGuide slug="spirit-ashes" next={['flasks', 'godrick', 'hidden-mechanics']} calm
     intro="A spirit pulls the boss off you. That is worth more than the damage it does."
     lead={<p><b>In short:</b> get the bell early, look for the small stone statue near a fight, and put your best stones for spirits into one or two of them.</p>}
     parts={[

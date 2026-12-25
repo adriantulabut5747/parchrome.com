@@ -19,7 +19,7 @@ function Mine() {
 const EASY = [['f2046427700', 'Three-Path Cross', 1], ['f2045427700', 'Main Gate Cross', 1], ['f2048437700', 'Pillar Path Cross', 1], ['f2048417700', 'Church of Consolation', 2], ['f2048447500', 'Highroad Cross', 1], ['f2049447530', 'Moorth Ruins', 1], ['f2047467500', 'Church of the Crusade', 2], ['f2048377050', 'Cerulean Coast Cross', 1]] as const;
 const HOW = new Map(FRAGS.map(p => [p.id, p.how]));
 export const Blessings = () => (
-  <EldGuide slug="blessings" next={['dlc-start', 'messmer', 'last-dlc-boss']}
+  <EldGuide slug="blessings" next={['dlc-start', 'messmer', 'last-dlc-boss']} calm
     intro="In the Land of Shadow your level hardly counts. This does."
     lead={<p><b>In short:</b> find Scadutree Fragments, then rest at any grace in the Land of Shadow and pick Shadow Realm Blessing. You hit harder and take less. If a boss there feels unfair, you are short of fragments, not of skill.</p>}
     parts={[
