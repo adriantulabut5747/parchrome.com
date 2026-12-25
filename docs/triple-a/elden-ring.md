@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 00:59 UTC
+Last active: 2026-12-25 01:14 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -18,9 +18,11 @@ Last active: 2026-12-25 00:59 UTC
 - The Map has 84 more pins: every ghost turtle, fire, seal, painting, painter, mausoleum and forge (1,011 in all)
 - Tools, all puzzles: /elden-ring/tools/puzzles (22 puzzles with a numbered cut of the map, 10 paintings, 10 places that copy a Remembrance, 58 fake walls)
 - Tools, the endings: /elden-ring/tools/endings (six endings behind the spoiler switch, and how to undo the Frenzied Flame)
+- Tools, all items: /elden-ring/tools/items (1,050 weapons, talismans, Ashes of War, Spirit Ashes and spells, each with where to get it; 484 of them are new pins on the Map, in five layers that start switched off)
+- Tools, Best weapon for you: /elden-ring/tools/weapons (your stats in, attack power of every weapon out; the sums give the same numbers as the published ones for 17 staves and the Giant-Crusher)
 
 ## Doing now
-- Tools: every weapon, talisman, Ash of War, Spirit Ash and spell with where to get it (about 1,050, each place checked in two lists), then classes and builds, areas, checklist, save check, save files, mods, fixes
+- Tools: starting classes and builds, then areas, checklist, save check, save files, mods, fixes
 
 ## Next
 - The rest of Tools, then Guides
