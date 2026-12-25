@@ -190,3 +190,51 @@
   .eld-rank { width: 32px; }
   .eld-count { flex-basis: 100%; margin: 0; }
 }
+
+/* ---------- classes and builds ---------- */
+.eld-classes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.eld-class { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 20px; scroll-margin-top: calc(var(--topbar-height, 52px) + 64px); }
+.eld-class header { display: flex; align-items: center; gap: 14px; }
+.eld-class h3 { font: 700 18px/1.3 'Sora', sans-serif; color: #f2f3f5; }
+.eld-class h3 small { display: block; margin-top: 3px; font: 500 13px/1.4 'Sora', sans-serif; color: var(--dim); }
+.eld-class > p { font-size: 14.5px; line-height: 1.55; color: var(--txt); }
+.eld-class .eld-gets { margin-top: auto; }
+.eld-class-i { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.eld-eight { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; }
+.eld-eight > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 6px; }
+.eld-eight dt { font-size: 12.5px; line-height: 1.4; color: var(--dim); }
+.eld-eight dd { font: 700 15px/1.4 'Sora', sans-serif; color: #b9bcc4; font-variant-numeric: tabular-nums; }
+.eld-eight i { grid-column: 1 / -1; height: 5px; margin-top: 5px; border-radius: 3px; background: var(--lb-well); box-shadow: var(--lb-ring-well); overflow: hidden; }
+.eld-eight u { display: block; height: 100%; border-radius: 3px; background: #6d727d; transition: width 0.35s var(--lb-ease); }
+.eld-eight .is-high dt { color: #d9dbe0; } .eld-eight .is-high dd { color: #fff; } .eld-eight .is-high u { background: var(--lb-ivory); }
+.eld-six { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.eld-six button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px 15px; border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); color: #d9dbe0; transition: background 0.15s, transform 0.12s var(--lb-ease); }
+.eld-six b { font: 600 14px/1.2 'Sora', sans-serif; }
+.eld-six .eld-pic { width: 64px; height: 64px; }
+.eld-six button:hover { background: var(--lb-row); }
+.eld-six button:active { transform: translateY(1px); }
+.eld-six button[aria-pressed='true'] { color: #fff; background: var(--lb-raise-hover); box-shadow: var(--lb-btn), inset 0 -3px 0 #c23b3b; }
+.eld-build { display: grid; gap: 14px; margin-top: 14px; }
+.eld-build > .aa-seg { justify-self: start; margin-top: 8px; }
+.eld-pad > p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--txt); max-width: 74ch; }
+.eld-cap { display: flex; gap: 10px; } .eld-cap .aa-i { flex: none; width: 18px; height: 18px; margin-top: 3px; color: var(--lb-ivory); }
+.eld-plan { font-size: 15px; line-height: 1.55; color: #e6e7ea; }
+.eld-stats header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin-bottom: 18px; }
+.eld-stats h3 small { display: block; margin-top: 3px; font: 500 13px/1.45 'Sora', sans-serif; color: var(--dim); }
+.eld-stats .aa-key { min-height: 44px; }
+.eld-build .eld-qs { margin-top: 10px; }
+.eld-why .eld-it small { display: block; margin-top: 3px; }
+.eld-why > li > :is(.aa-tick, .aa-go) { height: auto; min-height: 68px; align-self: stretch; }
+.eld-caps { padding: 4px 22px; }
+.eld-caps dl > div { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 4px 20px; padding: 15px 0; font-size: 14.5px; line-height: 1.55; }
+.eld-caps dl > div + div { border-top: 1px solid var(--lb-edge); }
+.eld-caps dt { font-weight: 600; color: #f2f3f5; } .eld-caps dt small { display: block; font-weight: 500; font-size: 13px; color: var(--dim); }
+.eld-caps dd { color: var(--txt); }
+@container aa (max-width: 860px) { .eld-classes { grid-template-columns: minmax(0, 1fr); } }
+@container aa (max-width: 620px) {
+  .eld-six { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .eld-eight { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+  .eld-build > .aa-seg { justify-self: stretch; } .eld-build > .aa-seg button { flex: 1; }
+  .eld-stats .aa-key { width: 100%; }
+  .eld-caps { padding: 2px 16px; } .eld-caps dl > div { grid-template-columns: minmax(0, 1fr); }
+}
