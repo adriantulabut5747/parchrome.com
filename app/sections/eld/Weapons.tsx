@@ -45,7 +45,7 @@ function WeaponRow({ g, list, top, place, tool, open }: { g: Gear; list: Hit[]; 
           </dl>
         </div>
       </details>
-      {g.g ? <PinGo id={g.g} name={g.n} /> : <span className="aa-go is-off" />}
+      {g.g ? <PinGo id={g.g} name={g.n} /> : <i className="aa-go is-off" />}
     </li>
   );
 }
@@ -77,10 +77,10 @@ function List() {
 export function Weapons() {
   return (
     <Page game={ELD} checked={CHECKED} title="Best weapon for you" art="/aaa/elden-ring/photos/troll.webp" intro="Put in your stats. See which weapon hits hardest for you, and where to pick it up." sources={SOURCES} noButtons>
-      <Section id="list" title="What hits hardest" sub="The number is the attack power your equip screen shows. The colours are the kinds of damage in it."><List /></Section>
+      <Section id="list" title="What hits hardest" sub="The number is the attack power your equip screen shows. The colors are the kinds of damage in it."><List /></Section>
       <Section id="tips" title="Read the number right" sub="The biggest number is not always the best weapon.">
         <Tips tips={[
-          ['One colour beats two', 'An enemy’s armor takes a bite out of each kind of damage on its own. With two close numbers, pick the weapon that has one kind.'],
+          ['One color beats two', 'An enemy’s armor takes a bite out of each kind of damage on its own. With two close numbers, pick the weapon that has one kind.'],
           ['Big weapons swing slowly', 'A colossal weapon tops every list, but a katana lands two hits in the same time. Pick a type you like first, then the best one in it.'],
           ['Blood loss does its own damage', 'It bursts for a share of the enemy’s health, so a bleed weapon with a smaller number can still win against a big boss.'],
           ['Affinities come from whetblades', 'Heavy, Keen, Magic and the others open up as you find whetblades. The Whetstone Knife in the Gatefront Ruins is the first.'],

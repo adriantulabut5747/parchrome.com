@@ -28,6 +28,6 @@ export const LastDlcBoss = () => (
     ]]}
     hit={<p>After the big slam, and after the leap. One or two hits. If your timing is good, three parries open him up for a big hit.</p>}
     stuck={<ul><li>Stay on his right side or behind him, and never straight in front.</li><li>Use the first tries to watch the second half only. Don’t attack, just roll.</li><li>Change your build for one night. <L at="tools/items">Larval Tears</L> let you do that at Rennala’s.</li></ul>}
-    prize={<><p>500,000 runes, the Circlet of Light, and a <Hush>Remembrance of a God and a Lord</Hush> that trades for one of three things: two swords and a spell. Enia sells his armour.</p><p>Look around the arena when it is quiet. If friends came with you, some of them left something.</p></>}
+    prize={<><p>500,000 runes, the Circlet of Light, and a <Hush>Remembrance of a God and a Lord</Hush> that trades for one of three things: two swords and a spell. Enia sells his armor.</p><p>Look around the arena when it is quiet. If friends came with you, some of them left something.</p></>}
     sources={[['GamesRadar: the last boss', 'https://gamesradar.com/games/action-rpg/shadow-of-the-erdtree-radahn-final-boss'], ['Windows Central: the last boss', 'https://windowscentral.com/gaming/elden-ring-dlc-how-to-beat-promised-consort-radahn-the-final-boss-in-shadow-of-the-erdtree'], ['Prima Games: levels in the Land of Shadow', 'https://primagames.com/gaming/all-elden-ring-shadow-of-the-erdtree-recommended-level-guide-bosses-and-locations'], TABLES]} />
 );

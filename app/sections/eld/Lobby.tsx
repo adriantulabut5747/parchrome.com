@@ -38,7 +38,7 @@ export function Lobby() {
       <Section id="guides" title="Newest guides" sub="In plain words, checked in two places." all={['All guides', '/elden-ring/guides/']}><GuideCards guides={READ.map(g => card(find(g)))} /></Section>
       <Section id="before" title="Before you start" sub="Four things for the first hour. No spoilers." all={['The first five hours', '/elden-ring/guides/first-hours']}><div className="eld-four"><Tips tips={START} /></div></Section>
       <Section id="stops" title="Where players stop" sub="The share of Steam players who beat each one. The lower it is, the more people gave up there."><Stops stops={STOPS} /></Section>
-      <Section id="dare" title="Play it another way" sub="Finished it already? Pick a challenge for your next run, or let the button pick one."><Challenge dares={DARES} /></Section>
+      <Section id="dare" title="Bored? Try this" sub="A challenge for your next run."><Challenge dares={DARES} /></Section>
       <Section id="facts" title="About the game" sub="The Elden Ring is broken and its pieces have gone to warring demigods. You are a Tarnished, called back to put it together and take the throne."><Facts items={FACTS} releases={RELEASES} scores={SCORES} /></Section>
       <Section id="specs" title="System requirements" sub="What Bandai Namco asks for on PC. The expansion needs nothing stronger, only more room."><Specs versions={SPECS} /></Section>
       <Section id="get" title="Get the game" sub="The official stores only."><Stores stores={STORES} /></Section>

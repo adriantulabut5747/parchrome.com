@@ -25,7 +25,7 @@ export const Malenia = () => (
       ['The Dance again', 'The same answer as before.'],
     ]]}
     hit={<><p>Often. After the last hit of nearly every string, one strong attack fits in, and heavy hits make her stumble. Then you can go on. Players who wait too long give her time for the Dance.</p><p>Parrying works too. It takes three to open her up.</p></>}
-    stuck={<ul><li>Use the first tries only to practise the Dance. Don’t attack at all.</li><li>Fire is what hurts her most in the game’s own numbers. Put it on your weapon if your build allows.</li><li>She can be left for later. Nothing in the story needs her.</li></ul>}
+    stuck={<ul><li>Use the first tries only to practice the Dance. Don’t attack at all.</li><li>Fire is what hurts her most in the game’s own numbers. Put it on your weapon if your build allows.</li><li>She can be left for later. Nothing in the story needs her.</li></ul>}
     prize={<p>480,000 runes, her Great Rune, and a Remembrance for the Hand of Malenia or the Scarlet Aeonia spell. The Hand of Malenia has her Waterfowl Dance as its skill. Rest at <At pin="g71500">the grace she leaves behind</At> before you go.</p>}
     sources={[['PC Gamer: Hand of Malenia', 'https://www.pcgamer.com/hand-of-malenia-elden-ring-location-miquella'], ['GamesRadar: Malenia', 'https://gamesradar.com/elden-ring-malenia-boss-fight-how-to-beat-blade-miquella-goddess-rot'], ['Windows Central: Malenia', 'https://www.windowscentral.com/elden-ring-how-beat-malenia-blade-miquella'], ['Steam: how many players beat each boss', 'https://steamcommunity.com/stats/1245620/achievements'], TABLES]} />
 );

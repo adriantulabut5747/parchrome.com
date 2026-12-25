@@ -46,7 +46,7 @@ function ItemRow({ g, open, short }: { g: Gear; open: boolean; short: boolean })
           </dl>
         </div>
       </details>
-      {g.g ? <PinGo id={g.g} name={g.n} /> : g.to ? <a className="aa-go" {...to('/elden-ring/tools/quests#' + g.to)} aria-label={'The quest that gives ' + g.n}><Icon n="go" /></a> : <span className="aa-go is-off" />}
+      {g.g ? <PinGo id={g.g} name={g.n} /> : g.to ? <a className="aa-go" {...to('/elden-ring/tools/quests#' + g.to)} aria-label={'The quest that gives ' + g.n}><Icon n="go" /></a> : <i className="aa-go is-off" />}
     </li>
   );
 }

@@ -38,6 +38,8 @@ export const MORE: readonly Entry[] = [
   ['new-game-plus', 'New Game Plus', 'What you keep, what you lose, and when to start it', 'volcano-manor'],
   ['fastest-100', 'The fastest way to 100%', 'All 42 achievements in one playthrough', 'giant'],
 ];
+/** The fights with a guide of their own, by the boss's pin. */
+export const BEAT: Record<string, string> = { b10000850: 'margit', b10000800: 'godrick', b1252380800: 'radahn', b1052520800: 'fire-giant', b13000850: 'godskin-duo', b13000800: 'maliketh', b15000800: 'malenia', b13000830: 'placidusax', b21010800: 'messmer', b2054390800: 'bayle', b20010800: 'last-dlc-boss' };
 export const GUIDES = [...START, ...HARD, ...MORE];
 export const find = (slug: string) => GUIDES.find(g => g[0] === slug)!;
 export const card = ([slug, title, sub, pic]: Entry): GuideCard => ({ href: '/elden-ring/guides/' + slug, title, sub, img: `/aaa/elden-ring/photos/${pic}-s.webp` });

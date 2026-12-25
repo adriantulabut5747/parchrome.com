@@ -44,14 +44,14 @@ Please don't change a shared part for one game. If something is missing, add an 
 | **Checked** | In the bar already (`checked` on Page). |
 | **Missable** | `<Missable title="You can lose this for good" before="you finish X">What to do.</Missable>` |
 | **ModList** | `<ModList mods packs rules />`. Packs name mods by id, in install order, with `clashes`. |
-| **SaveCheck** | `<SaveCheck groups={[{ id, name, items: [{ id, name, how, href }] }]} read={async file => ({ title, facts, done: [ids] })} accept=".sl2" where={...} />`. No `read` = by hand only, with `why`. The ids are the map pins' ids, so a tick on the map is a tick here. |
+| **SaveCheck** | `<SaveCheck groups={[{ id, name, items: [{ id, name, how, href }] }]} read={async file => ({ title, facts, done: [ids] })} accept=".sl2" where={...} />`. No `read` = by hand only, with `why`. The ids are the map pins' ids, so a tick on the map is a tick here. Optional: `lazy` for very long lists, and `who` / `at` in what `read` returns when one file holds several characters. |
 | **SaveFiles** | `<SaveFiles files places={[{ name, path, sure: false }]} steps />`. `sure: false` shows "To be confirmed". |
 | **Shot** | Adrian's own screenshots: `app/sections/aaa/shots/<game>/<name>.webp`. `shot="name"` on a pin or puzzle shows it once the file is there, and nothing until then. List yours in `docs/triple-a/<game>-shots.md`. |
 | **Hero, ToolIndex, GuideCards** | The lobby: the big banner (with or without a window of pictures), your tools from `game-nav.json`, cards for guides. |
 | **Guide** | A guide page: `<Guide {...page} lead={...} parts={[{ id, title, body }]} />` |
 | **Tips** | Before you start: `<Tips tips={[['Title', 'Text']]} />` |
 | **Stops** | Where players stop: `<Stops stops={[{ name, pct: 20.8, what, href }]} />` with Steam's percentages. |
-| **ItemFor** | What is this item for: `<ItemFor items={[{ name, kind, use, from, keep }]} />` |
+| **ItemFor** | What is this item for: `<ItemFor items={[{ name, kind, use, from, keep }]} />`. `?q=Name` in the address opens the page on that thing. |
 | **Challenge** | `<Challenge dares={[{ name, rules }]} />` |
 
 Kept on the device: `pc-aaa-buttons`, `pc-aaa-spoilers`, and the ticks per game in `pc-aaa-<game>-found` (`useTicks()`).

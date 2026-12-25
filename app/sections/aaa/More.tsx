@@ -1,5 +1,5 @@
 // Four smaller parts every game has: tips before you start, where players stop, what an item is for, and a challenge.
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Icon, Key, matches, None, Search, Seg, to } from './ui';
 
 /** Short tips, spoiler-free. [title, text] */
@@ -19,6 +19,7 @@ export const Stops = ({ stops }: { stops: readonly Stop[] }) => (
 export interface Item { name: string; kind?: string; img?: string; /** What it does, or who wants it. */ use: ReactNode; /** Where it comes from. */ from?: ReactNode; keep?: 'keep' | 'sell' | 'use'; also?: string; href?: string; link?: string }
 export function ItemFor({ items, what = 'items' }: { items: readonly Item[]; what?: string }) {
   const [q, setQ] = useState(''), [kind, setKind] = useState(''), [on, pick] = useState(items[0].name), kinds = [...new Set(items.flatMap(x => x.kind ?? []))];
+  useEffect(() => { const w = new URLSearchParams(location.search).get('q'); if (w) setQ(w); }, []); // ?q=Larval%20Tear opens the page on that thing
   const list = items.filter(x => (!kind || x.kind === kind) && matches([x.name, x.kind, x.also].join(' '), q)), it = list.find(x => x.name === on) ?? list[0];
   return (
     <div className="aa-item">

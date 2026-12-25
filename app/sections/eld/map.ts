@@ -4,6 +4,7 @@ import { createElement } from 'react';
 import { Hush, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
 import BOOKS from './data/books.json';
 import GEAR from './data/gearpins.json';
+import { BEAT } from './guides/list';
 import RAW from './data/pins.json';
 import { FROM } from './data';
 
@@ -60,4 +61,5 @@ const hush = (s: string) => s.split('¦').map((w, i) => (i % 2 ? createElement(H
 const gear = (GEAR as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, pic: number][])
   .map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind: kind === 'ash' ? 'warash' : kind, sheet, x, y, name, how: how + '.', more: ['What it needs', '/elden-ring/tools/items?q=' + encodeURIComponent(name)] }));
 const books = (BOOKS.pins as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, pic: number][]).map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind, sheet, x, y, name, how: how + '.' }));
-export const PINS = [...(RAW as MapPin[]).map(p => (typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p)), ...gear, ...books];
+const beat = (p: MapPin): MapPin => (BEAT[p.id] ? { ...p, more: ['The whole fight, move by move', '/elden-ring/guides/' + BEAT[p.id]] } : p);
+export const PINS = [...(RAW as MapPin[]).map(p => beat(typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p)), ...gear, ...books];
