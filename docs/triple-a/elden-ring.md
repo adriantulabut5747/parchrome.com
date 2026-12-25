@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 03:16 UTC
+Last active: 2026-12-25 03:25 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -30,13 +30,15 @@ Last active: 2026-12-25 03:16 UTC
 
 - Guides: /elden-ring/guides/ and 28 guides (first hours, hidden mechanics, common mistakes, 11 hard bosses, farming, co-op, starting the expansion, missables, 100% and more)
 - The Lobby has the newest guides, Before you start, Where players stop and the challenges
+- Every guide has its own official picture (28 different ones), and there are 100 named slots for g10's own screenshots (docs/triple-a/elden-ring-shots.md)
+- README: the Elden Ring part
 - Every link on the 47 pages checked by a script: all go to a page, a part or a pin that exists
 
 ## Doing now
 - Testing every page on phone and PC sizes, and fixing what looks off. all 15 tools looked at and fixed, now the Map (its long lists fold by area now) and the Lobby
 
 ## Next
-- The test site (after the hour is over), /rate on every page, the other games, README
+- The test site (after 03:48 UTC), then every page, tab and button there, /rate on every page, the other games
 
 ## What I picked
 - Code in app/sections/eld/ and app/routes/eld/, class prefix `eld-`
