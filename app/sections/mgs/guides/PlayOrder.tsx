@@ -1,4 +1,4 @@
-import { L, read } from './bits';
+import { L, Pts, read } from './bits';
 import { MgGuide } from './MgGuide';
 
 const GAMES = [
@@ -13,11 +13,11 @@ export const PlayOrder = () => (
     parts={[
       { id: 'two', title: 'Delta or V first', body: <>
         <p>Play <b>Snake Eater Delta</b> first. Three reasons:</p>
-        <ul>
+        <Pts i="clock book map">
           <li><b>It is where the story begins.</b> It plays in 1964. Metal Gear Solid V plays twenty years later, with some of the same people.</li>
           <li><b>It explains itself.</b> You need to know nothing before you start. V keeps talking about things that happened in earlier games.</li>
           <li><b>It has one clear path.</b> V is a big open land with 50 missions and 157 Side Ops, and it is easy to get lost in it.</li>
-        </ul>
+        </Pts>
         <h3>Starting with V is fine too</h3>
         <p>V has the freest play of the whole series, and you can enjoy it without the older stories. Play <b>Ground Zeroes</b> first: it is the short opening chapter, and The Definitive Experience has both. Its save also brings soldiers and outfits into the main game.</p>
       </> },
@@ -32,11 +32,11 @@ export const PlayOrder = () => (
         <ol>{[...GAMES].filter(g => g[0] !== '2025').sort((a, b) => a[2].localeCompare(b[2])).map(([, n, s]) => <li key={n}><b>{s.slice(0, 4)}:</b> {n === 'Metal Gear Solid 3: Snake Eater' ? 'Snake Eater, or Snake Eater Delta' : n}</li>)}</ol>
       </> },
       { id: 'where', title: 'Where to play the older ones', body: <>
-        <ul>
+        <Pts i="items gift star-plus">
           <li><b>Master Collection Vol. 1</b> has the first five games on today’s consoles and on PC.</li>
           <li><b>Master Collection Vol. 2</b> came out on August 27, 2026 with Guns of the Patriots and Peace Walker. Before that, the first of them only ran on PlayStation 3.</li>
           <li><b>Side stories</b> like Portable Ops (2006) and Rising (2013) are extra. You can skip them and still understand everything.</li>
-        </ul>
+        </Pts>
         <p>Played one of them long ago? <L at="guides/coming-back">Coming back</L> has a short recap and the buttons for both games on this site.</p>
       </> },
     ]} />

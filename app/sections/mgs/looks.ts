@@ -15,7 +15,7 @@ export const LOOKS: Record<string, Record<string, Look>> = {
   'delta-tips': { watch: ['camera'], guards: ['guard', 'd4'], body: ['heart', 'd5'], save: ['save-files'], secret: ['easter-eggs'] },
   'delta-second-run': { levels: ['steps'], question: ['cap'], plus: ['again', 'd3'], plan: ['stopwatch'] },
   'delta-foxhound': { rules: ['medal'], watch: ['camera'], ready: ['bag', 'd3'], load: ['save-files'], kills: ['mistakes'], else: ['aim', 'd1'] },
-  'v-stealth': { look: ['binos', 'v7'], time: ['night', 'v1'], in: ['run'], cut: ['bolt'], seen: ['mistakes', 'v3'], learn: ['guard'] },
+  'v-stealth': { look: ['binos', 'v7'], time: ['night', 'v6'], in: ['run'], cut: ['bolt'], seen: ['mistakes', 'v3'], learn: ['guard'] },
   'v-shortcuts': { box: ['box'], out: ['heli', 'v3'], base: ['helipad', 'v6'], work: ['tools'], wait: ['cigar'] },
   'v-side-ops': { first: ['side-ops'], smith: ['rifle', 'v4'], money: ['diamond'], story: ['tape', 'v8'], fun: ['photo'] },
   'v-quiet': { get: ['scope'], use: ['aim', 'v7'], bond: ['heart'], leave: ['mistakes'], back: ['again'] },

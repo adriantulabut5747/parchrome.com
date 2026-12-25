@@ -1,8 +1,9 @@
 // Small things the Metal Gear guides share: links inside the text that only show when their page is built, and the lists of sources.
-import type { ReactNode } from 'react';
+import { Children, type ReactElement, type ReactNode } from 'react';
 import { to } from '~/sections/aaa';
 import { HOME, onMap, src } from '../core';
 import { isLive, isTool } from '../pages';
+import { Ico } from '../signs';
 
 /** A link to one of our pages: at="tools/camo". Plain words while that page isn't built. */
 export const L = ({ at, children }: { at: string; children: ReactNode }) => {
@@ -11,6 +12,12 @@ export const L = ({ at, children }: { at: string; children: ReactNode }) => {
 };
 /** A link to one place on the map. */
 export const P = ({ id, children }: { id: string; children: ReactNode }) => <a {...to(onMap(id))}>{children}</a>;
+
+/** A list with a painted icon at each point: <Pts i="box heli"><li>One</li><li>Two</li></Pts> */
+export function Pts({ i, children }: { i: string; children: ReactNode }) {
+  const n = i.split(' ');
+  return <ul className="mg-pts">{(Children.toArray(children) as ReactElement<{ children: ReactNode }>[]).map((li, x) => <li key={x}><Ico n={n[x]} /><div>{li.props.children}</div></li>)}</ul>;
+}
 
 const PP = 'https://www.powerpyx.com/', G8 = 'https://game8.co/games/Metal-Gear-Solid-Delta-Snake-Eater/archives/', GP = 'https://www.gamepressure.com/mgs5thephantompain/', GB = 'https://gamingbolt.com/', GN = 'https://www.gosunoob.com/metal-gear-solid-5/';
 /** The pages we read, by a short name, so a guide only names them. */
