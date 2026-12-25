@@ -183,6 +183,8 @@ test('every small picture a page asks for is there', () => {
     if (f.endsWith('list.ts')) for (const m of s.matchAll(/: \['([\w-]+)', (?:'([\w-]+)'|(\d+))\]/g)) used.add(m[1]).add(m[2] ?? m[3]);
   }
   take(readFileSync(new URL('../app/data/game-nav.json', import.meta.url), 'utf8'), /elden-ring\/nav\/([\w-]+)\.webp/g);
+  const deep = o => { if (Array.isArray(o)) o.forEach(deep); else if (o && typeof o === 'object') { if (o.i) used.add(String(o.i)); Object.values(o).forEach(deep); } };
+  for (const f of ['whatfor', 'bosses', 'quests', 'books', 'gear']) deep(json(f + '.json'));
   const nav = have('nav/'), items = have('items/'); assert.ok(used.size > 150, String(used.size));
   assert.deepEqual([...used].filter(u => !(/^\d+$/.test(u) ? items : nav).has(u)), []);
   assert.deepEqual([...nav].filter(n => !used.has(n)), []);

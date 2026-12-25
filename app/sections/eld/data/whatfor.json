@@ -1308,7 +1308,7 @@
  },
  {
   "name": "Memory of Grace",
-  "i": 9,
+  "i": "grace",
   "kind": "Sell or keep",
   "keep": "keep",
   "use": "Takes you back to your last grace, but you lose every rune you carry. Only use it when you are stuck.",
