@@ -612,7 +612,9 @@
         {"name": "Elden Ring Puzzles and secrets", "tags": "Towers · Paintings · Fake walls", "link": "/elden-ring/tools/puzzles", "k": "puzzle rise tower turtle painting illusory wall imbued sword key mausoleum siofra nokron sellia ordina"},
         {"name": "Elden Ring Endings", "tags": "Ranni · Goldmask · Frenzied Flame", "link": "/elden-ring/tools/endings", "k": "ending endings age of the stars order duskborn fracture frenzied flame miquella needle"},
         {"name": "Elden Ring Items", "tags": "Weapons · Talismans · Spells", "link": "/elden-ring/tools/items", "k": "item weapon talisman ash of war spirit ashes spell sorcery incantation shield where to find rivers of blood moonveil"},
-        {"name": "Elden Ring Best weapon for you", "tags": "Attack power · Scaling · Affinities", "link": "/elden-ring/tools/weapons", "k": "best weapon calculator damage attack power scaling ar strength dexterity faith arcane staff seal"}
+        {"name": "Elden Ring Best weapon for you", "tags": "Attack power · Scaling · Affinities", "link": "/elden-ring/tools/weapons", "k": "best weapon calculator damage attack power scaling ar strength dexterity faith arcane staff seal"},
+        {"name": "Elden Ring Starting classes", "tags": "Vagabond · Samurai · Astrologer", "link": "/elden-ring/tools/classes", "k": "class classes starting stats vagabond samurai hero astrologer prophet wretch bandit confessor warrior prisoner best class beginner"},
+        {"name": "Elden Ring Best builds", "tags": "Bleed · Strength · Magic", "link": "/elden-ring/tools/builds", "k": "build builds best bleed strength dexterity magic faith dragon intelligence arcane soft cap stats early late"}
       ]
     },
     {

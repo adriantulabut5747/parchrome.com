@@ -94,7 +94,9 @@ export const Search = ({ value, set, what }: { value: string; set: (v: string) =
   </label>
 );
 /** Every word typed must be somewhere in the text. */
-export const matches = (text: string, q: string) => { const t = text.toLowerCase(); return q.toLowerCase().split(/\s+/).every(w => t.includes(w)); };
+/** Small letters, no accents, no apostrophes: "trevors" finds "Trevor’s". */
+const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’‘]/g, '');
+export const matches = (text: string, q: string) => { const t = plain(text); return plain(q).split(/\s+/).every(w => t.includes(w)); };
 
 export const None = ({ children, clear }: { children: ReactNode; clear?: () => void }) => <div className="aa-none"><p>{children}</p>{clear && <Key onClick={clear}>Show all</Key>}</div>;
 
