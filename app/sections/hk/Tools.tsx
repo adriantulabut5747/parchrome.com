@@ -2,7 +2,7 @@
 import { Hush, ModList, PuzzleCard, Section, Stops, ToolIndex } from '~/sections/aaa';
 import { HkPage, useWhich } from './HkPage';
 import { HK_MODS, HK_MOD_SOURCES, HK_PACKS } from './mods-hk';
-import { CRESTS, CREST_SOURCES, JUDGE, JUDGE_SOURCES, MODS, MOD_SOURCES, SEA_BOSSES, SEA_PUZZLES, SEA_SOURCES } from './tools';
+import { CRESTS, CREST_SOURCES, JUDGE, JUDGE_SOURCES, MODS, MOD_SOURCES, SEA_BOSSES, SEA_PUZZLES, SEA_SOURCES } from './toolData';
 
 export const Tools = () => (
   <HkPage title="Tools" intro="Answers first, then how to get there. Free, with nothing to install." noButtons noSpoilers>

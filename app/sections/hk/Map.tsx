@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { GameMap, Hush, Section, Tips, useSpoilers, type MapPin } from '~/sections/aaa';
 import { HkPage, useWhich } from './HkPage';
-import { KINDS, late, MAP_SOURCES, PINS, SHEETS } from './map';
+import { KINDS, late, MAP_SOURCES, PINS, SHEETS } from './mapData';
 
 const INTRO = {
   hk: 'Every bench, grub, charm, mask shard and boss. Tick what you have, and it stays ticked on this device.',

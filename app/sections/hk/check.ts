@@ -2,7 +2,7 @@
 // A rule is one short string: what kind of record it is, then its name.
 //   f: a flag that is true          n: a number, at least         s: a thing in a room (room, thing)   v: a room you have been in
 //   t: a tool   c: a crest   q: a finished wish   i: an item you carry   r: a reelbug   j / k: in the journal / beaten at least once
-import type { Json, Save } from './save';
+import type { Json, Save } from './saveReader';
 import SS from './check-ss.json' with { type: 'json' };
 
 type Rule = string | readonly string[]; // one of a list is enough

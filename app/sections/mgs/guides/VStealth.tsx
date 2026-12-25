@@ -1,5 +1,5 @@
 import { Btn } from '~/sections/aaa';
-import { L, read } from './bits';
+import { L, Pts, read } from './bits';
 import { MgGuide } from './MgGuide';
 
 const LEARN = [
@@ -11,28 +11,28 @@ export const VStealth = () => (
     intro="Look first, go in quietly, and never do the same trick twice in a row. How bases work, and how the guards learn from you."
     lead={<p><b>In short:</b> mark everyone from a hill, go in at night, put a sleep dart in each head, and hide who you leave behind. When they start to wear helmets, change your ways.</p>}
     parts={[
-      { id: 'look', title: '1. Look before you go', body: <ul>
+      { id: 'look', title: '1. Look before you go', body: <Pts i="mountain binos dish door">
         <li>Stop on high ground about 150 m away. Leave the horse there.</li>
         <li>Hold <Btn ps="R1" pc="F" /> and look at every man. He is marked now, and you see him through walls and on the map.</li>
         <li>Look for the radio dish, the power box and the towers. Those three decide how hard the base is.</li>
         <li>Pick your way out before your way in.</li>
-      </ul> },
+      </Pts> },
       { id: 'time', title: '2. Pick your moment', body: <>
-        <ul>
+        <Pts i="night rain sun">
           <li><b>Night:</b> they see much less.</li>
           <li><b>Rain:</b> nobody hears your steps.</li>
           <li><b>Sandstorm:</b> you can walk right past them. Balloons don’t work in it.</li>
-        </ul>
+        </Pts>
         <p>A Phantom Cigar lets the hours run. Smoke it somewhere hidden, not in the grass beside a base.</p>
       </> },
-      { id: 'in', title: '3. Go in', body: <ul>
+      { id: 'in', title: '3. Go in', body: <Pts i="steps mk22 hand revolver rifle box">
         <li><b>Crouch or crawl.</b> Walk slowly when you are close.</li>
         <li><b>Sleep darts to the head</b> work at once. They don’t go through a helmet.</li>
         <li><b>Grab from behind,</b> hold <Btn ps="L1" pc="Q" /> and ask. He tells you where the others are, and what is worth taking.</li>
         <li><b>Aim at his back from close by</b> and he puts his hands up. Tell him to lie down and he stays there.</li>
         <li><b>Throw an empty magazine</b> to send a man where you want him. Knocking on your arm does the same.</li>
         <li><b>Hide them:</b> trash bins and toilets hold a man each. Or send him home.</li>
-      </ul> },
+      </Pts> },
       { id: 'cut', title: 'Cut them off', body: <>
         <table><thead><tr><th>Break this</th><th>And this happens</th></tr></thead><tbody>
           <tr><td><b>Radio station</b></td><td>They can’t call other bases for help.</td></tr>

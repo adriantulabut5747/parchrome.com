@@ -6,10 +6,10 @@ import { CHARM_BUILDS, CHARMS, TOOL_BUILDS } from './charms';
 import type { Which } from './data';
 import { FIGHT, MAIN } from './fights';
 import { HkPage, useWhich } from './HkPage';
-import { act, late, MAP_SOURCES, PINS } from './map';
+import { act, late, MAP_SOURCES, PINS } from './mapData';
 import { CONTROLS, DARES, ENDINGS, ENDING_SOURCES, FIXES, FIX_SOURCES, ITEMS, ITEM_SOURCES, PAIN, PAIN_SOURCES, PAIN_TIPS, PANTHEONS, PANTHEON_SOURCES, RUN_SOURCES, SONGS, SONG_SOURCES } from './more';
 import { REELBUGS } from './reelbugs';
-import { SAVE_PLACES, SAVE_SOURCES, SEA_PUZZLES } from './tools';
+import { SAVE_PLACES, SAVE_SOURCES, SEA_PUZZLES } from './toolData';
 
 const T = '/hollow-knight/tools/';
 const of = (w: Which, kind: string) => PINS[w].filter(p => p.kind === kind);

@@ -1,4 +1,4 @@
-import { L, read } from './bits';
+import { L, Pts, read } from './bits';
 import { MgGuide } from './MgGuide';
 
 const LEVELS = [
@@ -29,12 +29,12 @@ export const DeltaSecondRun = () => (
       </> },
       { id: 'plus', title: 'New Game+', body: <>
         <p>Save when the credits are over. Load that save, and a new run starts with your things.</p>
-        <ul>
+        <Pts i="bag revolver again styles">
           <li><b>Comes along:</b> outfits, face paints, your count of frogs and ducks, food you have eaten, and the prizes for finishing.</li>
           <li><b>New after the first ending:</b> the Patriot, a machine gun that never runs dry, and the Single Action Army.</li>
           <li><b>Starts again:</b> the story from the first mission, and the map. There is no way to jump to a chapter.</li>
           <li><b>Free to pick:</b> any level that is open, harder or easier.</li>
-        </ul>
+        </Pts>
       </> },
       { id: 'plan', title: 'A good plan for two runs', body: <ol>
         <li><b>First run on Normal.</b> Take your time, put every boss to sleep, shoot each frog and duck you see.</li>

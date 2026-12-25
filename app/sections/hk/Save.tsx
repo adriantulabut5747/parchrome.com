@@ -3,10 +3,10 @@ import { mapLink, Paste, SaveCheck, Section, type SaveGroup } from '~/sections/a
 import { check, GROUPS } from './check';
 import { HK, type Which } from './data';
 import { HkPage, useWhich } from './HkPage';
-import { PINS } from './map';
+import { PINS } from './mapData';
 import { REELBUGS } from './reelbugs';
-import { readSave } from './save';
-import { SAVE_PLACES, SAVE_SOURCES } from './tools';
+import { readSave } from './saveReader';
+import { SAVE_PLACES, SAVE_SOURCES } from './toolData';
 
 const FILE = 'Pick the file called user1.dat, user2.dat, user3.dat or user4.dat.';
 const reader = (which: Which) => async (file: File) => {
