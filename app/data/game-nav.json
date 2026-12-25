@@ -884,7 +884,7 @@
       { "name": "Guides", "link": "/gta-5/guides/", "icon": "/aaa/gta-5/icons/guides.svg", "pages": [
         {"name": "First Hours", "link": "/gta-5/guides/first-hours", "sub": "What to do first, and what can wait.", "icon": "/aaa/gta-5/icons/first-hours.svg"},
         {"name": "Tips", "link": "/gta-5/guides/tips", "sub": "Short ones the game never tells you.", "icon": "/aaa/gta-5/icons/tips.svg"},
-        {"name": "Common Mistakes", "link": "/gta-5/guides/mistakes", "sub": "Four of them can’t be undone.", "icon": "/aaa/gta-5/icons/mistakes.svg"},
+        {"name": "Mistakes", "link": "/gta-5/guides/mistakes", "sub": "Four of them can’t be undone.", "icon": "/aaa/gta-5/icons/mistakes.svg"},
         {"name": "Controls", "link": "/gta-5/guides/shortcuts", "sub": "Every button, drawn as yours.", "icon": "/aaa/gta-5/icons/shortcuts.svg"},
         {"name": "Getting Rich", "link": "/gta-5/guides/money", "sub": "What pays, and what is worth buying.", "icon": "/aaa/gta-5/icons/money.svg"},
         {"name": "The Endings", "link": "/gta-5/guides/endings", "sub": "What each choice costs. Spoilers stay hidden.", "icon": "/aaa/gta-5/icons/endings.svg"},
