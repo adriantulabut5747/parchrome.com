@@ -123,9 +123,10 @@ export function GameMap({ sheets, kinds, pins, most }: { sheets: readonly MapShe
   };
 
   // ---- pictures: the small one first, the large one on the first zoom ----
-  const load = (src: string, big: boolean) => {
+  const load = (src: string, big: boolean, last?: boolean) => {
     const i = new Image(), at = sheet.id;
     const ready = () => { if (live.current.sheet.id === at && (big || !img.current.big)) { img.current = { now: i, big }; dirty(); } };
+    if (!last) i.onerror = () => setTimeout(() => load(src, big, true), 1500); // lost on the way: ask once more
     i.onload = ready; i.src = withBase(src); if (i.complete && i.naturalWidth) ready();
   };
   const loading = useRef(''), spot = useRef('');

@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { askAgain } from '../app/sections/eld/again.ts';
 import { near, price, total, up } from '../app/sections/eld/level.ts';
 import { hits, letter, somber, stonesFor } from '../app/sections/eld/power.ts';
 
@@ -223,4 +224,13 @@ test('the menu lists every tool and every guide', () => {
   const ours = [...routes.matchAll(/route\('(elden-ring\/(?:tools|guides)\/[\w-]+)'/g)].map(m => '/' + m[1]);
   assert.equal(ours.length, 43);
   for (const at of ours) assert.ok(listed.has(at), at + ' is not in the menu');
+});
+
+test('a picture that got lost is asked for once more, and only once', () => {
+  const home = 'https://x.test', now = f => f(); let asked = 0;
+  const pic = (src, naturalWidth) => ({ dataset: {}, complete: true, naturalWidth, get src() { return src; }, set src(_) { asked++; } });
+  const lost = pic(home + '/a.webp', 0);
+  assert.ok(askAgain(lost, home, now)); assert.ok(!askAgain(lost, home, now)); assert.equal(asked, 1);
+  assert.ok(!askAgain(pic('https://other.test/a.webp', 0), home, now)); assert.equal(asked, 1); // not ours
+  askAgain(pic(home + '/b.webp', 90), home, now); assert.equal(asked, 1); // came in after all
 });
