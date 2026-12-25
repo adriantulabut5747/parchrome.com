@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 08:02 UTC
+Last active: 2026-12-25 08:05 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -43,6 +43,7 @@ Last active: 2026-12-25 08:02 UTC
 - Every one of the 1,788 pins now says what you get there: what a weapon, armor set, talisman or spell is and does, what a cookbook teaches, what a Crystal Tear is for, and what each puzzle part opens
 - The Lobby picture stands beside the words on small PCs (the light of the ring was under the text between 971 and 1366 wide)
 - Bosses page: a Must beat filter with the eight bosses nobody gets around, the three of the expansion, and who holds the Great Runes you need for the capital (each from two sources or more)
+- Upgrade stones on the areas page: set the level your weapon has and the one you want, and the table says how many of each stone are left to find (97 for a normal weapon from the start, 10 for a somber one; three sources agree)
 
 ## Doing now
 - Looking at the new build on PC and phone, and rating each page
