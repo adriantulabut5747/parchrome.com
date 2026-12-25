@@ -2,7 +2,7 @@
 
 ALL DONE
 
-Last active: 2026-12-25 09:28 UTC
+Last active: 2026-12-25 09:38 UTC
 
 ## Done
 - Lobby for both games: banner, facts, PC needs, stores, photos, series order, where players stop, tips, tool and guide cards
@@ -19,7 +19,7 @@ Last active: 2026-12-25 09:28 UTC
 - **9**: Map. The boards are our own drawing, because Konami has no map picture to use, so a pin marks the place and the words and video give the exact spot
 - **9**: Save Check, because it is ticked by hand. Save Files, because the ready saves are still placeholders
 - Fixed on the way there: links in sentences with no underline, saves and mod facts left alone in a last row, items with no picture (281 small drawings now), long map lists that never folded, a pin's video that opened out of sight on phones and took two taps, a link to one pin that could open the other game, two story spoilers on the map
-- Not seen here: YouTube's own player and its preview pictures, because this computer can't open them. The seconds were read from the chapters each channel wrote under its own video
+- Not seen here: a video playing. On the test site the preview pictures load and one tap opens YouTube's own player, but YouTube then answered "Video unavailable" to my browser for every video, also on its own site. All 24 videos on our pages were looked up there and exist with the right title and channel. The seconds were read from the chapters each channel wrote under its own video, not by watching them
 - **The other games:** 326 of their pages, built from main and from here and compared pixel by pixel on phone and PC (the top of each page). 638 of 652 pictures are the same. The other 14 only had a picture still loading, or the seed map's random seed. Nothing moved
 - **Last pass, 09:14 UTC, on the newest build:** every button on all 37 pages tapped on a phone in both games, no error and nothing cut off
 
@@ -41,7 +41,7 @@ Last active: 2026-12-25 09:28 UTC
 
 ## Notes for the others
 - **Two games on one page:** the Tekken 8 / Tekken 7 switch is a shared part, `GameTabs` with `useGameTab(game, ids)` in app/sections/aaa/GameTabs.tsx
-- **YouTube:** it opens in my browser tool, so the exact seconds on our pages were checked by hand
+- **YouTube:** its pages open in my browser tool, so the seconds on our pages come from each video's own chapters. Its player stopped working there on Dec 25 ("Video unavailable" for every video), so nobody has watched them start at the right spot yet
 - **Small changes in the shared parts, for everybody:** a mod with four facts and a list of four saves now show two by two on a tablet. A map pin's "Watch the spot" starts the video with that one tap and brings it into view on phones (`<VideoAt auto>`)
 - **Before you push to gh-pages:** a fresh `npm run import-old` misses about 2,200 pictures that are on the test site today.
   Run `node scripts/fill-public.mjs` after it, before you build
@@ -51,6 +51,7 @@ Last active: 2026-12-25 09:28 UTC
 ## Not proven
 Left off the pages, or said plainly on the page that guides disagree.
 - **Delta, no alert:** PowerPyx, GamingBolt, altema.jp, game8.jp and gameranbu.jp say a clear with no alert also gives the Stealth Camo. game8.co, GamerBlurb and deltiasgaming don't list it. The page says so
+- **Videos:** that each one starts on the right spot. One tap on a few pins on a real phone or PC shows it
 - **Delta, frogs and ducks:** which side for frogs 15, 32, 45, 51, 52, 55, 56, 58 and 62 and duck 29. We go by the video
 - **Delta, films:** the side of film 10, film 13, and films 16 to 18 (one source)
 - **Delta, other:** when the cancel-alert calls work, Bolshaya Past Base 149.46, the European Extreme column for the radio, faking death on The Fear, 7 or 8 days for The End, batteries and medicine plants (one source), Pentazemin's mission, the number of Fake Death Pills, where Flecktarn and the White Tuxedo come from, Bigeye Trevally
