@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 04:27 UTC
+Last active: 2026-12-25 04:41 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -36,7 +36,8 @@ Last active: 2026-12-25 04:27 UTC
 - Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 
 ## Doing now
-- Pressing every button of every page on PC and phone and fixing what looks off. Lobby and Map done. Tools done on a PC: Items, Best Weapon, Mods, Save Files, What Is It For, Fix My Game, 100% Checklist, Starting Classes, Best Builds. All 28 guides read through. All 15 test files pass (04:27 UTC)
+- Pressing every button of every page on PC and phone and fixing what looks off. Lobby and Map done. Tools looked at: all 15, with a few tabs left. All 28 guides read through
+- New on the map: a pin in an area that is closed at first says what you need to get in, and every grace says the level for its area. One Golden Seed was in the wrong place and has moved (Grand Cloister, in the Lake of Rot)
 
 ## Next
 - Test site updated 03:47 UTC, the next one is after 04:48; then /rate on every page and one look at the other games
