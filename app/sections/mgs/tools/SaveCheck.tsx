@@ -23,7 +23,7 @@ const GROUPS: Record<Which, SaveGroup[]> = {
   ],
   delta: [
     d('kerotan', 'Kerotan frogs', 'All 64 give the Stealth Camo'), d('gako', 'GA-KO ducks', 'All 64 give the Ghillie Suit'), skins('camos', 'Camos', CAMOS, 'Found, won and earned'), skins('faces', 'Face paints', FACES, 'Found, won and earned'),
-    d('food', 'Food', 'Eat each one once'), d('weapon', 'Weapons'), d('gear', 'Gear'), d('film', 'Film reels', 'For the Secret Theater'),
+    d('food', 'Food', 'Eat each one once. The last three snakes share a tick'), d('weapon', 'Weapons'), d('gear', 'Gear'), d('film', 'Film reels', 'For the Secret Theater'),
   ],
 };
 export function SaveCheck() {

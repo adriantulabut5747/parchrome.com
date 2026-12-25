@@ -32,7 +32,7 @@ export function SRank() {
         <p className="aa-note mg-gap">The time bonus is the big one, but the game never shows its table. Not using Reflex Mode adds a little more: sources say 5,000 or 10,000. Each alert takes points away.</p>
       </Section>
       <Section id="cap" title="Gear that stops you at an A">
-        <Missable title="Leave these at home" before="you start an S rank run">One use is enough. The text of each item says so in red.</Missable>
+        <Missable title="Leave these at home" before="you start an S rank run">Using one once is enough. The text of each item says so in red.</Missable>
         <ul className="mg-chips mg-gap">{['Stealth Camouflage', 'Infinity Bandana', 'Parasite Suit', 'Chicken Hat', 'Fire support', 'Helicopter attack support', 'D-Walker’s Fulton Ballista'].map(x => <li key={x}>{x}</li>)}</ul>
         <p className="aa-note mg-gap">One guide also names the Raiden and Cyborg Ninja suits. The door gun of your own helicopter is fine.</p>
       </Section>

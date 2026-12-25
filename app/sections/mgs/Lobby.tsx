@@ -12,7 +12,7 @@ export function Lobby() {
   const [which, pick] = useWhich(), d = LOBBY[which];
   return (
     <MgPage sources={d.sources} hero={
-      <Hero key={which} {...d.hero} top={<Tabs which={which} pick={pick} />} art={pic(which + '-hero')} phone={pic(which + '-hero-phone')} keys={heroKeys()} />
+      <Hero key={which} {...d.hero} text={<span className="mg-hero-p">{d.hero.text}</span>} top={<Tabs which={which} pick={pick} />} art={pic(which + '-hero')} phone={pic(which + '-hero-phone')} keys={heroKeys()} />
     }>
       {hasTools() && <Section id="tools" title="Every tool" sub="Free, with nothing to install." all={['All tools', HOME + '/tools/']}><ToolIndex skip={notFor(which)} /></Section>}
       <Section id="guides" title="Newest guides" sub="In plain words, and the story stays hidden until you open it." all={['All guides', HOME + '/guides/']}><GuideCards guides={pickGuides(...TOP[which])} /></Section>

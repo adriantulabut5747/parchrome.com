@@ -8,6 +8,7 @@ const D: Record<Which, { files: SaveFile[]; places: SavePlace[]; steps: Step[]; 
       { name: 'Everything done', progress: 'All 50 missions, 157 Side Ops and every platform built', version: 'PC, version 1.15' },
       { name: 'Ready for Chapter 2', progress: 'Missions 1 to 31 done, all buddies at your side', version: 'PC, version 1.15' },
       { name: 'Free roam starts', progress: 'The first missions done, Mother Base just opened', version: 'PC, version 1.15' },
+      { name: 'Quiet, fully geared', progress: 'Full bond and all her gear, before Side Op 150', version: 'PC, version 1.15' },
     ],
     places: [
       { name: 'On your PC: progress, settings and graphics', path: '%PROGRAMFILES(X86)%\\Steam\\userdata\\<user ID>\\287700\\local\\', sure: false },
@@ -27,6 +28,7 @@ const D: Record<Which, { files: SaveFile[]; places: SavePlace[]; steps: Step[]; 
       { name: 'Everything found', progress: 'All 64 frogs, all 64 ducks and every camo you can find', version: 'PC, version 1.2.4' },
       { name: 'Before The End', progress: 'In front of Sokrovenno, with Thermal Goggles and the SVD', version: 'PC, version 1.2.4' },
       { name: 'Operation Snake Eater starts', progress: 'Virtuous Mission done with no alert and no kill', version: 'PC, version 1.2.4' },
+      { name: 'Story finished once', progress: 'All 26 camos that a finished story opens', version: 'PC, version 1.2.4' },
     ],
     places: [{ name: 'On your PC', path: '%LOCALAPPDATA%\\MGSDelta\\Saved\\SaveGames\\<Steam ID>\\', sure: false }],
     steps: [

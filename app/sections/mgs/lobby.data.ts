@@ -13,7 +13,7 @@ export const LOBBY: Record<Which, LobbyData> = {
     hero: {
       name: 'Metal Gear', red: 'Solid V', at: '0% 20%',
       text: 'Sneak across Afghanistan and Africa, bring soldiers home by balloon and build your own army at sea. Every base can be taken your way.',
-      strip: [['95', 'on Metacritic, Xbox One'], ['50', 'missions'], ['157', 'Side Ops'], ['Sept 2015', 'first released']],
+      strip: [['95', 'Metacritic, Xbox One'], ['50', 'missions'], ['157', 'Side Ops'], ['Sept 2015', 'first released']],
     },
     facts: {
       items: [['Made by', 'Kojima Productions'], ['Published by', 'Konami'], ['Director', 'Hideo Kojima'], ['Engine', 'Fox Engine'], ['Age rating', 'Mature 17+ (ESRB), 18 (PEGI)'], ['You play as', 'Venom Snake, in 1984']],
@@ -49,7 +49,7 @@ export const LOBBY: Record<Which, LobbyData> = {
     hero: {
       name: 'Snake Eater', red: 'Delta', at: '22% 30%',
       text: 'The first mission of the man they would call Big Boss, rebuilt for today. Blend into the jungle, eat what you catch and take on the Cobra Unit.',
-      strip: [['2 million+', 'copies sold'], ['85', 'on Metacritic, PS5'], ['64 + 64', 'frogs and ducks to find'], ['Aug 2025', 'first released']],
+      strip: [['2 million+', 'copies sold'], ['85', 'Metacritic, PS5'], ['64 + 64', 'frogs and ducks'], ['Aug 2025', 'first released']],
     },
     facts: {
       items: [['Made by', 'Konami, with Virtuos'], ['Published by', 'Konami'], ['Engine', 'Unreal Engine 5'], ['Age rating', 'Mature 17+ (ESRB), 18 (PEGI)'], ['Copies sold', 'More than 2 million'], ['You play as', 'Naked Snake, in 1964']],

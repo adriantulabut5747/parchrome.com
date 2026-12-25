@@ -75,7 +75,7 @@ const Pain = () => (
       </div>
     </Section>
     <Section id="lose" title="One that ends your game">
-      <Missable title="Don’t leave Miller waiting" before="three days pass in Mission 1">If you wander around Afghanistan for three days before you free him, he dies and the game is over. Smoking the Phantom Cigar makes those days go by fast.</Missable>
+      <Missable title="Free Miller in time" before="three days pass in Mission 1">If you wander around Afghanistan for three days before you free him, he dies and the game is over. Smoking the Phantom Cigar makes those days go by fast.</Missable>
     </Section>
     <Section id="small" title="Small ones worth trying">
       <Cards tick items={[

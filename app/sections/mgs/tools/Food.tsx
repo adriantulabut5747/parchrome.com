@@ -5,7 +5,7 @@ import { MgPage, onMap, src } from '../core';
 import { FOODS, SORTS, type Food as F } from '../data/food';
 import { Cards, Done, Lines } from '../parts';
 
-const FILL = ['Bad for you', 'A little', 'Some', 'A lot', 'Nearly all'] as const;
+const FILL = ['Bad for you', 'A little', 'Some', 'A lot', 'Nearly all', 'All of it'] as const;
 const Fill = ({ n }: { n: F['fill'] }) => <span className={'mg-fill' + (n ? '' : ' is-bad')}><i aria-hidden="true">{[1, 2, 3, 4].map(k => <u key={k} className={k <= n ? 'is-on' : undefined} />)}</i><small>{FILL[n]}</small></span>;
 const pin = (k: string) => onMap('d-food-' + k);
 
