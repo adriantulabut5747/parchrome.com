@@ -465,7 +465,7 @@ button switch and the pop-up sheets. `docs/triple-a/shared-parts.md` lists every
 
 ## Grand Theft Auto V
 
-`/gta-5/` (`routes/gta-5/`, `sections/gta-5/`, classes `g5-`): the lobby, the map, 12 tools and 15 guides, about the story only.
+`/gta-5/` (`routes/gta-5/`, `sections/gta-5/`, classes `g5-`): the lobby, the map, 13 tools and 15 guides, about the story only.
 Nothing here is for GTA Online, and there is nothing about GTA 6.
 
 - **Map**: `places.json` holds every pin (more than 500 in 19 kinds, listed in `places.ts`). `x` and `y` run from 0 to 1 over the
@@ -473,6 +473,7 @@ Nothing here is for GTA Online, and there is nothing about GTA 6.
   kind's video. `/gta-5/map?pin=<id>` and `?kind=<kind>` open the map on one pin or one kind. The two pictures are Rockstar's own map.
 - **Little cuts of the map** on puzzle cards are `public/aaa/gta-5/spots/<pin>.webp`, drawn by `Spot.tsx`.
 - **Heist planner**: `heists.ts` holds the crews and the sums, and counts a crew member's experience from one heist to the next.
+- **Missions**: `missions.ts` holds every gold medal goal. The numbers are the game's own (`func_1988` of `main.c` in the open scripts).
 - **Save check**: `hundred.ts` is the game's own 100% list with its shares. PC saves are packed and there is no safe reader, so it is by hand.
 - **Can I run it**: `pc.ts` compares graphics cards and processors with Rockstar's two lists (Legacy and Enhanced).
 - **A new guide**: a file in `guides/`, a line in `guides/list.ts`, a route, two pictures in `public/aaa/gta-5/art/`, and the usual

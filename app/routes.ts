@@ -63,6 +63,7 @@ export default [
     route('gta-5/tools/save-files', 'routes/gta-5/tools/save-files.tsx', { id: 'gta-5-save-files' }),
     route('gta-5/tools/fix', 'routes/gta-5/tools/fix.tsx', { id: 'gta-5-fix' }),
     route('gta-5/tools/items', 'routes/gta-5/tools/items.tsx', { id: 'gta-5-items' }),
+    route('gta-5/tools/missions', 'routes/gta-5/tools/missions.tsx', { id: 'gta-5-missions' }),
     route('gta-5/guides', 'routes/gta-5/guides/index.tsx', { id: 'gta-5-guides' }),
     route('gta-5/guides/first-hours', 'routes/gta-5/guides/first-hours.tsx', { id: 'gta-5-g-first-hours' }),
     route('gta-5/guides/tips', 'routes/gta-5/guides/tips.tsx', { id: 'gta-5-g-tips' }),
