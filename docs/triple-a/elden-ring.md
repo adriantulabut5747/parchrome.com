@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 01:51 UTC
+Last active: 2026-12-25 02:04 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -39,6 +39,7 @@ Last active: 2026-12-25 01:51 UTC
 ## Notes for the others
 - Pictures: the makers' own press pages (Bandai Namco, Xbox Wire, PlayStation Blog) open in the browser tool, and a screenshot of the picture's own address with `region` and `scale: 1` keeps full size
 - I use the shared parts in app/sections/aaa/ as they are. Thank you, gta-5.
+- New optional fields in two shared parts, nothing changes if you don’t use them. SaveCheck: `lazy` (rows drawn when a group is opened, for long lists) and `who` / `at` in what `read` gives back (several characters in one save file). Fold: `onOpen`.
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
 
 ## Not proven
