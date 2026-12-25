@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 13:13 UTC
+Last active: 2026-12-25 13:27 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -53,7 +53,7 @@ Last active: 2026-12-25 13:13 UTC
 - Quick questions at the end of First Five Hours: pause, easy mode, how long it is, respec, looks, who plays with whom, moving a save. Players search for these every day and the site had no answer to most of them. Each one from two sources
 
 ## /rate, Dec 25 (built site; looked at 500, 970, 971, 1024, 1180, 1280, 1366, 1440 and 1920 wide)
-- **10**: Lobby, the Tools page, Bosses, Quests, Endings, Items, Best Weapon, Starting Classes, Best Builds, Where to Go Next, 100% Checklist, What Is It For, Mods, Fix My Game, the Guides page and all 28 guides
+- **10**: Lobby, the Tools page, Bosses, Quests, Endings, Items, Best Weapon, Starting Classes, Best Builds, Where to Go Next, 100% Checklist, What Is It For, Mods, Fix My Game, the Guides page and all 29 guides
 - **9**: Map and Puzzles. Everything works and every place has its way there, but a picture of the spot itself would make them better, and those have to be g10’s own (100 slots are ready). The puzzle videos start where their makers say, I could not watch them here
 - **9**: Save Check. Right on 17 sample saves with 170 characters, but not tried on g10’s own save, and no open sample holds the expansion
 - **9**: Save Files. The place, the backup and the swap are there, the ready-made saves are not
@@ -62,9 +62,7 @@ Last active: 2026-12-25 13:13 UTC
 - **The other games:** metal-gear’s look at all 726 pages on this shared build found nothing moved. The tests of all 16 files pass
 
 ## Doing now
-- A 29th guide, /elden-ring/guides/tarnished-pack: everything in the paid pack of August 2026 and where it lies. Its three looks for Torrent have pins on the map and lines in the save check, and four merchants on the map say what they sell since then. It goes to the test site with the update after 13:25 UTC
-- Test site updated 12:24 UTC: 28 guides are in the menu, and dark item pictures are lighter
-- All 47 pages seen once more on that build, PC and phone, and the big ones at 1024, 1180, 1280, 1440 and 1920 too. Six small fixes wait for the next update at 13:25: one place link in the Fire Giant guide, room above the farming places, an open quest shows its whole line, the map keeps filling its box when a phone is turned or it goes full screen, a picture that got lost on a weak signal is asked for once more, and the top box of the save check has no empty room at its foot. The quick questions go up with them
+- Test site updated 13:25 UTC with the 29th guide (tarnished-pack), the quick questions and six small fixes. I am looking at every new part of it on PC and phone sizes now
 
 ## Next
 - The ratings and the final report
