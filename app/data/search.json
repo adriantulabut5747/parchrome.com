@@ -562,7 +562,10 @@
       "name": "GTA 5", "game": "gta-5", "icon": "/aaa/gta-5/icon.webp",
       "pages": [
         {"name": "GTA 5 Lobby", "tags": "Map · Cheats · Heists · Mods", "link": "/gta-5/", "k": "gta gta5 gtav grand theft auto rockstar"},
-        {"name": "GTA 5 Map", "tags": "Spaceship parts · Letter scraps · Stunt jumps", "link": "/gta-5/map", "k": "collectibles locations peyote mosaics"}
+        {"name": "GTA 5 Map", "tags": "Spaceship parts · Letter scraps · Stunt jumps", "link": "/gta-5/map", "k": "collectibles locations peyote mosaics"},
+        {"name": "GTA 5 Tools", "tags": "Every tool", "link": "/gta-5/tools/", "k": "gta5"},
+        {"name": "GTA 5 Cheats", "tags": "Every code for your console, PC or phone", "link": "/gta-5/tools/cheats", "k": "gta5 cheats"},
+        {"name": "GTA 5 Heist Planner", "tags": "Every plan and crew, with what you take home", "link": "/gta-5/tools/heists", "k": "gta5 heist planner"}
       ]
     },
     {
@@ -572,6 +575,12 @@
         {"name": "Elden Ring Map", "tags": "Graces · Golden Seeds · Bosses · Fake walls", "link": "/elden-ring/map", "k": "locations scadutree fragments sacred tears map pieces interactive"},
         {"name": "Elden Ring Tools", "tags": "Bosses · Quests · Builds", "link": "/elden-ring/tools/", "k": "all tools list"},
         {"name": "Elden Ring Bosses", "tags": "Weakness · Remembrances · How to win", "link": "/elden-ring/tools/bosses", "k": "boss weakness resist bleed margit malenia radahn remembrance messmer rellana guide"}
+      ]
+    },
+    {
+      "name": "Ghost of Tsushima", "game": "ghost-of-tsushima", "icon": "/aaa/ghost-of-tsushima/icon.webp",
+      "pages": [
+        {"name": "Ghost of Tsushima Lobby", "tags": "Map · Mythic Tales · Duels · Armor", "link": "/ghost-of-tsushima/", "k": "ghost of tsushima got jin sakai sucker punch directors cut iki island"}
       ]
     }
   ]

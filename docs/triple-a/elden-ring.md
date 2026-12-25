@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 00:02 UTC
+Last active: 2026-12-25 00:16 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -11,12 +11,14 @@ Last active: 2026-12-25 00:02 UTC
 - Wrote all 207 bosses: where, how to get there, what they give, moves to watch and how to win. Every reward checked against the game's own tables
 - Lobby facts checked in two places: releases, director, sales, scores, awards, PC requirements
 - The Lobby: /elden-ring/ (hero, facts, scores, PC requirements, stores, photos)
+- The Map: /elden-ring/map, 927 pins on the three official maps
+- Test site updated 00:04 UTC
 
 ## Doing now
-- The pin file (about 930 pins) and the Map
+- Tools: the bosses page, then puzzles, quests, endings, classes, builds, items, areas, checklist, save check, save files, mods, fixes
 
 ## Next
-- Map, Tools, Guides, in that order
+- The rest of Tools, then Guides
 
 ## What I picked
 - Code in app/sections/eld/ and app/routes/eld/, class prefix `eld-`

@@ -47,12 +47,18 @@ export default [
   layout('routes/gta-5/layout.tsx', [
     route('gta-5', 'routes/gta-5/lobby.tsx', { id: 'gta-5-lobby' }),
     route('gta-5/map', 'routes/gta-5/map.tsx', { id: 'gta-5-map' }),
+    route('gta-5/tools', 'routes/gta-5/tools/index.tsx', { id: 'gta-5-tools' }),
+    route('gta-5/tools/cheats', 'routes/gta-5/tools/cheats.tsx', { id: 'gta-5-cheats' }),
+    route('gta-5/tools/heists', 'routes/gta-5/tools/heists.tsx', { id: 'gta-5-heists' }),
   ]),
   layout('routes/eld/layout.tsx', [
     route('elden-ring', 'routes/eld/lobby.tsx', { id: 'elden-ring-lobby' }),
     route('elden-ring/map', 'routes/eld/map.tsx', { id: 'elden-ring-map' }),
     route('elden-ring/tools', 'routes/eld/tools.tsx', { id: 'elden-ring-tools' }),
     route('elden-ring/tools/bosses', 'routes/eld/bosses.tsx', { id: 'elden-ring-tools-bosses' }),
+  ]),
+  layout('routes/got/layout.tsx', [
+    route('ghost-of-tsushima', 'routes/got/lobby.tsx', { id: 'got-lobby' }),
   ]),
   layout('routes/gi/layout.tsx', [
     route('genshin-impact', 'routes/gi/tool.tsx', { id: 'gi-lobby' }),
