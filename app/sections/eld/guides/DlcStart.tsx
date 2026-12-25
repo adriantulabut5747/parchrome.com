@@ -36,8 +36,8 @@ export const DlcStart = () => (
         <li>Pick up fragments. <At pin="f2046427700">Three-Path Cross</At>, <At pin="f2045427700">Main Gate Cross</At> and the <At pin="f2048417700">Church of Consolation</At> give four, and you can ride to all of them. <L at="guides/blessings#easy">The next easy ones</L>.</li>
         <li>Ride past the giant basket of fire. You can kill it, but not today.</li>
         <li>Talk to the people at the crosses: Freyja and a masked man at <At pin="g76802">Three-Path Cross</At>, Ansbach and Moore at <At pin="g76803">Main Gate Cross</At>. Moore is also a shop.</li>
-        <li>Clear <At pin="g72001">Belurat</At>, the tower in the north-west. It is the best first dungeon, and its boss drops a great prize.</li>
-        <li>Then Castle Ensis in the north-east, and the rest of the map opens.</li>
+        <li>Clear <At pin="g72001">Belurat</At>, the tower in the northwest. It is the best first dungeon, and its boss drops a great prize.</li>
+        <li>Then Castle Ensis in the northeast, and the rest of the map opens.</li>
       </ol> },
       { id: 'order', title: 'A good order for the whole expansion', body: <><p>Gravesite Plain, Belurat, Castle Ensis, Scadu Altus, the Cerulean Coast, Shadow Keep, Jagged Peak, the Ancient Ruins of Rauh, the Abyssal Woods, and Enir-Ilim last. The <L at="tools/areas#shadow">Areas page</L> has the way into each one, and how many blessings to have.</p><p>A road that ends at a cliff is not the end. Look down: many places here lie under other places. <Hush>Half the map hides under the half you see.</Hush></p></> },
     ]}

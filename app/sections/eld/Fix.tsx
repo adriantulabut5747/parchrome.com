@@ -1,5 +1,5 @@
 // Fix my game: pick what is wrong, then do the steps from the top.
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Fold, Key, Page, Paste, Section, Steps, type Step } from '~/sections/aaa';
 import { L } from './bits';
 import { CHECKED, ELD } from './data';
@@ -34,14 +34,14 @@ const FIXES: Fix[] = [
   { id: 'console', name: 'On a console', short: 'It isn’t smooth, or it won’t go on.', steps: [['Pick Prioritize Frame Rate', 'Game Options, Performance Settings.'], ['PS5: try the PS4 version', 'It is the one that holds 60 frames. The picture is less sharp, and a save from the PS5 version doesn’t go back to it.'], ['Xbox Series: turn on VRR', 'In the console’s video modes, if your TV can do it. It hides the dips.'], ['PS5: rebuild the database', 'In the console’s safe mode. FromSoftware gives this advice itself.'], ['Xbox: take the game out of Quick Resume', 'Then start it fresh.']] },
 ];
 export function FixPage() {
-  const [on, pick] = useState('start'), f = FIXES.find(x => x.id === on)!;
+  const [on, pick] = useState('start'), f = FIXES.find(x => x.id === on)!, card = useRef<HTMLElement>(null);
   useEffect(() => { const h = location.hash.slice(1); if (FIXES.some(x => x.id === h)) pick(h); }, []);
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Fix my game" art="/aaa/elden-ring/photos/volcano-manor.webp" intro="Pick what is wrong, then go down the steps. Try the game after each one and stop when it works." sources={SOURCES} noButtons noSpoilers>
       <Section id="problem" title="What is wrong" sub="PC, Steam Deck and consoles.">
         <div className="aa-item-row eld-fix">
-          <ul className="aa-item-l">{FIXES.map(x => <li key={x.id}><button type="button" aria-pressed={x.id === on} onClick={() => { pick(x.id); history.replaceState(null, '', '#' + x.id); }}>{x.name}</button></li>)}</ul>
-          <article className="aa-box eld-pad" aria-live="polite"><h3>{f.name}</h3><p>{f.short}</p><Steps key={f.id} steps={f.steps} />{f.more && <div className="eld-fixmore">{f.more}</div>}</article>
+          <ul className="aa-item-l">{FIXES.map(x => <li key={x.id}><button type="button" aria-pressed={x.id === on} onClick={() => { pick(x.id); history.replaceState(null, '', '#' + x.id); const c = card.current!; if (c.getBoundingClientRect().top < 90) c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }}>{x.name}</button></li>)}</ul>
+          <article ref={card} className="aa-box eld-pad" aria-live="polite"><h3>{f.name}</h3><p>{f.short}</p><Steps key={f.id} steps={f.steps} />{f.more && <div className="eld-fixmore">{f.more}</div>}</article>
         </div>
       </Section>
       <Section id="also" title="Good to know">

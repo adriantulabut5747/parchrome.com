@@ -5,7 +5,7 @@ export const Bayle = () => (
     intro="Bring the right sword and the loudest helper in the game."
     lead={<p><b>In short:</b> get the Dragon-Hunter’s Great Katana on the way up, call Igon, and hit the head. When fire and lightning grow on his back, stay close.</p>}
     extra={[{ id: 'way', title: 'The way up', body: <ol>
-      <li>Find the Dragon’s Pit, a cave in the south-east of the Gravesite Plain, south of Castle Ensis.</li>
+      <li>Find the Dragon’s Pit, a cave in the southeast of the Gravesite Plain, south of Castle Ensis.</li>
       <li>At its end, beat the Ancient Dragon-Man. He drops the Dragon-Hunter’s Great Katana, made for this fight.</li>
       <li>Go on through to the <At pin="g76850">Foot of the Jagged Peak</At> and climb. Drakes live on the way.</li>
       <li>Rest at the <At pin="g76852">Jagged Peak Summit</At>. He is just above.</li>

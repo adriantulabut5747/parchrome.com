@@ -33,7 +33,7 @@ function Card({ k, need, best }: { k: Class; need?: number; best?: number }) {
     <article className="aa-box eld-class" id={k.id}>
       <header>
         <span className="eld-class-i"><Pic i={gear[0]!.i} size={60} /></span>
-        <h3>{k.name}<small>{need ? <>Full build at level {need}{best && need > best ? <>, {need - best} {need - best === 1 ? 'level' : 'levels'} later than the best</> : <>, the best start</>}</> : <>Starts at level {k.level}{k.pack && ' · Tarnished Pack'}</>}</small></h3>
+        <h3>{k.name}<small>{need ? <>Full build at level {need}{best && need > best ? <>, {need - best} {need - best === 1 ? 'level' : 'levels'} later</> : <>, the earliest</>}</> : <>Starts at level {k.level}{k.pack && ' · Tarnished Pack'}</>}</small></h3>
       </header>
       <p>{k.who}</p>
       <Eight v={k.v} max={18} />

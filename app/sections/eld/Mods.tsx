@@ -24,7 +24,7 @@ export const Mods = () => (
       <Fold title="“Inappropriate activity detected”" sub="Normal with the anti-cheat off. Not normal with Seamless Co-op.">With the toggler or Elden Mod Loader you can ignore it and play offline. When Seamless Co-op shows it, the mod didn’t load. Your antivirus often took a file away. Let the game folder through and unzip the mod again.</Fold>
       <Fold title="It worked before the last update" sub="The mod is older than the game.">Look at the mod’s page for a new version. For mods that change regulation.bin, let Steam check the game files first, then put the new file in.</Fold>
       <Fold title="Two mods, and only one works" sub="Both want the same file.">Only one mod can change regulation.bin. Convergence, Reforged, Easy Mode and the randomizers all do. Pick one of them, or let the randomizer merge the other where its page says it can.</Fold>
-      <Fold title="I want everything back to normal" sub="Three steps.">Take the mod files out, or rename dinput8.dll. Let Steam check the game files: Properties, Installed Files, Verify. Switch the anti-cheat back on, and put the save you copied before the first mod back in. Only then go online.</Fold>
+      <Fold title="I want everything back to normal" sub="Mods out, files checked, old save back.">Take the mod files out, or rename dinput8.dll. Let Steam check the game files: Properties, Installed Files, Verify. Switch the anti-cheat back on, and put the save you copied before the first mod back in. Only then go online.</Fold>
       <div className="eld-gap"><Key href="/elden-ring/tools/fix" end="go">Fix my game</Key></div>
     </Section>
   </Page>

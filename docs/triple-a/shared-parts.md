@@ -51,7 +51,7 @@ Please don't change a shared part for one game. If something is missing, add an 
 | **Guide** | A guide page: `<Guide {...page} lead={...} parts={[{ id, title, body }]} />` |
 | **Tips** | Before you start: `<Tips tips={[['Title', 'Text']]} />` |
 | **Stops** | Where players stop: `<Stops stops={[{ name, pct: 20.8, what, href }]} />` with Steam's percentages. |
-| **ItemFor** | What is this item for: `<ItemFor items={[{ name, kind, use, from, keep }]} />`. `?q=Name` in the address opens the page on that thing. |
+| **ItemFor** | What is this item for: `<ItemFor items={[{ name, kind, use, from, keep }]} />`. `?q=Name` in the address opens the page on that thing. The answer stays in view on a PC and opens right under the tapped name on a phone. |
 | **Challenge** | `<Challenge dares={[{ name, rules }]} />` |
 
 Kept on the device: `pc-aaa-buttons`, `pc-aaa-spoilers`, and the ticks per game in `pc-aaa-<game>-found` (`useTicks()`).

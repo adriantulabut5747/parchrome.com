@@ -7,7 +7,7 @@ export const Placidusax = () => (
     extra={[{ id: 'way', title: 'The way there', body: <><ol>
       <li>Start at the <At pin="g71310">Beside the Great Bridge</At> grace in Crumbling Farum Azula.</li>
       <li>Take the lift down, then go down the stairs and through the temple with the beastmen.</li>
-      <li>Outside, walk to the edge of the cliff in the south-west. A ledge is half hidden below you. Drop onto it.</li>
+      <li>Outside, walk to the edge of the cliff in the southwest. A ledge is half hidden below you. Drop onto it.</li>
       <li>Follow the floating rocks down until you reach the big flat stone with bodies lying on it.</li>
       <li>One place among them is empty. Stand there, and the game asks you to lie down.</li>
     </ol></> }]}

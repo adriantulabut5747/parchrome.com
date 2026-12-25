@@ -27,7 +27,7 @@ const SOURCES = [
 const GROUPS = [['', 'All'], ['towers', 'Towers'], ['fires', 'Fires and seals'], ['paintings', 'Paintings'], ['shadow', 'Land of Shadow'], ['copies', 'Mausoleums'], ['walls', 'Fake walls']] as const;
 type At = (typeof GROUPS)[number][0];
 
-const Gets = ({ list }: { list: readonly Got[] }) => <span className="eld-got">{list.map(([i, n]) => <span key={n}>{i > 0 && <Pic i={i} size={34} />}{n}</span>)}</span>;
+const Gets = ({ list, lead }: { list: readonly Got[]; lead?: string }) => <span className="eld-got">{lead && <small>{lead}</small>}{list.map(([i, n]) => <span key={n}>{i > 0 && <Pic i={i} size={34} />}{n}</span>)}</span>;
 const pinOf = (r: Riddle) => r.pin ?? r.id;
 const Card = ({ r }: { r: Riddle }) => (
   <PuzzleCard id={r.id} title={r.title} answer={r.answer} landmark={r.landmark} needs={r.needs} when={r.when} lose={r.lose} steps={r.steps} tick map={mapPin(pinOf(r))}
@@ -43,7 +43,7 @@ function Paint({ p }: { p: Painting }) {
   const id = 'z' + p.id;
   return (
     <article className="aa-box eld-paint" id={id}>
-      <header><Pic i={p.icon} size={56} /><h3>{p.name}<small>{p.dlc ? 'Land of Shadow' : 'Lands Between'}</small></h3><Gets list={p.gets} /><Tick id={id} name={p.name} /></header>
+      <header><Pic i={p.icon} size={56} /><h3>{p.name}<small>{p.dlc ? 'Land of Shadow' : 'Lands Between'}</small></h3><Gets list={p.gets} lead="You get" /><Tick id={id} name={p.name} /></header>
       {p.lose && <Missable title="This painting" before={p.lose} />}
       <div>
         <figure><Spot n={p.id} name={`The painting ${p.name}`} pin={id} graces={1} /><Shot name={id} alt={p.name + ', the painting'} /><figcaption><b>The painting</b>{p.art}</figcaption><Watch id={id} /></figure>
@@ -54,6 +54,8 @@ function Paint({ p }: { p: Painting }) {
 }
 
 const WALLS = PINS.filter(p => p.kind === 'wall') as (MapPin & { how: string; gets?: string })[];
+/** The walls of one place stay together: "Sage's Cave: …" under "Sage's Cave: …". */
+const together = (l: typeof WALLS) => { const place = (n: string) => n.split(':')[0], order = [...new Set(l.map(w => place(w.name)))]; return [...l].sort((a, b) => order.indexOf(place(a.name)) - order.indexOf(place(b.name))); };
 const Wall = ({ w }: { w: (typeof WALLS)[number] }) => (
   <li><Tick id={w.id} name={w.name} say="Found" /><span><b>{w.name}</b><small>{w.how}</small>{w.gets && <small className="eld-wall-get">Behind it: {w.gets}</small>}</span><PinGo id={w.id} name={w.name} /></li>
 );
@@ -80,13 +82,15 @@ function List() {
       {shadow.length > 0 && <Section id="shadow" title="The Land of Shadow" sub="The hidden way north, the flooded church and three ruined forges."><div className="eld-stack">{shadow.map(x => <Card key={x.id} r={x} />)}</div></Section>}
       {copies.length > 0 && <Section id="zmausoleums" title="Copy a Remembrance" sub="Hit the skulls on the legs of a walking mausoleum until it sits down, then go in. Each one makes one copy, so you can get both rewards of a boss.">
         <div className="aa-box eld-copies"><ul className="aa-list">{copies.map(c => (
-          <li key={c.id}><Tick id={c.id} name={c.name} say="Used" /><span><b>{c.name}</b><small>{c.where}</small></span>{c.bell != null ? <span className={'aa-tag'}>{c.bell ? 'Bell: any boss' : 'No bell'}</span> : <span className="aa-tag">Any boss</span>}<PinGo id={c.id} name={c.name} /></li>
+          <li key={c.id}><Tick id={c.id} name={c.name} say="Used" /><span><b>{c.name}</b><small>{c.where}</small><small className="eld-wall-get">{c.bell === false ? 'No bell: not for a boss who dropped a Great Rune' : 'Copies every boss'}</small></span><PinGo id={c.id} name={c.name} /></li>
         ))}</ul></div>
-        <p className="aa-note">The two without a bell can’t copy the Remembrance of a boss who dropped a Great Rune. Save the ones with a bell for those.</p>
+        <p className="aa-note eld-after">Use the two without a bell first, and save the others for the bosses with a Great Rune.</p>
       </Section>}
       {walls.length > 0 && <Section id="walls" title="Every fake wall" sub="Hit the wall or roll into it once, and it fades away.">
         <Done ids={WALLS.map(w => w.id)} what="walls found" />
-        <div className="aa-box eld-copies"><ul className="aa-list eld-walls">{walls.map(w => <Wall key={w.id} w={w} />)}</ul></div></Section>}
+        {[...new Set(walls.map(w => w.area))].map(area => { const own = walls.filter(w => w.area === area); return (
+          <section key={area} className="eld-qs"><h3>{area}<span>{own.length}</span></h3>
+            <div className="aa-box eld-copies"><ul className="aa-list eld-walls">{together(own).map(w => <Wall key={w.id} w={w} />)}</ul></div></section>); })}</Section>}
       {none && <None clear={() => { r.setQ(''); setAt(''); }}>No puzzle fits that.</None>}
     </>
   );

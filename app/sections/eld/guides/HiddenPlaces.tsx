@@ -17,7 +17,7 @@ export const HiddenPlaces = () => (
         <li>Beat the <At pin="b12020800">Valiant Gargoyles</At> at the end. Bring a friend or a strong spirit, because there are two.</li>
         <li>Lie down in the coffin by the waterfall behind them.</li>
       </ol><p><L at="tools/quests#fia">Fia’s quest</L> ends down here, with a dragon most players never see.</p></> },
-      { id: 'moonlight', title: 'The Moonlight Altar', body: <><Need level="Level 80 to 100" need="Ranni’s quest, nearly to the end" /><p>You see it from the very first hour in Liurnia: a high piece of land in the south-west with no road up. You reach it from below.</p><ol>
+      { id: 'moonlight', title: 'The Moonlight Altar', body: <><Need level="Level 80 to 100" need="Ranni’s quest, nearly to the end" /><p>You see it from the very first hour in Liurnia: a high piece of land in the southwest with no road up. You reach it from below.</p><ol>
         <li>Follow <L at="tools/quests#ranni">Ranni’s quest</L> down to the Lake of Rot.</li>
         <li>Cross the lake, lie down in the coffin at its end, and beat <At pin="b12040800">Astel</At>.</li>
         <li>Take the lift behind it. You come out on top.</li>
@@ -28,7 +28,7 @@ export const HiddenPlaces = () => (
         <li>A little further north, at the cliff, a red portal stands below you.</li>
       </ol><p>This is where <L at="guides/farming">runes come fastest</L>, and the door to <L at="guides/dlc-start">the expansion</L>.</p></> },
       { id: 'haligtree', title: 'The snowfield and the Haligtree', body: <><Need level="Level 120 to 150" need="Both halves of the Haligtree Secret Medallion" /><ol>
-        <li><b>The right half:</b> in the <At pin="khaligtree-right">Village of the Albinaurics</At>, under the cliffs in the south-west of Liurnia. One of the big pots there is an old man in hiding. Hit it and he gives you his half.</li>
+        <li><b>The right half:</b> in the <At pin="khaligtree-right">Village of the Albinaurics</At>, under the cliffs in the southwest of Liurnia. One of the big pots there is an old man in hiding. Hit it and he gives you his half.</li>
         <li><b>The left half:</b> on the roof of <At pin="khaligtree-left">Castle Sol</At>, behind Commander Niall.</li>
         <li><b>The lift:</b> stand on the <At pin="g76502">Grand Lift of Rold</At> and switch the action until it says to hoist the secret medallion.</li>
         <li><b>The storm:</b> follow the lights through the white-out, north and east, to the town of Ordina.</li>
