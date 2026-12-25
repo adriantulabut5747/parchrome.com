@@ -1,4 +1,4 @@
-// The areas in the order most players can handle them. Levels were read in three lists (see SOURCES in Areas.tsx) and the
+// The areas in the order most players can handle them. Levels were read in five lists (see SOURCES in Areas.tsx) and the
 // boss, the grace and the counts come from the map's own pins. Words between {{ and }} give something away.
 import RAW from './data/pins.json';
 
@@ -21,9 +21,9 @@ export const LANDS: Area[] = [
     way: 'Go out the back of Stormveil Castle, or take the path around it.', do: 'Pick up the academy key behind the sleeping dragon. Later, come back for Caria Manor in the northwest. It opens Ranni’s quest, the biggest one in the game.', boss: 'b1035500800' },
   { id: 'academy', n: 'Academy of Raya Lucaria', lv: '50 to 60', up: '+4 to +6', story: 1, g: 'g71402', on: ['Academy of Raya Lucaria'], line: 'The school of sorcery, and the usual second Great Rune.',
     way: 'Open the sealed gate with the Academy Glintstone Key.', do: 'After the last fight here you can change all your stats, for one Larval Tear each time.', boss: 'b14000800' },
-  { id: 'siofra', n: 'Siofra River', lv: '50 to 60', up: '+8 to +12', g: 'g71222', on: ['Siofra River'], line: 'A night sky under the ground. Go down once just to see it.',
+  { id: 'siofra', n: 'Siofra River', lv: '50 to 60', up: '+6 to +8', g: 'g71222', on: ['Siofra River'], line: 'A night sky under the ground. Go down once just to see it.',
     way: 'Ride the lift down the well in the Mistwood, in the east of Limgrave.', do: 'Light the eight fires to meet a great stag. The rest of the river opens later, from Nokron.', boss: 'b12080800' },
-  { id: 'ainsel', n: 'Ainsel River', lv: '50 to 60', up: '+4 to +6', g: 'g71211', on: ['Ainsel River'], line: 'Ants, tight tunnels and a big frozen soldier.',
+  { id: 'ainsel', n: 'Ainsel River', lv: '50 to 60', up: '+6 to +8', g: 'g71211', on: ['Ainsel River'], line: 'Ants, tight tunnels and a big frozen soldier.',
     way: 'Ride the lift down the well in the east of Liurnia.', do: 'It is a short trip. The other half of this river belongs to Ranni’s quest.', boss: 'b12010800' },
   { id: 'caelid', n: 'Caelid', lv: '60 to 70', up: '+10 to +14', g: 'g76400', on: ['Caelid', 'Swamp of Aeonia'], line: 'Red, rotten and full of dogs. It opens Nokron and the expansion.',
     way: 'Follow the road east out of Limgrave, past Summonwater Village.', do: 'Come for Radahn. You fight him with a whole band of helpers, and beating him opens Nokron. You also need him for the expansion.', boss: 'b1252380800' },
