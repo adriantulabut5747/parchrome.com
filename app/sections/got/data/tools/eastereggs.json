@@ -1,0 +1,113 @@
+{
+ "data": {
+  "hidden_altars": {
+   "summary": "More than 10 small hidden altars exist; bowing at any 10 unlocks ’Honor the Unseen’. They are not marked on the map and give no item; bowing (swipe down on the touchpad) usually triggers a small nature moment (animals, fish jumping, fireflies, leaves).",
+   "trophy": "Honor the Unseen (Bronze): bow at 10 hidden altars.",
+   "reward": "Nothing except the trophy.",
+   "how": "Stand at the altar/sign and swipe down on the touchpad to bow; repeat if nothing happens.",
+   "locations_two_plus_sources": [
+    {
+     "where": "Kechi Fishing Village river dock (Izuhara, west of Hiyoshi Springs)"
+    },
+    {
+     "where": "Tadayori’s Rest (Houren’s Pasture, Izuhara; seen during The Legend of Tadayori)"
+    },
+    {
+     "where": "Golden Temple area (Ariake, Izuhara)"
+    },
+    {
+     "where": "Traveler’s Rest Inn river dock (south of Kechi, Izuhara)"
+    },
+    {
+     "where": "Yoichi’s Crossroads (southwest of Hiyoshi Springs, Izuhara)"
+    },
+    {
+     "where": "Castle Kaneda coast (beach/pillar west of the castle)"
+    },
+    {
+     "where": "Kashine Hills (inn ringed by red flowers)"
+    },
+    {
+     "where": "Old Kanazawa Marsh, by the Pillar of Honor (Toyotama)"
+    },
+    {
+     "where": "Umugi Cove, start of the boardwalk into town (Toyotama)"
+    },
+    {
+     "where": "Omi Lake docks just south of Omi Village (two altars; one by the red-leaf tree from the prologue)"
+    },
+    {
+     "where": "Yarikawa area",
+     "note": "descriptions differ"
+    }
+   ],
+   "conflicts": "PowerPyx’s 10 altars (all Izuhara/Toyotama) give no named landmarks, only screenshots; total altar count differs between sites (13 vs 25)."
+  },
+  "iki_playstation_shrines": {
+   "summary": "Three riddle shrines on Iki reward cosmetic looks from other PlayStation games. Each riddle hints at an armor to wear and one action to perform in front of the statue. No trophy for them.",
+   "list": [
+    {
+     "name": "Blood-Stained Shrine",
+     "nod_to": "Bloodborne",
+     "where": "West / southwest coast of Iki",
+     "solution": "Wear Kensei Armor, arrive hurt (e.g. take fall damage), then heal in front of the statue.",
+     "reward": "Yharnam Helm + Yharnam Vestments (Kensei Armor look)"
+    },
+    {
+     "name": "Shrine of Ash",
+     "nod_to": "God of War (2018) / Ghost of Sparta",
+     "where": "East coast of Iki",
+     "solution": "Wear Sakai Clan Armor, be in Stone stance, and draw your sword with a touchpad swipe (not an attack) in front of the statue.",
+     "reward": "Helm of War, Spartan mask, Ghost of Sparta look for Sakai Clan Armor"
+    },
+    {
+     "name": "Shrine in Shadow",
+     "nod_to": "Shadow of the Colossus",
+     "where": "South coast, Buddha’s Footprints area",
+     "solution": "Wear Ghost Armor and throw a smoke bomb in front of the statue.",
+     "reward": "Mask of the Colossus + Armor of the Colossus (Ghost Armor look)"
+    }
+   ],
+   "note": "these looks were previously only in Legends.",
+   "conflicts": "Touchpad swipe direction to draw the sword: ’left’ vs ’right’ (CBR). A reader comment on PushSquare claims a fourth ’Forbidden’ shrine (Tadayori armor + shoot 3 glowing statue parts); not confirmed anywhere else."
+  },
+  "sucker_punch_and_ps_references": [
+   {
+    "what": "Sly Cooper cave painting (Iki)",
+    "detail": "A hidden cave in the Buddha’s Footprints region has a painting of a raccoon, hippo and turtle (Sly, Murray, Bentley)."
+   },
+   {
+    "what": "inFAMOUS mural (Iki)",
+    "detail": "A mural on a side path off the Mount Saruiwa summit trail shows a samurai-styled Cole MacGrath with his Amp and lightning."
+   },
+   {
+    "what": "Cooper Clan Cosplayer",
+    "detail": "Wear Gosaku’s Armor with the Ocean’s Guardian dye (10 flowers, merchants in Toyotama/Kamiagata), the Crooked Kama Headband (very top of Jogaku Temple via grapple), and the Sly Tanuki sword kit (Pillar of Honor in southeast Kamiagata); the Thief’s Wrap mask is listed by PushSquare but GamesRadar’s list doesn’t need it. Unlocks the silver trophy."
+   },
+   {
+    "what": "Band of the Second Son headband",
+    "detail": "A headband styled after Delsin Rowe’s beanie (inFAMOUS Second Son); location not given by either source."
+   },
+   {
+    "what": "Origami at Jin’s house (post-game)",
+    "detail": "After the story, origami pieces on a table reference PlayStation games."
+   }
+  ]
+ },
+ "sources": [
+  "https://Www.Gamespot.com/articles/ghost-of-tsushima-iki-island-armor-guide-where-to-find-all-the-armor/1100-6495420/",
+  "https://gamerant.com/ghost-of-tsushima-iki-island-sly-cooper-easter-egg/",
+  "https://gamerant.com/playstation-ghost-tsushima-hidden-details/",
+  "https://ghostoftsushima.wiki.fextralife.com/Hidden+Altars",
+  "https://powerpyx.com/ghost-of-tsushima-hidden-altars-locations",
+  "https://www.cbr.com/ghost-of-tsushima-playstation-inspired-armor-sets/",
+  "https://www.gamespot.com/articles/ghost-of-tsushima-hidden-altar-locations-guide/1100-6479841/",
+  "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-has-some-awesome-playstation-easter-eggs/1100-6495378/",
+  "https://www.gamesradar.com/ghost-of-tsushima-iki-island-wind-shrines",
+  "https://www.gamesradar.com/ghost-of-tsushima-sly-cooper-easter-egg",
+  "https://www.pushsquare.com/guides/ghost-of-tsushima-all-hidden-altars-locations",
+  "https://www.pushsquare.com/guides/ghost-of-tsushima-how-to-dress-up-as-a-legendary-thief",
+  "https://www.pushsquare.com/guides/ghost-of-tsushima-iki-island-wind-shrines-how-to-solve-blood-stained-shrine-shrine-of-ash-and-shrine-in-shadow",
+  "https://www.sportskeeda.com/esports/5-ghost-tsushima-easter-eggs-might-missed-out-on"
+ ]
+}

@@ -22,3 +22,27 @@
 .got-shops dd { color: var(--txt); font-size: 14px; line-height: 1.5; }
 @container aa (max-width: 900px) { .got-count { grid-template-columns: repeat(2, minmax(0, 1fr)); } .got-shops { grid-template-columns: minmax(0, 1fr); } }
 @container aa (max-width: 480px) { .got-count { grid-template-columns: minmax(0, 1fr); } .got-shops div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* A list of puzzle cards */
+.got-puz { display: grid; gap: 14px; }
+.got-rules { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.got-vid { max-width: 760px; }
+@container aa (max-width: 760px) { .got-rules { grid-template-columns: minmax(0, 1fr); } }
+.got-soon { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.got-soon li { display: grid; gap: 4px; padding: 14px 18px; opacity: 0.72; }
+.got-soon span { font-size: 13.5px; line-height: 1.5; }
+@container aa (max-width: 640px) { .got-soon { grid-template-columns: minmax(0, 1fr); } }
+
+/* Duels */
+.got-duels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.got-duel { padding: 16px 18px 18px; }
+.got-duel header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.got-duel h3 { font: 800 16.5px/1.3 'Sora', sans-serif; color: #fff; }
+.got-duel-w { margin-top: 2px; font-size: 13px; color: var(--dim); }
+.got-duel dl { display: grid; gap: 8px; margin-top: 12px; }
+.got-duel dl div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; font-size: 13.5px; line-height: 1.5; }
+.got-duel dt { font: 700 10px/1.9 'Orbitron', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.got-duel.is-done { opacity: 0.62; }
+.got-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.got-pad { padding: 18px 20px; display: grid; gap: 10px; }
+@container aa (max-width: 760px) { .got-duels, .got-two { grid-template-columns: minmax(0, 1fr); } }

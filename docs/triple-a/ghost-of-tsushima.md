@@ -1,6 +1,6 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-25T00:33Z
+Last active: 2026-12-25T00:41Z
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -8,6 +8,7 @@ Last active: 2026-12-25T00:33Z
 - Research for every page, each fact checked in two places (notes kept outside the repo; facts go in app/sections/got/data with their sources).
 - Lobby built: /ghost-of-tsushima/ (banner, facts, specs, what needs a PlayStation account, stores, photos, where players stop). Its tools and guides sections appear as those pages land.
 - Map built: /ghost-of-tsushima/map, 223 places on four boards (Izuhara, Toyotama, Kamiagata, Iki). Boards are drawn by scripts/got-map.py from app/sections/got/data/places.json.
+- Tools so far: the tools page, Legends Solved (all 9 Mythic Tales), Shrine Climbs (all 17), Duels (all 25 plus Iki and the Hidden Cove).
 
 ## Doing now
 - Tools: Legends Solved first, then shrines, duels, stances, armor, upgrades, easter eggs, Legends mode, checklist, items, fix my game, mods, saves.

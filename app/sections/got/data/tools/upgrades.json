@@ -1,0 +1,248 @@
+{
+ "data": {
+  "katana": {
+   "where": "Swordsmith (Komatsu Forge, Golden Temple, Umugi Cove, Akashima Village, Jogaku Temple)",
+   "levels": [
+    {
+     "level": "II",
+     "supplies": 150,
+     "iron": 10
+    },
+    {
+     "level": "III",
+     "supplies": 300,
+     "iron": 25,
+     "steel": 5
+    },
+    {
+     "level": "IV",
+     "supplies": 450,
+     "iron": 40,
+     "steel": 10,
+     "gold": 1
+    },
+    {
+     "level": "V",
+     "supplies": 600,
+     "iron": 65,
+     "steel": 20,
+     "gold": 2
+    },
+    {
+     "level": "VI",
+     "supplies": 750,
+     "iron": 80,
+     "steel": 40,
+     "gold": 4
+    },
+    {
+     "level": "VII",
+     "supplies": 1000,
+     "iron": 100,
+     "steel": 80,
+     "gold": 6
+    },
+    {
+     "level": "VIII (New Game+ only)",
+     "supplies": 1200,
+     "iron": 120,
+     "steel": 90,
+     "gold": 8
+    }
+   ],
+   "effect": "Each level raises katana damage. Level VII = ’The Perfect Storm’ trophy in a normal run.",
+   "conflicts": "10 gold for level IV (likely a typo); Fextralife and Ghost Franchise wiki say 1. Level VIII is from the Ghost Franchise wiki only."
+  },
+  "tanto": {
+   "where": "Swordsmith",
+   "levels": [
+    {
+     "level": "II",
+     "supplies": 150,
+     "iron": 30
+    },
+    {
+     "level": "III",
+     "supplies": 300,
+     "iron": 70
+    }
+   ]
+  },
+  "half_bow": {
+   "where": "Bowyer (Golden Temple, Hiyoshi Springs, Akashima Village, Jogaku Temple)",
+   "levels": [
+    {
+     "level": "II",
+     "supplies": 150,
+     "bamboo": 25
+    },
+    {
+     "level": "III",
+     "supplies": 300,
+     "bamboo": 50,
+     "yew_wood": 15
+    },
+    {
+     "level": "IV",
+     "supplies": 450,
+     "bamboo": 100,
+     "yew_wood": 30,
+     "wax_wood": 2
+    },
+    {
+     "level": "V",
+     "supplies": 600,
+     "bamboo": 150,
+     "yew_wood": 75,
+     "wax_wood": 4
+    }
+   ]
+  },
+  "longbow": {
+   "where": "Bowyer",
+   "levels": [
+    {
+     "level": "II",
+     "supplies": 200,
+     "bamboo": 50
+    },
+    {
+     "level": "III",
+     "supplies": 400,
+     "bamboo": 100,
+     "yew_wood": 20
+    },
+    {
+     "level": "IV",
+     "supplies": 600,
+     "bamboo": 150,
+     "yew_wood": 40,
+     "wax_wood": 2
+    },
+    {
+     "level": "V",
+     "supplies": 800,
+     "bamboo": 200,
+     "yew_wood": 60,
+     "wax_wood": 4
+    },
+    {
+     "level": "VI (New Game+ only)",
+     "supplies": 1000,
+     "bamboo": 250,
+     "yew_wood": 80,
+     "wax_wood": 6
+    }
+   ],
+   "ammo_capacity_trapper": "Heavy arrows 6/8/10 and explosive arrows 4/6/8 at 10/20/30 predator hides (level 4 in NG+) - Ghost of Tsushima fandom only."
+  },
+  "armor_pattern": {
+   "applies_to": "Confirmed for Sakai Clan Armor and Ghost Armor (armorer)",
+   "levels": [
+    {
+     "level": "II",
+     "supplies": 250,
+     "linen": 10
+    },
+    {
+     "level": "III",
+     "supplies": 500,
+     "linen": 20,
+     "leather": 10
+    },
+    {
+     "level": "IV",
+     "supplies": 750,
+     "linen": 30,
+     "leather": 20,
+     "silk": 6
+    },
+    {
+     "level": "V (New Game+ only, Ghost Armor)",
+     "supplies": 1000,
+     "linen": 40,
+     "leather": 30,
+     "silk": 8
+    }
+   ],
+   "note": "Other sets were not verified; don’t assume identical costs. Tier V row is from the Ghost Franchise wiki only."
+  },
+  "materials": [
+   {
+    "name": "Supplies",
+    "use": "Currency for every upgrade and purchase",
+    "where": "Houses, villages, camps, enemy drops; Charm of Inari boosts gathering"
+   },
+   {
+    "name": "Bamboo",
+    "use": "Bow upgrades",
+    "where": "Bamboo groves/forests (e.g. Yagata, Kashine)"
+   },
+   {
+    "name": "Yew Wood",
+    "use": "Bow upgrades (from level III)",
+    "where": "Forest floors; also at Shinto shrines"
+   },
+   {
+    "name": "Wax Wood",
+    "use": "Top bow upgrades",
+    "where": "Only at Shinto Shrines (reward for completing the climb)"
+   },
+   {
+    "name": "Linen",
+    "use": "Armor upgrades",
+    "where": "Houses, farms, camps; Tales of Tsushima rewards"
+   },
+   {
+    "name": "Leather",
+    "use": "Armor upgrades (from III)",
+    "where": "Enemy tents, side tale rewards, Trappers"
+   },
+   {
+    "name": "Silk",
+    "use": "Final armor tiers",
+    "where": "Character tales (e.g. Ishikawa, Masako) and Trappers"
+   },
+   {
+    "name": "Iron",
+    "use": "Katana/tanto",
+    "where": "Small Mongol outposts (fixed liberation reward and loot), strongholds, Trappers"
+   },
+   {
+    "name": "Steel",
+    "use": "Katana from III",
+    "where": "Outpost tents, liberated farms/outposts, Trappers"
+   },
+   {
+    "name": "Gold",
+    "use": "Katana from IV",
+    "where": "Liberating strongholds, Trappers"
+   },
+   {
+    "name": "Predator Hide",
+    "use": "Ammo/quiver capacity at Trappers",
+    "where": "Bears, boars, Mongol guard dogs"
+   },
+   {
+    "name": "Flowers",
+    "use": "Dyes (cosmetic)",
+    "where": "Fields; Toyotama marshes east of Umugi are a good spot"
+   }
+  ]
+ },
+ "sources": [
+  "https://gamingbolt.com/ghost-of-tsushima-guide-how-to-find-materials-and-unlock-all-armor-sets",
+  "https://ghostfranchise.fandom.com/wiki/Ghost_Armor",
+  "https://ghostfranchise.fandom.com/wiki/Sakai_Katana",
+  "https://ghostoftsushima.fandom.com/wiki/Longbow",
+  "https://ghostoftsushima.wiki.fextralife.com/Bowyer",
+  "https://ghostoftsushima.wiki.fextralife.com/Ghost+Armor",
+  "https://ghostoftsushima.wiki.fextralife.com/Sakai+Clan+Armor",
+  "https://ghostoftsushima.wiki.fextralife.com/Swordsmith",
+  "https://samurai-gamers.com/?p=189433",
+  "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/guide/equipment/armor/sakai-clan-armor",
+  "https://www.gamespot.com/articles/ghost-of-tsushima-resource-guide-what-each-item-up/1100-6479795/",
+  "https://www.powerpyx.com/ghost-of-tsushima-how-to-get-gold/",
+  "https://www.powerpyx.com/ghost-of-tsushima-how-to-get-iron/"
+ ]
+}

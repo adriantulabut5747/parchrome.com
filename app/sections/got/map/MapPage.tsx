@@ -1,7 +1,8 @@
 // The map: our own boards of Izuhara, Toyotama, Kamiagata and Iki (scripts/got-map.py), with every place of
 // data/places.json pinned inside its named area. Fox dens, bamboo strikes and hot springs show first: they make Jin stronger.
 import { GameMap, Missable, Section, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
-import { ART, GotPage, HOME, src } from '../core';
+import { ART, GotPage, HOME, sources } from '../core';
+import SRC from '../data/sources.json';
 import PINS from '../data/pins.json';
 
 const B = '/aaa/ghost-of-tsushima/map/';
@@ -30,19 +31,7 @@ const PINS_LIST: MapPin[] = (PINS as { id: string; kind: string; sheet: string; 
   .map(p => ({ id: p.id, kind: p.kind, sheet: p.sheet, x: p.x, y: p.y, name: p.name, how: (p.region.includes('·') ? 'In ' + p.region.split('· ')[1] + '. ' : '') + p.how, gets: p.gets, also: p.region,
     more: p.kind === 'mythic' ? ['Every step of this tale', HOME + '/tools/mythic-tales#' + p.id] as const : p.kind === 'shinto-shrine' ? ['The climb, step by step', HOME + '/tools/shrines'] as const : undefined }));
 
-const SOURCES = src(
-  ['PowerPyx: all collectibles', 'https://www.powerpyx.com/ghost-of-tsushima-all-collectibles-locations-guide/'],
-  ['PowerPyx: Inari shrines', 'https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/'],
-  ['Fextralife wiki: Bamboo Strikes', 'https://ghostoftsushima.wiki.fextralife.com/Bamboo+Strikes'],
-  ['Fextralife wiki: Hot Springs', 'https://ghostoftsushima.wiki.fextralife.com/Hot+Springs'],
-  ['Gamer Guides: Director’s Cut checklists', 'https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations'],
-  ['Samurai Gamers: pillars of honor', 'https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/'],
-  ['GameSpot: haiku locations', 'https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/'],
-  ['PowerPyx: Iki archery challenges', 'https://www.powerpyx.com/ghost-of-tsushima-iki-island-all-archery-challenge-locations/'],
-  ['Gamer Guides: Iki animal sanctuaries', 'https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries'],
-  ['GameSpot: Iki memories', 'https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-guide-memory-locations/1100-6495383/'],
-  ['SegmentNext: Mongol territories (where each area lies)', 'https://segmentnext.com/ghost-of-tsushima-forgotten-shrines'],
-);
+const SOURCES = sources(SRC.map);
 
 /** Things the game counts that guides only number, never place: said here so nobody looks for them on the board. */
 const COUNTED = [

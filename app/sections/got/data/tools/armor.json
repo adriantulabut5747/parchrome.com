@@ -1,0 +1,130 @@
+{
+ "data": {
+  "sets": [
+   {
+    "name": "Broken Armor",
+    "how": "Starting gear (prologue).",
+    "upgrades": "None",
+    "perks": "None (cosmetic)."
+   },
+   {
+    "name": "Traveler’s Attire",
+    "how": "Given by the first merchant you talk to in Act 1.",
+    "upgrades": "Yes (armorer)",
+    "perks": "No combat bonuses: controller vibrates near artifacts, Guiding Wind sometimes points to artifacts, clears extra map fog; helps sense vanity gear."
+   },
+   {
+    "name": "Samurai Clan Armor",
+    "how": "Free from the Golden Temple armorer during ’The Tale of Lady Masako’ (Act 1).",
+    "upgrades": "Yes",
+    "perks": "Less damage taken, more health, and taking hits builds Resolve."
+   },
+   {
+    "name": "Ronin Attire",
+    "how": "Story reward from ’Blood on the Grass’ (Act 1, Yuna).",
+    "upgrades": "Yes",
+    "perks": "More melee damage, slower enemy detection, and enemies take longer to spot you after you leave tall grass crouched."
+   },
+   {
+    "name": "Tadayori’s Armor",
+    "how": "Mythic Tale ’The Legend of Tadayori’ (Act 1, Izuhara).",
+    "upgrades": "Yes; final tier in New Game+",
+    "perks": "Faster nock/draw and reload, longer Concentration (bow slow-mo), headshots refill Concentration."
+   },
+   {
+    "name": "Gosaku’s Armor",
+    "how": "Mythic Tale ’The Unbreakable Gosaku’ (Act 2, Toyotama).",
+    "upgrades": "Yes",
+    "perks": "More stagger damage, a bit more health, and killing a staggered enemy heals you."
+   },
+   {
+    "name": "Kensei Armor",
+    "how": "Mythic Tale ’The Six Blades of Kojiro’ (Act 2).",
+    "upgrades": "Yes",
+    "perks": "Bigger Resolve gains; ghost weapons hit harder, and an enemy hit by one deals less and takes more damage."
+   },
+   {
+    "name": "Sakai Clan Armor",
+    "how": "Story quest ’Ghosts from the Past’ (start of Act 2).",
+    "upgrades": "4 tiers (I-IV)",
+    "perks": "Melee damage and health up; longer Standoff streak (+1 base, +2 at tier IV) and a chance (10% -> 25%) to terrify nearby enemies after a Standoff win."
+   },
+   {
+    "name": "Ghost Armor",
+    "how": "Story quest ’From the Darkness’ (end of Act 2).",
+    "upgrades": "4 tiers in a normal run, tier V in New Game+",
+    "perks": "Slower enemy detection (about 20-25% base, 40% from tier II, 50% at V), fewer kills needed for Ghost Stance (-1, then -2 at III), kills may terrify a nearby enemy (15% -> 30% at IV -> 40% at V)."
+   },
+   {
+    "name": "Mongol Commander’s Armor",
+    "how": "Tale ’Fit for the Khan’ (Act 3, Kamiagata); collect its parts from Mongol-held areas.",
+    "upgrades": "Cannot be upgraded",
+    "perks": "More health, much less damage taken, and a disguise that makes Mongols very slow to detect you out of combat."
+   },
+   {
+    "name": "Fundoshi",
+    "how": "Rest at every hot spring on Tsushima.",
+    "upgrades": "None",
+    "perks": "Running/sprinting is silent; otherwise a joke outfit."
+   },
+   {
+    "name": "Deadly Rival’s Attire (New Game+)",
+    "how": "Baku the Voiceless, 25 Ghost Flowers.",
+    "upgrades": "None",
+    "perks": "More health, melee damage and ghost weapon damage."
+   },
+   {
+    "name": "Archery Master’s Attire (New Game+)",
+    "how": "Baku the Voiceless, 25 Ghost Flowers.",
+    "upgrades": "None",
+    "perks": "Same idea as Tadayori’s (draw/reload speed, Concentration) with larger numbers."
+   },
+   {
+    "name": "Sarugami Armor + helmet (Iki)",
+    "how": "Iki Mythic Tale ’The Legend of Black Hand Riku’ (cave on the north shore of Thunderhead Cliffs, northeast Iki).",
+    "upgrades": "Yes (fully upgradable)",
+    "perks": "Normal parry is turned off; perfect parries trigger a two-hit counter chain (three when upgraded), perfect dodges damage nearby foes, wider perfect windows, more Resolve. Best only for players who parry reliably."
+   },
+   {
+    "name": "Sakai Horse Armor (Iki)",
+    "how": "Iki Mythic Tale ’The Legacy of Kazumasa Sakai’ (Zasho Bay shipwrecks).",
+    "upgrades": "n/a (horse armor; Crimson Dye Merchant sells dyes for it)",
+    "perks": "Stronger horse charge (hold L1) and harder to be knocked off your horse."
+   },
+   {
+    "name": "PlayStation tribute dyes on Iki (cosmetic)",
+    "how": "Solve the three riddle shrines on Iki: Blood-Stained Shrine (Yharnam Vestments, a Kensei Armor look + Yharnam Helm), Shrine of Ash (Ghost of Sparta look for Sakai Clan Armor + Helm of War + Spartan mask), Shrine in Shadow (Armor of the Colossus look for Ghost Armor + Mask of the Colossus).",
+    "upgrades": "n/a",
+    "perks": "Cosmetic only; the set keeps the perks of the armor it recolours."
+   }
+  ],
+  "best_picks": {
+   "stealth": "Ghost Armor (slower detection, faster Ghost Stance, terrify on kills). Early alternative: Ronin Attire. Pair with Charm of Hoori-no-Mikoto / Tsukuyomi.",
+   "bow": "Tadayori’s Armor (Archery Master’s Attire in NG+); pair with Charm of Izanagi and Azumi-no-Isora.",
+   "stance_fighting": "Gosaku’s Armor (stagger + heal on stagger kills) or Sakai Clan Armor (raw melee + health); Kensei if you lean on ghost weapons; Sarugami for parry experts.",
+   "lethal_difficulty": "Editorial pick (no two sources name one set): enemies hit about twice as hard and parry windows shrink on Lethal, so sustain matters. Gosaku’s (heal off staggers) and Samurai Clan (damage reduction + Resolve when hit) are the safest; Sarugami helps if you can perfect-parry consistently; Charm of Mizu-no-Kami widens the timing."
+  },
+  "conflicts": [
+   "Ghost Armor base detection reduction: 20% vs 25%.",
+   "Gosaku farm keys: PowerPyx and the in-quest list say 6 farmsteads; 5."
+  ]
+ },
+ "sources": [
+  "https://Www.Gamespot.com/articles/ghost-of-tsushima-iki-island-armor-guide-where-to-find-all-the-armor/1100-6495420/",
+  "https://gamerant.com/ghost-of-tsushima-best-builds/",
+  "https://gamespot.com/articles/ghost-of-tsushima-armor-guide-every-location-with-/1100-6479853/",
+  "https://ghostfranchise.fandom.com/wiki/Ghost_Armor",
+  "https://ghostoftsushima.wiki.fextralife.com/Ghost+Armor",
+  "https://ghostoftsushima.wiki.fextralife.com/Sakai+Clan+Armor",
+  "https://ghostoftsushima.wiki.fextralife.com/The+Six+Blades+of+Kojiro",
+  "https://medium.com/super-jump/tips-for-ghost-of-tsushimas-lethal-mode-e1c0732d419a",
+  "https://www.gamepressure.com/ghost-of-tsushima/the-legacy-of-kazumasa-sakai/z0ee5a",
+  "https://www.gamepressure.com/ghost-of-tsushima/the-legend-of-black-hand-riku/z8ee59",
+  "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/guide/equipment/armor/sakai-clan-armor",
+  "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-has-some-awesome-playstation-easter-eggs/1100-6495378/",
+  "https://www.gamesradar.com/ghost-of-tsushima-iki-island-wind-shrines",
+  "https://www.powerpyx.com/ghost-of-tsushima-the-legend-of-black-hand-riku-walkthrough/",
+  "https://www.pushsquare.com/guides/ghost-of-tsushima-best-armor-and-all-armor-sets-you-can-unlock",
+  "https://www.pushsquare.com/guides/ghost-of-tsushima-iki-island-wind-shrines-how-to-solve-blood-stained-shrine-shrine-of-ash-and-shrine-in-shadow"
+ ]
+}

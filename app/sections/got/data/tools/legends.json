@@ -1,0 +1,80 @@
+{
+ "data": {
+  "what_it_is": "Free online co-op mode (originally a 2020 update, included in the Director’s Cut) set in a spirit-world Tsushima drawn from Japanese myth, narrated by Gyozen the storyteller.",
+  "modes": [
+   {
+    "mode": "Story missions",
+    "players": 2,
+    "detail": "Co-op chapters with harder difficulties and bonus objectives."
+   },
+   {
+    "mode": "Survival",
+    "players": 4,
+    "detail": "Hold zones against waves; chests every 5 waves; longer runs and bonus objectives pay more."
+   },
+   {
+    "mode": "Raid: The Tale of Iyo",
+    "players": 4,
+    "detail": "Three chapters in Iyo’s realm; Sucker Punch set Ki 100 as the minimum/recommendation and there is no matchmaking (bring a full party)."
+   },
+   {
+    "mode": "Rivals",
+    "players": "2 vs 2 (PvE race)",
+    "detail": "Kill enemies to earn Magatama, spend it to hinder the other team (e.g. send Shades) and race to clear the Final Stand waves first."
+   }
+  ],
+  "classes": [
+   {
+    "class": "Samurai",
+    "role": "Front-line melee / tank",
+    "abilities": "Spirit Pull (drain health from nearby enemy); second skill (Explosive Blade/Strike) adds explosive melee damage",
+    "ultimate": "Hachiman’s Fury: hits several nearby enemies (L1+R1, 3 Resolve)",
+    "tip": "Good first class; stay with the team and create space for revives."
+   },
+   {
+    "class": "Hunter",
+    "role": "Ranged damage",
+    "abilities": "Staggering Arrow (stuns a group), Explosive Arrow",
+    "ultimate": "Eye of Uchitsune: auto-targets several enemy heads",
+    "tip": "Uses the longbow; arrows are limited, save special arrows for big targets."
+   },
+   {
+    "class": "Ronin",
+    "role": "Support / healer",
+    "abilities": "Spirit Animal (summon a spirit dog), Healing Incense (heal allies nearby); can revive from a distance",
+    "ultimate": "Breath of Izanami: revives all downed allies",
+    "tip": "Stay close to teammates; strongest value on higher difficulties."
+   },
+   {
+    "class": "Assassin",
+    "role": "Stealth burst damage",
+    "abilities": "Toxic Vanish (vanish in a poison cloud), Group Vanish (team invisibility)",
+    "ultimate": "Shadow Strike: teleport-kill several targets",
+    "tip": "Thin enemies before the fight starts; invisibility lets you revive safely."
+   }
+  ],
+  "ultimate_targets_conflict": "Ultimates hit 3 targets (ProGameGuides) vs up to 5; upgrades likely explain it - say ’several’.",
+  "progression": {
+   "ki": "Ki = power level from equipped gear. Gear rewards cap around Ki 35 on Bronze, 80 on Silver, 105 on Gold; Ki 110 is the max, from weekly Nightmare challenges or reforging.",
+   "class_rank": "Each class levels separately with XP; rank 20 is the cap tied to the ’Self-Actualized’ / ’Ultimate Warrior’ trophies.",
+   "currencies": "Honor, Essence and Blessings (from dismantling gear) pay for reforging and rerolls.",
+   "best_starting_gear": "No reliable source names fixed ’best starter’ gear; gear drops scale with mission tier. Advice that is sourced: start as Samurai or Ronin, keep gear Ki level matched, Samurai favour defense/melee perks, Ronin favour healing/crowd control."
+  },
+  "how_to_join": {
+   "playstation": "Needs online play; Sony’s page says PlayStation Plus is required for Legends on PS4/PS5. Standalone Legends is also sold separately.",
+   "pc": "Director’s Cut on PC (May 16, 2024) includes Legends; you must sign in with a PSN account to play it (single-player does not need one). Cross-play with PS4/PS5 launched as a Beta and works when you invite friends through PSN.",
+   "trophies": "Legends trophies exist in the Director’s Cut list, but Living Legend (platinum) only needs base-game trophies (Epic Store description; PlayStation LifeStyle)."
+  }
+ },
+ "sources": [
+  "https://blog.hyperx.com/article/11073/the-max-level-in-ghost-of-tsushima-legends?amphtml=1",
+  "https://blog.playstation.com/?p=391021",
+  "https://kotaku.com/how-to-quickly-level-up-in-ghost-of-tsushima-s-co-op-mo-1845462414",
+  "https://progameguides.com/ghost-of-tsushima/ghost-of-tsushima-legends-classes-guide/",
+  "https://www.gameinformer.com/news/2024/05/06/psn-account-required-for-ghost-of-tsushimas-multiplayer-mode-on-pc-but-not-single",
+  "https://www.gameskinny.com/9b64u/ghost-of-tsushima-legends-classes-guide-how-to-master-each-class",
+  "https://www.gamespot.com/articles/ghost-of-tsushima-legends-raid-starts-today/1100-6483639/",
+  "https://www.playstation.com/en-ca/games/ghost-of-tsushima/legends/",
+  "https://www.thesixthaxis.com/2022/03/02/ghost-of-tsushima-legends-guide-tips-tricks-for-beginners/"
+ ]
+}

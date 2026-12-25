@@ -1,0 +1,166 @@
+{
+ "data": {
+  "general": {
+   "count": "16 Shinto shrines on Tsushima + 1 on Iki (Nakajima Shrine). The Iki shrine is not needed for the base ’Favor of the Kami’ trophy.",
+   "how_to_find": "Torii gates with a sign mark each entrance; liberating territory reveals ’?’ markers; the ’Wind of Charms’ technique makes the Guiding Wind point to shrines. None are missable.",
+   "reward_pattern": "Praying gives a Major charm, and each shrine also has trees yielding Wax Wood.",
+   "climb_pattern": "Each climb is a short platforming path with broken bridges: shimmy ledges, rope swings, squeeze gaps, and (on some) grappling-hook points. Falls usually just drop you back to an earlier point of the path."
+  },
+  "list": [
+   {
+    "name": "Golden Summit Shrine",
+    "region": "Izuhara (Ariake)",
+    "landmark": "Hill with golden trees just south (slightly east) of the Golden Temple; often the first shrine found",
+    "climb": "Easy, well-marked: wooden beams and winding trail, almost no tricky jumps.",
+    "charm": "Charm of Amaterasu",
+    "effect": "Kills restore a moderate amount of health."
+   },
+   {
+    "name": "Arrow Peak Shrine",
+    "region": "Izuhara (Azamo)",
+    "landmark": "Mountaintop north of Azamo Foothills / Sakimori Overlook, near Archer’s Rise; southernmost Izuhara shrine",
+    "climb": "From the burned bridge go around to the left of the sign, hop across a rock, then the path is mostly straight.",
+    "charm": "Charm of Inari",
+    "effect": "More supplies, predator hides, bamboo and yew wood when gathering (no combat bonus)."
+   },
+   {
+    "name": "Plum Blossom Shrine",
+    "region": "Izuhara (Komatsu)",
+    "landmark": "Slopes of Shigenori Peak, north of Komatsu Forge, beside the white tree from The Heavenly Strike tale",
+    "climb": "Straightforward, but a couple of burning pits must be jumped.",
+    "charm": "Charm of Kagu-Tsuchi",
+    "effect": "Extra damage while at 50% health or lower."
+   },
+   {
+    "name": "Spring Falls Shrine",
+    "region": "Izuhara (Komoda)",
+    "landmark": "Above Kukai Falls; entrance at the north end of the lake",
+    "climb": "Don’t take the cliff stairs; start on the left side of the lake and loop around the cliff face over mossy rocks to the top.",
+    "charm": "Charm of Mizu-no-Kami",
+    "effect": "Makes parries, perfect parries and perfect dodges easier to land (wider timing)."
+   },
+   {
+    "name": "Mending Rock Shrine",
+    "region": "Izuhara (Hiyoshi/Isomase)",
+    "landmark": "Isomase Coast, north of Hiyoshi Springs, a short way from Castle Kaneda",
+    "climb": "Follow the torii line from the mainland down the cliff: ledge shimmies, shaky wooden bridges, and a big final bridge gap to jump.",
+    "charm": "Charm of Okuninushi",
+    "effect": "Slowly regenerates health outside combat."
+   },
+   {
+    "name": "Winding Mountain Shrine",
+    "region": "Izuhara (Tsutsu)",
+    "landmark": "South of Komatsu Forge / south of Cloud Pass, beside Fallen Outpost",
+    "climb": "Needs the grappling hook. Jump off the end of the broken bridge, grapple the stump on the right, grapple the next stump, crawl under the rock, then climb to the peak.",
+    "charm": "Charm of Izanagi",
+    "effect": "Headshots have a 40% chance to give the arrow back."
+   },
+   {
+    "name": "Stone Dragon Shrine",
+    "region": "Izuhara (Kashine)",
+    "landmark": "West coast of Kashine, north of the Shipyard Outpost / destroyed shipyard",
+    "climb": "Needs the grappling hook (from ’The Iron Hook’ story tale); follow the path north.",
+    "charm": "Charm of Susanoo",
+    "effect": "Staggered enemies have a 30% chance to be knocked down."
+   },
+   {
+    "name": "Marsh Rock Shrine",
+    "region": "Toyotama",
+    "landmark": "South end of Toyotama, south of Firefly Marsh / northeast of Akashima; usually the first Toyotama shrine",
+    "climb": "Through the gates follow the path right to a dead end, hang on the vine-covered ledge on the right wall, then rope swings and rock squeezes.",
+    "charm": "Charm of Izanami",
+    "effect": "Iron Will revives you at 50% max health (when Iron Will triggers by spending Resolve)."
+   },
+   {
+    "name": "Scarlet Rock Shrine",
+    "region": "Toyotama (Umugi)",
+    "landmark": "South of the Field of Equinox Flowers, northeast of Umugi Cove",
+    "climb": "Skip the wooden walkway. Climb the rock with supplies on the right, use the hanging branch as a swing to the next branch, then branch-and-ledge jumps to the top.",
+    "charm": "Charm of Tsukuyomi",
+    "effect": "Assassinated enemies drop extra ammo or supplies."
+   },
+   {
+    "name": "Hazy Cliff Shrine",
+    "region": "Toyotama (Otsuna)",
+    "landmark": "Westernmost point of Otsuna, west of Forest Edge Camp / Kushi Temple on the sea cliffs",
+    "climb": "Follow the path and cross the broken bridges.",
+    "charm": "Charm of Ryuujin",
+    "effect": "Get one kunai back after a perfect dodge."
+   },
+   {
+    "name": "Lush Peak Shrine",
+    "region": "Toyotama (Yarikawa east coast)",
+    "landmark": "East coast, east/southeast of Yarikawa Stronghold (also described as north of Fort Mitodake)",
+    "climb": "Hardest Toyotama climb: many risky jumps and rope swings above crashing waves; easy to fall into the sea here.",
+    "charm": "Charm of Shinatsuhiko",
+    "effect": "After you stagger an enemy, your melee attacks can’t be interrupted for 6 seconds."
+   },
+   {
+    "name": "Cloud Ridge Shrine",
+    "region": "Toyotama",
+    "landmark": "North of Urashima’s Village, a bit north of Lush Peak, by the Duel of Crashing Waves spot",
+    "climb": "Starts at the coast; rope swings and rock climbs over rough water up to the peak.",
+    "charm": "Charm of Azumi-no-Isora",
+    "effect": "Arrows make no sound on impact."
+   },
+   {
+    "name": "Turtle Rock Shrine",
+    "region": "Toyotama (Kushi)",
+    "landmark": "Centre of Toyotama, up the mountain north of Old Toyotama Hills",
+    "climb": "Mountain climb with many grappling-hook points (hook required).",
+    "charm": "Charm of Hoori-no-Mikoto",
+    "effect": "Assassinating from tall grass keeps you hidden."
+   },
+   {
+    "name": "Frost Cliff Shrine",
+    "region": "Kamiagata (Kin)",
+    "landmark": "Small peninsula on Kin’s east coast, east of Kin Village",
+    "climb": "Snowy parkour route; footing varies.",
+    "charm": "Charm of Nigihayahi-no-Mikoto",
+    "effect": "Moderate damage bonus while at full health."
+   },
+   {
+    "name": "Crane Mountain Shrine",
+    "region": "Kamiagata (Sago)",
+    "landmark": "Mountain overlooking Fort Kikuchi, west of Bitter Hills (from Kin Sanctuary head west-southwest to the torii)",
+    "climb": "Standard climb, no special tool noted.",
+    "charm": "Charm of Ikazuchi-no-Kami",
+    "effect": "Terrify effects from perks/abilities are 25% more likely."
+   },
+   {
+    "name": "Snowlit Peak Shrine",
+    "region": "Kamiagata (northern Jogaku)",
+    "landmark": "Northernmost shrine, north of Mount Jogaku",
+    "climb": "Fairly standard despite the snow.",
+    "charm": "Charm of Takemikazuchi",
+    "effect": "Small melee damage boost for a few seconds after a kill."
+   },
+   {
+    "name": "Nakajima Shrine",
+    "region": "Iki Island (southeast tip, on Nakajima Island)",
+    "landmark": "Reached on foot (no swim); start at the shrine sign and squeeze between the rocks behind it",
+    "climb": "Hook-and-pull a tree to fell it and climb across; branch jumps past a small pool; ledges and several grapple points; rope swings and a rope/log walk; a squeeze hole by a lit lamp; the last stretch is broken: drop to the lower-left ledges, cross the log, grapple up, jump to the ledge by the shrine.",
+    "charm": "Charm of Reflexive Sight",
+    "effect": "When an enemy is about to detect you, your aim snaps/focuses onto them so you can shoot first (stealth aid)."
+   }
+  ],
+  "conflicts": [
+   "GamesRadar swaps the Frost Cliff and Crane Mountain charms; GameSpot, Sportskeeda, GamerGuides and PushSquare agree Frost Cliff = Nigihayahi-no-Mikoto and Crane Mountain = Ikazuchi-no-Kami (used here).",
+   "samurai-gamers puts Frost Cliff/Crane Mountain ’north of Mount Jogaku’ and Snowlit Peak ’east of Fort Kikuchi’; GameSpot, GamesRadar and Sportskeeda contradict it (used theirs).",
+   "Act availability: Winding Mountain and Stone Dragon under Act 2 (grappling hook needed), while they sit geographically in Izuhara.",
+   "Nakajima Shrine sword kit name: ’Masahira’s Bite’ vs ’Mashira’s Bite’ - not verified; charm name only from GameSpot; effect agreed by both."
+  ]
+ },
+ "sources": [
+  "https://Gamespot.com/articles/ghost-of-tsushima-shinto-shrine-guide-all-16-locat/1100-6479856/",
+  "https://Www.Gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-shinto-shrine-guide/1100-6495385/",
+  "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+  "https://ghostoftsushima.wiki.fextralife.com/Shinto+Shrines",
+  "https://pushsquare.com/guides/ghost-of-tsushima-best-charms-and-where-to-find-them",
+  "https://samurai-gamers.com/ghost-of-tsushima/all-shinto-shrine-locations/",
+  "https://www.gamepressure.com/ghost-of-tsushima/nakajima-shrine/zfee4a",
+  "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/guide/equipment/major-charms",
+  "https://www.powerpyx.com/ghost-of-tsushima-all-shinto-shrines-locations/",
+  "https://www.sportskeeda.com/esports/all-shinto-shrines-ghost-tsushima"
+ ]
+}
