@@ -519,7 +519,7 @@ and 28 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, s
 - **Pictures** are FromSoftware and Bandai Namco's own, from PlayStation Blog and Xbox Wire (`public/aaa/elden-ring/photos/`, full size and
   `-s` for cards). The map and the icons are the game's.
 - Your own screenshots: drop `app/sections/aaa/shots/elden-ring/<name>.webp`; names in `docs/triple-a/elden-ring-shots.md`. Any pin's name works.
-- `node --test tests/elden-ring.test.mjs` checks the weapon sums, the classes, that every thing has a place and a picture, and the save check.
+- `node --test tests/elden-ring.test.mjs` checks the weapon sums, the classes, what a level costs, what you can carry, who you can meet online, that every thing has a place and a picture, and the save check.
 
 ## Hollow Knight and Silksong
 
