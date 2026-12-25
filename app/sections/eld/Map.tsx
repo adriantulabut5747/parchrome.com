@@ -1,0 +1,28 @@
+// The Elden Ring map page.
+import { GameMap, Page, Section, Tips } from '~/sections/aaa';
+import { CHECKED, ELD } from './data';
+import { KINDS, PINS, SHEETS } from './map';
+
+const SOURCES = [
+  ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'], ['MapGenie: Elden Ring', 'https://mapgenie.io/elden-ring'],
+  ['Maxroll: Golden Seeds', 'https://maxroll.gg/elden-ring/guides/golden-seed-locations'], ['Game Checklists: Golden Seeds', 'https://game-checklists.com/elden-ring/all-golden-seeds/'],
+  ['Prima Games: fragments and spirit ashes', 'https://primagames.com/gaming/all-scadutree-fragment-and-revered-spirit-ash-locations-in-elden-ring-shadow-of-the-erdtree'], ['Gameranx: fake walls', 'https://gameranx.com/features/id/292789'],
+  ['Dot Esports: fake walls', 'https://dotesports.com/general/news/all-illusory-wall-locations-in-elden-ring'], ['Dot Esports: the best order', 'https://dotesports.com/general/news/best-progression-route-and-boss-order-in-elden-ring'],
+  ['GamerTweak: level for each area', 'https://gamertweak.com/recommended-level-elden-ring'], ['CharlieIntel: levels, with the expansion', 'https://charlieintel.com/games/elden-ring-progression-best-route-recommended-levels-311691'],
+] as const;
+
+export function Map() {
+  return (
+    <Page game={ELD} checked={CHECKED} title="Map" art="/aaa/elden-ring/photos/erdtree.webp" intro="Every grace, seed, tear, boss and fake wall, on the game’s own map. Tick what you have, and it stays ticked on this device." sources={SOURCES} noButtons>
+      <Section id="map" title="All places" sub="Tap a pin to see how to get there and what you get."><GameMap sheets={SHEETS} kinds={KINDS} pins={PINS} /></Section>
+      <Section id="tips" title="Do it faster" sub="How to use the map without losing an evening to it.">
+        <Tips tips={[
+          ['Map pieces first', 'When you reach a new area, follow the road to its pillar and take the map piece. The empty map already shows the pillar.'],
+          ['Seeds, then tears', 'More flasks help every build. Show only seeds and tears, and clear the area you are in before its big boss.'],
+          ['Read the level on a grace', 'Each grace says the level and weapon that suit its area. If you are far under it, turn around and come back later.'],
+          ['In the Land of Shadow', 'Your level matters less there. Take fragments and spirit ashes before you fight the big bosses.'],
+        ]} />
+      </Section>
+    </Page>
+  );
+}
