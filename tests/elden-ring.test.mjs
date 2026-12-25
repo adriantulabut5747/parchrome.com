@@ -215,3 +215,12 @@ test('the numbers Google shows for our pages are the real ones', () => {
   const c = say['tools/checklist']; for (const w of [json('bosses.json').areas.flatMap(a => a.list).length, json('quests.json').length, json('pins.json').filter(p => p.kind === 'grace').length]) assert.ok(c.includes(w + ' '), String(w));
   for (const [k, d] of Object.entries(say)) assert.ok(d.length >= 60 && d.length <= 175, k);
 });
+
+test('the menu lists every tool and every guide', () => {
+  const nav = JSON.parse(readFileSync(new URL('../app/data/game-nav.json', import.meta.url), 'utf8'))['elden-ring'].groups;
+  const listed = new Set(nav.flatMap(g => [g.link, ...g.pages.map(p => p.link)]));
+  const routes = readFileSync(new URL('../app/routes.ts', import.meta.url), 'utf8');
+  const ours = [...routes.matchAll(/route\('(elden-ring\/(?:tools|guides)\/[\w-]+)'/g)].map(m => '/' + m[1]);
+  assert.equal(ours.length, 43);
+  for (const at of ours) assert.ok(listed.has(at), at + ' is not in the menu');
+});
