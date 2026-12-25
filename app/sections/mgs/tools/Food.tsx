@@ -20,7 +20,7 @@ export function Food() {
         <div className="aa-tools"><Search what="a food or an area" value={q} set={setQ} /><Seg label="Kind" items={SORTS} value={sort} pick={setSort} /></div>
         <div className="mg-bar"><Seg label="Order" items={[['story', 'Story order'], ['best', 'Best first']] as const} value={by} pick={setBy} /></div>
         <Done n={FOODS.filter(f => t.has(f.id)).length} of={FOODS.length} what="foods eaten" />
-        {rows.length ? <div className="mg-two"><Lines items={rows.map(f => ({ id: f.id, name: f.name, pin: f.id, side: <Fill n={f.fill} />, text: <><b className="mg-area">{f.area}</b> {f.how}{f.note && <span className="mg-how"> {f.note}</span>}{f.only && <span className="mg-only-t"> Only before {f.only}.</span>}</> }))} /></div> : <None clear={() => { setQ(''); setSort(''); }}>Nothing fits that.</None>}
+        {rows.length ? <div className="mg-two"><Lines items={rows.map(f => ({ id: f.id, name: f.name, pin: f.id, badge: <Fill n={f.fill} />, text: <><b className="mg-area">{f.area}</b> {f.how}{f.note && <span className="mg-how"> {f.note}</span>}{f.only && <span className="mg-only-t"> Only before {f.only}.</span>}</> }))} /></div> : <None clear={() => { setQ(''); setSort(''); }}>Nothing fits that.</None>}
       </Section>
       <Section id="carry" title="What to carry" sub="These fill nearly everything and never go bad, so keep them for a long fight.">
         <Cards items={[

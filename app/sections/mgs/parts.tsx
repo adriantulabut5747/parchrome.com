@@ -28,7 +28,7 @@ export function Cards({ items, tick, list }: { items: readonly Card[]; tick?: bo
   );
 }
 
-export interface Line { id: string; name: string; text?: ReactNode; tag?: string; side?: ReactNode; /** Its place on the map: a pin key at the end of the line. */ pin?: string; href?: string; link?: string }
+export interface Line { id: string; name: string; text?: ReactNode; tag?: string; /** Beside the name, like a small meter. */ badge?: ReactNode; side?: ReactNode; /** Nothing to tick off. */ fixed?: boolean; /** Its place on the map: a pin key at the end of the line. */ pin?: string; href?: string; link?: string }
 /** One line per thing, with a tick in front. */
 export function Lines({ items, list }: { items: readonly Line[]; list?: string }) {
   const t = useTicks(list);
@@ -37,8 +37,8 @@ export function Lines({ items, list }: { items: readonly Line[]; list?: string }
       const on = t.has(c.id);
       return (
         <li key={c.id + c.name} className={on ? 'is-done' : undefined}>
-          <Tick on={on} name={c.name} flip={() => t.toggle(c.id)} />
-          <div><b>{c.name}{c.tag && <small className="aa-tag">{c.tag}</small>}</b>{c.text && <p>{c.text}</p>}{c.href && isTool(c.href) && <a className="aa-link" {...to(c.href)}>{c.link ?? 'Show on the map'}<Icon n="go" /></a>}</div>
+          {c.fixed ? <span /> : <Tick on={on} name={c.name} flip={() => t.toggle(c.id)} />}
+          <div><b>{c.name}{c.tag && <small className="aa-tag">{c.tag}</small>}{c.badge}</b>{c.text && <p>{c.text}</p>}{c.href && isTool(c.href) && <a className="aa-link" {...to(c.href)}>{c.link ?? 'Show on the map'}<Icon n="go" /></a>}</div>
           {(c.side || c.pin) && <span className="mg-side">{c.side}{c.pin && <a className="mg-pin" {...to(mapLink(MG, c.pin))} aria-label={`${c.name} on the map`}><Icon n="pin" /></a>}</span>}
         </li>
       );

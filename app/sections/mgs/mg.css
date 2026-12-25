@@ -102,13 +102,41 @@
 }
 
 /* Food: how much STAMINA */
-.mg-fill { display: grid; justify-items: end; gap: 5px; min-width: 66px; }
+.mg-fill { display: inline-flex; align-items: center; gap: 7px; }
 .mg-fill i { display: flex; gap: 3px; }
-.mg-fill u { width: 13px; height: 7px; border-radius: 2px; background: #0b0c0e; box-shadow: var(--lb-ring-well); }
+.mg-fill u { width: 11px; height: 7px; border-radius: 2px; background: #0b0c0e; box-shadow: var(--lb-ring-well); }
 .mg-fill u.is-on { background: #c9ccd2; box-shadow: none; }
-.mg-fill small { font-size: 12px; line-height: 1; white-space: nowrap; color: var(--dim); }
+.mg-fill small { font-size: 12.5px; font-weight: 500; line-height: 1; white-space: nowrap; color: var(--dim); }
 .mg-fill.is-bad small { color: var(--lb-red-text); }
-.mg-fill.is-bad i { visibility: hidden; height: 0; }
+.mg-fill.is-bad i { display: none; }
 .mg-lines .mg-area { display: inline; font-size: inherit; font-weight: 600; color: #e4e6ea; }
 .mg-area::after { content: '.'; }
 .mg-only-t { color: #e8b45c; }
+
+.mg-stack { display: grid; gap: 12px; }
+.mg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.mg-chips li { padding: 9px 13px; border-radius: 7px; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: #e4e6ea; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+
+/* S rank: add up a score */
+.mg-score { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+.mg-score ul { display: grid; gap: 8px; }
+.mg-score button { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; border-radius: 8px; text-align: left; color: #fff; background: var(--lb-well); box-shadow: var(--lb-ring-well); transition: background-color .18s, box-shadow .18s, transform .12s; }
+.mg-score button[aria-pressed=true] { background: var(--lb-raise); box-shadow: var(--lb-ring-btn); }
+.mg-score button:active { transform: translateY(1px); }
+.mg-score b { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.35; }
+.mg-score button small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--dim); }
+.mg-score em { font: 900 14px/1 var(--orb); color: #e4e6ea; }
+.mg-box { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 5px; color: transparent; background: #08090b; box-shadow: var(--lb-ring-well); }
+.mg-box .aa-i { width: 14px; height: 14px; }
+[aria-pressed=true] > .mg-box { color: #fff; }
+.mg-score > div { position: sticky; top: 100px; padding: 20px; }
+.mg-score > div p { font-size: 13.5px; color: var(--dim); }
+.mg-score strong { display: block; margin: 6px 0 14px; font: 900 34px/1.1 var(--orb); color: #fff; }
+.mg-score i { display: block; height: 8px; border-radius: 4px; overflow: hidden; background: #08090b; box-shadow: var(--lb-ring-well); }
+.mg-score i u { display: block; height: 100%; background: #c9ccd2; transition: width .3s ease-out; }
+.mg-score > div small { display: block; margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: #c9ccd1; }
+@container aa (max-width: 860px) { .mg-score { grid-template-columns: minmax(0, 1fr); } .mg-score > div { position: static; } }
+@media (prefers-reduced-motion: reduce) { .mg-score i u, .mg-score button { transition: none; } }
+.mg-last { display: flex; gap: 8px; margin-top: 8px; font-weight: 600; color: #e8b45c; }
+.mg-last .aa-i { flex: none; width: 17px; height: 17px; margin-top: 2px; }
+.mg-cards + .mg-cards { margin-top: 12px; }

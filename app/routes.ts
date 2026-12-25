@@ -27,9 +27,12 @@ export default [
     route('metal-gear', 'routes/mgs/lobby.tsx', { id: 'mgs-lobby' }),
     route('metal-gear/map', 'routes/mgs/map.tsx', { id: 'mgs-map' }),
     route('metal-gear/tools', 'routes/mgs/tools/index.tsx', { id: 'mgs-tools' }),
+    route('metal-gear/tools/no-alert', 'routes/mgs/tools/no-alert.tsx', { id: 'mgs-no-alert' }),
+    route('metal-gear/tools/bosses', 'routes/mgs/tools/bosses.tsx', { id: 'mgs-bosses' }),
     route('metal-gear/tools/camo', 'routes/mgs/tools/camo.tsx', { id: 'mgs-camo' }),
     route('metal-gear/tools/radio', 'routes/mgs/tools/radio.tsx', { id: 'mgs-radio' }),
     route('metal-gear/tools/food', 'routes/mgs/tools/food.tsx', { id: 'mgs-food' }),
+    route('metal-gear/tools/s-rank', 'routes/mgs/tools/s-rank.tsx', { id: 'mgs-s-rank' }),
   ]),
   layout('routes/cr/layout.tsx', [
     route('clash-royale', 'routes/cr/tool.tsx', { id: 'cr-lobby' }),

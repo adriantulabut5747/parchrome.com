@@ -509,9 +509,12 @@
         {"name": "Metal Gear Lobby", "tags": "Metal Gear Solid V · Snake Eater Delta", "link": "/metal-gear/", "k": "mgs mgsv mgs5 phantom pain mgs3 snake eater delta big boss kojima konami"},
         {"name": "Metal Gear Map", "tags": "Invoices · Blueprints · Kerotan · GA-KO", "link": "/metal-gear/map", "k": "mgs mgsv mgs5 mgs3 delta frogs ducks fast travel collectibles animals"},
         {"name": "Metal Gear Tools", "tags": "Every tool", "link": "/metal-gear/tools/", "k": "mgs mgsv mgs3"},
+        {"name": "No Alert Run", "tags": "The way through unseen, and what you get", "link": "/metal-gear/tools/no-alert", "k": "mgs no alert stealth camo no traces perfect stealth no kills foxhound rank route walkthrough"},
+        {"name": "Boss Rewards", "tags": "Every boss without killing, and the camo", "link": "/metal-gear/tools/bosses", "k": "mgs3 delta boss non lethal stamina ocelot pain fear end fury sorrow volgin shagohod camouflage"},
         {"name": "Camo Helper", "tags": "What to wear in each area, and all 59 camos", "link": "/metal-gear/tools/camo", "k": "mgs3 delta camo camouflage face paint uniform index stealth ghillie spider snake"},
         {"name": "Radio Numbers", "tags": "Healing, cancel an alert, fire support and doors", "link": "/metal-gear/tools/radio", "k": "mgs3 delta radio frequency frequencies codec healing cancel alert fire support"},
-        {"name": "Food List", "tags": "All 48: where they are and what they do", "link": "/metal-gear/tools/food", "k": "mgs3 delta food stamina gastronome tsuchinoko calorie mate mushroom poison ez gun"}
+        {"name": "Food List", "tags": "All 48: where they are and what they do", "link": "/metal-gear/tools/food", "k": "mgs3 delta food stamina gastronome tsuchinoko calorie mate mushroom poison ez gun"},
+        {"name": "S Rank Routes", "tags": "The simplest way through every mission", "link": "/metal-gear/tools/s-rank", "k": "mgsv s rank 130000 points missions phantom pain elite trophy raiden"}
       ]
     },
     {
