@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 04:48 UTC
+Last active: 2026-12-25 04:56 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -62,6 +62,7 @@ Last active: 2026-12-25 04:48 UTC
 - ItemFor, for all games: the answer card now stays in view on a PC while you scroll the names, and on a phone it opens right under the name you tapped (it used to open at the top, out of sight). A name without a picture lines up with the others. Nothing to change on your side
 - GameMap, for all games: a link to one place (`?pin=`, `?q=`) now lands on the map instead of where the page was left on a PC, the glide to a place no longer jumps first on a slow device, and Escape leaves full screen. New small helper `forgetScroll()` in ui.tsx
 - The box with a path and a Copy button, for all games: on a phone the tag ("To be confirmed", "Windows") stands above the path, so Copy stays beside it
+- For all games, in aaa.css: a small title inside a guide has its space above again, and on a PC the Tab key never stops on something hidden under the top bar
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
 
 ## Not proven
