@@ -65,9 +65,16 @@ export default [
     route('elden-ring/map', 'routes/eld/map.tsx', { id: 'elden-ring-map' }),
     route('elden-ring/tools', 'routes/eld/tools.tsx', { id: 'elden-ring-tools' }),
     route('elden-ring/tools/bosses', 'routes/eld/bosses.tsx', { id: 'elden-ring-tools-bosses' }),
+    route('elden-ring/tools/quests', 'routes/eld/quests.tsx', { id: 'elden-ring-tools-quests' }),
   ]),
   layout('routes/hk/layout.tsx', [
     route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
+    route('hollow-knight/tools', 'routes/hk/tools.tsx', { id: 'hk-tools' }),
+    route('hollow-knight/tools/sea-of-sorrow', 'routes/hk/sea-of-sorrow.tsx', { id: 'hk-sea-of-sorrow' }),
+    route('hollow-knight/tools/last-judge', 'routes/hk/last-judge.tsx', { id: 'hk-last-judge' }),
+    route('hollow-knight/tools/crests', 'routes/hk/crests.tsx', { id: 'hk-crests' }),
+    route('hollow-knight/tools/mods', 'routes/hk/mods.tsx', { id: 'hk-mods' }),
+    route('hollow-knight/tools/save-check', 'routes/hk/save-check.tsx', { id: 'hk-save-check' }),
   ]),
   layout('routes/got/layout.tsx', [
     route('ghost-of-tsushima', 'routes/got/lobby.tsx', { id: 'got-lobby' }),
