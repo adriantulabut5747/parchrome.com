@@ -34,3 +34,20 @@ type GotProps = Omit<PageProps, 'game' | 'checked' | 'xboxName'> & { checked?: s
 export const GotPage = ({ checked = CHECKED, ...p }: GotProps) => <Page game={GOT} checked={checked} xboxName={XBOX} {...p} />;
 
 export const src = (...list: Source[]) => list;
+
+const SITE: Record<string, string> = {
+  'powerpyx.com': 'PowerPyx', 'fextralife.com': 'Fextralife wiki', 'gamespot.com': 'GameSpot', 'gamesradar.com': 'GamesRadar', 'pushsquare.com': 'Push Square',
+  'samurai-gamers.com': 'Samurai Gamers', 'gamerguides.com': 'Gamer Guides', 'gamepressure.com': 'Gamepressure', 'gamingbolt.com': 'GamingBolt', 'thegamer.com': 'TheGamer',
+  'sportskeeda.com': 'Sportskeeda', 'fandom.com': 'Ghost of Tsushima fan wiki', 'collider.com': 'Collider', 'segmentnext.com': 'SegmentNext', 'playstation.com': 'PlayStation',
+  'nexusmods.com': 'Nexus Mods', 'nixxes.com': 'Nixxes', 'steamdb.info': 'SteamDB', 'wikipedia.org': 'Wikipedia', 'twinfinite.net': 'Twinfinite', 'kotaku.com': 'Kotaku',
+  'gameskinny.com': 'GameSkinny', 'steamdeckhq.com': 'Steam Deck HQ', 'digitec.ch': 'Digitec', 'beebom.com': 'Beebom', 'pcgamer.com': 'PC Gamer', 'epicgames.com': 'Epic Games Store',
+  'gamingonlinux.com': 'GamingOnLinux', 'primagames.com': 'Prima Games', 'gamerant.com': 'Game Rant', 'shacknews.com': 'Shacknews', 'inverse.com': 'Inverse',
+};
+/** A source's name from its address: the site, then the page's own words. */
+export function named(url: string): Source {
+  const u = new URL(url), host = u.hostname.toLowerCase().replace(/^www\./, ''), site = Object.entries(SITE).find(([d]) => host.endsWith(d))?.[1] ?? host;
+  const last = decodeURIComponent(u.pathname.split('/').filter(x => x && !/^\d|^z[0-9a-f]{4,}$|^1100-/.test(x)).pop() ?? '').replace(/^ghost-of-tsushima-?/i, '').replace(/[-+_]/g, ' ').replace(/\.html?$/, '').trim();
+  return [last ? `${site}: ${last[0].toUpperCase()}${last.slice(1)}` : site, url];
+}
+/** Sources from a data file's list of addresses, one per page, sorted by site. */
+export const sources = (urls: readonly string[]) => [...new Map(urls.map(x => [x.toLowerCase().replace(/^https:\/\/(www\.)?/, ''), x])).values()].map(named).sort((a, b) => a[0].localeCompare(b[0]));

@@ -504,6 +504,12 @@
       ]
     },
     {
+      "name": "Metal Gear", "game": "metal-gear", "icon": "/aaa/metal-gear/icon.webp",
+      "pages": [
+        {"name": "Metal Gear Lobby", "tags": "Metal Gear Solid V · Snake Eater Delta", "link": "/metal-gear/", "k": "mgs mgsv mgs5 phantom pain mgs3 snake eater delta big boss kojima konami"}
+      ]
+    },
+    {
       "name": "Tekken 8",
       "game": "tekken",
       "icon": "/icons/tekken.jpg",
@@ -564,6 +570,7 @@
         {"name": "GTA 5 Lobby", "tags": "Map · Cheats · Heists · Mods", "link": "/gta-5/", "k": "gta gta5 gtav grand theft auto rockstar"},
         {"name": "GTA 5 Map", "tags": "Spaceship parts · Letter scraps · Stunt jumps", "link": "/gta-5/map", "k": "collectibles locations peyote mosaics"},
         {"name": "GTA 5 Tools", "tags": "Every tool", "link": "/gta-5/tools/", "k": "gta5"},
+        {"name": "GTA 5 Guides", "tags": "Every guide", "link": "/gta-5/guides/", "k": "gta5 articles"},
         {"name": "GTA 5 Cheats", "tags": "Every code for your console, PC or phone", "link": "/gta-5/tools/cheats", "k": "gta5 cheats"},
         {"name": "GTA 5 Heist Planner", "tags": "Every plan and crew, with what you take home", "link": "/gta-5/tools/heists", "k": "gta5 heist planner"},
         {"name": "GTA 5 Stock Market", "tags": "What to buy before each Lester mission", "link": "/gta-5/tools/stocks", "k": "gta5 stock market"},
@@ -571,7 +578,26 @@
         {"name": "GTA 5 Secrets", "tags": "UFOs, the ghost, the mural and the Hatch", "link": "/gta-5/tools/secrets", "k": "gta5 secrets"},
         {"name": "GTA 5 Murder Mystery", "tags": "Solved step by step, with the reward", "link": "/gta-5/tools/murder-mystery", "k": "gta5 murder mystery"},
         {"name": "GTA 5 Mods", "tags": "The best ones, and three ready packs", "link": "/gta-5/tools/mods", "k": "gta5 mods"},
-        {"name": "GTA 5 Save Check", "tags": "See what you still miss for 100%", "link": "/gta-5/tools/save-check", "k": "gta5 save check"}
+        {"name": "GTA 5 Can I Run It", "tags": "Check your PC, and pick Legacy or Enhanced", "link": "/gta-5/tools/can-i-run-it", "k": "gta5 can i run it"},
+        {"name": "GTA 5 Fix My Game", "tags": "Crashes, stutter, weak PCs and Steam Deck", "link": "/gta-5/tools/fix", "k": "gta5 fix my game"},
+        {"name": "GTA 5 Save Check", "tags": "See what you still miss for 100%", "link": "/gta-5/tools/save-check", "k": "gta5 save check"},
+        {"name": "GTA 5 Save Files", "tags": "Where your saves are, and how to swap them", "link": "/gta-5/tools/save-files", "k": "gta5 save files"},
+        {"name": "GTA 5 What Is It For", "tags": "Tap a find and see what it does", "link": "/gta-5/tools/items", "k": "gta5 what is it for"},
+        {"name": "First Hours", "tags": "What to do first, and what can wait", "link": "/gta-5/guides/first-hours", "k": "gta5 gta guide"},
+        {"name": "Tips", "tags": "Short ones the game never tells you", "link": "/gta-5/guides/tips", "k": "gta5 gta guide"},
+        {"name": "Common Mistakes", "tags": "Four of them can’t be undone", "link": "/gta-5/guides/mistakes", "k": "gta5 gta guide"},
+        {"name": "Controls", "tags": "Every button, drawn as yours", "link": "/gta-5/guides/shortcuts", "k": "gta5 gta guide"},
+        {"name": "Getting Rich", "tags": "What pays, and what is worth buying", "link": "/gta-5/guides/money", "k": "gta5 gta guide"},
+        {"name": "The Endings", "tags": "What each choice costs. Spoilers stay hidden", "link": "/gta-5/guides/endings", "k": "gta5 gta guide"},
+        {"name": "Road to 100%", "tags": "What counts, in the quickest order", "link": "/gta-5/guides/100-percent", "k": "gta5 gta guide"},
+        {"name": "Collectibles", "tags": "What they are for and where to start", "link": "/gta-5/guides/collectibles", "k": "gta5 gta guide"},
+        {"name": "Stunt Jumps", "tags": "All 50, with a list to tick", "link": "/gta-5/guides/stunt-jumps", "k": "gta5 gta guide"},
+        {"name": "Rampages", "tags": "All five, with gold", "link": "/gta-5/guides/rampages", "k": "gta5 gta guide"},
+        {"name": "Store Robberies", "tags": "Do it clean, and don’t lose count", "link": "/gta-5/guides/stores", "k": "gta5 gta guide"},
+        {"name": "Gold Medals", "tags": "Flight school, shooting, races, triathlon", "link": "/gta-5/guides/gold-medals", "k": "gta5 gta guide"},
+        {"name": "Achievements", "tags": "The quick ones, and the ones you can miss", "link": "/gta-5/guides/achievements", "k": "gta5 gta guide"},
+        {"name": "Epsilon Program", "tags": "Eight missions and $2.1 million", "link": "/gta-5/guides/epsilon", "k": "gta5 gta guide"},
+        {"name": "Coming Back", "tags": "The buttons and the story so far", "link": "/gta-5/guides/coming-back", "k": "gta5 gta guide"}
       ]
     },
     {
@@ -587,15 +613,24 @@
       ]
     },
     {
-      "name": "Ghost of Tsushima", "game": "ghost-of-tsushima", "icon": "/aaa/ghost-of-tsushima/icon.webp",
+      "name": "Hollow Knight", "game": "hollow-knight", "icon": "/aaa/hollow-knight/icon.svg",
       "pages": [
-        {"name": "Ghost of Tsushima Lobby", "tags": "Map · Mythic Tales · Duels · Armor", "link": "/ghost-of-tsushima/", "k": "ghost of tsushima got jin sakai sucker punch directors cut iki island"}
+        {"name": "Hollow Knight Lobby", "tags": "Hollow Knight · Silksong · Sea of Sorrow", "link": "/hollow-knight/", "k": "hollow knight silksong hornet team cherry hallownest pharloom sea of sorrow"},
+        {"name": "Sea of Sorrow", "tags": "How to start it, the bells, the crest and five bosses", "link": "/hollow-knight/tools/sea-of-sorrow", "k": "silksong hollow knight sea of sorrow"},
+        {"name": "Silksong Last Judge", "tags": "The boss that stops most players, step by step", "link": "/hollow-knight/tools/last-judge", "k": "silksong hollow knight last judge"},
+        {"name": "Silksong Crests", "tags": "Where each one is and what opens it", "link": "/hollow-knight/tools/crests", "k": "silksong hollow knight crests"},
+        {"name": "Silksong Mods", "tags": "Silksong mods, what they need and how to install them", "link": "/hollow-knight/tools/mods", "k": "silksong hollow knight mods"},
+        {"name": "Hollow Knight Save Check", "tags": "See what you still miss", "link": "/hollow-knight/tools/save-check", "k": "hollow knight save file analyzer completion 112 charms checklist"}
       ]
     },
     {
-      "name": "Hollow Knight", "game": "hollow-knight", "icon": "/aaa/hollow-knight/icon.svg",
+      "name": "Ghost of Tsushima", "game": "ghost-of-tsushima", "icon": "/aaa/ghost-of-tsushima/icon.webp",
       "pages": [
-        {"name": "Hollow Knight Lobby", "tags": "Hollow Knight · Silksong · Sea of Sorrow", "link": "/hollow-knight/", "k": "hollow knight silksong hornet team cherry hallownest pharloom sea of sorrow"}
+        {"name": "Ghost of Tsushima Lobby", "tags": "Map · Mythic Tales · Duels · Armor", "link": "/ghost-of-tsushima/", "k": "ghost of tsushima got jin sakai sucker punch directors cut iki island"},
+        {"name": "Ghost of Tsushima Map", "tags": "Fox dens · Hot springs · Bamboo strikes", "link": "/ghost-of-tsushima/map", "k": "collectibles locations inari shrines haiku lighthouses pillars of honor iki sanctuaries archery"},
+        {"name": "Ghost of Tsushima Legends Solved", "tags": "Every Mythic Tale: the drawing, the place, each step and the reward", "link": "/ghost-of-tsushima/tools/mythic-tales", "k": "mythic tales"},
+        {"name": "Ghost of Tsushima Shrine Climbs", "tags": "All 17 Shinto shrines: the way up and the charm at the top", "link": "/ghost-of-tsushima/tools/shrines", "k": "shrines"},
+        {"name": "Ghost of Tsushima Duels", "tags": "All 25 duels and the Iki fights: best stance and one tip each", "link": "/ghost-of-tsushima/tools/duels", "k": "duels"}
       ]
     }
   ]

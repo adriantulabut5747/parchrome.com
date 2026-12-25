@@ -246,18 +246,18 @@
 {"id": "golden-7", "x": 0.6556, "y": 0.2514, "name": "Golden peyote for Saturday", "how": "High in the hills north-west of Grapeseed. The last one, and the most important.", "gets": "You play as Bigfoot. This one also starts the hunt for the Beast.", "needs": "On a Saturday, from 5:30 to 8:00 in the morning, in fog or snow."}
 ],
 "cash": [
-{"id": "cash-1", "x": 0.3744, "y": 0.1343, "name": "Plane tail west of Paleto Bay", "how": "In front of the broken tail of a plane on the sea floor.", "gets": "$-1, with weapons and armor around it.", "needs": "Swim down 27 m. Scuba gear or a submarine."},
+{"id": "cash-1", "x": 0.3725, "y": 0.1389, "name": "Plane tail west of Paleto Bay", "how": "In front of the broken tail of a plane on the sea floor.", "gets": "$12,000, with weapons and armor around it.", "needs": "Swim down 32 m. Scuba gear or a submarine."},
 {"id": "cash-2", "x": 0.8263, "y": 0.1495, "name": "Small plane north-east of the map", "how": "Under the wreck of a small plane.", "gets": "$8,000, with weapons and armor around it.", "needs": "Swim down 49 m. Scuba gear or a submarine."},
 {"id": "cash-3", "x": 0.9299, "y": 0.3774, "name": "Truck wreck east of Humane Labs", "how": "Inside the blue container beside the truck. One of the deepest.", "gets": "$10,000, with weapons and armor around it.", "needs": "Swim down 47 m. Scuba gear or a submarine."},
-{"id": "cash-4", "x": 0.1315, "y": 0.3714, "name": "Cargo plane off North Chumash", "how": "Swim in through the opening under the cargo plane.", "gets": "$-1, with weapons and armor around it.", "needs": "Swim down 36 m. Scuba gear or a submarine."},
-{"id": "cash-5", "x": 0.1417, "y": 0.4242, "name": "Tug boat off Lago Zancudo", "how": "On top of the sunken tug boat, with weapons around it.", "gets": "$-1, with weapons and armor around it.", "needs": "Swim down 39 m. Scuba gear or a submarine."},
+{"id": "cash-4", "x": 0.1338, "y": 0.372, "name": "Cargo plane off North Chumash", "how": "Swim in through the opening under the cargo plane.", "gets": "$12,500, with weapons and armor around it.", "needs": "Swim down 31 m. Scuba gear or a submarine."},
+{"id": "cash-5", "x": 0.1406, "y": 0.423, "name": "Tug boat off Lago Zancudo", "how": "On top of the sunken tug boat, with weapons around it.", "gets": "$9,000, with weapons and armor around it.", "needs": "Swim down 35 m. Scuba gear or a submarine."},
 {"id": "cash-6", "x": 0.1773, "y": 0.7076, "name": "Old submarine off Pacific Bluffs", "how": "On top of the rusty submarine, beside its hatch. The richest one.", "gets": "$25,000, with weapons and armor around it.", "needs": "Swim down 20 m. Scuba gear or a submarine."},
-{"id": "cash-7", "x": 0.8171, "y": 0.6967, "name": "Cargo plane by the eastern islands", "how": "Through the hole in the side of the plane, then look inside.", "gets": "$-1, with weapons and armor around it.", "needs": "Swim down 30 m. Scuba gear or a submarine."},
-{"id": "cash-8", "x": 0.7649, "y": 0.7839, "name": "Paddle steamer, south-east islands", "how": "Under the paddle wheel on the east side of the wreck.", "gets": "$12,000, with weapons and armor around it.", "needs": "Swim down 23 m. Scuba gear or a submarine."},
-{"id": "cash-9", "x": 0.5066, "y": 0.8561, "name": "Sunken barge near the arena", "how": "In shallow water on the old barge. The easiest one, no scuba gear needed.", "gets": "$-1, with weapons and armor around it.", "needs": "Swim down 13 m. Scuba gear or a submarine."},
+{"id": "cash-7", "x": 0.8156, "y": 0.6947, "name": "Cargo plane by the eastern islands", "how": "Through the hole in the side of the plane, then look inside.", "gets": "$20,000, with weapons and armor around it.", "needs": "Swim down 13 m. Scuba gear or a submarine."},
+{"id": "cash-8", "x": 0.7649, "y": 0.7839, "name": "Paddle steamer, south-east islands", "how": "Under the paddle wheel on the east side of the wreck.", "gets": "$7,000 or more, with weapons and armor around it.", "needs": "Swim down 23 m. Scuba gear or a submarine."},
+{"id": "cash-9", "x": 0.5067, "y": 0.8546, "name": "Sunken barge near the arena", "how": "In shallow water on the old barge. The easiest one, no scuba gear needed.", "gets": "$7,500, with weapons and armor around it.", "needs": "Swim down 6 m."},
 {"id": "cash-10", "x": 0.668, "y": 0.9119, "name": "Jet wreck south of the Terminal", "how": "Under the wing at the tail of the plane.", "gets": "$16,500, with weapons and armor around it.", "needs": "Swim down 48 m. Scuba gear or a submarine."},
-{"id": "cash-11", "x": 0.4603, "y": 0.9003, "name": "Shipwreck south of Elysian Island", "how": "Inside the wreck, on the floor between the seaweed.", "gets": "$-1, with weapons and armor around it.", "needs": "Swim down 17 m. Scuba gear or a submarine."},
-{"id": "cash-12", "x": 0.3645, "y": 0.2722, "name": "Altruist camp, Mount Chiliad", "how": "Bring three or four hitchhikers to the camp with Trevor and shoot your way out. Then look around the first houses.", "gets": "Four cases with $25,000 each.", "needs": "Trevor, and the shootout at the end of his deliveries."}
+{"id": "cash-11", "x": 0.4644, "y": 0.9026, "name": "Shipwreck south of Elysian Island", "how": "Inside the wreck, on the floor between the seaweed.", "gets": "$11,000, with weapons and armor around it.", "needs": "Swim down 21 m. Scuba gear or a submarine."},
+{"id": "cash-12", "x": 0.3645, "y": 0.2722, "name": "Altruist camp, Mount Chiliad", "how": "Bring four people from random events to the camp with Trevor. The fourth time you have to shoot your way out. Then look around the first houses.", "gets": "Four cases with $25,000 each.", "needs": "Trevor, and the shootout at the end of his deliveries."}
 ],
 "car": [
 {"id": "car-adder", "x": 0.4049, "y": 0.6915, "name": "Adder", "how": "Parked on Portola Drive in Rockford Hills, in front of the clothes store. It isn't there every time, so drive around the block and look again.", "gets": "One of the fastest cars of the story. Normally $1,000,000."},
@@ -531,5 +531,15 @@
 {"id": "re-simeon", "x": 0.4749, "y": 0.7597, "name": "Simeon at his shop", "how": "He is still angry about his window. Kill his men.", "needs": "Michael or Franklin, only between Friend Request and The Jewel Store Job."},
 {"id": "re-duel", "x": 0.592, "y": 0.4528, "name": "Duel", "how": "A truck pushes you off Route 68. Stop it, and an armored car is yours.", "gets": "The Duke O’Death", "needs": "Some older versions only have it for returning players."},
 {"id": "re-seaplane", "x": 0.8082, "y": 0.4926, "name": "Sea plane", "how": "A plane drifts on the sea in the east. Get it back from the people who shoot at it.", "gets": "The Dodo sea plane", "needs": "Some older versions only have it for returning players."}
+],
+"epcar": [
+{"id": "ep-vacca", "x": 0.4709, "y": 0.6295, "name": "Pegassi Vacca", "how": "On the driveway of 3659 Wild Oats Drive, just below Franklin’s house in Vinewood Hills."},
+{"id": "ep-surano", "x": 0.4715, "y": 0.5973, "name": "Benefactor Surano", "how": "On a small car park beside the lake in Vinewood Hills."},
+{"id": "ep-tornado", "x": 0.5355, "y": 0.6834, "name": "Declasse Tornado", "how": "On the yard of a workshop on Elgin Avenue in Hawick, across from the tennis court."},
+{"id": "ep-superd", "x": 0.4014, "y": 0.7028, "name": "Enus Super Diamond", "how": "On a small car park behind the shops in Rockford Hills."},
+{"id": "ep-double1", "x": 0.3381, "y": 0.6484, "name": "Dinka Double T, the hotel", "how": "In front of the Richman Hotel. The motorbike stands at one of three places."},
+{"id": "ep-double2", "x": 0.3438, "y": 0.633, "name": "Dinka Double T, Richman", "how": "On a driveway in the hills of Richman. The second of the three places."},
+{"id": "ep-double3", "x": 0.3657, "y": 0.6881, "name": "Dinka Double T, Lifeinvader", "how": "Outside the Lifeinvader building in Rockford Hills. The third place."},
+{"id": "ep-garage", "x": 0.4052, "y": 0.6281, "name": "The Epsilon garage", "how": "Bring all five here, on Hillcrest Ridge Access Road in Vinewood Hills."}
 ]
 }

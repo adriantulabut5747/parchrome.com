@@ -20,9 +20,9 @@ const NOPIN: Record<string, [string, string]> = { tonya3: ['Pulling Favors Again
 const many = (id: string, names: string[], how: string): SaveItem[] => names.map((name, i) => ({ id: `${id}-${i + 1}`, name, how }));
 export const HOBBIES: SaveItem[] = [
   ...many('hob-street', ['South Los Santos', 'City Circuit', 'Airport', 'Freeway', 'Vespucci Canals'].map(x => 'Street race: ' + x), 'Finish in the first three. Hao opens them for Franklin, at night.'),
-  ...many('hob-off', ['Canyon Cliffs', 'Ridge Run', 'Mine Ward Spiral', 'Valley Trail', 'Lakeside Splash', 'Eco Friendly'].map(x => 'Off-road race: ' + x), 'Finish in the first three.'),
+  ...many('hob-off', ['Canyon Cliffs', 'Ridge Run', 'Mineward Spiral', 'Valley Trail', 'Lakeside Splash', 'Eco Friendly'].map(x => 'Off-road race: ' + x), 'Finish in the first three.'),
   ...many('hob-sea', ['East Coast', 'North East Coast', 'Raton Canyon', 'Los Santos'].map(x => 'Sea race: ' + x), 'Finish in the first three. A boat waits at the start.'),
-  ...many('hob-tri', ['Vespucci Canals', 'Alamo Sea', 'Coyote Cross Country'].map(x => 'Triathlon: ' + x), 'Finish in the first three. Tap the run button in a steady beat, don’t hold it.'),
+  ...many('hob-tri', ['Vespucci Canals', 'Alamo Sea', 'Coyote Cross Country'].map(x => 'Triathlon: ' + x), 'Finish in the first three. Raise the stamina before the long one.'),
   ...many('hob-range', ['Handguns', 'Submachine guns', 'Assault rifles', 'Shotguns', 'Light machine guns', 'Heavy weapons'].map(x => 'Shooting range: ' + x), 'Bronze in all three challenges of this gun.'),
   ...many('hob-fly', ['Training Take Off', 'Runway Landing', 'Inverted Flight', 'Knife Flight', 'Flat Hatting', 'Touch Down', 'Loop the Loop', 'Helicopter Course', 'Helicopter Speed Run', 'Skydiving', 'Drop Zone', 'Earn Your Wings'].map(x => 'Flight school: ' + x), 'Bronze is enough.'),
   { id: 'hob-jumps', name: 'Parachute jumps', how: 'All the base jumps.' }, { id: 'hob-sky', name: 'Skydives', how: 'All the jumps out of a helicopter. Together with the base jumps there are 13.' },

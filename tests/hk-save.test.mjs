@@ -30,3 +30,26 @@ test('anything else says so and never crashes some other way', () => {
   for (const bad of [new Uint8Array(0), new Uint8Array(10), new Uint8Array(5000).fill(255), new TextEncoder().encode('{}'), new TextEncoder().encode('{"playerData":1}'), new TextEncoder().encode('null'), good.subarray(0, 60)])
     assert.throws(() => readSave(bad), { message: 'Not a save file' });
 });
+
+const { check, LINES } = await import('../app/sections/hk/check.ts');
+const of = player => check({ game: 'hk', player, scene: {} });
+test('every line has its own id, and there are 40 charms', () => {
+  const ids = LINES.flatMap(g => g.lines.map(l => l.id));
+  assert.equal(new Set(ids).size, ids.length); assert.equal(LINES.find(g => g.id === 'charms').lines.length, 40);
+});
+test('an empty save has nothing done, a full one everything', () => {
+  assert.deepEqual(of({}).done, []);
+  const full = { fireballLevel: 2, quakeLevel: 2, screamLevel: 2, nailSmithUpgrades: 4, royalCharmState: 4 };
+  for (const k of ['Dash', 'Walljump', 'SuperDash', 'DoubleJump', 'AcidArmour', 'KingsBrand', 'ShadowDash', 'DreamNail', 'Lantern', 'TramPass', 'DashSlash', 'UpwardSlash', 'Cyclone']) full['has' + k] = true;
+  for (let i = 1; i <= 40; i++) full['gotCharm_' + i] = true;
+  assert.equal(of(full).done.length, LINES.flatMap(g => g.lines).length);
+});
+test('levels, half a Kingsoul, and the facts', () => {
+  const r = of({ fireballLevel: 1, gotCharm_36: true, royalCharmState: 2, grubsCollected: 12, playTime: 7384, completionPercentage: 54.9 });
+  assert.deepEqual(r.done, ['spirit']); assert.equal(r.title, '54% complete'); assert.deepEqual(r.facts, [['Grubs saved', '12 of 46'], ['Time played', '2 h 3 min']]);
+});
+test('both halves make a Kingsoul, one does not', () => {
+  assert.deepEqual(of({ gotCharm_36: true, gotQueenFragment: true, gotKingFragment: true }).done, ['charm-36']);
+  assert.deepEqual(of({ gotCharm_36: true, gotQueenFragment: true }).done, []);
+});
+test('a Silksong save says so', () => assert.throws(() => check({ game: 'ss', player: {}, scene: {} }), /Silksong/));

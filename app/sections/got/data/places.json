@@ -1,0 +1,3747 @@
+[
+ {
+  "id": "fox-den-izuhara-1",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Azamo",
+  "part": null,
+  "name": "Azamo Bay",
+  "region": "Izuhara · Azamo",
+  "how": "Only appears once Azamo Bay is freed in the side tale ’Unfinished Business’. The den sits up the steps above the bay; trail the fox to its shrine.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-2",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Azamo",
+  "part": null,
+  "name": "Sakimori Overlook, north of Azamo Foothills",
+  "region": "Izuhara · Azamo",
+  "how": "Den is near the base of the cliff at Sakimori Overlook; the fox climbs along the cliff edge and you hop across the rocks to the shrine. The Mamushi Venom pillar of honor is on the same hill.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.psu.com/news/ghost-of-tsushima-fox-den-and-inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-3",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Azamo",
+  "part": null,
+  "name": "Northwest of Jito’s Point",
+  "region": "Izuhara · Azamo",
+  "how": "On the main road north of the logging camp, by a small yellow-leaf tree; the fox heads down toward the coast and the shrine hides behind a rock.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.psu.com/news/ghost-of-tsushima-fox-den-and-inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-4",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "Northwest of River Child’s Wetlands",
+  "region": "Izuhara · Tsutsu",
+  "how": "Near a small lake in the wetlands’ northwest corner; the path squeezes through a narrow crack in the rocks.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-5",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "Exile’s Bluff",
+  "region": "Izuhara · Tsutsu",
+  "how": "On top of the bluff, behind the guard tower; the fox leads a short way west.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-6",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "Northwest of Azure Pond",
+  "region": "Izuhara · Tsutsu",
+  "how": "Look for a lone yellow tree among green ones on the road north of the pond.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-7",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Southwest of Kuta Grasslands",
+  "region": "Izuhara · Ariake",
+  "how": "By the crossroads just west of Kuta River Bridge, before you reach the river.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-8",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Southwest of Golden Forest / Golden Temple",
+  "region": "Izuhara · Ariake",
+  "how": "Southwest of the Golden Temple near an easily climbed rocky outcrop. (Match between guides is by landmark only.).",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-9",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "South of Yoichi’s Slope",
+  "region": "Izuhara · Ariake",
+  "how": "Head from the Ariake Lighthouse area toward Yoichi’s Slope; the fox is on the northern path and runs toward Hiyoshi Springs.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-10",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Fox den in Ariake",
+  "region": "Izuhara · Ariake",
+  "how": "Somewhere in Ariake. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-11",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Fox den in Ariake",
+  "region": "Izuhara · Ariake",
+  "how": "Somewhere in Ariake. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-12",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Komatsu",
+  "part": null,
+  "name": "West of Brown River Gorge",
+  "region": "Izuhara · Komatsu",
+  "how": "West of the gorge; the fox takes a steep, winding path.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-13",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Komatsu",
+  "part": null,
+  "name": "North of Black Sands Inlet",
+  "region": "Izuhara · Komatsu",
+  "how": "Between Black Sands Inlet and Shigenori’s Peak, high above the road northwest of Komatsu Forge.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-14",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Komatsu",
+  "part": null,
+  "name": "West of Shigenori’s Peak",
+  "region": "Izuhara · Komatsu",
+  "how": "West of the peak, overlooking a lake; heading west from the peak through Kashine Forest also gets you there.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-15",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Kashine",
+  "part": null,
+  "name": "Southwest of Yagata Forest",
+  "region": "Izuhara · Kashine",
+  "how": "On the main road south/southwest of Yagata Forest, beside some eerie lanterns.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-16",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Kashine",
+  "part": null,
+  "name": "Southwest of Wolf Cub Falls",
+  "region": "Izuhara · Kashine",
+  "how": "Go southwest from the falls to the survivor camp; the den is just south of the camp.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-17",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Kashine",
+  "part": null,
+  "name": "South of Kukai’s Falls",
+  "region": "Izuhara · Kashine",
+  "how": "At the south edge of the pool below Kukai’s Falls, under a hilltop fortification; the fox follows the cliff to a shrine by the waterfall.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-18",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Komoda",
+  "part": null,
+  "name": "Fox den in Komoda",
+  "region": "Izuhara · Komoda",
+  "how": "Somewhere in Komoda. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-19",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Komoda",
+  "part": null,
+  "name": "Northwest of Kaneda Inlet",
+  "region": "Izuhara · Komoda",
+  "how": "At the western edge of Kaneda Inlet overlooking the beach, close to the Fuujin’s Secret pillar of honor.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-20",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Komoda",
+  "part": null,
+  "name": "North of Kashine Hills, south of Hironori’s End",
+  "region": "Izuhara · Komoda",
+  "how": "On the road between Kashine Hills and Komoda Town; watch for a glowing yellow tree.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-21",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Northwest of Jade Hills",
+  "region": "Izuhara · Hiyoshi",
+  "how": "By a bridge over the central river; the fox runs along the river to a waterfall, then you drop to a ledge and climb two more to the shrine.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.psu.com/news/ghost-of-tsushima-fox-den-and-inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-izuhara-22",
+  "kind": "fox-den",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Fox den in Hiyoshi",
+  "region": "Izuhara · Hiyoshi",
+  "how": "Somewhere in Hiyoshi. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-1",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "Fox den in Akashima",
+  "region": "Toyotama · Akashima",
+  "how": "Somewhere in Akashima. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-2",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "Akashima Higata, southwest of Hakutaku Forest",
+  "region": "Toyotama · Akashima",
+  "how": "On the Akashima Higata highway before a bridge, with a guard tower in view; head north along the road and follow the fox.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-3",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "Fox den in Akashima",
+  "region": "Toyotama · Akashima",
+  "how": "Somewhere in Akashima. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-4",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "South of Old Kanazawa Marsh",
+  "region": "Toyotama · Akashima",
+  "how": "South of the marsh, facing the coast near some flags.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-5",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Umugi",
+  "part": null,
+  "name": "Field of the Equinox Flower",
+  "region": "Toyotama · Umugi",
+  "how": "At the western side of the Field of the Equinox Flower, near a torii gate.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-6",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Umugi",
+  "part": null,
+  "name": "Northwest of Numanaka Inn",
+  "region": "Toyotama · Umugi",
+  "how": "Between Old Clan’s Hill and Numanaka Inn, northwest of the inn.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-7",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Yarikawa",
+  "part": null,
+  "name": "Kazumasa’s Isle",
+  "region": "Toyotama · Yarikawa",
+  "how": "In a swampy bog by Kazumasa’s Isle, southwest of the Ruins of Old Yarikawa.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-8",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Yarikawa",
+  "part": null,
+  "name": "Rebels’ Last Stand",
+  "region": "Toyotama · Yarikawa",
+  "how": "Beside Rebels’ Last Stand near its torii gates, west of Fort Mitodake.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-9",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Otsuna",
+  "part": null,
+  "name": "Northwest of Mamushi Farmstead",
+  "region": "Toyotama · Otsuna",
+  "how": "Northwest of the farmstead, south of Musashi Forest, among dying trees.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-10",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Otsuna",
+  "part": null,
+  "name": "West of Kushi Grasslands",
+  "region": "Toyotama · Otsuna",
+  "how": "West of the grasslands, in the shade of a giant tree, north of Old Clan’s Hill.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-11",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "Fox den in Kushi",
+  "region": "Toyotama · Kushi",
+  "how": "Somewhere in Kushi. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-12",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "South of Serene Forest",
+  "region": "Toyotama · Kushi",
+  "how": "South of Serene Forest, northwest of Old Toyotama Hills.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-13",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "Near Fort Koyasan",
+  "region": "Toyotama · Kushi",
+  "how": "Just outside Fort Koyasan.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-14",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "Fox den in Kushi",
+  "region": "Toyotama · Kushi",
+  "how": "Somewhere in Kushi. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-15",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Kubara",
+  "part": null,
+  "name": "Southwest of Mount Omi",
+  "region": "Toyotama · Kubara",
+  "how": "Below Mount Omi, northwest of Lucky Genzo’s Inn.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-16",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Kubara",
+  "part": null,
+  "name": "Fox den in Kubara",
+  "region": "Toyotama · Kubara",
+  "how": "Somewhere in Kubara. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "fox-den-toyotama-17",
+  "kind": "fox-den",
+  "sheet": "toyotama",
+  "sub": "Kubara",
+  "part": null,
+  "name": "Woodcutter’s Shelter",
+  "region": "Toyotama · Kubara",
+  "how": "Beside Woodcutter’s Shelter, across from a burned house, south of Jito’s Foothills.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-kamiagata-1",
+  "kind": "fox-den",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "South of Endless Forest",
+  "region": "Kamiagata · Kin",
+  "how": "In a dead glade south of Endless Forest; from Kin Lighthouse turn right, or follow the road east from Twilight’s Edge Overlook.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-kamiagata-2",
+  "kind": "fox-den",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Fox den in Kin",
+  "region": "Kamiagata · Kin",
+  "how": "Somewhere in Kin. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "fox-den-kamiagata-3",
+  "kind": "fox-den",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Near Trapper’s House",
+  "region": "Kamiagata · Kin",
+  "how": "Go southwest of Trapper’s House to a fork in the road; the fox takes over from there.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-kamiagata-4",
+  "kind": "fox-den",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Fox den in Kin",
+  "region": "Kamiagata · Kin",
+  "how": "Somewhere in Kin. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "fox-den-kamiagata-5",
+  "kind": "fox-den",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Southwest of Cedar Temple",
+  "region": "Kamiagata · Kin",
+  "how": "Follow the river west toward the coast past the Silk Farm; the den is between Mongol territory and a waterfall. A PowerPyx reader says it needs Norio’s last tale done first (unverified).",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-kamiagata-6",
+  "kind": "fox-den",
+  "sheet": "kamiagata",
+  "sub": "Sago",
+  "part": null,
+  "name": "Southwest of Sago Forest",
+  "region": "Kamiagata · Sago",
+  "how": "Southwest of the forest; the fox runs along the road to a bridge by a waterfall.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-kamiagata-7",
+  "kind": "fox-den",
+  "sheet": "kamiagata",
+  "sub": "Sago",
+  "part": null,
+  "name": "North of Bitter Hills",
+  "region": "Kamiagata · Sago",
+  "how": "North of Bitter Hills, up a steep incline.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-kamiagata-8",
+  "kind": "fox-den",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "By Jogaku Temple Lake",
+  "region": "Kamiagata · Jogaku",
+  "how": "By the roadside near Jogaku Temple Lake, between bamboo and ordinary trees.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamesradar.com/ghost-of-tsushima-inari-shrines-fox-den"
+  ]
+ },
+ {
+  "id": "fox-den-kamiagata-9",
+  "kind": "fox-den",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "Northwest of Mount Jogaku",
+  "region": "Kamiagata · Jogaku",
+  "how": "On the road north from Mount Jogaku toward Snowlit Peak Shrine, southwest of Whaler’s Coast.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/inari-shrine-locations"
+  ]
+ },
+ {
+  "id": "fox-den-kamiagata-10",
+  "kind": "fox-den",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "Fox den in Jogaku",
+  "region": "Kamiagata · Jogaku",
+  "how": "Somewhere in Jogaku. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
+  "one": true,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
+   "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "bamboo-strike-izuhara-1",
+  "kind": "bamboo-strike",
+  "sheet": "izuhara",
+  "sub": "Azamo",
+  "part": null,
+  "name": "Azamo Bay",
+  "region": "Izuhara · Azamo",
+  "how": "Unlocked after the side tale ’Unfinished Business’. Near the shrine at the highest point of Azamo Bay.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-izuhara-2",
+  "kind": "bamboo-strike",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "Rustling Bend",
+  "region": "Izuhara · Tsutsu",
+  "how": "At Rustling Bend, across the river at the water’s edge.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-izuhara-3",
+  "kind": "bamboo-strike",
+  "sheet": "izuhara",
+  "sub": "Komatsu",
+  "part": null,
+  "name": "Komatsu Forge",
+  "region": "Izuhara · Komatsu",
+  "how": "At Komatsu Forge, outside the home of the monk who trades saddles for banners.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-izuhara-4",
+  "kind": "bamboo-strike",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "South of Houren’s Pasture",
+  "region": "Izuhara · Ariake",
+  "how": "Cross the river south of Houren’s Pasture; it is between a pampas field and a building, by a campfire.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-izuhara-5",
+  "kind": "bamboo-strike",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Hiyoshi Springs",
+  "region": "Izuhara · Hiyoshi",
+  "how": "Not shown as a ’?’ on the map. Talk to the man arranging bamboo in Hiyoshi Springs, along the spring-lined road with Ishikawa’s dojo behind.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-izuhara-6",
+  "kind": "bamboo-strike",
+  "sheet": "izuhara",
+  "sub": "Kashine",
+  "part": null,
+  "name": "Wanderer’s Pass",
+  "region": "Izuhara · Kashine",
+  "how": "On the hill left of Wanderer’s Pass, next to the White Dye Merchant.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-izuhara-7",
+  "kind": "bamboo-strike",
+  "sheet": "izuhara",
+  "sub": "Komoda",
+  "part": null,
+  "name": "Komoda Town",
+  "region": "Izuhara · Komoda",
+  "how": "Along the main road past Komoda Town’s gate, under a big guard tower.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-toyotama-1",
+  "kind": "bamboo-strike",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "Old Togo Rice Fields",
+  "region": "Toyotama · Akashima",
+  "how": "On the west coast by the rice fields, in the shadow of Akashima Lighthouse.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-toyotama-2",
+  "kind": "bamboo-strike",
+  "sheet": "toyotama",
+  "sub": "Umugi",
+  "part": null,
+  "name": "Umugi Cove",
+  "region": "Toyotama · Umugi",
+  "how": "On the coast northwest of Umugi Cove.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-toyotama-3",
+  "kind": "bamboo-strike",
+  "sheet": "toyotama",
+  "sub": "Yarikawa",
+  "part": null,
+  "name": "Near Yarikawa Stronghold",
+  "region": "Toyotama · Yarikawa",
+  "how": "On the coast east of the stronghold (north of Rebels’ Last Stand); Kubara Lighthouse is visible in the distance.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-toyotama-4",
+  "kind": "bamboo-strike",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "Benkei’s Falls",
+  "region": "Toyotama · Kushi",
+  "how": "On the coast just east/northeast of Benkei’s Falls, overlooking the sea.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-toyotama-5",
+  "kind": "bamboo-strike",
+  "sheet": "toyotama",
+  "sub": "Kubara",
+  "part": null,
+  "name": "Little Monk’s Pond",
+  "region": "Toyotama · Kubara",
+  "how": "On a hill west of Little Monk’s Pond, below a tower on a stone mountain.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-toyotama-6",
+  "kind": "bamboo-strike",
+  "sheet": "toyotama",
+  "sub": "Otsuna",
+  "part": null,
+  "name": "Omi Village",
+  "region": "Toyotama · Otsuna",
+  "how": "Behind the hilltop shrine north of Omi Village, in a back corner inside the shrine gates.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-kamiagata-1",
+  "kind": "bamboo-strike",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "East of Endless Forest",
+  "region": "Kamiagata · Kin",
+  "how": "On the coast east of Kin Sanctuary, below Kin Lighthouse, overlooking a pampas field.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-kamiagata-2",
+  "kind": "bamboo-strike",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Lake island north of Kin Sanctuary",
+  "region": "Kamiagata · Kin",
+  "how": "On a small island in the lake north of Kin Sanctuary, facing the burning forest.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-kamiagata-3",
+  "kind": "bamboo-strike",
+  "sheet": "kamiagata",
+  "sub": "Sago",
+  "part": null,
+  "name": "Near Fort Kikuchi",
+  "region": "Kamiagata · Sago",
+  "how": "West of Kin Sanctuary on a winding road up to a guard tower.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-bamboo-strikes-locations/",
+   "https://gamesradar.com/ghost-of-tsushima-bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-iki-1",
+  "kind": "bamboo-strike",
+  "sheet": "iki",
+  "sub": null,
+  "part": "northeast / east-centre",
+  "name": "Northeast of Katayama Market",
+  "region": "Iki Island",
+  "how": "Fast travel to Katayama Market and go northeast to the river; it is on raised ground above the water.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Bamboo+Strikes",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/bamboo-strikes",
+   "https://www.powerpyx.com/ghost-of-tsushima-all-bamboo-strikes-locations/"
+  ]
+ },
+ {
+  "id": "bamboo-strike-iki-2",
+  "kind": "bamboo-strike",
+  "sheet": "iki",
+  "sub": null,
+  "part": "northeast",
+  "name": "Yahata Forest",
+  "region": "Iki Island",
+  "how": "Northeast corner of Yahata Forest, by the shipwreck on the coast.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Bamboo+Strikes",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-iki-3",
+  "kind": "bamboo-strike",
+  "sheet": "iki",
+  "sub": null,
+  "part": "south",
+  "name": "Far south",
+  "region": "Iki Island",
+  "how": "Just east of the Shrine in Shadow, down by the lake.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Bamboo+Strikes",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/bamboo-strikes"
+  ]
+ },
+ {
+  "id": "bamboo-strike-iki-4",
+  "kind": "bamboo-strike",
+  "sheet": "iki",
+  "sub": null,
+  "part": "southwest",
+  "name": "Off the southwest coast",
+  "region": "Iki Island",
+  "how": "From Buddha’s Footprints head west, climb down to the shore and swim to the small island’s southern tip.",
+  "gets": "More Resolve, the meter you heal with and spend on special attacks.",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Bamboo+Strikes",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/bamboo-strikes"
+  ]
+ },
+ {
+  "id": "hot-spring-izuhara-1",
+  "kind": "hot-spring",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "Seaside Hot Spring",
+  "region": "Izuhara · Tsutsu",
+  "how": "On the edge of River Child’s Wetlands.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-izuhara-2",
+  "kind": "hot-spring",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "Quiet Basin Hot Spring",
+  "region": "Izuhara · Tsutsu",
+  "how": "Off the road just south of Azure Pond, next to a large pampas patch.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-izuhara-3",
+  "kind": "hot-spring",
+  "sheet": "izuhara",
+  "sub": "Azamo",
+  "part": null,
+  "name": "Rising Trees Hot Spring",
+  "region": "Izuhara · Azamo",
+  "how": "Beside the road north of Archer’s Rise on the way up the mountain.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-izuhara-4",
+  "kind": "hot-spring",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Mountain View Hot Spring",
+  "region": "Izuhara · Ariake",
+  "how": "North of Winding Trail, in a basin below a shrine with torii gates nearby.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-izuhara-5",
+  "kind": "hot-spring",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Golden Leaf Hot Spring",
+  "region": "Izuhara · Ariake",
+  "how": "Straight east of the Golden Temple among red trees in the yellow forest.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-izuhara-6",
+  "kind": "hot-spring",
+  "sheet": "izuhara",
+  "sub": "Komatsu",
+  "part": null,
+  "name": "Carved Mountain Hot Spring",
+  "region": "Izuhara · Komatsu",
+  "how": "On the way up Shigenori’s Peak; follow the torii gates toward the burning summit and step off the path to the east.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-izuhara-7",
+  "kind": "hot-spring",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Hiyoshi Inn Hot Spring",
+  "region": "Izuhara · Hiyoshi",
+  "how": "Not marked on the map. Talk to the old woman in Hiyoshi Springs, follow her down into the village and talk again to bathe.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-izuhara-8",
+  "kind": "hot-spring",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Castle Lookout Hot Spring",
+  "region": "Izuhara · Hiyoshi",
+  "how": "Directly south of Castle Kaneda, behind a guard tower.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-izuhara-9",
+  "kind": "hot-spring",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Firefly Hill Hot Spring",
+  "region": "Izuhara · Hiyoshi",
+  "how": "Across the river west of Izuhara Clearing, on a cliff edge looking over Castle Kaneda.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-toyotama-1",
+  "kind": "hot-spring",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "Marsh Tide Hot Spring",
+  "region": "Toyotama · Akashima",
+  "how": "On the east coast; slip through a gap in the treeline east of Hakutaku Forest.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-toyotama-2",
+  "kind": "hot-spring",
+  "sheet": "toyotama",
+  "sub": "Umugi",
+  "part": null,
+  "name": "Mossy Rest Hot Spring",
+  "region": "Toyotama · Umugi",
+  "how": "Southeast of Umugi Cove, on the shore just above the sand.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-toyotama-3",
+  "kind": "hot-spring",
+  "sheet": "toyotama",
+  "sub": "Otsuna",
+  "part": null,
+  "name": "Yoshinaka Hot Spring",
+  "region": "Toyotama · Otsuna",
+  "how": "A little west of the farmstead, behind a lone house hidden in the trees.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-toyotama-4",
+  "kind": "hot-spring",
+  "sheet": "toyotama",
+  "sub": "Yarikawa",
+  "part": null,
+  "name": "Morning Glory Hot Spring",
+  "region": "Toyotama · Yarikawa",
+  "how": "Northeast of the stronghold near the coast, behind a rock wall below a pagoda.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-toyotama-5",
+  "kind": "hot-spring",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "Bamboo Forest Hot Spring",
+  "region": "Toyotama · Kushi",
+  "how": "In a hilly bamboo clearing at Old Toyotama Hills.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-toyotama-6",
+  "kind": "hot-spring",
+  "sheet": "toyotama",
+  "sub": "Kubara",
+  "part": null,
+  "name": "Maple Shade Hot Spring",
+  "region": "Toyotama · Kubara",
+  "how": "On a cliff edge west of Fort Koyasan, where two paths split.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-kamiagata-1",
+  "kind": "hot-spring",
+  "sheet": "kamiagata",
+  "sub": "Kubara",
+  "part": null,
+  "name": "Jito’s Foothills Hot Spring",
+  "region": "Kamiagata · Kubara",
+  "how": "Across the Kubara Mountains in Jito’s Foothills, on the way down to the coast.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-kamiagata-2",
+  "kind": "hot-spring",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "White Mist Hot Spring",
+  "region": "Kamiagata · Kin",
+  "how": "On the east coast just south of Kin Village; a torii gate leads up to it.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-kamiagata-3",
+  "kind": "hot-spring",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Morimae Hot Spring",
+  "region": "Kamiagata · Kin",
+  "how": "Southeast of Izumi Village, in a coastal pampas field above the beach.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamesradar.com/ghost-of-tsushima-hot-springs"
+  ]
+ },
+ {
+  "id": "hot-spring-iki-1",
+  "kind": "hot-spring",
+  "sheet": "iki",
+  "sub": null,
+  "part": "southwest",
+  "name": "Gonoura Cape Hot Spring",
+  "region": "Iki Island",
+  "how": "A little south of the Gonoura Cape marker; head for the rising steam. A big Buddha statue and monkeys mark the spot.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-guide-hot-springs-locations/1100-6495386/"
+  ]
+ },
+ {
+  "id": "hot-spring-iki-2",
+  "kind": "hot-spring",
+  "sheet": "iki",
+  "sub": null,
+  "part": "south",
+  "name": "Senjo Gorge Hot Spring",
+  "region": "Iki Island",
+  "how": "Keep to the far left side of the gorge, climb around to a pool between two waterfalls, cross it and go up the hill.",
+  "gets": "A little more maximum health for good.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-hot-springs-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Hot+Springs",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-guide-hot-springs-locations/1100-6495386/"
+  ]
+ },
+ {
+  "id": "lighthouse-izuhara-1",
+  "kind": "lighthouse",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "Tsutsu Lighthouse",
+  "region": "Izuhara · Tsutsu",
+  "how": "Lit automatically in the story mission ’The Tale of Ryuzo’ (Act 1), or you can light it earlier.",
+  "gets": "A small boost to your Legend.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-lighthouses-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-lighthouse-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/lighthouse-locations"
+  ]
+ },
+ {
+  "id": "lighthouse-izuhara-2",
+  "kind": "lighthouse",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Ariake Lighthouse",
+  "region": "Izuhara · Ariake",
+  "how": "On the eastern cliffs northeast of the Golden Forest.",
+  "gets": "A small boost to your Legend.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-lighthouses-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-lighthouse-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/lighthouse-locations"
+  ]
+ },
+ {
+  "id": "lighthouse-izuhara-3",
+  "kind": "lighthouse",
+  "sheet": "izuhara",
+  "sub": "Komoda",
+  "part": null,
+  "name": "Komoda Lighthouse",
+  "region": "Izuhara · Komoda",
+  "how": "At Izuhara’s northwestern tip, north of First General’s Field; climb up and light the fire.",
+  "gets": "A small boost to your Legend.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-lighthouses-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-lighthouse-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/lighthouse-locations"
+  ]
+ },
+ {
+  "id": "lighthouse-toyotama-1",
+  "kind": "lighthouse",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "Akashima Lighthouse",
+  "region": "Toyotama · Akashima",
+  "how": "Cross the wooden bridge northwest of Fort Ito and climb the inside ladders. Also lit in the story mission ’A New Horizon’ (Act 2).",
+  "gets": "A small boost to your Legend.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-lighthouses-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-lighthouse-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/lighthouse-locations"
+  ]
+ },
+ {
+  "id": "lighthouse-toyotama-2",
+  "kind": "lighthouse",
+  "sheet": "toyotama",
+  "sub": "Kubara",
+  "part": null,
+  "name": "Kubara Lighthouse",
+  "region": "Toyotama · Kubara",
+  "how": "Southeast of Yamabushi’s Peak, east of Fort Koyasan.",
+  "gets": "A small boost to your Legend.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-lighthouses-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-lighthouse-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/lighthouse-locations"
+  ]
+ },
+ {
+  "id": "lighthouse-kamiagata-1",
+  "kind": "lighthouse",
+  "sheet": "kamiagata",
+  "sub": "Sago",
+  "part": null,
+  "name": "Sago Lighthouse",
+  "region": "Kamiagata · Sago",
+  "how": "At Sibling Bay, southwest of Fort Kaminodake.",
+  "gets": "A small boost to your Legend.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-lighthouses-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-lighthouse-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/lighthouse-locations"
+  ]
+ },
+ {
+  "id": "lighthouse-kamiagata-2",
+  "kind": "lighthouse",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Kin Lighthouse",
+  "region": "Kamiagata · Kin",
+  "how": "East of Twilight’s Edge Overlook; climb to the top. Reachable well into Act 3.",
+  "gets": "A small boost to your Legend.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-lighthouses-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-lighthouse-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/lighthouse-locations"
+  ]
+ },
+ {
+  "id": "lighthouse-kamiagata-3",
+  "kind": "lighthouse",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "Jogaku Lighthouse",
+  "region": "Kamiagata · Jogaku",
+  "how": "Take the road east of Izumi Village. It is heavily guarded; sneak in along the right-hand side. A PowerPyx reader says it can only be lit after ’Eternal Blue Sky’.",
+  "gets": "A small boost to your Legend.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-lighthouses-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-lighthouse-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/lighthouse-locations"
+  ]
+ },
+ {
+  "id": "lighthouse-iki-1",
+  "kind": "lighthouse",
+  "sheet": "iki",
+  "sub": null,
+  "part": "north",
+  "name": "Yahata Lighthouse",
+  "region": "Iki Island",
+  "how": "Head north from Fort Sakai to the coast; a path up starts on the lighthouse’s left side. Not needed for any trophy.",
+  "gets": "A small boost to your Legend.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-lighthouses-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/lighthouse-locations",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/lighthouse"
+  ]
+ },
+ {
+  "id": "lighthouse-iki-2",
+  "kind": "lighthouse",
+  "sheet": "iki",
+  "sub": null,
+  "part": "east",
+  "name": "Thieves’ Rest Lighthouse",
+  "region": "Iki Island",
+  "how": "Go east from Thieves’ Rest village. Clear the Mongols holding it, then climb the ladders inside. Not needed for any trophy.",
+  "gets": "A small boost to your Legend.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-lighthouses-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/lighthouse-locations",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/lighthouse"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-izuhara-1",
+  "kind": "pillar-of-honor",
+  "sheet": "izuhara",
+  "sub": "Azamo",
+  "part": null,
+  "name": "Wakou Island, east of the fishing village",
+  "region": "Izuhara · Azamo",
+  "how": "On Wakou Island just east of the fishing village.",
+  "gets": "The Twilight Oni sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-izuhara-2",
+  "kind": "pillar-of-honor",
+  "sheet": "izuhara",
+  "sub": "Azamo",
+  "part": null,
+  "name": "Sakimori Overlook",
+  "region": "Izuhara · Azamo",
+  "how": "On the hill between Azamo Foothills and Sakimori Overlook.",
+  "gets": "The Mamushi Venom sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-izuhara-3",
+  "kind": "pillar-of-honor",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Peninsula by the Sibling Rocks",
+  "region": "Izuhara · Ariake",
+  "how": "On the peak at the tip of the peninsula east of Kuta Grasslands, overlooking the Sibling Rocks.",
+  "gets": "The Warrior’s Brush sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-izuhara-4",
+  "kind": "pillar-of-honor",
+  "sheet": "izuhara",
+  "sub": "Komatsu",
+  "part": null,
+  "name": "West of Shigenori’s Peak",
+  "region": "Izuhara · Komatsu",
+  "how": "In a leafy field west/northwest of Shigenori’s Peak (the Kashine haiku is next to it).",
+  "gets": "The Spring Bamboo sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-izuhara-5",
+  "kind": "pillar-of-honor",
+  "sheet": "izuhara",
+  "sub": "Komoda",
+  "part": null,
+  "name": "First General’s Field",
+  "region": "Izuhara · Komoda",
+  "how": "In the scorched flower field at First General’s Field, east of Kiyomori’s Landing.",
+  "gets": "The Genbu’s Darkness sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-izuhara-6",
+  "kind": "pillar-of-honor",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Cliffs near Hidden Springs Forest",
+  "region": "Izuhara · Hiyoshi",
+  "how": "On a southern cliff of Hidden Springs Forest, southeast of Hiyoshi; a seated dead warrior and a white flag mark it.",
+  "gets": "The Yasha’s Embers sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-izuhara-7",
+  "kind": "pillar-of-honor",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Kaneda Inlet",
+  "region": "Izuhara · Hiyoshi",
+  "how": "On the Kaneda Inlet shoreline.",
+  "gets": "The Fuujin’s Secret sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-toyotama-1",
+  "kind": "pillar-of-honor",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "Coast by Old Togo Rice Fields",
+  "region": "Toyotama · Akashima",
+  "how": "On a cliff edge on the coast east/northeast of the Old Togo Rice Fields.",
+  "gets": "The Dueling Festival sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-toyotama-2",
+  "kind": "pillar-of-honor",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "Above Hakutaku Forest",
+  "region": "Toyotama · Akashima",
+  "how": "At the tip of a small eastern peninsula, on the cliff above Hakutaku Forest.",
+  "gets": "The Moon Bear’s Paw sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-toyotama-3",
+  "kind": "pillar-of-honor",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "South of Old Kanazawa Marsh",
+  "region": "Toyotama · Akashima",
+  "how": "Between the rivers south/southwest of Old Kanazawa Marsh.",
+  "gets": "The Breath of Hachiman sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-toyotama-4",
+  "kind": "pillar-of-honor",
+  "sheet": "toyotama",
+  "sub": "Umugi",
+  "part": null,
+  "name": "Southeast of Umugi Cove",
+  "region": "Toyotama · Umugi",
+  "how": "At the tip of a narrow peninsula southeast of Umugi Cove.",
+  "gets": "The Warrior’s Faith sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-toyotama-5",
+  "kind": "pillar-of-honor",
+  "sheet": "toyotama",
+  "sub": "Umugi",
+  "part": null,
+  "name": "South of Old Clan’s Hill",
+  "region": "Toyotama · Umugi",
+  "how": "West of Kazumasa’s Isle and south of Old Clan’s Hill.",
+  "gets": "The Hijiki in Sunlight sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-toyotama-6",
+  "kind": "pillar-of-honor",
+  "sheet": "toyotama",
+  "sub": "Otsuna",
+  "part": null,
+  "name": "North of Yoshinaka Bay",
+  "region": "Toyotama · Otsuna",
+  "how": "North of Yoshinaka Bay, northwest of Mamushi Farmstead.",
+  "gets": "The Hunting Bear sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-toyotama-7",
+  "kind": "pillar-of-honor",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "Old Toyotama Hills",
+  "region": "Toyotama · Kushi",
+  "how": "South of Old Toyotama Hills, west of the lake.",
+  "gets": "The Gold Koi River sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-toyotama-8",
+  "kind": "pillar-of-honor",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "North of Little Monk’s Pond",
+  "region": "Toyotama · Kushi",
+  "how": "North of Little Monk’s Pond.",
+  "gets": "The Bishamon’s Fortune sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-toyotama-9",
+  "kind": "pillar-of-honor",
+  "sheet": "toyotama",
+  "sub": "Kubara",
+  "part": null,
+  "name": "Sibling Bay",
+  "region": "Toyotama · Kubara",
+  "how": "By Sibling Bay, west of Kubara Castle.",
+  "gets": "The Yuzu Peel sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-kamiagata-1",
+  "kind": "pillar-of-honor",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Northeast of Kin Village",
+  "region": "Kamiagata · Kin",
+  "how": "In a big open field at the east end of Endless Forest, northeast of Kin Village.",
+  "gets": "The Azure Dragon sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-kamiagata-2",
+  "kind": "pillar-of-honor",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Iwai Village peninsula",
+  "region": "Kamiagata · Kin",
+  "how": "On the cliff at the end of Iwai Village’s peninsula, north of Kin Lighthouse.",
+  "gets": "The Sly Tanuki sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-kamiagata-3",
+  "kind": "pillar-of-honor",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Lake island near Kin Sanctuary",
+  "region": "Kamiagata · Kin",
+  "how": "On a shoal/island in the lake northwest of Kin Sanctuary, northeast of Shinboku Inn.",
+  "gets": "The Midnight Hanabi sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-kamiagata-4",
+  "kind": "pillar-of-honor",
+  "sheet": "kamiagata",
+  "sub": "Sago",
+  "part": null,
+  "name": "Southeast of Fort Kikuchi",
+  "region": "Kamiagata · Sago",
+  "how": "On a small snowy hill southeast of Fort Kikuchi, west of Bitter Hills.",
+  "gets": "The Shogun’s Storm sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-kamiagata-5",
+  "kind": "pillar-of-honor",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "East of Jogaku Temple",
+  "region": "Kamiagata · Jogaku",
+  "how": "From the temple’s south entrance go east into the woods by the lake.",
+  "gets": "The Island’s Keeper sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-kamiagata-6",
+  "kind": "pillar-of-honor",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "Mount Jogaku",
+  "region": "Kamiagata · Jogaku",
+  "how": "On Mount Jogaku’s northern slope, near the top, north of the temple.",
+  "gets": "The Tanuki’s Brush sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-kamiagata-7",
+  "kind": "pillar-of-honor",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "Cape Izumi",
+  "region": "Kamiagata · Jogaku",
+  "how": "At the end of Cape Izumi on the northeastern cliffs, reached by the road at the map’s east corner.",
+  "gets": "The Hidden Forest sword kit.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-pillars-of-honor-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-pillar-of-honor-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-iki-3",
+  "kind": "pillar-of-honor",
+  "sheet": "iki",
+  "sub": null,
+  "part": "southeast",
+  "name": "Stairway",
+  "region": "Iki Island",
+  "how": "On the stone stairway partway up the Nakajima Shrine climb, after the first crawl-through gap.",
+  "gets": "The Mashira’s Bite sword kit.",
+  "one": false,
+  "src": [
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-shinto-shrine-guide/1100-6495385/"
+  ]
+ },
+ {
+  "id": "shinto-shrine-izuhara-1",
+  "kind": "shinto-shrine",
+  "sheet": "izuhara",
+  "sub": "Azamo",
+  "part": null,
+  "name": "Arrow Peak Shrine",
+  "region": "Izuhara · Azamo",
+  "how": "Mountain north of Sakimori Overlook, Izuhara’s southernmost shrine; start at the burnt bridge and turn off at the sign.",
+  "gets": "Charm of Inari (more supplies and materials from looting).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-izuhara-2",
+  "kind": "shinto-shrine",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "Winding Mountain Shrine",
+  "region": "Izuhara · Tsutsu",
+  "how": "Northeast of Exile’s Bluff by the Fallen Outpost (southeast of Komatsu Forge); needs the grappling hook and a squeeze through rocks.",
+  "gets": "Charm of Izanagi (headshots can return the arrow).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-izuhara-3",
+  "kind": "shinto-shrine",
+  "sheet": "izuhara",
+  "sub": "Komatsu",
+  "part": null,
+  "name": "Plum Blossom Shrine",
+  "region": "Izuhara · Komatsu",
+  "how": "Southeast of Carved Mountain Hot Spring near Shigenori’s Peak (north of Komatsu Forge); climb past burning logs.",
+  "gets": "Charm of Kagu-Tsuchi (bonus damage at low health).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-izuhara-4",
+  "kind": "shinto-shrine",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Golden Summit Shrine",
+  "region": "Izuhara · Ariake",
+  "how": "Just south-east of the Golden Temple; an easy trail of beams and winding paths.",
+  "gets": "Charm of Amaterasu (kills restore health).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-izuhara-5",
+  "kind": "shinto-shrine",
+  "sheet": "izuhara",
+  "sub": "Kashine",
+  "part": null,
+  "name": "Stone Dragon Shrine",
+  "region": "Izuhara · Kashine",
+  "how": "West of the survivor camp near Wolf Cub Falls on the west coast; needs the grappling hook.",
+  "gets": "Charm of Susanoo (staggered enemies may be knocked down).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-izuhara-6",
+  "kind": "shinto-shrine",
+  "sheet": "izuhara",
+  "sub": "Komoda",
+  "part": null,
+  "name": "Spring Falls Shrine",
+  "region": "Izuhara · Komoda",
+  "how": "Above a big waterfall by a lake; enter from the far side of the river near a hidden altar and climb round the mossy cliff.",
+  "gets": "Charm of Mizu-no-Kami (easier parries and dodges).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-izuhara-7",
+  "kind": "shinto-shrine",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Mending Rock Shrine",
+  "region": "Izuhara · Hiyoshi",
+  "how": "On a sea rock off Isonade Coast near Castle Kaneda; cross a wooden bridge and climb the cliffs.",
+  "gets": "Charm of Okuninushi (slow health regen out of combat).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-toyotama-1",
+  "kind": "shinto-shrine",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "Marsh Rock Shrine",
+  "region": "Toyotama · Akashima",
+  "how": "Through the torii gates; follow the path right to a dead end and use the vine-covered ledge.",
+  "gets": "Charm of Izanami (Iron Will revives at 50% health).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-toyotama-2",
+  "kind": "shinto-shrine",
+  "sheet": "toyotama",
+  "sub": "Umugi",
+  "part": null,
+  "name": "Scarlet Rock Shrine",
+  "region": "Toyotama · Umugi",
+  "how": "In the southwest near Umugi Cove; find the big rock and use the hanging branch as a swing.",
+  "gets": "Charm of Tsukuyomi (assassinations drop extra ammo/supplies).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-toyotama-3",
+  "kind": "shinto-shrine",
+  "sheet": "toyotama",
+  "sub": "Otsuna",
+  "part": null,
+  "name": "Hazy Cliff Shrine",
+  "region": "Toyotama · Otsuna",
+  "how": "On the west coast; follow the path over broken bridges.",
+  "gets": "Charm of Ryuujin (perfect dodge returns a kunai).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-toyotama-4",
+  "kind": "shinto-shrine",
+  "sheet": "toyotama",
+  "sub": "Yarikawa",
+  "part": null,
+  "name": "Lush Peak Shrine",
+  "region": "Toyotama · Yarikawa",
+  "how": "North of Fort Mitodake on the coast; tricky jumps and rope swings over the waves.",
+  "gets": "Charm of Shinatsuhiko (staggering prevents melee interruptions).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-toyotama-5",
+  "kind": "shinto-shrine",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "Cloud Ridge Shrine",
+  "region": "Toyotama · Kushi",
+  "how": "Just north of Lush Peak Shrine; rope swings and rock climbs over rough water. Has two hidden-altar frog statues.",
+  "gets": "Charm of Azumi-no-Isora (silent arrows).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-toyotama-6",
+  "kind": "shinto-shrine",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "Turtle Rock Shrine",
+  "region": "Toyotama · Kushi",
+  "how": "Mountain in central Toyotama; several grappling points.",
+  "gets": "Charm of Hoori-no-Mikoto (stay hidden after assassinating from grass).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-kamiagata-1",
+  "kind": "shinto-shrine",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Frost Cliff Shrine",
+  "region": "Kamiagata · Kin",
+  "how": "Go east from Kin Village through the forest to the coast for a snowy platforming climb.",
+  "gets": "Charm of Nigihayahi-no-Mikoto (bonus damage at full health).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-kamiagata-2",
+  "kind": "shinto-shrine",
+  "sheet": "kamiagata",
+  "sub": "Sago",
+  "part": null,
+  "name": "Crane Mountain Shrine",
+  "region": "Kamiagata · Sago",
+  "how": "Head west through Bitter Hills past Takeshi’s Camp; overlooks Fort Kikuchi.",
+  "gets": "Charm of Ikazuchi-no-Kami (Terrify more likely) – see Frost Cliff note.",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-kamiagata-3",
+  "kind": "shinto-shrine",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "Snowlit Peak Shrine",
+  "region": "Kamiagata · Jogaku",
+  "how": "Northern Kamiagata; follow a line of archways up through the snow.",
+  "gets": "Charm of Takemikazuchi (short melee boost after a kill).",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Omamori+Charms",
+   "https://gamesradar.com/ghost-of-tsushima-shinto-shrines-locations",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations"
+  ]
+ },
+ {
+  "id": "shinto-shrine-iki-1",
+  "kind": "shinto-shrine",
+  "sheet": "iki",
+  "sub": null,
+  "part": "southeast",
+  "name": "Nakajima Shrine",
+  "region": "Iki Island",
+  "how": "Climbing and grappling course on the island at Iki’s southeast tip; a Sakai banner, the Nature’s Rhythm headband chest and a pillar of honor are along the route.",
+  "gets": "Charm of Reflexive Sight (bow auto-aims at an enemy about to spot you).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-shinto-shrines-locations/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/shinto-shrine-locations",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-shinto-shrine-guide/1100-6495385/"
+  ]
+ },
+ {
+  "id": "hidden-altar-izuhara-1",
+  "kind": "hidden-altar",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Houren’s Pasture",
+  "region": "Izuhara · Ariake",
+  "how": "In the flower garden in Houren’s Pasture. Effect: purple leaves.",
+  "gets": "Nothing to keep: bowing at 10 of them earns the Honor the Unseen trophy.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-hidden-altars-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-altar-locations/",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-hidden-altar-locations-guide/1100-6479841/"
+  ]
+ },
+ {
+  "id": "hidden-altar-izuhara-2",
+  "kind": "hidden-altar",
+  "sheet": "izuhara",
+  "sub": "Komatsu",
+  "part": null,
+  "name": "Cemetery near Brown River Gorge",
+  "region": "Izuhara · Komatsu",
+  "how": "In a cemetery southeast of Brown River Gorge, northwest of Cloud Pass. Effect: a bird lands on the altar.",
+  "gets": "Nothing to keep: bowing at 10 of them earns the Honor the Unseen trophy.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-hidden-altars-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-altar-locations/"
+  ]
+ },
+ {
+  "id": "hidden-altar-izuhara-3",
+  "kind": "hidden-altar",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "River dock west of Jade Hills",
+  "region": "Izuhara · Hiyoshi",
+  "how": "On a river dock west of Jade Hills. Effect: fish jump.",
+  "gets": "Nothing to keep: bowing at 10 of them earns the Honor the Unseen trophy.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-hidden-altars-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-altar-locations/"
+  ]
+ },
+ {
+  "id": "hidden-altar-izuhara-4",
+  "kind": "hidden-altar",
+  "sheet": "izuhara",
+  "sub": "Kashine",
+  "part": null,
+  "name": "Kashine Hills",
+  "region": "Izuhara · Kashine",
+  "how": "Between a tree and a patch of flowers in Kashine Hills. Effect: fireflies.",
+  "gets": "Nothing to keep: bowing at 10 of them earns the Honor the Unseen trophy.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-hidden-altars-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-altar-locations/"
+  ]
+ },
+ {
+  "id": "hidden-altar-izuhara-5",
+  "kind": "hidden-altar",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Southwest of Yoichi’s Slope",
+  "region": "Izuhara · Hiyoshi",
+  "how": "In the bamboo southwest of Yoichi’s Slope. Effect: insects swirl.",
+  "gets": "Nothing to keep: bowing at 10 of them earns the Honor the Unseen trophy.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-hidden-altars-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-altar-locations/"
+  ]
+ },
+ {
+  "id": "hidden-altar-toyotama-1",
+  "kind": "hidden-altar",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "Dock west of Old Kanazawa Marsh",
+  "region": "Toyotama · Akashima",
+  "how": "On the docks west of Old Kanazawa Marsh. Effect: fish jump.",
+  "gets": "Nothing to keep: bowing at 10 of them earns the Honor the Unseen trophy.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-hidden-altars-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-altar-locations/"
+  ]
+ },
+ {
+  "id": "hidden-altar-toyotama-2",
+  "kind": "hidden-altar",
+  "sheet": "toyotama",
+  "sub": "Yarikawa",
+  "part": null,
+  "name": "Plains south of Old Kanazawa Marsh",
+  "region": "Toyotama · Yarikawa",
+  "how": "In the field south/southwest of Old Kanazawa Marsh, near a pillar of honor. Effect: red dragonflies.",
+  "gets": "Nothing to keep: bowing at 10 of them earns the Honor the Unseen trophy.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-hidden-altars-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-altar-locations/",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-hidden-altar-locations-guide/1100-6479841/"
+  ]
+ },
+ {
+  "id": "hidden-altar-toyotama-3",
+  "kind": "hidden-altar",
+  "sheet": "toyotama",
+  "sub": "Umugi",
+  "part": null,
+  "name": "Dock southwest of Lady Sanjo’s Bridge",
+  "region": "Toyotama · Umugi",
+  "how": "On the docks southwest of Lady Sanjo’s Bridge. Effect: fish jump.",
+  "gets": "Nothing to keep: bowing at 10 of them earns the Honor the Unseen trophy.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-hidden-altars-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-altar-locations/"
+  ]
+ },
+ {
+  "id": "hidden-altar-toyotama-4",
+  "kind": "hidden-altar",
+  "sheet": "toyotama",
+  "sub": "Kubara",
+  "part": null,
+  "name": "Dock northwest of Omi Lake",
+  "region": "Toyotama · Kubara",
+  "how": "On the docks northwest of Omi Lake, southwest of Kubara Forest. Effect: fish jump.",
+  "gets": "Nothing to keep: bowing at 10 of them earns the Honor the Unseen trophy.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-hidden-altars-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-altar-locations/"
+  ]
+ },
+ {
+  "id": "hidden-altar-toyotama-5",
+  "kind": "hidden-altar",
+  "sheet": "toyotama",
+  "sub": "Kubara",
+  "part": null,
+  "name": "Dock southwest of Omi Lake",
+  "region": "Toyotama · Kubara",
+  "how": "On the docks southwest of Omi Lake. Effect: fish jump.",
+  "gets": "Nothing to keep: bowing at 10 of them earns the Honor the Unseen trophy.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-hidden-altars-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-altar-locations/"
+  ]
+ },
+ {
+  "id": "haiku-izuhara-1",
+  "kind": "haiku",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Hiyoshi Springs",
+  "region": "Izuhara · Hiyoshi",
+  "how": "Not marked on the map. Talk to the man sitting on a rock in the hills north of town, on the way to Ishikawa’s dojo.",
+  "gets": "The Headband of Serenity.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations",
+   "https://www.powerpyx.com/ghost-of-tsushima-all-haiku-locations/"
+  ]
+ },
+ {
+  "id": "haiku-izuhara-2",
+  "kind": "haiku",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "Second haiku",
+  "region": "Izuhara · Hiyoshi",
+  "how": "south of Old Woodsman’s Canopy; eastern edge of Kukai’s Falls (conflict – check in game).",
+  "gets": "The Headband of Peace.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-izuhara-3",
+  "kind": "haiku",
+  "sheet": "izuhara",
+  "sub": "Komoda",
+  "part": null,
+  "name": "Wolf Cub Falls",
+  "region": "Izuhara · Komoda",
+  "how": "By Wolf Cub Falls.",
+  "gets": "The Headband of Defeat.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-izuhara-4",
+  "kind": "haiku",
+  "sheet": "izuhara",
+  "sub": "Azamo",
+  "part": null,
+  "name": "Kuta River Bridge",
+  "region": "Izuhara · Azamo",
+  "how": "Just east/southeast of Kuta River Bridge on the cliffs over the sea; drop down a few rocks.",
+  "gets": "The Headband of the Invasion.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-izuhara-5",
+  "kind": "haiku",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Lake Izuhara",
+  "region": "Izuhara · Ariake",
+  "how": "On the little island in the middle of Lake Izuhara.",
+  "gets": "The Headband of Refuge.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-izuhara-6",
+  "kind": "haiku",
+  "sheet": "izuhara",
+  "sub": "Kashine",
+  "part": null,
+  "name": "West of Shigenori’s Peak",
+  "region": "Izuhara · Kashine",
+  "how": "In a clearing at the forest edge west of the peak, beside the Spring Bamboo pillar of honor.",
+  "gets": "The Headband of Fear.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-izuhara-7",
+  "kind": "haiku",
+  "sheet": "izuhara",
+  "sub": "Komatsu",
+  "part": null,
+  "name": "Black Sands Inlet",
+  "region": "Izuhara · Komatsu",
+  "how": "Where the river meets the sea at Black Sands Inlet.",
+  "gets": "The Headband of Strife.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-izuhara-8",
+  "kind": "haiku",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "Ohama Fishing Village",
+  "region": "Izuhara · Tsutsu",
+  "how": "Just north of Ohama Fishing Village.",
+  "gets": "The Headband of Death.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-toyotama-1",
+  "kind": "haiku",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "South coast",
+  "region": "Toyotama · Akashima",
+  "how": "Near the south coast, just west of the ’Duel in the Drowning Marsh’ spot.",
+  "gets": "The Headband of Uncertainty.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-toyotama-2",
+  "kind": "haiku",
+  "sheet": "toyotama",
+  "sub": "Umugi",
+  "part": null,
+  "name": "Field of the Equinox Flower",
+  "region": "Toyotama · Umugi",
+  "how": "In the middle of the field.",
+  "gets": "The Headband of Perseverance.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-toyotama-3",
+  "kind": "haiku",
+  "sheet": "toyotama",
+  "sub": "Otsuna",
+  "part": null,
+  "name": "Musashi Coast",
+  "region": "Toyotama · Otsuna",
+  "how": "Just south of Musashi Coast.",
+  "gets": "The Headband of Survival.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-toyotama-4",
+  "kind": "haiku",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "Benkei’s Falls",
+  "region": "Toyotama · Kushi",
+  "how": "North of Benkei’s Falls.",
+  "gets": "The Headband of Preservation.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-toyotama-5",
+  "kind": "haiku",
+  "sheet": "toyotama",
+  "sub": "Kubara",
+  "part": null,
+  "name": "Kubara Forest",
+  "region": "Toyotama · Kubara",
+  "how": "East side of Kubara Forest.",
+  "gets": "The Headband of Rebirth.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-kamiagata-1",
+  "kind": "haiku",
+  "sheet": "kamiagata",
+  "sub": "Kin",
+  "part": null,
+  "name": "Lake north of Kin Sanctuary",
+  "region": "Kamiagata · Kin",
+  "how": "On the cliffs above the lake north of Kin Sanctuary, looking over burning buildings.",
+  "gets": "The Headband of Ruin.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-kamiagata-2",
+  "kind": "haiku",
+  "sheet": "kamiagata",
+  "sub": "Sago",
+  "part": null,
+  "name": "Guardian’s Ridge",
+  "region": "Kamiagata · Sago",
+  "how": "Beside a hut on the cliff edge above the beach, northwest of Guardian’s Ridge on the west side.",
+  "gets": "The Headband of Hope.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-kamiagata-3",
+  "kind": "haiku",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "Whaler’s Coast",
+  "region": "Kamiagata · Jogaku",
+  "how": "At the map’s northern edge on Whaler’s Coast.",
+  "gets": "The Headband of Strength.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-haiku-location-guide/1100-6480004/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-iki-1",
+  "kind": "haiku",
+  "sheet": "iki",
+  "sub": null,
+  "part": "northwest",
+  "name": "Lone Spirit Falls",
+  "region": "Iki Island",
+  "how": "South of Sentinel’s Peak; climb down to the bottom of the falls to a rock shelf facing them.",
+  "gets": "The Headband of Solace.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-guide-haiku-locations/1100-6495422/",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/haiku",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-iki-2",
+  "kind": "haiku",
+  "sheet": "iki",
+  "sub": null,
+  "part": "east (east of Fort Sakai)",
+  "name": "Mount Takenotsuji",
+  "region": "Iki Island",
+  "how": "East of Minato’s Camp on the mountain’s eastern cliffs, above the sea/plains.",
+  "gets": "The Headband of Acceptance.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-guide-haiku-locations/1100-6495422/",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/haiku",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "haiku-iki-3",
+  "kind": "haiku",
+  "sheet": "iki",
+  "sub": null,
+  "part": "south",
+  "name": "Senjo Gorge",
+  "region": "Iki Island",
+  "how": "On the clifftop at Senjo Gorge looking at purple wisteria; approach west from Cloud Forest Temple or north from Kazumasa’s End, using the grapple.",
+  "gets": "The Headband of Regret.",
+  "one": false,
+  "src": [
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-guide-haiku-locations/1100-6495422/",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/haiku",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/haiku-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-izuhara-1",
+  "kind": "singing-cricket",
+  "sheet": "izuhara",
+  "sub": "Azamo",
+  "part": null,
+  "name": "South of Azamo Foothills",
+  "region": "Izuhara · Azamo",
+  "how": "Far south of Azamo Foothills, east of River Child’s Wetlands.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "singing-cricket-izuhara-2",
+  "kind": "singing-cricket",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "East of Exile’s Bluff",
+  "region": "Izuhara · Tsutsu",
+  "how": "Cemetery south of the Fallen Outpost, on a stone plinth (east of Exile’s Bluff, southwest of Cloud Pass).",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-izuhara-3",
+  "kind": "singing-cricket",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "Takudama Cemetery",
+  "region": "Izuhara · Tsutsu",
+  "how": "Northeast of Fort Ohira, at the top of the cemetery by the large shrine (visited in ’The Tale of Ryuzo’).",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-izuhara-4",
+  "kind": "singing-cricket",
+  "sheet": "izuhara",
+  "sub": "Tsutsu",
+  "part": null,
+  "name": "Northwest of Cloud Pass",
+  "region": "Izuhara · Tsutsu",
+  "how": "South of Brown River Gorge and River Fall Bridge.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "singing-cricket-izuhara-5",
+  "kind": "singing-cricket",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Southeast of Golden Forest",
+  "region": "Izuhara · Ariake",
+  "how": "Between Golden Forest, Winding Trail and Kuta Grasslands.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "singing-cricket-izuhara-6",
+  "kind": "singing-cricket",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "North of Golden Forest",
+  "region": "Izuhara · Ariake",
+  "how": "Cemetery north of Golden Forest, on a bench at a tree’s foot.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-izuhara-7",
+  "kind": "singing-cricket",
+  "sheet": "izuhara",
+  "sub": "Ariake",
+  "part": null,
+  "name": "Southeast of Yoichi’s Slope",
+  "region": "Izuhara · Ariake",
+  "how": "Southwest of Hidden Springs Forest.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "singing-cricket-izuhara-8",
+  "kind": "singing-cricket",
+  "sheet": "izuhara",
+  "sub": "Kashine",
+  "part": null,
+  "name": "Near Yagata Forest",
+  "region": "Izuhara · Kashine",
+  "how": "In a forest cemetery north of Yagata Farmstead, up some steps beside a big tree.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-izuhara-9",
+  "kind": "singing-cricket",
+  "sheet": "izuhara",
+  "sub": "Kashine",
+  "part": null,
+  "name": "Wolf Cub Falls",
+  "region": "Izuhara · Kashine",
+  "how": "In the cemetery by Wolf Cub Falls, southwest of Komoda Town.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-izuhara-10",
+  "kind": "singing-cricket",
+  "sheet": "izuhara",
+  "sub": "Komoda",
+  "part": null,
+  "name": "North of Old Woodsman’s Canopy",
+  "region": "Izuhara · Komoda",
+  "how": "Southeast of Komoda Inlet.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/"
+  ]
+ },
+ {
+  "id": "singing-cricket-toyotama-1",
+  "kind": "singing-cricket",
+  "sheet": "toyotama",
+  "sub": "Umugi",
+  "part": null,
+  "name": "Old Clan’s Hill",
+  "region": "Toyotama · Umugi",
+  "how": "Near Old Clan’s Hill.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-toyotama-2",
+  "kind": "singing-cricket",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "North of Urashima’s Village",
+  "region": "Toyotama · Kushi",
+  "how": "North of Urashima’s Village.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-toyotama-3",
+  "kind": "singing-cricket",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "North of Old Toyotama Hills",
+  "region": "Toyotama · Kushi",
+  "how": "West of Benkei’s Falls, southwest of Little Monk’s Pond.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-toyotama-4",
+  "kind": "singing-cricket",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "Serene Forest",
+  "region": "Toyotama · Kushi",
+  "how": "Near Serene Forest, east of Omi Lake.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-toyotama-5",
+  "kind": "singing-cricket",
+  "sheet": "toyotama",
+  "sub": "Kubara",
+  "part": null,
+  "name": "West of Stairway Falls",
+  "region": "Toyotama · Kubara",
+  "how": "East of Kubara Forest.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-toyotama-6",
+  "kind": "singing-cricket",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "Shimura Cemetery",
+  "region": "Toyotama · Kushi",
+  "how": "Inside Shimura Cemetery, northwest of Fort Koyasan.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-toyotama-7",
+  "kind": "singing-cricket",
+  "sheet": "toyotama",
+  "sub": "Kushi",
+  "part": null,
+  "name": "North of Fort Koyasan",
+  "region": "Toyotama · Kushi",
+  "how": "East of Shimura Cemetery.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-kamiagata-1",
+  "kind": "singing-cricket",
+  "sheet": "kamiagata",
+  "sub": "Sago",
+  "part": null,
+  "name": "Guardian’s Ridge",
+  "region": "Kamiagata · Sago",
+  "how": "Climb to the top of Guardian’s Ridge and enter the cemetery.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-kamiagata-2",
+  "kind": "singing-cricket",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "Near Jogaku Temple",
+  "region": "Kamiagata · Jogaku",
+  "how": "Cemetery just northwest of the temple.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "singing-cricket-kamiagata-3",
+  "kind": "singing-cricket",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "Mount Jogaku",
+  "region": "Kamiagata · Jogaku",
+  "how": "Top of the cemetery north of Mount Jogaku, south of Whaler’s Coast.",
+  "gets": "Brings you closer to a new flute song (four in all; Lament of the Storm needs 5 crickets).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-all-singing-crickets-locations/",
+   "https://samurai-gamers.com/ghost-of-tsushima/all-singing-cricket-locations-and-guide/",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/singing-cricket-locations"
+  ]
+ },
+ {
+  "id": "archery-challenge-iki-1",
+  "kind": "archery-challenge",
+  "sheet": "iki",
+  "sub": null,
+  "part": "north",
+  "name": "Raider’s Promontory",
+  "region": "Iki Island",
+  "how": "Small island north of Fort Sakai.",
+  "gets": "The Charm of Concentration on the first win, made stronger by each better medal.",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Archery+Challenges",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/archery-challenges",
+   "https://pushsquare.com/guides/ghost-of-tsushima-all-iki-island-archery-challenge-locations"
+  ]
+ },
+ {
+  "id": "archery-challenge-iki-2",
+  "kind": "archery-challenge",
+  "sheet": "iki",
+  "sub": null,
+  "part": "northwest",
+  "name": "Lone Spirit Falls",
+  "region": "Iki Island",
+  "how": "Just south of where Jin washes ashore, overlooking the river.",
+  "gets": "The Charm of Concentration on the first win, made stronger by each better medal.",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Archery+Challenges",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/archery-challenges",
+   "https://pushsquare.com/guides/ghost-of-tsushima-all-iki-island-archery-challenge-locations"
+  ]
+ },
+ {
+  "id": "archery-challenge-iki-3",
+  "kind": "archery-challenge",
+  "sheet": "iki",
+  "sub": null,
+  "part": "centre",
+  "name": "Kidafure Battleground",
+  "region": "Iki Island",
+  "how": "South/east of Kidafure Battleground, looking over the devastation.",
+  "gets": "The Charm of Concentration on the first win, made stronger by each better medal.",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Archery+Challenges",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/archery-challenges",
+   "https://pushsquare.com/guides/ghost-of-tsushima-all-iki-island-archery-challenge-locations"
+  ]
+ },
+ {
+  "id": "archery-challenge-iki-4",
+  "kind": "archery-challenge",
+  "sheet": "iki",
+  "sub": null,
+  "part": "east-centre",
+  "name": "Zasho River",
+  "region": "Iki Island",
+  "how": "Southeast of Katayama Market, overlooking the river.",
+  "gets": "The Charm of Concentration on the first win, made stronger by each better medal.",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Archery+Challenges",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/archery-challenges"
+  ]
+ },
+ {
+  "id": "archery-challenge-iki-5",
+  "kind": "archery-challenge",
+  "sheet": "iki",
+  "sub": null,
+  "part": "east / northeast",
+  "name": "Yahata Forest",
+  "region": "Iki Island",
+  "how": "Fast travel to Zasho River Crossing and go north along the path to the forest’s centre.",
+  "gets": "The Charm of Concentration on the first win, made stronger by each better medal.",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Archery+Challenges",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/archery-challenges",
+   "https://pushsquare.com/guides/ghost-of-tsushima-all-iki-island-archery-challenge-locations"
+  ]
+ },
+ {
+  "id": "archery-challenge-iki-6",
+  "kind": "archery-challenge",
+  "sheet": "iki",
+  "sub": null,
+  "part": "south",
+  "name": "Senjo Gorge",
+  "region": "Iki Island",
+  "how": "Southwest of Cloud Forest Temple, overlooking the gorge.",
+  "gets": "The Charm of Concentration on the first win, made stronger by each better medal.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/archery-challenges",
+   "https://pushsquare.com/guides/ghost-of-tsushima-all-iki-island-archery-challenge-locations"
+  ]
+ },
+ {
+  "id": "archery-challenge-iki-7",
+  "kind": "archery-challenge",
+  "sheet": "iki",
+  "sub": null,
+  "part": "southwest",
+  "name": "Saruiwa",
+  "region": "Iki Island",
+  "how": "On land between Saruiwa and Sarubashi islands off the southwest coast; Mongols on the way.",
+  "gets": "The Charm of Concentration on the first win, made stronger by each better medal.",
+  "one": false,
+  "src": [
+   "https://ghostoftsushima.wiki.fextralife.com/Archery+Challenges",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/archery-challenges",
+   "https://pushsquare.com/guides/ghost-of-tsushima-all-iki-island-archery-challenge-locations"
+  ]
+ },
+ {
+  "id": "archery-challenge-iki-8",
+  "kind": "archery-challenge",
+  "sheet": "iki",
+  "sub": null,
+  "part": "far south",
+  "name": "Raider’s Memorial",
+  "region": "Iki Island",
+  "how": "Far south of Buddha’s Footprints. Not marked on the map: wear Tadayori’s Armor (Mythic Tale ’The Legend of Tadayori’) and talk to the man by the bow rack. Also an Unwritten Tale.",
+  "gets": "The Charm of Concentration on the first win, made stronger by each better medal.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-iki-island-all-archery-challenge-locations/",
+   "https://ghostoftsushima.wiki.fextralife.com/Archery+Challenges",
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/archery-challenges"
+  ]
+ },
+ {
+  "id": "animal-sanctuary-iki-1",
+  "kind": "animal-sanctuary",
+  "sheet": "iki",
+  "sub": null,
+  "part": "north",
+  "name": "Deer sanctuary",
+  "region": "Iki Island",
+  "how": "Centre of the forest; clear the Mongols at the campfire first.",
+  "gets": "Charm of Sugaru’s Sight, one step stronger (multi-arrow bow shots).",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
+   "https://ghostoftsushima.wiki.fextralife.com/Animal+Sanctuaries",
+   "https://www.pushsquare.com/guides/ghost-of-tsushima-all-iki-island-animal-sanctuary-locations"
+  ]
+ },
+ {
+  "id": "animal-sanctuary-iki-2",
+  "kind": "animal-sanctuary",
+  "sheet": "iki",
+  "sub": null,
+  "part": "west",
+  "name": "Deer sanctuary",
+  "region": "Iki Island",
+  "how": "From Fune’s Refuge go south and drop off the rocks.",
+  "gets": "Charm of Sugaru’s Sight, one step stronger.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
+   "https://ghostoftsushima.wiki.fextralife.com/Animal+Sanctuaries",
+   "https://www.pushsquare.com/guides/ghost-of-tsushima-all-iki-island-animal-sanctuary-locations"
+  ]
+ },
+ {
+  "id": "animal-sanctuary-iki-3",
+  "kind": "animal-sanctuary",
+  "sheet": "iki",
+  "sub": null,
+  "part": "east-centre",
+  "name": "Deer sanctuary",
+  "region": "Iki Island",
+  "how": "Free the Zasho River Crossing Mongol territory; the sanctuary is in its centre.",
+  "gets": "Charm of Sugaru’s Sight, one step stronger.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
+   "https://ghostoftsushima.wiki.fextralife.com/Animal+Sanctuaries",
+   "https://www.pushsquare.com/guides/ghost-of-tsushima-all-iki-island-animal-sanctuary-locations"
+  ]
+ },
+ {
+  "id": "animal-sanctuary-iki-4",
+  "kind": "animal-sanctuary",
+  "sheet": "iki",
+  "sub": null,
+  "part": "northeast",
+  "name": "Cat sanctuary",
+  "region": "Iki Island",
+  "how": "Easiest from Thunderhead Cliffs: climb down east, cross the bridge and follow the path into a ravine with Mongols.",
+  "gets": "Charm of Nekoma’s Hunt, one step stronger (longer chain-assassination kunai range).",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
+   "https://ghostoftsushima.wiki.fextralife.com/Animal+Sanctuaries",
+   "https://www.pushsquare.com/guides/ghost-of-tsushima-all-iki-island-animal-sanctuary-locations"
+  ]
+ },
+ {
+  "id": "animal-sanctuary-iki-5",
+  "kind": "animal-sanctuary",
+  "sheet": "iki",
+  "sub": null,
+  "part": "centre / east-centre",
+  "name": "Cat sanctuary",
+  "region": "Iki Island",
+  "how": "By the river southeast of Katayama Market; two shamans and three dogs attack once you start playing.",
+  "gets": "Charm of Nekoma’s Hunt, one step stronger.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
+   "https://ghostoftsushima.wiki.fextralife.com/Animal+Sanctuaries",
+   "https://www.pushsquare.com/guides/ghost-of-tsushima-all-iki-island-animal-sanctuary-locations"
+  ]
+ },
+ {
+  "id": "animal-sanctuary-iki-6",
+  "kind": "animal-sanctuary",
+  "sheet": "iki",
+  "sub": null,
+  "part": "centre",
+  "name": "Cat sanctuary",
+  "region": "Iki Island",
+  "how": "East side of the woods by the river, overlooking Kidafure Battleground; clear Mongols first.",
+  "gets": "Charm of Nekoma’s Hunt, one step stronger.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
+   "https://ghostoftsushima.wiki.fextralife.com/Animal+Sanctuaries",
+   "https://www.pushsquare.com/guides/ghost-of-tsushima-all-iki-island-animal-sanctuary-locations"
+  ]
+ },
+ {
+  "id": "animal-sanctuary-iki-7",
+  "kind": "animal-sanctuary",
+  "sheet": "iki",
+  "sub": null,
+  "part": "north",
+  "name": "Monkey sanctuary",
+  "region": "Iki Island",
+  "how": "Island off the coast north of Sly Hunter’s Forest; beat the Mongols guarding the caged monkeys.",
+  "gets": "Charm of Mashira’s Protection, one step stronger (Resolve healing widens parry/dodge windows).",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
+   "https://ghostoftsushima.wiki.fextralife.com/Animal+Sanctuaries",
+   "https://www.pushsquare.com/guides/ghost-of-tsushima-all-iki-island-animal-sanctuary-locations"
+  ]
+ },
+ {
+  "id": "animal-sanctuary-iki-8",
+  "kind": "animal-sanctuary",
+  "sheet": "iki",
+  "sub": null,
+  "part": "south",
+  "name": "Monkey sanctuary",
+  "region": "Iki Island",
+  "how": "Southwest of Smuggler’s Wood, a short way west of the Saruiwa Overlook territory (pushsquare: clear that camp first).",
+  "gets": "Charm of Mashira’s Protection, one step stronger.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
+   "https://ghostoftsushima.wiki.fextralife.com/Animal+Sanctuaries",
+   "https://www.pushsquare.com/guides/ghost-of-tsushima-all-iki-island-animal-sanctuary-locations"
+  ]
+ },
+ {
+  "id": "animal-sanctuary-iki-9",
+  "kind": "animal-sanctuary",
+  "sheet": "iki",
+  "sub": null,
+  "part": "southwest",
+  "name": "Monkey sanctuary",
+  "region": "Iki Island",
+  "how": "Cross to Saruiwa via Sarubashi from Gonoura Cape; start the climb at two monkey statues on the north side and reach the summit.",
+  "gets": "Charm of Mashira’s Protection, one step stronger.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
+   "https://ghostoftsushima.wiki.fextralife.com/Animal+Sanctuaries",
+   "https://www.pushsquare.com/guides/ghost-of-tsushima-all-iki-island-animal-sanctuary-locations"
+  ]
+ },
+ {
+  "id": "memory-iki-1",
+  "kind": "memory",
+  "sheet": "iki",
+  "sub": null,
+  "part": "northeast (corner)",
+  "name": "Memory of Sorrow",
+  "region": "Iki Island",
+  "how": "Far northeast. From the overlook climb down to the soldiers’ fire, fetch sake and bring it back.",
+  "gets": "A little Legend; all five give the Tempest’s End sword kit.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/memories-of-your-father",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-guide-memory-locations/1100-6495383/",
+   "https://www.powerpyx.com/ghost-of-tsushima-iki-island-all-memories-of-your-father-locations/"
+  ]
+ },
+ {
+  "id": "memory-iki-2",
+  "kind": "memory",
+  "sheet": "iki",
+  "sub": null,
+  "part": "northeast",
+  "name": "Memory of Foreboding",
+  "region": "Iki Island",
+  "how": "shore east of Tatsu’s Ladder; southwest of Barrier Cove. Follow the soldier, put on the armor and join your father’s speech.",
+  "gets": "A little Legend; all five give the Tempest’s End sword kit.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/memories-of-your-father",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-guide-memory-locations/1100-6495383/",
+   "https://www.powerpyx.com/ghost-of-tsushima-iki-island-all-memories-of-your-father-locations/"
+  ]
+ },
+ {
+  "id": "memory-iki-3",
+  "kind": "memory",
+  "sheet": "iki",
+  "sub": null,
+  "part": "centre",
+  "name": "Memory of Anguish",
+  "region": "Iki Island",
+  "how": "Between Kemono Trail’s southwest end and Kidafure Battleground; follow the man.",
+  "gets": "A little Legend; all five give the Tempest’s End sword kit.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/memories-of-your-father",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-guide-memory-locations/1100-6495383/",
+   "https://www.powerpyx.com/ghost-of-tsushima-iki-island-all-memories-of-your-father-locations/"
+  ]
+ },
+ {
+  "id": "memory-iki-4",
+  "kind": "memory",
+  "sheet": "iki",
+  "sub": null,
+  "part": "south",
+  "name": "Memory of Kinship",
+  "region": "Iki Island",
+  "how": "In Senjo Gorge on the south side, reached with the grapple, north of the Wisteria haiku; follow the man.",
+  "gets": "A little Legend; all five give the Tempest’s End sword kit.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/memories-of-your-father",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-guide-memory-locations/1100-6495383/",
+   "https://www.powerpyx.com/ghost-of-tsushima-iki-island-all-memories-of-your-father-locations/"
+  ]
+ },
+ {
+  "id": "memory-iki-5",
+  "kind": "memory",
+  "sheet": "iki",
+  "sub": null,
+  "part": "north",
+  "name": "Memory of an Unfinished Song",
+  "region": "Iki Island",
+  "how": "Appears only after the other four. On a ridge northwest of Sly Hunter’s Forest above Raider’s Promontory; inspect everything in the big white tent.",
+  "gets": "A little Legend; all five give the Tempest’s End sword kit.",
+  "one": false,
+  "src": [
+   "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/memories-of-your-father",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-guide-memory-locations/1100-6495383/",
+   "https://www.powerpyx.com/ghost-of-tsushima-iki-island-all-memories-of-your-father-locations/"
+  ]
+ },
+ {
+  "id": "forgotten-shrine-iki-1",
+  "kind": "forgotten-shrine",
+  "sheet": "iki",
+  "sub": null,
+  "part": "east / northeast",
+  "name": "Shrine of Ash",
+  "region": "Iki Island",
+  "how": "Wear the Sakai Clan Armor, stand behind the statue and swipe the touchpad to draw your sword.",
+  "gets": "God of War look: Helm of War, Spartan mask and ’Ghost of Sparta’ dye for the Sakai Clan Armor.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-iki-island-all-forgotten-shrine-solutions-locations-wind-shrines/",
+   "https://www.gamesradar.com/ghost-of-tsushima-iki-island-wind-shrines",
+   "https://segmentnext.com/ghost-of-tsushima-forgotten-shrines"
+  ]
+ },
+ {
+  "id": "forgotten-shrine-iki-2",
+  "kind": "forgotten-shrine",
+  "sheet": "iki",
+  "sub": null,
+  "part": "south (southern tip)",
+  "name": "Shrine in Shadow",
+  "region": "Iki Island",
+  "how": "Wear the Ghost Armor, stand behind the statue and throw a smoke bomb.",
+  "gets": "Shadow of the Colossus look: Mask and Armor of the Colossus for the Ghost Armor.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-iki-island-all-forgotten-shrine-solutions-locations-wind-shrines/",
+   "https://www.gamesradar.com/ghost-of-tsushima-iki-island-wind-shrines",
+   "https://segmentnext.com/ghost-of-tsushima-forgotten-shrines"
+  ]
+ },
+ {
+  "id": "forgotten-shrine-iki-3",
+  "kind": "forgotten-shrine",
+  "sheet": "iki",
+  "sub": null,
+  "part": "southwest",
+  "name": "Blood-Stained Shrine",
+  "region": "Iki Island",
+  "how": "Wear the Kensei Armor, arrive hurt and heal in front of the statue.",
+  "gets": "Bloodborne look: Yharnam helm and vestments for the Kensei Armor.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-iki-island-all-forgotten-shrine-solutions-locations-wind-shrines/",
+   "https://www.gamesradar.com/ghost-of-tsushima-iki-island-wind-shrines",
+   "https://segmentnext.com/ghost-of-tsushima-forgotten-shrines"
+  ]
+ },
+ {
+  "id": "mythic-the-heavenly-strike",
+  "kind": "mythic",
+  "sheet": "izuhara",
+  "sub": "Komatsu",
+  "part": null,
+  "name": "The Heavenly Strike",
+  "region": "Izuhara · Komatsu",
+  "how": "Find the biwa player at a crossroads in Komatsu, a little south of River Falls Bridge.",
+  "gets": "Heavenly Strike (Mythic Art): Triangle + Circle (PS); costs 1 Resolve; a fast unblockable slash that does bonus damage to staggered enemies and can terrify nearby foes when it kills.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-the-heavenly-strike-walkthrough/",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-guidehow-to-finish-all-of-the-my/1100-6479680/",
+   "https://ghostoftsushima.wiki.fextralife.com/Mythic+Tales"
+  ]
+ },
+ {
+  "id": "mythic-the-curse-of-uchitsune",
+  "kind": "mythic",
+  "sheet": "izuhara",
+  "sub": "Hiyoshi",
+  "part": null,
+  "name": "The Curse of Uchitsune",
+  "region": "Izuhara · Hiyoshi",
+  "how": "The musician sits in Hiyoshi Springs.",
+  "gets": "The Longbow (Uchitsune’s longbow: long-range, heavy arrows) plus Explosive Arrows (arrow bursts on impact; good on groups) and a moderate Legend increase.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-the-curse-of-uchitsune-walkthrough/",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-guidehow-to-finish-all-of-the-my/1100-6479680/",
+   "https://ghostoftsushima.wiki.fextralife.com/Mythic+Tales"
+  ]
+ },
+ {
+  "id": "mythic-the-legend-of-tadayori",
+  "kind": "mythic",
+  "sheet": "izuhara",
+  "sub": "Azamo",
+  "part": null,
+  "name": "The Legend of Tadayori",
+  "region": "Izuhara · Azamo",
+  "how": "Yamato tells the tale in Azamo; the Guiding Wind then leads east of Archer’s Rise.",
+  "gets": "Tadayori’s Armor (archery armor: more bow damage and faster draw/reload, more Concentration time, and headshots build Resolve/meter) plus a moderate Legend increase.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-the-legend-of-tadayori-walkthrough/",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-guidehow-to-finish-all-of-the-my/1100-6479680/",
+   "https://ghostoftsushima.wiki.fextralife.com/Mythic+Tales"
+  ]
+ },
+ {
+  "id": "mythic-the-six-blades-of-kojiro",
+  "kind": "mythic",
+  "sheet": "toyotama",
+  "sub": "Umugi",
+  "part": null,
+  "name": "The Six Blades of Kojiro",
+  "region": "Toyotama · Umugi",
+  "how": "The musician plays on the ground floor of Lady Sanjo’s house at Umugi Cove.",
+  "gets": "Kensei Armor + headband (bigger Resolve gains; ghost weapons hit harder and weaken the enemies they hit) and a moderate Legend increase.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-the-six-blades-of-kojiro-walkthrough/",
+   "https://ghostoftsushima.wiki.fextralife.com/The+Six+Blades+of+Kojiro",
+   "https://www.thegamer.com/ghost-of-tsushima-six-blades-of-kojiro-mythic-tale-walkthrough-drowning-marsh/"
+  ]
+ },
+ {
+  "id": "mythic-the-unbreakable-gosaku",
+  "kind": "mythic",
+  "sheet": "toyotama",
+  "sub": "Akashima",
+  "part": null,
+  "name": "The Unbreakable Gosaku",
+  "region": "Toyotama · Akashima",
+  "how": "The musician is in Akashima Village, on its southeast side.",
+  "gets": "Gosaku’s Armor (more stagger damage, a little more health, and killing a staggered enemy heals you) plus a Legend increase.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-the-unbreakable-gosaku-walkthrough/",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-guidehow-to-finish-all-of-the-my/1100-6479680/",
+   "https://ghostoftsushima.wiki.fextralife.com/Mythic+Tales"
+  ]
+ },
+ {
+  "id": "mythic-the-spirit-of-yarikawa-s-vengeance",
+  "kind": "mythic",
+  "sheet": "toyotama",
+  "sub": "Yarikawa",
+  "part": null,
+  "name": "The Spirit of Yarikawa’s Vengeance",
+  "region": "Toyotama · Yarikawa",
+  "how": "A crowd listens to the musician in Yarikawa, west of the Rebels’ Last Stand.",
+  "gets": "Dance of Wrath (Mythic Art): L1 + R1 (PS); costs 3 Resolve; three linked unblockable heavy strikes, steer each with the left stick to hit different targets; kills can terrify.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-the-spirit-of-yarikawas-vengeance-walkthrough/",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-guidehow-to-finish-all-of-the-my/1100-6479680/",
+   "https://ghostoftsushima.wiki.fextralife.com/Dance+of+Wrath"
+  ]
+ },
+ {
+  "id": "mythic-the-undying-flame",
+  "kind": "mythic",
+  "sheet": "kamiagata",
+  "sub": "Jogaku",
+  "part": null,
+  "name": "The Undying Flame",
+  "region": "Kamiagata · Jogaku",
+  "how": "The musician waits at the foot of Mount Jogaku.",
+  "gets": "Way of the Flame (Mythic Art): coat the katana with Incendiary Oil so strikes set enemies alight (uses Incendiary Oil, a ghost tool).",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-the-undying-flame-walkthrough/",
+   "https://www.gamespot.com/articles/ghost-of-tsushima-guidehow-to-finish-all-of-the-my/1100-6479680/",
+   "https://www.powerpyx.com/ghost-of-tsushima-how-to-get-all-mythic-combat-arts/"
+  ]
+ },
+ {
+  "id": "mythic-the-legend-of-black-hand-riku",
+  "kind": "mythic",
+  "sheet": "iki",
+  "sub": null,
+  "part": "west",
+  "name": "The Legend of Black Hand Riku",
+  "region": "Iki Island",
+  "how": "No musician on Iki: the storyteller Kashira tells it at Fune’s Refuge, the raiders’ hideout.",
+  "gets": "Sarugami Armor + Sarugami Helmet.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-the-legend-of-black-hand-riku-walkthrough/",
+   "https://www.gamepressure.com/ghost-of-tsushima/the-legend-of-black-hand-riku/z8ee59",
+   "https://ghostoftsushima.wiki.fextralife.com/Tales+of+Iki"
+  ]
+ },
+ {
+  "id": "mythic-the-legacy-of-kazumasa-sakai",
+  "kind": "mythic",
+  "sheet": "iki",
+  "sub": null,
+  "part": "east",
+  "name": "The Legacy of Kazumasa Sakai",
+  "region": "Iki Island",
+  "how": "The storyteller Jiro is at the Sheltered Campsite on the east shore by Zasho Bay. Take off the Sakai Clan Armor first or the villagers run.",
+  "gets": "Sakai Horse Armor: stronger horse charge (more damage) and less chance of being knocked off when your horse is hit; moderate Legend increase.",
+  "one": false,
+  "src": [
+   "https://www.powerpyx.com/ghost-of-tsushima-the-legacy-of-kazumasa-sakai-walkthrough/",
+   "https://www.gamepressure.com/ghost-of-tsushima/the-legacy-of-kazumasa-sakai/z0ee5a",
+   "https://ghostoftsushima.wiki.fextralife.com/Tales+of+Iki"
+  ]
+ }
+]

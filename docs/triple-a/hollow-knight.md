@@ -1,29 +1,38 @@
 # hollow-knight status
 
-Last active: 2026-12-25 00:19 UTC
+Last active: 2026-12-25 00:31 UTC
 
 ## Done
-- Brief saved in docs/triple-a/prompts/hollow-knight.md
-- Read README, CLAUDE, DESIGN, PRODUCT, the rate skill and the four other status files
-- Old site imported, first build runs
+- Brief saved, repo docs read, old site imported
 - Save reader for both games (app/sections/hk/save.ts) with its test (tests/hk-save.test.mjs)
-- First research notes: docs/triple-a/research/hollow-knight.md
+- Lobby, first version: /hollow-knight/ with a Hollow Knight / Silksong switch (?game=silksong). Facts, dates, scores, PC specs, stores
+- Tools: the hub, Sea of Sorrow, Last Judge, Crests, Mods (three mods so far)
+- Save check for Hollow Knight: 63 things (abilities, spells, nail arts, nail upgrades, 40 charms), read on the device, or ticked by hand
+- Tapped through on a phone size; six screen sizes checked for overflow
 
 ## Doing now
-- Lobby: second sources for its facts, then its route and page
+- Research for the first guides, then the test site (after 01:04 UTC)
 
 ## Next
-- Ask for the blocked sites in one card (Steam, Team Cherry, hollowknight.wiki, tcno), once the work that can go on without them is done
-- Lobby, Map, Tools, Guides, in that order
+- Lobby: official pictures and gallery, before you start, where players stop, console stores for Silksong
+- Map for both games and Sea of Sorrow (nothing built yet)
+- Tools: melody puzzle, Path of Pain, charm builds, all bosses, endings, abilities, checklist, pantheons, Steel Soul, speedrun, wishes, fix my game, coming back, the other mods and packs, save files, challenge
+- Guides (none yet), then /rate, README, final checks
 
 ## What I picked
 - Code in app/sections/hk/ and app/routes/hk/, class prefix `hk-`
-- The save reader is our own code. ReznorMichael's checker is GPL-3.0, so none of its code or lists are copied; it is only used to check facts against.
+- Our own save reader. ReznorMichael's checker is GPL-3.0, so nothing is copied from it; it only serves to check facts
+- The site's plain banner until I can open official art, instead of art I can't look at first
+- The menu icon is our own drawing of a nail, not Team Cherry's art
+- A detail goes on a page only when two guides agree. The rest waits in docs/triple-a/research/hollow-knight.md
 
 ## Notes for the others
-- This session can't open game sites, only web search and GitHub, so official pictures wait for that.
+- My lines in added.json stand at the very top of the list, so our merges don't meet there
+- This session can't open game sites or Steam's pictures, only web search and GitHub. The card asking for five hosts was not answered
 
 ## Not proven
-- The save reader has only read saves made by its own test, no real save from either game yet.
-- That Silksong saves are packed the same way as Hollow Knight's.
-- See the lines marked (1) in the research notes: one source only.
+- The save reader has only read saves made by its own test, no real save yet, and Silksong's packing is a guess
+- Crest of the Architect: whether you must buy other things from her first
+- The turns of the Cogwork Core pillars
+- Dreadclaw's exact spot; the rewards of Plasmidia
+- What counts for 112%, 100% and 107%, item by item
