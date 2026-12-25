@@ -614,7 +614,8 @@
         {"name": "Elden Ring Items", "tags": "Weapons · Talismans · Spells", "link": "/elden-ring/tools/items", "k": "item weapon talisman ash of war spirit ashes spell sorcery incantation shield where to find rivers of blood moonveil"},
         {"name": "Elden Ring Best weapon for you", "tags": "Attack power · Scaling · Affinities", "link": "/elden-ring/tools/weapons", "k": "best weapon calculator damage attack power scaling ar strength dexterity faith arcane staff seal"},
         {"name": "Elden Ring Starting classes", "tags": "Vagabond · Samurai · Astrologer", "link": "/elden-ring/tools/classes", "k": "class classes starting stats vagabond samurai hero astrologer prophet wretch bandit confessor warrior prisoner best class beginner"},
-        {"name": "Elden Ring Best builds", "tags": "Bleed · Strength · Magic", "link": "/elden-ring/tools/builds", "k": "build builds best bleed strength dexterity magic faith dragon intelligence arcane soft cap stats early late"}
+        {"name": "Elden Ring Best builds", "tags": "Bleed · Strength · Magic", "link": "/elden-ring/tools/builds", "k": "build builds best bleed strength dexterity magic faith dragon intelligence arcane soft cap stats early late"},
+        {"name": "Elden Ring Where to go next", "tags": "Levels · Runes · Stones · DLC", "link": "/elden-ring/tools/areas", "k": "progression route order level recommended where to go next rune farm smithing stone bell bearing whetblade great rune start dlc shadow of the erdtree scadutree blessing"}
       ]
     },
     {
@@ -623,7 +624,7 @@
         {"name": "Hollow Knight Lobby", "tags": "Hollow Knight · Silksong · Sea of Sorrow", "link": "/hollow-knight/", "k": "hollow knight silksong hornet team cherry hallownest pharloom sea of sorrow"},
         {"name": "Hollow Knight and Silksong Map", "tags": "Grubs, fleas, charms, tools, mask shards and bosses", "link": "/hollow-knight/map", "k": "hollow knight silksong map hallownest pharloom sea of sorrow lost fleas spool fragments interactive grub locations mask shards pale ore charms benches stag stations"},
         {"name": "Sea of Sorrow", "tags": "How to start it, the bells, the crest and five bosses", "link": "/hollow-knight/tools/sea-of-sorrow", "k": "silksong hollow knight sea of sorrow"},
-        {"name": "Silksong Last Judge", "tags": "The boss that stops most players, step by step", "link": "/hollow-knight/tools/last-judge", "k": "silksong hollow knight last judge"},
+        {"name": "Silksong Last Judge", "tags": "Where four in ten players stopped, step by step", "link": "/hollow-knight/tools/last-judge", "k": "silksong hollow knight last judge"},
         {"name": "Silksong Crests", "tags": "Where each one is and what opens it", "link": "/hollow-knight/tools/crests", "k": "silksong hollow knight crests"},
         {"name": "Hollow Knight and Silksong Mods", "tags": "For both games, with ready packs", "link": "/hollow-knight/tools/mods", "k": "silksong hollow knight mods"},
         {"name": "Hollow Knight and Silksong Save Check", "tags": "What you still miss for 112% or 107%", "link": "/hollow-knight/tools/save-check", "k": "hollow knight silksong save file analyzer completion 112 100 107 percent charms fleas checklist"},
@@ -641,7 +642,7 @@
         {"name": "Hollow Knight and Silksong Fix My Game", "tags": "Controller, black screens, stutter and lost saves", "link": "/hollow-knight/tools/fix", "k": "hollow knight silksong crash controller not working black screen stutter save gone"},
         {"name": "Hollow Knight and Silksong Save Files", "tags": "Where your saves are, and how to swap them", "link": "/hollow-knight/tools/save-files", "k": "hollow knight silksong save file location folder download"},
         {"name": "Hollow Knight and Silksong Guides", "tags": "First hours, routes, Act 3, 112% and 107%", "link": "/hollow-knight/guides/", "k": "hollow knight silksong guides walkthrough tips"},
-        {"name": "Hollow Knight and Silksong: Before you start", "tags": "Which game first, how long it takes, what to know", "link": "/hollow-knight/guides/before-you-start", "k": "hollow knight silksong guide before you start"},
+        {"name": "Hollow Knight and Silksong: Before you start", "tags": "Which game first, and what to know", "link": "/hollow-knight/guides/before-you-start", "k": "hollow knight silksong guide before you start"},
         {"name": "First hours in Hollow Knight", "tags": "From King’s Pass to your first real power", "link": "/hollow-knight/guides/first-hours", "k": "hollow knight silksong guide first hours"},
         {"name": "First hours in Silksong", "tags": "Moss Grotto to Bellhart, without the pain", "link": "/hollow-knight/guides/first-hours-silksong", "k": "hollow knight silksong guide first hours silksong"},
         {"name": "Hollow Knight and Silksong: Common mistakes", "tags": "Ten habits that make both games harder", "link": "/hollow-knight/guides/common-mistakes", "k": "hollow knight silksong guide common mistakes"},
@@ -654,6 +655,8 @@
         {"name": "Hollow Knight and Silksong: Geo and rosaries", "tags": "Get rich, and keep it when you die", "link": "/hollow-knight/guides/money", "k": "hollow knight silksong guide money"},
         {"name": "Hollow Knight and Silksong: Easy upgrades, early", "tags": "More health and a stronger hit before the hard part", "link": "/hollow-knight/guides/easy-upgrades", "k": "hollow knight silksong guide easy upgrades"},
         {"name": "Hollow Knight and Silksong: All grubs, all fleas", "tags": "The fastest way to find the last ones", "link": "/hollow-knight/guides/grubs-and-fleas", "k": "hollow knight silksong guide grubs and fleas"},
+        {"name": "Hollow Knight and Silksong: How to learn a boss", "tags": "A way to beat any of them, step by step", "link": "/hollow-knight/guides/learn-a-boss", "k": "hollow knight silksong guide learn a boss tips"},
+        {"name": "Hollow Knight and Silksong: Getting around fast", "tags": "Maps, fast travel and shortcuts in both games", "link": "/hollow-knight/guides/getting-around", "k": "hollow knight silksong guide getting around fast travel stag bellway ventrica"},
         {"name": "Hollow Knight and Silksong: What you can lose for good", "tags": "A short list, so you can play without fear", "link": "/hollow-knight/guides/missables", "k": "hollow knight silksong guide missables"},
         {"name": "Silksong: Start Sea of Sorrow right", "tags": "When to go, what to bring, what to do first", "link": "/hollow-knight/guides/sea-of-sorrow", "k": "hollow knight silksong guide sea of sorrow"},
         {"name": "Hollow Knight and Silksong: Coming back after a long time", "tags": "What happened, what your buttons do, where to go", "link": "/hollow-knight/guides/coming-back", "k": "hollow knight silksong guide coming back"}

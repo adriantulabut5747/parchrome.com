@@ -499,7 +499,7 @@ and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, s
 
 ## Hollow Knight and Silksong
 
-`/hollow-knight/` holds both games: the lobby, the maps, 18 tools and 16 guides, built on the shared Triple A parts
+`/hollow-knight/` holds both games: the lobby, the maps, 18 tools and 18 guides, built on the shared Triple A parts
 (`sections/aaa/`). Code in `routes/hk/` and `sections/hk/`, class prefix `hk-`, status in `docs/triple-a/hollow-knight.md`.
 
 - One switch picks the game (`useWhich()` in `HkPage.tsx`). It is kept on the device, `?game=silksong` in a link wins, and ids of

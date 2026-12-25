@@ -1,6 +1,6 @@
 // The pages of the smaller tools. Words in more.ts, charms.ts and fights.ts; places from the map.
 import { useEffect, useState } from 'react';
-import { Challenge, Controls, Hush, ItemFor, Missable, PuzzleCard, SaveFiles, Section, Seg, Spoiler, Steps, Tips, type MapPin } from '~/sections/aaa';
+import { Challenge, Controls, ItemFor, Missable, PuzzleCard, SaveFiles, Section, Seg, Spoiler, Steps, Tips, type MapPin } from '~/sections/aaa';
 import { Cards, type Card } from './Cards';
 import { CHARM_BUILDS, CHARMS, TOOL_BUILDS } from './charms';
 import type { Which } from './data';
@@ -51,12 +51,12 @@ const CHARM_CARDS: Card[] = CHARMS.map(([n, does, kind], i) => {
   const id = i === 35 ? 'white-king' : `charm-${i + 1}`, p = PINS.hk.find(x => x.id === id)!;
   return card(p, { id: `charm-${i + 1}`, pin: id, name: i === 35 ? 'Kingsoul' : p.name, tag: kind, note: `${n} ${n === 1 ? 'notch' : 'notches'}`, text: does, gets: undefined, where: i === 35 ? 'Two halves: one from the White Lady in Queen’s Gardens, one at the end of the White Palace.' : p.how, href: i === 35 ? ['The other half', '/hollow-knight/map?pin=white-queen'] : undefined });
 });
-const TOOL_CARDS: Card[] = of('ss', 'tool').map(p => card(p, { tag: act(p), hush: act(p) === 'Act 3', gets: undefined, text: p.gets }));
+const TOOL_CARDS: Card[] = of('ss', 'tool').map(p => card(p, { tag: act(p), hush: act(p) === 'Act 3', gets: undefined, text: String(p.gets ?? '').startsWith('The tool ') ? undefined : p.gets }));
 const cost = (list: readonly number[]) => list.reduce((s, n) => s + CHARMS[n - 1][0], 0);
 export function Builds() {
   const tabs = useWhich(), [which] = tabs, hk = which === 'hk';
   return (
-    <HkPage tabs={tabs} title={hk ? 'Charms' : 'Tools and builds'} intro={hk ? 'What all 40 do, what they cost to wear, where they are, and sets that work together.' : 'Every tool and where it is, and sets that fit a crest.'} sources={[...MAP_SOURCES, ...BUILD_SOURCES[which]]} noButtons noSpoilers={hk}>
+    <HkPage tabs={tabs} title={hk ? 'Charms and builds' : 'Tools and builds'} intro={hk ? 'What all 40 do, what they cost to wear, where they are, and sets that work together.' : 'Every tool and where it is, and sets that fit a crest.'} sources={[...MAP_SOURCES, ...BUILD_SOURCES[which]]} noButtons noSpoilers={hk}>
       <Section id="builds" title="Sets that work" sub={hk ? 'You start with 3 notches and end with 11. Swap a charm you don’t have yet for one you do.' : 'A crest decides how many tools of each color fit. Leave out what has no slot yet.'}>
         <ul className="hk-row">{hk ? CHARM_BUILDS.map(([name, say, list]) => <li key={name} className="aa-box"><h3>{name}</h3><small>{cost(list)} notches</small><p>{say}</p><ul>{list.map(n => <li key={n}>{CHARM_CARDS[n - 1].name}</li>)}</ul></li>)
           : TOOL_BUILDS.map(([name, crest, say, list]) => <li key={name} className="aa-box"><h3>{name}</h3><small>{crest}</small><p>{say}</p><ul>{list.map(n => <li key={n}>{n}</li>)}</ul></li>)}</ul>
@@ -75,7 +75,7 @@ export function Endings() {
   return (
     <HkPage tabs={tabs} title="Endings" intro="Every ending and how to see it. All of it is a spoiler, so tap to open." sources={ENDING_SOURCES} noButtons>
       <Section id="order" title="Do them in this order"><Tips tips={which === 'hk' ? [['The plain one first', 'One ending is gone for good once you carry a certain charm. Finish the game once before you look for it.'], ['One fight, three endings', 'You can go back in and choose again. The game puts you at the bench before the last fight.'], ['The big one last', 'One ending needs the hardest challenge in the game. You see everything else without it.']] : [['Two are only in Act 2', 'Look at the third card before you start the last part of the story.'], ['The game goes on', 'After the first endings you load your save and stand before the last fight again.'], ['Act 3 is worth it', 'It has new bosses, a new ability and the real ending.']]} /></Section>
-      <Section id="all" title={which === 'hk' ? 'All six' : 'All five'} sub="Names are hidden too."><ul className="hk-row" key={which}>{ENDINGS[which].map((e, i) => <li key={e.name} className="aa-box"><h3>{i + 1}. <Hush>{e.name}</Hush></h3><Spoiler what="How to get it"><p>{e.how}</p>{e.needs && <p><b>You need:</b> {e.needs}.</p>}{e.lose && <div className="hk-gap"><Missable title="Watch out">{e.lose}</Missable></div>}</Spoiler></li>)}</ul></Section>
+      <Section id="all" title={which === 'hk' ? 'All six' : 'All five'} sub="Tap one to see its name and how to get it."><ul className="hk-row" key={which}>{ENDINGS[which].map((e, i) => <li key={e.name} className="aa-box"><h3>Ending {i + 1}</h3><Spoiler what="Its name and how to get it"><h3>{e.name}</h3><p>{e.how}</p>{e.needs && <p><b>You need:</b> {e.needs}.</p>}{e.lose && <div className="hk-gap"><Missable title="Watch out">{e.lose}</Missable></div>}</Spoiler></li>)}</ul></Section>
     </HkPage>
   );
 }
@@ -90,7 +90,7 @@ export const Songs = () => (
 export const Pain = () => (
   <HkPage only="hk" title="Path of Pain" intro="Four rooms of saws and thorns behind a wall in the White Palace. This is room by room." sources={PAIN_SOURCES} noButtons noSpoilers>
     <Section id="before" title="Before you go in" sub="It gives you nothing you need. Do it because it is there."><Tips tips={PAIN_TIPS} /></Section>
-    <Section id="rooms" title="Room by room">{PAIN.map((p, i) => <PuzzleCard key={p.id} {...p} shot={p.id} n={i + 1} tick />)}</Section>
+    <Section id="rooms" title="Room by room">{PAIN.map(p => <PuzzleCard key={p.id} {...p} shot={p.id} tick />)}</Section>
   </HkPage>
 );
 

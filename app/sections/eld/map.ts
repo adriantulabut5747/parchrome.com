@@ -28,6 +28,8 @@ export const KINDS: MapKind[] = [
   { id: 'rune', name: 'Great Runes', color: '#8a4fb0', d: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z',
     about: 'Beat the boss for the rune, then light it up in its Divine Tower. The pins stand at the towers.' },
   { id: 'stone', name: 'Memory Stones', color: '#4f62b8', d: 'M12 2l7 8-7 12-7-12z', about: 'All 8. Each one gives you one more slot for spells.' },
+  { id: 'key', name: 'Keys, bells and whetblades', color: '#a3752c', d: 'M8 5a5 5 0 1 1-1 9.900V17h3v3H4v-5.200A5 5 0 0 1 8 5zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM13 8.500h9V12h-2.500v2.500h-3V12H13z',
+    about: 'What opens the big lifts and gates, what lets you change a weapon, and the bells that make the shop at Roundtable Hold sell upgrade stones.' },
   { id: 'legend', name: 'Legendary items', color: '#c46a1f', d: 'M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z',
     about: '9 weapons and 8 talismans. Each set gives you an achievement.' },
   { id: 'wall', name: 'Fake walls', color: '#5b5048', d: 'M3 5h8v4H3zM13 5h8v4h-8zM3 10.5h4v4H3zM9 10.5h6v4H9zM17 10.5h4v4h-4zM3 16h8v4H3zM13 16h8v4h-8z',
