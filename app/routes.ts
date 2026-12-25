@@ -50,6 +50,12 @@ export default [
     route('gta-5/tools', 'routes/gta-5/tools/index.tsx', { id: 'gta-5-tools' }),
     route('gta-5/tools/cheats', 'routes/gta-5/tools/cheats.tsx', { id: 'gta-5-cheats' }),
     route('gta-5/tools/heists', 'routes/gta-5/tools/heists.tsx', { id: 'gta-5-heists' }),
+    route('gta-5/tools/stocks', 'routes/gta-5/tools/stocks.tsx', { id: 'gta-5-stocks' }),
+    route('gta-5/tools/rare-cars', 'routes/gta-5/tools/rare-cars.tsx', { id: 'gta-5-rare-cars' }),
+    route('gta-5/tools/secrets', 'routes/gta-5/tools/secrets.tsx', { id: 'gta-5-secrets' }),
+    route('gta-5/tools/murder-mystery', 'routes/gta-5/tools/murder-mystery.tsx', { id: 'gta-5-murder-mystery' }),
+    route('gta-5/tools/mods', 'routes/gta-5/tools/mods.tsx', { id: 'gta-5-mods' }),
+    route('gta-5/tools/save-check', 'routes/gta-5/tools/save-check.tsx', { id: 'gta-5-save-check' }),
   ]),
   layout('routes/eld/layout.tsx', [
     route('elden-ring', 'routes/eld/lobby.tsx', { id: 'elden-ring-lobby' }),
@@ -57,6 +63,9 @@ export default [
     route('elden-ring/tools', 'routes/eld/tools.tsx', { id: 'elden-ring-tools' }),
     route('elden-ring/tools/bosses', 'routes/eld/bosses.tsx', { id: 'elden-ring-tools-bosses' }),
     route('elden-ring/tools/quests', 'routes/eld/quests.tsx', { id: 'elden-ring-tools-quests' }),
+  ]),
+  layout('routes/hk/layout.tsx', [
+    route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
   ]),
   layout('routes/got/layout.tsx', [
     route('ghost-of-tsushima', 'routes/got/lobby.tsx', { id: 'got-lobby' }),
