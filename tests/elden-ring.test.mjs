@@ -114,6 +114,11 @@ test('no item is on the map twice', () => {
   const legends = json('pins.json').filter(p => p.kind === 'legend').map(p => p.id);
   assert.equal(legends.length, 17); for (const id of legends) assert.ok(IDS.f[id], id);
 });
+test('what you can carry matches both wikis', async () => {
+  const { carry } = await import('../app/sections/eld/level.ts');
+  const table = { 1: 45, 8: 45, 9: 46.6, 13: 52.9, 20: 64.1, 21: 65.6, 25: 72, 26: 73, 30: 77.6, 37: 86.8, 40: 90.9, 46: 99.4, 50: 105.2, 53: 109.6, 60: 120, 61: 121, 70: 130.3, 78: 138.5, 82: 142.6, 90: 150.8, 99: 160 };
+  for (const [end, want] of Object.entries(table)) assert.equal(carry(+end), want, 'Endurance ' + end);
+});
 test('a file that is not a save is turned away', async () => {
   const { readSave } = await import('../app/sections/eld/save.ts');
   assert.throws(() => readSave(new ArrayBuffer(100))); assert.throws(() => readSave(new ArrayBuffer(0x1c00000)));
