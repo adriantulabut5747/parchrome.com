@@ -169,3 +169,5 @@
 .aa-games button .mg-full::before, .aa-games button .mg-brief::before { content: none; }
 .aa-games button .mg-brief { display: none; }
 @media (max-width: 560px) { .aa-games button .mg-full { display: none; } .aa-games button .mg-brief { display: inline; } }
+/* Four guides in one row on a PC, two and two below that. */
+@container aa (min-width: 861px) { .mg-cards4 > .aa-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
