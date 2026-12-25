@@ -1,5 +1,6 @@
 // The GTA 5 map page.
-import { GameMap, Section, Tips } from '~/sections/aaa';
+import { GameMap, Tips } from '~/sections/aaa';
+import { Sec } from './bits';
 import { CHECKED } from './data';
 import { GtaPage } from './GtaPage';
 import { KINDS, PINS, SHEETS } from './places';
@@ -12,15 +13,15 @@ const SOURCES = [
 export function Map() {
   return (
     <GtaPage pic="map" at="50% 40%" checked={CHECKED} title="Map" intro="Everything worth finding in Los Santos and Blaine County. Tick what you have, and it stays ticked on this device." sources={SOURCES} noButtons>
-      <Section id="map" title="All places" sub="Tap a pin to see how to get there."><GameMap sheets={SHEETS} kinds={KINDS} pins={PINS} /></Section>
-      <Section id="tips" title="Do it faster" sub="Small things that save hours.">
+      <Sec id="map" title="All places" by="Franklin" say="Tap a pin to see how to get there."><GameMap sheets={SHEETS} kinds={KINDS} pins={PINS} most={12} /></Sec>
+      <Sec id="tips" title="Do it faster" by="Trevor" say="Small things that save hours.">
         <Tips tips={[
-          ['Fly a helicopter', 'Many parts and scraps sit on roofs and rocks. The Buzzard on the roof of the N.O.O.S.E. building is free, and it is the best one for all of this.'],
-          ['Do one corner at a time', 'Turn on parts, scraps and jumps together. Clear one corner of the map completely, then go to the next.'],
-          ['Buy the Sonar Collections Dock', 'It costs $250,000 and gives you a submarine and scuba gear. The nuclear waste alone pays that back three times.'],
-          ['Take Chop with you', 'When you play as Franklin, Chop can sniff out the nearest spaceship part or letter scrap.'],
+          ['Fly a helicopter', 'Many parts and scraps sit on roofs and rocks. The Buzzard on the roof of the N.O.O.S.E. building is free, and it is the best one for all of this.', '/aaa/gta-5/icons/heli.svg'],
+          ['Do one corner at a time', 'Turn on parts, scraps and jumps together. Clear one corner of the map completely, then go to the next.', '/aaa/gta-5/icons/map.svg'],
+          ['Buy the Sonar Collections Dock', 'It costs $250,000 and gives you a submarine and scuba gear. The nuclear waste alone pays that back three times.', '/aaa/gta-5/icons/sub.svg'],
+          ['Take Chop with you', 'When you play as Franklin, Chop can sniff out the nearest spaceship part or letter scrap.', '/aaa/gta-5/icons/chop.svg'],
         ]} />
-      </Section>
+      </Sec>
     </GtaPage>
   );
 }

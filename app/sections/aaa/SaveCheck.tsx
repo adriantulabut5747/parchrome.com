@@ -2,11 +2,12 @@
 // their own device (nothing is ever sent anywhere); everybody else ticks by hand. The ticks are the same ones the map and
 // the puzzle cards use, under the same ids.
 import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { withBase } from '~/shell/paths';
 import { useTicks } from './store';
 import { Fold, Icon, Key, matches, None, Search, Seg, to } from './ui';
 
 export interface SaveItem { id: string; name: string; /** Where or how, in one line. */ how?: ReactNode; /** Its pin or its guide. */ href?: string }
-export interface SaveGroup { id: string; name: string; sub?: string; items: readonly SaveItem[]; /** True when the save file can't tell: this group is always by hand. */ byHand?: boolean }
+export interface SaveGroup { id: string; name: string; /** The address of a small picture beside its name. */ icon?: string; sub?: string; items: readonly SaveItem[]; /** True when the save file can't tell: this group is always by hand. */ byHand?: boolean }
 export interface SaveRead { /** "74.2% complete, Sept 3" */ title: string; facts?: readonly (readonly [string, string])[]; /** Ids of everything done. */ done: readonly string[]; /** What it could not read, in plain words. */ note?: string; /** Several characters in one file: a button for each. `at` is the one shown now. */ who?: readonly { name: string; read: () => SaveRead | Promise<SaveRead> }[]; at?: number }
 export interface SaveCheckProps {
   groups: readonly SaveGroup[];
@@ -59,7 +60,7 @@ function Group({ g, items, t, open, lazy }: { g: SaveGroup; items: readonly Save
   const [seen, setSeen] = useState(false), [most, setMost] = useState(PART);
   const ids = g.items.map(x => x.id), n = t.count(ids), rows = !lazy ? items : seen || open ? items.slice(0, most) : [];
   return (
-    <Fold id={'save-' + g.id} title={g.name} sub={g.sub} open={open} onOpen={lazy ? () => setSeen(true) : undefined} end={<span className="aa-save-c"><b>{n}</b>/{ids.length}</span>}>
+    <Fold id={'save-' + g.id} title={g.icon ? <span className="aa-fold-i"><img src={withBase(g.icon)} alt="" loading="lazy" decoding="async" />{g.name}</span> : g.name} sub={g.sub} open={open} onOpen={lazy ? () => setSeen(true) : undefined} end={<span className="aa-save-c"><b>{n}</b>/{ids.length}</span>}>
       <ul className="aa-list">{rows.map(x => (
         <li key={x.id} className={t.has(x.id) ? 'is-done' : ''}>
           <button type="button" className="aa-tick" aria-pressed={t.has(x.id)} aria-label={x.name} onClick={() => t.toggle(x.id)}><Icon n="check" /></button>
