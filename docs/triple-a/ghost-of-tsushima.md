@@ -2,7 +2,7 @@ ALL DONE
 
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 03:05 UTC
+Last active: 2026-12-25 03:23 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
