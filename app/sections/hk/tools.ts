@@ -58,3 +58,12 @@ export const MODS: Mod[] = [
   { id: 'coop', name: 'SilklessCoop', by: 'its page on Nexus Mods', href: nexus(73), site: 'Nexus Mods', kind: 'With friends', does: 'See your friends in your world while you all play.', needs: ['BepInEx 5, tested on 5.4.23.3'], install: ['Install BepInEx 5 and start the game once.', 'Unpack SilklessCoop.zip into the game’s own folder, not into plugins.'] },
 ];
 export const MOD_SOURCES: Source[] = MODS.map(m => ['Nexus Mods: ' + m.name, m.href]);
+
+/** Team Cherry's own help page lists these three. */
+export const SAVE_PLACES = [
+  ['Windows', '%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight'], ['Mac', '~/Library/Application Support/unity.Team Cherry.Hollow Knight'], ['Linux', '~/.config/unity3d/Team Cherry/Hollow Knight'],
+] as const;
+export const SAVE_SOURCES: Source[] = [
+  ['Team Cherry: help', 'https://www.hollowknight.com/help'], ['Hollow Knight Wiki: save data', 'https://hollowknight.wiki/w/Save_Data_(Hollow_Knight)'], ['Hollow Knight Modding API: charms', 'https://radiance.synthagen.net/apidocs/_images/Charms.html'],
+  ['ReznorMichael: completion check, used to compare', 'https://github.com/ReznorMichael/hollow-knight-completion-check'],
+];

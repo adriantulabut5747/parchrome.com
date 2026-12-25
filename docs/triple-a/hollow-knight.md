@@ -1,16 +1,17 @@
 # hollow-knight status
 
-Last active: 2026-12-25 00:29 UTC
+Last active: 2026-12-25 00:31 UTC
 
 ## Done
 - Brief saved, repo docs read, old site imported
 - Save reader for both games (app/sections/hk/save.ts) with its test (tests/hk-save.test.mjs)
 - Lobby, first version: /hollow-knight/ with a Hollow Knight / Silksong switch (?game=silksong). Facts, dates, scores, PC specs, stores
 - Tools: the hub, Sea of Sorrow, Last Judge, Crests, Mods (three mods so far)
+- Save check for Hollow Knight: 63 things (abilities, spells, nail arts, nail upgrades, 40 charms), read on the device, or ticked by hand
 - Tapped through on a phone size; six screen sizes checked for overflow
 
 ## Doing now
-- Save check page
+- Research for the first guides, then the test site (after 01:04 UTC)
 
 ## Next
 - Lobby: official pictures and gallery, before you start, where players stop, console stores for Silksong

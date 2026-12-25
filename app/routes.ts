@@ -71,6 +71,7 @@ export default [
     route('hollow-knight/tools/last-judge', 'routes/hk/last-judge.tsx', { id: 'hk-last-judge' }),
     route('hollow-knight/tools/crests', 'routes/hk/crests.tsx', { id: 'hk-crests' }),
     route('hollow-knight/tools/mods', 'routes/hk/mods.tsx', { id: 'hk-mods' }),
+    route('hollow-knight/tools/save-check', 'routes/hk/save-check.tsx', { id: 'hk-save-check' }),
   ]),
   layout('routes/got/layout.tsx', [
     route('ghost-of-tsushima', 'routes/got/lobby.tsx', { id: 'got-lobby' }),
