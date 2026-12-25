@@ -1,10 +1,10 @@
 # metal-gear status
 
-Last active: 2026-12-25 07:47 UTC
+Last active: 2026-12-25 07:56 UTC
 
 ## Done
 - Lobby for both games: banner, facts, PC needs, stores, photos, series order, where players stop, tips, tool and guide cards
-- Map for both games: V has 194 places on 3 boards, Delta has 255 on 7 boards. Every pin has the way there, what you get and a slot for a screenshot. Every frog and duck plays a video from its exact second
+- Map for both games: V has 194 places on 3 boards, Delta has 255 on 7 boards. Every pin has the way there, what you get and a slot for a screenshot. Every frog and duck in Delta, and every invoice, blueprint, key item and animal in V, plays a video from its exact second
 - All 16 Tools: boss rewards, clear it with no alert, S rank route, camo helper, secret radio numbers, unlocks, easter eggs, food list, gear, items, New Style or Legacy Style with Fox Hunt, trophies, save check, save files, fix my game, mods
 - All 17 Guides
 - tests/mgs.test.mjs (11 tests)

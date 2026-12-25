@@ -23,6 +23,7 @@ test('the counts the games give', () => {
   assert.equal(a.invoice, 21); assert.equal(a.animal, 47); assert.equal(b.kerotan, 64); assert.equal(b.gako, 64); assert.equal(a.photo, 10);
   const inv = count(v.filter(p => p.kind === 'invoice'), 'sheet'); assert.deepEqual(Object.values(inv).sort((x, y) => x - y), [9, 12]);
   for (const p of delta.filter(p => p.kind === 'kerotan' || p.kind === 'gako')) assert.ok(p.video?.id && p.video.at >= 0, p.id);
+  for (const p of v.filter(p => ['invoice', 'blueprint', 'key', 'animal'].includes(p.kind))) assert.ok(p.video?.id && p.video.at >= 0, p.id);
 });
 test('the lists: 59 camos, 25 faces, the prologue and 50 missions, 20 key items', async () => {
   const { CAMOS, FACES, PICKS, BOARDS } = await load('camo'), { MISSIONS } = await load('missions'), { KEYS } = await load('unlocks');

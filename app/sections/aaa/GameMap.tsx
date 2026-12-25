@@ -284,15 +284,16 @@ const More = ({ p }: { p: MapPin }) => <>
 </>;
 
 function PinCard({ p, k, done, toggle, close }: { p: MapPin; k: MapKind; done: boolean; toggle: () => void; close: () => void }) {
-  const [watch, setWatch] = useState(false), shot = useShot()(p.shot);
+  const [watch, setWatch] = useState(false), shot = useShot()(p.shot), inside = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (watch) inside.current!.scrollTop = 1e4; }, [watch]);  // on a phone the player opens below the words
   return (
     <div className="aa-box aa-pin" role="region" aria-label={p.name}>
       <button type="button" className="aa-x" aria-label="Close" onClick={close}><Icon n="x" /></button>
-      <div className="aa-pin-in">
+      <div className="aa-pin-in" ref={inside}>
         <small style={{ color: 'var(--lb-ivory)' }}>{k.name}</small><h3>{p.name}</h3>
         {shot && <Shot name={p.shot!} alt={p.name} />}
         <More p={p} />
-        {watch && p.video && <VideoAt {...p.video} />}
+        {watch && p.video && <VideoAt {...p.video} auto />}
       </div>
       <div className="aa-pin-k"><Key red={!done} icon="check" pressed={done} onClick={toggle}>{done ? 'Found' : 'Found it'}</Key>{p.video && !watch && <Key onClick={() => setWatch(true)}>Watch the spot</Key>}</div>
     </div>
