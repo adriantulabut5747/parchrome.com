@@ -238,3 +238,28 @@
   .eld-stats .aa-key { width: 100%; }
   .eld-caps { padding: 2px 16px; } .eld-caps dl > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Areas */
+.eld-lv { min-width: 104px; font-size: 16px; }
+.eld-lv small { display: block; margin-top: 5px; font-size: 12.5px; color: var(--dim); }
+.eld-route .aa-pin-more { padding-left: 0; }
+.eld-have { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; }
+.eld-have li { padding: 6px 11px; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); font-size: 13px; color: var(--dim); }
+.eld-have b { font-weight: 700; color: #f2f3f5; font-variant-numeric: tabular-nums; }
+.eld-gap { margin-top: 14px; }
+.eld-runes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.eld-runes > li { display: flex; flex-direction: column; align-items: flex-start; }
+.eld-runes .aa-key { margin-top: auto; }
+.eld-runes > li > p:last-of-type { margin-bottom: 16px; }
+.eld-pad > .eld-runes-get { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; color: var(--dim); }
+.eld-runes-get b { font-weight: 600; color: var(--lb-ivory); }
+.eld-stones { padding: 4px 22px; }
+.eld-stones table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.eld-stones :is(th, td) { padding: 12px 8px 12px 0; text-align: left; font-variant-numeric: tabular-nums; }
+.eld-stones thead th { font-weight: 600; font-size: 13px; color: var(--dim); }
+.eld-stones tbody tr { border-top: 1px solid var(--lb-edge); }
+.eld-stones tbody th { font-weight: 600; color: #f2f3f5; }
+.eld-stones td { color: var(--txt); }
+.eld-no { color: var(--dim); }
+@container aa (max-width: 860px) { .eld-runes { grid-template-columns: minmax(0, 1fr); } }
+@container aa (max-width: 560px) { .eld-lv { min-width: 74px; font-size: 14px; } .eld-lv small { font-size: 11.5px; } .eld-stones { padding: 2px 16px; } }

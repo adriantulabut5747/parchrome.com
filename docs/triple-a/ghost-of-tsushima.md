@@ -1,6 +1,6 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 01:25 UTC
+Last active: 2026-12-25 01:32 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -11,7 +11,7 @@ Last active: 2026-12-25 01:25 UTC
 - Tools, all 14: Legends Solved (9 Mythic Tales), Shrine Climbs (17), Duels (25 plus Iki and the Hidden Cove), Stances, Armor & charms, Upgrade costs, Easter eggs, Legends mode, 100% & trophies (77, ticks), What is this item for, Fix my game, Mods (8 mods, 2 packs), Save check, Save files (two pages, like gta-5).
 
 ## Doing now
-- Screenshot slots list, then checking every page on phone and PC and /rate.
+- /rate on every page at 360, 390, 970, 971, 1280, 1366, 1440 and 1920; then the test site update after 01:43 UTC.
 
 ## Next
 1. Research and data (app/sections/got/data/*), every number checked in two places.
