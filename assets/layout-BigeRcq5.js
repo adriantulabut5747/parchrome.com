@@ -1,1 +1,0 @@
-import{a as e}from"./components-VCWsMfgv.js";import{t}from"./GameLayout-8cdoJzDK.js";import{r as n}from"./page-DKDsKil8.js";import{t as r}from"./jsx-runtime-DsDUoChv.js";var i=r(),a=n(`/ghost-of-tsushima`),o=()=>!1,s=e(function({loaderData:e}){return(0,i.jsx)(t,{styles:e,isRebuilt:a,skeleton:!0})});export{s as default,o as shouldRevalidate};
