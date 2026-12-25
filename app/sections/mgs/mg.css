@@ -28,6 +28,7 @@
 .mg-cards p { font-size: 14px; line-height: 1.55; color: #d4d6da; }
 .mg-cards dl { display: grid; gap: 6px; font-size: 13px; line-height: 1.5; }
 .mg-cards dl div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; }
+.mg-sets .mg-cards dl div { grid-template-columns: 118px minmax(0, 1fr); }
 .mg-cards dt { color: var(--dim); }
 .mg-cards .aa-link { align-self: flex-start; margin-top: auto; }
 .mg-cards .is-done > :not(header), .mg-cards .is-done h3 { opacity: .6; }
@@ -142,6 +143,7 @@
 .mg-cards + .mg-cards { margin-top: 12px; }
 /* A single video that is not beside a card: never wider than a card */
 .mg-pad { padding: 20px 22px; }
+.mg-fix > p { margin-bottom: 16px; font-size: 14px; line-height: 1.55; }
 @container aa (max-width: 560px) { .mg-pad { padding: 16px; } }
 .mg-num { min-width: 34px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; color: #e4e6ea; }
 /* found so far: one key per kind, straight to it on the map */
@@ -163,5 +165,7 @@
 @container aa (max-width: 760px) { .mg-watch { grid-template-columns: 1fr; gap: 14px; } }
 .mg-watch .mg-h { margin: 0; }
 /* the names in the game switch: long on a PC, short enough for one line on a phone */
-.mg-brief { display: none; }
-@media (max-width: 560px) { .mg-full { display: none; } .mg-brief { display: inline; } }
+.aa-games button .mg-full, .aa-games button .mg-brief { display: inline; margin: 0; padding: 0; }
+.aa-games button .mg-full::before, .aa-games button .mg-brief::before { content: none; }
+.aa-games button .mg-brief { display: none; }
+@media (max-width: 560px) { .aa-games button .mg-full { display: none; } .aa-games button .mg-brief { display: inline; } }

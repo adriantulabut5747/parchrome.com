@@ -39,7 +39,7 @@ export type Got = 'start' | 'found' | 'clear' | 'deluxe';
 export const GOT = [['', 'All'], ['start', 'From the start'], ['found', 'Found'], ['clear', 'After the story'], ['deluxe', 'Deluxe']] as const;
 export interface Skin { n: number; id: string; name: string; got: Got; does?: string; how: string; pin?: string }
 const old = 'A free download in the 2004 game, now a reward.', dlx = 'Digital Deluxe Edition or its add-on pack.';
-const S = (n: number, name: string, got: Got, how: string, does?: string, pin?: string): Skin => ({ n, id: pin ?? 'd-camo-' + name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, ''), name, got, how, does, pin });
+const S = (n: number, name: string, got: Got, how: string, does?: string, pin?: string): Skin => ({ n, id: (n === 9 ? '' : pin) || 'd-camo-' + name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, ''), name, got, how, does, pin });
 export const CAMOS: Skin[] = [
   S(1, 'Naked', 'start', 'Take your uniform off.', 'No cover at all, and STAMINA runs out faster.'),
   S(2, 'Olive Drab', 'start', 'You wear it at the start.', 'Weak nearly everywhere. Change out of it at once.'),

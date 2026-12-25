@@ -61,7 +61,7 @@ export function FixMyGame() {
       ['Switchblade Gaming: best settings', 'https://switchbladegaming.com/game-settings/metal-gear-solid-delta-best-settings/'], ['Gamepressure: crashes', 'https://www.gamepressure.com/newsroom/crashes-during-shaders-compilation-and-fatal-error-in-metal-gear/z184cb'], ['Gamepressure: ultrawide', 'https://www.gamepressure.com/newsroom/does-metal-gear-solid-delta-support-ultrawide-players-with-219-mo/z884c9'], ['Gamepressure: the 60 frame limit', 'https://www.gamepressure.com/newsroom/players-complain-about-60-fps-lock-in-metal-gear-solid-delta-howe/z784c8'], ['VGC: Series X and PS5', 'https://www.videogameschronicle.com/news/metal-gear-solid-delta-runs-smoother-on-xbox-series-x-than-ps5-and-pro-but-series-s-is-hard-to-recommend-analysis-finds'], ['Dbltap: console modes', 'https://www.dbltap.com/guides/metal-gear-solid-delta-console-graphics-quality-performance'], ['Twisted Voxel: PC and Steam Deck', 'https://twistedvoxel.com/metal-gear-solid-delta-snake-eater-best-settings-guide-for-pc/'], ['Sportskeeda: Steam Deck', 'https://www.sportskeeda.com/gaming-tech/best-metal-gear-solid-delta-snake-eater-settings-steam-deck'], ['MGSDeltaFix', 'https://codeberg.org/Lyall/MGSDeltaFix'],
     )}>
       <Fix key={which} bugs={BUGS[which]} />
-      <Section id="settings" title="Settings that work" sub={which === 'v' ? 'The game is from 2015, so almost any PC runs it well.' : 'Start with these, play ten minutes in the jungle, then raise one thing at a time.'}><Cards items={SETS[which]} /></Section>
+      <Section id="settings" title="Settings that work" sub={which === 'v' ? 'The game is from 2015, so almost any PC runs it well.' : 'Start with these, play ten minutes in the jungle, then raise one thing at a time.'}><div className="mg-sets"><Cards items={SETS[which]} /></div></Section>
     </MgPage>
   );
 }
@@ -70,7 +70,7 @@ function Fix({ bugs }: { bugs: Bug[] }) {
   return (
     <Section id="fix" title="What is wrong?">
       <div className="mg-bar"><Seg label="Problem" items={bugs.map(x => [x.id, x.name] as const)} value={id} pick={set} /></div>
-      <div className="aa-box mg-pad" aria-live="polite"><p className="mg-how">{b.lead}</p><Steps steps={b.steps} /></div>
+      <div className="aa-box mg-pad mg-fix" aria-live="polite"><p className="mg-how">{b.lead}</p><Steps steps={b.steps} /></div>
     </Section>
   );
 }
