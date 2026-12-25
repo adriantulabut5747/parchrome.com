@@ -1,0 +1,1 @@
+import{r as e}from"./rolldown-runtime-BLXQ4ufn.js";import{K as t}from"./utils-qATIkrIa.js";var n=e(t(),1);function r(e){let t=(0,n.useRef)(null),r=(0,n.useRef)(e);return(0,n.useLayoutEffect)(()=>{if(r.current===e)return;r.current=e;let n=t.current;n&&matchMedia(`(max-width: 760px)`).matches&&n.getBoundingClientRect().top<52&&n.scrollIntoView()},[e]),t}export{r as t};

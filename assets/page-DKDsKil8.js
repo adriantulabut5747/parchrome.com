@@ -1,0 +1,1 @@
+import{t as e}from"./meta-CmawNKqr.js";var t=()=>!1,n=({loaderData:t})=>e(t?.page),r=e=>t=>{let n=t.toLowerCase();return n===e||n.startsWith(e+`/`)};export{t as n,r,n as t};
