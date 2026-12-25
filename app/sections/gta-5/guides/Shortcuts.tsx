@@ -1,5 +1,6 @@
 import { Controls, type GuidePart } from '~/sections/aaa';
 import { GtaGuide } from '../GtaPage';
+import { P, Pts } from './bits';
 
 const PARTS: GuidePart[] = [
   { id: 'hidden', title: 'The ones people miss', body: <><Controls rows={[
@@ -16,12 +17,12 @@ const PARTS: GuidePart[] = [
   { id: 'air', title: 'In the air', body: <Controls rows={[
     ['Up, or more speed', 'R2', 'W'], ['Down, or less speed', 'L2', 'S'], ['Turn left', 'L1', 'A'], ['Turn right', 'R1', 'D'], ['Nose down and up', 'LS', 'Num_8 Num_5'], ['Roll', 'LS', 'Num_4 Num_6'], ['Landing gear', 'L3', 'G'],
   ]} /> },
-  { id: 'menus', title: 'Menus that save time', body: <ul>
-    <li><b>Set your own marker:</b> open the map and press the button on any place. The yellow or purple line shows the way.</li>
-    <li><b>Skip a taxi ride,</b> and skip most of a drive with a friend by calling a taxi for both of you.</li>
-    <li><b>Replay a mission</b> from the pause menu, under Game. You keep the better medal.</li>
-    <li><b>Quicksave</b> from the phone, on the PC, PS4, PS5 and Xbox One versions and newer.</li>
-  </ul> },
+  { id: 'menus', title: 'Menus that save time', body: <Pts>
+    <P i="pin"><b>Set your own marker:</b> open the map and press the button on any place. The yellow or purple line shows the way.</P>
+    <P i="limo"><b>Skip a taxi ride,</b> and skip most of a drive with a friend by calling a taxi for both of you.</P>
+    <P i="missions"><b>Replay a mission</b> from the pause menu, under Game. You keep the better medal.</P>
+    <P i="save-files"><b>Quicksave</b> from the phone, on the PC, PS4, PS5 and Xbox One versions and newer.</P>
+  </Pts> },
 ];
 export const Shortcuts = () => (
   <GtaGuide pic="shortcuts" at="50% 50%" title="Shortcuts and controls" intro="Pick your buttons at the top. Every key on the page changes to yours." parts={PARTS}
