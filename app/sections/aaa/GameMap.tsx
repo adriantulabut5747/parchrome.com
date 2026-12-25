@@ -196,9 +196,12 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
     const go = () => {
       const s = new URLSearchParams(location.search), id = s.get('pin'), k = s.get('kind');
       if (k && kindOf[k]) { setOn(new Set([k])); setList(k); const first = pins.find(p => p.kind === k); if (first?.sheet) setSheet(first.sheet); }
-      if (id && pins.some(p => p.id === id)) choose(id);
+      const one = !!id && pins.some(p => p.id === id); if (one) choose(id!);
+      return one || !!(k && kindOf[k]);
     };
-    go(); addEventListener('popstate', go); return () => removeEventListener('popstate', go);
+    // a link to a place lands on the map, not on the banner above it
+    if (go()) requestAnimationFrame(() => wrap.current?.scrollIntoView({ block: 'center' }));
+    addEventListener('popstate', go); return () => removeEventListener('popstate', go);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- the whole screen: the same box in the browser's top layer ----

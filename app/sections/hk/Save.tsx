@@ -2,7 +2,7 @@
 import { mapLink, Paste, SaveCheck, Section, type SaveGroup } from '~/sections/aaa';
 import { check, GROUPS } from './check';
 import { HK, type Which } from './data';
-import { GameSwitch, HkPage, useWhich } from './HkPage';
+import { HkPage, useWhich } from './HkPage';
 import { PINS } from './map';
 import { REELBUGS } from './reelbugs';
 import { readSave } from './save';
@@ -39,10 +39,9 @@ const groups = (which: Which): SaveGroup[] => GROUPS[which].map(g => ({
 const LIST: Record<Which, SaveGroup[]> = { hk: groups('hk'), ss: groups('ss') };
 
 export function SaveCheckPage() {
-  const [which, pick] = useWhich();
+  const tabs = useWhich(), [which] = tabs;
   return (
-    <HkPage title="Save check" intro="Pick your save and see what you still miss for 112% or 107%. On a console, tick it by hand." sources={SAVE_SOURCES} noButtons noSpoilers>
-      <GameSwitch which={which} pick={pick} />
+    <HkPage tabs={tabs} title="Save check" intro="Pick your save and see what you still miss for 112% or 107%. On a console, tick it by hand." sources={SAVE_SOURCES} noButtons noSpoilers>
       <Section id="check" title="What you have" sub={which === 'hk' ? 'Everything that counts for 112%, then all 46 grubs and the pale ore. The ticks are the same as on the map.' : 'Everything that counts for 100%, then the 7% of Sea of Sorrow, the fleas, bosses, lockets, keys and 60 reelbugs. The ticks are the same as on the map.'}>
         <SaveCheck key={which} groups={LIST[which]} read={reader(which)} accept=".dat" where={<>
           <p>The number in the name is your save slot: user1.dat is the first one.</p>
