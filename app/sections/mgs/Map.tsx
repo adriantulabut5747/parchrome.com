@@ -1,9 +1,10 @@
 // The map, both games. Our own boards: Metal Gear Solid V's two countries and Mother Base (scripts/mgs-map/v.py) and
 // Snake Eater Delta area by area in story order (scripts/mgs-map/delta.py), with every place in data/map-*.json pinned.
 import { useEffect } from 'react';
-import { GameMap, Missable, Section, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
+import { GameMap, Missable, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
 import { HOME, MgPage, src, Tabs, useWhich, type Which } from './core';
 import { isTool } from './pages';
+import { at, Sec } from './signs';
 import VPINS from './data/map-v.json';
 import DPINS from './data/map-delta.json';
 
@@ -27,27 +28,27 @@ const D = {
 };
 const KINDS: Record<Which, MapKind[]> = {
   v: [
-    { id: 'invoice', name: 'Invoices', on: true, color: '#c8742a', d: D.box, about: 'Pick these up first. Each opens one stop for fast travel by cardboard box: 12 in Afghanistan and 9 in Africa.' },
-    { id: 'blueprint', name: 'Blueprints', on: true, color: '#3f86c8', d: D.plan, about: 'New weapons and gear to develop. There are 27: these lie in outposts, and the rest come from missions, side ops and dispatch.' },
-    { id: 'key', name: 'Key items', on: true, color: '#c9a43a', d: D.key, about: 'The ones you get at a place. The other key items come from what you do: the Unlocks page has all 20.' },
-    { id: 'soldier', name: 'Skilled soldiers', color: '#9b7cc4', d: D.star, about: 'Interpreters and specialists. Fulton them alive: they open gear you can’t build without them.' },
-    { id: 'prisoner', name: 'Prisoners', color: '#6f8fc9', d: D.man, about: 'Many are better than the guards around them, and most missions want them out.' },
-    { id: 'tape', name: 'Music tapes', color: '#b45c82', d: D.tape, about: 'Songs that play from a cassette player. Follow the music.' },
-    { id: 'animal', name: 'Animals', color: '#8fae57', d: D.paw, about: 'All 47 kinds, with the way to catch each one.' },
-    { id: 'plant', name: 'Rare plants', color: '#5e9a45', d: D.leaf, about: 'Where the plants you always run out of grow.' },
-    { id: 'photo', name: 'Photos for Paz', color: '#a8844a', d: D.photo, about: 'Ten memories to bring to the Medical Platform.' },
-    { id: 'base', name: 'Mother Base', on: true, color: '#3fa197', d: D.base, about: 'Things to do and see on your own base.' },
+    { id: 'invoice', icon: at('invoice'), name: 'Invoices', on: true, color: '#c8742a', d: D.box, about: 'Pick these up first. Each opens one stop for fast travel by cardboard box: 12 in Afghanistan and 9 in Africa.' },
+    { id: 'blueprint', icon: at('blueprint'), name: 'Blueprints', on: true, color: '#3f86c8', d: D.plan, about: 'New weapons and gear to develop. There are 27: these lie in outposts, and the rest come from missions, side ops and dispatch.' },
+    { id: 'key', icon: at('key'), name: 'Key items', on: true, color: '#c9a43a', d: D.key, about: 'The ones you get at a place. The other key items come from what you do: the Unlocks page has all 20.' },
+    { id: 'soldier', icon: at('soldier'), name: 'Skilled soldiers', color: '#9b7cc4', d: D.star, about: 'Interpreters and specialists. Fulton them alive: they open gear you can’t build without them.' },
+    { id: 'prisoner', icon: at('prisoner'), name: 'Prisoners', color: '#6f8fc9', d: D.man, about: 'Many are better than the guards around them, and most missions want them out.' },
+    { id: 'tape', icon: at('tape'), name: 'Music tapes', color: '#b45c82', d: D.tape, about: 'Songs that play from a cassette player. Follow the music.' },
+    { id: 'animal', icon: at('bear'), name: 'Animals', color: '#8fae57', d: D.paw, about: 'All 47 kinds, with the way to catch each one.' },
+    { id: 'plant', icon: at('plant'), name: 'Rare plants', color: '#5e9a45', d: D.leaf, about: 'Where the plants you always run out of grow.' },
+    { id: 'photo', icon: at('photo'), name: 'Photos for Paz', color: '#a8844a', d: D.photo, about: 'Ten memories to bring to the Medical Platform.' },
+    { id: 'base', icon: at('helipad'), name: 'Mother Base', on: true, color: '#3fa197', d: D.base, about: 'Things to do and see on your own base.' },
   ],
   delta: [
-    { id: 'kerotan', name: 'Kerotans', on: true, color: '#4d9444', d: D.frog, about: 'Shoot the green frog and it shakes. All 64 give you the Stealth Camo. The numbers are ours, in story order.' },
-    { id: 'gako', name: 'GA-KOs', on: true, color: '#c29a2c', d: D.duck, about: 'The yellow ducks, new in Delta. All 64 give you the Ghillie Suit camo.' },
-    { id: 'last', name: 'No way back', on: true, color: '#c23b3b', d: D.stop, about: 'Where the story shuts a door behind you. Save in a new slot before each one.' },
-    { id: 'film', name: 'Secret films', color: '#8d97a3', d: D.film, about: 'Fifteen guards carry a film can. Aim at them from behind and never hit them: a hurt guard ruins his film.' },
-    { id: 'camo', name: 'Camos', color: '#7a8f4a', d: D.shirt, about: 'Uniforms you pick up or win. The others are yours from the menu or after the story.' },
-    { id: 'face', name: 'Face paints', color: '#9b7cc4', d: D.face, about: 'Seven to find. The rest you start with or unlock.' },
-    { id: 'weapon', name: 'Weapons', color: '#b4632f', d: D.gun, about: 'Where each gun lies, and the second chance for the ones you missed.' },
-    { id: 'gear', name: 'Gear', color: '#3f86c8', d: D.gear, about: 'Goggles, boxes, batteries and the crocodile cap.' },
-    { id: 'food', name: 'Food', color: '#b45c82', d: D.food, about: 'All the animals, fruits and mushrooms on the game’s list. Eat each one once. A pin marks where it lives.' },
+    { id: 'kerotan', icon: at('frog'), name: 'Kerotans', on: true, color: '#4d9444', d: D.frog, about: 'Shoot the green frog and it shakes. All 64 give you the Stealth Camo. The numbers are ours, in story order.' },
+    { id: 'gako', icon: at('duck'), name: 'GA-KOs', on: true, color: '#c29a2c', d: D.duck, about: 'The yellow ducks, new in Delta. All 64 give you the Ghillie Suit camo.' },
+    { id: 'last', icon: at('door'), name: 'No way back', on: true, color: '#c23b3b', d: D.stop, about: 'Where the story shuts a door behind you. Save in a new slot before each one.' },
+    { id: 'film', icon: at('film'), name: 'Secret films', color: '#8d97a3', d: D.film, about: 'Fifteen guards carry a film can. Aim at them from behind and never hit them: a hurt guard ruins his film.' },
+    { id: 'camo', icon: at('camo'), name: 'Camos', color: '#7a8f4a', d: D.shirt, about: 'Uniforms you pick up or win. The others are yours from the menu or after the story.' },
+    { id: 'face', icon: at('paint'), name: 'Face paints', color: '#9b7cc4', d: D.face, about: 'Seven to find. The rest you start with or unlock.' },
+    { id: 'weapon', icon: at('revolver'), name: 'Weapons', color: '#b4632f', d: D.gun, about: 'Where each gun lies, and the second chance for the ones you missed.' },
+    { id: 'gear', icon: at('goggles'), name: 'Gear', color: '#3f86c8', d: D.gear, about: 'Goggles, boxes, batteries and the crocodile cap.' },
+    { id: 'food', icon: at('food'), name: 'Food', color: '#b45c82', d: D.food, about: 'All the animals, fruits and mushrooms on the game’s list. Eat each one once. A pin marks where it lives.' },
   ],
 };
 
@@ -101,14 +102,14 @@ export function MapPage() {
   const swap = (w: Which) => { const u = new URL(location.href); u.searchParams.delete('pin'); history.replaceState(history.state, '', u); pick(w); };
   return (
     <MgPage title="The map" art={which === 'v' ? 'v7' : 'd4'} intro={c.intro} tabs={<Tabs which={which} pick={swap} />} sources={SOURCES[which]}>
-      <Section id="map" title={c.title} sub={c.sub}>
+      <Sec id="map" title={c.title} by={which === 'v' ? 'Miller' : 'EVA'} say={c.sub}>
         <GameMap key={which} sheets={SHEETS[which]} kinds={KINDS[which]} pins={PINS[which]} />
         <p className="aa-note mg-mapnote">{c.note}</p>
-      </Section>
-      <Section id="lose" title="What you can lose for good"><Missable title={c.lose[0]}>{c.lose[1]}</Missable></Section>
-      <Section id="counted" title="Not on the map" sub={c.count}>
+      </Sec>
+      <Sec id="lose" title="What you can lose for good"><Missable title={c.lose[0]}>{c.lose[1]}</Missable></Sec>
+      <Sec id="counted" title="Not on the map" ico="map" say={c.count}>
         <ul className="mg-count">{c.counted.map(([n, what, say]) => <li key={what} className="aa-box"><b>{n}</b><span><strong>{what}</strong>{say}</span></li>)}</ul>
-      </Section>
+      </Sec>
     </MgPage>
   );
 }
