@@ -8,7 +8,7 @@ import { useBackClose } from '~/shell/useBackClose';
 import { Missable } from './Missable';
 import { Shot, useShot } from './Shot';
 import { useTicks } from './store';
-import { Fold, forgetScroll, Icon, isCalm, Key, matches, None, Search, Seg, to } from './ui';
+import { Fold, forgetScroll, Icon, isCalm, Key, matches, None, Search, Seg, to, useEdges } from './ui';
 import { VideoAt, type Clip } from './VideoAt';
 
 export interface MapSheet { id: string; name: string; /** The picture, up to 4096 wide. */ src: string; /** The same at about 1024 wide: shown at once, and on its own until somebody zooms in. */ small?: string; /** Size of `src` in pixels. */ w: number; h: number; credit: string; href?: string; /** The colour around the picture. */ sea?: string; /** Opens filling the box, as near to this point as the edges allow, and not as the whole picture with bars around it. For pictures that are small on a phone. */ fill?: { x: number; y: number }; /** The id of the sheet this is another look of (streets for satellite): it shows the same pins. */ as?: string }
@@ -214,6 +214,8 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
     }); }
     addEventListener('popstate', go); return () => removeEventListener('popstate', go);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEdges(legend, kinds.length); // on phones the kinds are a row to swipe
 
   // ---- the whole screen: the same box in the browser's top layer ----
   const stage = useRef<HTMLDivElement>(null);
