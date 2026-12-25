@@ -1,0 +1,57 @@
+// 100% and trophies: what the platinum really needs, every collectible counted against the map's own ticks, and all
+// 77 trophies to tick off, with the share of Steam players who have each one where Steam shows it.
+import { useState } from 'react';
+import { Hush, Icon, matches, None, Search, Section, Seg, Tips, useTicks, to } from '~/sections/aaa';
+import { ART, GotPage, HOME, sources } from '../core';
+import PINS from '../data/pins.json';
+import TROPHIES from '../data/trophies.json';
+import SRC from '../data/sources.json';
+
+const ROWS: [kind: string, name: string, trophy: string][] = [
+  ['fox-den', 'Fox dens', 'Body, Mind, and Spirit'], ['hot-spring', 'Hot springs', 'Body, Mind, and Spirit'], ['haiku', 'Haiku spots', 'Body, Mind, and Spirit'],
+  ['bamboo-strike', 'Bamboo strikes', 'Body, Mind, and Spirit'], ['shinto-shrine', 'Shinto shrines', 'Favor of the Kami'], ['lighthouse', 'Lighthouses', 'Light the Way'],
+  ['pillar-of-honor', 'Pillars of Honor', 'Lost and Found'], ['singing-cricket', 'Singing crickets', 'Dirge of the Fallen Forge'], ['mythic', 'Mythic Tales', 'Teller of Tales'],
+  ['animal-sanctuary', 'Animal sanctuaries', "Chiyoko's Song"], ['archery-challenge', 'Archery challenges', 'Pride of Ishikawa'], ['memory', 'Memories of your father', 'Elegy for Kazumasa'],
+];
+const GROUPS = [['', 'All 77'], ['base', 'Platinum'], ['iki', 'Iki'], ['ngp', 'New Game+'], ['legends', 'Legends']] as const;
+type Group = typeof GROUPS[number][0];
+
+export function Checklist() {
+  const map = useTicks(), mine = useTicks('trophies');
+  const [g, setG] = useState<Group>('base'), [q, setQ] = useState('');
+  const list = TROPHIES.filter(t => (!g || t.group === g) && matches(t.name + ' ' + t.text, q)), got = mine.count(list.map(t => t.id));
+  return (
+    <GotPage title="100% & trophies" art={ART('coast')} intro="Nothing in Ghost of Tsushima can be missed for good. Here is what the platinum needs, every collectible with your own ticks from the map, and all 77 trophies." sources={sources(SRC.trophies)}>
+      <Section id="short" title="The platinum in short">
+        <Tips tips={[
+          ['Nothing is missable', 'Every duel, tale and collectible stays open after the story. Story missions can’t be replayed, but you can’t skip their trophies either.'],
+          ['Any difficulty', 'No trophy asks for a difficulty. Easy counts the same.'],
+          ['Iki and Legends are extra', 'The platinum, Living Legend, needs only the 51 trophies of the main game. Iki, New Game+ and Legends are not part of it.'],
+          ['Online only for Legends', 'The 10 Legends trophies need online play. Everything else works offline.'],
+        ]} />
+      </Section>
+      <Section id="count" title="Everything to find" sub="The ticks are the same ones you set on the map, on this device.">
+        <ul className="got-count-list">{ROWS.map(([k, n, tr]) => {
+          const ids = PINS.filter(p => p.kind === k).map(p => p.id), done = map.count(ids), all = ids.length;
+          return (
+            <li key={k} className={'aa-box' + (done === all ? ' is-done' : '')}>
+              <a {...to(`${HOME}/map?kind=${k}`)}><b>{n}</b><span>{done} of {all}</span><i aria-hidden="true"><u style={{ width: (all ? done / all * 100 : 0) + '%' }} /></i><small>{tr}</small><Icon n="go" /></a>
+            </li>
+          );
+        })}</ul>
+        <p className="aa-note got-gap">Also counted, but not pinned: 40 records, 50 Mongol artifacts and 80 banners on Tsushima, and 25 Records of Iki. Wear the Traveler's Attire and the controller buzzes when you are near one.</p>
+      </Section>
+      <Section id="trophies" title="Every trophy" sub="Tick what you have; the ticks stay on this device. Steam figures were read on Dec 25, 2026, where Steam shows them.">
+        <div className="aa-tools"><Search what="trophies" value={q} set={setQ} /><Seg label="Which" items={GROUPS} value={g} pick={setG} /></div>
+        <p className="got-tr-sum" aria-live="polite"><b>{got}</b> of {list.length} ticked</p>
+        {list.length ? <ul className="aa-box got-tr">{list.map(t => (
+          <li key={t.id} className={mine.has(t.id) ? 'is-done' : ''}>
+            <button type="button" className="aa-tick" aria-pressed={mine.has(t.id)} aria-label={`Got it: ${t.name}`} onClick={() => mine.toggle(t.id)}><Icon n="check" /></button>
+            <div><b>{t.name}<small className={'got-gr is-' + t.grade.toLowerCase()}>{t.grade}</small></b><p>{t.spoil ? <Hush>{t.text}</Hush> : t.text}</p></div>
+            {t.steam != null && <span className="got-tr-pct" title="Share of Steam players who have it">{t.steam}%</span>}
+          </li>
+        ))}</ul> : <None clear={() => { setQ(''); setG(''); }}>No trophy matches that.</None>}
+      </Section>
+    </GotPage>
+  );
+}
