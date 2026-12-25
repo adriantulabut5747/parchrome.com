@@ -32,7 +32,8 @@ function ItemRow({ g, open, short }: { g: Gear; open: boolean; short: boolean })
         <summary><Pic i={g.i} size={44} /><span className="eld-it"><b>{g.n}{g.e && <Hurt n={g.e} />}</b><small>{g.d ?? where}</small></span><span className="eld-it-k">{brief(g)}</span><Icon n="chev" className="aa-chev" /></summary>
         <div className="aa-pin-more">
           <dl>
-            <Row k="Where" v={<>{where}.{g.to && <> <a className="aa-link" {...to('/elden-ring/tools/quests#' + g.to)}>The quest<Icon n="go" /></a></>}</>} />
+            <Row k="Where" v={g.d && `${where}.`} />
+            <Row k="Quest" v={g.to && <a className="aa-link" {...to('/elden-ring/tools/quests#' + g.to)}>See its steps<Icon n="go" /></a>} />
             <Row k="Needs" v={needs(g.q) && <span className={short ? 'eld-short' : ''}>{needs(g.q)}</span>} />
             <Row k="Type" v={g.kind === 'weapon' || g.kind === 'spell' ? g.k : null} />
             <Row k="Builds up" v={g.e && <Hurts list={[g.e]} />} />
@@ -61,7 +62,7 @@ function List() {
   const own = mine.v.join() !== FRESH.join(); // stats nobody typed say nothing about you
   const short = (g: Gear) => !!g.q?.some((v, i) => v > (i || g.kind !== 'weapon' ? mine.v[i] : strength(g, mine)));
   const picked = (g: Gear) => (!kind || g.kind === kind) && (!type || g.k === type) && (!status || g.e === status) && (!place || !!g.x === (place === 'dlc'));
-  const list = GEAR.filter((g, i) => picked(g) && (!miss || !t.has(g.id)) && (!fit || !short(g)) && f.fits(i));
+  const shown = GEAR.filter(picked), list = GEAR.filter((g, i) => picked(g) && (!miss || !t.has(g.id)) && (!fit || !short(g)) && f.fits(i));
   if (f.words.length) { const q = f.words.join(' '); list.sort((a, b) => +b.n.toLowerCase().includes(q) - +a.n.toLowerCase().includes(q)); } // a name first, then a place that has the word
   // The words are right and only a filter is in the way: keep the words.
   const hid = f.words.length > 0 && !list.length && GEAR.some((_, i) => f.fits(i));
@@ -79,7 +80,7 @@ function List() {
         ]} />
       </div>
       {fit && <Mine />}
-      <div className="eld-bar"><Done ids={GEAR.filter(picked).map(g => g.id)} what="you have" /><p className="eld-count" aria-live="polite">{list.length.toLocaleString('en-US')} {list.length === 1 ? 'item' : 'items'}</p></div>
+      <div className="eld-bar"><Done ids={shown.map(g => g.id)} what="you have" />{list.length !== shown.length && <p className="eld-count">{list.length.toLocaleString('en-US')} {list.length === 1 ? 'item' : 'items'}</p>}</div>
       {list.length > 0 && <ul className="aa-box aa-list eld-its">{list.slice(0, n).map(g => <ItemRow key={g.id} g={g} open={open} short={own && short(g)} />)}</ul>}
       {list.length > n && <div className="eld-more"><Key onClick={() => setN(n + STEP * 2)}>Show {Math.min(STEP * 2, list.length - n)} more</Key></div>}
       {!list.length && <None clear={clear}>{hid ? 'It is in the list, but a filter hides it.' : 'No item fits that.'}</None>}

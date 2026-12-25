@@ -1,7 +1,7 @@
 // Tools: type your stats and see which weapon hits hardest for you. The sums are the game's own (power.ts).
 import { useMemo, useState } from 'react';
 import { Icon, Key, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
-import { HURT_COLOR, Hurt, Hurts, Pic, PinGo, Row, useFind } from './bits';
+import { HURT_COLOR, Hurt, Hurts, L, Pic, PinGo, Row, useFind } from './bits';
 import { Choose, options } from './Choose';
 import { CHECKED, ELD } from './data';
 import AR from './data/ar.json';
@@ -58,7 +58,7 @@ function List() {
   const at = new Map(ALL.map((g, i) => [g.id, i])), list = rated.filter(({ g }) => (!type || g.k === type) && (!status || g.e === status) && (!own || t.has(g.id)) && f.fits(at.get(g.id)!));
   // Nothing to show for a search: say why. A filter hides it, it is under another tab, or it needs more than you have.
   const miss = !list.length && f.words.length > 0 ? ALL.filter((_, i) => f.fits(i)) : [], here = miss.find(g => modeOf(g) === mode), hid = rated.some(x => miss.includes(x.g)), away = !here && miss[0];
-  const why = hid ? 'It is in the list, but a filter hides it.' : here ? `${here.n} needs ${needs(here.q)}. Change your stats above to see how hard it would hit.` : away ? `${away.n} is under ${MODES.find(m => m[0] === modeOf(away))![1]}.` : own && !t.size ? 'Tick your weapons in the item list, or let the save check do it.' : 'No weapon you can use fits that.';
+  const why = hid ? 'It is in the list, but a filter hides it.' : here ? `${here.n} needs ${needs(here.q)}. Change your stats above to see how hard it would hit.` : away ? `${away.n} is under ${MODES.find(m => m[0] === modeOf(away))![1]}.` : own && !ALL.some(g => t.has(g.id)) ? <>You have none ticked yet. Tick them in <L at="tools/items">the item list</L>, or let <L at="tools/save-check">the save check</L> do it.</> : 'No weapon you can use fits that.';
   const top = rated[0]?.list[0].total ?? 1, clear = () => { if (away) setMode(modeOf(away) as Mode); else if (!hid) f.setQ(''); setType(''); setStatus(''); setOwn(false); setPlain(false); };
   return (
     <div className="eld-items">
@@ -68,7 +68,7 @@ function List() {
         <Key small icon="check" pressed={own} onClick={() => setOwn(!own)}>Only what I have</Key>
         {!tool && <Key small icon="hide" pressed={plain} onClick={() => setPlain(!plain)}>No affinities</Key>}
         {mode === 'melee' && <Choose name="Weapon type" show={'Show ' + list.length} groups={[{ title: 'Weapon type', items: options('All types', MELEE), value: type, pick: setType }, { title: 'Builds up', items: options('Anything', BUILDS_UP), value: status, pick: setStatus }]} />}
-        <p className="eld-count" aria-live="polite">{list.length} you can use</p>
+        <p className="eld-count" aria-live="polite">{list.length} you can use{tool && `. The number is how strong your ${mode === 'staff' ? 'sorceries' : 'incantations'} get`}</p>
       </div>
       {list.length > 0 && <ul className="aa-box aa-list eld-its">{list.slice(0, n).map(({ g, list: l }, i) => <WeaponRow key={g.id} g={g} list={l} top={top} place={i + 1} tool={tool} open={open} />)}</ul>}
       {list.length > n && <div className="eld-more"><Key onClick={() => setN(n + STEP * 2)}>Show {Math.min(STEP * 2, list.length - n)} more</Key></div>}
