@@ -16,3 +16,10 @@ Written in our own words. A fact goes on a page only when two places agree. PP =
 - The places are in app/sections/mgs/delta-spots.ts. PP and PCG list them in another order: areas 7 to 11 and 43 to 46 swap. We go by area name, never by number.
 - They disagree on: GA-KO at Bolshaya Past Base (roof, north-west or north-east), GA-KO at Svyatogornyj South (rocks or branch), GA-KO at Runway South (first or second stop).
 - All 64 Kerotans: Stealth Camo. All 64 GA-KOs: AT-Camo (Ghillie Suit).
+
+## V map (checked Dec 25 2026)
+- Konami sold no digital map. It printed two fold-out maps (Northern Kabul, Angola-Zaire Border Region). Photos of them on GamingBolt and GameRevolution show where every base, guard post and road lies; we draw our own board from that. imgur is closed to our browser.
+- Invoices: PowerPyx, SegmentNext and Gamepressure all list the same 12 + 9. All of one map: Master Certificate Box (C-Box WR). All 21: Grand Master Certificate Box (C-Box SMK).
+- Blueprints: PowerPyx and Shacknews list the same 27. Key items: PowerPyx and GosuNoob list the same 20.
+- Animals: PowerPyx and Gamer Guides list the same 47. Three only come from side ops: Jehuty (49), Anubis (50), Himalayan Brown Bear (48).
+- Tapes: Push Square and Shacknews list the same songs. They split on The Man Who Sold the World (prologue or Mission 46).
