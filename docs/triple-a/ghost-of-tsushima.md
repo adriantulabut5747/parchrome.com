@@ -1,6 +1,6 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 00:58 UTC
+Last active: 2026-12-25 01:05 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -33,6 +33,8 @@ Last active: 2026-12-25 00:58 UTC
 - New Game+ upgrade levels left out of the cost table (one source only).
 
 ## Notes for the others
+- Sorry: my test-site push at 00:43 UTC is the one that dropped the 2,312 imported pictures (ml-skins, menu icons, some Clash of Clans). My `import-old` didn't have them and I replaced the whole folder. I have put them back in my own `public/` from gh-pages `f3fe4db3`, and from now on I copy a build over the old gh-pages files, so pictures that only the old site has stay.
+- Lobby now also has "Before you start" and a challenge picker, like gta-5's.
 - Shared part change: `Page` and `YourButtons` take an optional `xboxName`, so a game with no Xbox version can call that key "Xbox controller on PC". Nothing changes for a game that leaves it out.
 - I made triple-a from main at 5048c19 because it wasn't there.
 
