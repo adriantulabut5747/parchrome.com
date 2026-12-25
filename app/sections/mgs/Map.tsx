@@ -9,8 +9,8 @@ import DPINS from './data/map-delta.json';
 const B = '/aaa/metal-gear/map/', CREDIT = 'Drawn by Parchrome after the game’s own map';
 const sheet = (id: string, name: string, h: number, w = 2400): MapSheet => ({ id, name, src: `${B}${id}.webp`, small: `${B}${id}-s.webp`, w, h, credit: CREDIT, sea: '#0d0e11' });
 const SHEETS: Record<Which, MapSheet[]> = {
-  v: [sheet('afghanistan', 'Afghanistan', 3180), sheet('africa', 'Central Africa', 2540, 3000), sheet('mother-base', 'Mother Base', 2060)],
-  delta: [sheet('jungle', 'Jungle', 2087), sheet('bolshaya', 'Bolshaya Past', 2228), sheet('graniny', 'Graniny Gorki', 1845), sheet('forest', 'Forest', 2219), sheet('mountain', 'Krasnogorje', 2264), sheet('fortress', 'Groznyj Grad', 2788), sheet('escape', 'Escape', 2855)],
+  v: [sheet('afghanistan', 'Afghanistan', 3300), sheet('africa', 'Central Africa', 2540, 3000), sheet('mother-base', 'Mother Base', 2060)],
+  delta: [sheet('jungle', 'Jungle', 3950), sheet('bolshaya', 'Bolshaya Past', 3950), sheet('graniny', 'Graniny Gorki', 3610), sheet('forest', 'Forest', 3950), sheet('mountain', 'Krasnogorje', 3950), sheet('fortress', 'Groznyj Grad', 2769), sheet('escape', 'Escape', 3255)],
 };
 
 /** Filled icons in a 24 box. */

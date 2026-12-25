@@ -6,7 +6,7 @@ from draw import DATA, F, LABEL, WHITE, BANDS, grid, noise, save, smooth, spread
 from plates import P, SHEETS
 import delta as D
 
-W, M, GAP, HEAD, TOP, CAP = 2400, 60, 44, 74, 270, 900
+W, M, GAP, HEAD, TOP, CAP = 2400, 60, 44, 74, 270, 1100
 HARD = {'warehouse', 'lab', 'walls', 'grad', 'under', 'torture', 'wlab', 'wlab-e', 'wlab-w', 'mtop', 'rassvet', 'ktunnel', 'wh-ext', 'chase'}
 FLOOR, FLOOR_EDGE, HOLE = (78, 81, 92), (142, 146, 157), (42, 44, 51)
 WATER, WATER_EDGE, DROP, WALL, HOUSE = (35, 50, 63), (66, 90, 108), (10, 11, 13), (31, 32, 38), (118, 122, 133)
