@@ -171,10 +171,13 @@
 @media (max-width: 560px) { .aa-games button .mg-full { display: none; } .aa-games button .mg-brief { display: inline; } }
 /* Four guides in one row on a PC, two and two below that. */
 @container aa (min-width: 861px) { .mg-cards4 > .aa-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-/* Steps and points beside a video look like the ones in the text. */
-.mg-watch > div > ol { display: grid; gap: 10px; counter-reset: r; }
-.mg-watch > div > ol > li { counter-increment: r; position: relative; padding: 2px 0 2px 40px; }
-.mg-watch > div > ol > li::before { content: counter(r); position: absolute; left: 0; top: 3px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); font: 600 13px/1 'Sora', sans-serif; color: #d4d6da; }
+/* Steps and points beside a video, or in a spoiler, look like the ones in the text. */
+.aa-spoil.is-open > * + * { margin-top: 14px; }
+:is(.mg-watch > div, .aa-spoil.is-open) > :is(ul, ol) { display: grid; gap: 8px; counter-reset: r; }
+:is(.mg-watch > div, .aa-spoil.is-open) > ul > li { position: relative; padding-left: 20px; }
+:is(.mg-watch > div, .aa-spoil.is-open) > ul > li::before { content: ''; position: absolute; left: 2px; top: .72em; width: 6px; height: 6px; background: var(--lb-red); }
+:is(.mg-watch > div, .aa-spoil.is-open) > ol > li { counter-increment: r; position: relative; padding: 2px 0 2px 40px; }
+:is(.mg-watch > div, .aa-spoil.is-open) > ol > li::before { content: counter(r); position: absolute; left: 0; top: 3px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); font: 600 13px/1 'Sora', sans-serif; color: #d4d6da; }
 
 /* The banner's text stops before Snake's face where the page is narrow. */
 .mg-hero-p { display: block; }

@@ -36,7 +36,8 @@ export const VQuiet = () => (
           <p>So as long as you don’t start Side Op 150, she stays. Build her best gear first, because the way to Mission 46 doesn’t need Side Op 150.</p>
           <p>A butterfly on your emblem changes this too, and guides don’t agree how. Leave it off until you have seen the real ending.</p>
         </Spoiler>
-        <Spoiler what="Mission 45, and how to win it">
+        <h3>Ready for Mission 45</h3>
+        <Spoiler what="How to win it">
           <p>Side Op 150 gives you no time to get ready. Before you start it, put on your best Battle Dress and take a rocket launcher that locks on.</p>
           <ul><li>Stay near the building where the fight starts, shoot from behind it, and take the tanks first.</li><li>Order rockets all the time: call the next drop when one lands.</li><li>Keep shooting. When you hide for long, they turn on Quiet, and she must live.</li></ul>
         </Spoiler>
