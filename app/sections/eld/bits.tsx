@@ -11,8 +11,11 @@ const HURT: Record<string, readonly [color: string, d: string]> = {
   Strike: ['#7d828c', 'M5 4h14v7h-5v10h-4V11H5z'], Slash: ['#7d828c', 'M20 3c.6 8-4.5 14-12.5 15.5L5 21l-2-2 2.5-2.5C13 15 17 10 20 3z'], Pierce: ['#7d828c', 'm12 2 3.5 6H13v14h-2V8H8.5z'],
   Bleed: ['#b8322f', 'M12 3c3.5 5 6 8 6 11.5a6 6 0 0 1-12 0C6 11 8.5 8 12 3z'], Frostbite: ['#6db4d6', 'M11 2h2v5l3.5-3.5 1.5 1.5L13 10v1h1l5-5 1.5 1.5L17 11h5v2h-5l3.5 3.5-1.5 1.5-5-5h-1v1l5 5-1.5 1.5L13 17v5h-2v-5l-3.5 3.5L6 19l5-5v-1h-1l-5 5-1.5-1.5L7 13H2v-2h5L3.5 7.5 5 6l5 5h1v-1L6 5l1.5-1.5L11 7z'],
   'Scarlet rot': ['#c4574f', 'M12 4c2 0 3 1.5 3 3 1.5-.7 3.3 0 4 1.7s0 3.3-1.6 4c1.3.9 1.6 2.7.6 4.2s-2.8 1.8-4.2.8c0 1.7-.8 3.3-1.8 3.3s-1.8-1.6-1.8-3.3c-1.4 1-3.2.7-4.2-.8s-.7-3.3.6-4.2C5 12 4.3 10.4 5 8.7S7.5 6.3 9 7c0-1.5 1-3 3-3z'],
+  Madness: ['#dc9a35', 'M12 5.500c5 0 9 6.500 9 6.500s-4 6.500-9 6.500S3 12 3 12s4-6.500 9-6.500zm0 3a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z'],
   Poison: ['#7c9f45', 'M12 3a7 7 0 0 1 4 12.8V20H8v-4.2A7 7 0 0 1 12 3zM9.3 9a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 9.3 9zm5.4 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4z'], Sleep: ['#9a83cf', 'M14 3a9 9 0 1 0 7 13.5A8 8 0 0 1 14 3z'],
 };
+/** The colour of each kind of damage, for bars. */
+export const HURT_COLOR: Record<string, string> = { Physical: '#8b9099', Magic: HURT.Magic[0], Fire: HURT.Fire[0], Lightning: HURT.Lightning[0], Holy: HURT.Holy[0] };
 /** One mark on its own colour. The word is there for a screen reader, or beside it with `word`. */
 export function Hurt({ n, word }: { n: string; word?: boolean }) {
   const [color, d] = HURT[n];
