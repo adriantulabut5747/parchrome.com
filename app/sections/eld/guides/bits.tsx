@@ -39,7 +39,7 @@ export function Foe({ id, level }: { id: string; level?: string }) {
         <Row k="Hits best" v={best.length > 0 && <Hurts list={best} />} />
         <Row k="Builds up fast" v={k.fast && <Hurts list={k.fast} />} />
         <Row k="Resists" v={k.res && <Hurts list={k.res} />} />
-        <Row k="Does nothing" v={k.no && <Hurts list={k.no} />} />
+        <Row k="No use" v={k.no && <Hurts list={k.no} />} />
         <Row k="Come at" v={level} />
         <Row k="You get" v={b.gets} />
       </dl>

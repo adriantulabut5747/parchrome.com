@@ -32,7 +32,7 @@ function ItemRow({ g, open, short }: { g: Gear; open: boolean; short: boolean })
     <li className={t.has(g.id) ? 'is-done' : ''}>
       <Tick id={g.id} name={g.n} say="I have it" />
       <details>
-        <summary><Pic i={g.i} size={44} /><span className="eld-it"><b>{g.n}{g.e && <Hurt n={g.e} />}</b>{g.kind === 'armor' && <small className="eld-it-p">{g.po} poise, {g.lb} weight</small>}<small>{g.d ?? where}</small></span><span className="eld-it-k">{brief(g)}</span><Icon n="chev" className="aa-chev" /></summary>
+        <summary><Pic i={g.i} size={44} /><span className="eld-it"><b>{g.n}{g.e && <Hurt n={g.e} />}</b>{g.kind === 'armor' && <small className="eld-it-p">{g.po} poise, weighs {g.lb}</small>}<small>{g.d ?? where}</small></span><span className="eld-it-k">{brief(g)}</span><Icon n="chev" className="aa-chev" /></summary>
         <div className="aa-pin-more">
           <dl>
             <Row k="Where" v={g.d && `${where}.`} />
@@ -63,6 +63,7 @@ function List() {
   const [firm, setFirm] = useState(false), [fit, setFit] = useState(false), [miss, setMiss] = useState(false), [n, setN] = useState(STEP);
   useEffect(() => { const at = new URLSearchParams(location.search), q = at.get('q'), k = at.get('kind'); if (q) f.setQ(q); if (k && k in ONE) setKind(k as Kind); if (q || k) forgetScroll(); }, []); // a pin on the map links here by name, a guide by kind
   const set = <T,>(go: (v: T) => void) => (v: T) => { go(v); setN(STEP); };
+  const arms = !kind || kind === 'weapon'; // only weapons have a type and build something up
   // Two hands count for a weapon, never for a spell.
   const own = mine.v.join() !== FRESH.join(); // stats nobody typed say nothing about you
   const short = (g: Gear) => !!g.q?.some((v, i) => v > (i || g.kind !== 'weapon' ? mine.v[i] : strength(g, mine)));
@@ -79,11 +80,13 @@ function List() {
       <div className="eld-picks">
         <Key small icon="check" pressed={fit} onClick={() => set(setFit)(!fit)}>Only what I can use</Key>
         <Key small icon="hide" pressed={miss} onClick={() => set(setMiss)(!miss)}>Only what I miss</Key>
-        <Choose name="Type and place" show={'Show ' + list.length.toLocaleString('en-US')} groups={[
-          { title: 'Weapon type', items: options('All types', TYPES), value: type, pick: set(v => { setType(v); if (v) { setKind('weapon'); setFirm(false); } }) },
-          { title: 'Builds up', items: options('Anything', BUILDS_UP), value: status, pick: set(v => { setStatus(v); if (v) { setKind('weapon'); setFirm(false); } }) },
-          { title: 'Armor', items: ORDER, value: firm ? 'poise' : '', pick: set(v => { setFirm(!!v); if (v) { setKind('armor'); setType(''); setStatus(''); } }) },
-          { title: 'Where it is', items: PLACE, value: place, pick: set(v => setPlace(v as typeof place)) },
+        <Choose name={arms ? 'Type and place' : kind === 'armor' ? 'Order and place' : 'Place'} show={'Show ' + list.length.toLocaleString('en-US')} groups={[
+          ...(arms ? [
+            { title: 'Weapon type', items: options('All types', TYPES), value: type, pick: set((v: string) => { setType(v); if (v) setKind('weapon'); }) },
+            { title: 'Builds up', items: options('Anything', BUILDS_UP), value: status, pick: set((v: string) => { setStatus(v); if (v) setKind('weapon'); }) },
+          ] : []),
+          ...(kind === 'armor' ? [{ title: 'Order', items: ORDER, value: firm ? 'poise' : '', pick: set((v: string) => setFirm(!!v)) }] : []),
+          { title: 'Where it is', items: PLACE, value: place, pick: set((v: string) => setPlace(v as typeof place)) },
         ]} />
       </div>
       {fit && <Mine />}
