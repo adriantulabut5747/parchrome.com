@@ -2,7 +2,7 @@
 
 ALL DONE
 
-Last active: 2026-12-25 09:35 UTC
+Last active: 2026-12-25 09:38 UTC
 
 ## Done
 - Lobby for both games: banner, facts, PC needs, stores, photos, series order, where players stop, tips, tool and guide cards
@@ -19,7 +19,7 @@ Last active: 2026-12-25 09:35 UTC
 - **9**: Map. The boards are our own drawing, because Konami has no map picture to use, so a pin marks the place and the words and video give the exact spot
 - **9**: Save Check, because it is ticked by hand. Save Files, because the ready saves are still placeholders
 - Fixed on the way there: links in sentences with no underline, saves and mod facts left alone in a last row, items with no picture (281 small drawings now), long map lists that never folded, a pin's video that opened out of sight on phones and took two taps, a link to one pin that could open the other game, two story spoilers on the map
-- Not seen here: a video playing. On the test site the preview pictures load and one tap opens YouTube's own player, but YouTube then answered "Video unavailable" to my browser for every video, also on its own site. The videos exist, with the right title and channel. The seconds were read from the chapters each channel wrote under its own video, not by watching them
+- Not seen here: a video playing. On the test site the preview pictures load and one tap opens YouTube's own player, but YouTube then answered "Video unavailable" to my browser for every video, also on its own site. All 24 videos on our pages were looked up there and exist with the right title and channel. The seconds were read from the chapters each channel wrote under its own video, not by watching them
 - **The other games:** 326 of their pages, built from main and from here and compared pixel by pixel on phone and PC (the top of each page). 638 of 652 pictures are the same. The other 14 only had a picture still loading, or the seed map's random seed. Nothing moved
 - **Last pass, 09:14 UTC, on the newest build:** every button on all 37 pages tapped on a phone in both games, no error and nothing cut off
 
