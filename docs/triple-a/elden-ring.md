@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 12:38 UTC
+Last active: 2026-12-25 12:43 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -53,7 +53,7 @@ Last active: 2026-12-25 12:38 UTC
 
 ## Doing now
 - Test site updated 12:24 UTC: all 28 guides are in the menu, and dark item pictures are lighter
-- All 47 pages seen once more on that build, PC and phone. Four small fixes wait for the next update: one place link in the Fire Giant guide, room above the farming places, an open quest shows its whole line, and the map keeps filling its box when a phone is turned or it goes full screen. Now the ratings
+- All 47 pages seen once more on that build, PC and phone, and the big ones at 1024, 1180, 1280, 1440 and 1920 too. Five small fixes wait for the next update at 13:25: one place link in the Fire Giant guide, room above the farming places, an open quest shows its whole line, the map keeps filling its box when a phone is turned or it goes full screen, and a picture that got lost on a weak signal is asked for once more. Now the ratings
 
 ## Next
 - The ratings and the final report
