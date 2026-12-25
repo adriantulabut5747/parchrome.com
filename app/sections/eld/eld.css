@@ -293,8 +293,8 @@
 .eld-fix .aa-item-l { grid-template-columns: minmax(0, 1fr); }
 .eld-fix .aa-steps { margin-top: 16px; }
 .eld-pad .aa-paste { margin-top: 8px; }
-.eld-more { margin-top: 18px; }
-.eld-more > p { max-width: 74ch; font-size: 14.5px; line-height: 1.6; color: var(--dim); }
+.eld-fixmore { margin-top: 18px; }
+.eld-fixmore > p { max-width: 74ch; font-size: 14.5px; line-height: 1.6; color: var(--dim); }
 .eld-set { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 22px; padding: 4px 16px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
 .eld-set > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; font-size: 14px; }
 .eld-set dt { color: var(--dim); }

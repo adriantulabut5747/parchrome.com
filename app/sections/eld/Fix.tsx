@@ -41,7 +41,7 @@ export function FixPage() {
       <Section id="problem" title="What is wrong" sub="PC, Steam Deck and consoles.">
         <div className="aa-item-row eld-fix">
           <ul className="aa-item-l">{FIXES.map(x => <li key={x.id}><button type="button" aria-pressed={x.id === on} onClick={() => { pick(x.id); history.replaceState(null, '', '#' + x.id); }}>{x.name}</button></li>)}</ul>
-          <article className="aa-box eld-pad" aria-live="polite"><h3>{f.name}</h3><p>{f.short}</p><Steps key={f.id} steps={f.steps} />{f.more && <div className="eld-more">{f.more}</div>}</article>
+          <article className="aa-box eld-pad" aria-live="polite"><h3>{f.name}</h3><p>{f.short}</p><Steps key={f.id} steps={f.steps} />{f.more && <div className="eld-fixmore">{f.more}</div>}</article>
         </div>
       </Section>
       <Section id="also" title="Good to know">
