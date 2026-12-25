@@ -67,10 +67,10 @@ export const KINDS: MapKind[] = [
 
 // Words between two ¦ marks tell part of the story, so the Spoiler switch covers them.
 const hush = (s: string) => s.split('¦').map((w, i) => (i % 2 ? createElement(Hush, { key: i, children: w }) : w));
-const item = (name: string): MapPin['more'] => ['What it needs', '/elden-ring/tools/items?q=' + encodeURIComponent(name)];
-const gear = (GEAR as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, pic: number][])
-  .map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind: kind === 'ash' ? 'warash' : kind, sheet, x, y, name, how: how + '.', more: item(name) }));
-const books = (BOOKS.pins as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, pic: number][]).map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind, sheet, x, y, name, how: how + '.' }));
+const item = (name: string): MapPin['more'] => ['See it in the item list', '/elden-ring/tools/items?q=' + encodeURIComponent(name)];
+const gear = (GEAR as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, gets: string][])
+  .map(([id, kind, sheet, x, y, name, how, gets]): MapPin => ({ id, kind: kind === 'ash' ? 'warash' : kind, sheet, x, y, name, how: how + '.', gets, more: item(name) }));
+const books = (BOOKS.pins as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, gets: string][]).map(([id, kind, sheet, x, y, name, how, gets]): MapPin => ({ id, kind, sheet, x, y, name, how: how + '.', gets }));
 // Larval Tears, Deathroot and the last smithing stones. A row adds its own reward or link only where it differs from its kind's.
 const RARE_GIVES: Record<string, [gets: string, more: MapPin['more']]> = {
   larval: ['A Larval Tear. Give it to Rennala to spend all your levels again', ['Builds to change to', '/elden-ring/tools/builds']],

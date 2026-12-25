@@ -123,6 +123,10 @@ test('no item is on the map twice', () => {
   const legends = json('pins.json').filter(p => p.kind === 'legend').map(p => p.id);
   assert.equal(legends.length, 17); for (const id of legends) assert.ok(IDS.f[id], id);
 });
+test('every pin says what you get', () => {
+  for (const p of json('pins.json')) assert.ok(p.gets, p.name);
+  for (const r of [...json('gearpins.json'), ...json('books.json').pins]) assert.ok(typeof r[7] === 'string' && r[7].length > 5 && !/undefined|None\b/.test(r[7]), r[5]);
+});
 test('every Larval Tear, Deathroot and last smithing stone has its pin and its mark in the save', () => {
   const rows = json('rare.json'), n = kind => rows.filter(r => r[1] === kind).length, pins = new Set(json('pins.json').map(p => p.id)), quests = new Set(json('quests.json').map(q => q.id));
   assert.deepEqual([n('larval'), n('deathroot'), n('stones')], [26, 9, 36]); // the Mimic Tear gives two tears, Senessax two stones
