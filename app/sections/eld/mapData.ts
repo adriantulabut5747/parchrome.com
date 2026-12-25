@@ -50,8 +50,8 @@ export const KINDS: MapKind[] = [
   { id: 'crystal', name: 'Crystal Tears', color: '#3c8f86', d: 'M12 2l5 5v8l-5 7-5-7V7z', about: 'What you mix in the Flask of Wondrous Physick. These 20 lie at a place of their own. Bosses drop the other 17, so look at their pins.' },
   { id: 'book', name: 'Cookbooks and scrolls', color: '#94603a', d: 'M4 4h7a2 2 0 0 1 1 1 2 2 0 0 1 1-1h7v15h-7l-1 1-1-1H4z', about: 'The ones you pick up yourself. Merchants sell the rest, so look at their pins.' },
   // The gear with a place of its own. What a boss, a merchant or a quest gives stands at that pin instead, and in the item list.
-  { id: 'weapon', name: 'Weapons and shields', color: '#7d828c', d: 'M20 3c.6 8-4.5 14-12.5 15.5L5 21l-2-2 2.500-2.500C13 15 17 10 20 3z', about: 'The ones you pick up at a place of their own. The item list has the rest.' },
-  { id: 'talisman', name: 'Talismans', color: '#a8842f', d: 'M12 2a3 3 0 0 1 2.600 4.500A8 8 0 1 1 9.400 6.500 3 3 0 0 1 12 2zm0 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', about: 'The ones you pick up at a place of their own. The item list has all 154.' },
+  { id: 'weapon', name: 'Weapons and shields', color: '#7d828c', d: 'M20 3c.6 8-4.5 14-12.5 15.5L5 21l-2-2 2.500-2.500C13 15 17 10 20 3z', about: 'The ones you pick up at a place of their own. The 9 legendary ones have their own filter, and the item list has the rest.' },
+  { id: 'talisman', name: 'Talismans', color: '#a8842f', d: 'M12 2a3 3 0 0 1 2.600 4.500A8 8 0 1 1 9.400 6.500 3 3 0 0 1 12 2zm0 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', about: 'The ones you pick up at a place of their own. The 8 legendary ones have their own filter, and the item list has all 154.' },
   { id: 'warash', name: 'Ashes of War', color: '#5f7d8c', d: 'M12 2c5 4 8 7 8 12a8 8 0 0 1-16 0c0-3 1.500-5 3.500-7 0 3 1 4.500 2.500 5C9.500 8 10 5 12 2z', about: 'The ones in chests and on the beetles that roll about.' },
   { id: 'spirit', name: 'Spirit Ashes', color: '#6f7fae', d: 'M12 3a5 5 0 0 0-5 5v3l-3 3 3 1v6h10v-6l3-1-3-3V8a5 5 0 0 0-5-5z', about: 'The ones you pick up at a place of their own. The item list has all 84.' },
   { id: 'spell', name: 'Spells', color: '#5876b0', d: 'm12 2 2.500 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500z', about: 'The sorceries and incantations with a place of their own. Merchants, teachers and bosses give the rest.' },
@@ -59,10 +59,11 @@ export const KINDS: MapKind[] = [
 
 // Words between two ¦ marks tell part of the story, so the Spoiler switch covers them.
 const hush = (s: string) => s.split('¦').map((w, i) => (i % 2 ? createElement(Hush, { key: i, children: w }) : w));
+const item = (name: string): MapPin['more'] => ['What it needs', '/elden-ring/tools/items?q=' + encodeURIComponent(name)];
 const gear = (GEAR as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, pic: number][])
-  .map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind: kind === 'ash' ? 'warash' : kind, sheet, x, y, name, how: how + '.', more: ['What it needs', '/elden-ring/tools/items?q=' + encodeURIComponent(name)] }));
+  .map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind: kind === 'ash' ? 'warash' : kind, sheet, x, y, name, how: how + '.', more: item(name) }));
 const books = (BOOKS.pins as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, pic: number][]).map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind, sheet, x, y, name, how: how + '.' }));
-const beat = (p: MapPin): MapPin => (BEAT[p.id] ? { ...p, more: ['The whole fight, move by move', '/elden-ring/guides/' + BEAT[p.id]] } : p);
+const beat = (p: MapPin): MapPin => (p.kind === 'legend' ? { ...p, more: item(p.name) } : BEAT[p.id] ? { ...p, more: ['The whole fight, move by move', '/elden-ring/guides/' + BEAT[p.id]] } : p);
 const ALL = [...(RAW as MapPin[]).map(p => beat(typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p)), ...gear, ...books];
 
 // The part of the game a pin is in: what its own row says, or the part of the grace its words name, or else of the nearest

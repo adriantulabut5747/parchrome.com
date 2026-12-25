@@ -98,6 +98,13 @@ test('a later quest step means the ones before it', async () => {
   const got = doneIn(player([late]), IDS), q = json('quests.json').find(x => x.id === 'ranni');
   q.s.forEach((s, i) => { if (!s.o && i < +late.split('-')[2]) assert.ok(got.has(`q-ranni-${i + 1}`), 'step ' + (i + 1)); });
 });
+test('no item is on the map twice', () => {
+  const ids = [...json('pins.json').map(p => p.id), ...json('gearpins.json').map(p => p[0]), ...json('books.json').pins.map(p => p[0])];
+  assert.equal(new Set(ids).size, ids.length);
+  // a legendary item's pin carries the item's own id, so one tick counts on the map, in the lists and in the save check
+  const legends = json('pins.json').filter(p => p.kind === 'legend').map(p => p.id);
+  assert.equal(legends.length, 17); for (const id of legends) assert.ok(IDS.f[id], id);
+});
 test('a file that is not a save is turned away', async () => {
   const { readSave } = await import('../app/sections/eld/save.ts');
   assert.throws(() => readSave(new ArrayBuffer(100))); assert.throws(() => readSave(new ArrayBuffer(0x1c00000)));

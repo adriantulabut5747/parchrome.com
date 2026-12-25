@@ -31,7 +31,7 @@ export const Missables = () => (
         <li>The <At pin="ksacred-whetblade">Sanctified Whetblade</At>. Without it you can’t turn your weapons to holy or lightning.</li>
         <li>The painting on the wall of the <L at="tools/puzzles#paintings">Fortified Manor</L>.</li>
         <li>Everything under the city. You can still get down there later, but only from the Underground Roadside grace, so rest there once.</li>
-      </ul><p>Only one good thing waits for you afterwards: the talisman <At pin="lerdtrees-favor-2">Erdtree’s Favor +2</At>.</p></> },
+      </ul><p>Only one good thing waits for you afterwards: the talisman <At pin="it-erdtrees-favor-2">Erdtree’s Favor +2</At>.</p></> },
       { id: 'dlc', title: 'In the expansion', body: <>
         <Point at="charm" title="The road to Shadow Keep"><p>A charm breaks when you come close to the keep, and people start to move. Talk to all of them at the crosses first.</p></Point>
         <Point at="messmer" title="The keep’s tower"><p>One man wants to be at your side in the last fight there. Let him.</p></Point>

@@ -13,7 +13,7 @@ const START: [string, string][] = [
   ['Follow the light at each grace', 'It points down the main road. Everything off that road is extra, and often better.'],
 ];
 /** The bosses that end most journeys, with the numbers of the achievement list, so they can't disagree. */
-const STOPS = ([['Margit, the Fell Omen', 'Limgrave. The first wall, on the bridge to the castle.', 'margit'], ['Shardbearer Godrick', 'Stormveil Castle, a few hours later.', 'godrick'], ['Shardbearer Radahn', 'Caelid. You have to open the festival first.', 'radahn'], ['Fire Giant', 'The mountaintops, with a huge health bar.', 'fire-giant'], ['Godskin Duo', 'Crumbling Farum Azula. Two at once.', 'godskin-duo'], ['Maliketh, the Black Blade', 'The end of Farum Azula.', 'maliketh'], ['Shardbearer Malenia', 'The bottom of the Haligtree.', 'malenia'], ['Dragonlord Placidusax', 'Hidden in Farum Azula. Most never find the way.', 'placidusax']] as const)
+const STOPS = ([['Margit, the Fell Omen', 'Limgrave. The first wall, on the bridge to the castle.', 'margit'], ['Shardbearer Godrick', 'Stormveil Castle, a few hours later.', 'godrick'], ['Shardbearer Radahn', 'Caelid. You have to open the festival first.', 'radahn'], ['Fire Giant', 'The mountaintops, with a huge health bar.', 'fire-giant'], ['Godskin Duo', 'Crumbling Farum Azula. Two at once.', 'godskin-duo'], ['Maliketh, the Black Blade', 'The end of Farum Azula.', 'maliketh'], ['Shardbearer Malenia', 'The bottom of the Haligtree.', 'malenia'], ['Dragonlord Placidusax', 'Hidden in Farum Azula, and easy to walk past.', 'placidusax']] as const)
   .map(([name, what, slug]) => ({ name, what, pct: CUPS.find(c => c.name === name)!.pct, href: '/elden-ring/guides/' + slug, link: 'How to win' }));
 const DARES = [
   { name: 'First level', hard: 'Hard', rules: 'Start as a Wretch and never level up. Weapons and flasks may grow.' },
@@ -37,7 +37,7 @@ export function Lobby() {
       <Section id="tools" title="Every tool" sub="Free, with nothing to install." all={['All tools', '/elden-ring/tools/']}><ToolIndex /></Section>
       <Section id="guides" title="Newest guides" sub="In plain words, checked in two places." all={['All guides', '/elden-ring/guides/']}><GuideCards guides={READ.map(g => card(find(g)))} /></Section>
       <Section id="before" title="Before you start" sub="Four things for the first hour. No spoilers." all={['The first five hours', '/elden-ring/guides/first-hours']}><Tips tips={START} /></Section>
-      <Section id="stops" title="Where players stop" sub="The share of Steam players who beat each one. The lower it is, the more people gave up there."><Stops stops={STOPS} /></Section>
+      <Section id="stops" title="Where players stop" sub="The share of Steam players who beat each one. The lower it is, the fewer got past it."><Stops stops={STOPS} /></Section>
       <Section id="dare" title="Bored? Try this" sub="A challenge for your next run."><Challenge dares={DARES} /></Section>
       <Section id="facts" title="About the game" sub="The Elden Ring is broken and its pieces have gone to warring demigods. You are a Tarnished, called back to put it together and take the throne."><Facts items={FACTS} releases={RELEASES} scores={SCORES} /></Section>
       <Section id="specs" title="System requirements" sub="What Bandai Namco asks for on PC. The expansion needs nothing stronger, only more room."><Specs versions={SPECS} /></Section>

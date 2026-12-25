@@ -35,7 +35,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   const kindOf = useMemo(() => Object.fromEntries(kinds.map(k => [k.id, k])), [kinds]);
   const text = useMemo(() => new Map(pins.map(p => [p.id, [p.name, kindOf[p.kind]?.name, p.also, typeof p.how === 'string' ? p.how : ''].join(' ')])), [pins, kindOf]);
   const onSheet = (p: MapPin) => (p.sheet ?? sheets[0].id) === place0;
-  const asked = q.trim(), found = asked ? pins.filter(p => matches(text.get(p.id)!, asked)) : [];
+  const asked = q.trim(), found = asked ? pins.filter(p => matches(text.get(p.id)!, asked)) : [], here = found.filter(onSheet).length;
   const shown = (asked ? found.filter(onSheet) : pins.filter(p => onSheet(p) && on.has(p.kind))).filter(p => !hide || !t.has(p.id) || p.id === picked);
   const pin = pins.find(p => p.id === picked);
 
@@ -214,6 +214,9 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   useBackClose(full, () => setFull(false));
   useLayoutEffect(() => { const el = stage.current!; if (!full) return; try { el.showPopover(); } catch { /* it still covers the page */ } document.documentElement.classList.add('no-scroll'); return () => { document.documentElement.classList.remove('no-scroll'); }; }, [full]);
 
+  // what you look for is on another map: open that one
+  useEffect(() => { if (found.length && !here) setSheet(found[0].sheet ?? sheets[0].id); }, [asked]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const flip = (k: string) => { setQ(''); setOn(s => { const n = new Set(s); if (n.has(k)) n.delete(k); else { n.add(k); setList(k); } return n; }); };
   const counts = useMemo(() => Object.fromEntries(kinds.map(k => { const ids = pins.filter(p => p.kind === k.id).map(p => p.id); return [k.id, ids]; })), [kinds, pins]);
   const total = pins.length, done = t.count(pins.map(p => p.id));
@@ -244,7 +247,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
               <button type="button" aria-label="Show the whole map" onClick={() => flyTo({ x: 0, y: 0, z: fit() })}><Icon n="fit" /></button>
               <button type="button" aria-label={full ? 'Leave full screen' : 'Full screen'} onClick={() => setFull(!full)}><Icon n={full ? 'x' : 'full'} /></button>
             </div>
-            {asked && <p className="aa-stage-say" role="status">{found.length ? `${found.length} of ${total} places` : 'No place fits that'}</p>}
+            {asked && <p className="aa-stage-say" role="status">{!found.length ? 'No place fits that' : here === found.length ? `${here} of ${total} places` : `${here} here, ${found.length - here} on ${sheets.length > 2 ? 'the other maps' : 'the other map'}`}</p>}
             {!asked && !on.size && <p className="aa-stage-say">Pick what to show</p>}
             {pin && onSheet(pin) && <PinCard key={pin.id} p={pin} k={kindOf[pin.kind]} done={t.has(pin.id)} toggle={() => t.toggle(pin.id)} close={() => choose('')} />}
           </div>
@@ -254,7 +257,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
       <div className="aa-pins">
         {asked ? <h3>Places that fit “{asked}”</h3> : <Seg label="List" items={kinds.map(k => [k.id, k.name] as const)} value={list} pick={setList} />}
         {!asked && kindOf[list].about && <p className="aa-note">{kindOf[list].about}</p>}
-        <PinList key={asked ? '' : list} pins={asked ? found : pins.filter(p => p.kind === list)} group={!asked} picked={picked} show={id => choose(id, true)} />
+        <PinList key={asked ? '' : list} pins={asked ? found : pins.filter(p => p.kind === list)} group={!asked} kindOf={kindOf} picked={picked} show={id => choose(id, true)} />
         {asked && !found.length && <None clear={() => setQ('')}>No place on the map fits that.</None>}
       </div>
     </div>
@@ -284,12 +287,12 @@ function PinCard({ p, k, done, toggle, close }: { p: MapPin; k: MapKind; done: b
   );
 }
 
-const PinList = memo(function PinList({ pins, picked, group, show }: { pins: readonly MapPin[]; picked: string; group: boolean; show: (id: string) => void }) {
+const PinList = memo(function PinList({ pins, picked, group, kindOf, show }: { pins: readonly MapPin[]; picked: string; /** One kind, under its parts. Off in a search, where each row says what it is. */ group: boolean; kindOf: Record<string, MapKind>; show: (id: string) => void }) {
   const t = useTicks();
   const row = (p: MapPin) => (
     <li key={p.id} className={(t.has(p.id) ? 'is-done' : '') + (picked === p.id ? ' is-on' : '')}>
       <button type="button" className="aa-tick" aria-pressed={t.has(p.id)} aria-label={'Found: ' + p.name} onClick={() => t.toggle(p.id)}><Icon n="check" /></button>
-      <details><summary><b>{p.name}</b><Icon n="chev" className="aa-chev" /></summary><div className="aa-pin-more"><More p={p} />{p.video && <VideoAt {...p.video} />}</div></details>
+      <details><summary><span><b>{p.name}</b>{!group && <small>{kindOf[p.kind].name}{p.area && ', ' + p.area}</small>}</span><Icon n="chev" className="aa-chev" /></summary><div className="aa-pin-more"><More p={p} />{p.video && <VideoAt {...p.video} />}</div></details>
       <button type="button" className="aa-go" aria-label={'Show on the map: ' + p.name} onClick={() => show(p.id)}><Icon n="pin" /></button>
     </li>
   );

@@ -10,10 +10,10 @@ export const NewGamePlus = () => (
         <tr><td>Your level and all your runes</td><td>Every grace you found</td></tr>
         <tr><td>Weapons, armor, talismans and their upgrades</td><td>Great Runes</td></tr>
         <tr><td>Spells, spirit ashes and gestures</td><td>Key items: medallions, keys, letters</td></tr>
-        <tr><td>Flask charges and strength, Crystal Tears</td><td>Every quest, and Varré’s medal</td></tr>
+        <tr><td>Flask charges and strength, Crystal Tears</td><td>Every quest</td></tr>
         <tr><td>Your horse, map pieces, whetblades and cookbooks</td><td>Doors you opened with a Stonesword Key</td></tr>
         <tr><td>Memory Stones and Talisman Pouches</td><td>Bell Bearings still in your bag</td></tr>
-        <tr><td>Blessings from the Land of Shadow</td><td></td></tr>
+        <tr><td>Blessings from the Land of Shadow</td><td>Varré’s medal</td></tr>
       </tbody></table> },
       { id: 'before', title: 'Do this first', body: <ul>
         <li><b>Hand in your Bell Bearings.</b> Give them all to the Twin Maiden Husks. The ones in your bag are gone. Those with a person’s name on them you have to find again.</li>

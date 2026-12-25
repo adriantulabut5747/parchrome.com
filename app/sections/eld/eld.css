@@ -303,7 +303,7 @@
 
 /* The guides */
 .eld-at { white-space: normal; }
-.aa-read td:first-child .eld-at { white-space: nowrap; }
+.eld-at span { white-space: nowrap; }
 .eld-at .aa-i { width: 0.95em; height: 0.95em; margin: 0 0 -0.12em 0.2em; opacity: 0.8; }
 .eld-foe { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 6px; padding: 10px 20px 20px 10px; }
 .eld-foe > b { font: 600 17px/1.35 'Sora', sans-serif; color: #f2f3f5; }

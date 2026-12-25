@@ -11,8 +11,11 @@ export { L } from '../bits';
 export const READ_ON = '2026-12-25';
 /** Where the weaknesses, rewards and places come from. */
 export const TABLES = ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'] as const;
-/** A place's name inside a text that opens it on the map. */
-export const At = ({ pin, children }: { pin: string; children: ReactNode }) => <a className="eld-at" {...to(mapPin(pin))}>{children}<Icon n="pin" /></a>;
+/** A place's name inside a text that opens it on the map. The pin stays on the line of the last word. */
+export function At({ pin, children }: { pin: string; children: ReactNode }) {
+  const s = typeof children === 'string' ? children : '', cut = s.lastIndexOf(' ') + 1;
+  return <a className="eld-at" {...to(mapPin(pin))}>{s ? s.slice(0, cut) : children}<span>{s.slice(cut)}<Icon n="pin" /></span></a>;
+}
 
 interface Props { slug: string; intro: string; lead: ReactNode; parts: readonly GuidePart[]; sources: readonly Source[]; /** Two or three guides to read after this one. */ next: readonly string[]; buttons?: boolean; /** Nothing in it is hidden, so it needs no spoiler switch. */ calm?: boolean }
 export function EldGuide({ slug, next, buttons, calm, ...rest }: Props) {
@@ -25,11 +28,11 @@ export function EldGuide({ slug, next, buttons, calm, ...rest }: Props) {
 
 /** A boss at a glance, from the same list as the Bosses page. */
 export function Foe({ id, level }: { id: string; level?: string }) {
-  const b = BOSSES.find(x => x.id === id)!, k = KINDS[b.k], [open] = useSpoilers();
+  const b = BOSSES.find(x => x.id === id)!, k = KINDS[b.k], [open] = useSpoilers(), name = b.veil && !open ? b.veil : b.n;
   return (
     <div className="aa-box eld-foe">
-      <Tick id={id} name={b.n} say="Beaten" />
-      <b>{b.veil && !open ? b.veil : b.n}</b>
+      <Tick id={id} name={name} say="Beaten" />
+      <b>{name}</b>
       <a className="aa-key is-small" {...to(mapPin(id))}><Icon n="pin" />On the map</a>
       <dl className="aa-pin-more">
         <Row k="Weak to" v={k.weak && <Hurts list={k.weak} />} />
