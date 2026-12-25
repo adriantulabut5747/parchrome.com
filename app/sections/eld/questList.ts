@@ -1,7 +1,7 @@
 // Every character's quest, one step at a time. data/quests.json is written by our build script; the words are ours.
 import RAW from './data/quests.json';
 
-export interface Step { t: string; /** The nearest grace, or the person's own pin. */ g?: string; /** What the step gives. */ r?: string; /** Can be skipped. */ o?: 1; /** Closed for good by one of the MOMENTS. */ x?: string[]; /** What else loses it. */ m?: string }
+export interface Step { t: string; /** The nearest grace, or the person's own pin. */ g?: string; /** What the step gives. */ r?: string; /** Can be skipped. */ o?: 1; /** Closed for good by one of the MOMENTS. */ x?: string[]; /** What else loses it. */ m?: string; /** A kind of pin on the map that this step needs, and the words of the link. */ all?: [kind: string, say: string] }
 export interface Quest { id: string; n: string; g: string; i: number; w: string; gets: [icon: number, name: string][]; s: Step[] }
 export const QUESTS = RAW as unknown as Quest[];
 export const GROUPS = [['lim', 'They start in Limgrave'], ['hold', 'They start at Roundtable Hold'], ['liu', 'They start in Liurnia'], ['cae', 'They start in Caelid'], ['alt', 'They start at Volcano Manor'], ['dlc', 'The Land of Shadow']] as const;

@@ -65,7 +65,7 @@ function List() {
       <Mine level />
       <div className="aa-tools"><Search what="a weapon" value={f.q} set={f.setQ} /><Seg label="Kind" items={MODES} value={mode} pick={v => { setMode(v); setType(''); setN(STEP); }} /></div>
       <div className="eld-picks">
-        <Key small icon="check" pressed={own} onClick={() => setOwn(!own)}>Only what I have</Key>
+        <Key small icon="check" pressed={own} onClick={() => setOwn(!own)}>What I have</Key>
         {mode === 'melee' && <Key small icon="hide" pressed={plain} onClick={() => setPlain(!plain)}>No affinities</Key>}
         {mode === 'melee' && <Choose name="Weapon type" show={'Show ' + list.length} groups={[{ title: 'Weapon type', items: options('All types', MELEE), value: type, pick: setType }, { title: 'Builds up', items: options('Anything', BUILDS_UP), value: status, pick: setStatus }]} />}
         <p className="eld-count" aria-live="polite">{list.length} you can use{tool && `. The number is how strong your ${mode === 'staff' ? 'sorceries' : 'incantations'} get`}</p>

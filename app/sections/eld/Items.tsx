@@ -78,8 +78,8 @@ function List() {
     <div className="eld-items">
       <div className="aa-tools"><Search what={GEAR.length.toLocaleString('en-US') + ' items'} value={f.q} set={set(f.setQ)} /><Seg label="Kind" items={TABS} value={kind} pick={set(v => { setKind(v); if (v !== 'weapon') { setType(''); setStatus(''); } if (v !== 'armor') setFirm(false); })} /></div>
       <div className="eld-picks">
-        <Key small icon="check" pressed={fit} onClick={() => set(setFit)(!fit)}>Only what I can use</Key>
-        <Key small icon="hide" pressed={miss} onClick={() => set(setMiss)(!miss)}>Only what I miss</Key>
+        <Key small icon="check" pressed={fit} onClick={() => set(setFit)(!fit)}>What I can use</Key>
+        <Key small icon="hide" pressed={miss} onClick={() => set(setMiss)(!miss)}>What I miss</Key>
         <Choose name={arms ? 'Type and place' : kind === 'armor' ? 'Order and place' : 'Place'} show={'Show ' + list.length.toLocaleString('en-US')} groups={[
           ...(arms ? [
             { title: 'Weapon type', items: options('All types', TYPES), value: type, pick: set((v: string) => { setType(v); if (v) setKind('weapon'); }) },
