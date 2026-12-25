@@ -7,7 +7,7 @@ import { CLIPS } from './clips';
 import GEAR from './data/gearpins.json';
 import { BEAT } from './guides/list';
 import RAW from './data/pins.json';
-import { FROM } from './data';
+import { FROM, PLATE } from './data';
 
 const sheet = (id: string, name: string, file: string, w: number, h: number, sea: string, fill: MapSheet['fill']): MapSheet =>
   ({ id, name, src: `/aaa/elden-ring/map/${file}.webp`, small: `/aaa/elden-ring/map/${file}-s.webp`, w, h, credit: FROM.name, href: FROM.href, sea, fill });
@@ -51,6 +51,7 @@ export const KINDS: MapKind[] = [
   { id: 'book', name: 'Cookbooks and scrolls', color: '#94603a', d: 'M4 4h7a2 2 0 0 1 1 1 2 2 0 0 1 1-1h7v15h-7l-1 1-1-1H4z', about: 'The ones you pick up yourself. Merchants sell the rest, so look at their pins.' },
   // The gear with a place of its own. What a boss, a merchant or a quest gives stands at that pin instead, and in the item list.
   { id: 'weapon', name: 'Weapons and shields', color: '#7d828c', d: 'M20 3c.6 8-4.5 14-12.5 15.5L5 21l-2-2 2.500-2.500C13 15 17 10 20 3z', about: 'The ones you pick up at a place of their own. The 9 legendary ones have their own filter, and the item list has the rest.' },
+  { id: 'armor', name: 'Armor', color: '#6b5b8c', d: PLATE, about: 'The sets you pick up at a place of their own. The item list has all 230, also the ones that enemies drop and merchants sell.' },
   { id: 'talisman', name: 'Talismans', color: '#a8842f', d: 'M12 2a3 3 0 0 1 2.600 4.500A8 8 0 1 1 9.400 6.500 3 3 0 0 1 12 2zm0 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', about: 'The ones you pick up at a place of their own. The 8 legendary ones have their own filter, and the item list has all 154.' },
   { id: 'warash', name: 'Ashes of War', color: '#5f7d8c', d: 'M12 2c5 4 8 7 8 12a8 8 0 0 1-16 0c0-3 1.500-5 3.500-7 0 3 1 4.500 2.500 5C9.500 8 10 5 12 2z', about: 'The ones in chests and on the beetles that roll about.' },
   { id: 'spirit', name: 'Spirit Ashes', color: '#6f7fae', d: 'M12 3a5 5 0 0 0-5 5v3l-3 3 3 1v6h10v-6l3-1-3-3V8a5 5 0 0 0-5-5z', about: 'The ones you pick up at a place of their own. The item list has all 84.' },

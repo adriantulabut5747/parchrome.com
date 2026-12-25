@@ -1,11 +1,11 @@
 // What a save has done: turns one character into the ids the map, the quests and the lists tick.
-// data/saveids.json is written by our build script: `f` is where each id's flag stands in the save, `i` which item gives which id.
+// data/saveids.json is written by our build script: `f` is where each id's flag stands in the save, `i` which item gives which id, `s` the pieces of every armor set.
 import { CUPS } from './cups';
 import { GEAR } from './gear';
 import { mustIds, QUESTS } from './questList';
 import type { Character } from './save';
 
-export interface SaveIds { f: Record<string, number | number[]>; i: Record<string, string | string[]> }
+export interface SaveIds { f: Record<string, number | number[]>; i: Record<string, string | string[]>; s: Record<string, number[][]> }
 const many = <T,>(v: T | T[]) => (Array.isArray(v) ? v : [v]);
 /** The game writes a weapon's kind and level into its number, and a spirit's level too. Off with both. */
 export const plainItem = (key: string) => {
@@ -24,6 +24,7 @@ export function doneIn(c: Character, ids: SaveIds): Set<string> {
   const done = new Set<string>();
   for (const id in ids.f) if (!id.startsWith('journey-') && many(ids.f[id]).some(c.flag)) done.add(id);
   for (const key of c.items) for (const id of many(ids.i[plainItem(key)] ?? [])) done.add(id);
+  for (const id in ids.s) if (ids.s[id].every(piece => piece.some(n => c.items.has('p' + n)))) done.add(id); // an altered piece counts too
   if (bestLevel(c, ids) === 25) done.add('xarm');
   // A quest's later step proves the ones before it.
   for (const q of QUESTS) {

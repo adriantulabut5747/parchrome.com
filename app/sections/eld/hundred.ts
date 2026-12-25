@@ -58,6 +58,7 @@ export const groups = (open: boolean): SaveGroup[] => [
   { id: 'ashes', name: 'Legendary Spirit Ashes', items: some(LEGENDS.ashes, open) },
   { id: 'magic', name: 'Legendary spells', items: some(LEGENDS.magic, open) },
   { id: 'weapons', name: 'Weapons and shields', items: gear('weapon', open) },
+  { id: 'armor', name: 'Armor sets', sub: 'Done once you have every piece.', items: gear('armor', open) },
   { id: 'wars', name: 'Ashes of War', items: gear('ash', open) },
   { id: 'spirits', name: 'Spirit Ashes', items: gear('spirit', open) },
   { id: 'spells', name: 'Spells', items: gear('spell', open) },

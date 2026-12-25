@@ -3,6 +3,8 @@ import type { Photo, Source, SpecVersion, Store } from '~/sections/aaa';
 
 export const ELD = 'elden-ring';
 export const CHECKED = '2026-12-25';
+/** A breastplate on a 24 grid: the map's armor pins, and an item with no picture of its own. */
+export const PLATE = 'M8 3 4 5l1 6 2 1v9h10v-9l2-1 1-6-4-2c-.5 2-2 3-4 3S8.5 5 8 3z';
 export const FROM = { name: 'FromSoftware and Bandai Namco', href: 'https://en.bandainamcoent.eu/elden-ring/elden-ring' };
 
 export const FACTS = [

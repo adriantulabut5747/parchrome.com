@@ -3,6 +3,7 @@ import './eld.css';
 import { useMemo, useState, type ReactNode } from 'react';
 import { withBase } from '~/shell/paths';
 import { Icon, to, useTicks } from '~/sections/aaa';
+import { PLATE } from './data';
 
 // Damage and status, each with its own color and mark. The marks are drawn on a 24 grid.
 const HURT: Record<string, readonly [color: string, d: string]> = {
@@ -24,7 +25,7 @@ export function Hurt({ n, word }: { n: string; word?: boolean }) {
 export const Hurts = ({ list }: { list: readonly string[] }) => <span className="eld-hurts">{list.map(n => <Hurt key={n} n={n} word />)}</span>;
 
 /** An item's own picture from the game, by its number. */
-export const Pic = ({ i, size = 40 }: { i: number; size?: number }) => <img className="eld-pic" src={withBase(`/aaa/elden-ring/items/${i}.webp`)} alt="" width={size} height={size} loading="lazy" decoding="async" />;
+export const Pic = ({ i, size = 40 }: { i: number; size?: number }) => !i ? <svg className="eld-pic" viewBox="-7 -7 38 38" fill="#747b88" aria-hidden="true"><path d={PLATE} /></svg> : <img className="eld-pic" src={withBase(`/aaa/elden-ring/items/${i}.webp`)} alt="" width={size} height={size} loading="lazy" decoding="async" />;
 
 export const mapPin = (id: string) => `/elden-ring/map?pin=${id}`;
 export const PinGo = ({ id, name }: { id: string; name: string }) => <a className="aa-go" {...to(mapPin(id))} aria-label={'Show on the map: ' + name}><Icon n="pin" /></a>;
