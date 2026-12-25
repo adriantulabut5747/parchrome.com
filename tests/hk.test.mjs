@@ -44,9 +44,9 @@ test('every link goes somewhere', () => {
     for (const m of s.matchAll(/at="((?:tools|guides)\/[a-z0-9-]+)/g)) assert.ok(paths.has('/hollow-knight/' + m[1]), `${f}: ${m[1]}`);
   }
 });
-test('16 guides, each with its pictures, and a banner for every page', () => {
+test('18 guides, each with its pictures, and a banner for every page', () => {
   const ids = [...one('guide-texts.tsx').matchAll(/\n {2}\{ id: '([^']+)'/g)].map(m => m[1]), pic = p => fs.existsSync(url('public/aaa/hollow-knight/' + p + '.webp'));
-  assert.equal(ids.length, 16);
+  assert.equal(ids.length, 18);
   for (const id of ids) { assert.ok(paths.has('/hollow-knight/guides/' + id), id); assert.ok(pic('cards/' + id), id); }
   for (const p of paths) if (p !== '/hollow-knight/') assert.ok(pic('banners/' + p.replace(/\/$/, '').split('/').pop()), p);
   for (const p of ['hero-hk', 'hero-ss', 'hero-hk-phone', 'hero-ss-phone']) assert.ok(pic(p), p);

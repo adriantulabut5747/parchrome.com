@@ -39,7 +39,7 @@ export const CRESTS: Puzzle[] = [
   { id: 'crest-wanderer', title: 'Wanderer', answer: 'Open the Chapel of the Wanderer in Bonegrave, west of Moss Grotto.', needs: 'A Simple Key, and Cling Grip to climb the walls' },
   { id: 'crest-beast', title: 'Beast', answer: 'Beat the Savage Beastfly in the Chapel of the Beast.', landmark: 'Hunter’s March' },
   { id: 'crest-witch', title: 'Witch', answer: 'Finish the Rite of the Pollip for Greyroot in Shellwood, bring her the Twisted Bud from Bilewater, then take the Steel Spines to Yarnaby.', landmark: 'Yarnaby’s house, at the top left of Greymoor', needs: 'Rosaries for the Steel Spines, which are sold in Sinner’s Road',
-    lose: { title: 'You are cursed on the way', before: 'Yarnaby cures you', text: 'Once Greyroot has the bud you lose your tools, your crest and your healing. Buy what you need first.' } },
+    lose: { title: 'You are cursed on the way', text: 'Once Greyroot has the bud you lose your tools, your crest and your healing. Buy what you need first.' } },
   { id: 'crest-architect', title: 'Architect', answer: 'Buy the Architect’s Key from the Twelfth Architect, then open the locked chapel just above her room.', landmark: 'Beside The Cauldron, in the Underworks', needs: '110 rosaries for the key' },
   { id: 'crest-shaman', title: 'Shaman', answer: 'Go to the Ruined Chapel in Moss Grotto, where the Snail Shamans are.', when: 'Act 3 only', needs: 'Silk Soar' },
   { ...SEA_PUZZLES[2], title: 'Seafarer', when: 'Sea of Sorrow, the free expansion' },
