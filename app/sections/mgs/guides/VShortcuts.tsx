@@ -14,7 +14,7 @@ export const VShortcuts = () => (
           <li>With two or more, stand on a plate in your cardboard box and hold the action button.</li>
           <li>Pick where to go. A truck brings you.</li>
         </ol>
-        <p>It doesn’t work while the base looks for you. Each land has its own plates. <L at="map?kind=invoice">All 21 on the map</L></p>
+        <p>It doesn’t work while the base looks for you. Each land has its own plates. <L at="map?game=v&kind=invoice">All 21 on the map</L></p>
       </div></div> },
       { id: 'out', title: 'Leave a place at once', body: <ul>
         <li><b>Ride a container out.</b> Put a balloon on a container or a vehicle and jump on. You leave with it, for less than a helicopter costs. You need the cargo upgrade for the Fulton.</li>

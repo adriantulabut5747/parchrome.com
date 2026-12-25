@@ -1,7 +1,7 @@
 // Boss rewards (Delta): every fight in story order, without killing or the quick way, and the camouflage each one gives.
 import { useState } from 'react';
-import { Missable, mapLink, PuzzleCard, Section, Seg, Spoiler, Tips, to, useTicks } from '~/sections/aaa';
-import { HOME, MG, MgPage, src } from '../core';
+import { Missable, PuzzleCard, Section, Seg, Spoiler, Tips, to, useTicks } from '~/sections/aaa';
+import { HOME, MgPage, onMap, src } from '../core';
 import { BOSSES, VIDEO, type Boss } from '../data/bosses';
 import { Done } from '../parts';
 
@@ -11,7 +11,7 @@ export function Bosses() {
   const card = (b: Boss) => {
     const w = b[way], n = BOSSES.indexOf(b) + 1;
     return <PuzzleCard key={b.id} id={b.pin ?? 'd-boss-' + b.id} shot={b.pin ?? 'd-boss-' + b.id} n={n} tick title={b.name} answer={w.answer} landmark={b.look} when={b.where} needs={way === 'soft' ? b.needs : undefined}
-      gets={way === 'soft' ? b.gets ?? 'Nothing to pick up' : b.id === 'sorrow' ? b.gets : 'No camouflage'} steps={w.steps} map={b.pin && mapLink(MG, b.pin)} lose={way === 'soft' ? b.lose : undefined}
+      gets={way === 'soft' ? b.gets ?? 'Nothing to pick up' : b.id === 'sorrow' ? b.gets : 'No camouflage'} steps={w.steps} map={b.pin && onMap(b.pin)} lose={way === 'soft' ? b.lose : undefined}
       video={{ ...VIDEO, at: b.at, end: next(b), title: b.name + ' without killing' }} />;
   };
   return (

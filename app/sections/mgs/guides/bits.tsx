@@ -1,7 +1,7 @@
 // Small things the Metal Gear guides share: links inside the text that only show when their page is built, and the lists of sources.
 import type { ReactNode } from 'react';
-import { mapLink, to } from '~/sections/aaa';
-import { HOME, MG, src } from '../core';
+import { to } from '~/sections/aaa';
+import { HOME, onMap, src } from '../core';
 import { isLive, isTool } from '../pages';
 
 /** A link to one of our pages: at="tools/camo". Plain words while that page isn't built. */
@@ -10,7 +10,7 @@ export const L = ({ at, children }: { at: string; children: ReactNode }) => {
   return built ? <a {...to(href)}>{children}</a> : <>{children}</>;
 };
 /** A link to one place on the map. */
-export const P = ({ id, children }: { id: string; children: ReactNode }) => <a {...to(mapLink(MG, id))}>{children}</a>;
+export const P = ({ id, children }: { id: string; children: ReactNode }) => <a {...to(onMap(id))}>{children}</a>;
 
 const PP = 'https://www.powerpyx.com/', G8 = 'https://game8.co/games/Metal-Gear-Solid-Delta-Snake-Eater/archives/', GP = 'https://www.gamepressure.com/mgs5thephantompain/', GB = 'https://gamingbolt.com/', GN = 'https://www.gosunoob.com/metal-gear-solid-5/';
 /** The pages we read, by a short name, so a guide only names them. */

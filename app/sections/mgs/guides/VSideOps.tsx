@@ -14,7 +14,7 @@ export const VSideOps = () => (
     parts={[
       { id: 'first', title: 'Do these first', body: <>
         <table><thead><tr><th>No.</th><th>Side Op</th><th>Why</th></tr></thead><tbody>{FIRST.map(([a, b, c]) => <tr key={a}><td>{a}</td><td><b>{b}</b></td><td>{c}</td></tr>)}</tbody></table>
-        <p>The skilled soldiers are all <L at="map?kind=soldier">on the map</L>, with where each one stands.</p>
+        <p>The skilled soldiers are all <L at="map?game=v&kind=soldier">on the map</L>, with where each one stands.</p>
       </> },
       { id: 'smith', title: 'The gunsmith, step by step', body: <ol>
         <li><b>107, Bwala ya Masa:</b> he fights you himself. Put him to sleep and send him home.</li>

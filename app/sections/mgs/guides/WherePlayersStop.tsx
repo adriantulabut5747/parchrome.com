@@ -17,7 +17,7 @@ export const STOPS_DELTA: Stop[] = [
   { name: 'The Fear', pct: 56, what: 'He is invisible. Thermal goggles show him, and hungry he comes down to you.', href: T + 'bosses', link: 'Beat him' },
   { name: 'The Fury', pct: 50.5, what: 'Fire in dark halls. Stay a full corridor away, shoot round a corner, and move.', href: T + 'bosses', link: 'Beat him' },
   { name: 'The whole story', pct: 44.2, what: 'More than half never see the end.', href: G + 'delta-stealth', link: 'Sneak better' },
-  { name: 'All 64 frogs', pct: 12.5, what: 'Most people miss the five that are only there in the first mission.', href: HOME + '/map?kind=kerotan', link: 'All on the map' },
+  { name: 'All 64 frogs', pct: 12.5, what: 'Most people miss the five that are only there in the first mission.', href: HOME + '/map?game=delta&kind=kerotan', link: 'All on the map' },
 ];
 
 export function WherePlayersStop() {

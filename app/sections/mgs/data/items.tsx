@@ -1,8 +1,8 @@
 // What every item is for, in both games. V: Gamer Guides' and SegmentNext's lists for costs, CheatCC, Gosu Noob and GameSkinny for what they do.
 // Delta: Altema, Game8, the Metal Gear Wiki and Samurai Gamers.
 import type { ReactNode } from 'react';
-import { Hush, mapLink } from '~/sections/aaa';
-import { HOME, MG } from '../core';
+import { Hush } from '~/sections/aaa';
+import { HOME, onMap } from '../core';
 import DELTA_PINS from './map-delta.json';
 import V_PINS from './map-v.json';
 import { KEYS } from './unlocks';
@@ -20,7 +20,7 @@ export const MORE_BLUEPRINTS = ([
 ] as const).map(([id, name, from, makes]) => ({ id: 'v-blu-' + id, name, from, makes }));
 
 const low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-const plant = (id: string, use: string, from: string): Thing => { const p = (V_PINS as Pin[]).find(x => x.id === 'v-plant-' + id)!; return { name: p.name, kind: 'Plants', use, from, href: mapLink(MG, p.id), link: 'On the map' }; };
+const plant = (id: string, use: string, from: string): Thing => { const p = (V_PINS as Pin[]).find(x => x.id === 'v-plant-' + id)!; return { name: p.name, kind: 'Plants', use, from, href: onMap(p.id), link: 'On the map' }; };
 export const V_THINGS: Thing[] = [
   { name: 'GMP', kind: 'Materials', use: 'Money. It pays for research, platforms, the gear you take along and every Fulton you send up.', from: 'Missions, Side Ops and dispatch missions. Your Combat Unit earns it while you play.', href: T + 'gear', link: 'Raise Mother Base fast' },
   { name: 'Fuel Resources', kind: 'Materials', use: 'Builds platforms, and some weapons ask for it.', from: 'Containers in outposts. The airport in Mission 21 has about 9,000 in one trip.' },
@@ -35,19 +35,19 @@ export const V_THINGS: Thing[] = [
   { name: 'Pentazemin', kind: 'Gear', use: 'Steadies your hands, for long shots with a sniper rifle.', from: 'Your Medical Unit makes it, from Tarragon.' },
   { name: 'Noctocyanin', kind: 'Gear', use: 'Shows guards far away as glowing outlines. It does not mark them, and it costs you no points.', from: 'Needs a Drug Developer on your staff, and Haoma.' },
   { name: 'Acceleramin', kind: 'Gear', use: 'Slow motion when you want it, like Reflex Mode. It works where Reflex Mode is off, and it costs you no points.', from: 'Needs a Drug Developer on your staff, plus Tarragon and Haoma.' },
-  { name: 'Cardboard Box', kind: 'Gear', use: 'Hide in it, slide down hills in it, or stand on a delivery point and travel. Put a poster on it and guards fall for it.', from: 'From the start. Colors for desert, forest, red ground and city, a wet-weather one and a smoke one come later.', href: HOME + '/map?kind=invoice', link: 'All delivery points' },
+  { name: 'Cardboard Box', kind: 'Gear', use: 'Hide in it, slide down hills in it, or stand on a delivery point and travel. Put a poster on it and guards fall for it.', from: 'From the start. Colors for desert, forest, red ground and city, a wet-weather one and a smoke one come later.', href: HOME + '/map?game=v&kind=invoice', link: 'All delivery points' },
   { name: 'Night Vision Goggles', kind: 'Gear', use: 'People, animals and machines glow in the dark. The best way to find somebody in a building.', from: 'Grade 2 needs R&D and Intel at level 8.' },
   { name: 'Int-Scope', kind: 'Gear', use: 'Marks soldiers from afar. From grade 2 on it shows what each one is good at, so you know whom to take home.', from: 'Grade 2 needs R&D at level 7.', keep: 'keep' },
   { name: 'Stealth Camo.PP', kind: 'Gear', use: 'You are invisible until it runs out or somebody hits you. Using it caps your rank at A.', from: 'R&D level 30 and a Metamaterials Specialist.', href: T + 'unlocks', link: 'How to get it' },
   { name: 'Parasite (Mist)', kind: 'Gear', use: 'Puts you and everyone near you in thick fog. Using it caps your rank at A.', from: 'The Parasite Suit, and parasites from the Skulls of Missions 1 and 6.' },
   { name: 'Parasite (Camo)', kind: 'Gear', use: 'Makes you invisible for a while. Using it caps your rank at A.', from: 'The Parasite Suit, and parasites from the Skulls of Missions 28 and 48.' },
   { name: 'Parasite (Armor)', kind: 'Gear', use: 'Covers you in rock, so bullets do less. Using it caps your rank at A.', from: 'The Parasite Suit, and parasites from the Skulls of Missions 16, 29, 37 and 42.' },
-  ...(V_PINS as Pin[]).filter(p => p.kind === 'blueprint').map(p => ({ name: p.name, kind: 'Blueprints', use: p.gets, from: p.how, href: mapLink(MG, p.id), link: 'On the map' })),
+  ...(V_PINS as Pin[]).filter(p => p.kind === 'blueprint').map(p => ({ name: p.name, kind: 'Blueprints', use: p.gets, from: p.how, href: onMap(p.id), link: 'On the map' })),
   ...MORE_BLUEPRINTS.map(b => ({ name: b.name + ' blueprint', kind: 'Blueprints', use: `R&D can build ${b.makes}.`, from: b.from })),
-  ...KEYS.map(k => ({ name: k.name, kind: 'Key items', use: `Opens this: ${low(k.gets).replace(/^(naked|gray|sniper|raiden|cyborg|furicorn|task|tactical|fulton|infinity)/, m => m.charAt(0).toUpperCase() + m.slice(1))}.`, from: k.hush ? <Hush>{k.how}</Hush> : k.how, href: k.pin ? mapLink(MG, k.id) : T + 'unlocks#keys', link: k.pin ? 'On the map' : 'All key items' })),
+  ...KEYS.map(k => ({ name: k.name, kind: 'Key items', use: `Opens this: ${low(k.gets).replace(/^(naked|gray|sniper|raiden|cyborg|furicorn|task|tactical|fulton|infinity)/, m => m.charAt(0).toUpperCase() + m.slice(1))}.`, from: k.hush ? <Hush>{k.how}</Hush> : k.how, href: k.pin ? onMap(k.id) : T + 'unlocks#keys', link: k.pin ? 'On the map' : 'All key items' })),
 ];
 
-const gear = (id: string, x: Omit<Thing, 'kind' | 'name' | 'from'> & { name?: string; from?: string; kind?: string }): Thing => { const p = (DELTA_PINS as Pin[]).find(q => q.id === id)!; return { name: p.name, kind: 'Gear', from: `${p.area}. ${p.how}`, href: mapLink(MG, id), link: 'On the map', ...x }; };
+const gear = (id: string, x: Omit<Thing, 'kind' | 'name' | 'from'> & { name?: string; from?: string; kind?: string }): Thing => { const p = (DELTA_PINS as Pin[]).find(q => q.id === id)!; return { name: p.name, kind: 'Gear', from: `${p.area}. ${p.how}`, href: onMap(id), link: 'On the map', ...x }; };
 const START = 'In your backpack from the start.';
 export const DELTA_THINGS: Thing[] = [
   { name: 'Motion Detector', kind: 'Sensors', use: 'Shows people and animals that move. It uses the battery.', from: 'From the start on Very Easy, Easy and Normal. Harder levels don’t have it.' },
@@ -67,7 +67,7 @@ export const DELTA_THINGS: Thing[] = [
   { name: 'Splint', kind: 'Cure kit', use: 'Holds a broken bone. Put a Bandage over it.', from: START }, { name: 'Ointment', kind: 'Cure kit', use: 'Cools burns. Put a Bandage over it.', from: START + ' Baltic hornet’s nests turn into more of it.' }, { name: 'Serum', kind: 'Cure kit', use: 'Against poison, like a snake bite.', from: START },
   { name: 'Antidote', kind: 'Cure kit', use: 'Against food poisoning.', from: START }, { name: 'Digestive Medicine', kind: 'Cure kit', use: 'Against a sore stomach from bad food.', from: START + ' Russian False Mangoes turn into more of it.' }, { name: 'Cold Medicine', kind: 'Cure kit', use: 'Cures a cold.', from: START },
   gear('d-gear-croc', { kind: 'Disguise', use: 'Guards take you for a crocodile while you swim, and dogs keep away.' }), gear('d-gear-box-a', { kind: 'Disguise', use: 'Hide in it indoors. On the back of a truck in Groznyj Grad it takes you to the East Wing.' }), gear('d-gear-box-b', { kind: 'Disguise', use: 'On the back of a truck in Groznyj Grad it takes you to the Shagohod’s hangar.' }), gear('d-gear-box-c', { kind: 'Disguise', use: 'Hide in it like in the others. Nobody can read its label, so a truck takes you somewhere else.' }),
-  { name: 'Stealth Camo', kind: 'Disguise', use: 'Guards don’t see you at all, but they still hear you and bump into you. It rules out the FOXHOUND rank.', from: 'All 64 Kerotan frogs, or the end of the story with no alert.', href: T + 'no-alert', link: 'Ways to get it' }, { name: 'Ghillie Suit (AT-Camo)', kind: 'Disguise', use: 'Doubles how well you blend in, and FOXHOUND still counts.', from: 'All 64 GA-KO ducks.', href: HOME + '/map?kind=gako', link: 'All 64 ducks' },
+  { name: 'Stealth Camo', kind: 'Disguise', use: 'Guards don’t see you at all, but they still hear you and bump into you. It rules out the FOXHOUND rank.', from: 'All 64 Kerotan frogs, or the end of the story with no alert.', href: T + 'no-alert', link: 'Ways to get it' }, { name: 'Ghillie Suit (AT-Camo)', kind: 'Disguise', use: 'Doubles how well you blend in, and FOXHOUND still counts.', from: 'All 64 GA-KO ducks.', href: HOME + '/map?game=delta&kind=gako', link: 'All 64 ducks' },
   gear('d-gun-book', { kind: 'Tricks', use: 'Put it on the floor. A guard who walks by stops and reads.' }), { name: 'Empty Magazine', kind: 'Tricks', use: 'Throw it, and guards look where it lands.', from: 'Shoot until a magazine is empty. Each one stays with you.' }, gear('d-gun-mousetrap', { kind: 'Tricks', use: 'Catches small animals alive while you do something else. Live animals don’t go bad.' }),
   gear('d-gun-handkerchief', { kind: 'Tricks', use: 'Hold it over a guard’s mouth and they sleep. No sound, and no kill.' }), gear('d-gun-gas-spray', { kind: 'Tricks', use: 'Looks like a cigarette, and puts one person to sleep.' }), gear('d-gun-torch', { kind: 'Tricks', use: 'Light for the cave. It also burns leeches off you.' }), gear('d-gun-tnt', { kind: 'Tricks', use: 'Blow up a food store and the guards nearby go hungry. Blow up their ammo and they run out.' }),
   gear('d-gear-camera', { kind: 'Tricks', use: 'Takes photos and keeps them in an album.' }),

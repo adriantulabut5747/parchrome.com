@@ -20,8 +20,8 @@ function Snake() {
       <Section id="get" title="What you get">
         <Cards items={[
           { name: 'Stealth Camouflage', tag: 'No alert', text: 'Finish the story with no alert at all, on any difficulty. Kills and continues don’t matter for this one.', rows: [['Proof', 'PowerPyx, GamingBolt and three Japanese guides say so. Game8’s English page leaves it out.']] },
-          { name: 'Stealth Camouflage', id: 'k64', tag: '64 Kerotans', text: 'The sure way, if you got seen: shoot every frog, over as many runs as you like, then finish the game.', href: HOME + '/map?kind=kerotan', link: 'All 64 frogs on the map' },
-          { name: 'Ghillie Suit', tag: '64 GA-KOs', text: 'Shoot every duck and finish the game. It is called AT-Camo and doubles your camouflage bonus.', href: HOME + '/map?kind=gako', link: 'All 64 ducks on the map' },
+          { name: 'Stealth Camouflage', id: 'k64', tag: '64 Kerotans', text: 'The sure way, if you got seen: shoot every frog, over as many runs as you like, then finish the game.', href: HOME + '/map?game=delta&kind=kerotan', link: 'All 64 frogs on the map' },
+          { name: 'Ghillie Suit', tag: '64 GA-KOs', text: 'Shoot every duck and finish the game. It is called AT-Camo and doubles your camouflage bonus.', href: HOME + '/map?game=delta&kind=gako', link: 'All 64 ducks on the map' },
         ]} />
         <Cards items={[{ name: 'FOXHOUND rank', tag: 'The hardest one', text: 'Stealth Camouflage, Infinity face paint and the EZ Gun in one go.', rows: [
           ['Difficulty', 'Extreme or European Extreme'], ['Time', 'Under 5 hours'], ['Alerts', 'None'], ['Kills', 'None'], ['Continues', 'None'], ['Also', 'No Life Medicine, at most 20 serious injuries, and none of the special items: Stealth Camouflage, Infinity face paint, EZ Gun'],

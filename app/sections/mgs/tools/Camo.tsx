@@ -1,7 +1,7 @@
 // Camo helper (Delta): say where you are and get what to wear; then every camouflage and face paint to tick off.
 import { useState } from 'react';
-import { Icon, mapLink, matches, None, Search, Section, Seg, Tips, to, useTicks } from '~/sections/aaa';
-import { HOME, MgPage, src } from '../core';
+import { Icon, matches, None, Search, Section, Seg, Tips, to, useTicks } from '~/sections/aaa';
+import { HOME, MgPage, onMap, src } from '../core';
 import { BOARDS, CAMOS, FACES, GOT, PICKS, type Board, type Skin } from '../data/camo';
 import { Cards, Done, Lines } from '../parts';
 
@@ -36,7 +36,7 @@ export function Camo() {
             <dl><div><dt>Wear</dt><dd>{p.camo}</dd></div><div><dt>Face</dt><dd>{p.face}</dd></div></dl>
             <p>{p.why}</p>
             {p.or && <p className="mg-or"><b>Or</b> {p.or}</p>}
-            <footer>{p.get && <a className="aa-key is-small" {...to(mapLink('metal-gear', p.get))}><Icon n="pin" />Where to get it</a>}<span className="aa-note">{p.sure ? 'Named for this place by a walkthrough.' : 'Our pick, from the ground there.'}</span></footer>
+            <footer>{p.get && <a className="aa-key is-small" {...to(onMap(p.get))}><Icon n="pin" />Where to get it</a>}<span className="aa-note">{p.sure ? 'Named for this place by a walkthrough.' : 'Our pick, from the ground there.'}</span></footer>
           </article>
         </div>
       </Section>
@@ -49,13 +49,13 @@ export function Camo() {
         <p className="aa-note mg-gap">For the 90% trophy, wear Leaf and Woodland and lie in tall grass. Moss in the same spot gets you to 100%.</p>
       </Section>
       <Section id="best" title="Six worth the trouble" sub="Most come from bosses you beat without killing, and they carry over to your next run.">
-        <Cards items={best.map(c => ({ name: c.name, text: c.does, rows: [['Get it', c.how]] as const, href: c.pin && mapLink('metal-gear', c.pin) }))} />
+        <Cards items={best.map(c => ({ name: c.name, text: c.does, rows: [['Get it', c.how]] as const, href: c.pin && onMap(c.pin) }))} />
       </Section>
       <Section id="special" title="The three rewards for collectors">
         <Cards items={[
-          { name: 'Stealth Camo', tag: '64 Kerotans', text: 'Guards can’t see you. It is an item, not a uniform, and it blocks the top ranks.', rows: [['Also', 'Finishing with no alert, or with a FOXHOUND rank.']], href: `${HOME}/map?kind=kerotan`, link: 'All 64 frogs on the map' },
-          { name: 'Ghillie Suit', tag: '64 GA-KOs', text: 'The AT-Camo. It doubles the bonus of what you wear, and it doesn’t block ranks.', rows: [['Tip', 'Wear the GA-KO camo and you hear a duck or frog when it is near.']], href: `${HOME}/map?kind=gako`, link: 'All 64 ducks on the map' },
-          { name: 'Infinity face paint', tag: 'Live Tsuchinoko', text: 'Ammo never runs out. It blocks the top ranks too.', rows: [['Also', 'Finishing with a FOXHOUND rank.']], href: mapLink('metal-gear', 'd-food-tsuchinoko'), link: 'Where to catch it' },
+          { name: 'Stealth Camo', tag: '64 Kerotans', text: 'Guards can’t see you. It is an item, not a uniform, and it blocks the top ranks.', rows: [['Also', 'Finishing with no alert, or with a FOXHOUND rank.']], href: `${HOME}/map?game=delta&kind=kerotan`, link: 'All 64 frogs on the map' },
+          { name: 'Ghillie Suit', tag: '64 GA-KOs', text: 'The AT-Camo. It doubles the bonus of what you wear, and it doesn’t block ranks.', rows: [['Tip', 'Wear the GA-KO camo and you hear a duck or frog when it is near.']], href: `${HOME}/map?game=delta&kind=gako`, link: 'All 64 ducks on the map' },
+          { name: 'Infinity face paint', tag: 'Live Tsuchinoko', text: 'Ammo never runs out. It blocks the top ranks too.', rows: [['Also', 'Finishing with a FOXHOUND rank.']], href: onMap('d-food-tsuchinoko'), link: 'Where to catch it' },
         ]} />
       </Section>
       <Section id="like" title="Which game do you like?" sub="The game asks this when you start. Your answer gives you one of these at once. One finished story gives you the rest.">

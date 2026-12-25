@@ -1,6 +1,7 @@
 // What every Metal Gear page shares: the two games and the switch between them, the day the facts were checked, Konami's
 // pictures, and one Page wrapper with this game's settings.
-import { GameTabs, Page, useGameTab, type PageProps, type Photo, type Source } from '~/sections/aaa';
+import { useEffect } from 'react';
+import { GameTabs, mapLink, Page, useGameTab, useStored, type PageProps, type Photo, type Source } from '~/sections/aaa';
 import { withBase } from '~/shell/paths';
 import './mg.css';
 
@@ -14,8 +15,14 @@ const GAMES = [['v', <><span className="mg-full">{V}</span><span className="mg-b
 export const useWhich = () => useGameTab<Which>(MG, ['v', 'delta']);
 /** The two tabs of every page that covers both games. */
 export const Tabs = ({ which, pick }: { which: Which; pick: (w: Which) => void }) => <GameTabs label="Which Metal Gear" items={GAMES} value={which} pick={pick} />;
-/** Over the title of a page about one of them. */
-const Only = ({ game }: { game: Which }) => <span className="mg-only">{game === 'v' ? V : DELTA}</span>;
+/** Over the title of a page about one of them. Opening it picks that game, so the map and the tools you go to next open on it. */
+const Only = ({ game }: { game: Which }) => {
+  const [, save] = useStored<Which>(`pc-aaa-${MG}-game`, 'v');
+  useEffect(() => save(game), [game]);
+  return <span className="mg-only">{game === 'v' ? V : DELTA}</span>;
+};
+/** A place on the map, in the right one of the two games. */
+export const onMap = (id: string) => `${mapLink(MG, id)}&game=${id.startsWith('d-') ? 'delta' : 'v'}`;
 
 /** Konami's own pictures, from the PlayStation Store: public/aaa/metal-gear/<id>.webp, and -s for the small one. */
 export const pic = (id: string) => `/aaa/metal-gear/${id}.webp`;

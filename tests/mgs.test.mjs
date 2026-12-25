@@ -30,7 +30,7 @@ test('the lists: 59 camos, 25 faces, the prologue and 50 missions, 20 key items'
   assert.deepEqual(MISSIONS.map(m => m.n), Array.from({ length: 51 }, (_, i) => i));
   for (const list of [CAMOS, FACES, KEYS]) assert.equal(new Set(list.map(x => x.id)).size, list.length);
   const wear = new Set([...CAMOS, ...FACES].map(x => x.name)), boards = new Set(BOARDS.map(b => b[0]));
-  for (const p of PICKS) { assert.ok(wear.has(p.camo), p.area + ' ' + p.camo); assert.ok(p.face === 'No paint' || wear.has(p.face), p.area + ' ' + p.face); assert.ok(boards.has(p.board), p.board); }
+  for (const p of PICKS) { assert.ok(p.camo.split(', then ').every(c => wear.has(c)) || /^(Any|All but)/.test(p.camo), p.area + ' ' + p.camo); assert.ok(p.face.split(', then ').every(f => wear.has(f) || f === 'Any'), p.area + ' ' + p.face); assert.ok(boards.has(p.board), p.board); if (p.get) assert.ok(ids.has(p.get), p.get); }
 });
 test('every boss has a way without killing and one with', async () => {
   const { BOSSES } = await load('bosses'); assert.ok(BOSSES.length >= 9);
@@ -41,10 +41,9 @@ test('every radio number is a real one', async () => {
   for (const r of RADIO) for (const n of r.at) if (n) assert.match(n, /^1[45]\d\.\d\d$/, r.name);
 });
 test('every link to a pin or a kind of pin leads somewhere', () => {
-  const kinds = new Set(all.map(p => p.kind));
   for (const [f, t] of src) {
-    for (const [, id] of t.matchAll(/(?:\bpin: |<P id=|mapLink\(MG, )["']([a-z0-9-]+)["']/g)) assert.ok(ids.has(id), f + ' ' + id);
-    for (const [, k] of t.matchAll(/map\?kind=([a-z]+)/g)) assert.ok(kinds.has(k), f + ' ' + k);
+    for (const [, id] of t.matchAll(/(?:\bpin: |<P id=|onMap\()["']([a-z0-9-]+)["']/g)) assert.ok(ids.has(id) || id.endsWith('-'), f + ' ' + id);
+    for (const [, g, k] of t.matchAll(/map\?game=(v|delta)&kind=([a-z]+)/g)) assert.ok((g === 'v' ? v : delta).some(p => p.kind === k), f + ' ' + k);
   }
 });
 test('every inner link has a page', () => {

@@ -1,7 +1,7 @@
 // Easter eggs in both games: what to do first, then the video of it. Anything about the story stays shut until asked for.
 import { useState } from 'react';
-import { Btn, Hush, mapLink, Missable, PuzzleCard, Section, Seg, Spoiler, VideoAt } from '~/sections/aaa';
-import { HOME, MG, MgPage, src, Tabs, useWhich } from '../core';
+import { Btn, Hush, Missable, PuzzleCard, Section, Seg, Spoiler, VideoAt } from '~/sections/aaa';
+import { HOME, MgPage, onMap, src, Tabs, useWhich } from '../core';
 import { BOMB, MONKEY } from '../data/eggs';
 import { Cards, Lines } from '../parts';
 
@@ -23,7 +23,7 @@ function Delta() {
           <PuzzleCard tick id="egg-end-early" shot="egg-end-early" title="Shoot The End hours before his fight" answer={<>Bring a <b>sniper rifle</b> to the Warehouse Exterior and shoot him as he is rolled away in his <b>wheelchair</b>.</>} landmark="The dock outside the warehouse, across the water from where you arrive."
             when="Only on your first visit, right after the scene there." needs="The SVD rifle from the weapons store in Ponizovje West." gets="The trophy The Early End. Later you fight Ocelot’s men instead of him."
             steps={[['Take the left exit of Ponizovje South', 'It leads to Ponizovje West, a place most people walk past.'], ['Open the weapons store', 'The SVD lies inside. Put it in your hands before you go on.'], ['Leave by the river end', 'It brings you to the Warehouse Exterior, and a scene plays.'], ['Shoot the moment it ends', 'The guard first, then The End, before he is through the door.']]}
-            map={mapLink(MG, 'd-gun-svd-2')} video={{ id: 'UQ83EcnTbxo', at: 0, by: 'Abyx Gaming', title: 'The End, shot before his fight' }} lose={{ title: 'No Moss camouflage and no Mosin Nagant', text: 'Both come only from the real fight. Save first if you want them in this run.' }} />
+            map={onMap('d-gun-svd-2')} video={{ id: 'UQ83EcnTbxo', at: 0, by: 'Abyx Gaming', title: 'The End, shot before his fight' }} lose={{ title: 'No Moss camouflage and no Mosin Nagant', text: 'Both come only from the real fight. Save first if you want them in this run.' }} />
           <PuzzleCard tick id="egg-end-old" shot="egg-end-old" title="Let him die of old age" answer={<>Start his fight, <b>save</b>, close the game, and come back <b>eight days</b> later.</>} landmark="Any save inside the fight at Sokrovenno." when="In the fight itself." gets="The fight is over. No camouflage and no rifle, though."
             steps={[['Save in the middle of the fight', 'Use a new slot.'], ['Close the game fully', 'Not only to the title screen.'], ['Wait, or move the clock of your console or PC', 'Set it eight days ahead or more. Then load the save.']]}
             video={{ id: 'C9x6cpBA1ec', at: 0, by: 'Quick Guides', title: 'The End dies of old age' }} />
@@ -38,7 +38,7 @@ function Delta() {
               steps={[['Call Para-Medic and save', 'She talks about a vampire film, and the save turns red. That is the sign.'], ['Go to the title screen and load it', 'You wake up as someone else, somewhere else.'], ['Hold out a few minutes', 'The moon turns red and you become far stronger. It ends by itself.']]} video={{ id: 'm6T7KtV9DKI', at: 0, by: 'Rafael Molina', title: 'How to play Guy Savage' }} />
           </Spoiler>
           <PuzzleCard tick id="egg-theater" shot="egg-theater" title="Secret Theater" answer={<>Certain guards carry a <b>film</b>. Shake it out of them, never by shooting them.</>} landmark="One special guard per area, from Rassvet to Zaozyorje." gets="A joke scene per film, in the main menu under Secret Theater."
-            steps={['Sneak up, hold him up, and aim at his head and body until he drops the film.', 'Picked the wrong guard, or he died? Load your save and he has it again.']} map={HOME + '/map?kind=film'} video={{ id: 'loP8_kOa-Kc', at: 0, by: 'GameCompareCentral', title: 'All Secret Theater scenes' }} />
+            steps={['Sneak up, hold him up, and aim at his head and body until he drops the film.', 'Picked the wrong guard, or he died? Load your save and he has it again.']} map={HOME + '/map?game=delta&kind=film'} video={{ id: 'loP8_kOa-Kc', at: 0, by: 'GameCompareCentral', title: 'All Secret Theater scenes' }} />
         </div>
       </Section>
       <Section id="apes" title="Snake vs Monkey and Bomberman" sub="Same idea, two guests: catch every one on the stage with a stun gun. PlayStation and Steam get the apes, Xbox gets Bomberman.">
@@ -53,7 +53,7 @@ function Delta() {
           { id: 'egg-spin', name: 'Make Snake sick', text: 'Open the Cure menu and spin him around for half a minute. Close it and see. There is a trophy for it, Ralph Called.' },
           { id: 'egg-food', name: 'Blow up the food store', text: 'Put TNT in a store full of food. The guards of that area get hungry, and will eat anything you throw at them. Even rotten food.' },
           { id: 'egg-ammo', name: 'Blow up the ammo store', text: 'The same with an ammo store: the guards nearby run short of bullets and grenades.' },
-          { id: 'egg-croc', name: 'Wear the Crocodile Cap', text: 'In water you look like the real thing. Guards get scared, and people on the radio have something to say.', href: mapLink(MG, 'd-gear-croc') },
+          { id: 'egg-croc', name: 'Wear the Crocodile Cap', text: 'In water you look like the real thing. Guards get scared, and people on the radio have something to say.', href: onMap('d-gear-croc') },
           { id: 'egg-mgs2', name: 'Say you like MGS2', text: 'Pick that answer when you start a new game. The opening gets a joke about a certain other hero.' },
           { id: 'egg-johnny', name: 'Throw the food back', text: <>A guard gives you food while you are locked up. <Hush>Throw it back at him a few times. He gets a stomach ache, and that is one way out of the cell.</Hush></> },
           { id: 'egg-film', name: 'Talk films with Para-Medic', text: 'Save by radio and she tells you about a film from the time. She has a new one for nearly every save. The trophy is Cinephile.' },
@@ -70,8 +70,8 @@ const Pain = () => (
         <PuzzleCard tick id="egg-birthday" shot="egg-birthday" title="Snake’s birthday party" answer={<>Fly to <b>Mother Base</b> on the <b>birthday</b> you typed in at the start of the game.</>} landmark="Any landing pad of Mother Base." when="On that date, by the clock of your console or PC." needs="Mission 1 finished." gets="A surprise party with cake. If Quiet is your buddy there is a second scene in the helicopter."
           steps={['The game asks for a name and a birthday before the first mission. That date is Snake’s from then on.', 'Did you forget what you typed? Then you have to wait for it: we found no proven way to change it later.']} video={{ id: 'pNkchZbXfMo', at: 0, by: 'Sixpack Games', title: 'The birthday party' }} />
         <PuzzleCard tick id="egg-water" shot="egg-water" title="The water pistol is a real weapon" answer={<>Build it, then squirt <b>power boxes</b>, <b>radios</b> and <b>faces</b>.</>} needs="The Children’s Reward, from finishing Mission 18." gets="A weapon that makes no noise, never kills and costs almost nothing."
-          steps={[['On a power box or a radio', 'Open its cover first. The water shorts it out without a sound.'], ['On a guard', 'A shot in the face makes him stumble, so you can walk up and grab him.'], ['On a burning enemy', 'It hurts him more than your rifle does.'], ['On Quiet', 'She doesn’t like it at all.']]} map={mapLink(MG, 'v-key-childrens-reward')} />
-        <PuzzleCard tick id="egg-paz" shot="egg-paz" title="The room with the blue light" answer={<>Go to the <b>Medical Platform</b> and open the door with the <b>blue light</b>.</>} landmark="Up the stairs of the first deck." needs="The first deck of the Medical Platform, and a few more missions." gets={<Hush>You meet Paz, alive. Bring her the ten photos from the Side Ops and her story goes on.</Hush>} map={HOME + '/map?kind=photo'} />
+          steps={[['On a power box or a radio', 'Open its cover first. The water shorts it out without a sound.'], ['On a guard', 'A shot in the face makes him stumble, so you can walk up and grab him.'], ['On a burning enemy', 'It hurts him more than your rifle does.'], ['On Quiet', 'She doesn’t like it at all.']]} map={onMap('v-key-childrens-reward')} />
+        <PuzzleCard tick id="egg-paz" shot="egg-paz" title="The room with the blue light" answer={<>Go to the <b>Medical Platform</b> and open the door with the <b>blue light</b>.</>} landmark="Up the stairs of the first deck." needs="The first deck of the Medical Platform, and a few more missions." gets={<Hush>You meet Paz, alive. Bring her the ten photos from the Side Ops and her story goes on.</Hush>} map={HOME + '/map?game=v&kind=photo'} />
       </div>
     </Section>
     <Section id="lose" title="One that ends your game">

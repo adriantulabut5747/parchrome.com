@@ -9,7 +9,7 @@ export const DeltaLastChances = () => (
     parts={[
       { id: 'how', title: 'How to stay safe', body: <ul>
         <li><b>Save by radio, in a new slot.</b> The automatic save is overwritten in the next area.</li>
-        <li><b>Take the frog and the duck when you enter,</b> not when you leave. Both are on the <L at="map?kind=kerotan">map</L>, one pair for nearly every area.</li>
+        <li><b>Take the frog and the duck when you enter,</b> not when you leave. Both are on the <L at="map?game=delta&kind=kerotan">map</L>, one pair for nearly every area.</li>
         <li><b>Missed one?</b> It is not lost forever. Frogs, ducks and outfits you have stay with you, so the rest waits in your next run.</li>
       </ul> },
       { id: 'one', title: '1. Rassvet, first visit', body: <>
