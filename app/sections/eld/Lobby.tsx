@@ -2,8 +2,8 @@
 import { Challenge, Facts, Gallery, GuideCards, Hero, Page, Section, Specs, Stops, Stores, Tips, ToolIndex } from '~/sections/aaa';
 import { CUPS } from './cups';
 import { CHECKED, ELD, FACTS, FROM, LOBBY_SOURCES, PHOTOS, RELEASES, SCORES, SPECS, STORES } from './data';
-
 import { card, find } from './guides/list';
+import './eld.css';
 
 const READ = ['first-hours', 'common-mistakes', 'margit', 'malenia', 'missables', 'dlc-start'] as const;
 const START: [string, string][] = [
