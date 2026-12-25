@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 03:35 UTC
+Last active: 2026-12-25 03:46 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -36,10 +36,10 @@ Last active: 2026-12-25 03:35 UTC
 - Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 
 ## Doing now
-- Testing every page on phone and PC sizes, and fixing what looks off. all 15 tools looked at and fixed, now the Map (its long lists fold by area now) and the Lobby
+- Testing every page on phone and PC sizes, and fixing what looks off. All 15 tools looked at and fixed. All 15 test files pass (03:46 UTC). Next the Map, the Lobby and the 28 guides on the test site
 
 ## Next
-- The test site (after 03:48 UTC), then every page, tab and button there, /rate on every page, the other games
+- The test site gets the guides, the new map, the new lobby and the puzzle videos at 03:48 UTC; then every page, tab and button there, /rate on every page, the other games
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
