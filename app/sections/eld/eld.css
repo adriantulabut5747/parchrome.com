@@ -383,3 +383,16 @@
   .eld-page .aa-tips:not(:has(> li:nth-child(3n):last-child)) > li:nth-child(odd):last-child { grid-column: 1 / -1; }
   .eld-page .aa-cards:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* the Lobby on a smaller PC: the ring moves right and the words stay left of it, never over the light */
+@media (min-width: 971px) {
+  @container aa (max-width: 1180px) {
+    .eld-page .aa-hero-art img { object-position: 0 50%; }
+    .eld-page .aa-hero-t > p { max-width: 36ch; }
+  }
+  @container aa (max-width: 860px) {
+    .eld-page .aa-hero-art img { object-position: 14% 50%; }
+    .eld-page .aa-hero-t > p { max-width: 30ch; }
+  }
+  @container aa (max-width: 740px) { .eld-page .aa-hero-art img { object-position: 24% 50%; } }
+}
