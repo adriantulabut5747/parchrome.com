@@ -1,1 +1,0 @@
-import{a as e}from"./components-VCWsMfgv.js";import{t}from"./GameLayout-BT9SwwNM.js";import{n}from"./rebuilt-CJ_6LpO6.js";import{t as r}from"./jsx-runtime-DsDUoChv.js";var i=r(),a=()=>!1,o=e(function({loaderData:e}){return(0,i.jsx)(t,{styles:e,isRebuilt:n})});export{o as default,a as shouldRevalidate};
