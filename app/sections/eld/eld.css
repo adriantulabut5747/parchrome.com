@@ -113,6 +113,7 @@
 .eld-spot.is-wide img { aspect-ratio: 2 / 1; }
 .aa-read :is(section, section > div:not([class])) > .eld-spot + * { margin-top: 16px; }
 .aa-read h3 + .eld-spot { margin-top: 12px; }
+.aa-read section > div:not([class]) + div:not([class]) > h3:first-child { margin-top: 32px; }
 .eld-foe > .eld-spot { grid-column: 1 / -1; margin: 10px 0 10px 10px; }
 .eld-spot-p { position: absolute; width: 34px; height: 34px; margin: -33px 0 0 -17px; fill: #e7c978; stroke: #0a0a0b; stroke-width: 1.8; paint-order: stroke; }
 .eld-spot-p circle { fill: #0a0a0b; stroke: none; }

@@ -25,6 +25,6 @@ export const FireGiant = () => (
     ]]}
     hit={<><p>In the first half, stay at the ankle and hit it between the slams. It breaks after enough hits, and the second half begins.</p><p>In the second half the hands take the most damage, but they are also what kills you. Behind him it is calmer, and you can keep hitting.</p></>}
     stuck={<ul><li>Don’t chase him across the field. Ride in a curve and arrive from behind.</li><li>If the camera fights you, turn off lock-on and swing at what is in front of you.</li><li>Come back at level 110 or more, with a weapon at +20.</li></ul>}
-    prize={<><p>180,000 runes and a Remembrance for the Giant’s Red Braid or the spell Burn, O Flame!</p><p>Rest at <At pin="b1052520800">the forge</At> after him and the story moves on for good. Look at <L at="guides/missables">what you can still miss</L> before you say yes there.</p></>}
+    prize={<><p>180,000 runes and a Remembrance for the Giant’s Red Braid or the spell Burn, O Flame!</p><p>Rest at <At pin="g76510">the forge</At> after him and the story moves on for good. Look at <L at="guides/missables">what you can still miss</L> before you say yes there.</p></>}
     sources={[['GamesRadar: Fire Giant', 'https://gamesradar.com/elden-ring-fire-giant-boss-fight-how-to-beat'], ['Windows Central: Fire Giant', 'https://windowscentral.com/elden-ring-how-beat-fire-giant'], TABLES]} />
 );
