@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 03:06 UTC
+Last active: 2026-12-25 03:11 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -33,7 +33,7 @@ Last active: 2026-12-25 03:06 UTC
 - Every link on the 47 pages checked by a script: all go to a page, a part or a pin that exists
 
 ## Doing now
-- Testing every page on phone and PC sizes, and fixing what looks off. Bosses, Quests, Puzzles, Items, Weapons, Classes and Builds looked at and fixed
+- Testing every page on phone and PC sizes, and fixing what looks off. all 15 tools looked at and fixed, now the Map and the Lobby
 
 ## Next
 - The test site (after the hour is over), /rate on every page, the other games, README
