@@ -3,7 +3,7 @@ type Names = Record<string, string>;
 
 /** The Phantom Pain: the key items (by the last part of their id), the way to Mission 46, what to build first, buddies and jobs. */
 export const KEY: Names = {
-  'childrens-reward': 'water', 'first-aid': 'medic', machete: 'sword', conch: 'horn', memento: 'photo', 'man-on-fire': 'fire', 'quiet-report': 'letter', handkerchief: 'scope', emmerich: 'book',
+  'childrens-reward': 'water', 'first-aid': 'medic', machete: 'sword', conch: 'horn', memento: 'photo', 'man-on-fire': 'fire', 'quiet-report': 'letter', handkerchief: 'cloth', emmerich: 'book',
   mark: 'binos', fulton: 'balloon', 'fulton-2': 'balloon', box: 'box', 'box-2': 'box', standard: 'medal', 'standard-2': 's-rank', elite: 'medal', 'elite-2': 'gold-medals', star: 'star-plus', codename: 'jacket',
 };
 export const TRUTH: Names = { story: 'book', m32: 'letter', m35: 'truck', m38: 'film', m41: 'tank', side: 'side-ops', m43: 'moon', tapes: 'tape', scene: 'helipad', m46: 'file-46' };
@@ -53,7 +53,7 @@ const THING: Names = {
 };
 const KIND: Names = { Materials: 'generator', Plants: 'plant', Gear: 'bag', Blueprints: 'blueprint', 'Key items': 'key', 'Story keys': 'card' };
 /** `key` is the id of a key item, when the thing is one. */
-export const thingIcon = (name: string, kind: string, key?: string) => (key && KEY[key.replace('v-key-', '')]) || THING[name] || KIND[kind];
+export const thingIcon = (name: string, kind: string, key?: string) => (key && KEY[key.replace('v-key-', '')]) || THING[name] || ARMS[name.replace(/ blueprint$/, '')] || KIND[kind];
 
 /** Trophies of both games. */
 const TROPHY: Names = {
