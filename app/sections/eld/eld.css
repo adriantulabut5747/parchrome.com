@@ -135,3 +135,58 @@
 .eld-pad { padding: 18px 20px 20px; }
 .eld-pad .aa-steps { margin-top: 14px; }
 @container aa (max-width: 860px) { .eld-ends, .eld-two { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- items and weapons ---------- */
+.eld-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+.eld-picks .aa-key { min-height: 44px; font-size: 13px !important; }
+.eld-picks .aa-key[aria-pressed='true'] { color: #fff; background: var(--lb-raise-hover) !important; box-shadow: var(--lb-btn), inset 0 -3px 0 #c23b3b; }
+.eld-count { margin-left: auto; padding: 0 2px; font-size: 13.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.eld-mine { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.eld-mine > .aa-seg { width: auto; min-height: 60px; }
+.eld-mine > .aa-seg button { flex: 1; padding: 0 8px; }
+.eld-num { display: flex; min-width: 0; min-height: 60px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.eld-num label { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; align-content: center; padding: 6px 0 6px 14px; cursor: text; }
+.eld-num span { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.3; color: var(--dim); }
+.eld-num input { width: 44px; padding: 0; border: 0; outline: 0; background: none; color: #f2f3f5; font: 700 18px/1.35 'Sora', sans-serif; font-variant-numeric: tabular-nums; appearance: textfield; }
+.eld-num input::-webkit-inner-spin-button { display: none; }
+.eld-num small { align-self: center; justify-self: end; padding-right: 4px; font-size: 12px; color: var(--dim); white-space: nowrap; }
+.eld-num:focus-within { box-shadow: var(--lb-ring-well), 0 0 0 2px rgba(255, 255, 255, 0.35); }
+.eld-num button { flex: none; display: grid; place-items: center; width: 40px; color: #a9acb4; transition: color 0.15s; }
+.eld-num button + button { margin-right: 4px; }
+.eld-num button:hover { color: #fff; }
+.eld-num button:disabled { opacity: 0.35; }
+.eld-num .aa-i { width: 18px; height: 18px; }
+.eld-its { padding: 2px 10px; }
+.eld-its > li { content-visibility: auto; contain-intrinsic-size: auto 68px; }
+.eld-its > li > :is(.aa-tick, .aa-go) { height: 68px; }
+.eld-its .aa-go.is-off { padding: 0; }
+.eld-its > li > details { flex: 1; min-width: 0; }
+.eld-its summary { display: flex; align-items: center; gap: 13px; min-height: 68px; padding: 10px 0; list-style: none; cursor: pointer; }
+.eld-its summary::-webkit-details-marker { display: none; }
+.eld-its .eld-pic { width: 44px; height: 44px; }
+.eld-it { flex: 1; min-width: 0; }
+.eld-it b { display: flex; align-items: center; gap: 8px; }
+.eld-it .eld-hurt i { width: 18px; height: 18px; border-radius: 5px; }
+.eld-it .eld-hurt svg { width: 11px; height: 11px; }
+.eld-it-k { flex: none; font-size: 13px; color: var(--dim); }
+.eld-its .aa-pin-more { padding: 2px 0 18px 57px; }
+.eld-short { color: var(--lb-red-text); }
+.eld-more { display: flex; justify-content: center; margin-top: 16px; }
+.eld-rank { flex: none !important; display: grid; place-items: center; width: 40px; height: 68px; padding: 0 !important; font: 700 14px/1 'Sora', sans-serif; color: var(--dim); font-variant-numeric: tabular-nums; }
+.eld-power { display: flex; gap: 2px; height: 8px; margin-top: 8px; border-radius: 4px; background: var(--lb-well); box-shadow: var(--lb-ring-well); overflow: hidden; }
+.eld-power u { display: block; height: 100%; transition: width 0.3s var(--lb-ease); }
+.eld-hit { flex: none; min-width: 58px; text-align: right; font: 700 19px/1.1 'Sora', sans-serif; color: #f2f3f5; font-variant-numeric: tabular-nums; }
+.eld-hit small { font-weight: 500; font-size: 12px; }
+.eld-sheet > div + div { margin-top: 22px; }
+.eld-sheet h3 { margin-bottom: 10px; font: 600 14px/1.4 'Sora', sans-serif; color: var(--dim); }
+.eld-sheet > div > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.eld-sheet > div .aa-key { min-height: 44px; }
+.eld-sheet .aa-key[aria-pressed='true'] { color: #fff; background: var(--lb-raise-hover) !important; box-shadow: var(--lb-btn), inset 0 -3px 0 #c23b3b; }
+.eld-sheet > .aa-key { width: 100%; margin-top: 26px; }
+@container aa (max-width: 620px) {
+  .eld-mine { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .eld-num label { padding-left: 11px; } .eld-num button { width: 34px; }
+  .eld-its { padding: 2px 4px; } .eld-it-k { display: none; } .eld-its .aa-pin-more { padding-left: 0; } .eld-its summary { gap: 11px; }
+  .eld-rank { width: 32px; }
+  .eld-count { flex-basis: 100%; margin: 0; }
+}

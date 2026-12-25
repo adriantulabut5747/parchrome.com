@@ -88,6 +88,8 @@ export default [
     route('elden-ring/tools/quests', 'routes/eld/quests.tsx', { id: 'elden-ring-tools-quests' }),
     route('elden-ring/tools/puzzles', 'routes/eld/puzzles.tsx', { id: 'elden-ring-tools-puzzles' }),
     route('elden-ring/tools/endings', 'routes/eld/endings.tsx', { id: 'elden-ring-tools-endings' }),
+    route('elden-ring/tools/items', 'routes/eld/items.tsx', { id: 'elden-ring-tools-items' }),
+    route('elden-ring/tools/weapons', 'routes/eld/weapons.tsx', { id: 'elden-ring-tools-weapons' }),
   ]),
   layout('routes/hk/layout.tsx', [
     route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
