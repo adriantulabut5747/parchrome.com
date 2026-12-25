@@ -269,7 +269,8 @@
 @container aa (max-width: 560px) { .eld-lv { min-width: 74px; font-size: 14px; } .eld-lv small { font-size: 11.5px; } .eld-stones { padding: 2px 16px; } }
 
 /* The 100% checklist */
-.eld-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; padding: 8px; }
+.eld-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 8px; }
+@media (min-width: 900px) { .eld-board { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .eld-board a { display: grid; gap: 6px; min-height: 44px; padding: 14px; border-radius: 6px; color: inherit; transition: background-color 0.15s; }
 .eld-board a:hover { background: var(--lb-row); }
 .eld-board span { font-size: 13.5px; color: var(--dim); }
@@ -277,7 +278,7 @@
 .eld-board small { font: 500 13.5px/1 'Sora', sans-serif; color: var(--dim); }
 .eld-board i { height: 8px; margin-top: 4px; overflow: hidden; border-radius: 4px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
 .eld-board u { display: block; height: 100%; border-radius: 4px; background: #3d8a5a; transform-origin: 0 50%; transition: transform 0.4s var(--lb-ease); }
-.eld-cups li > em { flex: none; align-self: center; min-width: 52px; font: 600 14px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; text-align: right; color: var(--dim); }
+.eld-cups li > em { flex: none; min-width: 52px; padding-top: 16px; font: 600 14px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; text-align: right; color: var(--dim); }
 .eld-cup-miss { display: flex !important; gap: 7px; color: var(--lb-red-text) !important; }
 .eld-cup-miss .aa-i { flex: none; width: 15px; height: 15px; margin-top: 2px; }
 .eld-all { padding: 18px 20px; }

@@ -1,6 +1,7 @@
 // What is it for: tap a thing from your bag and see who wants it, what it does and whether to keep it.
 import { ItemFor, Key, Page, Section, type Item } from '~/sections/aaa';
 import { withBase } from '~/shell/paths';
+import './eld.css';
 import { CHECKED, ELD } from './data';
 import LIST from './data/whatfor.json';
 
