@@ -1,23 +1,24 @@
 import { Stops, type Stop } from '~/sections/aaa';
 import { DELTA, HOME, Tabs, useWhich, V } from '../core';
+import { at } from '../signs';
 import { L, read } from './bits';
 import { MgGuide } from './MgGuide';
 
 const G = HOME + '/guides/', T = HOME + '/tools/';
 /** In story order, so you see where they fall away. Steam, Nov 16 and Dec 16 2026. */
 export const STOPS_V: Stop[] = [
-  { name: 'The first real mission', pct: 78.1, what: 'About one in ten leaves between the hospital and the end of Mission 1.', href: G + 'before-you-start', link: 'Start well' },
-  { name: 'Mission 6', pct: 59.4, what: 'The first time you meet enemies you should run from. Take the weapon and go, you don’t have to win.', href: G + 'v-stealth', link: 'Sneak better' },
-  { name: 'Mission 12', pct: 48, what: 'A long escape with something huge behind you. Stay low, wait for its light to turn, and move from rock to rock.', href: T + 's-rank', link: 'The simple path' },
-  { name: 'The end of Chapter 1', pct: 31.3, what: 'Mission 31. Two in three have stopped by now.', href: T + 'gear', link: 'Better gear' },
-  { name: 'The hidden ending', pct: 17.9, what: 'Mission 46 only shows up after a list of things the game never gives you.', href: G + 'v-true-ending', link: 'The list' },
+  { name: 'The first real mission', img: at('bandana'), pct: 78.1, what: 'About one in ten leaves between the hospital and the end of Mission 1.', href: G + 'before-you-start', link: 'Start well' },
+  { name: 'Mission 6', img: at('bolt'), pct: 59.4, what: 'The first time you meet enemies you should run from. Take the weapon and go, you don’t have to win.', href: G + 'v-stealth', link: 'Sneak better' },
+  { name: 'Mission 12', img: at('horse'), pct: 48, what: 'A long escape with something huge behind you. Stay low, wait for its light to turn, and move from rock to rock.', href: T + 's-rank', link: 'The simple path' },
+  { name: 'The end of Chapter 1', img: at('heli'), pct: 31.3, what: 'Mission 31. Two in three have stopped by now.', href: T + 'gear', link: 'Better gear' },
+  { name: 'The hidden ending', img: at('file-46'), pct: 17.9, what: 'Mission 46 only shows up after a list of things the game never gives you.', href: G + 'v-true-ending', link: 'The list' },
 ];
 export const STOPS_DELTA: Stop[] = [
-  { name: 'The Pain', pct: 63.7, what: 'One in five who finish the first mission never beat the first boss. Smoke blows his hornets off, and water keeps them off you.', href: T + 'bosses', link: 'Beat him' },
-  { name: 'The Fear', pct: 56, what: 'He is invisible. Thermal goggles show him, and hungry he comes down to you.', href: T + 'bosses', link: 'Beat him' },
-  { name: 'The Fury', pct: 50.5, what: 'Fire in dark halls. Stay a full corridor away, shoot round a corner, and move.', href: T + 'bosses', link: 'Beat him' },
-  { name: 'The whole story', pct: 44.2, what: 'More than half never see the end.', href: G + 'delta-stealth', link: 'Sneak better' },
-  { name: 'All 64 frogs', pct: 12.5, what: 'Most people miss the five that are only there in the first mission.', href: HOME + '/map?game=delta&kind=kerotan', link: 'All on the map' },
+  { name: 'The Pain', img: at('hornet'), pct: 63.7, what: 'One in five who finish the first mission never beat the first boss. Smoke blows his hornets off, and water keeps them off you.', href: T + 'bosses', link: 'Beat him' },
+  { name: 'The Fear', img: at('crossbow'), pct: 56, what: 'He is invisible. Thermal goggles show him, and hungry he comes down to you.', href: T + 'bosses', link: 'Beat him' },
+  { name: 'The Fury', img: at('fire'), pct: 50.5, what: 'Fire in dark halls. Stay a full corridor away, shoot round a corner, and move.', href: T + 'bosses', link: 'Beat him' },
+  { name: 'The whole story', img: at('flower'), pct: 44.2, what: 'More than half never see the end.', href: G + 'delta-stealth', link: 'Sneak better' },
+  { name: 'All 64 frogs', img: at('frog'), pct: 12.5, what: 'Most people miss the five that are only there in the first mission.', href: HOME + '/map?game=delta&kind=kerotan', link: 'All on the map' },
 ];
 
 export function WherePlayersStop() {
