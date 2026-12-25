@@ -1,0 +1,1 @@
+import{a as e}from"./components-VCWsMfgv.js";import{t}from"./GameLayout-B4UrVgz5.js";import{r as n}from"./page-DKDsKil8.js";import{t as r}from"./jsx-runtime-DsDUoChv.js";var i=r(),a=n(`/elden-ring`),o=()=>!1,s=e(function({loaderData:e}){return(0,i.jsx)(t,{styles:e,isRebuilt:a,skeleton:!0})});export{s as default,o as shouldRevalidate};
