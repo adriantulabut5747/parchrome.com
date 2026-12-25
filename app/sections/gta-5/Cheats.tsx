@@ -1,7 +1,7 @@
 // Every cheat, drawn with your own buttons, as a word for the PC console or as a number for the phone in the game.
 import { useState } from 'react';
 import { Btn, CopyKey, Icon, Key, matches, Missable, None, Search, Section, Seg, Sheet, Steps, usePad } from '~/sections/aaa';
-import { buttons, CHEATS, dial, GROUPS, type Cheat, type Group } from './cheats';
+import { buttons, CHEATS, dial, GROUPS, type Cheat, type Group } from './cheatList';
 import { GtaPage } from './GtaPage';
 
 const SOURCES = [
