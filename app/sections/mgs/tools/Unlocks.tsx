@@ -38,7 +38,7 @@ export function Unlocks() {
       <Section id="quiet" title="Before Side Op 150">
         <Missable title="Build Quiet’s best gear" before="you start Side Op 150, “Secure Quiet”">
           <p>It runs straight into Mission 45, and after that she is gone from your buddy list.</p>
-          <p>She can come back: finish Mission 11 again without killing her, six to eight times, until the mission list shows “[Reunion]” in front of it. Play that one and she joins again.</p>
+          <p className="mg-more">She can come back: finish Mission 11 again without killing her, six to eight times, until the mission list shows “[Reunion]” in front of it. Play that one and she joins again.</p>
         </Missable>
       </Section>
       <Section id="keys" title="All 20 key items" sub="Nine have a place on the map. The other eleven are given for something you do. You need all of them for the Collector trophy.">
