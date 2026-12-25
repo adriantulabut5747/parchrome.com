@@ -350,6 +350,8 @@
 .eld-calc { margin: 16px 0; }
 .eld-calc .eld-mine { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 10px; }
 .eld-calc .eld-num input { width: 48px; }
+.eld-calc.is-one { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 10px; }
+.eld-calc.is-one .eld-mine { grid-template-columns: minmax(0, 1fr); margin: 0; }
 .eld-legs { display: grid; gap: 10px; }
 .eld-legs > li > b { display: block; font: 600 16px/1.5 'Sora', sans-serif; color: #f2f3f5; }
 .eld-legs > li > p { margin: 2px 0 0; }
@@ -364,6 +366,7 @@
   .eld-foe > dl > div { grid-template-columns: 104px minmax(0, 1fr); }
   .aa-read .eld-gives li a { min-height: 44px; }
   .eld-mine-bless { padding: 14px 16px; gap: 10px; } .eld-mine-bless b { font-size: 20px; }
+  .eld-calc.is-one { grid-template-columns: minmax(0, 1fr); }
   .eld-calc .eld-mine-bless { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; } .eld-calc .eld-mine-bless p:first-child { grid-column: 1 / -1; }
   .eld-status, .eld-status tbody, .eld-status tr, .eld-status td { display: block; }
   .eld-status thead { display: none; }

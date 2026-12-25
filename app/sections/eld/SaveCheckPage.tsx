@@ -29,7 +29,7 @@ export function SaveCheckPage() {
     t.remove(STEPS.filter(id => !known.has(id) && !done.has(id)));
     t.add([...done].filter(id => !known.has(id))); // the pins and steps this page has no line for
     setMine(m => ({ ...m, v: c.stats.slice(3) as typeof m.v, up: bestLevel(c, ids) }));
-    setLevel(o => ({ now: c.level, want: Math.min(TOP, Math.max(o.want, c.level + 10)) }));
+    setLevel(o => ({ end: c.stats[2] || o.end, now: c.level, want: Math.min(TOP, Math.max(o.want, c.level + 10)) }));
     return {
       title: `${c.name}, level ${c.level}`,
       facts: [...(c.hours ? [['Played', time(c.hours)] as const] : []), ['Deaths', n(c.deaths)], ['Runes in hand', n(c.runes)], ['Journey', String(lap)]],
