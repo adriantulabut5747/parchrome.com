@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 04:05 UTC
+Last active: 2026-12-25 04:13 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -36,7 +36,7 @@ Last active: 2026-12-25 04:05 UTC
 - Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 
 ## Doing now
-- Testing every page on phone and PC sizes, and fixing what looks off. All 15 tools looked at and fixed. The Lobby is checked, the 28 guides are read through. The Map had ten legendary items pinned twice: fixed, 1,641 pins now. All 15 test files pass (04:04 UTC). Next: the rest of the Map, the tools with every button pressed, the guides on a PC
+- Testing every page on phone and PC sizes, and fixing what looks off. All 15 tools looked at and fixed. The Lobby is checked, the 28 guides are read through. The Map had ten legendary items pinned twice: fixed, 1,641 pins now. All 15 test files pass (04:04 UTC). The Map is pressed through on both sizes too. Next: every button in the tools with every button pressed, the guides on a PC
 
 ## Next
 - Test site updated 03:47 UTC, the next one is after 04:48; then /rate on every page and one look at the other games
@@ -65,3 +65,4 @@ Last active: 2026-12-25 04:05 UTC
 - The save check on a save from the expansion: every open sample save is older, so the Land of Shadow part follows the game’s tables only
 - The puzzle videos: YouTube doesn't play in this browser, so I read each title, channel and chapter list but could not watch them. The seconds are the ones the makers wrote
 - 209 bosses: two lists and the game's own flags both give 207 bosses with a boss bar (165 and 42 in the DLC). Using 207 until a source shows the other two
+- GameMap, for all games: a link to one place (`?pin=`, `?q=`) now lands on the map instead of where the page was left on a PC, the glide to a place no longer jumps first on a slow device, and Escape leaves full screen. New small helper `forgetScroll()` in ui.tsx
