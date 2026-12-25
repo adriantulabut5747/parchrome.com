@@ -1,6 +1,6 @@
 # metal-gear status
 
-Last active: 2026-12-25 01:44 UTC
+Last active: 2026-12-25 01:51 UTC
 
 ## Done
 - Lobby for both games: banner, facts, PC needs, stores, photos. The tools and guides rows join it when their pages are built

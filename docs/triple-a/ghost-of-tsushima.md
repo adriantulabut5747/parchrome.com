@@ -1,6 +1,6 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 01:32 UTC
+Last active: 2026-12-25 01:49 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -22,6 +22,7 @@ Last active: 2026-12-25 01:32 UTC
 6. Test, /rate every page, README, test site.
 
 ## What I picked
+- Side menu names kept to what fits beside the menu's scroll bar at 1440: Armor & Charms, 100% & Trophies, Hardest Goals, Iki Island, Early Mistakes. The pages keep their full titles.
 - My own code lives in app/sections/got/ and app/routes/got/; class prefix `got-`.
 - Pictures: Sony's own screenshots from the PlayStation Store page, credited on the page. Sony puts black film bars and a "Captured on PS5" line around them, so I cut the picture free of the bars and keep it in public/aaa/ghost-of-tsushima/photos (full and -s small). The tile is cut from the same official picture. The cover is the Director's Cut art the site already had.
 - Map: no official map picture exists (the only one was the cloth map in the 2020 Collector's Edition), and copying a fan map is not allowed, so the map is our own board of the named areas. A pin marks its area; the card says the exact way there.

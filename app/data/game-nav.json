@@ -581,7 +581,8 @@
   "metal-gear": {
     "name": "Metal Gear", "home": "/metal-gear/",
     "groups": [
-      { "name": "Lobby", "link": "/metal-gear/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] }
+      { "name": "Lobby", "link": "/metal-gear/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] },
+      { "name": "Map", "link": "/metal-gear/map", "icon": "<path d=\"M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z\"/><path d=\"M9 5v12M15 7v12\"/>", "pages": [] }
     ]
   },
   "articles-coc": {
@@ -1087,7 +1088,7 @@
             "sub": "Stone, Water, Wind and Moon: who each one breaks."
           },
           {
-            "name": "Armor and Charms",
+            "name": "Armor & Charms",
             "link": "/ghost-of-tsushima/tools/armor",
             "icon": "<path d=\"M5 10c0-4 3-6.5 7-6.5S19 6 19 10v3H5zM3 13h18M7.5 13v4.5c1.5 1.5 7.5 1.5 9 0V13M12 3.5V8\"/>",
             "sub": "Every set, how to get it, and the best picks."
@@ -1111,7 +1112,7 @@
             "sub": "Classes, modes and how to join the co-op."
           },
           {
-            "name": "100% and Trophies",
+            "name": "100% & Trophies",
             "link": "/ghost-of-tsushima/tools/checklist",
             "icon": "<path d=\"M4 6.5l1.5 1.5L8.5 5M4 12.5l1.5 1.5 3-3M4 18.5 5.5 20l3-3M11.5 7h8.5M11.5 13h8.5M11.5 19h8.5\"/>",
             "sub": "Every trophy and a 100% list kept on your device."
@@ -1189,19 +1190,19 @@
             "sub": "What changes and how to survive it."
           },
           {
-            "name": "Where Players Stop",
+            "name": "Hardest Goals",
             "link": "/ghost-of-tsushima/guides/where-players-stop",
             "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
             "sub": "The hard spots, by the numbers."
           },
           {
-            "name": "When to Go to Iki",
+            "name": "Iki Island",
             "link": "/ghost-of-tsushima/guides/iki-island",
             "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
             "sub": "When Iki opens and what to bring."
           },
           {
-            "name": "Common Mistakes",
+            "name": "Early Mistakes",
             "link": "/ghost-of-tsushima/guides/common-mistakes",
             "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
             "sub": "What new players get wrong."

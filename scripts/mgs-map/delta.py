@@ -171,7 +171,7 @@ camo('gako', 'prud', 432, 246, 'GA-KO', 'In the shallow water to the right of th
 camo('choco', 'bp-south', 216, 168, 'Choco Chip', 'By the tree stump in the northwest, under the cliff.', 'Desert and bare rock.')
 camo('splitter', 'bp-south', 388, 300, 'Splitter', 'Climb the ledge on the east side of the muddy ground, press against the wall and move across.', 'City walls and concrete.')
 camo('water', 'base', 300, 272, 'Water', 'On the roof of the central building. Use the ladder.', 'Hides you in water.')
-camo('ocelot', 'crevice', 262, 336, 'Ocelot', 'Beat Ocelot by draining his STAMINA.', 'Steadier hands when you aim.', lose=dict(title='Boss camo', before='the area ends: walk over it'))
+camo('animals', 'cave-br', 236, 512, 'Animals', 'Beat Ocelot by draining his STAMINA. It lies on the rock in front of you when you land in the cave. It is dark: light a cigar to see it.', 'Steadier hands when you aim.')
 camo('snow', 'cave', 333, 366, 'Snow', 'Take the right path at the start, past the M37, and crawl to the end.', 'White ground and snow.')
 camo('hornet', 'cave', 318, 116, 'Hornet Stripe', 'Beat The Pain by draining his STAMINA. It lands down the path at the north end of his cave.', 'Hornets, spiders and leeches leave you alone.', lose=dict(title='Boss camo', before='you leave the cave'))
 camo('spider', 'gg-south', 324, 336, 'Spider', 'Beat The Fear by draining his STAMINA.', 'Hides you very well, but eats your own STAMINA.', lose=dict(title='Boss camo', before='you leave the area'))

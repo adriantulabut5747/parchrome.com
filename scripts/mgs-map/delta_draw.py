@@ -1,8 +1,8 @@
-"""Snake Eater Delta: draws the area plates of plates.py on six boards, in story order, and puts the places of delta.py on them."""
+"""Snake Eater Delta: draws the area plates of plates.py on seven boards, in story order, and puts the places of delta.py on them."""
 import json, math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from draw import DATA, F, LABEL, WHITE, BANDS, grid, noise, save, spread, title, wrap
+from draw import DATA, F, LABEL, WHITE, BANDS, grid, noise, save, smooth, spread, title, wrap
 from plates import P, SHEETS
 import delta as D
 
@@ -33,7 +33,7 @@ def picture(p, w, h):
     lg.line(pts, fill=255, width=int(74 * k), joint='curve')
   for poly in p.get('land', []): lg.polygon(shape(poly), fill=255)
   for pts, wide in p.get('paths', []):
-    q = [to(a) for a in pts]; r = wide * k / 2; lg.line(q, fill=255, width=int(wide * k), joint='curve')
+    q = [to(a) for a in (smooth(pts, 3) if len(pts) > 2 else pts)]; r = wide * k / 2; lg.line(q, fill=255, width=int(wide * k), joint='curve')
     for x, y in q: lg.ellipse([x - r, y - r, x + r, y + r], fill=255)
   if cave:
     img = Image.new('RGB', (w2, h2), (19, 20, 24)); g = ImageDraw.Draw(img)
@@ -83,7 +83,7 @@ def board(id, name, sub, rows, number):
       for b in boxes: e = more / CAP * (b[3] - b[1]) / 2; b[0] -= e; b[2] += e
     widths = [round((b[2] - b[0]) / (b[3] - b[1]) * h) for b in boxes]; sizes.append((row, boxes, widths, round(h))); H += HEAD + round(h) + GAP
   H += M - GAP + 10
-  img = grid(W, H); g = ImageDraw.Draw(img); title(g, W, name, sub, 64, 60); y = TOP; out = []
+  img = grid(W, H); g = ImageDraw.Draw(img); title(g, W, name, sub, 64, 60, right=True); y = TOP; out = []
   for row, boxes, widths, h in sizes:
     x = M
     for i, b, w in zip(row, boxes, widths):

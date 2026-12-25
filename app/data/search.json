@@ -506,7 +506,8 @@
     {
       "name": "Metal Gear", "game": "metal-gear", "icon": "/aaa/metal-gear/icon.webp",
       "pages": [
-        {"name": "Metal Gear Lobby", "tags": "Metal Gear Solid V · Snake Eater Delta", "link": "/metal-gear/", "k": "mgs mgsv mgs5 phantom pain mgs3 snake eater delta big boss kojima konami"}
+        {"name": "Metal Gear Lobby", "tags": "Metal Gear Solid V · Snake Eater Delta", "link": "/metal-gear/", "k": "mgs mgsv mgs5 phantom pain mgs3 snake eater delta big boss kojima konami"},
+        {"name": "Metal Gear Map", "tags": "Invoices · Blueprints · Kerotan · GA-KO", "link": "/metal-gear/map", "k": "mgs mgsv mgs5 mgs3 delta frogs ducks fast travel collectibles animals"}
       ]
     },
     {
@@ -671,11 +672,11 @@
         {"name": "Ghost of Tsushima Shrine Climbs", "tags": "All 17 Shinto shrines: the way up and the charm at the top", "link": "/ghost-of-tsushima/tools/shrines", "k": "shrines"},
         {"name": "Ghost of Tsushima Duels", "tags": "All 25 duels and the Iki fights: best stance and one tip each", "link": "/ghost-of-tsushima/tools/duels", "k": "duels"},
         {"name": "Ghost of Tsushima Stances", "tags": "Stone, Water, Wind and Moon: who each one breaks", "link": "/ghost-of-tsushima/tools/stances", "k": "stances"},
-        {"name": "Ghost of Tsushima Armor and Charms", "tags": "Every set, how to get it, and the best picks", "link": "/ghost-of-tsushima/tools/armor", "k": "armor"},
+        {"name": "Ghost of Tsushima Armor & Charms", "tags": "Every set, how to get it, and the best picks", "link": "/ghost-of-tsushima/tools/armor", "k": "armor"},
         {"name": "Ghost of Tsushima Upgrade Costs", "tags": "What each sword, bow and armor level needs", "link": "/ghost-of-tsushima/tools/upgrades", "k": "upgrades"},
         {"name": "Ghost of Tsushima Easter Eggs", "tags": "Hidden altars and the PlayStation shrines on Iki", "link": "/ghost-of-tsushima/tools/easter-eggs", "k": "easter eggs"},
         {"name": "Ghost of Tsushima Legends Mode", "tags": "Classes, modes and how to join the co-op", "link": "/ghost-of-tsushima/tools/legends", "k": "legends"},
-        {"name": "Ghost of Tsushima 100% and Trophies", "tags": "Every trophy and a 100% list kept on your device", "link": "/ghost-of-tsushima/tools/checklist", "k": "checklist"},
+        {"name": "Ghost of Tsushima 100% & Trophies", "tags": "Every trophy and a 100% list kept on your device", "link": "/ghost-of-tsushima/tools/checklist", "k": "checklist"},
         {"name": "Ghost of Tsushima What Is It For", "tags": "Tap a material and see what spends it", "link": "/ghost-of-tsushima/tools/items", "k": "items"},
         {"name": "Ghost of Tsushima Fix My Game", "tags": "Crashes, stutter and the best settings on PC and Deck", "link": "/ghost-of-tsushima/tools/fix-my-game", "k": "fix my game"},
         {"name": "Ghost of Tsushima Mods", "tags": "The best mods, what each needs, and two ready packs", "link": "/ghost-of-tsushima/tools/mods", "k": "mods"},
@@ -686,9 +687,9 @@
         {"name": "Ghost of Tsushima: Hidden Tips", "tags": "What the game never tells you", "link": "/ghost-of-tsushima/guides/hidden-tips", "k": "guide hidden tips"},
         {"name": "Ghost of Tsushima: Fastest 100%", "tags": "The order that wastes nothing", "link": "/ghost-of-tsushima/guides/fastest-100", "k": "guide fastest 100"},
         {"name": "Ghost of Tsushima: Lethal Difficulty", "tags": "What changes and how to survive it", "link": "/ghost-of-tsushima/guides/lethal", "k": "guide lethal"},
-        {"name": "Ghost of Tsushima: Where Players Stop", "tags": "The hard spots, by the numbers", "link": "/ghost-of-tsushima/guides/where-players-stop", "k": "guide where players stop"},
-        {"name": "Ghost of Tsushima: When to Go to Iki", "tags": "When Iki opens and what to bring", "link": "/ghost-of-tsushima/guides/iki-island", "k": "guide iki island"},
-        {"name": "Ghost of Tsushima: Common Mistakes", "tags": "What new players get wrong", "link": "/ghost-of-tsushima/guides/common-mistakes", "k": "guide common mistakes"},
+        {"name": "Ghost of Tsushima: Hardest Goals", "tags": "The hard spots, by the numbers", "link": "/ghost-of-tsushima/guides/where-players-stop", "k": "guide where players stop"},
+        {"name": "Ghost of Tsushima: Iki Island", "tags": "When Iki opens and what to bring", "link": "/ghost-of-tsushima/guides/iki-island", "k": "guide iki island"},
+        {"name": "Ghost of Tsushima: Early Mistakes", "tags": "What new players get wrong", "link": "/ghost-of-tsushima/guides/common-mistakes", "k": "guide common mistakes"},
         {"name": "Ghost of Tsushima: Coming Back", "tags": "A story recap and the controls again", "link": "/ghost-of-tsushima/guides/coming-back", "k": "guide coming back"},
         {"name": "Ghost of Tsushima: Photo Mode", "tags": "The settings and the places to shoot", "link": "/ghost-of-tsushima/guides/photo-mode", "k": "guide photo mode"},
         {"name": "Ghost of Tsushima: New Game+", "tags": "What carries over and what is new", "link": "/ghost-of-tsushima/guides/new-game-plus", "k": "guide new game plus"},
