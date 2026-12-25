@@ -20,7 +20,7 @@ This session also built the shared parts in `app/sections/aaa/`.
 - **10**: Lobby, Map, Tools, Cheats, Heist planner, Stock market, Rare cars, Secrets, Murder mystery, Mods, Missions, Can I run it, Fix my game, What is it for, the Guides page and all 15 guides.
 - **9**: Save check, because GTA 5 locks its saves and it has to be ticked by hand. Save files, because the downloads are still placeholders.
 - Fixed on the way there: the planner opened empty, single cards left over on tablets, huge pictures under the puzzle text, links to a place that landed above the map, a search that missed "trevors", wrong store money, one wrong achievement name, one income that differed between two pages.
-- Not seen here: YouTube's own player and its preview pictures, because this computer can't open YouTube. The seconds come from the video's own chapters and lists.
+- Not seen here: YouTube's own player and its preview pictures, because this computer can't open YouTube. The seconds come from the list of an open map that uses the same videos, matched place by place.
 
 ## Doing now
 - Waiting for the test site's hour (after 01:43 UTC).
