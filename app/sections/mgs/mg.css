@@ -134,8 +134,8 @@
 
 .mg-stack { display: grid; gap: 12px; }
 .mg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.mg-chips .mg-ic { width: 26px; height: 26px; margin: -5px 9px -5px -4px; vertical-align: middle; }
-.mg-chips li { padding: 9px 13px; border-radius: 7px; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: #e4e6ea; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.mg-chips .mg-ic { flex: 0 0 auto; width: 26px; height: 26px; margin: -5px 0 -5px -4px; }
+.mg-chips li { display: flex; align-items: center; gap: 9px; padding: 9px 13px; border-radius: 7px; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: #e4e6ea; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
 
 /* S rank: add up a score */
 .mg-score { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
