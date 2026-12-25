@@ -11,12 +11,13 @@ const SOURCES = [
   ['GameSkinny: Larval Tears', 'https://www.gameskinny.com/tips/elden-ring-where-to-find-all-larval-tears/'], ['Prima Games: Larval Tears in the expansion', 'https://primagames.com/gaming/all-larval-tear-locations-in-elden-ring-shadow-of-the-erdtree'],
   ['GamesRadar: Deathroot', 'https://www.gamesradar.com/elden-ring-deathroot-locations-gurranq'], ['Gamer Guides: Ancient Dragon Smithing Stones', 'https://www.gamerguides.com/elden-ring/guide/smithing-stones/ancient-dragon-smithing-stones/where-to-find-all-ancient-dragon-smithing-stones'],
   ['Gamer Guides: the Somber ones', 'https://www.gamerguides.com/elden-ring/guide/smithing-stones/somber-ancient-dragon-smithing-stones/where-to-find-all-somber-ancient-dragon-smithing-stones'],
+  ['eXputer: gestures', 'https://exputer.com/guides/how-to-gesture-in-elden-ring/'], ['Elden Ring Wiki (wiki.gg): gestures', 'https://eldenring.wiki.gg/wiki/Gestures'],
   ['GamerTweak: level for each area', 'https://gamertweak.com/recommended-level-elden-ring'], ['CharlieIntel: levels, with the expansion', 'https://charlieintel.com/games/elden-ring-progression-best-route-recommended-levels-311691'],
 ] as const;
 
 export function Map() {
   return (
-    <Page game={ELD} className="eld-page" checked={CHECKED} title="Map" art="/aaa/elden-ring/photos/erdtree.webp" intro="Every grace, seed, tear, boss and fake wall, on the game’s own map. Tick what you have, and it stays ticked on this device." sources={SOURCES} noButtons>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Map" art="/aaa/elden-ring/photos/erdtree.webp" intro="Every grace, seed, tear, boss, gesture and fake wall, on the game’s own map. Tick what you have, and it stays ticked on this device." sources={SOURCES} noButtons>
       <Section id="map" title="All places" sub="Tap a pin to see how to get there and what you get."><GameMap sheets={SHEETS} kinds={KINDS} pins={PINS} /></Section>
       <Section id="tips" title="Do it faster" sub="How to use the map without losing an evening to it.">
         <Tips tips={[

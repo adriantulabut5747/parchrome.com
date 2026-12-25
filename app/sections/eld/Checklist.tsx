@@ -10,6 +10,7 @@ import { mustIds, QUESTS } from './questList';
 export const LIST_SOURCES = [
   ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'], ['MapGenie: Elden Ring', 'https://mapgenie.io/elden-ring'],
   ['An open checklist, to compare the lists', 'https://github.com/CyberGiant7/Elden-Ring-Automatic-Checklist'],
+  ['eXputer: gestures', 'https://exputer.com/guides/how-to-gesture-in-elden-ring/'], ['Elden Ring Wiki (wiki.gg): gestures', 'https://eldenring.wiki.gg/wiki/Gestures'],
 ] as const;
 
 /** A quest's last step means the ones before it are done, and a painter means the painting. The big list only holds the last one. */
