@@ -2,7 +2,7 @@ ALL DONE
 
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 03:23 UTC
+Last active: 2026-12-25 03:48 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -18,7 +18,7 @@ Last active: 2026-12-25 03:23 UTC
 - Fixed on the way: side menu names cut beside the scroll bar, cards left alone in a last row on wide screens, a sixth lobby photo alone on its row, Tsushima and Iki counts mixed, the trophy filter called Platinum, Legends sold as part of the game on PC (it is a free add-on since Patch 8).
 
 ## Doing now
-- Nothing. Test site updated at 02:47 UTC from triple-a 9fbc95ed with every Ghost of Tsushima page.
+- Nothing. The test site of 03:47 UTC (triple-a a9218412) has every Ghost of Tsushima page with the source titles.
 
 ## Next
 - Only what needs Adrian: in-game screenshots for the empty slots, the Epic save folder's last part, and real ready-made saves.
