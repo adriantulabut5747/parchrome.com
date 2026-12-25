@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 06:08 UTC
+Last active: 2026-12-25 07:21 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -38,7 +38,7 @@ Last active: 2026-12-25 06:08 UTC
 - Checked every item with a pin a third time, against where the thing that drops it really stands. Eight were off and are fixed: Magic Downpour (Carian Study Hall), Order Healing (Nokron), Great Oracular Bubble (Siofra River), Antspur Rapier, Gavel of Haima, Demi-Human Queen’s Staff, Crystal Burst, Bloody Slash. One Golden Seed pin moved 70 m
 
 ## Doing now
-- The last looks on PC and phone, and rating each page
+- Putting the armor sets, the hidden plans for the last bosses and Metal Gear’s newest pages on the test site
 
 ## Next
 - The armor sets go on the test site after 06:48 UTC, then /rate on every page
