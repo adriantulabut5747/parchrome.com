@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 03:16 UTC
+Last active: 2026-12-25 03:46 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -30,15 +30,20 @@ Last active: 2026-12-25 03:16 UTC
 
 - Guides: /elden-ring/guides/ and 28 guides (first hours, hidden mechanics, common mistakes, 11 hard bosses, farming, co-op, starting the expansion, missables, 100% and more)
 - The Lobby has the newest guides, Before you start, Where players stop and the challenges
+- Every guide has its own official picture (28 different ones), and there are 100 named slots for g10's own screenshots (docs/triple-a/elden-ring-shots.md)
+- README: the Elden Ring part
 - Every link on the 47 pages checked by a script: all go to a page, a part or a pin that exists
+- Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 
 ## Doing now
-- Testing every page on phone and PC sizes, and fixing what looks off. all 15 tools looked at and fixed, now the Map (its long lists fold by area now) and the Lobby
+- Testing every page on phone and PC sizes, and fixing what looks off. All 15 tools looked at and fixed. All 15 test files pass (03:46 UTC). Next the Map, the Lobby and the 28 guides on the test site
 
 ## Next
-- The test site (after the hour is over), /rate on every page, the other games, README
+- The test site gets the guides, the new map, the new lobby and the puzzle videos at 03:48 UTC; then every page, tab and button there, /rate on every page, the other games
 
 ## What I picked
+- My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
+- Menu names in capitals and short enough for the side menu, like the other games
 - Code in app/sections/eld/ and app/routes/eld/, class prefix `eld-`
 - Tarnished Edition: the two new classes are Heavy Knight and Idus Knight. On the other consoles and PC they come in the Tarnished Pack
 - Places, stats and flags come from the game's own tables, then get checked against a second open list. All the words are ours.
@@ -56,4 +61,5 @@ Last active: 2026-12-25 03:16 UTC
 ## Not proven
 - The painter of The Sacred Tower: one source says it only shows after the Sealing Tree burns, no second one says so. Left out
 - The save check on a save from the expansion: every open sample save is older, so the Land of Shadow part follows the game’s tables only
+- The puzzle videos: YouTube doesn't play in this browser, so I read each title, channel and chapter list but could not watch them. The seconds are the ones the makers wrote
 - 209 bosses: two lists and the game's own flags both give 207 bosses with a boss bar (165 and 42 in the DLC). Using 207 until a source shows the other two

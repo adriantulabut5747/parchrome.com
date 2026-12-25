@@ -2,7 +2,7 @@
 import { Icon, Missable, Page, Section, Spoiler, Steps, Tips, to, useSpoilers } from '~/sections/aaa';
 import { Done, mapPin, Pic } from './bits';
 import { CHECKED, ELD } from './data';
-import { mustIds, QUESTS } from './quests';
+import { mustIds, QUESTS } from './questList';
 
 const SOURCES = [
   ['PC Gamer: the best endings', 'https://pcgamer.com/uk/best-elden-ring-ending-good-secret'], ['RPG Site: how to get every ending', 'https://rpgsite.net/feature/12474-elden-ring-endings-guide-how-to-get-every-ending'],
@@ -37,7 +37,7 @@ function EndBox({ e }: { e: End }) {
 
 export function Endings() {
   return (
-    <Page game={ELD} checked={CHECKED} title="All six endings" art="/aaa/elden-ring/photos/leap.webp" intro="What each ending takes, and how to pick it after the last boss. Names and stories stay hidden until you show them." sources={SOURCES} noButtons>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="All six endings" art="/aaa/elden-ring/photos/leap.webp" intro="What each ending takes, and how to pick it after the last boss. Names and stories stay hidden until you show them." sources={SOURCES} noButtons>
       <Section id="endings" title="The six endings" sub="Five of them need a quest or a visit. You can prepare all of them in one game and choose at the very end."><div className="eld-ends">{ENDS.map(e => <EndBox key={e.id} e={e} />)}</div></Section>
       <Section id="last" title="After the last boss" sub="You get one choice for each playthrough, so do these first.">
         <Steps steps={[

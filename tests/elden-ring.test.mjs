@@ -42,7 +42,7 @@ test('an item a boss gives is in that boss’s own list of rewards, by its whole
 });
 
 test('every class adds up, and every build can use what it is told to carry', async () => {
-  const { BUILDS, CLASSES } = await import('../app/sections/eld/builds.ts');
+  const { BUILDS, CLASSES } = await import('../app/sections/eld/buildList.ts');
   const by = new Map(Object.entries(GEAR).flatMap(([k, l]) => l.map(x => [k + ':' + x.n, x])));
   for (const c of CLASSES) {
     assert.equal(c.v.reduce((a, b) => a + b, 0) - c.level, 79, c.name);

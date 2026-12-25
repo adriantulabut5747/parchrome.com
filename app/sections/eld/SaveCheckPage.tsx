@@ -7,7 +7,7 @@ import { CHECKED, ELD } from './data';
 import IDS from './data/saveids.json';
 import { cups, groups } from './hundred';
 import { useMine } from './Mine';
-import { QUESTS, stepId } from './quests';
+import { QUESTS, stepId } from './questList';
 import { readSave, type Character } from './save';
 
 const ids = IDS as unknown as SaveIds, n = (v: number) => v.toLocaleString('en-US');
@@ -45,7 +45,7 @@ export function SaveCheckPage() {
   };
 
   return (
-    <Page game={ELD} checked={CHECKED} title="Save check" art="/aaa/elden-ring/photos/feast-hall.webp" intro="Pick your save and see what you still miss: bosses, graces, quests, items and achievements. Free, all of it, and your save never leaves this device."
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Save check" art="/aaa/elden-ring/photos/feast-hall.webp" intro="Pick your save and see what you still miss: bosses, graces, quests, items and achievements. Free, all of it, and your save never leaves this device."
       sources={[...LIST_SOURCES, ['The save’s layout: er-save-parser, an open package', 'https://www.npmjs.com/package/@zebbedaja/er-save-parser'], ['TechRadar: where the save is', 'https://www.techradar.com/how-to/where-to-find-your-elden-ring-save-file-location-on-pc']]} noButtons>
       <Section id="check" title="What you miss" sub="A pin opens the place on the map.">
         <SaveCheck lazy groups={list} read={read} accept=".sl2,.co2,.bak" where={<>

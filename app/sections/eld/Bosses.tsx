@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Fold, Hush, Icon, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Done, Hurt, Hurts, Pic, PinGo, Row, Tick } from './bits';
-import { AREAS, BOSSES, KINDS, REMS, type Boss } from './bosses';
+import { AREAS, BOSSES, KINDS, REMS, type Boss } from './bossList';
 import { CHECKED, ELD } from './data';
 import { BEAT } from './guides/list';
 
@@ -78,7 +78,7 @@ function Remembrances() {
 
 export function Bosses() {
   return (
-    <Page game={ELD} checked={CHECKED} title="Bosses" art="/aaa/elden-ring/photos/duel.webp" intro="All 207 bosses with a health bar: what hurts them, the attack to watch, and the calm way to win." sources={SOURCES} noButtons>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Bosses" art="/aaa/elden-ring/photos/duel.webp" intro="All 207 bosses with a health bar: what hurts them, the attack to watch, and the calm way to win." sources={SOURCES} noButtons>
       <Section id="list" title="Every boss" sub="In the order you reach them. Tap one for the plan. The colored marks are what it is weak to."><List /></Section>
       <Section id="tips" title="When you are stuck" sub="Five things that beat almost every wall in this game.">
         <Tips tips={[

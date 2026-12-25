@@ -12,7 +12,7 @@ const SOURCES = [
 type Raw = Omit<Item, 'img'> & { i?: number };
 const ITEMS: Item[] = (LIST as Raw[]).map(({ i, ...x }) => ({ ...x, img: i ? withBase(`/aaa/elden-ring/items/${i}.webp`) : undefined }));
 export const WhatFor = () => (
-  <Page game={ELD} checked={CHECKED} title="What is it for" art="/aaa/elden-ring/photos/godrick.webp" intro="Something strange in your bag? Pick it here and see who wants it, what it does and whether to keep it." sources={SOURCES} noButtons noSpoilers>
+  <Page game={ELD} className="eld-page" checked={CHECKED} title="What is it for" art="/aaa/elden-ring/photos/godrick.webp" intro="Something strange in your bag? Pick it here and see who wants it, what it does and whether to keep it." sources={SOURCES} noButtons noSpoilers>
     <Section id="items" title="Pick what you found">
       <ItemFor items={ITEMS} what="things" />
       <div className="eld-gap"><Key href="/elden-ring/tools/items" end="go">Every weapon, talisman and spell</Key></div>
