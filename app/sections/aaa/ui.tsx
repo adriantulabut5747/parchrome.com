@@ -20,6 +20,7 @@ const D = {
   clock: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', chev: 'M7 10l5 5 5-5',
   full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', fit: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
   pin: 'M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 7.7a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6z', file: 'M7 3h7l4 4v14H7zM14 3v4h4', dice: 'M4 4h16v16H4zM8.5 8.5v.01M15.5 8.5v.01M12 12v.01M8.5 15.5v.01M15.5 15.5v.01',
+  info: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 11v5M12 8v.01',
 } as const;
 export type IconName = keyof typeof D;
 export const Icon = ({ n, className = '' }: { n: IconName; className?: string }) => <svg className={'aa-i ' + className} viewBox="0 0 24 24" aria-hidden="true"><path d={D[n]} /></svg>;

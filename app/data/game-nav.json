@@ -786,7 +786,11 @@
     "home": "/gta-5/",
     "groups": [
       { "name": "Lobby", "link": "/gta-5/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] },
-      { "name": "Map", "link": "/gta-5/map", "icon": "<path d=\"M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z\"/><path d=\"M9 5v12M15 7v12\"/>", "pages": [] }
+      { "name": "Map", "link": "/gta-5/map", "icon": "<path d=\"M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z\"/><path d=\"M9 5v12M15 7v12\"/>", "pages": [] },
+      { "name": "Tools", "link": "/gta-5/tools/", "icon": "<path d=\"M4 7h8M16 7h4M4 12h3M11 12h9M4 17h10M18 17h2\"/><circle cx=\"14\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"12\" r=\"2\"/><circle cx=\"16\" cy=\"17\" r=\"2\"/>", "pages": [
+        {"name": "Cheats", "link": "/gta-5/tools/cheats", "icon": "<path d=\"M7 8h10a4 4 0 0 1 4 3.6l.5 3.6a2.3 2.3 0 0 1-4.2 1.5L15.5 14h-7l-1.8 2.7a2.3 2.3 0 0 1-4.2-1.5l.5-3.6A4 4 0 0 1 7 8z\"/><path d=\"M8 10v3M6.5 11.5h3M15.5 11.5h.01M17.5 11.5h.01\"/>", "sub": "Every code for your console, PC or phone."},
+        {"name": "Heist Planner", "link": "/gta-5/tools/heists", "icon": "<path d=\"M4 8h16v11H4z\"/><path d=\"M9 8V5.5h6V8\"/><path d=\"M12 12v3\"/>", "sub": "Every plan and crew, with what you take home."}
+      ] }
     ]
   },
   "mobile-legends": {

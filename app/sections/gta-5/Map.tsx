@@ -1,6 +1,7 @@
 // The GTA 5 map page.
-import { GameMap, Page, Section, Tips } from '~/sections/aaa';
-import { CHECKED, GTA } from './data';
+import { GameMap, Section, Tips } from '~/sections/aaa';
+import { CHECKED } from './data';
+import { GtaPage } from './GtaPage';
 import { KINDS, PINS, SHEETS } from './places';
 
 const SOURCES = [
@@ -10,7 +11,7 @@ const SOURCES = [
 
 export function Map() {
   return (
-    <Page game={GTA} checked={CHECKED} title="Map" intro="Everything worth finding in Los Santos and Blaine County. Tick what you have, and it stays ticked on this device." sources={SOURCES} noButtons>
+    <GtaPage pic="map" at="50% 40%" checked={CHECKED} title="Map" intro="Everything worth finding in Los Santos and Blaine County. Tick what you have, and it stays ticked on this device." sources={SOURCES} noButtons>
       <Section id="map" title="All places" sub="Tap a pin to see how to get there."><GameMap sheets={SHEETS} kinds={KINDS} pins={PINS} /></Section>
       <Section id="tips" title="Do it faster" sub="Small things that save hours.">
         <Tips tips={[
@@ -20,6 +21,6 @@ export function Map() {
           ['Take Chop with you', 'When you play as Franklin, Chop can sniff out the nearest spaceship part or letter scrap.'],
         ]} />
       </Section>
-    </Page>
+    </GtaPage>
   );
 }
