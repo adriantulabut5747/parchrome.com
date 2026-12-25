@@ -5,8 +5,8 @@ import { withBase } from '~/shell/paths';
 import { clock, Icon } from './ui';
 
 export interface Clip { /** YouTube's id of the video. */ id: string; /** The second it starts at. */ at?: number; /** and ends at. */ end?: number; /** The channel's name. */ by: string; /** What it shows. */ title: string }
-export function VideoAt({ id, at = 0, end, by, title, poster, wide }: Clip & { poster?: string; wide?: boolean }) {
-  const [on, play] = useState(false), [pic, setPic] = useState(poster ? withBase(poster) : `https://i.ytimg.com/vi/${id}/${wide ? 'maxresdefault' : 'mqdefault'}.jpg`), [bare, setBare] = useState(false);
+export function VideoAt({ id, at = 0, end, by, title, poster, wide, auto }: Clip & { poster?: string; wide?: boolean; /** The tap that opened it already asked for it, so it plays at once. */ auto?: boolean }) {
+  const [on, play] = useState(!!auto), [pic, setPic] = useState(poster ? withBase(poster) : `https://i.ytimg.com/vi/${id}/${wide ? 'maxresdefault' : 'mqdefault'}.jpg`), [bare, setBare] = useState(false);
   const lost = () => { if (pic.includes('maxres')) setPic(`https://i.ytimg.com/vi/${id}/mqdefault.jpg`); else setBare(true); };
   return (
     <figure className="aa-vid">

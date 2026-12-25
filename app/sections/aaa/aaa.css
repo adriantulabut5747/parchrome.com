@@ -631,6 +631,7 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
   .aa-view-go.is-prev { left: calc(50% - 58px); }
   /* a pin opens over the foot of the map */
   .aa-pin { inset: auto 8px 8px; width: auto; max-height: 64%; animation-name: aa-up; }
+  .aa-pin:has(.aa-vid) { max-height: max(64%, 332px); } /* the whole player shows on a small phone */
   .aa-sheet, .aa-sheet.is-wide { inset: auto 0 0; width: 100vw; max-width: none; max-height: 86dvh; margin: 0; border-radius: 14px 14px 0 0; border-width: 2px 0 0; animation-name: aa-up !important; }
   .aa-sheet-in { padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); }
 }

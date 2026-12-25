@@ -77,7 +77,10 @@ const COPY = {
 
 const SOURCES = {
   v: src(
-    ['PowerPyx: every collectible of The Phantom Pain', 'https://www.powerpyx.com/guide/metal-gear-solid-v-the-phantom-pain-collector-trophy-achievement-guide.html'], ['Gamepressure: delivery point invoices', 'https://www.gamepressure.com/mgs5thephantompain/delivery-point-invoices/z19a5b'],
+    ['PowerPyx: every collectible of The Phantom Pain', 'https://www.powerpyx.com/guide/metal-gear-solid-v-the-phantom-pain-collector-trophy-achievement-guide.html'],
+    ['PowerPyx on video: blueprints', 'https://www.youtube.com/watch?v=rY0XNSqRgjU'], ['PowerPyx on video: key items', 'https://www.youtube.com/watch?v=BxcoIXMCs4s'], ['PowerPyx on video: animals', 'https://www.youtube.com/watch?v=dEzPe4lioso'],
+    ['PowerPyx on video: invoices, Afghanistan', 'https://www.youtube.com/watch?v=Ub3E0GlVY0E'], ['PowerPyx on video: invoices, Africa', 'https://www.youtube.com/watch?v=p6YQsTkjZY4'],
+    ['Gamepressure: delivery point invoices', 'https://www.gamepressure.com/mgs5thephantompain/delivery-point-invoices/z19a5b'],
     ['Gamepressure: blueprints', 'https://gamepressure.com/mgs5thephantompain/blueprints/zd7d02'], ['Gamer Guides: blueprints', 'https://gamerguides.com/metal-gear-solid-v-the-phantom-pain/guide/extras-22/collectibles-16/blueprints-5'],
     ['Shacknews: all blueprint locations', 'https://shacknews.com/article/91102/metal-gear-solid-5-the-phantom-pain-all-the-blueprint-locations'], ['Gamepressure: key items', 'https://www.gamepressure.com/mgs5thephantompain/key-items/ze7d03'],
     ['Gamer Guides: cassette tapes', 'https://www.gamerguides.com/metal-gear-solid-v-the-phantom-pain/guide/extras-22/collectibles-16/cassette-tapes'], ['SegmentNext: cassette tapes', 'https://segmentnext.com/metal-gear-solid-5/items/cassette-tapes'], ['GameZone: all key items', 'https://gamezone.com/?p=112981'],
