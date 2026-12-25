@@ -507,7 +507,11 @@
       "name": "Metal Gear", "game": "metal-gear", "icon": "/aaa/metal-gear/icon.webp",
       "pages": [
         {"name": "Metal Gear Lobby", "tags": "Metal Gear Solid V · Snake Eater Delta", "link": "/metal-gear/", "k": "mgs mgsv mgs5 phantom pain mgs3 snake eater delta big boss kojima konami"},
-        {"name": "Metal Gear Map", "tags": "Invoices · Blueprints · Kerotan · GA-KO", "link": "/metal-gear/map", "k": "mgs mgsv mgs5 mgs3 delta frogs ducks fast travel collectibles animals"}
+        {"name": "Metal Gear Map", "tags": "Invoices · Blueprints · Kerotan · GA-KO", "link": "/metal-gear/map", "k": "mgs mgsv mgs5 mgs3 delta frogs ducks fast travel collectibles animals"},
+        {"name": "Metal Gear Tools", "tags": "Every tool", "link": "/metal-gear/tools/", "k": "mgs mgsv mgs3"},
+        {"name": "Camo Helper", "tags": "What to wear in each area, and all 59 camos", "link": "/metal-gear/tools/camo", "k": "mgs3 delta camo camouflage face paint uniform index stealth ghillie spider snake"},
+        {"name": "Radio Numbers", "tags": "Healing, cancel an alert, fire support and doors", "link": "/metal-gear/tools/radio", "k": "mgs3 delta radio frequency frequencies codec healing cancel alert fire support"},
+        {"name": "Food List", "tags": "All 48: where they are and what they do", "link": "/metal-gear/tools/food", "k": "mgs3 delta food stamina gastronome tsuchinoko calorie mate mushroom poison ez gun"}
       ]
     },
     {

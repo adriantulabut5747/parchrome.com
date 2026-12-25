@@ -26,6 +26,10 @@ export default [
   layout('routes/mgs/layout.tsx', [
     route('metal-gear', 'routes/mgs/lobby.tsx', { id: 'mgs-lobby' }),
     route('metal-gear/map', 'routes/mgs/map.tsx', { id: 'mgs-map' }),
+    route('metal-gear/tools', 'routes/mgs/tools/index.tsx', { id: 'mgs-tools' }),
+    route('metal-gear/tools/camo', 'routes/mgs/tools/camo.tsx', { id: 'mgs-camo' }),
+    route('metal-gear/tools/radio', 'routes/mgs/tools/radio.tsx', { id: 'mgs-radio' }),
+    route('metal-gear/tools/food', 'routes/mgs/tools/food.tsx', { id: 'mgs-food' }),
   ]),
   layout('routes/cr/layout.tsx', [
     route('clash-royale', 'routes/cr/tool.tsx', { id: 'cr-lobby' }),
