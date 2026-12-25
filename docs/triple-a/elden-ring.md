@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 12:47 UTC
+Last active: 2026-12-25 13:00 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -28,11 +28,11 @@ Last active: 2026-12-25 12:47 UTC
 - Tools, the save check: /elden-ring/tools/save-check (reads ER0000.sl2 on the device, ticks every list and the map; compared with the open package on 170 characters, 0 differences)
 - Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (125 things from the bag)
 
-- Guides: /elden-ring/guides/ and 28 guides (first hours, hidden mechanics, common mistakes, 11 hard bosses, farming, co-op, starting the expansion, missables, 100% and more)
+- Guides: /elden-ring/guides/ and 29 guides (first hours, hidden mechanics, common mistakes, 11 hard bosses, farming, co-op, starting the expansion, the Tarnished Pack of August 2026, missables, 100% and more)
 - The Lobby has the newest guides, Before you start, Where players stop and the challenges
-- Every guide has its own official picture (28 different ones), and there are 100 named slots for g10's own screenshots (docs/triple-a/elden-ring-shots.md)
+- Every guide has its own official picture (29 different ones), and there are 100 named slots for g10's own screenshots (docs/triple-a/elden-ring-shots.md)
 - README: the Elden Ring part
-- Every link on the 47 pages checked by a script: all go to a page, a part or a pin that exists
+- Every link on the 48 pages checked by a script: all go to a page, a part or a pin that exists
 - Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 - Armor: 230 sets on the All items page, each with its pieces, weight, poise and where to get it, 83 of them with a pin of their own on the Map. The save check ticks a set once every piece is in the save (altered pieces count), tried on the 170 sample characters
 - Checked every item with a pin a third time, against where the thing that drops it really stands. Eight were off and are fixed: Magic Downpour (Carian Study Hall), Order Healing (Nokron), Great Oracular Bubble (Siofra River), Antspur Rapier, Gavel of Haima, Demi-Human Queen’s Staff, Crystal Burst, Bloody Slash. One Golden Seed pin moved 70 m
@@ -46,10 +46,11 @@ Last active: 2026-12-25 12:47 UTC
 - Upgrade stones on the areas page: set the level your weapon has and the one you want, and the table says how many of each stone are left to find (97 for a normal weapon from the start, 10 for a somber one; three sources agree)
 - Test site updated 08:26 UTC: gestures, the last smithing stones, Larval Tears, Deathroot
 - The normal ending counts its eight must-beat bosses, and Gurranq's quest opens all nine Deathroots on the map
-- Gestures: the 40 you can learn are in the checklist and the save check, and 37 have a pin of their own on the Map (1,825 in all). Their mark in the save stands in the same place on all 170 sample characters
-- Icons and pictures: about 70 of the game's own item pictures cut out for the menu, the page banners, every part and list of the 28 guides, every section line, the lobby, the mods, the lists of the save check, the fixes, and all 27 kinds of pins on the map. A test checks that each one is there
+- Gestures: the 40 you can learn are in the checklist and the save check, and 37 have a pin of their own on the Map (1,828 with the three looks for Torrent). Their mark in the save stands in the same place on all 170 sample characters
+- Icons and pictures: about 70 of the game's own item pictures cut out for the menu, the page banners, every part and list of the 29 guides, every section line, the lobby, the mods, the lists of the save check, the fixes, and all 27 kinds of pins on the map. A test checks that each one is there
 - Maps in the guides: each boss guide shows the arena and the grace before it, and First Five Hours, the expansion's start, the flasks, Hidden Places, Great Runes and Rune Farming mark their stops on a cut of the game's own map (a tap opens the big Map there)
 - Test site updated 09:27 UTC: the game's own pictures everywhere, maps in 17 guides, the picture that What For lacked, and the right counts in what Google shows
+- Quick questions at the end of First Five Hours: pause, easy mode, how long it is, respec, looks, who plays with whom, moving a save. Players search for these every day and the site had no answer to most of them. Each one from two sources
 
 ## /rate, Dec 25 (built site; looked at 500, 970, 971, 1024, 1180, 1280, 1366, 1440 and 1920 wide)
 - **10**: Lobby, the Tools page, Bosses, Quests, Endings, Items, Best Weapon, Starting Classes, Best Builds, Where to Go Next, 100% Checklist, What Is It For, Mods, Fix My Game, the Guides page and all 28 guides
@@ -61,8 +62,9 @@ Last active: 2026-12-25 12:47 UTC
 - **The other games:** metal-gear’s look at all 726 pages on this shared build found nothing moved. The tests of all 16 files pass
 
 ## Doing now
-- Test site updated 12:24 UTC: all 28 guides are in the menu, and dark item pictures are lighter
-- All 47 pages seen once more on that build, PC and phone, and the big ones at 1024, 1180, 1280, 1440 and 1920 too. Six small fixes wait for the next update at 13:25: one place link in the Fire Giant guide, room above the farming places, an open quest shows its whole line, the map keeps filling its box when a phone is turned or it goes full screen, a picture that got lost on a weak signal is asked for once more, and the top box of the save check has no empty room at its foot
+- A 29th guide, /elden-ring/guides/tarnished-pack: everything in the paid pack of August 2026 and where it lies. Its three looks for Torrent have pins on the map and lines in the save check, and four merchants on the map say what they sell since then. It goes to the test site with the update after 13:25 UTC
+- Test site updated 12:24 UTC: 28 guides are in the menu, and dark item pictures are lighter
+- All 47 pages seen once more on that build, PC and phone, and the big ones at 1024, 1180, 1280, 1440 and 1920 too. Six small fixes wait for the next update at 13:25: one place link in the Fire Giant guide, room above the farming places, an open quest shows its whole line, the map keeps filling its box when a phone is turned or it goes full screen, a picture that got lost on a weak signal is asked for once more, and the top box of the save check has no empty room at its foot. The quick questions go up with them
 
 ## Next
 - The ratings and the final report
