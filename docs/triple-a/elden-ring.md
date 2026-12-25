@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 00:48 UTC
+Last active: 2026-12-25 00:59 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -20,7 +20,7 @@ Last active: 2026-12-25 00:48 UTC
 - Tools, the endings: /elden-ring/tools/endings (six endings behind the spoiler switch, and how to undo the Frenzied Flame)
 
 ## Doing now
-- Tools: classes and builds, then items, areas, checklist, save check, save files, mods, fixes
+- Tools: every weapon, talisman, Ash of War, Spirit Ash and spell with where to get it (about 1,050, each place checked in two lists), then classes and builds, areas, checklist, save check, save files, mods, fixes
 
 ## Next
 - The rest of Tools, then Guides

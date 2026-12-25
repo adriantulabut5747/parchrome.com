@@ -82,7 +82,7 @@ const IKI: Puzzle[] = [
 
 const SOURCES = sources(SRC.mythic);
 
-const List = ({ list }: { list: Puzzle[] }) => <div className="got-puz">{list.map((p, i) => <PuzzleCard key={p.id} {...p} n={i + 1} tick />)}</div>;
+const List = ({ list }: { list: Puzzle[] }) => <div className="got-puz">{list.map((p, i) => <PuzzleCard key={p.id} shot={p.id} {...p} n={i + 1} tick />)}</div>;
 
 export function MythicTales() {
   return (

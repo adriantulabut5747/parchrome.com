@@ -25,7 +25,7 @@ export function Shrines() {
         act={<Seg label="Region" items={REGIONS.map(r => [r, r] as const)} value={reg} pick={setReg} />}>
         <div className="got-puz">{list.map((s, i) => (
           <PuzzleCard key={s.name} id={s.id} n={i + 1} tick title={s.name} answer={s.climb} landmark={s.landmark}
-            gets={<><b>{s.charm}.</b> {s.effect}</>} map={mapLink(GOT, s.id)} />
+            gets={<><b>{s.charm}.</b> {s.effect}</>} map={mapLink(GOT, s.id)} shot={s.id} />
         ))}</div>
       </Section>
       <Section id="video" title="Watch them all" sub="One video with every Tsushima shrine."><div className="got-vid"><VideoAt {...VIDEO.shrines} wide /></div></Section>
