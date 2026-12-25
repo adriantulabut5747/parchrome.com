@@ -11,6 +11,8 @@
 /* ---------- a list with its progress ---------- */
 .eld-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin: 0 2px 12px; }
 .eld-bar .aa-link { min-height: 44px; }
+.eld-must { max-width: 72ch; margin: 0 2px 18px; font-size: 14.5px; line-height: 1.6; color: var(--dim); }
+.eld-must .aa-link { display: flex; width: max-content; min-height: 44px; }
 /* a link in the middle of a sentence keeps the lines even; its tap area stays 44px (the shared ::after) */
 .eld-page :is(.aa-steps, p) .aa-link { display: inline; min-height: 0; font-size: inherit; }
 .eld-done { flex: 1 1 260px; display: flex; align-items: center; gap: 7px; max-width: 460px; font-size: 13.5px; color: var(--dim); white-space: nowrap; }
