@@ -472,8 +472,8 @@ Nothing here is for GTA Online, and there is nothing about GTA 6.
   map picture. From the game's own coordinates: `x = (gx + 4500) / 9400` and `y = (8250 - gy) / 12320`. `at` is the second in the
   kind's video. `/gta-5/map?pin=<id>` and `?kind=<kind>` open the map on one pin or one kind. The two pictures are Rockstar's own map.
 - **Little cuts of the map** on puzzle cards are `public/aaa/gta-5/spots/<pin>.webp`, drawn by `Spot.tsx`.
-- **Heist planner**: `heists.ts` holds the crews and the sums, and counts a crew member's experience from one heist to the next.
-- **Missions**: `missions.ts` holds every gold medal goal. The numbers are the game's own (`func_1988` of `main.c` in the open scripts).
+- **Heist planner**: `heistMath.ts` holds the crews and the sums, and counts a crew member's experience from one heist to the next.
+- **Missions**: `missionGoals.ts` holds every gold medal goal. The numbers are the game's own (`func_1988` of `main.c` in the open scripts).
 - **Save check**: `hundred.ts` is the game's own 100% list with its shares. PC saves are packed and there is no safe reader, so it is by hand.
 - **Can I run it**: `pc.ts` compares graphics cards and processors with Rockstar's two lists (Legacy and Enhanced).
 - **A new guide**: a file in `guides/`, a line in `guides/list.ts`, a route, two pictures in `public/aaa/gta-5/art/`, and the usual
@@ -499,7 +499,7 @@ and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, s
 
 ## Hollow Knight and Silksong
 
-`/hollow-knight/` holds both games: the lobby, the maps, 18 tools and 16 guides, built on the shared Triple A parts
+`/hollow-knight/` holds both games: the lobby, the maps, 18 tools and 18 guides, built on the shared Triple A parts
 (`sections/aaa/`). Code in `routes/hk/` and `sections/hk/`, class prefix `hk-`, status in `docs/triple-a/hollow-knight.md`.
 
 - One switch picks the game (`useWhich()` in `HkPage.tsx`). It is kept on the device, `?game=silksong` in a link wins, and ids of

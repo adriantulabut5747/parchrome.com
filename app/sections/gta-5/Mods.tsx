@@ -1,7 +1,7 @@
 // Mods for the story: what to do before the first one, three ready packs, and every mod with its real page.
 import { Fold, Missable, ModList, Paste, Section, Steps } from '~/sections/aaa';
 import { GtaPage } from './GtaPage';
-import { MODS, PACKS } from './mods';
+import { MODS, PACKS } from './modList';
 
 const SOURCES = [
   ['GTA5-Mods.com: the page of each mod', 'https://www.gta5-mods.com'], ['OpenIV', 'https://openiv.com'], ['Razed Mods: NaturalVision', 'https://www.razedmods.com/gta-v'], ['DSOGaming: NaturalVision Enhanced', 'https://www.dsogaming.com/mods/next-gen-update-released-for-gta-5-enhanced-naturalvision-mod/'],

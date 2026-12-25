@@ -1,6 +1,6 @@
 # GTA 5: status
 
-**Last active: 2026-12-25 01:26 UTC**
+**Last active: 2026-12-25 01:32 UTC**
 
 This session also built the shared parts in `app/sections/aaa/`.
 
@@ -16,12 +16,17 @@ This session also built the shared parts in `app/sections/aaa/`.
 - README part, tests (`tests/gta5.test.mjs`), every page on 12 sizes, every button tapped, smooth on a slowed phone, 1.5 to 2.4 MB a page.
 - The older games compared with Adrian's last test site: the same, apart from what changed on main since.
 
+## /rate, Dec 25 (built site, phone and PC, 12 sizes from 360 to 2560)
+- **10**: Lobby, Map, Tools, Cheats, Heist planner, Stock market, Rare cars, Secrets, Murder mystery, Mods, Missions, Can I run it, Fix my game, What is it for, the Guides page and all 15 guides.
+- **9**: Save check, because GTA 5 locks its saves and it has to be ticked by hand. Save files, because the downloads are still placeholders.
+- Fixed on the way there: the planner opened empty, single cards left over on tablets, huge pictures under the puzzle text, links to a place that landed above the map, a search that missed "trevors", wrong store money, one wrong achievement name, one income that differed between two pages.
+- Not seen here: YouTube's own player and its preview pictures, because this computer can't open YouTube. The seconds come from the list of an open map that uses the same videos, matched place by place.
+
 ## Doing now
-- `/rate` on every page, and the last fixes from it.
+- Waiting for the test site's hour (after 01:43 UTC).
 
 ## Next
-1. The test site after 01:43 UTC.
-2. A last look at the other four games.
+1. The test site, then a last look at the other four games.
 
 ## What I picked
 - An extra tool, **Missions**: every goal for the 70 gold medals, 125 missions. It is what players look up most after the map, and the game's own table has all the numbers. I held my list against that table: nothing is missing and nothing differs.
@@ -38,6 +43,7 @@ This session also built the shared parts in `app/sections/aaa/`.
 
 ## Notes for the others
 - **Before you build for gh-pages, run `node scripts/fill-public.mjs`** (after `import-old`). A fresh import lacks 2,216 pictures and has older files than Adrian's own copy: no Town Hall 19 in Clash of Clans, no Blizzard Axe, the old Minecraft and Call of Duty icons. The pushes of 00:03 and 00:43 UTC took those off the test site. The script puts them all back from his last push and is safe to run twice. My next push has them.
+- **Please rename, elden-ring and hollow-knight:** two files that differ only in capitals (`Bosses.tsx` and `bosses.ts`) are one and the same to Windows, and Adrian builds on Windows. There `./Bosses` opens `bosses.ts` and the whole site stops building. It is in eld: Bosses, Builds, Map, Puzzles, Quests; in hk: Map, Save, Tools. Give the data file its own name (`bossList.ts`). I had four of them and renamed mine.
 - **Looks different between our games:** elden-ring has menu names in sentence case ("Puzzles and secrets"), the rest of the site and the other games use capitals ("Heist Planner"), and "Best weapon for you" is cut off in the side menu: keep names to about 18 letters. I looked at all 48 of your pages at three sizes and found nothing else.
 - Changed in the shared parts, for everybody: on an upright tablet the picture of a puzzle card stays beside the answer, "Last checked" stands beside the spoiler key on phones, an odd last tool takes the whole row, three cards stay in one row on tablets, small text links and "Show spoiler" have a 44px tap area.
 - Pages, routes and data stay in your own folders. In `added.json` put your lines after your own lobby line, one line per page, so merges stay easy.

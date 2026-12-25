@@ -24,7 +24,7 @@ export const member = (id: string) => CREW.find(c => c.id === id)!;
 
 export interface Slot { job: Job; name: string }
 export interface Plan { id: string; name: string; line: string; setups: readonly (readonly [string, string])[]; slots: readonly Slot[] }
-export interface Heist { id: string; name: string; short: string; line: string; plans: readonly Plan[]; pays: boolean; /** Best plan and crew for money. */ best: readonly string[]; plan: string; why: string; gold: readonly string[] }
+export interface Heist { id: string; name: string; short: string; line: string; plans: readonly Plan[]; pays: boolean; /** Best plan and crew for money. */ best: readonly string[]; plan: string; why: string }
 const S = (job: Job, name: string = { gunman: 'Gunman', hacker: 'Hacker', driver: 'Driver' }[job]): Slot => ({ job, name });
 export const HEISTS: Heist[] = [
   { id: 'jewel', name: 'The Jewel Store Job', short: 'Jewel Store', pays: true, line: 'Michael and Franklin empty 20 glass cases in Vangelico while a hacker holds back the alarm.', plan: 'smart', best: ['packie', 'rickie', 'karim'],
@@ -32,29 +32,28 @@ export const HEISTS: Heist[] = [
     plans: [
       { id: 'smart', name: 'Smart', line: 'Sleeping gas through the roof, dressed as pest control. Quiet until the escape.', slots: [S('gunman'), S('hacker'), S('driver')], setups: [['Bugstars Equipment', 'Steal the van from the Bugstars yard at the docks.'], ['BZ Gas Grenades', 'Stop the van that drives through the city and take the gas.']] },
       { id: 'loud', name: 'Loud', line: 'Masks on, guns out, straight through the front door.', slots: [S('gunman'), S('hacker'), S('driver')], setups: [['Carbine Rifles', 'Steal the rifles from a police van that drives through the city.']] },
-    ], gold: ['Empty all 20 cases', 'Be out of the store within 50 seconds', 'Keep Franklin safe in the river'] },
+    ] },
   { id: 'dock', name: 'The Merryweather Heist', short: 'Merryweather', pays: false, line: 'Trevor wants what a private army hides at the port. No crew to hire, and no money at the end.', plan: 'freighter', best: [],
     why: 'Neither way pays anything, so take the one that sounds like more fun. Offshore is the calmer one.',
     plans: [
       { id: 'freighter', name: 'Freighter', line: 'Blow up the ship in the harbor, then find the thing on the sea floor.', slots: [], setups: [['Minisub', 'Steal the small submarine at the docks.']] },
       { id: 'offshore', name: 'Offshore', line: 'Take it from the sea far out, with the submarine under a helicopter.', slots: [], setups: [['Minisub', 'Steal the small submarine at the docks.'], ['Cargobob', 'Steal the big helicopter from Fort Zancudo.']] },
-    ], gold: [] },
+    ] },
   { id: 'paleto', name: 'The Paleto Score', short: 'Paleto', pays: true, line: 'A small town bank with far too much money in it, and an army that comes to get it back.', plan: 'one', best: ['norm'],
     why: 'Norm dies and still costs less than Packie, Chef or Gus. That keeps Daryl, the cheapest gunman of all, alive for the last heist. If you want nobody to die, take Packie or Chef.',
-    plans: [{ id: 'one', name: 'The only way', line: 'Body armor, miniguns and a walk down the main street.', slots: [S('gunman')], setups: [['Military Hardware', 'Take the armor and the guns from an army convoy.']] }],
-    gold: [] },
+    plans: [{ id: 'one', name: 'The only way', line: 'Body armor, miniguns and a walk down the main street.', slots: [S('gunman')], setups: [['Military Hardware', 'Take the armor and the guns from an army convoy.']] }], },
   { id: 'bureau', name: 'The Bureau Raid', short: 'Bureau Raid', pays: true, line: 'Into the FIB tower to make some files disappear. Franklin is the only one who earns here.', plan: 'roof', best: ['daryl', 'rickie', 'taliana'],
     why: 'Nobody dies on the roof plan, so the cheapest gunman is fine. Taliana waits with an ambulance, and you drive away without a chase.',
     plans: [
       { id: 'roof', name: 'Roof entry', line: 'Jump onto the roof with parachutes, hack a computer and fight your way down.', slots: [S('gunman'), S('hacker'), S('driver')], setups: [] },
       { id: 'fire', name: 'Fire crew', line: 'Michael mops floors, plants bombs and comes back as a fireman.', slots: [S('gunman', 'First gunman'), S('gunman', 'Second gunman')], setups: [['Fire Truck', 'Steal one. Any fire truck will do.'], ['Getaway Vehicle', 'Park a normal car where nobody looks.']] },
-    ], gold: [] },
+    ] },
   { id: 'big', name: 'The Big Score', short: 'Big Score', pays: true, line: 'All the gold of the Union Depository. This one makes the other four look like pocket money.', plan: 'obvious', best: ['taliana', 'karim', 'daryl', 'hugh'],
     why: 'Taliana flies the first helicopter and drops nothing. The other three only have to be cheap. Every point you save on the crew is worth $672,000 to each of the three.',
     plans: [
       { id: 'obvious', name: 'Obvious', line: 'Drill into the vault from a tunnel and fly the gold out under two helicopters.', slots: [S('driver', 'First driver'), S('driver', 'Second driver'), S('gunman', 'First gunman'), S('gunman', 'Second gunman')], setups: [['Driller', 'Steal the tunnel machine.'], ['Sidetracked', 'Steal a train to carry the gold.'], ['Getaway Vehicle', 'Park a car near the bank.']] },
       { id: 'subtle', name: 'Subtle', line: 'Pretend to be the guards, take the gold in their own trucks and vanish in traffic.', slots: [S('driver', 'First driver'), S('driver', 'Second driver'), S('gunman', 'First gunman'), S('gunman', 'Second gunman'), S('hacker')], setups: [['Stingers', 'Take the spike strips from a police truck.'], ['Gauntlets', 'Steal three Gauntlets and have them tuned.']] },
-    ], gold: ['20 enemies with shots to the head', 'At least 60% of your shots hit'] },
+    ] },
 ];
 
 /** What is picked for one heist: the plan and one member per slot ('' = nobody yet). */

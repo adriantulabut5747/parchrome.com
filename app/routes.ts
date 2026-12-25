@@ -130,6 +130,8 @@ export default [
     route('hollow-knight/guides/money', 'routes/hk/guide.tsx', { id: 'hk-g-money' }),
     route('hollow-knight/guides/easy-upgrades', 'routes/hk/guide.tsx', { id: 'hk-g-easy-upgrades' }),
     route('hollow-knight/guides/grubs-and-fleas', 'routes/hk/guide.tsx', { id: 'hk-g-grubs-and-fleas' }),
+    route('hollow-knight/guides/learn-a-boss', 'routes/hk/guide.tsx', { id: 'hk-g-learn-a-boss' }),
+    route('hollow-knight/guides/getting-around', 'routes/hk/guide.tsx', { id: 'hk-g-getting-around' }),
     route('hollow-knight/guides/missables', 'routes/hk/guide.tsx', { id: 'hk-g-missables' }),
     route('hollow-knight/guides/sea-of-sorrow', 'routes/hk/guide.tsx', { id: 'hk-g-sea-of-sorrow' }),
     route('hollow-knight/guides/coming-back', 'routes/hk/guide.tsx', { id: 'hk-g-coming-back' }),

@@ -253,9 +253,10 @@
 .g5-gold { padding: 4px 14px 4px 8px; }
 .g5-gold > li { display: grid; grid-template-columns: 44px minmax(0, 250px) minmax(0, 1fr) 44px; gap: 4px 12px; align-items: start; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); } .g5-gold > li:first-child { border-top: 0; }
 .g5-gold-n { padding-top: 9px; } .g5-gold-n b { display: block; font-size: 15.5px; line-height: 1.4; color: #f2f3f5; } .g5-gold-n small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.5; color: #9da1a9; }
-.g5-gold ul { grid-column: 3; columns: 2; column-gap: 22px; padding-top: 7px; } .g5-gold .aa-spoil { grid-column: 3; } .g5-gold .aa-spoil ul { padding: 0; }
-.g5-gold ul li { position: relative; break-inside: avoid; padding: 2.5px 0 2.5px 20px; font-size: 14px; line-height: 1.5; color: #c9ccd2; } .g5-gold ul li::before { content: ''; position: absolute; left: 4px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: #6d727b; }
-.g5-gold ul .is-time { font-weight: 600; color: #f2f3f5; } .g5-gold ul .is-time::before { content: none; } .g5-gold .is-time svg { position: absolute; left: 0; top: 6px; width: 14px; height: 14px; color: #d8b45a; }
+:is(.g5-gold, .g5-medal) ul { grid-column: 3; columns: 2; column-gap: 22px; padding-top: 7px; } .g5-gold .aa-spoil { grid-column: 3; } .g5-gold .aa-spoil ul { padding: 0; }
+:is(.g5-gold, .g5-medal) ul li { position: relative; break-inside: avoid; padding: 2.5px 0 2.5px 20px; font-size: 14px; line-height: 1.5; color: #c9ccd2; } :is(.g5-gold, .g5-medal) ul li::before { content: ''; position: absolute; left: 4px; top: 11px; width: 5px; height: 5px; border-radius: 50%; background: #6d727b; }
+:is(.g5-gold, .g5-medal) ul .is-time { font-weight: 600; color: #f2f3f5; } :is(.g5-gold, .g5-medal) ul .is-time::before { content: none; } :is(.g5-gold, .g5-medal) .is-time svg { position: absolute; left: 0; top: 6px; width: 14px; height: 14px; color: #d8b45a; }
 .g5-gold .is-done > :not(button) { opacity: 0.5; } .g5-gold .aa-go { grid-column: 4; grid-row: 1; }
 @container aa (max-width: 860px) { .g5-gold { padding: 4px 10px 4px 4px; } .g5-gold > li { grid-template-columns: 44px minmax(0, 1fr) 44px; } .g5-gold ul, .g5-gold .aa-spoil { grid-column: 2 / 4; padding-top: 4px; } .g5-gold .aa-go { grid-column: 3; } }
-@container aa (max-width: 560px) { .g5-gold ul { columns: 1; } .g5-golds { padding: 16px; gap: 4px 16px; } .g5-golds p { grid-row: 1; grid-column: 1 / 3; } .g5-golds i, .g5-golds small { grid-column: 1 / 3; } }
+@container aa (max-width: 560px) { :is(.g5-gold, .g5-medal) ul { columns: 1; } .g5-golds { padding: 16px; gap: 4px 16px; } .g5-golds p { grid-row: 1; grid-column: 1 / 3; } .g5-golds i, .g5-golds small { grid-column: 1 / 3; } }
+.g5-medal ul { padding-top: 0; } .g5-medal .aa-link { margin-top: 8px; }

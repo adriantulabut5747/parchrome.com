@@ -3,7 +3,9 @@
 import { Fragment, useState } from 'react';
 import { Fold, Icon, Key, Section, Seg, Sheet, Spoiler, Steps, to, useStored } from '~/sections/aaa';
 import { GtaPage } from './GtaPage';
-import { CREW, HEISTS, levelName, member, work, type Heist, type Job, type Member, type Pick, type Result } from './heists';
+import { Goals } from './Missions';
+import { STORY_GOLD } from './missionGoals';
+import { CREW, HEISTS, levelName, member, work, type Heist, type Job, type Member, type Pick, type Result } from './heistMath';
 
 const SOURCES = [
   ['The game’s own scripts: crew, cuts, skills', 'https://github.com/calamity-inc/GTA-V-Decompiled-Scripts'], ['GTA Wiki: The Jewel Store Job', 'https://gta.wiki/w/The_Jewel_Store_Job'], ['GTA Wiki: The Paleto Score', 'https://gta.wiki/w/The_Paleto_Score'], ['GTA Wiki: The Bureau Raid', 'https://gta.wiki/w/The_Bureau_Raid'], ['GTA Wiki: The Big Score', 'https://gta.wiki/w/The_Big_Score_(GTA_V)'], ['GTA BOOM: heists guide', 'https://www.gtaboom.com/GTA_5_Heists_Guide_(Story_Mode)'],
@@ -28,6 +30,9 @@ const Skills = ({ m }: { m: Member }) => <dl className="g5-skill">{m.skills.map(
 const Level = ({ n }: { n: number }) => <span className={'g5-lv is-' + Math.min(2, n)}><i /><i /><i />{levelName(n)}</span>;
 const JOBS: [Job, string, string][] = [['gunman', 'Gunmen', 'Only needed where bullets fly. A weak one can die, and a dead one costs half of his cut on top.'], ['hacker', 'Hackers', 'Rickie does the job for a fraction of the price.'], ['driver', 'Drivers', 'The one place where a weak pick costs you half of the last heist.']];
 
+/** The mission that each plan plays, for its gold medal goals. */
+const GOLD: Record<string, string> = { smart: 'jh2', loud: 'jh2', freighter: 'dh2a', offshore: 'dh2b', one: 'rh2', roof: 'ah3b', fire: 'ah3a', obvious: 'fh2b', subtle: 'fh2a' };
+
 /** The page opens on the best crews, so there is something to look at and to change. */
 const BEST: Picks = Object.fromEntries(HEISTS.map(x => [x.id, best(x)]));
 
@@ -51,6 +56,7 @@ export function Heists() {
               <li key={i}><button type="button" onClick={() => setSlot(i)}><small>{s.name}</small><b>{c ? c.name : 'Pick one'}</b>{c ? <span><em>{c.cut}%</em><Level n={c.level + (used.has(id) ? 1 : 0)} /></span> : <span>Nobody yet</span>}<Icon n="go" /></button></li>
             ); })}</ul>}
             {plan.setups.length > 0 && <div className="aa-box g5-pad"><h3>Do this first</h3><Steps steps={plan.setups} /></div>}
+            <div className="aa-box g5-pad g5-medal"><h3>For the gold medal</h3><Goals m={STORY_GOLD.find(m => m.id === 'gold-' + GOLD[plan.id])!} /><a className="aa-link" {...to('/gta-5/tools/missions')}>Every mission’s goals<Icon n="go" /></a></div>
           </div>
           <aside className="aa-box g5-take" aria-live="polite">
             <h3>What everyone gets</h3>
