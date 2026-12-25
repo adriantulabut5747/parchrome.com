@@ -2,6 +2,7 @@
 // tables and were matched with a second map; the ids carry the game's own event flag, so the save check ticks the same pins.
 import { createElement } from 'react';
 import { Hush, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
+import BOOKS from './data/books.json';
 import GEAR from './data/gearpins.json';
 import RAW from './data/pins.json';
 import { FROM } from './data';
@@ -44,6 +45,8 @@ export const KINDS: MapKind[] = [
     about: 'All 50, on 46 pins because four places give two. They make you hit harder and take less damage in the Land of Shadow, and nowhere else.' },
   { id: 'ash', name: 'Revered Spirit Ashes', on: true, color: '#4a7f93', d: 'M12 3a7 7 0 0 0-7 7v11l2.5-2 2.3 2L12 19l2.2 2 2.3-2 2.5 2V10a7 7 0 0 0-7-7z',
     about: 'All 25, on 23 pins because two places give two. They make your spirits and Torrent stronger in the Land of Shadow.' },
+  { id: 'crystal', name: 'Crystal Tears', color: '#3c8f86', d: 'M12 2l5 5v8l-5 7-5-7V7z', about: 'What you mix in the Flask of Wondrous Physick. These 20 lie at a place of their own. Bosses drop the other 17, so look at their pins.' },
+  { id: 'book', name: 'Cookbooks and scrolls', color: '#94603a', d: 'M4 4h7a2 2 0 0 1 1 1 2 2 0 0 1 1-1h7v15h-7l-1 1-1-1H4z', about: 'The ones you pick up yourself. Merchants sell the rest, so look at their pins.' },
   // The gear with a place of its own. What a boss, a merchant or a quest gives stands at that pin instead, and in the item list.
   { id: 'weapon', name: 'Weapons and shields', color: '#7d828c', d: 'M20 3c.6 8-4.5 14-12.5 15.5L5 21l-2-2 2.500-2.500C13 15 17 10 20 3z', about: 'The ones you pick up at a place of their own. The item list has the rest.' },
   { id: 'talisman', name: 'Talismans', color: '#a8842f', d: 'M12 2a3 3 0 0 1 2.600 4.500A8 8 0 1 1 9.400 6.500 3 3 0 0 1 12 2zm0 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', about: 'The ones you pick up at a place of their own. The item list has all 154.' },
@@ -56,4 +59,5 @@ export const KINDS: MapKind[] = [
 const hush = (s: string) => s.split('¦').map((w, i) => (i % 2 ? createElement(Hush, { key: i, children: w }) : w));
 const gear = (GEAR as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, pic: number][])
   .map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind: kind === 'ash' ? 'warash' : kind, sheet, x, y, name, how: how + '.', more: ['What it needs', '/elden-ring/tools/items?q=' + encodeURIComponent(name)] }));
-export const PINS = [...(RAW as MapPin[]).map(p => (typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p)), ...gear];
+const books = (BOOKS.pins as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, pic: number][]).map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind, sheet, x, y, name, how: how + '.' }));
+export const PINS = [...(RAW as MapPin[]).map(p => (typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p)), ...gear, ...books];

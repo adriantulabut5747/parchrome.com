@@ -10,21 +10,21 @@ const SOURCES = [
   ['Push Square: New Game Plus', 'https://pushsquare.com/guides/elden-ring-new-gameplus-what-carries-over-and-how-to-start-new-gameplus'],
 ] as const;
 
-interface End { id: string; /** Its name while spoilers are hidden. */ veil: string; name: string; quest?: string; icon?: number; item?: string; take: string; pick: string; what: string; cup: string; pct: number }
+interface End { id: string; /** Its name while spoilers are hidden. */ veil: string; name: string; quest?: string; icon: number; item?: string; take: string; pick: string; what: string; cup: string; pct: number }
 const ENDS: readonly End[] = [
-  { id: 'fracture', veil: 'The normal ending', name: 'Age of Fracture', take: 'Nothing. Finish the game, and this one is always there.', pick: 'Touch the statue and mend the ring without a special rune.', what: 'You mend the Elden Ring as it is and take the throne as Elden Lord.', cup: 'Elden Lord', pct: 23.9 },
+  { id: 'fracture', veil: 'The normal ending', name: 'Age of Fracture', icon: 176, take: 'Nothing. Finish the game, and this one is always there.', pick: 'Touch the statue and mend the ring without a special rune.', what: 'You mend the Elden Ring as it is and take the throne as Elden Lord.', cup: 'Elden Lord', pct: 23.9 },
   { id: 'stars', veil: 'Ranni’s ending', name: 'Age of the Stars', quest: 'ranni', icon: 3050, item: 'Dark Moon Ring', take: 'Finish Ranni’s quest and give her the ring. You need no item at the end.', pick: 'Don’t touch the statue yet. Look for the blue sign on the ground in the same arena, and touch that.', what: 'Ranni comes, ends the rule of the Golden Order and takes it far away with her, and you go with her into the cold night.', cup: 'Age of the Stars', pct: 28.2 },
   { id: 'order', veil: 'Goldmask’s ending', name: 'Age of Order', quest: 'corhyn', icon: 3116, item: 'Mending Rune of Perfect Order', take: 'Finish the quest of Corhyn and Goldmask. The rune lies on Goldmask in the burned capital.', pick: 'Touch the statue and choose this rune.', what: 'You repair the ring with Goldmask’s answer: an order that even the gods can’t bend to their moods.', cup: 'Elden Lord', pct: 23.9 },
   { id: 'duskborn', veil: 'Fia’s ending', name: 'Age of the Duskborn', quest: 'fia', icon: 3117, item: 'Mending Rune of the Death-Prince', take: 'Finish Fia’s quest and beat the dragon in Deeproot Depths. You need the Cursemark of Death from Ranni’s quest.', pick: 'Touch the statue and choose this rune.', what: 'Death becomes a part of the order again, and those who live in death get their place in the world.', cup: 'Elden Lord', pct: 23.9 },
   { id: 'despair', veil: 'The Dung Eater’s ending', name: 'Blessing of Despair', quest: 'dungeater', icon: 3118, item: 'Mending Rune of the Fell Curse', take: 'Bring the Dung Eater five Seedbed Curses. There are six in the world, and the two in the capital are gone once it burns.', pick: 'Touch the statue and choose this rune.', what: 'You curse everyone, and everyone who will ever be born.', cup: 'Elden Lord', pct: 23.9 },
-  { id: 'flame', veil: 'The flame ending', name: 'Lord of Frenzied Flame', quest: 'hyetta', icon: 3232, take: 'Take the hand of the Three Fingers, deep below the capital. Hyetta’s quest leads you there, but you can go alone.', pick: 'Touch the statue. This is the only choice you have left.', what: 'Your head becomes a ball of yellow fire, and the whole world burns. Melina lives, and swears to find you.', cup: 'Lord of Frenzied Flame', pct: 16.4 },
+  { id: 'flame', veil: 'The flame ending', name: 'Lord of Frenzied Flame', quest: 'hyetta', icon: 11249, take: 'Take the hand of the Three Fingers, deep below the capital. Hyetta’s quest leads you there, but you can go alone.', pick: 'Touch the statue. This is the only choice you have left.', what: 'Your head becomes a ball of yellow fire, and the whole world burns. Melina lives, and swears to find you.', cup: 'Lord of Frenzied Flame', pct: 16.4 },
 ];
 
 function EndBox({ e }: { e: End }) {
   const [open] = useSpoilers(), q = QUESTS.find(x => x.id === e.quest);
   return (
     <article className="aa-box eld-end" id={e.id}>
-      <header>{e.icon && e.icon !== 3232 ? <Pic i={e.icon} size={56} /> : <span className="eld-end-i"><Icon n="check" /></span>}<h3>{open ? e.name : e.veil}<small>Achievement: {e.cup}, {e.pct}% on Steam</small></h3></header>
+      <header><Pic i={e.icon} size={56} /><h3>{open ? e.name : e.veil}<small>Achievement: {e.cup}, {e.pct}% on Steam</small></h3></header>
       <dl>
         <div><dt>It takes</dt><dd>{e.take}</dd></div>
         <div><dt>At the end</dt><dd>{e.pick}</dd></div>
@@ -49,7 +49,7 @@ export function Endings() {
         ]} />
       </Section>
       <Section id="flame" title="The Frenzied Flame, and how to undo it" sub="The hand of the Three Fingers closes every other ending. One quest item opens them again.">
-        <Missable title="Every other ending" before="take the hand of the Three Fingers">Melina leaves you for good, and the burns on your body stay, even after you undo it.</Missable>
+        <Missable title="Every other ending" before="you take the hand of the Three Fingers">Melina leaves you for good, and the burns on your body stay, even after you undo it.</Missable>
         <div className="eld-two">
           <div className="aa-box eld-pad"><h3>How to reach the Three Fingers</h3><Steps steps={[
             ['Go below the capital', 'Take the well in the lower part of Leyndell down into the Subterranean Shunning-Grounds.'],

@@ -94,6 +94,8 @@ export default [
     route('elden-ring/tools/classes', 'routes/eld/classes.tsx', { id: 'elden-ring-tools-classes' }),
     route('elden-ring/tools/builds', 'routes/eld/builds.tsx', { id: 'elden-ring-tools-builds' }),
     route('elden-ring/tools/areas', 'routes/eld/areas.tsx', { id: 'elden-ring-tools-areas' }),
+    route('elden-ring/tools/checklist', 'routes/eld/checklist.tsx', { id: 'elden-ring-tools-checklist' }),
+    route('elden-ring/tools/save-check', 'routes/eld/save-check.tsx', { id: 'elden-ring-tools-save-check' }),
   ]),
   layout('routes/hk/layout.tsx', [
     route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
