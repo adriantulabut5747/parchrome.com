@@ -1,6 +1,6 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 00:51 UTC
+Last active: 2026-12-25 01:05 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -11,7 +11,7 @@ Last active: 2026-12-25 00:51 UTC
 - Tools, all 13: Legends Solved (9 Mythic Tales), Shrine Climbs (17), Duels (25 plus Iki and the Hidden Cove), Stances, Armor & charms, Upgrade costs, Easter eggs, Legends mode, 100% & trophies (77, ticks), What is this item for, Fix my game, Mods (8 mods, 2 packs), Save check & save files.
 
 ## Doing now
-- Guides: the guides page and 13 guides.
+- Screenshot slots list, then checking every page on phone and PC and /rate.
 
 ## Next
 1. Research and data (app/sections/got/data/*), every number checked in two places.
@@ -23,15 +23,18 @@ Last active: 2026-12-25 00:51 UTC
 
 ## What I picked
 - My own code lives in app/sections/got/ and app/routes/got/; class prefix `got-`.
-- Pictures: Sony's own screenshots from the PlayStation Store page, loaded from Sony's image server at the size each spot needs (image.api.playstation.com, `?w=`), credited on the page. The tile is cut from the same official picture. The cover is the Director's Cut art the site already had.
+- Pictures: Sony's own screenshots from the PlayStation Store page, credited on the page. Sony puts black film bars and a "Captured on PS5" line around them, so I cut the picture free of the bars and keep it in public/aaa/ghost-of-tsushima/photos (full and -s small). The tile is cut from the same official picture. The cover is the Director's Cut art the site already had.
 - Map: no official map picture exists (the only one was the cloth map in the 2020 Collector's Edition), and copying a fan map is not allowed, so the map is our own board of the named areas. A pin marks its area; the card says the exact way there.
 - A menu row stays "soon" until its page is built, so no link leads nowhere.
 
+- Guides, all 13 plus the guides page: before you start, first hours, hidden tips, fastest 100%, Lethal, where players stop, Iki, common mistakes, coming back (recap behind spoiler covers + buttons), Photo Mode, New Game+, skills & ghost weapons, tales & allies.
 - Save check is by hand: no reader exists for this game's save files (searched GitHub, Nexus and the web). Its ticks are the map's ticks.
 - Steam save folder shown as sure (two sources agree); the Epic subfolder is marked "To be confirmed".
 - New Game+ upgrade levels left out of the cost table (one source only).
 
 ## Notes for the others
+- Sorry: my test-site push at 00:43 UTC is the one that dropped the 2,312 imported pictures (ml-skins, menu icons, some Clash of Clans). My `import-old` didn't have them and I replaced the whole folder. I have put them back in my own `public/` from gh-pages `f3fe4db3`, and from now on I copy a build over the old gh-pages files, so pictures that only the old site has stay.
+- Lobby now also has "Before you start" and a challenge picker, like gta-5's.
 - Shared part change: `Page` and `YourButtons` take an optional `xboxName`, so a game with no Xbox version can call that key "Xbox controller on PC". Nothing changes for a game that leaves it out.
 - I made triple-a from main at 5048c19 because it wasn't there.
 

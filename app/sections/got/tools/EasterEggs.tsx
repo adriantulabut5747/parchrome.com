@@ -1,17 +1,17 @@
 // Easter eggs: the three PlayStation shrines on Iki with their answers, the Sucker Punch nods, and the hidden altars.
-import { Btn, PuzzleCard, Section } from '~/sections/aaa';
-import { ART, GotPage, sources } from '../core';
+import { Btn, mapLink, PuzzleCard, Section } from '~/sections/aaa';
+import { ART, GOT, GotPage, sources } from '../core';
 import SRC from '../data/sources.json';
 
 const SHRINES = [
-  { id: 'egg-blood-stained', title: 'Blood-Stained Shrine', nod: 'Bloodborne', where: 'The west coast of Iki.',
-    answer: <>Wear <b>Kensei Armor</b>, arrive hurt, then <b>heal</b> in front of the statue.</>,
+  { id: 'forgotten-shrine-iki-3', title: 'Blood-Stained Shrine', nod: 'Bloodborne', where: 'The west coast of Iki.',
+    answer: <>Wear <b>Kensei Armor</b>, arrive hurt, then <b>heal</b> at the statue.</>,
     how: 'An easy way to arrive hurt is a short fall on the way down to the shrine.', gets: 'Yharnam Vestments, a new look for Kensei Armor, and the Yharnam Helm.' },
-  { id: 'egg-shrine-of-ash', title: 'Shrine of Ash', nod: 'God of War', where: 'The east coast of Iki.',
-    answer: <>Wear <b>Sakai Clan Armor</b>, switch to <b>Stone stance</b>, then draw your sword with the gesture, not an attack, in front of the statue.</>,
+  { id: 'forgotten-shrine-iki-1', title: 'Shrine of Ash', nod: 'God of War', where: 'The east coast of Iki.',
+    answer: <>Wear <b>Sakai Clan Armor</b>, switch to <b>Stone stance</b>, then draw your sword with the gesture, not an attack, at the statue.</>,
     how: 'On a PlayStation pad the sword is drawn with a swipe on the touchpad. The game shows the gesture when you stand close.', gets: 'The Ghost of Sparta look for Sakai Clan Armor, the Helm of War and the Spartan mask.' },
-  { id: 'egg-shrine-in-shadow', title: 'Shrine in Shadow', nod: 'Shadow of the Colossus', where: "Iki's south coast, by Buddha's Footprints.",
-    answer: <>Wear <b>Ghost Armor</b> and throw a <b>smoke bomb</b> in front of the statue.</>,
+  { id: 'forgotten-shrine-iki-2', title: 'Shrine in Shadow', nod: 'Shadow of the Colossus', where: "Iki's south coast, by Buddha's Footprints.",
+    answer: <>Wear <b>Ghost Armor</b> and throw a <b>smoke bomb</b> at the statue.</>,
     how: 'Any smoke bomb works; buy more from a merchant first if you are out.', gets: 'The Armor of the Colossus look for Ghost Armor and the Mask of the Colossus.' },
 ];
 
@@ -28,9 +28,9 @@ const ALTARS = ['Kechi Fishing Village, at the river dock (Izuhara)', "Tadayori'
 export function EasterEggs() {
   return (
     <GotPage title="Easter eggs" art={ART('temple')} intro="Three riddle shrines on Iki that unlock armor from other PlayStation games, nods to Sly Cooper and inFAMOUS, and the hidden altars." sources={sources(SRC.eastereggs)}>
-      <Section id="shrines" title="PlayStation shrines on Iki" sub="Each riddle points to one armor and one thing to do in front of the statue. The rewards are new looks; the perks stay the same.">
+      <Section id="shrines" title="PlayStation shrines on Iki" sub="Each riddle points to one armor and one thing to do at the statue. The rewards are new looks; the perks stay the same.">
         <div className="got-puz">{SHRINES.map(s => (
-          <PuzzleCard key={s.id} id={s.id} title={s.title} answer={s.answer} landmark={`${s.where} A nod to ${s.nod}.`} gets={s.gets} steps={[s.how]} tick />
+          <PuzzleCard key={s.id} id={s.id} title={s.title} answer={s.answer} landmark={`${s.where} A nod to ${s.nod}.`} gets={s.gets} steps={[s.how]} shot={s.id} map={mapLink(GOT, s.id)} tick />
         ))}</div>
       </Section>
       <Section id="nods" title="Nods to Sucker Punch's own games" sub="The studio behind Ghost of Tsushima also made Sly Cooper and inFAMOUS.">

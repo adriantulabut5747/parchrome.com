@@ -39,9 +39,9 @@ export function Checklist() {
             </li>
           );
         })}</ul>
-        <p className="aa-note got-gap">Also counted, but not pinned: 40 records, 50 Mongol artifacts and 80 banners on Tsushima, and 25 Records of Iki. Wear the Traveler's Attire and the controller buzzes when you are near one.</p>
+        <p className="aa-note got-gap">Also counted, but not pinned: 40 records, 50 Mongol artifacts and 80 banners on Tsushima, and 25 Records of Iki. Three more haiku are written during tales, not at a spot on the map. Wear the Traveler's Attire and the controller buzzes when you are near one.</p>
       </Section>
-      <Section id="trophies" title="Every trophy" sub="Tick what you have; the ticks stay on this device. Steam figures were read on Dec 25, 2026, where Steam shows them.">
+      <Section id="trophies" title="Every trophy" sub="Tick what you have; the ticks stay on this device. The percent is the share of Steam players who have it, for the 26 we could read in December 2026.">
         <div className="aa-tools"><Search what="trophies" value={q} set={setQ} /><Seg label="Which" items={GROUPS} value={g} pick={setG} /></div>
         <p className="got-tr-sum" aria-live="polite"><b>{got}</b> of {list.length} ticked</p>
         {list.length ? <ul className="aa-box got-tr">{list.map(t => (

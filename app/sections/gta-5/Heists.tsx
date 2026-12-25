@@ -9,7 +9,6 @@ const SOURCES = [
   ['The game’s own scripts: crew, cuts, skills', 'https://github.com/calamity-inc/GTA-V-Decompiled-Scripts'], ['GTA Wiki: The Jewel Store Job', 'https://gta.wiki/w/The_Jewel_Store_Job'], ['GTA Wiki: The Paleto Score', 'https://gta.wiki/w/The_Paleto_Score'], ['GTA Wiki: The Bureau Raid', 'https://gta.wiki/w/The_Bureau_Raid'], ['GTA Wiki: The Big Score', 'https://gta.wiki/w/The_Big_Score_(GTA_V)'], ['GTA BOOM: heists guide', 'https://www.gtaboom.com/GTA_5_Heists_Guide_(Story_Mode)'],
 ] as const;
 type Picks = Record<string, Pick>;
-const NONE: Picks = {};
 const cash = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
 const best = (h: Heist): Pick => ({ plan: h.plan, crew: h.best });
 
@@ -29,8 +28,11 @@ const Skills = ({ m }: { m: Member }) => <dl className="g5-skill">{m.skills.map(
 const Level = ({ n }: { n: number }) => <span className={'g5-lv is-' + Math.min(2, n)}><i /><i /><i />{levelName(n)}</span>;
 const JOBS: [Job, string, string][] = [['gunman', 'Gunmen', 'Only needed where bullets fly. A weak one can die, and a dead one costs half of his cut on top.'], ['hacker', 'Hackers', 'Rickie does the job for a fraction of the price.'], ['driver', 'Drivers', 'The one place where a weak pick costs you half of the last heist.']];
 
+/** The page opens on the best crews, so there is something to look at and to change. */
+const BEST: Picks = Object.fromEntries(HEISTS.map(x => [x.id, best(x)]));
+
 export function Heists() {
-  const [picks, save] = useStored<Picks>('pc-aaa-gta-5-heists', NONE), [at, go] = useState(HEISTS[0].id), [slot, setSlot] = useState(-1);
+  const [picks, save] = useStored<Picks>('pc-aaa-gta-5-heists', BEST), [at, go] = useState(HEISTS[0].id), [slot, setSlot] = useState(-1);
   const all = runAll(picks), h = HEISTS.find(x => x.id === at)!, { res, pick, used, gone } = all[h.id], plan = h.plans.find(p => p.id === pick.plan)!, n = HEISTS.indexOf(h);
   const set = (p: Pick) => save(v => ({ ...v, [h.id]: p }));
   const choose = (id: string) => { set({ plan: pick.plan, crew: plan.slots.map((_, i) => (i === slot ? id : pick.crew[i] === id ? '' : pick.crew[i])) }); setSlot(-1); };
@@ -39,7 +41,7 @@ export function Heists() {
   const job = slot >= 0 ? plan.slots[slot]?.job : undefined, options = CREW.filter(c => c.job === job && c.from <= n);
   return (
     <GtaPage pic="heists" at="50% 24%" title="Heist planner" intro="Pick a plan and a crew, and see to the dollar what Michael, Franklin and Trevor take home." sources={SOURCES} noButtons noSpoilers>
-      <Section id="plan" title="Plan it" sub="In the order of the story. Your picks stay on this device." act={<Key icon="check" onClick={() => save(Object.fromEntries(HEISTS.map(x => [x.id, best(x)])))}>Best crew for all five</Key>}>
+      <Section id="plan" title="Plan it" sub="It opens with the best crews. Tap a name to change it, and see what that costs." act={HEISTS.some(x => { const b = best(x), v = all[x.id].pick; return v.plan !== b.plan || b.crew.some((c, i) => v.crew[i] !== c); }) ? <Key onClick={() => save(BEST)}>Back to the best crews</Key> : undefined}>
         <Seg label="Heist" items={HEISTS.map(x => [x.id, x.short] as const)} value={at} pick={go} className="g5-tabs" />
         <div className="g5-plan" key={h.id}>
           <div className="g5-plan-l">
@@ -80,7 +82,7 @@ export function Heists() {
         <Fold title="Can I play a heist again" sub="Yes, but only for fun.">From the pause menu you can replay it with another crew. The money and the crew’s experience of your own story stay as they were the first time.</Fold>
         <Fold title="Do I lose Packie or Taliana if I miss them" sub="Yes, so save first.">Both come from events on the road that happen when you pass. If Packie gets caught, or Taliana’s timer runs out, they are gone. Save, drive by, and load again if it goes wrong.</Fold>
         <Fold title="What should I do with the money" sub="Wait for Lester’s last four jobs.">Do them after The Big Score, when all three have about $40 million to put into the right stock. <a className="aa-link" {...to('/gta-5/tools/stocks')}>Open the stock market tool<Icon n="go" /></a></Fold>
-        <div className="g5-gap"><Spoiler what="Who can still use the money at the end">With the third ending, called The Third Way, all three live and keep what they have. In the other two endings one of them dies, and his money goes to the two who are left. <a className="aa-link" {...to('/gta-5/guides/endings')}>Read about the endings<Icon n="go" /></a></Spoiler></div>
+        <div className="g5-gap"><Spoiler what="Who can still use the money at the end">With the third ending, called The Third Way, all three live and keep what they have. In the other two one of them dies. Trevor’s share is split between the two who are left, and Michael’s goes to his family. <a className="aa-link" {...to('/gta-5/guides/endings')}>Read about the endings<Icon n="go" /></a></Spoiler></div>
       </Section>
 
       <Sheet open={slot >= 0} close={() => setSlot(-1)} label="Pick a crew member" wide>

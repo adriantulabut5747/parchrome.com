@@ -12,7 +12,7 @@ const TOP = ['first-hours', 'mistakes', 'money', 'endings', 'gold-medals', 'epsi
 
 export function Lobby() {
   return (
-    <Page game={GTA} checked={CHECKED} sources={SOURCES} noButtons noSpoilers hero={
+    <Page game={GTA} checked={CHECKED} sources={SOURCES} hero={
       <Hero name="Grand Theft" red="Auto V" art="/aaa/gta-5/hero.webp" phone="/aaa/gta-5/hero-phone.webp" at="100% 100%"
         text="Three criminals, one city and a map full of secrets. Find every collectible, plan the best heists and finish the story your way."
         keys={[['Browse tools', '/gta-5/tools/'], ['Open the map', '/gta-5/map']]}

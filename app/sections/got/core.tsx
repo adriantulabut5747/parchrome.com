@@ -1,7 +1,8 @@
 // What every Ghost of Tsushima page shares: the game's key, the day its facts were checked, the official pictures and
 // one Page wrapper that names the middle buttons "Xbox controller on PC" (the game never came out on Xbox).
 import type { ReactNode } from 'react';
-import { Page, type PageProps, type Photo, type Source } from '~/sections/aaa';
+import { Guide, Page, to, type GuidePart, type PageProps, type Photo, type Source } from '~/sections/aaa';
+import SRC from './data/sources.json';
 import './got.css';
 
 export const GOT = 'ghost-of-tsushima';
@@ -9,15 +10,12 @@ export const HOME = '/ghost-of-tsushima';
 export const CHECKED = '2026-12-25';
 export const XBOX = 'Xbox controller on PC';
 
-/** Sony's own pictures from the PlayStation Store page of the Director's Cut, served by Sony at the size asked for. */
-const ps = (id: string) => `https://image.api.playstation.com/vulcan/ap/rnd/202106/2421/${id}.jpg`;
-export const pic = (id: string, w = 1920) => `${ps(id)}?w=${w}`;
+/** Sony's own pictures from the PlayStation Store page of the Director's Cut, cut free of the black film bars Sony
+ *  put around them, in public/aaa/ghost-of-tsushima/photos: the full one and a small one ("-s", 720 wide). */
+export const P = { bridge: 'bridge', lilies: 'lilies', coast: 'coast', ride: 'ride', duel: 'duel', temple: 'temple' } as const;
+export const pic = (k: keyof typeof P, small = false) => `/aaa/ghost-of-tsushima/photos/${P[k]}${small ? '-s' : ''}.webp`;
 export const SONY = { name: 'Sony Interactive Entertainment, PlayStation Store', href: 'https://store.playstation.com/en-us/concept/235227' };
-export const P = {
-  bridge: '9aEkJHtCUpzrb2Q0AnCVIcnP', lilies: 'l5YvmKvdOEQWtZhG8OvzuUZ3', coast: 'PwmZsqd06reQh2PeKCAcsTP6',
-  ride: 'X3sBXPnfS1siCnwBuH3MbZgJ', duel: 'Xx08FFrFWxL8cXVxmGMaMRe1', temple: 'QrheFgIhKj2VW7FrQgpDOdcD',
-} as const;
-const photo = (k: keyof typeof P, alt: string): Photo => ({ src: pic(P[k]), small: pic(P[k], 800), alt });
+const photo = (k: keyof typeof P, alt: string): Photo => ({ src: pic(k), small: pic(k, true), alt });
 export const PHOTOS: Photo[] = [
   photo('lilies', 'Jin in a straw hat stands in a field of red spider lilies at sunset, a torii gate and riders beyond'),
   photo('bridge', 'Jin in a straw hat and cape crosses a rope bridge under purple wisteria'),
@@ -27,7 +25,7 @@ export const PHOTOS: Photo[] = [
   photo('temple', 'A temple courtyard with a great bronze Buddha, raked gravel and red maples'),
 ];
 /** The art of each page's banner, one of Sony's pictures. */
-export const ART = (k: keyof typeof P) => pic(P[k], 1600);
+export const ART = (k: keyof typeof P) => pic(k);
 
 type GotProps = Omit<PageProps, 'game' | 'checked' | 'xboxName'> & { checked?: string; children: ReactNode };
 /** A Ghost of Tsushima page: the shared Triple A frame with this game's settings. */
@@ -41,6 +39,9 @@ const SITE: Record<string, string> = {
   'sportskeeda.com': 'Sportskeeda', 'fandom.com': 'Ghost of Tsushima fan wiki', 'collider.com': 'Collider', 'segmentnext.com': 'SegmentNext', 'playstation.com': 'PlayStation',
   'nexusmods.com': 'Nexus Mods', 'nixxes.com': 'Nixxes', 'steamdb.info': 'SteamDB', 'wikipedia.org': 'Wikipedia', 'twinfinite.net': 'Twinfinite', 'kotaku.com': 'Kotaku',
   'gameskinny.com': 'GameSkinny', 'steamdeckhq.com': 'Steam Deck HQ', 'digitec.ch': 'Digitec', 'beebom.com': 'Beebom', 'pcgamer.com': 'PC Gamer', 'epicgames.com': 'Epic Games Store',
+  'medium.com': 'SuperJump', 'tomsguide.com': "Tom's Guide", 'svg.com': 'SVG', 'siliconera.com': 'Siliconera', 'culturedvultures.com': 'Cultured Vultures', 'dotesports.com': 'Dot Esports',
+  'avclub.com': 'The A.V. Club', 'usgamer.net': 'USgamer', 'hyperx.com': 'HyperX', 'tvtropes.org': 'TV Tropes', 'androidcentral.com': 'Android Central', 'gamespark.jp': 'Game*Spark',
+  'progameguides.com': 'Pro Game Guides', 'gematsu.com': 'Gematsu', 'gameinformer.com': 'Game Informer', 'keyboardista.pages.dev': 'Keyboardista', 'tutorialtactic.com': 'TutorialTactic',
   'gamingonlinux.com': 'GamingOnLinux', 'primagames.com': 'Prima Games', 'gamerant.com': 'Game Rant', 'shacknews.com': 'Shacknews', 'inverse.com': 'Inverse',
 };
 /** A source's name from its address: the site, then the page's own words. */
@@ -51,3 +52,10 @@ export function named(url: string): Source {
 }
 /** Sources from a data file's list of addresses, one per page, sorted by site. */
 export const sources = (urls: readonly string[]) => [...new Map(urls.map(x => [x.toLowerCase().replace(/^https:\/\/(www\.)?/, ''), x])).values()].map(named).sort((a, b) => a[0].localeCompare(b[0]));
+
+type GuideProps = Omit<PageProps, 'game' | 'checked' | 'xboxName' | 'children' | 'hero' | 'sources'> & { parts: readonly GuidePart[]; lead?: ReactNode; after?: ReactNode; checked?: string; sources: readonly number[] };
+/** A Ghost of Tsushima guide. `sources` are places in data/sources.json's guides list. */
+export const GotGuide = ({ checked = CHECKED, sources: n, ...p }: GuideProps) => <Guide game={GOT} checked={checked} xboxName={XBOX} sources={sources(n.map(i => SRC.guides[i]))} {...p} />;
+
+/** A link inside this game: <Go href="guides/lethal">, with the site's base path on the test site. */
+export const Go = ({ href, children }: { href: string; children: ReactNode }) => <a {...to(href.startsWith('/') || href.startsWith('http') ? href : `${HOME}/${href}`)}>{children}</a>;
