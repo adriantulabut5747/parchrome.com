@@ -98,7 +98,8 @@
 .eld-stack > * + * { margin-top: 0; }
 .eld-find { position: relative; }
 .eld-got { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.eld-got > span { display: inline-flex; align-items: center; gap: 9px; min-height: 34px; }
+.eld-got > span { display: inline-flex; align-items: center; gap: 9px; }
+.eld-got > span:has(.eld-pic) { min-height: 34px; }
 .aa-puz dl div:has(.eld-got .eld-pic) dt { padding-top: 7px; }
 .eld-spot { position: relative; display: block; overflow: hidden; border-radius: 8px; background: #26231d; box-shadow: 0 0 0 2px var(--lb-edge); }
 .eld-spot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
