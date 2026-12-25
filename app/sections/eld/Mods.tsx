@@ -2,7 +2,7 @@
 import { Fold, Key, Missable, ModList, Page, Paste, Section, Steps } from '~/sections/aaa';
 import './eld.css';
 import { CHECKED, ELD } from './data';
-import { MODS, PACKS } from './mods';
+import { MODS, PACKS } from './modList';
 
 const SOURCES = [
   ['Nexus Mods: the page of each mod', 'https://www.nexusmods.com/eldenring/mods/510'], ['Seamless Co-op: how to install it', 'https://ersc-docs.github.io/how-to-install-and-update'], ['Seamless Co-op: with other mods', 'https://ersc-docs.github.io/seamless-modding/'],

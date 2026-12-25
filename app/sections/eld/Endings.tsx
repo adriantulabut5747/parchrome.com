@@ -2,7 +2,7 @@
 import { Icon, Missable, Page, Section, Spoiler, Steps, Tips, to, useSpoilers } from '~/sections/aaa';
 import { Done, mapPin, Pic } from './bits';
 import { CHECKED, ELD } from './data';
-import { mustIds, QUESTS } from './quests';
+import { mustIds, QUESTS } from './questList';
 
 const SOURCES = [
   ['PC Gamer: the best endings', 'https://pcgamer.com/uk/best-elden-ring-ending-good-secret'], ['RPG Site: how to get every ending', 'https://rpgsite.net/feature/12474-elden-ring-endings-guide-how-to-get-every-ending'],

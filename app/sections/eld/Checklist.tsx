@@ -5,7 +5,7 @@ import { Tick } from './bits';
 import { CUPS } from './cups';
 import { CHECKED, ELD } from './data';
 import { BOARD, cupHow, cupHref, cupName, groups, questEnd } from './hundred';
-import { mustIds, QUESTS } from './quests';
+import { mustIds, QUESTS } from './questList';
 
 export const LIST_SOURCES = [
   ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'], ['MapGenie: Elden Ring', 'https://mapgenie.io/elden-ring'],

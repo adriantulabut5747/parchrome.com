@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Icon, Key, Page, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Pic, PinGo, Row, Tick } from './bits';
-import { BUILDS, CAPS, CLASSES, levelFor, type Build, type Pick } from './builds';
+import { BUILDS, CAPS, CLASSES, levelFor, type Build, type Pick } from './buildList';
 import { byName, Eight } from './Classes';
 import { CHECKED, ELD } from './data';
 import { cover, needs } from './gear';

@@ -1,5 +1,5 @@
 import { At, EldGuide, L } from './bits';
-import { RUNES } from '../areas';
+import { RUNES } from '../areaList';
 
 export const Farming = () => (
   <EldGuide slug="farming" next={['levels', 'flasks', 'hidden-places']}

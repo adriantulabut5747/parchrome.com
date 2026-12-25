@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Missable, useSpoilers, useTicks } from '~/sections/aaa';
 import { Tick } from '../bits';
 import { cover, GEAR } from '../gear';
-import { MOMENT, QUESTS, stepId } from '../quests';
+import { MOMENT, QUESTS, stepId } from '../questList';
 import { At, EldGuide, L } from './bits';
 
 /** The quests that a moment ends, from the same list as the Quests page. A quest whose last step you ticked is crossed out. */

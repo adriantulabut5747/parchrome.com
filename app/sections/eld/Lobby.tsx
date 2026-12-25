@@ -34,7 +34,7 @@ export function Lobby() {
         keys={[['Browse tools', '/elden-ring/tools/'], ['Open the map', '/elden-ring/map']]}
         strip={[['30 million+', 'copies sold'], ['96', 'on Metacritic, PS5'], ['207', 'bosses, with the expansion'], ['Feb 2022', 'first released']]} />
     }>
-      <Section id="tools" title="Every tool" sub="Free, with nothing to install."><ToolIndex /></Section>
+      <Section id="tools" title="Every tool" sub="Free, with nothing to install." all={['All tools', '/elden-ring/tools/']}><ToolIndex /></Section>
       <Section id="guides" title="Newest guides" sub="In plain words, checked in two places." all={['All guides', '/elden-ring/guides/']}><GuideCards guides={READ.map(g => card(find(g)))} /></Section>
       <Section id="before" title="Before you start" sub="Four things for the first hour. No spoilers." all={['The first five hours', '/elden-ring/guides/first-hours']}><div className="eld-four"><Tips tips={START} /></div></Section>
       <Section id="stops" title="Where players stop" sub="The share of Steam players who beat each one. The lower it is, the more people gave up there."><Stops stops={STOPS} /></Section>

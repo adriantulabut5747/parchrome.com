@@ -1,7 +1,7 @@
 // The Elden Ring map page.
 import { GameMap, Page, Section, Tips } from '~/sections/aaa';
 import { CHECKED, ELD } from './data';
-import { KINDS, PINS, SHEETS } from './map';
+import { KINDS, PINS, SHEETS } from './mapData';
 
 const SOURCES = [
   ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'], ['MapGenie: Elden Ring', 'https://mapgenie.io/elden-ring'],

@@ -7,7 +7,7 @@ import { CHECKED, ELD } from './data';
 import IDS from './data/saveids.json';
 import { cups, groups } from './hundred';
 import { useMine } from './Mine';
-import { QUESTS, stepId } from './quests';
+import { QUESTS, stepId } from './questList';
 import { readSave, type Character } from './save';
 
 const ids = IDS as unknown as SaveIds, n = (v: number) => v.toLocaleString('en-US');

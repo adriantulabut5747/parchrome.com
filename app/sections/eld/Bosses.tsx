@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Fold, Hush, Icon, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Done, Hurt, Hurts, Pic, PinGo, Row, Tick } from './bits';
-import { AREAS, BOSSES, KINDS, REMS, type Boss } from './bosses';
+import { AREAS, BOSSES, KINDS, REMS, type Boss } from './bossList';
 import { CHECKED, ELD } from './data';
 import { BEAT } from './guides/list';
 

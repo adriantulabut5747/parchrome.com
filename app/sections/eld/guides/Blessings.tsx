@@ -1,6 +1,6 @@
 import { useTicks } from '~/sections/aaa';
-import { SHADOW } from '../areas';
-import { PINS } from '../map';
+import { SHADOW } from '../areaList';
+import { PINS } from '../mapData';
 import { Tick } from '../bits';
 import { At, EldGuide, L } from './bits';
 

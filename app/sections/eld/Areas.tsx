@@ -1,7 +1,7 @@
 // Tools: the areas in order with a level for each, early runes, Great Runes, upgrade stones, and the way into the expansion.
 import { useState } from 'react';
 import { Hush, Icon, Page, Section, Seg, Steps, Tips, to, useTicks } from '~/sections/aaa';
-import { BELLS, GREAT, HAVE, inArea, LANDS, pinName, RUNES, SHADOW, STONES, WHET, type Area } from './areas';
+import { BELLS, GREAT, HAVE, inArea, LANDS, pinName, RUNES, SHADOW, STONES, WHET, type Area } from './areaList';
 import { mapPin, PinGo, Row, Tick } from './bits';
 import { CHECKED, ELD } from './data';
 

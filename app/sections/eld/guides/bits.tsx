@@ -1,7 +1,7 @@
 // What every Elden Ring guide is built from: the page around it, a boss at a glance, and a table of moves.
 import type { ReactNode } from 'react';
 import { Guide, GuideCards, Hush, Icon, Section, to, useSpoilers, type GuidePart, type Source } from '~/sections/aaa';
-import { BOSSES, KINDS } from '../bosses';
+import { BOSSES, KINDS } from '../bossList';
 import { Hurts, mapPin, Row, Tick } from '../bits';
 import { ELD } from '../data';
 import { card, find } from './list';

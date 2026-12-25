@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Page, Section, Seg, Tips } from '~/sections/aaa';
 import { Pic } from './bits';
-import { BUILDS, CLASSES, EIGHT, levelFor, type Class } from './builds';
+import { BUILDS, CLASSES, EIGHT, levelFor, type Class } from './buildList';
 import { CHECKED, ELD } from './data';
 import { GEAR } from './gear';
 

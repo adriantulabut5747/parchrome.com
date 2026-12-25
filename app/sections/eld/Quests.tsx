@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Hush, Icon, None, Page, Search, Section, Seg, Tips, useSpoilers, useTicks } from '~/sections/aaa';
 import { Pic, PinGo } from './bits';
 import { CHECKED, ELD } from './data';
-import { canMiss, GROUPS, MOMENT, MOMENTS, mustIds, plain, QUESTS, stepId, type Quest, type Step } from './quests';
+import { canMiss, GROUPS, MOMENT, MOMENTS, mustIds, plain, QUESTS, stepId, type Quest, type Step } from './questList';
 
 const SOURCES = [
   ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'], ['MapGenie: Elden Ring', 'https://mapgenie.io/elden-ring'],

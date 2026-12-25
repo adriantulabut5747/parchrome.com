@@ -5,7 +5,7 @@ import { CUPS, LEGENDS, type Cup } from './cups';
 import BOOKS from './data/books.json';
 import RAW from './data/pins.json';
 import { cover, GEAR, type Gear, type Kind } from './gear';
-import { mustIds, QUESTS } from './quests';
+import { mustIds, QUESTS } from './questList';
 
 interface Pin { id: string; kind: string; name: string; how: string; gets?: string }
 interface Book { id: string; n: string; w: string; g?: string; to?: string }

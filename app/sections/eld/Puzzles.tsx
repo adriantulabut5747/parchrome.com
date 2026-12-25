@@ -4,8 +4,8 @@ import { Icon, Key, Missable, None, Page, PuzzleCard, Search, Section, Seg, Shot
 import { Done, mapPin, Pic, PinGo, Tick, useFind } from './bits';
 import { CLIPS } from './clips';
 import { CHECKED, ELD } from './data';
-import { PINS } from './map';
-import { COPIES, PAINTINGS, RIDDLES, type Got, type Painting, type Riddle } from './puzzles';
+import { PINS } from './mapData';
+import { COPIES, PAINTINGS, RIDDLES, type Got, type Painting, type Riddle } from './puzzleList';
 import { Spot } from './Spot';
 
 const SOURCES = [
