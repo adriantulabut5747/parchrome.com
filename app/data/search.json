@@ -571,7 +571,10 @@
         {"name": "GTA 5 Secrets", "tags": "UFOs, the ghost, the mural and the Hatch", "link": "/gta-5/tools/secrets", "k": "gta5 secrets"},
         {"name": "GTA 5 Murder Mystery", "tags": "Solved step by step, with the reward", "link": "/gta-5/tools/murder-mystery", "k": "gta5 murder mystery"},
         {"name": "GTA 5 Mods", "tags": "The best ones, and three ready packs", "link": "/gta-5/tools/mods", "k": "gta5 mods"},
-        {"name": "GTA 5 Save Check", "tags": "See what you still miss for 100%", "link": "/gta-5/tools/save-check", "k": "gta5 save check"}
+        {"name": "GTA 5 Can I Run It", "tags": "Check your PC, and pick Legacy or Enhanced", "link": "/gta-5/tools/can-i-run-it", "k": "gta5 can i run it"},
+        {"name": "GTA 5 Fix My Game", "tags": "Crashes, stutter, weak PCs and Steam Deck", "link": "/gta-5/tools/fix", "k": "gta5 fix my game"},
+        {"name": "GTA 5 Save Check", "tags": "See what you still miss for 100%", "link": "/gta-5/tools/save-check", "k": "gta5 save check"},
+        {"name": "GTA 5 Save Files", "tags": "Where your saves are, and how to swap them", "link": "/gta-5/tools/save-files", "k": "gta5 save files"}
       ]
     },
     {
@@ -587,7 +590,8 @@
     {
       "name": "Ghost of Tsushima", "game": "ghost-of-tsushima", "icon": "/aaa/ghost-of-tsushima/icon.webp",
       "pages": [
-        {"name": "Ghost of Tsushima Lobby", "tags": "Map · Mythic Tales · Duels · Armor", "link": "/ghost-of-tsushima/", "k": "ghost of tsushima got jin sakai sucker punch directors cut iki island"}
+        {"name": "Ghost of Tsushima Lobby", "tags": "Map · Mythic Tales · Duels · Armor", "link": "/ghost-of-tsushima/", "k": "ghost of tsushima got jin sakai sucker punch directors cut iki island"},
+        {"name": "Ghost of Tsushima Map", "tags": "Fox dens · Hot springs · Bamboo strikes", "link": "/ghost-of-tsushima/map", "k": "collectibles locations inari shrines haiku lighthouses pillars of honor iki sanctuaries archery"}
       ]
     },
     {

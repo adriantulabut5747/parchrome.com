@@ -56,6 +56,9 @@ export default [
     route('gta-5/tools/murder-mystery', 'routes/gta-5/tools/murder-mystery.tsx', { id: 'gta-5-murder-mystery' }),
     route('gta-5/tools/mods', 'routes/gta-5/tools/mods.tsx', { id: 'gta-5-mods' }),
     route('gta-5/tools/save-check', 'routes/gta-5/tools/save-check.tsx', { id: 'gta-5-save-check' }),
+    route('gta-5/tools/can-i-run-it', 'routes/gta-5/tools/can-i-run-it.tsx', { id: 'gta-5-can-i-run-it' }),
+    route('gta-5/tools/save-files', 'routes/gta-5/tools/save-files.tsx', { id: 'gta-5-save-files' }),
+    route('gta-5/tools/fix', 'routes/gta-5/tools/fix.tsx', { id: 'gta-5-fix' }),
   ]),
   layout('routes/eld/layout.tsx', [
     route('elden-ring', 'routes/eld/lobby.tsx', { id: 'elden-ring-lobby' }),
@@ -75,6 +78,7 @@ export default [
   ]),
   layout('routes/got/layout.tsx', [
     route('ghost-of-tsushima', 'routes/got/lobby.tsx', { id: 'got-lobby' }),
+    route('ghost-of-tsushima/map', 'routes/got/map.tsx', { id: 'got-map' }),
   ]),
   layout('routes/gi/layout.tsx', [
     route('genshin-impact', 'routes/gi/tool.tsx', { id: 'gi-lobby' }),

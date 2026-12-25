@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 00:27 UTC
+Last active: 2026-12-25 00:34 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -14,9 +14,10 @@ Last active: 2026-12-25 00:27 UTC
 - The Map: /elden-ring/map, 927 pins on the three official maps
 - Test site updated 00:04 UTC
 - Tools, all bosses: /elden-ring/tools/bosses (207 bosses, 25 remembrances and what they trade for)
+- Tools, all quests: /elden-ring/tools/quests (49 quests, 302 steps, and a check before each big moment that closes some)
 
 ## Doing now
-- Tools: the quests page (all 49 written), then endings, puzzles, classes, builds, items, areas, checklist, save check, save files, mods, fixes
+- Tools: the endings and the puzzles (towers, flames, paintings, hero's graves, forges and every fake wall), then classes, builds, items, areas, checklist, save check, save files, mods, fixes
 
 ## Next
 - The rest of Tools, then Guides
