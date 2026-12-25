@@ -1,6 +1,8 @@
+ALL DONE
+
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 02:30 UTC
+Last active: 2026-12-25 02:49 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -16,15 +18,10 @@ Last active: 2026-12-25 02:30 UTC
 - Fixed on the way: side menu names cut beside the scroll bar, cards left alone in a last row on wide screens, a sixth lobby photo alone on its row, Tsushima and Iki counts mixed, the trophy filter called Platinum, Legends sold as part of the game on PC (it is a free add-on since Patch 8).
 
 ## Doing now
-- Waiting to update the test site at 02:43 UTC (an hour after the last update), then ALL DONE.
+- Nothing. Test site updated at 02:47 UTC from triple-a 9fbc95ed with every Ghost of Tsushima page.
 
 ## Next
-1. Research and data (app/sections/got/data/*), every number checked in two places.
-2. Lobby (/ghost-of-tsushima).
-3. Map (/ghost-of-tsushima/map).
-4. Tools (/ghost-of-tsushima/tools and its pages).
-5. Guides (/ghost-of-tsushima/guides, 12 or more).
-6. Test, /rate every page, README, test site.
+- Only what needs Adrian: in-game screenshots for the empty slots, the Epic save folder's last part, and real ready-made saves.
 
 ## What I picked
 - No card left alone in a last row: my pages carry the class got-page, and tips, armor cards, duels, packs and save files go three across only when the count fills every row, else two with an odd last one full width. Five lobby photos fill the gallery's two rows. New players' guides go four across.
