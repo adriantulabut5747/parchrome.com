@@ -618,7 +618,11 @@
         {"name": "Elden Ring Best builds", "tags": "Bleed · Strength · Magic", "link": "/elden-ring/tools/builds", "k": "build builds best bleed strength dexterity magic faith dragon intelligence arcane soft cap stats early late"},
         {"name": "Elden Ring Where to go next", "tags": "Levels · Runes · Stones · DLC", "link": "/elden-ring/tools/areas", "k": "progression route order level recommended where to go next rune farm smithing stone bell bearing whetblade great rune start dlc shadow of the erdtree scadutree blessing"},
         {"name": "Elden Ring 100% checklist", "tags": "Bosses · Graces · Achievements", "link": "/elden-ring/tools/checklist", "k": "checklist 100% completion achievements trophies platinum tick list graces bosses talismans cookbooks paintings missable"},
-        {"name": "Elden Ring Save check", "tags": "PC saves · Free · On your device", "link": "/elden-ring/tools/save-check", "k": "save file check checker reader sl2 er0000 missing progress tracker completion analyzer"}
+        {"name": "Elden Ring Save check", "tags": "PC saves · Free · On your device", "link": "/elden-ring/tools/save-check", "k": "save file check checker reader sl2 er0000 missing progress tracker completion analyzer"},
+        {"name": "Elden Ring What is it for", "tags": "Quest items · Keys · Runes", "link": "/elden-ring/tools/what-for", "k": "what is it for item use who to give deathroot larval tear stonesword key rune arc remembrance bell bearing shabriri grape seedbed curse celestial dew"},
+        {"name": "Elden Ring Mods", "tags": "Seamless Co-op · Convergence", "link": "/elden-ring/tools/mods", "k": "mod mods nexus seamless co-op convergence reforged randomizer fog gate easy mode pause camera glorious merchant me3 mod loader anti cheat"},
+        {"name": "Elden Ring Save files", "tags": "Folder · Backup · Steam ID", "link": "/elden-ring/tools/save-files", "k": "save file location er0000.sl2 appdata backup steam id download corrupted co2"},
+        {"name": "Elden Ring Fix my game", "tags": "Stutter · Steam Deck · Anti-cheat", "link": "/elden-ring/tools/fix", "k": "fix crash stutter fps low performance settings steam deck easy anti cheat inappropriate activity white screen controller won’t start launch"}
       ]
     },
     {
