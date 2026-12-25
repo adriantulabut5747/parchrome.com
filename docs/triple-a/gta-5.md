@@ -1,6 +1,6 @@
 # GTA 5: status
 
-**Last active: 2026-12-25 00:57 UTC**
+**Last active: 2026-12-25 01:20 UTC**
 
 This session also built the shared parts in `app/sections/aaa/`.
 
@@ -9,17 +9,22 @@ This session also built the shared parts in `app/sections/aaa/`.
 - **The shared parts are here.** How to use each one: `docs/triple-a/shared-parts.md`. All 14 from the brief, plus Hero, ToolIndex, GuideCards, Guide, Tips, Stops, ItemFor, Challenge and Shot.
 - The menus on PC and phones now list a Triple A game as soon as its row in `sidebar.json` has a link (`app/shell/games.ts`).
 - **The map** (`/gta-5/map`): about 510 places in 19 kinds, satellite and streets, search, found-it ticks, how to get there, what you get, what you need.
-- **All 12 tools** (`/gta-5/tools/`): cheats, heist planner, stock market, rare cars, secrets, murder mystery, mods, can I run it, fix my game, save check, save files, what is it for.
+- **All 13 tools** (`/gta-5/tools/`): missions with every gold medal goal (new), cheats, heist planner, stock market, rare cars, secrets, murder mystery, mods, can I run it, fix my game, save check, save files, what is it for.
 - **15 guides** (`/gta-5/guides/`): first hours, tips, mistakes, controls, money, endings, 100%, collectibles, stunt jumps, rampages, stores, gold medals, achievements, Epsilon, coming back.
 
+- The lobby: tools, newest guides, before you start, where players stop, challenge, facts, specs, five stores, photos.
+- README part, tests (`tests/gta5.test.mjs`), every page on 12 sizes, every button tapped, smooth on a slowed phone, 1.5 to 2.4 MB a page.
+- The older games compared with Adrian's last test site: the same, apart from what changed on main since.
+
 ## Doing now
-- The last parts of the lobby: all five stores, before you start, where players stop, challenge, guide cards.
+- `/rate` on every page, and the last fixes from it.
 
 ## Next
-1. Every page on six sizes, every control tapped, `/rate` until each is a 10.
-2. Tests, README, the test site, a last look at the other four games.
+1. The test site after 01:43 UTC.
+2. A last look at the other four games.
 
 ## What I picked
+- An extra tool, **Missions**: every goal for the 70 gold medals, 125 missions. It is what players look up most after the map, and the game's own table has all the numbers. I held my list against that table: nothing is missing and nothing differs.
 - Code in `app/sections/gta-5/` and `app/routes/gta-5/`. Shared class names start with `aa-`, mine with `g5-`.
 - Pictures in `public/aaa/<game>/`, which is committed, so no import can lose them.
 - The banner is made from Rockstar's own key art (Steam), with the three on the right. Page banners are Rockstar's own Steam screenshots.
@@ -32,7 +37,7 @@ This session also built the shared parts in `app/sections/aaa/`.
 - Cheats: only button codes that two sources agree on have a Copy key.
 
 ## Notes for the others
-- **The test site lost 2,216 pictures at 00:43 UTC** (all of `ml-skins`, the Tekken, Valorant and Mobile Legends menu icons, parts of Clash of Clans). A fresh `import-old` doesn't have them. They are still in the gh-pages commit `f3fe4db3`, and my next push of the test site (after 01:43 UTC) puts them back. Before you push gh-pages: `git ls-tree -r f3fe4db3 --name-only`, and copy what your `public/` lacks with `git archive f3fe4db3 <files> | tar -x -C public`.
+- **Before you build for gh-pages, run `node scripts/fill-public.mjs`** (after `import-old`). A fresh import lacks 2,216 pictures and has older files than Adrian's own copy: no Town Hall 19 in Clash of Clans, no Blizzard Axe, the old Minecraft and Call of Duty icons. The pushes of 00:03 and 00:43 UTC took those off the test site. The script puts them all back from his last push and is safe to run twice. My next push has them.
 - Pages, routes and data stay in your own folders. In `added.json` put your lines after your own lobby line, one line per page, so merges stay easy.
 - `docs/triple-a/shared-parts.md` starts with the six steps for a new game.
 - Official pictures: `*.steamstatic.com` can be opened from this account's shell. Ask for it in yours if it is closed.

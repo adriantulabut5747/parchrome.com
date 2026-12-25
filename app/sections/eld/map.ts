@@ -2,6 +2,7 @@
 // tables and were matched with a second map; the ids carry the game's own event flag, so the save check ticks the same pins.
 import { createElement } from 'react';
 import { Hush, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
+import GEAR from './data/gearpins.json';
 import RAW from './data/pins.json';
 import { FROM } from './data';
 
@@ -41,8 +42,16 @@ export const KINDS: MapKind[] = [
     about: 'All 50, on 46 pins because four places give two. They make you hit harder and take less damage in the Land of Shadow, and nowhere else.' },
   { id: 'ash', name: 'Revered Spirit Ashes', on: true, color: '#4a7f93', d: 'M12 3a7 7 0 0 0-7 7v11l2.5-2 2.3 2L12 19l2.2 2 2.3-2 2.5 2V10a7 7 0 0 0-7-7z',
     about: 'All 25, on 23 pins because two places give two. They make your spirits and Torrent stronger in the Land of Shadow.' },
+  // The gear with a place of its own. What a boss, a merchant or a quest gives stands at that pin instead, and in the item list.
+  { id: 'weapon', name: 'Weapons and shields', color: '#7d828c', d: 'M20 3c.6 8-4.5 14-12.5 15.5L5 21l-2-2 2.500-2.500C13 15 17 10 20 3z', about: 'The 187 you pick up at a place of their own. The item list has the rest.' },
+  { id: 'talisman', name: 'Talismans', color: '#a8842f', d: 'M12 2a3 3 0 0 1 2.600 4.500A8 8 0 1 1 9.400 6.500 3 3 0 0 1 12 2zm0 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z', about: 'The 105 you pick up at a place of their own, out of 154.' },
+  { id: 'warash', name: 'Ashes of War', color: '#5f7d8c', d: 'M12 2c5 4 8 7 8 12a8 8 0 0 1-16 0c0-3 1.500-5 3.500-7 0 3 1 4.500 2.500 5C9.500 8 10 5 12 2z', about: 'The 70 in chests and on the beetles that shine at night.' },
+  { id: 'spirit', name: 'Spirit Ashes', color: '#6f7fae', d: 'M12 3a5 5 0 0 0-5 5v3l-3 3 3 1v6h10v-6l3-1-3-3V8a5 5 0 0 0-5-5z', about: 'The 44 you pick up at a place of their own, out of 84.' },
+  { id: 'spell', name: 'Spells', color: '#5876b0', d: 'm12 2 2.500 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500z', about: 'The 78 sorceries and incantations with a place of their own. Merchants, teachers and bosses give the rest.' },
 ];
 
 // Words between two ¦ marks tell part of the story, so the Spoiler switch covers them.
 const hush = (s: string) => s.split('¦').map((w, i) => (i % 2 ? createElement(Hush, { key: i, children: w }) : w));
-export const PINS = (RAW as MapPin[]).map(p => (typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p));
+const gear = (GEAR as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, pic: number][])
+  .map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind: kind === 'ash' ? 'warash' : kind, sheet, x, y, name, how: how + '.', more: ['What it needs', '/elden-ring/tools/items?q=' + encodeURIComponent(name)] }));
+export const PINS = [...(RAW as MapPin[]).map(p => (typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p)), ...gear];
