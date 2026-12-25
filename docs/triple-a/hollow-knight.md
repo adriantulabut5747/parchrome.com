@@ -1,6 +1,6 @@
 # hollow-knight status
 
-Last active: 2026-12-25 01:19 UTC
+Last active: 2026-12-25 01:33 UTC
 
 ## Done
 - Brief saved, repo docs read, old site imported
@@ -10,7 +10,7 @@ Last active: 2026-12-25 01:19 UTC
 - Maps: Hallownest and the White Palace, Pharloom and Sea of Sorrow (438 Silksong places), with how to get there, what you need and what you get
 - Save check for both games: 177 lines for Hollow Knight (all of the 112%, grubs, pale ore) and 315 for Silksong (all of the 100% and 107%, fleas, bosses, lockets, keys, 60 reelbugs). Every line opens on the map
 - 18 tools: Sea of Sorrow, Last Judge, bosses, charms and builds, crests, abilities, songs and bells, wishes, reelbugs, Path of Pain, pantheons, endings, Steel Soul and speedruns, what is it for, save check, mods with four packs, fix my game, save files
-- 16 guides and their hub. All of them are one route file (app/routes/hk/guide.tsx) with the texts in app/sections/hk/guide-texts.tsx
+- 18 guides and their hub. All of them are one route file (app/routes/hk/guide.tsx) with the texts in app/sections/hk/guide-texts.tsx
 - Lobby with the shared banner, tips, where players stop, challenge picker. Banners and guide pictures are pieces of our own maps
 - Picture slots: docs/triple-a/hollow-knight-shots.md
 

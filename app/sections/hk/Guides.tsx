@@ -17,7 +17,9 @@ export function Hub() {
     </HkPage>
   );
 }
+/** The three after this one, for the same game. */
+const next = (g: GuideData) => { const l = GUIDES.filter(x => x === g || !g.only || !x.only || x.only === g.only), i = l.indexOf(g); return [1, 2, 3].map(n => l[(i + n) % l.length]); };
 export function OneGuide() {
   const id = useLocation().pathname.replace(/\/$/, '').split('/').pop(), g = GUIDES.find(x => x.id === id) ?? GUIDES[0];
-  return <HkGuide key={g.id} title={g.title} intro={g.intro} only={g.only} lead={g.lead} parts={g.parts} sources={g.sources} after={<Section id="next" title="Read next"><GuideCards guides={GUIDES.filter(x => x.id !== g.id && (!g.only || !x.only || x.only === g.only)).slice(0, 3).map(card)} /></Section>} />;
+  return <HkGuide key={g.id} title={g.title} intro={g.intro} only={g.only} lead={g.lead} parts={g.parts} sources={g.sources} after={<Section id="next" title="Read next"><GuideCards guides={next(g).map(card)} /></Section>} />;
 }

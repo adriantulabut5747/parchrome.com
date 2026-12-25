@@ -32,3 +32,32 @@ test('every item says where it is and has its picture', () => {
     }
   }
 });
+test('an item a boss gives is in that boss’s own list of rewards, by its whole name', () => {
+  const all = json('bosses.json').areas.flatMap(a => a.list);
+  const gives = new Map(all.map(b => [b.id, (b.gets ?? '').replace(/Ash of War:? /g, '').split(/, |; | and |\. |¦|\.$/).map(x => x.trim())]));
+  for (const [kind, list] of Object.entries(GEAR)) for (const g of list) if (g.g?.startsWith('b') && g.w.startsWith('From ') && gives.has(g.g)) {
+    const near = gives.get(g.g).filter(x => x.includes(g.n));
+    if (near.length) assert.ok(near.some(x => x.replace(/^(the|an?) /, '') === g.n || x.startsWith(g.n + ' (') || x.startsWith(g.n + ' +')), `${kind} ${g.n}: ${g.g} gives ${near}`);
+  }
+});
+
+test('every class adds up, and every build can use what it is told to carry', async () => {
+  const { BUILDS, CLASSES } = await import('../app/sections/eld/builds.ts');
+  const by = new Map(Object.entries(GEAR).flatMap(([k, l]) => l.map(x => [k + ':' + x.n, x])));
+  for (const c of CLASSES) {
+    assert.equal(c.v.reduce((a, b) => a + b, 0) - c.level, 79, c.name);
+    for (const n of c.gear) assert.ok(by.get('weapon:' + n) ?? by.get('spell:' + n) ?? by.get('ash:' + n), n);
+  }
+  for (const b of BUILDS) {
+    const k = CLASSES.find(c => c.id === b.start);
+    assert.ok(by.get('weapon:' + b.pic), b.pic);
+    for (const s of b.stages) {
+      s.v.forEach((x, i) => assert.ok(x >= k.v[i], `${b.name} ${s.name}: stat ${i} is below what ${k.name} begins with`));
+      for (const p of s.picks) {
+        const g = by.get(p.kind + ':' + p.n); assert.ok(g, p.n);
+        // two hands count Strength as half as much again
+        if (g.q) g.q.forEach((q, i) => assert.ok(Math.floor(s.v[3 + i] * (i ? 1 : 1.5)) >= q, `${b.name} ${s.name}: ${p.n} needs ${q}`));
+      }
+    }
+  }
+});
