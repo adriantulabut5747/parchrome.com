@@ -15,13 +15,13 @@ export const ComingBack = () => (
         <Spoiler what="The official recap video"><VideoAt id="XOtFmJ1mE-I" title="Elden Ring: The Journey So Far" by="Bandai Namco" wide /></Spoiler>
       </> },
       { id: 'buttons', icon: 554, title: 'Your buttons again', body: <>
-        <Controls rows={[
+        <div className="eld-ctrl"><Controls rows={[
           ['Attack', 'R1', 'Left_Mouse'], ['Strong attack, hold to charge', 'R2', 'Shift+Left_Mouse'], ['Block', 'L1', 'Right_Mouse'], ['Skill of your weapon or shield', 'L2', 'Shift+Right_Mouse'],
           ['Roll, or hold to run', 'circle', 'Space'], ['Jump', 'cross', 'F'], ['Crouch', 'L3', 'X'], ['Lock on, or turn the camera', 'R3', 'Q'],
           ['Drink or use the item', 'square', 'R'], ['Next item', 'down', 'Down'], ['Next spell', 'up', 'Up'], ['Change your right hand', 'right', 'Right'], ['Change your left hand', 'left', 'Left'],
           ['Talk, open, pick up', 'triangle', 'E'], ['Hold your right weapon in both hands', 'triangle+R1', 'E+Left_Mouse'], ['Hold your left weapon in both hands', 'triangle+L1', 'E+Right_Mouse'], ['Use a pouch slot', 'triangle+up', 'E+Up'],
           ['Map', 'touchpad', 'G'], ['Menu', 'options', 'Esc'], ['Get off your horse', 'L3', 'X'],
-        ]} />
+        ]} /></div>
         <p>These are the buttons the game starts with. If you changed them, look in System, Button Settings.</p>
       </> },
       { id: 'hands', icon: 'weapon', title: 'Get your hands back', body: <ol>
