@@ -67,7 +67,7 @@ export const SHADOW: Area[] = [
     way: 'Go out the back of Castle Ensis.', do: 'Talk to everyone at the crosses first. Riding up to Shadow Keep changes things for some of them.' },
   { id: 'cerulean', n: 'Cerulean Coast and the Stone Coffin', bless: '11 to 12', g: 'g76832', on: ['Cerulean Coast', 'Stone Coffin Fissure', 'Charo’s Hidden Grave'], line: 'A blue shore, and a very deep hole at the end of it.',
     way: 'Go through the Dragon’s Pit, then south from the lake with the drakes, past the huge stone dragon.', do: 'Thiollier’s quest comes through here. Jump down the hole at the south tip of the coast. The coffins break your fall.', boss: 'b22000800' },
-  { id: 'keep', n: 'Shadow Keep', bless: '10 to 12', story: 1, g: 'g72102', on: ['Shadow Keep', 'Shadow Keep, Church District', 'Specimen Storehouse'], line: 'A huge castle in the middle, with a way out to almost everywhere.',
+  { id: 'keep', n: 'Shadow Keep', bless: '8 to 12', story: 1, g: 'g72102', on: ['Shadow Keep', 'Shadow Keep, Church District', 'Specimen Storehouse'], line: 'A huge castle in the middle, with a way out to almost everywhere.',
     way: 'Ride north through the camp in Scadu Altus to the front door.', do: 'Pull the lever in the flooded church on the east side to drain it. That opens the way down to the Scadutree. {{Messmer waits at the top of the tower.}}', boss: 'b21010800' },
   { id: 'jagged', n: 'Jagged Peak', bless: '12 to 14', g: 'g76850', on: ['Foot of the Jagged Peak', 'Jagged Peak'], line: 'A mountain with one angry dragon at the top.',
     way: 'Go through the Dragon’s Pit in the south of Gravesite Plain and beat the dragon-man at the bottom.', do: 'Do Igon’s quest on the way up, and he helps you against the dragon at the top.', boss: 'b2054390800' },
