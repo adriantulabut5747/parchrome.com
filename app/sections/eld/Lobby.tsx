@@ -8,7 +8,7 @@ import { at, hard } from './pic';
 import './eld.css';
 
 const PARTS = { System: hard('windows'), Processor: hard('cpu'), Memory: hard('ram'), 'Graphics card': hard('gpu'), Storage: hard('ssd') };
-const READ = ['first-hours', 'common-mistakes', 'margit', 'malenia', 'missables', 'dlc-start'] as const;
+const READ = ['tarnished-pack', 'first-hours', 'common-mistakes', 'malenia', 'missables', 'dlc-start'] as const;
 const START: [string, string, string][] = [
   ['Can’t beat it? Leave it', 'The map is open. Go somewhere else, grow, and come back. The game wants you to.', at('areas')],
   ['Put your levels in Vigor first', 'It is your health. Every other stat needs you to be alive.', at(18000)],
