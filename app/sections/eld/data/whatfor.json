@@ -122,6 +122,7 @@
  },
  {
   "name": "Miniature Ranni",
+  "i": 3074,
   "kind": "For someone",
   "keep": "keep",
   "use": "Talk to it at a grace, three times or more, until she answers.",
@@ -231,6 +232,7 @@
  },
  {
   "name": "Unalloyed Gold Needle",
+  "i": 3275,
   "kind": "For someone",
   "keep": "use",
   "use": "Gowry mends it, and Millicent needs it. When you get it back at the end, use it in Malenia’s room.",
@@ -328,6 +330,94 @@
   "link": "The whole quest"
  },
  {
+  "name": "Rya’s Necklace",
+  "i": 3064,
+  "kind": "For someone",
+  "keep": "use",
+  "use": "Give it back to Rya, the girl by the lake in Liurnia.",
+  "from": "Boggart sells it at the Boilprawn Shack, once you have met Rya.",
+  "also": "boggart volcano manor",
+  "href": "/elden-ring/tools/quests#rya",
+  "link": "The whole quest"
+ },
+ {
+  "name": "Lord of Blood’s Favor",
+  "i": 3087,
+  "kind": "For someone",
+  "keep": "use",
+  "use": "Dip this cloth in the blood of a dead maiden, then bring it back to Varré.",
+  "from": "Varré, after your three invasions.",
+  "also": "varre cloth maiden mohg",
+  "href": "/elden-ring/tools/quests#varre",
+  "link": "Where the maidens are"
+ },
+ {
+  "name": "Knifeprint Clue",
+  "i": 3280,
+  "kind": "For someone",
+  "keep": "use",
+  "use": "A small map to the Black Knife Catacombs in Liurnia. The Black Knifeprint is there, and Rogier wants it.",
+  "from": "Fia, in Rogier’s quest.",
+  "also": "rogier map catacombs",
+  "href": "/elden-ring/tools/quests#rogier",
+  "link": "The whole quest"
+ },
+ {
+  "name": "Cursemark of Death",
+  "i": 3228,
+  "kind": "For someone",
+  "keep": "use",
+  "use": "Give it to Fia. It takes her quest to its end.",
+  "from": "The top of the tower behind the Carian Study Hall.",
+  "also": "fia ranni centipede",
+  "href": "/elden-ring/tools/quests#fia",
+  "link": "The whole quest"
+ },
+ {
+  "name": "Dark Moon Ring",
+  "i": 3050,
+  "kind": "For someone",
+  "keep": "use",
+  "use": "For Ranni, at the very end of her quest. It opens her ending.",
+  "from": "A chest in the Grand Library that needs the Discarded Palace Key.",
+  "also": "ranni ending",
+  "href": "/elden-ring/tools/quests#ranni",
+  "link": "The whole quest"
+ },
+ {
+  "name": "Alexander’s Innards",
+  "i": 3284,
+  "kind": "For someone",
+  "keep": "use",
+  "use": "Give it to Jar-Bairn, the tiny jar in Jarburg.",
+  "from": "The end of Alexander’s quest.",
+  "also": "jar bairn jarburg",
+  "href": "/elden-ring/tools/quests#jarbairn",
+  "link": "The whole quest"
+ },
+ {
+  "name": "Letter from Volcano Manor",
+  "i": 3055,
+  "kind": "For someone",
+  "keep": "use",
+  "use": "Names someone to hunt down. A red mark on your map shows where to go.",
+  "from": "Volcano Manor, once you have joined.",
+  "also": "tanith job contract",
+  "href": "/elden-ring/tools/quests#tanith",
+  "link": "All three jobs"
+ },
+ {
+  "name": "Letter to Bernahl",
+  "i": 3101,
+  "kind": "For someone",
+  "keep": "use",
+  "use": "A job for two in Leyndell. Go to the red mark on your map and you fight beside Bernahl.",
+  "from": "Volcano Manor, after your second job.",
+  "also": "volcano manor leyndell",
+  "href": "/elden-ring/tools/quests#bernahl",
+  "link": "The whole quest"
+ },
+ {
   "name": "Stonesword Key",
   "i": 228,
   "kind": "Opens something",
@@ -346,7 +436,7 @@
   "use": "Opens one of the three gates at the Four Belfries. Each goes to another place.",
   "from": "One is right there. Two more are far away.",
   "also": "four belfries",
-  "href": "/elden-ring/tools/puzzles",
+  "href": "/elden-ring/tools/puzzles#zbelfries",
   "link": "Where all three are"
  },
  {
@@ -469,6 +559,88 @@
   "also": "bayle igon dlc",
   "href": "/elden-ring/tools/quests#igon",
   "link": "The whole quest"
+ },
+ {
+  "name": "Volcano Manor Invitation",
+  "i": 3055,
+  "kind": "Opens something",
+  "keep": "use",
+  "use": "Meet Rya by the Grand Lift of Dectus, and she takes you straight to Volcano Manor.",
+  "from": "Rya, for her necklace.",
+  "also": "rya altus",
+  "href": "/elden-ring/tools/quests#rya",
+  "link": "The whole quest"
+ },
+ {
+  "name": "Rusty Key",
+  "i": 229,
+  "kind": "Opens something",
+  "keep": "use",
+  "use": "Opens a locked door in Stormveil Castle.",
+  "from": "A dark room near the Rampart Tower grace. A knight guards it.",
+  "also": "stormveil"
+ },
+ {
+  "name": "Sellian Sealbreaker",
+  "i": 3103,
+  "kind": "Opens something",
+  "keep": "use",
+  "use": "Opens the seal deep in the Sellia Hideaway in Caelid, where the old sorcerer Lusat sits.",
+  "from": "Sellen, once you show her Comet Azur.",
+  "also": "sellen lusat caelid",
+  "href": "/elden-ring/tools/quests#sellen",
+  "link": "The whole quest"
+ },
+ {
+  "name": "Storeroom Key",
+  "i": 3815,
+  "kind": "Opens something",
+  "keep": "use",
+  "use": "Opens the storeroom on the second floor of Belurat. Somebody is waiting in there.",
+  "from": "A body in Belurat, up the ladder above the Small Private Altar grace.",
+  "also": "belurat grandam dlc",
+  "href": "/elden-ring/tools/quests#grandam",
+  "link": "The whole quest"
+ },
+ {
+  "name": "Well Depths Key",
+  "i": 3803,
+  "kind": "Opens something",
+  "keep": "use",
+  "use": "Opens the iron gate at the bottom of the well in Belurat.",
+  "from": "A body in Belurat, by the top of the dirty waterfall.",
+  "also": "belurat well dlc"
+ },
+ {
+  "name": "Gaol Level Keys",
+  "i": 3804,
+  "kind": "Opens something",
+  "keep": "use",
+  "use": "Two keys for the Lamenter’s Gaol. The upper one opens the first gate, the lower one the next.",
+  "from": "Two chests in the gaol itself.",
+  "also": "gaol upper lower lamenter dlc"
+ },
+ {
+  "name": "Prayer Room Key",
+  "i": 3867,
+  "kind": "Opens something",
+  "keep": "use",
+  "use": "Opens the prayer room in the Church District of the Shadow Keep.",
+  "from": "Fire Knight Queelign, when you beat him the second time.",
+  "also": "queelign shadow keep dlc",
+  "href": "/elden-ring/tools/puzzles#zprayer",
+  "link": "How to get in"
+ },
+ {
+  "name": "Mending Rune",
+  "i": 3116,
+  "kind": "Opens something",
+  "keep": "keep",
+  "use": "Opens another ending. You choose it at the broken Elden Ring, after the last boss.",
+  "from": "The quests of Fia, Goldmask and the Dung Eater. One each.",
+  "also": "ending order death prince fell curse goldmask",
+  "href": "/elden-ring/tools/endings",
+  "link": "All six endings"
  },
  {
   "name": "Golden Seed",
@@ -621,8 +793,8 @@
   "use": "For normal spirit ashes. Ghost Glovewort is the same for the famous ones.",
   "from": "Catacombs. Roderika uses them.",
   "also": "spirit ash upgrade ghost",
-  "href": "/elden-ring/tools/items",
-  "link": "All spirit ashes"
+  "href": "/elden-ring/guides/spirit-ashes#stronger",
+  "link": "How to make spirits stronger"
  },
  {
   "name": "Lost Ashes of War",
@@ -669,6 +841,50 @@
   "link": "All twelve"
  },
  {
+  "name": "Great Rune",
+  "i": 3201,
+  "kind": "Makes you stronger",
+  "keep": "keep",
+  "use": "Most of them need a visit to their own Divine Tower first. Then put it on at a grace, and use a Rune Arc to turn it on.",
+  "from": "Seven of the great bosses.",
+  "also": "divine tower godrick radahn morgott rykard mohg malenia rennala",
+  "href": "/elden-ring/guides/great-runes",
+  "link": "Every rune and its tower"
+ },
+ {
+  "name": "Crystal Tear",
+  "i": 402,
+  "kind": "Makes you stronger",
+  "keep": "keep",
+  "use": "Mix any two of them in the Flask of Wondrous Physick at a grace. Each one adds its own effect to the drink.",
+  "from": "The stone basins under the small golden trees, and some bosses.",
+  "also": "physick flask crimson cerulean opaline mix",
+  "href": "/elden-ring/map?kind=crystal",
+  "link": "All 37 on the map"
+ },
+ {
+  "name": "Flask of Wondrous Physick",
+  "i": 24,
+  "kind": "Makes you stronger",
+  "keep": "keep",
+  "use": "One more drink that fills up at every grace. You choose the two Crystal Tears in it.",
+  "from": "The Third Church of Marika in Limgrave.",
+  "also": "physick crystal tear mix",
+  "href": "/elden-ring/guides/flasks#physick",
+  "link": "Which tears to mix"
+ },
+ {
+  "name": "Whetstone Knife",
+  "i": 3090,
+  "kind": "Makes you stronger",
+  "keep": "keep",
+  "use": "Lets you put Ashes of War on your weapons at a grace. Without it you can’t.",
+  "from": "The cellar under the Gatefront Ruins, near your first graces.",
+  "also": "ash of war skill gatefront",
+  "href": "/elden-ring/map?pin=kwhetstone",
+  "link": "Show it on the map"
+ },
+ {
   "name": "Margit’s Shackle",
   "i": 597,
   "kind": "In a fight",
@@ -676,19 +892,19 @@
   "use": "Holds Margit on the ground for a moment, up to twice, in the first half of the fight.",
   "from": "Patches sells it for 5,000 runes.",
   "also": "patches margit",
-  "href": "/elden-ring/tools/bosses",
-  "link": "Margit’s page"
+  "href": "/elden-ring/guides/margit",
+  "link": "How to beat Margit"
  },
  {
   "name": "Mohg’s Shackle",
   "i": 598,
   "kind": "In a fight",
   "keep": "use",
-  "use": "The same for Mohg.",
+  "use": "Holds Mohg on the ground for a moment, the way the other shackle does with Margit.",
   "from": "The sewers under Leyndell.",
   "also": "mohg",
-  "href": "/elden-ring/tools/bosses",
-  "link": "Mohg’s page"
+  "href": "/elden-ring/map?pin=b12050800",
+  "link": "Mohg on the map"
  },
  {
   "name": "Blasphemous Claw",
@@ -842,7 +1058,90 @@
   "also": "death blight"
  },
  {
+  "name": "Spirit Calling Bell",
+  "i": 3092,
+  "kind": "In a fight",
+  "keep": "keep",
+  "use": "Calls the ashes of spirits to fight beside you. It only works near a rebirth monument, when its icon shows on the left of the screen.",
+  "from": "Renna at the Church of Elleh, once you can ride. Or the Twin Maiden Husks.",
+  "also": "spirit ash summon renna wolves",
+  "href": "/elden-ring/guides/spirit-ashes",
+  "link": "How spirits work"
+ },
+ {
+  "name": "Baldachin’s Blessing",
+  "i": 449,
+  "kind": "In a fight",
+  "keep": "use",
+  "use": "You take less damage for a short moment. While you carry it you have 5% less health, so use it up.",
+  "from": "Fia at Roundtable Hold, each time she holds you.",
+  "also": "fia hug red square health lower debuff",
+  "href": "/elden-ring/tools/quests#fia",
+  "link": "The whole quest"
+ },
+ {
+  "name": "Crafting Kit",
+  "i": 259,
+  "kind": "In a fight",
+  "keep": "keep",
+  "use": "Lets you make arrows, pots, boluses and more from what you pick up. Open it from the main menu.",
+  "from": "Kalé sells it at the Church of Elleh.",
+  "also": "craft kale make",
+  "href": "/elden-ring/map?pin=n1042360710",
+  "link": "Kalé on the map"
+ },
+ {
+  "name": "Cookbook",
+  "i": 3119,
+  "kind": "In a fight",
+  "keep": "keep",
+  "use": "Adds new things to the list you can make with the Crafting Kit.",
+  "from": "Merchants, chests and bodies.",
+  "also": "craft recipe nomadic warrior armorer missionary glintstone",
+  "href": "/elden-ring/map?kind=book",
+  "link": "All 104 on the map"
+ },
+ {
+  "name": "Cracked Pot",
+  "i": 504,
+  "kind": "In a fight",
+  "keep": "keep",
+  "use": "You need one for each pot you make and throw. It mends itself after the throw. You can own 20.",
+  "from": "Kalé and other merchants, and Jarburg.",
+  "also": "fire pot throw jar craft empty",
+  "href": "/elden-ring/map?kind=book",
+  "link": "The cookbooks for pots"
+ },
+ {
+  "name": "Ritual Pot",
+  "i": 3010,
+  "kind": "In a fight",
+  "keep": "keep",
+  "use": "The empty pot for the stronger ones you make. It mends itself too. You can own 10.",
+  "from": "Two in Jarburg, and two in the Auriza Side Tomb.",
+  "also": "throw jar craft empty"
+ },
+ {
+  "name": "Perfume Bottle",
+  "i": 443,
+  "kind": "In a fight",
+  "keep": "keep",
+  "use": "You need one for each perfume you make, like the Uplifting Aromatic. You can own 10.",
+  "from": "The perfumers’ places in Altus, like the Perfumer’s Ruins.",
+  "also": "perfumer aromatic craft empty"
+ },
+ {
+  "name": "Hefty Cracked Pot",
+  "i": 3800,
+  "kind": "In a fight",
+  "keep": "keep",
+  "use": "The empty pot for the big ones you make in the expansion. It mends itself after the throw. You can own 10.",
+  "from": "The gaols in the Land of Shadow, and Bonny Village.",
+  "also": "hefty pot throw craft empty dlc bonny"
+ },
+ {
   "name": "Furlcalling Finger Remedy",
+  "i": 14,
   "kind": "Other players",
   "keep": "use",
   "use": "Shows you the signs of others, so you can call them in.",
@@ -853,6 +1152,7 @@
  },
  {
   "name": "Tarnished’s Furled Finger",
+  "i": 1,
   "kind": "Other players",
   "keep": "keep",
   "use": "Puts your gold sign on the ground, so others can call you.",
@@ -863,6 +1163,7 @@
  },
  {
   "name": "Small Golden Effigy",
+  "i": 602,
   "kind": "Other players",
   "keep": "keep",
   "use": "Sends your sign to all the pools around you at once.",
@@ -872,6 +1173,7 @@
  },
  {
   "name": "Taunter’s Tongue",
+  "i": 7,
   "kind": "Other players",
   "keep": "keep",
   "use": "Calls invaders to you, even when you play alone. Leave it off if you want peace.",
@@ -882,6 +1184,7 @@
  },
  {
   "name": "White Cipher Ring",
+  "i": 600,
   "kind": "Other players",
   "keep": "keep",
   "use": "Asks a stranger for help by itself when you are invaded.",
@@ -892,6 +1195,7 @@
  },
  {
   "name": "Bloody Finger",
+  "i": 3,
   "kind": "Other players",
   "keep": "keep",
   "use": "Lets you invade others as often as you want.",
@@ -910,6 +1214,17 @@
   "also": "mohg palace shortcut",
   "href": "/elden-ring/tools/quests#varre",
   "link": "The whole quest"
+ },
+ {
+  "name": "Finger Severer",
+  "i": 4,
+  "kind": "Other players",
+  "keep": "keep",
+  "use": "Sends a player you called back home. In their world, it sends you home.",
+  "from": "A body in the Stranded Graveyard, the cave where you wake up.",
+  "also": "send home leave coop",
+  "href": "/elden-ring/guides/co-op",
+  "link": "How co-op works"
  },
  {
   "name": "Golden Rune",
@@ -968,5 +1283,36 @@
   "use": "Look far away. That is all.",
   "from": "Kalé sells it, at the Church of Elleh.",
   "also": "zoom"
+ },
+ {
+  "name": "Memory of Grace",
+  "i": 9,
+  "kind": "Sell or keep",
+  "keep": "keep",
+  "use": "Takes you back to your last grace, but you lose every rune you carry. Only use it when you are stuck.",
+  "from": "Everyone starts with it.",
+  "also": "return stuck lose runes teleport"
+ },
+ {
+  "name": "Tailoring Tools",
+  "i": 3097,
+  "kind": "Sell or keep",
+  "keep": "keep",
+  "use": "Lets you alter some armor at a grace, for example to take the cape off.",
+  "from": "The Coastal Cave in Limgrave.",
+  "also": "armor alter cape boc sewing",
+  "href": "/elden-ring/tools/quests#boc",
+  "link": "Or let Boc do it for free"
+ },
+ {
+  "name": "Lantern",
+  "i": 93,
+  "kind": "Sell or keep",
+  "keep": "keep",
+  "use": "Hangs on your belt and lights up dark places, so both hands stay free.",
+  "from": "Two merchants: by the first lake shore in Liurnia, and on the west cliff of the Weeping Peninsula.",
+  "also": "light dark cave torch",
+  "href": "/elden-ring/map?pin=n1038410730",
+  "link": "A merchant who sells it"
  }
 ]

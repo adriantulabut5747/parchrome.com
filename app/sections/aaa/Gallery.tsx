@@ -20,7 +20,7 @@ export function Viewer({ pics, at, set, credit }: { pics: readonly Photo[]; at: 
       {open && <figure><img key={p.src} src={withBase(p.src)} alt={p.alt} draggable={false} />
         <figcaption><span>{p.alt}</span><small>{at + 1} of {pics.length}{credit && <> · Picture: <a {...to(credit.href)}>{credit.name}</a></>}</small></figcaption></figure>}
       <button type="button" className="aa-x" aria-label="Close" onClick={shut}><Icon n="x" /></button>
-      {pics.length > 1 && <><button type="button" className="aa-view-go is-back" aria-label="Previous photo" onClick={() => turn(-1)}><Icon n="go" /></button><button type="button" className="aa-view-go" aria-label="Next photo" onClick={() => turn(1)}><Icon n="go" /></button></>}
+      {pics.length > 1 && <><button type="button" className="aa-view-go is-prev" aria-label="Previous photo" onClick={() => turn(-1)}><Icon n="go" /></button><button type="button" className="aa-view-go" aria-label="Next photo" onClick={() => turn(1)}><Icon n="go" /></button></>}
     </dialog>
   );
 }
