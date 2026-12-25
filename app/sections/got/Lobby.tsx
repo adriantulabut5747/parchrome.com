@@ -39,10 +39,11 @@ export function Lobby() {
     }>
       {tools.length > 0 && <Section id="tools" title="Every tool" sub="Free, with nothing to install." all={['All tools', HOME + '/tools/']}><ToolIndex /></Section>}
       {guides.length > 0 && <Section id="guides" title="Newest guides" sub="Written in plain words, checked against the game." all={['All guides', HOME + '/guides/']}><GuideCards guides={guides.slice(0, 6)} /></Section>}
-      <Section id="start" title="Before you start" sub="Four things worth knowing in the first hour. No spoilers." all={['All ten tips', HOME + '/guides/before-you-start']}>
+      <Section id="before" title="Before you start" sub="Four things worth knowing in the first hour. No spoilers." all={['All ten tips', HOME + '/guides/before-you-start']}>
         <div className="got-four"><Tips tips={START} /></div>
       </Section>
       <Section id="stops" title="Where players stop" sub="The share of Steam players who got each one. The lower it is, the more people gave up there."><Stops stops={STOPS} /></Section>
+      <Section id="dare" title="Play it another way" sub="Already finished it? Pick a challenge for your next run, or let the button pick one."><Challenge dares={DARES} /></Section>
       <Section id="facts" title="About the game" sub="Who made it, when it came out and what it scored."><Facts items={FACTS} releases={RELEASES} scores={SCORES} /></Section>
       <Section id="specs" title="System requirements" sub="The Director’s Cut on PC, with Iki Island and Legends.">
         <Specs versions={SPECS} />
@@ -51,8 +52,7 @@ export function Lobby() {
         </ul>
       </Section>
       <Section id="get" title="Get the game" sub="The official stores only. Every one sells the Director’s Cut with Iki Island."><Stores stores={STORES} /></Section>
-      <Section id="dare" title="Play it another way" sub="Already finished it? Pick a challenge for your next run, or let the button pick one."><Challenge dares={DARES} /></Section>
-      <Section id="photos" title="Photos" sub="Sony’s own pictures, captured on PS5. The last one is Iki Island."><Gallery pics={PHOTOS.filter(x => !x.src.includes(P.duel))} credit={SONY} /></Section>
+      <Section id="photos" title="Photos" sub="Sony’s own pictures, captured on PS5. The last one is Iki Island."><Gallery pics={PHOTOS.filter(x => !x.src.includes(P.duel) && !x.src.includes(P.ride))} credit={SONY} /></Section>
     </GotPage>
   );
 }
