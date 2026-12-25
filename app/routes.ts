@@ -93,6 +93,7 @@ export default [
     route('elden-ring/tools/weapons', 'routes/eld/weapons.tsx', { id: 'elden-ring-tools-weapons' }),
     route('elden-ring/tools/classes', 'routes/eld/classes.tsx', { id: 'elden-ring-tools-classes' }),
     route('elden-ring/tools/builds', 'routes/eld/builds.tsx', { id: 'elden-ring-tools-builds' }),
+    route('elden-ring/tools/areas', 'routes/eld/areas.tsx', { id: 'elden-ring-tools-areas' }),
   ]),
   layout('routes/hk/layout.tsx', [
     route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
