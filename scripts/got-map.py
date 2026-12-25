@@ -119,9 +119,10 @@ def draw(key, R, places):
   # names
   for name, (c, r, cs, rs) in R['cells'].items():
     g.text((bx + (c + cs / 2) * cw, by + (r + rs / 2) * ch), ' '.join(name.upper()), font=f_lab, fill=LABEL, anchor='mm')
-  g.text((M - 40, 70), R['title'].upper(), font=f_t, fill=(242, 243, 245), anchor='la')
-  g.text((M - 36, 178), R['sub'], font=f_s, fill=LABEL, anchor='la')
-  nx, ny = W - M + 40, 140  # north
+  # the name top right and north bottom right: the map's zoom keys sit top left on the page
+  g.text((W - M + 40, 70), R['title'].upper(), font=f_t, fill=(242, 243, 245), anchor='ra')
+  g.text((W - M + 36, 178), R['sub'], font=f_s, fill=LABEL, anchor='ra')
+  nx, ny = W - M + 40, H - 150  # north
   g.polygon([(nx, ny - 70), (nx + 26, ny + 10), (nx, ny - 6), (nx - 26, ny + 10)], fill=(200, 202, 208))
   g.text((nx, ny + 54), 'N', font=f_s, fill=(200, 202, 208), anchor='mm')
   # pins: inside their plate, clear of the name, near its middle first

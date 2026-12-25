@@ -46,6 +46,6 @@ test('links inside the game go through the base path', () => {
 });
 test('the map boards and icons exist', () => {
   for (const b of ['izuhara', 'toyotama', 'kamiagata', 'iki']) for (const s of ['', '-s']) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/map/${b}${s}.webp`)), b + s);
-  for (const f of ['photos/duel', 'photos/duel-s', 'photos/lilies', 'photos/bridge', 'photos/coast', 'photos/ride', 'photos/temple']) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/${f}.webp`)), f);
+  for (const f of ['photos/duel', 'photos/duel-s', 'photos/lilies', 'photos/bridge', 'photos/coast', 'photos/ride', 'photos/temple', 'photos/iki', 'photos/iki-s']) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/${f}.webp`)), f);
   for (const f of ['icon', 'cover', 'tile']) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/${f}.webp`)), f);
 });

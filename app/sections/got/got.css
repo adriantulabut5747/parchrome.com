@@ -113,3 +113,4 @@
 /* Fix my game */
 .got-fix { margin-top: 14px; padding: 18px 20px; max-width: 760px; display: grid; gap: 14px; }
 .got-fix > p { font-size: 15px; line-height: 1.55; color: #d4d6da; }
+.got-tr .aa-hush { min-height: 44px; }

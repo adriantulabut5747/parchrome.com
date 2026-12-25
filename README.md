@@ -478,7 +478,7 @@ Nothing here is for GTA Online, and there is nothing about GTA 6.
 - Screenshots that are still missing are listed in `docs/triple-a/gta-5-shots.md`. An empty place never shows on the page.
 ## Ghost of Tsushima
 
-`/ghost-of-tsushima/` with Iki Island, built on the shared Triple A parts (`sections/aaa/`): the lobby, the map, 13 tools
+`/ghost-of-tsushima/` with Iki Island, built on the shared Triple A parts (`sections/aaa/`): the lobby, the map, 14 tools
 and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, status in `docs/triple-a/ghost-of-tsushima.md`.
 
 - Pictures are Sony's own PlayStation Store screenshots, loaded from Sony's image server (`pic()` in `sections/got/core.tsx`)

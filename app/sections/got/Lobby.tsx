@@ -32,7 +32,7 @@ export function Lobby() {
   const tools = live('Tools'), guides = GUIDE_CARDS.filter(g => live('Guides').includes(g.href));
   return (
     <GotPage sources={SOURCES} hero={
-      <Hero name="Ghost of" red="Tsushima" art={ART('duel')} phone={pic('duel', true)} at="62% 50%"
+      <Hero name="Ghost of" red="Tsushima" art={ART('duel')} phone="/aaa/ghost-of-tsushima/photos/duel-phone.webp" at="62% 50%"
         text="One samurai against an invasion, and an island full of foxes, shrines and old legends. Find every spot, solve every Mythic Tale and win every duel."
         keys={[['Browse tools', HOME + '/tools/'], ['Open the map', HOME + '/map']]}
         strip={[['13 million+', 'copies sold'], ['89', 'on Metacritic, PC'], ['Best Art Direction', 'The Game Awards 2020'], ['July 2020', 'first released']]} />
@@ -52,7 +52,7 @@ export function Lobby() {
       </Section>
       <Section id="get" title="Get the game" sub="The official stores only. Every one sells the Director’s Cut with Iki Island."><Stores stores={STORES} /></Section>
       <Section id="dare" title="Play it another way" sub="Already finished it? Pick a challenge for your next run, or let the button pick one."><Challenge dares={DARES} /></Section>
-      <Section id="photos" title="Photos" sub="Sony’s own pictures, captured on PS5."><Gallery pics={PHOTOS.filter(x => !x.src.includes(P.duel))} credit={SONY} /></Section>
+      <Section id="photos" title="Photos" sub="Sony’s own pictures, captured on PS5. The last one is Iki Island."><Gallery pics={PHOTOS.filter(x => !x.src.includes(P.duel))} credit={SONY} /></Section>
     </GotPage>
   );
 }

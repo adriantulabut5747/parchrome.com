@@ -34,8 +34,8 @@ const CHARMS: [name: string, does: string, where: string][] = [
   ['Charm of Izanagi', 'A headshot can give the arrow back.', 'Winding Mountain Shrine'],
   ['Charm of Hoori-no-Mikoto', 'Kills from tall grass keep you hidden.', 'Turtle Rock Shrine'],
   ['Charm of Amaterasu', 'Every kill gives some health back.', 'Golden Summit Shrine'],
-  ["Charm of Inari's Might", 'A big boost to health and sword damage.', 'A fox den, once every charm slot is open'],
-  ['Charm of Silence', 'Enemies notice you more slowly, and you gain much more Resolve.', 'A fox den, once every charm slot is open'],
+  ["Charm of Inari's Might", 'A big boost to health and sword damage.', 'Fox dens: comes after 20, and grows with more'],
+  ['Charm of Silence', 'Enemies notice you more slowly, and you gain much more Resolve.', 'Fox dens: comes after 24, and grows with more'],
   ['Charm of Unseen Respite', 'Smoke bombs heal you a little.', "Lady Masako's tale A Mother's Peace"],
   ["Yuriko's Keepsake", 'Arrows can poison.', "The end of Yuriko's tales"],
   ['Charm of Reflexive Sight', 'When an enemy is about to spot you, your aim snaps to him so you can act first.', 'Nakajima Shrine, Iki'],
@@ -63,7 +63,7 @@ export function Armor() {
       </Section>
       <Section id="charms" title="Charms worth a slot" sub="Major charms change how you play. Most come from Shinto shrine climbs.">
         <ul className="got-armor">{CHARMS.map(([n, d, w]) => <li key={n} className="aa-box"><h3>{n}</h3><p>{d}</p><dl><div><dt>Where</dt><dd>{w}</dd></div></dl></li>)}</ul>
-        <p className="aa-note got-gap">Fox dens give charms, some of them open new charm slots, and the last dens give the two fox charms above. The shrine climbs are on our <a {...to(`${HOME}/tools/shrines`)}>shrines page</a>.</p>
+        <p className="aa-note got-gap">Fox dens open your charm slots first, then give the two fox charms above. All 49 give the Wolf of Tsushima mask. The shrine climbs are on our <a {...to(`${HOME}/tools/shrines`)}>shrines page</a>.</p>
       </Section>
     </GotPage>
   );

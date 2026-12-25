@@ -12,9 +12,10 @@ export const XBOX = 'Xbox controller on PC';
 
 /** Sony's own pictures from the PlayStation Store page of the Director's Cut, cut free of the black film bars Sony
  *  put around them, in public/aaa/ghost-of-tsushima/photos: the full one and a small one ("-s", 720 wide). */
-export const P = { bridge: 'bridge', lilies: 'lilies', coast: 'coast', ride: 'ride', duel: 'duel', temple: 'temple' } as const;
+export const P = { bridge: 'bridge', lilies: 'lilies', coast: 'coast', ride: 'ride', duel: 'duel', temple: 'temple', iki: 'iki' } as const;
 export const pic = (k: keyof typeof P, small = false) => `/aaa/ghost-of-tsushima/photos/${P[k]}${small ? '-s' : ''}.webp`;
-export const SONY = { name: 'Sony Interactive Entertainment, PlayStation Store', href: 'https://store.playstation.com/en-us/concept/235227' };
+/** Sony's pictures are from the PlayStation Store page; the Iki one is from Sucker Punch's post on the PlayStation Blog. */
+export const SONY = { name: 'Sony Interactive Entertainment, PlayStation Store and PlayStation Blog', href: 'https://store.playstation.com/en-us/concept/235227' };
 const photo = (k: keyof typeof P, alt: string): Photo => ({ src: pic(k), small: pic(k, true), alt });
 export const PHOTOS: Photo[] = [
   photo('lilies', 'Jin in a straw hat stands in a field of red spider lilies at sunset, a torii gate and riders beyond'),
@@ -23,6 +24,7 @@ export const PHOTOS: Photo[] = [
   photo('ride', 'Riding through a golden field toward the low sun, smoke rising from a village'),
   photo('duel', 'Two swordsmen face each other on a carpet of red maple leaves'),
   photo('temple', 'A temple courtyard with a great bronze Buddha, raked gravel and red maples'),
+  photo('iki', 'Sunset over a rock tower off the coast of Iki Island, a lone pine on the cliff'),
 ];
 /** The art of each page's banner, one of Sony's pictures. */
 export const ART = (k: keyof typeof P) => pic(k);
