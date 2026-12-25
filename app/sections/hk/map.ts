@@ -6,7 +6,7 @@ import hk from './map-hk.json';
 import ss from './map-ss.json';
 
 interface Row { id: string; kind: string; sheet?: string; x: number; y: number; name: string; area: string; how: string; gets?: string; needs?: string }
-const rows = (list: Row[]): MapPin[] => list.map(({ area, how, ...p }) => ({ ...p, how: `${area}. ${how}`, also: area }));
+const rows = (list: Row[]): MapPin[] => list.map(({ area, how, ...p }) => ({ ...p, shot: p.id, how: `${area}. ${how}`, also: area }));
 const P = '/aaa/hollow-knight/map/', credit = 'Our own drawing of how the rooms join. Rooms and doors from open randomizer data.';
 
 export const SHEETS: Record<Which, MapSheet[]> = {

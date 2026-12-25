@@ -20,6 +20,8 @@ const STANCES = [
     moves: [['Heavy Strike', 'Three heavy attacks: two kicks and a slam from above.'], ['Spinning Strike', 'Hold the heavy attack for a wide spin that staggers a group.']] },
 ];
 
+const PLURAL: Record<Foe, string> = { sword: 'swordsmen', shield: 'shieldmen', spear: 'spearmen', brute: 'brutes' };
+
 export function Stances() {
   const [foe, setFoe] = useState<Foe>('sword'), s = STANCES.find(x => x.foe === foe)!;
   return (
@@ -33,7 +35,7 @@ export function Stances() {
         </article>
       </Section>
       <Section id="switch" title="Switch fast" sub="Switching is free and instant, even in the middle of a combo.">
-        <Controls rows={STANCES.map(x => [`${x.name}, against ${x.enemy.toLowerCase()}s`, x.ps, x.pc] as const)} />
+        <Controls rows={STANCES.map(x => [`${x.name}, against ${PLURAL[x.foe]}`, x.ps, x.pc] as const)} />
         <p className="aa-note got-gap">Keyboard: the number keys pick a stance straight away, and T opens the stance wheel. These are the usual keys on PC; every key can be changed in Options, Controls. With an Xbox controller on PC, hold the right trigger and press the face button in the same place as on a PlayStation pad.</p>
       </Section>
       <Section id="unlock" title="How to learn them" sub="Water, Wind and Moon come from Mongol leaders, in that order.">

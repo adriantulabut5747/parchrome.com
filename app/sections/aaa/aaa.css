@@ -83,7 +83,7 @@ html, body { touch-action: pan-x pan-y; overscroll-behavior: contain; }
 .aa-games button:hover { color: #d6d8dd; }
 .aa-games button[aria-pressed='true'] { color: var(--lb-ivory); text-shadow: var(--lb-ivory-glow); }
 .aa-games button[aria-pressed='true']::after { content: ''; position: absolute; inset: auto 0.18em 0 0; height: 2px; background: var(--lb-red); }
-.pb-kicker .aa-games { margin: -6px 0 0; }
+.pb-kicker .aa-games { gap: 0 26px; margin: -6px 0 0; } /* the banner's own small gap would push the names together */
 
 /* ---------- the bar under it: your buttons, spoilers, the date ---------- */
 .aa-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px var(--side) 0; }
@@ -622,6 +622,6 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 @media (max-width: 970px) {
   .aa-all { min-height: 44px; }
   .aa-find { height: 48px; }
-  .aa-vid figcaption a, .aa-link { position: relative; }
-  .aa-vid figcaption a::after, .aa-link::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+  .aa-vid figcaption a, .aa-link, .aa-hush { position: relative; }
+  .aa-vid figcaption a::after, .aa-link::after, .aa-hush::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
 }

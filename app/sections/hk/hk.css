@@ -1,6 +1,46 @@
 /* Hollow Knight's own few rules. Everything else is the shared aaa.css. */
-.aa .hk-switch { margin: 20px var(--side) 0; max-width: calc(100% - 2 * var(--side)); }
-.aa .hk-switch + .aa-sec { margin-top: 36px; }
+.hk-only { font: 900 13.5px/1 var(--orb); letter-spacing: 0.18em; text-transform: uppercase; color: #8b8f99; }
+.hk-cards { margin-inline: var(--side); }
+.aa-sec .hk-cards { margin-inline: 0; }
+.hk-cards > .hk-tags { margin-bottom: 14px; }
+.hk-n { margin-left: 10px; font-weight: 600; color: var(--dim); }
+.hk-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; list-style: none; }
+.hk-list > li { display: flex; flex-direction: column; padding: 16px 18px 18px; scroll-margin-top: 110px; content-visibility: auto; contain-intrinsic-size: auto 230px; }
+.hk-list header { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.hk-list h3 { flex: 1; min-width: 0; font: 700 16px/1.35 'Sora', sans-serif; color: #f2f3f5; }
+.hk-list header .aa-tag { flex: none; }
+.hk-list .aa-tick { margin-right: -10px; }
+.hk-list .is-done h3 { color: var(--dim); }
+.hk-list p { margin-top: 6px; font-size: 14px; line-height: 1.6; color: #e6e7ea; }
+.hk-list dl { display: grid; gap: 7px; margin-top: 10px; font-size: 13.5px; line-height: 1.55; }
+.hk-list dl > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
+.hk-list dt { color: var(--dim); }
+.hk-list dd { color: #c9ccd2; }
+.hk-list footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 14px; }
+.hk-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; list-style: none; }
+.hk-row > li, .hk-pad { padding: 20px 22px 22px; }
+.hk-row h3, .hk-pad h3 { font: 700 17px/1.35 'Sora', sans-serif; color: #f2f3f5; }
+.hk-row p, .hk-pad p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: #d4d6da; }
+.hk-row small { display: block; margin-top: 4px; color: var(--dim); font-size: 13px; }
+.hk-row ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; list-style: none; }
+.hk-row ul li { padding: 7px 11px; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); font-size: 13px; color: #d4d6da; }
+.hk-row ol { display: grid; gap: 0; margin-top: 12px; list-style: none; counter-reset: n; }
+.hk-row ol li { counter-increment: n; display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 14px; color: #d4d6da; }
+.hk-row ol li::before { content: counter(n); width: 20px; color: var(--dim); }
+.hk-fix { grid-template-columns: 250px minmax(0, 1fr); }
+.hk-fix .aa-item-l { grid-template-columns: minmax(0, 1fr); }
+.hk-fix .aa-steps { margin-top: 16px; }
+.hk-gap { margin-top: 14px; }
+.hk .aa-tips:not(:has(> :nth-child(5))):has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hk-list .aa-hush, .hk-row h3 .aa-hush { min-height: 44px; }
+@container aa (max-width: 760px) {
+  .hk-fix { grid-template-columns: minmax(0, 1fr); }
+  .hk-fix .aa-item-l { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hk-row > li, .hk-pad { padding: 18px 16px 20px; }
+}
+@container aa (max-width: 560px) {
+  .hk .aa-tips.aa-tips { grid-template-columns: minmax(0, 1fr); }
+}
 .hk-bosses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; list-style: none; }
 .hk-bosses li { padding: 18px 20px; }
 .hk-bosses h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 17px; }
@@ -8,3 +48,4 @@
 .hk-bosses dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; }
 .hk-bosses dt { color: var(--dim); }
 .hk-bosses dd { color: #e6e7ea; }
+@media (max-width: 970px) { .hk .pb-art { opacity: 0.7; } } /* the map's names stay behind the words */

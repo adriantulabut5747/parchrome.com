@@ -3,7 +3,7 @@ import { ART, Go, GotGuide } from '../core';
 
 export function IkiIsland() {
   return (
-    <GotGuide title="When to go to Iki" art={ART('coast')} sources={[32, 74, 10, 48, 20, 31, 6, 14, 57, 61]}
+    <GotGuide title="When to go to Iki" art={ART('iki')} sources={[32, 74, 10, 48, 20, 31, 6, 14, 57, 61]}
       intro="When Iki Island opens, how to start it, and what to bring."
       lead={<p><b>In short:</b> Iki opens when Act 2 begins, after the Act 1 mission Shadow of the Samurai. Start it with the tale Journey into the Past in Toyotama. It is tougher than Izuhara, so most guides say to grow stronger in Toyotama first.</p>}
       parts={[

@@ -14,7 +14,7 @@ const PARTS: GuidePart[] = [
     <li><b>Throw without changing guns.</b> While you aim, press <Btn ps="L2+left" pc="G" /> to throw a grenade or a sticky bomb. Press <Btn ps="left" pc="G" /> again to set the sticky bombs off.</li>
     <li><b>Roll between covers:</b> <Btn ps="L2+square" pc="Right_Mouse+Space" />.</li>
     <li><b>Earn cheaper guns.</b> Medals at the shooting range take 10%, 15% or 25% off everything at Ammu-Nation, for the one who won them.</li>
-    <li><b>Trevor is a tank.</b> While he rages he hits twice as hard and can’t die. Turn it on in the middle of the fight, not at the end.</li>
+    <li><b>Trevor is a tank.</b> While he rages he hits twice as hard and takes much less damage. Turn it on in the middle of the fight, not at the end.</li>
   </ul> },
   { id: 'cars', title: 'Cars', body: <ul>
     <li><b>Pause to stop the alarm.</b> Open the pause menu and close it again, and a stolen car goes quiet. So does a press on the horn.</li>
