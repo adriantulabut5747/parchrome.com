@@ -11,13 +11,13 @@ export interface Puzzle {
   /** The nearest thing you can't miss: "Beside the orange car, under the bridge." */ landmark?: ReactNode;
   /** What you must have or have done first. */ needs?: ReactNode; /** What you get. */ gets?: ReactNode; /** When it can be done: "Between 3 AM and 4 AM". */ when?: ReactNode;
   steps?: readonly Step[]; video?: Clip; /** The name of our own screenshot (Shot.tsx). */ shot?: string; /** Its pin on the map: "/gta-5/map?pin=hatch". */ map?: string;
-  /** What can be lost for good, and until when. */ lose?: { title: string; before?: string; text?: ReactNode };
+  /** Any other picture of the spot, above the video. */ pic?: ReactNode; /** What can be lost for good, and until when. */ lose?: { title: string; before?: string; text?: ReactNode };
 }
 /** `n` numbers it in a list. `tick` lets the visitor tick it off (kept on the device under its id). */
-export function PuzzleCard({ id, title, answer, landmark, needs, gets, when, steps, video, shot, map, lose, n, tick }: Puzzle & { n?: number; tick?: boolean }) {
+export function PuzzleCard({ id, title, answer, landmark, needs, gets, when, steps, video, shot, pic, map, lose, n, tick }: Puzzle & { n?: number; tick?: boolean }) {
   const t = useTicks(), done = t.has(id);
   return (
-    <article className={'aa-box aa-puz' + (video || shot ? ' has-pic' : '') + (tick && done ? ' is-done' : '')} id={id}>
+    <article className={'aa-box aa-puz' + (video || shot || pic ? ' has-pic' : '') + (tick && done ? ' is-done' : '')} id={id}>
       <div className="aa-puz-t">
         <header>{n != null && <i>{n}</i>}<h3>{title}</h3>{tick && <button type="button" className="aa-tick" aria-pressed={done} aria-label={`Done: ${title}`} onClick={() => t.toggle(id)}><Icon n="check" /></button>}</header>
         {lose && <Missable title={lose.title} before={lose.before}>{lose.text}</Missable>}
@@ -29,7 +29,7 @@ export function PuzzleCard({ id, title, answer, landmark, needs, gets, when, ste
         {steps && <Steps steps={steps} />}
         {map && <a className="aa-key is-small" {...to(map)}><Icon n="pin" />Show on the map</a>}
       </div>
-      {(video || shot) && <div className="aa-puz-p">{shot && <Shot name={shot} alt={title} />}{video && <VideoAt {...video} />}</div>}
+      {(video || shot || pic) && <div className="aa-puz-p">{pic}{shot && <Shot name={shot} alt={title} />}{video && <VideoAt {...video} />}</div>}
     </article>
   );
 }

@@ -1,6 +1,6 @@
 # hollow-knight status
 
-Last active: 2026-12-24 23:23 UTC
+Last active: 2026-12-25 00:19 UTC
 
 ## Done
 - Brief saved in docs/triple-a/prompts/hollow-knight.md
