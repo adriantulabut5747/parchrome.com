@@ -446,6 +446,23 @@ are committed.
   `node scripts/tekken-icons.mjs`.
 - `node --test tests/tekken.test.mjs` checks the commands, the search, the ladder and that every picture exists.
 
+## Ghost of Tsushima
+
+`/ghost-of-tsushima/` with Iki Island, built on the shared Triple A parts (`sections/aaa/`): the lobby, the map, 13 tools
+and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, status in `docs/triple-a/ghost-of-tsushima.md`.
+
+- Pictures are Sony's own PlayStation Store screenshots, loaded from Sony's image server (`pic()` in `sections/got/core.tsx`)
+  and credited on the page. No official map picture exists, so the four map boards in `public/aaa/ghost-of-tsushima/map/`
+  are our own, drawn by `python3 scripts/got-map.py` from `sections/got/data/places.json`, which also writes `pins.json`.
+- Every fact sits in `sections/got/data/` with its sources (`sources.json`); each page lists them at the bottom.
+- Your own screenshots: drop `app/sections/aaa/shots/ghost-of-tsushima/<name>.webp`; the names are in
+  `docs/triple-a/ghost-of-tsushima-shots.md`. The same name shows on the map card and the tool card.
+- The ticks on the map, the tool cards, the 100% page and the save check are one list on the device
+  (`pc-aaa-ghost-of-tsushima-found`); the trophies have their own (`-trophies`). There is no save reader: nobody has
+  worked out this game's save format.
+- A link inside the game goes through `to()` or `<Go>` so it keeps the base path on the test site.
+- `node --test tests/got.test.mjs` checks the counts, the pins, the links and that every picture exists.
+
 ## Phone menus
 
 970px and under, all in `app/shell/PhoneNav.tsx` with `phone-nav.css`. The pages come from `app/data/game-nav.json`, as in the PC sidebar.
