@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 07:21 UTC
+Last active: 2026-12-25 07:25 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -36,12 +36,13 @@ Last active: 2026-12-25 07:21 UTC
 - Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 - Armor: 230 sets on the All items page, each with its pieces, weight, poise and where to get it, 83 of them with a pin of their own on the Map. The save check ticks a set once every piece is in the save (altered pieces count), tried on the 170 sample characters
 - Checked every item with a pin a third time, against where the thing that drops it really stands. Eight were off and are fixed: Magic Downpour (Carian Study Hall), Order Healing (Nokron), Great Oracular Bubble (Siofra River), Antspur Rapier, Gavel of Haima, Demi-Human Queen’s Staff, Crystal Burst, Bloody Slash. One Golden Seed pin moved 70 m
+- Test site updated 07:25 UTC: armor sets on the items page and the map (with an order by most poise), what to hit a boss with when it has no weakness, the plans for the last bosses behind the spoiler switch, and Metal Gear’s newest pages
 
 ## Doing now
-- Putting the armor sets, the hidden plans for the last bosses and Metal Gear’s newest pages on the test site
+- Looking at the new build on PC and phone, and rating each page
 
 ## Next
-- The armor sets go on the test site after 06:48 UTC, then /rate on every page
+- Fix what the ratings find, then the last update of the test site (after 08:25 UTC)
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
