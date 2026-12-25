@@ -622,6 +622,6 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 @media (max-width: 970px) {
   .aa-all { min-height: 44px; }
   .aa-find { height: 48px; }
-  .aa-vid figcaption a, .aa-link { position: relative; }
-  .aa-vid figcaption a::after, .aa-link::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+  .aa-vid figcaption a, .aa-link, .aa-hush { position: relative; }
+  .aa-vid figcaption a::after, .aa-link::after, .aa-hush::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
 }

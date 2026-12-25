@@ -26,7 +26,7 @@ const PLACES = [
   ['LSPD Auto Impound', 150000, '$500 a car', 'Franklin', 0, 'You tow the cars yourself.'],
   ['Ten Cent Theater', 20000000, '$264,000 a week', 'Michael', 76, ''], ['Doppler Cinema', 10000000, '$132,200 a week', 'Michael', 76, ''], ['The Hen House', 80000, '$920 a week', 'Everyone', 87, 'The cheapest of the bars.'],
   ['Downtown Cab Co.', 200000, '$2,000 a week', 'Franklin', 100, 'Free taxis for you, which is worth more than the money.'], ['Pitchers', 750000, '$7,100 a week', 'Everyone', 106, ''], ['Tequi-la-la', 2000000, '$16,500 a week', 'Everyone', 122, ''], ['Hookies', 600000, '$4,700 a week', 'Franklin and Michael', 128, ''],
-  ['Tivoli Cinema', 30000000, '$142,300 a week', 'Michael', 211, ''], ['Los Santos Customs, Route 68', 349000, '$1,600 a week', 'Franklin', 219, 'Free car tuning for Franklin there.'], ['Los Santos Golf Club', 150000000, '$264,500 a week', 'Everyone', 568, 'Only to show off. It gets you most of the way to the achievement Show Off.'], ['Car Scrapyard', 275000, '$150 for each wreck', 'Everyone', 0, 'It takes 1,834 wrecks to pay for itself.'],
+  ['Tivoli Cinema', 30000000, '$142,300 a week', 'Michael', 211, ''], ['Los Santos Customs, Route 68', 349000, '$1,600 a week', 'Franklin', 219, 'Free car tuning for Franklin there.'], ['Los Santos Golf Club', 150000000, '$264,500 a week', 'Everyone', 568, 'Only to show off. It gets you most of the way to the achievement A Lot of Cheddar, for $200 million spent.'], ['Car Scrapyard', 275000, '$150 for each wreck', 'Everyone', 0, 'It takes 1,834 wrecks to pay for itself.'],
 ] as const;
 const cash = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
 const short = (n: number) => (n >= 1e9 ? '$' + (n / 1e9).toFixed(2) + ' billion' : n >= 1e6 ? '$' + (n / 1e6).toFixed(n < 1e8 ? 1 : 0) + ' million' : cash(n));
@@ -80,14 +80,14 @@ export function Stocks() {
           </div>
         </div>
       </Section>
-      <Section id="places" title="What is worth buying" sub="Most businesses never pay for themselves. A week in the game takes about 5 and a half hours.">
+      <Section id="places" title="What is worth buying" sub="Most businesses take years in the game to pay for themselves. A week in the game takes about 5 and a half hours.">
         <ul className="aa-box g5-buy">{PLACES.map(([name, price, gets, who, weeks, note]) => (
           <li key={name}><div><b>{name}</b><p>{note || `It takes ${weeks} weeks to pay for itself.`}</p></div><span><small>Price</small>{cash(price)}</span><span><small>Earns</small>{gets}</span><span><small>Who can buy it</small>{who}</span></li>
         ))}</ul>
       </Section>
       <Section id="quick" title="Quick money" sub="Before the heists pay out.">
         <ul className="g5-wants">{([
-          ['Money cases in the sea', 'Twelve cases lie in wrecks on the sea floor.', 'cash'], ['Nuclear waste', '$23,000 for each of 30 barrels, and $250,000 at the end. You need the dock.', 'waste'], ['Rob a store', 'A few hundred to $3,000 in a minute. There are 19 of them.', 'store'],
+          ['Money cases in the sea', 'Eleven cases lie in wrecks on the sea floor.', 'cash'], ['Nuclear waste', '$23,000 for each of 30 barrels, and $250,000 at the end. You need the dock.', 'waste'], ['Rob a store', 'A few hundred dollars in a minute. There are 19 of them.', 'store'],
         ] as const).map(([b, text, kind]) => <li key={kind} className="aa-box g5-pad"><h3>{b}</h3><p>{text}</p><a className="aa-key" {...to('/gta-5/map?kind=' + kind)}><Icon n="pin" />On the map</a></li>)}</ul>
       </Section>
     </GtaPage>

@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
-import { CHEATS, buttons, dial } from '../app/sections/gta-5/cheats.ts';
+import { CHEATS, buttons, dial } from '../app/sections/gta-5/cheatList.ts';
 import { GUIDES, HARD, card } from '../app/sections/gta-5/guides/list.ts';
-import { CREW, HEISTS, work } from '../app/sections/gta-5/heists.ts';
-import { SIDE_GOLD, STORY_GOLD } from '../app/sections/gta-5/missions.ts';
+import { CREW, HEISTS, work } from '../app/sections/gta-5/heistMath.ts';
+import { SIDE_GOLD, STORY_GOLD } from '../app/sections/gta-5/missionGoals.ts';
 import { CPUS, GPUS, LINES } from '../app/sections/gta-5/pc.ts';
 
 const at = p => new URL('../' + p, import.meta.url), text = p => fs.readFileSync(at(p), 'utf8'), json = p => JSON.parse(text(p));
@@ -59,4 +59,14 @@ test('missions: each once, with a goal, a real pin and a sane time', () => {
   assert.equal(new Set(all.map(m => m.id)).size, all.length); assert.equal(new Set(all.map(m => m.name)).size, all.length);
   for (const m of all) { assert.ok(m.time || m.goals.length, m.name); if (m.time) assert.match(m.time, /^\d{1,2}:[0-5]\d$/, m.name); if (m.map) assert.ok(ids.has(m.map), m.map); }
   assert.ok(all.length > 70);
+});
+test('businesses: the money guide and the stock page name the same numbers', () => {
+  const guide = new Map([...text('app/sections/gta-5/guides/Money.tsx').matchAll(/\['([^']+)', '[^']+', (\d+), (\d+), /g)].map(m => [m[1], m[2] + ' ' + m[3]]));
+  const page = [...text('app/sections/gta-5/Stocks.tsx').matchAll(/\['([^',]+)[^']*', (\d+), '\$([\d,]+) a week'/g)];
+  assert.ok(page.length >= 10);
+  for (const [, name, price, week] of page) assert.equal(guide.get(name), price + ' ' + week.replaceAll(',', ''), name);
+});
+test('no two files differ only in capitals: Windows takes one for the other', () => {
+  const stems = fs.readdirSync(at('app/sections/gta-5'), { recursive: true }).filter(f => /\.tsx?$/.test(f)).map(f => f.replace(/\.tsx?$/, '').toLowerCase());
+  assert.equal(new Set(stems).size, stems.length);
 });

@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 01:14 UTC
+Last active: 2026-12-25 01:30 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -20,9 +20,11 @@ Last active: 2026-12-25 01:14 UTC
 - Tools, the endings: /elden-ring/tools/endings (six endings behind the spoiler switch, and how to undo the Frenzied Flame)
 - Tools, all items: /elden-ring/tools/items (1,050 weapons, talismans, Ashes of War, Spirit Ashes and spells, each with where to get it; 484 of them are new pins on the Map, in five layers that start switched off)
 - Tools, Best weapon for you: /elden-ring/tools/weapons (your stats in, attack power of every weapon out; the sums give the same numbers as the published ones for 17 staves and the Giant-Crusher)
+- Tools, starting classes: /elden-ring/tools/classes
+- Tools, best builds: /elden-ring/tools/builds (six builds at three points, every pick checked against the stats of its stage)
 
 ## Doing now
-- Tools: starting classes and builds, then areas, checklist, save check, save files, mods, fixes
+- Tools: the areas in order, early runes, Great Runes and upgrade stones, then checklist, save check, save files, mods, fixes
 
 ## Next
 - The rest of Tools, then Guides

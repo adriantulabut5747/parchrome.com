@@ -25,7 +25,7 @@ export function Legends() {
       <Section id="need" title="What you need" sub="Legends is the only part of the game that needs an account.">
         <ul className="got-armor">
           <li className="aa-box"><h3>On PS4 and PS5</h3><p>Online play, which Sony's own page says needs PlayStation Plus.</p></li>
-          <li className="aa-box"><h3>On PC</h3><p>It comes with the Director's Cut. You sign in with a PlayStation account to play it; the story never asks for one.</p></li>
+          <li className="aa-box"><h3>On PC</h3><p>It is free. Since Patch 8 (Oct 27, 2025) it is an add-on of its own, which you add from the game's store page. You sign in with a PlayStation account to play it; the story never asks for one.</p></li>
           <li className="aa-box"><h3>Playing together</h3><p>PC and PlayStation players can play together. Invite your friends through PlayStation's friends list.</p></li>
         </ul>
         <p className="aa-note got-gap">Legends has trophies of its own, but the platinum only needs the story's trophies. You can skip Legends and still get it.</p>
@@ -42,12 +42,12 @@ export function Legends() {
         </article>
       </Section>
       <Section id="ki" title="How you get stronger">
-        <Tips tips={[
+        <div className="got-four"><Tips tips={[
           ['Ki is your power', 'It is the level of the gear you wear. Harder missions drop better gear; the most anyone can reach is Ki 110.'],
           ['Match your team', 'A mission goes badly with one player far below the rest. Keep everyone close in Ki.'],
           ['Dismantle what you outgrow', 'Old gear breaks down into what you spend on reforging and new perks.'],
           ['Rank each class', 'Each class has its own rank. Two trophies ask you to max one out.'],
-        ]} />
+        ]} /></div>
       </Section>
     </GotPage>
   );

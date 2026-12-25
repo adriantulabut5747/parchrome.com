@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Fold, Icon, mapLink, matches, None, Search, Section, Seg, Spoiler, to, useTicks } from '~/sections/aaa';
 import { GTA } from './data';
 import { GtaPage } from './GtaPage';
-import { SIDE_GOLD, STORY_GOLD, type Mission, type Who } from './missions';
+import { SIDE_GOLD, STORY_GOLD, type Mission, type Who } from './missionGoals';
 
 const SOURCES = [
   ['The game’s own scripts: the table of mission goals', 'https://github.com/calamity-inc/GTA-V-Decompiled-Scripts'], ['Sportskeeda: gold medal guide', 'https://www.sportskeeda.com/gta/gta-5-gold-medal-guide'], ['PowerPyx: gold medals, all missions', 'https://www.powerpyx.com/gta-v-gold-medals-walkthrough-all-missions/'], ['TrueAchievements: Solid Gold, Baby!', 'https://www.trueachievements.com/a195099/solid-gold-baby-achievement'],
@@ -11,7 +11,7 @@ const SOURCES = [
 const ALL = [...STORY_GOLD, ...SIDE_GOLD], IDS = ALL.map(m => m.id), NEED = 70;
 const who = (m: Mission) => (m.who.length === 3 ? 'All three' : m.who.join(' and '));
 
-function Goals({ m }: { m: Mission }) {
+export function Goals({ m }: { m: Mission }) {
   const list = <ul>{m.time && <li className="is-time"><Icon n="clock" />Finish within {m.time}</li>}{m.goals.map(g => <li key={g}>{g}</li>)}</ul>;
   return m.hush ? <Spoiler what="The goals of this ending">{list}</Spoiler> : list;
 }
