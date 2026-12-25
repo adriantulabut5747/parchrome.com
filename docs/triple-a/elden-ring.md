@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 13:00 UTC
+Last active: 2026-12-25 13:04 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -26,7 +26,7 @@ Last active: 2026-12-25 13:00 UTC
 - Tools, where to go next: /elden-ring/tools/areas (34 areas in order with levels and ways in, early runes, bells and stones, Great Runes, how to start the expansion). The Map has 28 more pins for keys, bells and whetblades (1,039 in all)
 - Tools, the 100% checklist: /elden-ring/tools/checklist (all 42 achievements, then 2,347 things to beat, find and own)
 - Tools, the save check: /elden-ring/tools/save-check (reads ER0000.sl2 on the device, ticks every list and the map; compared with the open package on 170 characters, 0 differences)
-- Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (125 things from the bag)
+- Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (126 things from the bag)
 
 - Guides: /elden-ring/guides/ and 29 guides (first hours, hidden mechanics, common mistakes, 11 hard bosses, farming, co-op, starting the expansion, the Tarnished Pack of August 2026, missables, 100% and more)
 - The Lobby has the newest guides, Before you start, Where players stop and the challenges
