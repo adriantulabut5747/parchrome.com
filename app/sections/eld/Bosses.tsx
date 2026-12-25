@@ -53,7 +53,8 @@ function List() {
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean), asked = words.length > 0 || at === 'rem' || hide;
   const areas = AREAS.filter(a => (at === 'base' ? !a.dlc : at === 'dlc' ? a.dlc : true))
     .map(a => ({ ...a, all: a.list, list: a.list.filter(b => (at !== 'rem' || HAS_REM.has(b.id)) && (!hide || !t.has(b.id)) && words.every(w => TEXT.get(b.id)!.includes(w))) })).filter(a => a.list.length);
-  const hits = areas.reduce((n, a) => n + a.list.length, 0), clear = () => { setQ(''); setAt(''); setHide(false); };
+  const hits = areas.reduce((n, a) => n + a.list.length, 0), hid = !hits && words.length > 0 && BOSSES.some(b => words.every(w => TEXT.get(b.id)!.includes(w)));
+  const clear = () => { if (!hid) setQ(''); setAt(''); setHide(false); };
   return (
     <div className="eld-bosses">
       <div className="aa-tools"><Search what="a boss, a place or a weakness" value={q} set={setQ} /><Seg label="Where" items={WHERE} value={at} pick={setAt} /></div>
@@ -63,7 +64,7 @@ function List() {
           <ul className="aa-list">{a.list.map(b => <BossRow key={b.id} b={b} done={t.has(b.id)} open={open} asked={words} />)}</ul>
         </Fold>
       ))}
-      {!areas.length && <None clear={clear}>No boss fits that.</None>}
+      {!areas.length && <None clear={clear}>{hid ? 'It is in the list, but a filter hides it.' : 'No boss fits that.'}</None>}
     </div>
   );
 }

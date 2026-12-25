@@ -62,11 +62,12 @@ function List() {
     if (at === 'now') { const m = mustIds(x), n = t.count(m); return n > 0 && n < m.length; }
     return at === 'base' ? id !== 'dlc' : at === 'dlc' ? id === 'dlc' : true;
   }) })).filter(g => g.list.length);
+  const hid = !groups.length && words.length > 0 && QUESTS.some(x => words.every(w => TEXT.get(x.id)!.includes(w)));
   return (
     <>
       <div className="aa-tools"><Search what="a name or a reward" value={q} set={setQ} /><Seg label="Which quests" items={SHOW} value={at} pick={setAt} /></div>
       {groups.map(g => <section key={g.id} className="eld-qs"><h3>{g.name}<span>{g.list.length}</span></h3>{g.list.map(x => <QuestFold key={x.id} q={x} />)}</section>)}
-      {!groups.length && <None clear={() => { setQ(''); setAt(''); }}>{at === 'now' && !q ? 'You have no quest under way. Tick a step and it shows here.' : 'No quest fits that.'}</None>}
+      {!groups.length && <None clear={() => { if (!hid) setQ(''); setAt(''); }}>{hid ? 'It is in the list, but a filter hides it.' : at === 'now' && !q ? 'You have no quest under way. Tick a step and it shows here.' : 'No quest fits that.'}</None>}
     </>
   );
 }

@@ -97,6 +97,7 @@
 .eld-stack { display: grid; gap: 14px; }
 .eld-stack > * + * { margin-top: 0; }
 .eld-find { position: relative; }
+.eld-page > .aa-none { margin-inline: var(--side); }
 .eld-got { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .eld-got > span { display: inline-flex; align-items: center; gap: 9px; }
 .eld-got > span:has(.eld-pic) { min-height: 34px; }

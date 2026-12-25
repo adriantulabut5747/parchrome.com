@@ -65,12 +65,14 @@ function List() {
   const [at, setAt] = useState<At>('');
   const r = useFind(RIDDLES, x => [x.title, x.answer, x.landmark, say(x.gets)].join(' ')), { q, words } = r;
   const text = (...x: (string | undefined)[]) => { const t = x.join(' ').toLowerCase(); return words.every(w => t.includes(w)); };
-  const on = (g: At) => !at || at === g;
-  const list = (g: Riddle['group']) => (on(g) ? RIDDLES.filter((x, i) => x.group === g && r.fits(i)) : []);
+  let hid = false;
+  /** What fits the search in one group. A hit in a group that isn't picked is hidden, and the page says so. */
+  const only = <T,>(g: At, hits: T[]) => { if (!at || at === g) return hits; if (hits.length && words.length) hid = true; return []; };
+  const list = (g: Riddle['group']) => only(g, RIDDLES.filter((x, i) => x.group === g && r.fits(i)));
   const towers = list('towers'), fires = list('fires'), shadow = list('shadow');
-  const paint = on('paintings') ? PAINTINGS.filter(p => text(p.name, p.art, p.painter, say(p.gets), 'painting')) : [];
-  const copies = on('copies') ? COPIES.filter(c => text(c.name, c.where, 'walking mausoleum coffin remembrance copy')) : [];
-  const walls = on('walls') ? WALLS.filter(w => text(w.name, w.how, w.gets, 'fake wall')) : [];
+  const paint = only('paintings', PAINTINGS.filter(p => text(p.name, p.art, p.painter, say(p.gets), 'painting')));
+  const copies = only('copies', COPIES.filter(c => text(c.name, c.where, 'walking mausoleum coffin remembrance copy')));
+  const walls = only('walls', WALLS.filter(w => text(w.name, w.how, w.gets, 'fake wall')));
   const none = !(towers.length + fires.length + shadow.length + paint.length + copies.length + walls.length);
   return (
     <>
@@ -91,7 +93,7 @@ function List() {
         {[...new Set(walls.map(w => w.area))].map(area => { const own = walls.filter(w => w.area === area); return (
           <section key={area} className="eld-qs"><h3>{area}<span>{own.length}</span></h3>
             <div className="aa-box eld-copies"><ul className="aa-list eld-walls">{together(own).map(w => <Wall key={w.id} w={w} />)}</ul></div></section>); })}</Section>}
-      {none && <None clear={() => { r.setQ(''); setAt(''); }}>No puzzle fits that.</None>}
+      {none && <None clear={() => { if (!hid) r.setQ(''); setAt(''); }}>{hid ? 'It is in the list, but a filter hides it.' : 'No puzzle fits that.'}</None>}
     </>
   );
 }

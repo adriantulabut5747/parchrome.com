@@ -56,7 +56,10 @@ function List() {
   const tool = mode === 'staff' || mode === 'seal';
   const rated = useMemo(() => ALL.filter(g => modeOf(g) === mode).map(g => { const l = hits(T, g, mine, tool); return { g, list: plain ? l.filter(h => !h.aff) : l }; }).filter(x => x.list[0]?.ok).sort((a, b) => b.list[0].total - a.list[0].total), [mode, mine, plain, tool]);
   const at = new Map(ALL.map((g, i) => [g.id, i])), list = rated.filter(({ g }) => (!type || g.k === type) && (!status || g.e === status) && (!own || t.has(g.id)) && f.fits(at.get(g.id)!));
-  const top = rated[0]?.list[0].total ?? 1, clear = () => { f.setQ(''); setType(''); setStatus(''); setOwn(false); setPlain(false); };
+  // Nothing to show for a search: say why. A filter hides it, it is under another tab, or it needs more than you have.
+  const miss = !list.length && f.words.length > 0 ? ALL.filter((_, i) => f.fits(i)) : [], here = miss.find(g => modeOf(g) === mode), hid = rated.some(x => miss.includes(x.g)), away = !here && miss[0];
+  const why = hid ? 'It is in the list, but a filter hides it.' : here ? `${here.n} needs ${needs(here.q)}. Change your stats above to see how hard it would hit.` : away ? `${away.n} is under ${MODES.find(m => m[0] === modeOf(away))![1]}.` : own && !t.size ? 'Tick your weapons in the item list, or let the save check do it.' : 'No weapon you can use fits that.';
+  const top = rated[0]?.list[0].total ?? 1, clear = () => { if (away) setMode(modeOf(away) as Mode); else if (!hid) f.setQ(''); setType(''); setStatus(''); setOwn(false); setPlain(false); };
   return (
     <div className="eld-items">
       <Mine level />
@@ -69,7 +72,7 @@ function List() {
       </div>
       {list.length > 0 && <ul className="aa-box aa-list eld-its">{list.slice(0, n).map(({ g, list: l }, i) => <WeaponRow key={g.id} g={g} list={l} top={top} place={i + 1} tool={tool} open={open} />)}</ul>}
       {list.length > n && <div className="eld-more"><Key onClick={() => setN(n + STEP * 2)}>Show {Math.min(STEP * 2, list.length - n)} more</Key></div>}
-      {!list.length && <None clear={clear}>{own && !t.size ? 'Tick your weapons in the item list, or let the save check do it.' : 'No weapon you can use fits that.'}</None>}
+      {!list.length && <None clear={clear}>{why}</None>}
     </div>
   );
 }
