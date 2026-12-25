@@ -1,6 +1,7 @@
 import { Missable, Tips } from '~/sections/aaa';
-import { DELTA, MgGuide, Tabs, useWhich, V } from '../core';
+import { DELTA, Tabs, useWhich, V } from '../core';
 import { L, P, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 export function BeforeYouStart() {
   const [which, pick] = useWhich(), v = which === 'v';

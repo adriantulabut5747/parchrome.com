@@ -1,6 +1,7 @@
 import { Stops, type Stop } from '~/sections/aaa';
-import { DELTA, HOME, MgGuide, Tabs, useWhich, V } from '../core';
+import { DELTA, HOME, Tabs, useWhich, V } from '../core';
 import { L, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 const G = HOME + '/guides/', T = HOME + '/tools/';
 /** In story order, so you see where they fall away. Steam, Nov 16 and Dec 16 2026. */

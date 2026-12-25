@@ -1,6 +1,6 @@
 import { Missable } from '~/sections/aaa';
-import { MgGuide } from '../core';
 import { L, P, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 const FIRST = [
   ['1', 'Extract Interpreter (Russian)', 'You understand the guards in Afghanistan. Do it before anything else.'], ['3', 'Extract Interpreter (Afrikaans)', 'The same for most guards in Africa.'], ['2 and 4', 'Interpreters (Pashto, Kikongo)', 'The last two languages. Do them when you pass by.'],

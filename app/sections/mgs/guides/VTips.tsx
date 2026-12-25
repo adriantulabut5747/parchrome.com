@@ -1,6 +1,6 @@
 import { VideoAt } from '~/sections/aaa';
-import { MgGuide } from '../core';
 import { L, P, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 export const VTips = () => (
   <MgGuide title="Hidden tips for MGS V" only="v" art="v6" at="50% 45%" noButtons noSpoilers sources={[...read('pcg', 'twin8', 'gr20', 'kotaku', 'prima', 'vg13'), ['Stryker Of Enyo: ten advanced tips', 'https://www.youtube.com/watch?v=-flwbjR33kI']]}

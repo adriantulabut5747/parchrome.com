@@ -1,6 +1,6 @@
 import { Btn } from '~/sections/aaa';
-import { MgGuide } from '../core';
 import { L, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 const LEARN = [
   ['Many headshots', 'Helmets', 'Come close and grab'], ['Many missions at night', 'Flashlights, then night vision', 'Go by day for a while'], ['Balloons they can see', 'They shoot the balloons down', 'Carry men out of sight before you send them home'],
@@ -49,6 +49,7 @@ export const VStealth = () => (
         <p>They remember how you play, in both lands. Small pictures on the right side of the iDroid map show it, and red ones are at the top.</p>
         <table><thead><tr><th>You do this a lot</th><th>They bring</th><th>What helps</th></tr></thead><tbody>{LEARN.map(([a, b, c]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>)}</tbody></table>
         <p>The quickest cure: send your Combat Unit on the missions that hit their supply of helmets, shields or night vision. Then a while without them.</p>
+        <p>Go on with <L at="tools/no-alert">what each mission pays for staying unseen</L>, and <L at="tools/gear">which buddy helps with what</L>.</p>
       </> },
-    ]} after={<p>Next: <L at="tools/no-alert">what each mission pays for staying unseen</L>, and <L at="tools/gear">which buddy helps with what</L>.</p>} />
+    ]} />
 );

@@ -1,8 +1,8 @@
 import { Hush, Spoiler, useTicks } from '~/sections/aaa';
-import { MgGuide } from '../core';
 import { TRUTH } from '../data/unlocks';
 import { Done, Lines } from '../parts';
 import { L, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 const t = (id: string) => 'truth-' + id;
 export function VTrueEnding() {
@@ -28,7 +28,7 @@ export function VTrueEnding() {
         { id: 'quiet', title: 'Do you need Mission 45?', body: <p>No. Side Op 150 is yellow too, but it only leads to Mission 45, and three guides say that Mission 46 comes without it. It is about Quiet, and it has its own rules. If you want to keep her as long as you can, read <L at="guides/v-quiet">Quiet, start to finish</L> before you start Side Op 150.</p> },
         { id: 'after', title: 'What you get', body: <>
           <p>A key item that lets you build the <L at="tools/unlocks">Infinity Bandana</L>: endless ammo for every gun. And the answer to a question the game asks in its first hour.</p>
-          <Spoiler what="what Mission 46 tells you"><p>You were never Big Boss. You are the medic from the helicopter, made to look and think like him, so that the real one could disappear.</p></Spoiler>
+          <Spoiler what="What Mission 46 tells you"><p>You were never Big Boss. You are the medic from the helicopter, made to look and think like him, so that the real one could disappear.</p></Spoiler>
         </> },
       ]} />
   );

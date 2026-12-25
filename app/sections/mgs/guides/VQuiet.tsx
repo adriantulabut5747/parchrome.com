@@ -1,6 +1,6 @@
 import { Missable, Spoiler, VideoAt } from '~/sections/aaa';
-import { MgGuide } from '../core';
 import { L, P, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 export const VQuiet = () => (
   <MgGuide title="Quiet, start to finish" only="v" art="v5" at="50% 24%" sources={read('quiet', 'quietBack', 'gpQuiet', 'gpBuddy', 'bond', 'bothBuddies', 'twin8', 'm45')}
@@ -21,6 +21,7 @@ export const VQuiet = () => (
         <li><b>Give her a silencer</b> and later the tranquilizer rifle. Until then each of her shots wakes the whole base.</li>
         <li><b>Rain and water</b> slow her down.</li>
         <li><b>Shoot a grenade out of the air:</b> with a strong bond, throw one up and she hits it toward the enemy.</li>
+        <li>Not sure she is the right one? <L at="tools/gear">Which buddy for which job</L></li>
       </ul> },
       { id: 'bond', title: 'Raise the bond quickly', body: <ul>
         <li>Take her along and give orders. They count a few times in each mission, so short missions are best.</li>
@@ -29,7 +30,7 @@ export const VQuiet = () => (
         <li>From 20% on, every step of 10% opens new gear for her.</li>
       </ul> },
       { id: 'leave', title: 'What happens later', body: <>
-        <Spoiler what="how her story ends">
+        <Spoiler what="How her story ends">
           <p>She leaves. It happens in Mission 45, which starts right out of Side Op 150, Secure Quiet. That Side Op only shows up when all of this is true:</p>
           <ul><li>your bond with her is full,</li><li>you have heard the “Questioning Huey” tapes,</li><li>the scene is over in which Emmerich is sent away.</li></ul>
           <p>So as long as you don’t start Side Op 150, she stays. Build her best gear first, because the way to Mission 46 doesn’t need Side Op 150.</p>
@@ -40,11 +41,11 @@ export const VQuiet = () => (
           <ul><li>Stay near the building where the fight starts, shoot from behind it, and take the tanks first.</li><li>Order rockets all the time: call the next drop when one lands.</li><li>Keep shooting. When you hide for long, they turn on Quiet, and she must live.</li></ul>
         </Spoiler>
       </> },
-      { id: 'back', title: 'How to bring her back', body: <Spoiler what="getting her back after she left">
+      { id: 'back', title: 'How to bring her back', body: <Spoiler what="Getting her back after she left">
         <div className="mg-watch"><VideoAt id="U63IPmYETlQ" by="edepot" title="Get Quiet Back (Works)" /><div>
           <p>An update in November 2015 made it possible.</p>
           <ol><li>Play Mission 11, Cloaked in Silence, again. Then once more, and so on.</li><li>After six to eight times the name changes and says “[Reunion]”.</li><li>Play that one and spare her. She is your buddy again, with her gear and bond.</li></ol>
         </div></div>
       </Spoiler> },
-    ]} after={<p>Which buddy for which job? <L at="tools/gear">Gear and buddies</L></p>} />
+    ]} />
 );

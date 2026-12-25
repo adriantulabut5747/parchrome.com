@@ -1,5 +1,5 @@
 // The facts of both lobbies. Each one was read on two pages or more on CHECKED; the pages are in SOURCES.
-import type { FactsProps, HeroProps, SpecVersion, Store } from '~/sections/aaa';
+import type { Dare, FactsProps, HeroProps, SpecVersion, Store } from '~/sections/aaa';
 import { src, type Which } from './core';
 
 interface LobbyData {
@@ -79,4 +79,44 @@ export const LOBBY: Record<Which, LobbyData> = {
       ['Steam: global achievement stats', 'https://steamcommunity.com/stats/2417610/achievements'],
     ),
   },
+};
+
+/** Short tips over the first hour, without spoilers. The guide Before you start has all of them. */
+export const START: Record<Which, readonly [string, string][]> = {
+  v: [
+    ['Play Ground Zeroes first', 'The short opening chapter. Load its save in the menu, and soldiers and outfits come along.'],
+    ['Look before you go in', 'Hold still on a hill and mark every guard with the binoculars. The marks stay, also after you die.'],
+    ['Sleep, don’t shoot', 'A sleeping guard goes home with a balloon and works for you. A dead one is worth nothing.'],
+    ['Side Op 1 before anything else', 'The Russian interpreter. Without him you can’t understand what a guard tells you.'],
+    ['R&D comes first', 'Build that platform out before the others. Nearly every new weapon waits for it.'],
+    ['Forget the S rank', 'It is far easier later, with better gear. On the first run just finish.'],
+  ],
+  delta: [
+    ['Pick New Style and Normal', 'New Style plays like a game of today, and you can change it later. The difficulty stays for the whole run.'],
+    ['Watch the number', 'The percentage beside your health says how well you blend in. Lie down, keep still and it climbs.'],
+    ['Walk', 'Running is loud. Move slowly when a guard is close.'],
+    ['Eat, and treat every wound', 'Food fills STAMINA, and that heals you. An open wound keeps your health bar short.'],
+    ['Put bosses to sleep', 'Empty their STAMINA with the Mk22 instead of shooting them, and each one leaves you an outfit.'],
+    ['Shoot the first frog you hear', 'There is one in nearly every area, and the first five are gone after the first mission.'],
+  ],
+};
+
+/** New ways to play it again. Our own ideas, so there is no prize for them. */
+export const DARES: Record<Which, readonly Dare[]> = {
+  v: [
+    { name: 'Only what you find', hard: 'Hard', rules: 'Land with no guns at all. Everything you use has to come from a guard or a crate.' },
+    { name: 'Box man', hard: 'Medium', rules: 'Clear one outpost without ever standing up outside your cardboard box.' },
+    { name: 'No binoculars', hard: 'Medium', rules: 'Mark nobody for a whole mission. Use your eyes and ears.' },
+    { name: 'The whole post, asleep', hard: 'Medium', rules: 'Send home every guard of one guard post before anyone wakes up.' },
+    { name: 'Water only', hard: 'Hard', rules: 'Take the Water Pistol and nothing else that shoots. Radios and cameras hate it.' },
+    { name: 'On four legs', hard: 'Easy', rules: 'Never sit in the helicopter for an evening. D-Horse, trucks and the box have to do.' },
+  ],
+  delta: [
+    { name: 'One outfit', hard: 'Medium', rules: 'Pick one camo at the start and never change it, not even on the mountain.' },
+    { name: 'Hands only', hard: 'Hard', rules: 'No gun between two bosses. CQC, knocking and patience.' },
+    { name: 'Hunter', hard: 'Easy', rules: 'Eat only what you caught yourself. No Calorie Mates, no noodles.' },
+    { name: 'Like in 2004', hard: 'Medium', rules: 'Legacy Style from start to end, with the old camera and the old buttons.' },
+    { name: 'A frog in every area', hard: 'Medium', rules: 'You may not leave an area before its Kerotan and its GA-KO are hit.' },
+    { name: 'Nobody saw you', hard: 'Hard', rules: 'One chapter with no alert. If somebody calls it in, load your save.' },
+  ],
 };

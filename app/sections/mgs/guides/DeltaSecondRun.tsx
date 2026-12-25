@@ -1,5 +1,5 @@
-import { MgGuide } from '../core';
 import { L, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 const LEVELS = [
   ['Very Easy', 'You start with the EZ Gun. Double health, little damage, sleepy guards.', 'The story, or your first stealth game'],

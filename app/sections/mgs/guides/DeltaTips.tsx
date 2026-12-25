@@ -1,6 +1,6 @@
 import { Btn, VideoAt } from '~/sections/aaa';
-import { MgGuide } from '../core';
 import { L, P, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 export const DeltaTips = () => (
   <MgGuide title="Hidden tips for Delta" only="delta" art="d10" at="50% 40%" sources={read('dHidden', 'd15', 'dTips', 'dAol', 'dMiss', 'dSupp')}
@@ -28,12 +28,13 @@ export const DeltaTips = () => (
         <li><b>Load, don’t continue.</b> Continue counts against your rank, loading a save doesn’t.</li>
         <li><b>Every new area is a save.</b> Walk through a door and back and you have a fresh one.</li>
         <li><b>Hold <Btn ps="R1" pc="Middle_Mouse" /> in scenes</b> when the button shows up: you see through Snake’s eyes.</li>
-        <li><b>You can pause a scene,</b> and skip it from there.</li>
+        <li><b>You can pause a scene.</b> Good to know when the phone rings.</li>
       </ul> },
       { id: 'secret', title: 'Small secrets', body: <ul>
         <li><b>Call everyone, everywhere.</b> Change your outfit, eat something odd or stand somewhere silly, and call again. They have a line for a lot of it.</li>
         <li><b>The Crocodile Cap</b> works on guards too. <P id="d-gear-croc">Where it is</P></li>
         <li><b>Shoot the frogs and ducks</b> in every area, from the very first one. All of one kind is one of the best prizes in the game.</li>
+        <li>More like this: <L at="tools/easter-eggs">Easter eggs</L> and <L at="tools/radio">secret radio numbers</L></li>
       </ul> },
-    ]} after={<p>More like this: <L at="tools/easter-eggs">Easter eggs</L> and <L at="tools/radio">secret radio numbers</L>.</p>} />
+    ]} />
 );

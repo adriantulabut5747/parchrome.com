@@ -1,6 +1,7 @@
 import { Spoiler } from '~/sections/aaa';
-import { DELTA, MgGuide, Tabs, useWhich, V } from '../core';
+import { DELTA, Tabs, useWhich, V } from '../core';
 import { L, P, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 export function CommonMistakes() {
   const [which, pick] = useWhich(), v = which === 'v';
@@ -29,7 +30,7 @@ export function CommonMistakes() {
         </> },
         { id: 'gone', title: 'Can you lose anything for good?', body: <>
           <p>Almost nothing. Side Ops, missions, animals and blueprints can all be done again or later. There is one big exception, and it is about a person.</p>
-          <Spoiler what="who can leave you"><p>Quiet can leave for good in the second chapter. Since a later update there is also a way to bring her back. Our <L at="guides/v-quiet">Quiet guide</L> has both.</p></Spoiler>
+          <Spoiler what="Who can leave you"><p>Quiet can leave for good in the second chapter. Since a later update there is also a way to bring her back. Our <L at="guides/v-quiet">Quiet guide</L> has both.</p></Spoiler>
         </> },
       ] : [
         { id: 'sneak', title: 'Mistakes while sneaking', body: <>

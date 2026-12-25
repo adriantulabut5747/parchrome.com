@@ -1,5 +1,5 @@
-import { MgGuide } from '../core';
 import { L, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 const GAMES = [
   ['1987', 'Metal Gear', '1995'], ['1990', 'Metal Gear 2: Solid Snake', '1999'], ['1998', 'Metal Gear Solid', '2005'], ['2001', 'Metal Gear Solid 2: Sons of Liberty', '2007 and 2009'],

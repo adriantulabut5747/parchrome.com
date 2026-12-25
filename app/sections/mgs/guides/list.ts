@@ -25,5 +25,12 @@ export const GUIDES: MgCard[] = [
 ];
 export const guide = (slug: string) => GUIDES.find(x => x.slug === slug)!;
 export const pickGuides = (...slugs: string[]) => slugs.map(guide);
+const V = ['before-you-start', 'v-stealth', 'v-shortcuts', 'v-side-ops', 'v-quiet', 'v-tips', 'v-true-ending', 'where-players-stop'];
+const DELTA = ['before-you-start', 'delta-stealth', 'delta-healing', 'delta-last-chances', 'delta-tips', 'delta-second-run', 'delta-foxhound', 'where-players-stop'];
+/** The next three in reading order, for the game the visitor is on. */
+export function nextGuides(slug: string, w: Which) {
+  const row = w === 'v' ? V : DELTA, at = row.indexOf(slug), from = at < 0 ? 0 : at + 1;
+  return [0, 1, 2].map(i => guide(row[(from + i) % row.length]));
+}
 /** The guides for one game: its own and the ones for both. */
 export const guidesOf = (w: Which) => GUIDES.filter(x => !x.of || x.of === w);

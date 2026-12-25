@@ -1,6 +1,6 @@
 import { Missable } from '~/sections/aaa';
-import { MgGuide } from '../core';
 import { L, P, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 export const DeltaLastChances = () => (
   <MgGuide title="Last chances" only="delta" art="d9" at="50% 45%" noButtons noSpoilers sources={read('dMiss', 'dTrophies', 'd15', 'dPlus')}

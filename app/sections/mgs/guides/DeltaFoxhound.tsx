@@ -1,6 +1,6 @@
 import { VideoAt } from '~/sections/aaa';
-import { MgGuide } from '../core';
 import { L, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 export const DeltaFoxhound = () => (
   <MgGuide title="The FOXHOUND rank" only="delta" art="d2" at="50% 40%" sources={read('dFox', 'dFox2', 'dNoKill', 'dNoKill2', 'dLevels', 'dHidden')}
@@ -17,7 +17,7 @@ export const DeltaFoxhound = () => (
       </div></div> },
       { id: 'ready', title: 'Get ready first', body: <ul>
         <li><b>Play it once on Normal.</b> You need to know where every guard walks.</li>
-        <li><b>Shoot all 64 ducks</b> in that run or this one. The Ghillie Suit makes lying in the grass nearly perfect, and it is allowed.</li>
+        <li><b>Shoot all 64 ducks</b> in that run or this one. The Ghillie Suit makes hiding much easier, and it is allowed.</li>
         <li><b>Learn the bosses without killing.</b> Sleep darts only, and stun grenades. <L at="tools/bosses">All of them</L></li>
       </ul> },
       { id: 'load', title: 'How to save and load', body: <ul>

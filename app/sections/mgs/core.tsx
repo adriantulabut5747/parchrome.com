@@ -1,6 +1,6 @@
 // What every Metal Gear page shares: the two games and the switch between them, the day the facts were checked, Konami's
 // pictures, and one Page wrapper with this game's settings.
-import { GameTabs, Guide, Page, useGameTab, type PageProps, type Photo, type Source } from '~/sections/aaa';
+import { GameTabs, Page, useGameTab, type PageProps, type Photo, type Source } from '~/sections/aaa';
 import { withBase } from '~/shell/paths';
 import './mg.css';
 
@@ -35,16 +35,15 @@ export const PHOTOS: Record<Which, Photo[]> = {
   ],
 };
 
-type Props = Omit<PageProps, 'game' | 'art' | 'checked' | 'top'> & {
+export type Props = Omit<PageProps, 'game' | 'art' | 'checked' | 'top'> & {
   checked?: string; /** The banner's picture: public/aaa/metal-gear/<art>.webp */ art?: string; /** The part of it to keep in view: "50% 30%". */ at?: string;
   /** The page's tabs, or the one game it is about. */ tabs?: PageProps['top']; only?: Which;
 };
-const fill = ({ checked = CHECKED, art, at, tabs, only, sources = [], ...rest }: Props) => ({
+export const fill = ({ checked = CHECKED, art, at, tabs, only, sources = [], ...rest }: Props) => ({
   ...rest, game: MG, checked, top: tabs ?? (only ? <Only game={only} /> : undefined),
   sources: art ? [...sources, ['Banner picture: ' + KONAMI[art[0] === 'v' ? 'v' : 'delta'].name, KONAMI[art[0] === 'v' ? 'v' : 'delta'].href] as const] : sources,
   art: art && <img key={art} className="pb-art" src={withBase(pic(art))} alt="" decoding="async" fetchPriority="high" style={at ? { objectPosition: at } : undefined} />,
 });
 export const MgPage = (p: Props) => <Page {...fill(p)} />;
-export const MgGuide = ({ parts, lead, after, ...p }: Omit<Props, 'children'> & Pick<Parameters<typeof Guide>[0], 'parts' | 'lead' | 'after'>) => <Guide {...fill({ ...p, children: null })} parts={parts} lead={lead} after={after} />;
 
 export const src = (...list: Source[]) => list;

@@ -23,7 +23,7 @@ export function Bosses() {
         {way === 'hard' && <Missable title="You lose the reward" before="you use real bullets">A boss you kill gives no camouflage. You can’t go back for it in the same run.</Missable>}
         <Done n={ids.filter(i => t.has(i)).length} of={ids.length} what="fights won" />
         <div className="mg-stack">{BOSSES.slice(0, 5).map(card)}</div>
-        <div className="mg-stack mg-gap"><Spoiler what="the last four fights"><div className="mg-stack">{BOSSES.slice(5).map(card)}</div></Spoiler></div>
+        <div className="mg-stack mg-gap"><Spoiler what="The last four fights"><div className="mg-stack">{BOSSES.slice(5).map(card)}</div></Spoiler></div>
       </Section>
       <Section id="any" title="In every fight">
         <Tips tips={[

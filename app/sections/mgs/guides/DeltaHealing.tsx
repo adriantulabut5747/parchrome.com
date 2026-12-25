@@ -1,5 +1,5 @@
-import { MgGuide } from '../core';
 import { L, P, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 const CURE = [
   ['Cut', 'Disinfectant, styptic, suture kit, bandage'], ['Gunshot', 'Knife, disinfectant, styptic, bandage'], ['Burn', 'Ointment, bandage'], ['Broken bone', 'Splint, bandage'],
@@ -30,6 +30,7 @@ export const DeltaHealing = () => (
         <li>Search every hut. Food and medicine often lie there.</li>
         <li>Call Para-Medic after you catch something new. She knows if you can eat it.</li>
         <li>Eight songs on the radio fill your STAMINA, each of them once. <L at="tools/radio">Healing numbers</L></li>
+        <li>All 48 foods and where they are: <L at="tools/food">the food list</L></li>
       </ul> },
-    ]} after={<p>All 48 foods with their places are in the <L at="tools/food">food list</L>.</p>} />
+    ]} />
 );

@@ -1,6 +1,6 @@
 import { VideoAt } from '~/sections/aaa';
-import { MgGuide } from '../core';
 import { L, P, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 export const VShortcuts = () => (
   <MgGuide title="Shortcuts in MGS V" only="v" art="v1" at="50% 45%" noButtons noSpoilers sources={read('gr20', 'twin8', 'pcg', 'vg13', 'prima', 'travel', 'twin', 'trusted')}

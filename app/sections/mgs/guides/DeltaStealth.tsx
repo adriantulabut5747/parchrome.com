@@ -1,6 +1,6 @@
 import { Btn, VideoAt } from '~/sections/aaa';
-import { MgGuide } from '../core';
 import { L, read } from './bits';
+import { MgGuide } from './MgGuide';
 
 export const DeltaStealth = () => (
   <MgGuide title="Stealth in Snake Eater" only="delta" art="d6" at="50% 40%" noSpoilers sources={read('dTips', 'dBegin', 'dCamo', 'dCamo2', 'dCqc', 'dSupp', 'dHidden', 'dLevels')}
@@ -40,10 +40,10 @@ export const DeltaStealth = () => (
         <li>A hornet nest above a guard is a free weapon. Shoot it.</li>
         <li>Blow up a food store and the guards of that area get hungry. Blow up an ammo store and they run short of bullets. Take what you want out of it first.</li>
       </ul> },
-      { id: 'seen', title: 'When they see you', body: <ol>
+      { id: 'seen', title: 'When they see you', body: <><ol>
         <li><b>Break the line.</b> Round a corner, into a hole, under water.</li>
         <li><b>Hide and lie still.</b> The alert turns into a search, and the search ends too.</li>
         <li><b>Or call it off.</b> Some radio numbers end an alert at once. <L at="tools/radio">All numbers</L></li>
-      </ol> },
-    ]} after={<p>Know the basics? <L at="tools/no-alert">Clear it with no alert</L> goes through the game area by area.</p>} />
+      </ol><p>Know the basics? <L at="tools/no-alert">Clear it with no alert</L> goes through the game area by area.</p></> },
+    ]} />
 );
