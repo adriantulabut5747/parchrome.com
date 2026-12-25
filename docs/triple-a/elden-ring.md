@@ -1,6 +1,8 @@
+ALL DONE
+
 # Elden Ring: status
 
-Last active: 2026-12-25 14:09 UTC
+Last active: 2026-12-25 14:29 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -51,6 +53,8 @@ Last active: 2026-12-25 14:09 UTC
 - Maps in the guides: each boss guide shows the arena and the grace before it, and First Five Hours, the expansion's start, the flasks, Hidden Places, Great Runes and Rune Farming mark their stops on a cut of the game's own map (a tap opens the big Map there)
 - Test site updated 09:27 UTC: the game's own pictures everywhere, maps in 17 guides, the picture that What For lacked, and the right counts in what Google shows
 - Quick questions at the end of First Five Hours: pause, easy mode, how long it is, respec, looks, who plays with whom, moving a save. Players search for these every day and the site had no answer to most of them. Each one from two sources
+- Test site updated 13:25 UTC: the Tarnished Pack guide and the quick questions
+- Test site updated 14:26 UTC: the Guides page in four groups with no card alone, the newest guide first in the lobby, stores in even rows, and the same levels on every page (six lists compared). 48 pages in all: the lobby, the map with 1,828 places, the Tools page with 15 tools, the Guides page with 29 guides
 
 ## /rate, Dec 25 (built site; looked at 500, 970, 971, 1024, 1180, 1280, 1366, 1440 and 1920 wide)
 - **10**: Lobby, the Tools page, Bosses, Quests, Endings, Items, Best Weapon, Starting Classes, Best Builds, Where to Go Next, 100% Checklist, What Is It For, Mods, Fix My Game, the Guides page and all 29 guides
@@ -62,10 +66,10 @@ Last active: 2026-12-25 14:09 UTC
 - **The other games:** metal-gear’s look at all 726 pages on this shared build found nothing moved. The tests of all 16 files pass
 
 ## Doing now
-- Looked at every new part of the 13:25 update. Small things are fixed on this branch: one card stood alone on the Guides page on PC, the lobby's Newest guides left out the newest one, the six stores stood in uneven rows, two keys broke over two lines in Coming Back, short tip cards had a gap in the middle, and a few levels did not say the same on every page (the two rivers, Nokron, the Haligtree, Shadow Keep, Maliketh, Malenia). Six lists were compared for those. They go up with the last update after 14:25 UTC (once an hour at most)
+- Nothing, it is finished
 
 ## Next
-- That update, one look at it, then the final report
+- Only g10 can add these: own screenshots (docs/triple-a/elden-ring-shots.md), the ready-made save files, and one try of the save check with a real save
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
