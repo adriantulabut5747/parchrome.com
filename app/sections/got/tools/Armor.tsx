@@ -36,8 +36,6 @@ const CHARMS: [name: string, does: string, where: string][] = [
   ['Charm of Amaterasu', 'Every kill gives some health back.', 'Golden Summit Shrine'],
   ["Charm of Inari's Might", 'A big boost to health and sword damage.', 'Fox dens: comes after 20, and grows with more'],
   ['Charm of Silence', 'Enemies notice you more slowly, and you gain much more Resolve.', 'Fox dens: comes after 24, and grows with more'],
-  ['Charm of Unseen Respite', 'Smoke bombs heal you a little.', "Lady Masako's tale A Mother's Peace"],
-  ["Yuriko's Keepsake", 'Arrows can poison.', "The end of Yuriko's tales"],
   ['Charm of Reflexive Sight', 'When an enemy is about to spot you, your aim snaps to him so you can act first.', 'Nakajima Shrine, Iki'],
 ];
 
