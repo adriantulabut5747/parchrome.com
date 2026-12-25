@@ -1,4 +1,4 @@
-import { L, P, read } from './bits';
+import { L, P, Pts, read } from './bits';
 import { MgGuide } from './MgGuide';
 
 const CURE = [
@@ -19,18 +19,18 @@ export const DeltaHealing = () => (
         <table><thead><tr><th>You have</th><th>Use</th></tr></thead><tbody>{CURE.map(([a, b]) => <tr key={a}><td><b>{a}</b></td><td>{b}</td></tr>)}</tbody></table>
         <p>The red part of your health bar is a wound. It doesn’t fill up again until you treat it. Poison is worse: your health drops all the time.</p>
       </> },
-      { id: 'food', title: 'What to eat', body: <ul>
+      { id: 'food', title: 'What to eat', body: <Pts i="noodles snake mushroom rabbit">
         <li><b>Best:</b> <P id="d-food-calorie">Calorie Mates</P> and <P id="d-food-noodles">instant noodles</P>. They never go bad and fill a lot.</li>
         <li><b>Good:</b> most snakes, vultures, mangos and melons. Eat them fresh.</li>
         <li><b>Careful:</b> the bright blue frog, red mushrooms with white spots, scorpions and anything rotten make you ill.</li>
         <li><b>Alive stays fresh:</b> catch an animal with sleep darts and it waits in a cage until you want it.</li>
-      </ul> },
+      </Pts> },
       { id: 'bad', title: 'Bad food is a weapon', body: <p>Don’t throw rotten meat away in the menu. Throw it at a hungry guard, or near <L at="tools/bosses">The Fear</L>: he eats it and gets ill. Food also goes bad when you stop playing for a day or longer.</p> },
-      { id: 'run', title: 'Never run out', body: <ul>
+      { id: 'run', title: 'Never run out', body: <Pts i="house medic mic food">
         <li>Search every hut. Food and medicine often lie there.</li>
         <li>Call Para-Medic after you catch something new. She knows if you can eat it.</li>
         <li>Eight songs on the radio fill your STAMINA, each of them once. <L at="tools/radio">Healing numbers</L></li>
         <li>All 48 foods and where they are: <L at="tools/food">the food list</L></li>
-      </ul> },
+      </Pts> },
     ]} />
 );

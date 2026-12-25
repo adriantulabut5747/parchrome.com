@@ -1,7 +1,7 @@
 import { Controls, Spoiler, type Control } from '~/sections/aaa';
 import { DELTA, Tabs, useWhich, V } from '../core';
 import { NEW } from '../tools/Styles';
-import { L, read } from './bits';
+import { L, Pts, read } from './bits';
 import { MgGuide } from './MgGuide';
 
 const KEYS_V: Control[] = [
@@ -18,15 +18,15 @@ export function ComingBack() {
       lead={<p><b>In short:</b> warm up in a quiet place, look at your to-do list, then open only the story boxes you have already played. Each box stops before the next big thing.</p>}
       parts={[
         { id: 'hands', title: 'Get your hands back', body: <><p>{v ? 'These are the ones people forget. Pick your buttons at the top of the page.' : 'New Style, the way the game starts. Playing Legacy Style? '}{!v && <L at="tools/styles">Both side by side</L>}{!v && '.'}</p><Controls rows={v ? KEYS_V : NEW} /></> },
-        { id: 'where', title: 'Where was I?', body: v ? <ul>
+        { id: 'where', title: 'Where was I?', body: v ? <Pts i="map tape helipad">
           <li><b>Open the iDroid and look at the missions.</b> A new main mission on top means the story waits there. Anything yellow is part of the story too.</li>
           <li><b>Listen to the newest tapes.</b> A dot marks the ones you haven’t heard. They tell you what happened last.</li>
           <li><b>Go home once.</b> New people, finished gear and scenes wait at Mother Base.</li>
-        </ul> : <ul>
+        </Pts> : <Pts i="radio food cure">
           <li><b>Call Major Zero on the radio.</b> He tells you where to go next.</li>
           <li><b>Look at your food.</b> Food goes bad when you leave the game for a day or more. Throw it out: a rotten snake is still good against a guard.</li>
           <li><b>Open Cure and Camouflage.</b> Fix old wounds and put on what fits the ground you stand on.</li>
-        </ul> },
+        </Pts> },
         ...(v ? [
           { id: 'story-0', title: 'Story: before the game', body: <Spoiler what="Ground Zeroes, 1975"><p>Big Boss gets two young prisoners, Chico and Paz, out of a camp in Cuba. While he is away, a secret unit called XOF destroys his base at sea. On the flight back there is a bomb inside Paz. The helicopter goes down and Big Boss falls into a coma for nine years.</p></Spoiler> },
           { id: 'story-1', title: 'Story: the first missions', body: <><Spoiler what="The hospital to Mission 6"><p>It is 1984. Snake wakes up in a hospital in Cyprus with one arm missing, and soldiers come to kill him. A man with bandages on his face, Ishmael, helps him out, and Ocelot brings him to safety. In Afghanistan he saves his old partner Miller. Together they start again with a new base and a new army, the Diamond Dogs. While fetching a special rocket launcher Snake meets Skull Face, the man behind the attack nine years ago.</p></Spoiler><Spoiler what="Mission 11 to 12"><p>A silent sniper called Quiet duels with Snake, and he can bring her home. Then he gets Huey, the engineer, out of a Soviet base and sees the giant machine Huey built there: Sahelanthropus.</p></Spoiler></> },

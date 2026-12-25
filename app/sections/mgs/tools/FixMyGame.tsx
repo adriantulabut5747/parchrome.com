@@ -1,8 +1,9 @@
 // Fix my game: pick what is wrong and try the fixes in order, plus tested settings for weak PCs and the Steam Deck.
 import { useState, type ReactNode } from 'react';
-import { Section, Seg, Steps, to } from '~/sections/aaa';
+import { Seg, Steps, to } from '~/sections/aaa';
 import { HOME, MgPage, src, Tabs, useWhich, type Which } from '../core';
 import { Cards, type Card } from '../parts';
+import { Ico, Sec } from '../signs';
 
 interface Bug { id: string; name: string; lead: string; steps: readonly (readonly [string, ReactNode])[] }
 const VERIFY = ['Check the files', 'In Steam: right-click the game, Properties, Installed Files, Verify integrity of game files.'] as const;
@@ -39,16 +40,17 @@ const BUGS: Record<Which, Bug[]> = {
   ],
 };
 
+const BUG: Record<string, string> = { crash: 'crash', slow: 'slow', picture: 'screen', save: 'save-files', mods: 'mods', stutter: 'ssd', console: 'aim' };
 const SETS: Record<Which, Card[]> = {
   v: [
-    { name: 'Weak PC', tag: 'Aim: 60', rows: [['Resolution', '1080p, or 900p on very old cards'], ['Effects', 'High'], ['Ambient Occlusion', 'High, then Off'], ['Post Processing', 'High'], ['Depth of Field', 'Off'], ['Motion Blur', 'Off']] },
-    { name: 'Steam Deck', tag: 'Aim: 60', rows: [['Resolution', '1280 x 800'], ['Effects', 'High'], ['Depth of Field', 'Off'], ['Speed', '60 most of the time'], ['Battery', 'About 16 watts, so it lasts well']] },
-    { name: 'Strong PC', tag: 'Looks best', rows: [['Everything', 'Extra High'], ['Effects', 'High if it ever drops under 60'], ['Even further', 'The mod Beyond Ultra Settings']], href: HOME + '/tools/mods?game=v', link: 'See the mod' },
+    { name: 'Weak PC', ico: 'slow', tag: 'Aim: 60', rows: [['Resolution', '1080p, or 900p on very old cards'], ['Effects', 'High'], ['Ambient Occlusion', 'High, then Off'], ['Post Processing', 'High'], ['Depth of Field', 'Off'], ['Motion Blur', 'Off']] },
+    { name: 'Steam Deck', ico: 'deck', tag: 'Aim: 60', rows: [['Resolution', '1280 x 800'], ['Effects', 'High'], ['Depth of Field', 'Off'], ['Speed', '60 most of the time'], ['Battery', 'About 16 watts, so it lasts well']] },
+    { name: 'Strong PC', ico: 'gpu', tag: 'Looks best', rows: [['Everything', 'Extra High'], ['Effects', 'High if it ever drops under 60'], ['Even further', 'The mod Beyond Ultra Settings']], href: HOME + '/tools/mods?game=v', link: 'See the mod' },
   ],
   delta: [
-    { name: 'Weak PC', tag: 'Aim: 60', rows: [['Resolution', '1080p'], ['Upscaler', 'DLSS, FSR or TSR on Quality'], ['Graphics Quality', 'Medium'], ['Shadows', 'Medium'], ['Global Illumination', 'Medium'], ['Motion Blur', 'Off']] },
-    { name: 'Steam Deck', tag: 'Aim: 30', text: 'Reviewers call it only just playable. Expect drops under 30 in the jungle.', rows: [['Resolution', '1280 x 720'], ['Upscaler', 'TSR on Performance'], ['Everything', 'Low'], ['Bloom, blur, depth', 'Off']] },
-    { name: 'Strong PC', tag: 'Looks best', rows: [['Graphics Quality', 'High. Ultra costs up to 24%'], ['Upscaler', 'Quality or Balanced'], ['Shadows', 'High'], ['Global Illumination', 'High']] },
+    { name: 'Weak PC', ico: 'slow', tag: 'Aim: 60', rows: [['Resolution', '1080p'], ['Upscaler', 'DLSS, FSR or TSR on Quality'], ['Graphics Quality', 'Medium'], ['Shadows', 'Medium'], ['Global Illumination', 'Medium'], ['Motion Blur', 'Off']] },
+    { name: 'Steam Deck', ico: 'deck', tag: 'Aim: 30', text: 'Reviewers call it only just playable. Expect drops under 30 in the jungle.', rows: [['Resolution', '1280 x 720'], ['Upscaler', 'TSR on Performance'], ['Everything', 'Low'], ['Bloom, blur, depth', 'Off']] },
+    { name: 'Strong PC', ico: 'gpu', tag: 'Looks best', rows: [['Graphics Quality', 'High. Ultra costs up to 24%'], ['Upscaler', 'Quality or Balanced'], ['Shadows', 'High'], ['Global Illumination', 'High']] },
   ],
 };
 
@@ -61,16 +63,16 @@ export function FixMyGame() {
       ['Switchblade Gaming: best settings', 'https://switchbladegaming.com/game-settings/metal-gear-solid-delta-best-settings/'], ['Gamepressure: crashes', 'https://www.gamepressure.com/newsroom/crashes-during-shaders-compilation-and-fatal-error-in-metal-gear/z184cb'], ['Gamepressure: ultrawide', 'https://www.gamepressure.com/newsroom/does-metal-gear-solid-delta-support-ultrawide-players-with-219-mo/z884c9'], ['Gamepressure: the 60 frame limit', 'https://www.gamepressure.com/newsroom/players-complain-about-60-fps-lock-in-metal-gear-solid-delta-howe/z784c8'], ['VGC: Series X and PS5', 'https://www.videogameschronicle.com/news/metal-gear-solid-delta-runs-smoother-on-xbox-series-x-than-ps5-and-pro-but-series-s-is-hard-to-recommend-analysis-finds'], ['Dbltap: console modes', 'https://www.dbltap.com/guides/metal-gear-solid-delta-console-graphics-quality-performance'], ['Twisted Voxel: PC and Steam Deck', 'https://twistedvoxel.com/metal-gear-solid-delta-snake-eater-best-settings-guide-for-pc/'], ['Sportskeeda: Steam Deck', 'https://www.sportskeeda.com/gaming-tech/best-metal-gear-solid-delta-snake-eater-settings-steam-deck'], ['MGSDeltaFix', 'https://codeberg.org/Lyall/MGSDeltaFix'],
     )}>
       <Fix key={which} bugs={BUGS[which]} />
-      <Section id="settings" title="Settings that work" sub={which === 'v' ? 'The game is from 2015, so almost any PC runs it well.' : 'Start with these, play ten minutes in the jungle, then raise one thing at a time.'}><div className="mg-sets"><Cards items={SETS[which]} /></div></Section>
+      <Sec id="settings" title="Settings that work" ico="screen" say={which === 'v' ? 'The game is from 2015, so almost any PC runs it well.' : 'Start with these, play ten minutes in the jungle, then raise one thing at a time.'}><div className="mg-sets"><Cards items={SETS[which]} /></div></Sec>
     </MgPage>
   );
 }
 function Fix({ bugs }: { bugs: Bug[] }) {
   const [id, set] = useState(bugs[0].id), b = bugs.find(x => x.id === id)!;
   return (
-    <Section id="fix" title="What is wrong?">
+    <Sec id="fix" title="What is wrong?">
       <div className="mg-bar"><Seg label="Problem" items={bugs.map(x => [x.id, x.name] as const)} value={id} pick={set} /></div>
-      <div className="aa-box mg-pad mg-fix" aria-live="polite"><p className="mg-how">{b.lead}</p><Steps steps={b.steps} /></div>
-    </Section>
+      <div className="aa-box mg-pad mg-fix" aria-live="polite"><p className="mg-lead"><Ico n={BUG[b.id]} />{b.lead}</p><Steps steps={b.steps} /></div>
+    </Sec>
   );
 }
