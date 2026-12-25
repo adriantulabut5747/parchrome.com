@@ -13,7 +13,7 @@ const who = (m: Mission) => (m.who.length === 3 ? 'All three' : m.who.join(' and
 
 function Goals({ m }: { m: Mission }) {
   const list = <ul>{m.time && <li className="is-time"><Icon n="clock" />Finish within {m.time}</li>}{m.goals.map(g => <li key={g}>{g}</li>)}</ul>;
-  return m.hush ? <Spoiler what={`The goals of ${m.part?.toLowerCase()}`}>{list}</Spoiler> : list;
+  return m.hush ? <Spoiler what="The goals of this ending">{list}</Spoiler> : list;
 }
 
 export function Missions() {
