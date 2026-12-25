@@ -30,6 +30,7 @@ export const Missables = () => (
       { id: 'maliketh', icon: 169, title: 'Before you finish Crumbling Farum Azula', body: <><Point at="maliketh" title="The royal capital"><p>This is the biggest one. The city you know is gone after this fight, with everything you left in it.</p></Point><h3>Take these out of the city first</h3><Take names={['Bolt of Gransax', 'Coded Sword', 'Ritual Shield Talisman', 'Blessing of the Erdtree', 'Gravel Stone Seal', 'Hammer', 'Black Bow', 'Star Fist']} /><Pts>
         <P i={3022}>The <At pin="ksacred-whetblade">Sanctified Whetblade</At>. Without it you can’t turn your weapons to holy or lightning.</P>
         <P i={3066}>The painting on the wall of the <L at="tools/puzzles#paintings">Fortified Manor</L>.</P>
+        <P i={12402}>With the Tarnished Pack: the fight at the statue of Radagon, for the <L at="guides/tarnished-pack#invaders">Golden Order Flail</L> and the Broken Gold Mask.</P>
         <P i="lift">Everything under the city. You can still get down there later, but only from the Underground Roadside grace, so rest there once.</P>
       </Pts><p>Only one good thing waits for you afterwards: the talisman <At pin="it-erdtrees-favor-2">Erdtree’s Favor +2</At>.</p></> },
       { id: 'dlc', icon: 3824, title: 'In the expansion', body: <>

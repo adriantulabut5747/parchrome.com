@@ -35,6 +35,7 @@ export const ComingBack = () => (
         <P i="grace"><b>Rest at any grace.</b> The golden light that points away from it shows the main road.</P>
         <P i="save-check"><b>Read your own save.</b> The <L at="tools/save-check">save check</L> shows the bosses, seeds and quests you have done. It works on a PC, and the file stays there.</P>
         <P i="quests"><b>Find people again.</b> The <L at="tools/quests">Quests page</L> has every step with its place. Tick what you remember.</P>
+        <P i="tarnished-pack"><b>See what is new.</b> A small paid pack came out in August 2026, and its weapons, armor and looks for Torrent work in old saves. <L at="guides/tarnished-pack">Where each one lies</L>.</P>
         <P i="missables"><b>Before a big step,</b> look at <L at="guides/missables">what you can miss</L>.</P>
       </Pts> },
     ]}

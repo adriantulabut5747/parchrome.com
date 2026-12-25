@@ -868,6 +868,7 @@
           {"name": "Missables", "link": "/elden-ring/guides/missables", "icon": "/aaa/elden-ring/nav/missables.webp", "sub": "Before each point of no return."},
           {"name": "Coming Back", "link": "/elden-ring/guides/coming-back", "icon": "/aaa/elden-ring/nav/hold.webp", "sub": "The story and your buttons."},
           {"name": "Start the DLC", "link": "/elden-ring/guides/dlc-start", "icon": "/aaa/elden-ring/nav/dlc-start.webp", "sub": "What opens it, what to do first."},
+          {"name": "Tarnished Pack", "link": "/elden-ring/guides/tarnished-pack", "icon": "/aaa/elden-ring/nav/tarnished-pack.webp", "sub": "Each new weapon, set and look."},
           {"name": "New Game Plus", "link": "/elden-ring/guides/new-game-plus", "icon": "/aaa/elden-ring/nav/new-game-plus.webp", "sub": "What you keep and what you lose."},
           {"name": "Fastest 100%", "link": "/elden-ring/guides/fastest-100", "icon": "/aaa/elden-ring/nav/fastest-100.webp", "sub": "42 achievements, one run."}
       ] }

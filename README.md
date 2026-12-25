@@ -502,7 +502,7 @@ and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, s
 ## Elden Ring
 
 `/elden-ring/` with Shadow of the Erdtree, built on the shared Triple A parts (`sections/aaa/`): the lobby, the map, 15 tools
-and 28 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, status in `docs/triple-a/elden-ring.md`.
+and 29 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, status in `docs/triple-a/elden-ring.md`.
 
 - **The data** is in `sections/eld/data/`, worked out from the game's own tables and checked against guides: `pins.json` (graces, bosses,
   seeds, fake walls and more), `gear.json` (every weapon, armor set, talisman, Ash of War, spirit and spell, with where to find it), `gearpins.json`,

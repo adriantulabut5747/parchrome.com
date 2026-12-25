@@ -82,7 +82,7 @@ export function Builds() {
           ['Vigor first', 'Have 25 at Margit, 40 by the capital and 60 at the end. Nothing else you can buy with runes helps as much.', at(18000)],
           ['One weapon, all your stones', 'A weapon a few levels higher beats a better one you never upgraded. Pick one and stay with it until the next one is ready to catch up.', at('stone')],
           ['Change it all for one tear', 'Rennala lets you place your points again. Try a build for an evening, and go back if you don’t like it.', at('larval')],
-          ['Under 70% weight', 'Look at the weight on your equip screen. Above 70% you roll slowly, and no armor is worth that.', at('classes')],
+          ['Under 70% weight', 'Look at the weight on your equip screen. At 70% or more you roll slowly, and no armor is worth that.', at('classes')],
         ]} />
       </Sec>
     </Page>
