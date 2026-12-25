@@ -2,6 +2,7 @@
 // one Page wrapper that names the middle buttons "Xbox controller on PC" (the game never came out on Xbox).
 import type { ReactNode } from 'react';
 import { Guide, Page, to, type GuidePart, type PageProps, type Photo, type Source } from '~/sections/aaa';
+import { withBase } from '~/shell/paths';
 import SRC from './data/sources.json';
 import TITLES from './data/source-titles.json';
 import './got.css';
@@ -11,24 +12,59 @@ export const HOME = '/ghost-of-tsushima';
 export const CHECKED = '2026-12-25';
 export const XBOX = 'Xbox controller on PC';
 
-/** Sony's own pictures from the PlayStation Store page of the Director's Cut, cut free of the black film bars Sony
- *  put around them, in public/aaa/ghost-of-tsushima/photos: the full one and a small one ("-s", 720 wide). */
-export const P = { bridge: 'bridge', lilies: 'lilies', coast: 'coast', ride: 'ride', duel: 'duel', temple: 'temple', iki: 'iki' } as const;
-export const pic = (k: keyof typeof P, small = false) => `/aaa/ghost-of-tsushima/photos/${P[k]}${small ? '-s' : ''}.webp`;
-/** Sony's pictures are from the PlayStation Store page; the Iki one is from Sucker Punch's post on the PlayStation Blog. */
-export const SONY = { name: 'Sony Interactive Entertainment, PlayStation Store and PlayStation Blog', href: 'https://store.playstation.com/en-us/concept/235227' };
-const photo = (k: keyof typeof P, alt: string): Photo => ({ src: pic(k), small: pic(k, true), alt });
-export const PHOTOS: Photo[] = [
-  photo('lilies', 'Jin in a straw hat stands in a field of red spider lilies at sunset, a torii gate and riders beyond'),
-  photo('bridge', 'Jin in a straw hat and cape crosses a rope bridge under purple wisteria'),
-  photo('coast', 'A tall rock island rises out of a turquoise bay while Jin watches from the grass'),
-  photo('ride', 'Riding through a golden field toward the low sun, smoke rising from a village'),
-  photo('duel', 'Two swordsmen face each other on a carpet of red maple leaves'),
-  photo('temple', 'A temple courtyard with a great bronze Buddha, raked gravel and red maples'),
-  photo('iki', 'Sunset over a rock tower off the coast of Iki Island, a lone pine on the cliff'),
-];
+/** Sony's own pictures in public/aaa/ghost-of-tsushima/photos, each a full one and a small one ("-s", 720 wide), cut free
+ *  of the black film bars and the "Captured on PS4 Pro" line. The first seven are from the PlayStation Store page of the
+ *  Director's Cut (the Iki one from Sucker Punch's Director's Cut post), the next seventeen from Sucker Punch's Photo
+ *  Mode gallery on the PlayStation Blog, and the Legends art from PlayStation's own Legends page. */
+const KEYS = ['bridge', 'lilies', 'coast', 'ride', 'duel', 'temple', 'iki', 'grass', 'flute', 'rider', 'bamboo', 'roof', 'ishikawa', 'traveler',
+  'katana', 'fox', 'foxden', 'haiku', 'bird', 'vista', 'rope', 'swords', 'autumn', 'kurosawa', 'iki-flute', 'legends'] as const;
+export type PicKey = typeof KEYS[number];
+export const P = Object.fromEntries(KEYS.map(k => [k, k])) as { [K in PicKey]: K };
+export const pic = (k: PicKey, small = false) => `/aaa/ghost-of-tsushima/photos/${P[k]}${small ? '-s' : ''}.webp`;
+/** Sony's pictures: the PlayStation Store, PlayStation's Legends page and Sucker Punch's posts on the PlayStation Blog. */
+export const SONY = { name: 'Sony Interactive Entertainment, PlayStation Store and PlayStation Blog', href: 'https://blog.playstation.com/2020/07/16/ghost-of-tsushima-photo-mode-gallery-and-tips-guide/' };
+export const ALT: Record<PicKey, string> = {
+  lilies: 'Jin in a straw hat stands in a field of red spider lilies at sunset, a torii gate and riders beyond',
+  bridge: 'Jin in a straw hat and cape crosses a rope bridge under purple wisteria',
+  coast: 'A tall rock island rises out of a turquoise bay while Jin watches from the grass',
+  ride: 'Riding through a golden field toward the low sun, smoke rising from a village',
+  duel: 'Two swordsmen face each other on a carpet of red maple leaves',
+  temple: 'A temple courtyard with a great bronze Buddha, raked gravel and red maples',
+  iki: 'Sunset over a rock tower off the coast of Iki Island, a lone pine on the cliff',
+  grass: 'Jin as a dark shape in tall golden grass, his scarf blowing in the wind',
+  flute: 'Jin plays his flute on a hilltop as the sun sets into the mist',
+  rider: 'A rider on a hill of golden grass, the sun low behind the trees',
+  bamboo: 'Jin on his horse in a bamboo forest at dusk',
+  roof: 'Jin on a temple roof at night, raising his sword over a moonlit sea',
+  ishikawa: 'Sensei Ishikawa close up, Jin in his clan armor behind him',
+  traveler: 'Jin in his straw hat and travel clothes rides through a green forest',
+  katana: 'Jin’s katana and tanto at his belt, a village far below',
+  fox: 'A red fox looks back at the camera from a grey cliff',
+  foxden: 'Jin kneels in the grass while a fox comes to him',
+  haiku: 'Jin on a rock by the sea at sunset, a bent pine beside him',
+  bird: 'A golden bird lands on Jin’s straw hat by a waterfall',
+  vista: 'Jin on a rock high above a misty forest',
+  rope: 'Jin walks a rope across a red sky',
+  swords: 'Two sword hilts at Jin’s belt in black and white',
+  autumn: 'Jin with his katana by a lake of golden leaves',
+  kurosawa: 'Jin draws his bow in black and white, in the film mode',
+  'iki-flute': 'Jin with his flute and bow on Iki Island at sunset',
+  legends: 'A spirit’s face over a red torii gate, the key art of Ghost of Tsushima: Legends',
+};
+const photo = (k: PicKey): Photo => ({ src: pic(k), small: pic(k, true), alt: ALT[k] });
+/** The lobby's photos, the best first. Thirteen fill the grid with the big first one, on phone and PC. */
+export const PHOTOS: Photo[] = (['lilies', 'bridge', 'coast', 'flute', 'roof', 'haiku', 'foxden', 'bird', 'temple', 'rope', 'bamboo', 'kurosawa', 'iki'] as const).map(photo);
 /** The art of each page's banner, one of Sony's pictures. */
-export const ART = (k: keyof typeof P) => pic(k);
+export const ART = (k: PicKey) => pic(k);
+/** One of Sony's pictures inside a page, with what it shows underneath. */
+export const Fig = ({ k, note, side = false }: { k: PicKey; note?: ReactNode; side?: boolean }) => (
+  <figure className={'got-fig' + (side ? ' got-fig-side' : '')}>
+    <img src={withBase(pic(k, true))} alt={ALT[k]} width="720" height="374" loading="lazy" decoding="async" />
+    <figcaption>{note ?? ALT[k]}<small>Picture: Sony Interactive Entertainment</small></figcaption>
+  </figure>
+);
+/** A small line icon in a 24 box. */
+export const Ico = ({ d, className = 'got-ico' }: { d: string; className?: string }) => <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
 
 type GotProps = Omit<PageProps, 'game' | 'checked' | 'xboxName'> & { checked?: string; children: ReactNode };
 /** A Ghost of Tsushima page: the shared Triple A frame with this game's settings. */

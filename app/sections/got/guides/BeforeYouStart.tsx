@@ -1,5 +1,5 @@
 import { Btn, Tips } from '~/sections/aaa';
-import { ART, Go, GotGuide } from '../core';
+import { ART, Fig, Go, GotGuide } from '../core';
 
 export function BeforeYouStart() {
   return (
@@ -7,7 +7,7 @@ export function BeforeYouStart() {
       intro="Ten things worth knowing in the first hour. No story spoilers."
       lead={<p><b>In short:</b> play the opening story missions before you wander, wait for the enemy instead of mashing, and follow the wind. Nothing in the game can be missed for good.</p>}
       parts={[
-        { id: 'tips', title: 'Ten short tips', body: <Tips tips={[
+        { id: 'tips', title: 'Ten short tips', body: <><Fig k="grass" /><Tips tips={[
           ['Do the first story missions first', 'The opening is narrow on purpose. It hands you the bow, the grappling hook and your first allies.'],
           ['Wait, then strike', 'Fights reward patience. Block, parry when an attack flashes, then counter. Mashing gets you killed.'],
           ['Blue means parry', 'An attack with a blue glint can be parried. A red or orange one cannot be blocked at all: dodge it.'],
@@ -18,7 +18,7 @@ export function BeforeYouStart() {
           ['Watch a leader before you kill him', 'Each Mongol leader you watch unseen and then kill brings you closer to a new stance.'],
           ['Heal with Resolve', <>Parries and kills build Resolve. Spend it to heal with <Btn ps="down" pc="Z" />, and keep one heal back.</>],
           ['Your way is fine', 'Fighting in the open or from the shadows changes the weather a little, never the ending.'],
-        ]} /> },
+        ]} /></> },
         { id: 'settings', title: 'Two settings to look at', body: <>
           <p><b>Difficulty.</b> Medium is the normal game. Lethal makes everyone, you included, die in a few hits; it came later in a patch and has its own <Go href="guides/lethal">guide</Go>. You can change it any time.</p>
           <p><b>Kurosawa Mode.</b> A black-and-white film look with grain and stronger wind, a nod to old samurai films. Try it for an hour; you can switch it off in the options.</p>

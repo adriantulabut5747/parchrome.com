@@ -487,7 +487,7 @@ Nothing here is for GTA Online, and there is nothing about GTA 6.
 and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, status in `docs/triple-a/ghost-of-tsushima.md`.
 
 - Pictures are Sony's own PlayStation Store and PlayStation Blog screenshots, cut free of their black film bars and kept in
-  `public/aaa/ghost-of-tsushima/photos/` (full size and `-s` for cards; `pic()` in `sections/got/core.tsx`), credited on the page. No official map picture exists, so the four map boards in `public/aaa/ghost-of-tsushima/map/`
+  `public/aaa/ghost-of-tsushima/photos/` (full size and `-s` for cards; `pic()`, `Fig` and the list `KEYS` in `sections/got/core.tsx`), credited on the page: Store pictures, Sucker Punch's Photo Mode gallery and the Legends art. Our own drawings of each material are in `public/aaa/ghost-of-tsushima/icons/`. No official map picture exists, so the four map boards in `public/aaa/ghost-of-tsushima/map/`
   are our own, drawn by `python3 scripts/got-map.py` from `sections/got/data/places.json`, which also writes `pins.json`.
 - Every fact sits in `sections/got/data/` with its sources (`sources.json`); each page lists them at the bottom.
 - Your own screenshots: drop `app/sections/aaa/shots/ghost-of-tsushima/<name>.webp`; the names are in

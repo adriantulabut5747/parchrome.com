@@ -40,7 +40,7 @@ const FIX: Record<Bug, { name: string; lead: ReactNode; steps: readonly (readonl
 export function FixMyGame() {
   const [b, setB] = useState<Bug>('crash'), f = FIX[b];
   return (
-    <GotPage title="Fix my game" art={ART('coast')} intro="Pick what is wrong and try the fixes in order. Everything here is for the PC version." sources={sources(SRC.fixes)}>
+    <GotPage title="Fix my game" art={ART('vista')} intro="Pick what is wrong and try the fixes in order. Everything here is for the PC version." sources={sources(SRC.fixes)}>
       <Section id="fix" title="What is wrong?">
         <Seg label="Problem" items={(Object.keys(FIX) as Bug[]).map(k => [k, FIX[k].name] as const)} value={b} pick={setB} />
         <div className="aa-box got-fix" aria-live="polite"><p>{f.lead}</p><Steps steps={f.steps} /></div>

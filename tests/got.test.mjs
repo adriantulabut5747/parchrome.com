@@ -47,6 +47,13 @@ test('links inside the game go through the base path', () => {
 test('the map boards and icons exist', () => {
   for (const b of ['izuhara', 'toyotama', 'kamiagata', 'iki']) for (const s of ['', '-s']) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/map/${b}${s}.webp`)), b + s);
   for (const f of ['photos/duel', 'photos/duel-s', 'photos/lilies', 'photos/bridge', 'photos/coast', 'photos/ride', 'photos/temple', 'photos/iki', 'photos/iki-s']) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/${f}.webp`)), f);
+  const core = fs.readFileSync('app/sections/got/core.tsx', 'utf8');
+  const keys = [...core.match(/const KEYS = \[([^\]]+)\]/)[1].matchAll(/'([a-z-]+)'/g)].map(m => m[1]);
+  assert.ok(keys.length >= 26, 'picture list');
+  for (const k of keys) for (const s of ['', '-s']) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/photos/${k}${s}.webp`)), 'photo ' + k + s);
+  for (const c of ['samurai', 'hunter', 'ronin', 'assassin']) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/photos/legends-${c}.webp`)), c);
+  const items = fs.readFileSync('app/sections/got/tools/Items.tsx', 'utf8');
+  for (const [, n] of items.matchAll(/\{ name: '([^']+)'/g)) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/icons/${n.toLowerCase().replace(/ /g, '-')}.svg`)), 'item icon ' + n);
   for (const f of ['icon', 'cover', 'tile']) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/${f}.webp`)), f);
 });
 

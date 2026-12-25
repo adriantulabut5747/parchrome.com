@@ -1,9 +1,12 @@
 // What is this item for: every material in the bag, what spends it and where to get more.
 import { ItemFor, Section } from '~/sections/aaa';
+import { withBase } from '~/shell/paths';
 import { ART, GotPage, HOME, sources } from '../core';
 import SRC from '../data/sources.json';
 
 const UP = `${HOME}/tools/upgrades`;
+/** Our own drawings of each material, in public/aaa/ghost-of-tsushima/icons. */
+const icon = (name: string) => withBase(`/aaa/ghost-of-tsushima/icons/${name.toLowerCase().replace(/ /g, '-')}.svg`);
 const ITEMS = [
   { name: 'Supplies', kind: 'Money', use: 'Pays for everything: every upgrade, dye and arrow.', from: 'Houses, camps and every enemy you loot. The Charm of Inari adds to all of it.', href: UP, link: 'Upgrade costs' },
   { name: 'Iron', kind: 'Swords', use: 'Katana and tanto upgrades.', from: 'Mongol outposts, both as the reward for freeing one and in their loot.', href: UP, link: 'Upgrade costs' },
@@ -23,9 +26,9 @@ const ITEMS = [
 
 export function Items() {
   return (
-    <GotPage title="What is this item for?" art={ART('bridge')} intro="Tap anything in your bag to see what spends it and where to find more." sources={sources([...SRC.upgrades, ...SRC.charms])}>
+    <GotPage title="What is this item for?" art={ART('katana')} intro="Tap anything in your bag to see what spends it and where to find more." sources={sources([...SRC.upgrades, ...SRC.charms])}>
       <Section id="items" title="Your materials" sub="There is no selling in this game: every material goes into an upgrade, a dye or a quiver.">
-        <ItemFor items={ITEMS} what="items" />
+        <ItemFor items={ITEMS.map(x => ({ ...x, img: icon(x.name) }))} what="items" />
       </Section>
     </GotPage>
   );

@@ -1,9 +1,9 @@
 import { Tips } from '~/sections/aaa';
-import { ART, Go, GotGuide } from '../core';
+import { ART, Fig, Go, GotGuide } from '../core';
 
 export function CommonMistakes() {
   return (
-    <GotGuide title="Common mistakes" art={ART('temple')} noSpoilers sources={[9, 27, 45, 59, 73, 75, 58, 70]}
+    <GotGuide title="Common mistakes" art={ART('grass')} noSpoilers sources={[9, 27, 45, 59, 73, 75, 58, 70]}
       intro="What new players get wrong, and the quick fix for each."
       lead={<p><b>In short:</b> don’t mash, switch stances to match the enemy, watch leaders before you kill them, and choose your horse with care, because you keep it.</p>}
       parts={[
@@ -21,7 +21,7 @@ export function CommonMistakes() {
           ['Leaving the half bow weak', 'Take it to level III for a faster draw and reload.'],
           ['Skipping hot springs, bamboo and fox dens', 'They give health, Resolve and charms for good.'],
         ]} /> },
-        { id: 'horse', title: 'Choosing your horse in a hurry', body: <p>Early on you pick one of three horses. They all ride the same, so the choice is only how it looks, but you keep that look: no stable changes it later. New Game+ lets you rename it, not recolor it.</p> },
+        { id: 'horse', title: 'Choosing your horse in a hurry', body: <><Fig k="bamboo" /><p>Early on you pick one of three horses. They all ride the same, so the choice is only how it looks, but you keep that look: no stable changes it later. New Game+ lets you rename it, not recolor it.</p></> },
         { id: 'next', title: 'Where to go next', body: <p>The <Go href="tools/stances">stances page</Go> and the <Go href="tools/armor">armor page</Go> help with the first two lists.</p> },
       ]} />
   );

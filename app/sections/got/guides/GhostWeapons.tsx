@@ -1,9 +1,9 @@
 import { Tips } from '~/sections/aaa';
-import { ART, Go, GotGuide } from '../core';
+import { ART, Fig, Go, GotGuide } from '../core';
 
 export function GhostWeapons() {
   return (
-    <GotGuide title="Skills and ghost weapons" art={ART('ride')} sources={[24, 27, 59, 0, 13, 33, 36, 43]}
+    <GotGuide title="Skills and ghost weapons" art={ART('roof')} sources={[24, 27, 59, 0, 13, 33, 36, 43]}
       intro="Which techniques to unlock first, and what each ghost weapon is good for."
       lead={<p><b>In short:</b> start with the parry techniques, add Safe Landing, then put points into stance stagger. Of the ghost weapons, the kunai and the smoke bomb carry most fights.</p>}
       parts={[
@@ -18,7 +18,7 @@ export function GhostWeapons() {
           <p><b>Iron Will</b> lets you get back up from a killing blow with Resolve. Some guides take it early, others say to wait; it helps most on Lethal.</p>
           <p><b>The Evasion techniques</b>, the dodging slash and the roll, are the better path if parrying never feels right.</p>
         </> },
-        { id: 'weapons', title: 'The ghost weapons', body: <>
+        { id: 'weapons', title: 'The ghost weapons', body: <><Fig k="vista" />
           <p>The kunai comes with an early Legend rank. Four later ranks each open one more. Each costs one technique point once it is open.</p>
           <ul>
             <li><b>Kunai:</b> staggers anyone it hits and finishes a wounded enemy. Most guides rate it the most useful.</li>
