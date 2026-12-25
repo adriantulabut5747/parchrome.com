@@ -3,6 +3,7 @@
 import { createElement } from 'react';
 import { Hush, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
 import BOOKS from './data/books.json';
+import { CLIPS } from './clips';
 import GEAR from './data/gearpins.json';
 import { BEAT } from './guides/list';
 import RAW from './data/pins.json';
@@ -86,4 +87,4 @@ const bare = (s?: string) => s?.replace(/^The /, '') ?? '', NAMED = new Map(GRAC
 const named = (p: MapPin) => NAMED.get(bare(p.also)) ?? NAMED.get(bare(p.name.split(':')[0])) ?? NAMED.get(bare(typeof p.how === 'string' ? p.how.match(/.*\bthe ([A-Z][^.]*?) grace/)?.[1] : ''));
 const said = (p: MapPin) => { const m = typeof p.how === 'string' && p.how.replace(/’/g, "'").match(/, in (?:the )?([^.,]+)/); return m && PARTS.includes(m[1]) ? m[1] : undefined; };
 // Each place also takes a picture of our own, by its pin's name (docs/triple-a/elden-ring-shots.md).
-export const PINS: MapPin[] = ALL.map(p => ({ ...p, shot: p.id, area: OWN[p.id] ?? said(p) ?? part(p.kind === 'grace' || (p.also && KNOWN.has(p.also)) ? p : named(p) ?? near(p)) })).sort((a, b) => PARTS.indexOf(a.area!) - PARTS.indexOf(b.area!));
+export const PINS: MapPin[] = ALL.map(p => ({ ...p, shot: p.id, video: CLIPS[p.id], area: OWN[p.id] ?? said(p) ?? part(p.kind === 'grace' || (p.also && KNOWN.has(p.also)) ? p : named(p) ?? near(p)) })).sort((a, b) => PARTS.indexOf(a.area!) - PARTS.indexOf(b.area!));
