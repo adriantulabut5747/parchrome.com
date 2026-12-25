@@ -19,7 +19,7 @@ export function SaveCheck({ groups, read, accept, where, why, store, lazy }: Sav
   const t = useTicks(store), pick = useRef<HTMLInputElement>(null);
   const [got, setGot] = useState<SaveRead | null>(null), [bad, setBad] = useState(''), [busy, setBusy] = useState(false), [over, setOver] = useState(false);
   const [show, setShow] = useState<'miss' | 'all'>('all'), [q, setQ] = useState('');
-  const all = useMemo(() => groups.flatMap(g => g.items.map(x => x.id)), [groups]), done = t.count(all);
+  const all = useMemo(() => [...new Set(groups.flatMap(g => g.items.map(x => x.id)))], [groups]), done = t.count(all);
   const take = async (file?: File | null) => {
     if (!file || !read) return;
     await apply(() => read(file));
@@ -38,7 +38,7 @@ export function SaveCheck({ groups, read, accept, where, why, store, lazy }: Sav
   return (
     <div className="aa-save">
       <div className={'aa-box aa-save-top' + (over ? ' is-over' : '')} {...(read && { onDragOver: (e: React.DragEvent) => { e.preventDefault(); setOver(true); }, onDragLeave: () => setOver(false), onDrop: (e: React.DragEvent) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files[0]); } })}>
-        <div className="aa-save-n"><b>{done}</b><span>of {all.length} done</span><i aria-hidden="true"><u style={{ transform: `scaleX(${all.length ? done / all.length : 0})` }} /></i></div>
+        <div className="aa-save-n"><b>{done.toLocaleString('en-US')}</b><span>of {all.length.toLocaleString('en-US')} done</span><i aria-hidden="true"><u style={{ transform: `scaleX(${all.length ? done / all.length : 0})` }} /></i></div>
         {read ? <div className="aa-save-pick">
           <input ref={pick} type="file" accept={accept} hidden onChange={e => take(e.target.files?.[0])} />
           <Key red icon="file" disabled={busy} onClick={() => pick.current!.click()}>{busy ? 'Reading' : got ? 'Pick another save' : 'Pick your save file'}</Key>

@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 02:59 UTC
+Last active: 2026-12-25 03:16 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -33,7 +33,7 @@ Last active: 2026-12-25 02:59 UTC
 - Every link on the 47 pages checked by a script: all go to a page, a part or a pin that exists
 
 ## Doing now
-- Testing every page on phone and PC sizes, and fixing what looks off
+- Testing every page on phone and PC sizes, and fixing what looks off. all 15 tools looked at and fixed, now the Map (its long lists fold by area now) and the Lobby
 
 ## Next
 - The test site (after the hour is over), /rate on every page, the other games, README
@@ -49,6 +49,8 @@ Last active: 2026-12-25 02:59 UTC
 - Pictures: the makers' own press pages (Bandai Namco, Xbox Wire, PlayStation Blog) open in the browser tool, and a screenshot of the picture's own address with `region` and `scale: 1` keeps full size
 - I use the shared parts in app/sections/aaa/ as they are. Thank you, gta-5.
 - New optional fields in two shared parts, nothing changes if you don’t use them. SaveCheck: `lazy` (rows drawn when a group is opened, for long lists) and `who` / `at` in what `read` gives back (several characters in one save file). Fold: `onOpen`.
+- ItemFor now reads `?q=Name` from the address, so a link can open the page on one thing. The total on the save check counts a thing once even when it is in two groups.
+- Two more optional fields in GameMap: `fill` on a sheet (the map opens filling its box, so a phone has no empty bars) and `area` on a pin (a long list under the map folds into one row for each area). Nothing changes without them
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
 
 ## Not proven

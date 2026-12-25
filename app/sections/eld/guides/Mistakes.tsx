@@ -11,7 +11,7 @@ const LIST: readonly (readonly [string, ReactNode])[] = [
   ['Carrying too much', <>Over 70% of your limit you roll slowly, like a sack. Take off a piece until the menu says medium load.</>],
   ['Five weapons at +2', <>Stones are rare at first. Take one weapon up as far as you can, and hold the others back until the shop sells stones.</>],
   ['Saving every rune until you die', <>Before a boss, a new area or the end of the evening, spend them. The Golden Runes in your bag stay yours when you die, so keep those and use them when a level is close.</>],
-  ['Never calling a spirit', <>A spirit is part of the game, not a cheat. Look for the small grey stone statue: near it you can call one. <L at="guides/spirit-ashes">The best eight</L>.</>],
+  ['Never calling a spirit', <>A spirit is part of the game, not a cheat. Look for the small gray stone statue: near it you can call one. <L at="guides/spirit-ashes">The best eight</L>.</>],
   ['Skipping what people say', <>There is no list of quests. Talk to people until they repeat themselves, and look them up in <L at="tools/quests">the quests</L> when you lose one.</>],
   ['Not marking the map', <>Open the map and put a marker on every locked door, big dragon and closed tower. You will be back in twenty hours, and you will have forgotten.</>],
   ['Staying at one boss all night', <>Everything else on the map makes you stronger. Leave, come back with three more levels and one more flask, and it is a different fight.</>],

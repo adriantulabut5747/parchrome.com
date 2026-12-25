@@ -1,5 +1,6 @@
 // Mods: what to do before the first one, four ready packs, and every mod with its real page.
 import { Fold, Key, Missable, ModList, Page, Paste, Section, Steps } from '~/sections/aaa';
+import './eld.css';
 import { CHECKED, ELD } from './data';
 import { MODS, PACKS } from './mods';
 

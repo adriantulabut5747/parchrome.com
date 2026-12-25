@@ -30,7 +30,7 @@ export function useOpenList() {
   }, []);
 }
 
-const SHORT = { graces: 'Sites of Grace', bosses: 'Bosses', quests: 'Quests', talismans: 'Talismans', cookbooks: 'Cookbooks', paintings: 'Paintings' };
+const SHORT = { graces: 'Sites of Grace', bosses: 'Bosses', quests: 'Quests', talismans: 'Talismans', weapons: 'Weapons', spells: 'Spells', cookbooks: 'Cookbooks' };
 function Board() {
   const t = useTicks(), list = useMemo(() => groups(false), []);
   const rows = [...BOARD.map(id => ({ id: '#save-' + id, name: SHORT[id], ids: list.find(g => g.id === id)!.items.map(x => x.id) })), { id: '#cups', name: 'Achievements', ids: CUPS.map(x => x.id) }];

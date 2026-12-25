@@ -1,9 +1,10 @@
 // Tools: every boss, what hurts it and how to win, and what each remembrance is worth.
 import { useState } from 'react';
-import { Fold, Icon, None, Page, Search, Section, Seg, Tips, useSpoilers, useTicks } from '~/sections/aaa';
+import { Fold, Hush, Icon, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Done, Hurt, Hurts, Pic, PinGo, Row, Tick } from './bits';
 import { AREAS, BOSSES, KINDS, REMS, type Boss } from './bosses';
 import { CHECKED, ELD } from './data';
+import { BEAT } from './guides/list';
 
 const SOURCES = [
   ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'], ['MapGenie: Elden Ring', 'https://mapgenie.io/elden-ring'],
@@ -35,6 +36,7 @@ function BossRow({ b, done, open }: { b: Boss; done: boolean; open: boolean }) {
             <Row k="No use" v={k.no?.join(', ')} />
             <Row k="You get" v={b.veil && !open ? 'Turn spoilers on to see it' : b.gets} />
           </dl>
+          {BEAT[b.id] && <a className="aa-link" {...to('/elden-ring/guides/' + BEAT[b.id])}>The whole fight, move by move<Icon n="go" /></a>}
         </div>
       </details>
       <PinGo id={b.id} name={name} />
@@ -68,7 +70,7 @@ function Remembrances() {
     <ul className="eld-rems">{REMS.map(r => (
       <li key={r.id} className="aa-box">
         <header><Pic i={r.i} size={48} /><div><h3>{r.n}</h3><small>{open || !r.veil ? r.b : r.veil}</small></div></header>
-        <ul>{r.two.map(x => <li key={x.n}><Pic i={x.i} /><span><b>{x.n}</b><small>{x.k}</small></span></li>)}</ul>
+        <ul>{r.two.map(x => <li key={x.n}><Pic i={x.i} /><span><b>{r.veil ? <Hush>{x.n}</Hush> : x.n}</b><small>{x.k.replace(/ (?=(?:Str|Dex|Int|Fai|Arc)\b)/g, '\u00a0')}</small></span></li>)}</ul>
       </li>
     ))}</ul>
   );
@@ -77,12 +79,12 @@ function Remembrances() {
 export function Bosses() {
   return (
     <Page game={ELD} checked={CHECKED} title="Bosses" art="/aaa/elden-ring/photos/duel.webp" intro="All 207 bosses with a health bar: what hurts them, the attack to watch, and the calm way to win." sources={SOURCES} noButtons>
-      <Section id="list" title="Every boss" sub="In the order you reach them. Tap one for the plan. The coloured marks are what it is weak to."><List /></Section>
+      <Section id="list" title="Every boss" sub="In the order you reach them. Tap one for the plan. The colored marks are what it is weak to."><List /></Section>
       <Section id="tips" title="When you are stuck" sub="Five things that beat almost every wall in this game.">
         <Tips tips={[
           ['Upgrade the weapon first', 'A better weapon level adds more damage than a few levels of your own. Each area here says the level and weapon that suit it.'],
           ['Leave and come back', 'Nothing you walk away from is lost. Stuck at Margit? The Weeping Peninsula is open, and a broken path leads around the castle into Liurnia.'],
-          ['Bring what it is weak to', 'Grease for a weapon, a pot to throw, or a different Ash of War. The coloured marks show which one to bring.'],
+          ['Bring what it is weak to', 'Grease for a weapon, a pot to throw, or a different Ash of War. The colored marks show which one to bring.'],
           ['Call a spirit', 'Ring the bell when the small gate mark shows on the left. It gives you time to heal, and most bosses stop looking at you.'],
           ['Roll late, not early', 'Bosses here hold a swing to catch an early roll. Watch the arm come down, then roll into it.'],
         ]} />

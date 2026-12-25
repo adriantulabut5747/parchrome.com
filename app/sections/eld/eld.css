@@ -18,15 +18,17 @@
 
 /* ---------- bosses ---------- */
 .eld-bosses .aa-fold-in { padding: 0 8px 10px 6px; }
-.eld-bosses .aa-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; }
+.eld-bosses .aa-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; column-gap: 26px; }
+.eld-bosses .aa-list li:has(> details[open]) { grid-column: 1 / -1; } /* an open boss takes the whole row, and the next one moves up beside its neighbour */
 .eld-bosses .aa-list li { content-visibility: auto; contain-intrinsic-size: auto 58px; align-items: flex-start; border-top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .eld-bosses .aa-list :is(.aa-tick, .aa-go) { height: 58px; }
 .eld-bosses details { flex: 1; min-width: 0; }
 .eld-bosses li summary { display: flex; align-items: center; gap: 10px; min-height: 58px; list-style: none; cursor: pointer; }
+.eld-bosses li summary:focus-visible { outline-offset: -2px; }
 .eld-bosses li summary::-webkit-details-marker { display: none; }
 .eld-boss { flex: 1; min-width: 0; padding: 7px 0; }
 .eld-bosses .eld-boss small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 0; }
-.eld-bosses .aa-pin-more { padding: 2px 0 18px; }
+.eld-bosses .aa-pin-more { max-width: 82ch; padding: 2px 0 18px; }
 .eld-win { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); color: #e6e7ea; }
 .eld-bosses .eld-win b { margin-bottom: 3px; font-size: 13px; color: var(--lb-red-text); }
 .is-done .eld-marks { opacity: 0.45; }
@@ -34,6 +36,7 @@
 /* ---------- remembrances ---------- */
 .eld-rems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .eld-rems > li { padding: 16px 16px 14px; }
+.eld-rems > li:last-child { grid-column: 1 / -1; } /* the last one gives three things, so it takes the whole row */
 .eld-rems header { display: flex; align-items: center; gap: 13px; padding-bottom: 13px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .eld-rems h3 { font: 600 15px/1.35 'Sora', sans-serif; color: #f2f3f5; }
 .eld-rems small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--dim); }
@@ -44,6 +47,7 @@
 
 @container aa (max-width: 1080px) { .eld-rems { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container aa (max-width: 860px) { .eld-bosses .aa-list { grid-template-columns: minmax(0, 1fr); } }
+@container aa (min-width: 860px) { .eld-rems > li:last-child ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
 @container aa (max-width: 620px) { .eld-rems { grid-template-columns: minmax(0, 1fr); } .eld-done { max-width: none; } }
 
 /* ---------- quests ---------- */
@@ -100,6 +104,7 @@
 .eld-spot-p circle { fill: #0a0a0b; stroke: none; }
 .eld-spot-g { position: absolute; display: flex; align-items: center; gap: 6px; height: 22px; margin: -11px 0 0 -11px; }
 .eld-spot-g.is-left { flex-direction: row-reverse; transform: translateX(-100%); margin-left: 11px; }
+.eld-spot-g.is-mid { flex-direction: column; gap: 3px; height: auto; transform: translateX(-50%); margin-left: 0; }
 .eld-spot-g svg { flex: none; width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: #0a0a0b; fill: #e7b64c; }
 .eld-spot-g b { padding: 3px 7px 4px; border-radius: 5px; background: rgba(10, 10, 11, 0.86); font: 600 11.5px/1.2 'Sora', sans-serif; color: #f2f3f5; white-space: nowrap; }
 .eld-paint { padding: 16px 22px 22px; scroll-margin-top: calc(var(--topbar-height, 52px) + 64px); }
@@ -138,17 +143,17 @@
 /* ---------- items and weapons ---------- */
 .eld-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
 .eld-picks .aa-key { min-height: 44px; font-size: 13px !important; }
-.eld-picks .aa-key[aria-pressed='true'] { color: #fff; background: var(--lb-raise-hover) !important; box-shadow: var(--lb-btn), inset 0 -3px 0 #c23b3b; }
+:is(.eld-picks, .eld-moments) .aa-key[aria-pressed='true'] { color: #fff; background: var(--lb-raise-hover) !important; box-shadow: var(--lb-btn), inset 0 -3px 0 #c23b3b; }
 .eld-count { margin-left: auto; padding: 0 2px; font-size: 13.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
-.eld-mine { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.eld-mine { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-bottom: 14px; }
 .eld-mine > .aa-seg { width: auto; min-height: 60px; }
 .eld-mine > .aa-seg button { flex: 1; padding: 0 8px; }
 .eld-num { display: flex; min-width: 0; min-height: 60px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
 .eld-num label { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; align-content: center; padding: 6px 0 6px 14px; cursor: text; }
 .eld-num span { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.3; color: var(--dim); }
-.eld-num input { width: 44px; padding: 0; border: 0; outline: 0; background: none; color: #f2f3f5; font: 700 18px/1.35 'Sora', sans-serif; font-variant-numeric: tabular-nums; appearance: textfield; }
+.eld-num input { width: 34px; padding: 0; border: 0; outline: 0; background: none; color: #f2f3f5; font: 700 18px/1.35 'Sora', sans-serif; font-variant-numeric: tabular-nums; appearance: textfield; }
 .eld-num input::-webkit-inner-spin-button { display: none; }
-.eld-num small { align-self: center; justify-self: end; padding-right: 4px; font-size: 12px; color: var(--dim); white-space: nowrap; }
+.eld-num small { align-self: center; justify-self: end; font-size: 11.5px; color: var(--dim); white-space: nowrap; }
 .eld-num:focus-within { box-shadow: var(--lb-ring-well), 0 0 0 2px rgba(255, 255, 255, 0.35); }
 .eld-num button { flex: none; display: grid; place-items: center; width: 40px; color: #a9acb4; transition: color 0.15s; }
 .eld-num button + button { margin-right: 4px; }
@@ -197,9 +202,9 @@
 .eld-class h3 { font: 700 18px/1.3 'Sora', sans-serif; color: #f2f3f5; }
 .eld-class h3 small { display: block; margin-top: 3px; font: 500 13px/1.4 'Sora', sans-serif; color: var(--dim); }
 .eld-class > p { font-size: 14.5px; line-height: 1.55; color: var(--txt); }
-.eld-class .eld-gets { margin-top: auto; }
+.eld-class .eld-gets { padding: 4px 0 0; }
 .eld-class-i { flex: none; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
-.eld-eight { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 16px; }
+.eld-eight { display: grid; grid-template-columns: 0.92fr 1.16fr 1.02fr 0.98fr; gap: 12px 14px; }
 .eld-eight > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 6px; }
 .eld-eight dt { font-size: 12.5px; line-height: 1.4; color: var(--dim); }
 .eld-eight dd { font: 700 15px/1.4 'Sora', sans-serif; color: #b9bcc4; font-variant-numeric: tabular-nums; }
@@ -264,7 +269,8 @@
 @container aa (max-width: 560px) { .eld-lv { min-width: 74px; font-size: 14px; } .eld-lv small { font-size: 11.5px; } .eld-stones { padding: 2px 16px; } }
 
 /* The 100% checklist */
-.eld-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; padding: 8px; }
+.eld-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 8px; }
+@media (min-width: 900px) { .eld-board { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .eld-board a { display: grid; gap: 6px; min-height: 44px; padding: 14px; border-radius: 6px; color: inherit; transition: background-color 0.15s; }
 .eld-board a:hover { background: var(--lb-row); }
 .eld-board span { font-size: 13.5px; color: var(--dim); }
@@ -272,7 +278,7 @@
 .eld-board small { font: 500 13.5px/1 'Sora', sans-serif; color: var(--dim); }
 .eld-board i { height: 8px; margin-top: 4px; overflow: hidden; border-radius: 4px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
 .eld-board u { display: block; height: 100%; border-radius: 4px; background: #3d8a5a; transform-origin: 0 50%; transition: transform 0.4s var(--lb-ease); }
-.eld-cups li > em { flex: none; align-self: center; min-width: 52px; font: 600 14px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; text-align: right; color: var(--dim); }
+.eld-cups li > em { flex: none; min-width: 52px; padding-top: 16px; font: 600 14px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; text-align: right; color: var(--dim); }
 .eld-cup-miss { display: flex !important; gap: 7px; color: var(--lb-red-text) !important; }
 .eld-cup-miss .aa-i { flex: none; width: 15px; height: 15px; margin-top: 2px; }
 .eld-all { padding: 18px 20px; }

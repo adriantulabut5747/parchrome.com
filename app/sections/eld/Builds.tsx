@@ -32,7 +32,7 @@ function PickRow({ p }: { p: Pick }) {
           </dl>
         </div>
       </details>
-      {g.g ? <PinGo id={g.g} name={g.n} /> : <span className="aa-go is-off" />}
+      {g.g ? <PinGo id={g.g} name={g.n} /> : <i className="aa-go is-off" />}
     </li>
   );
 }

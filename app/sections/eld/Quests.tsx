@@ -73,7 +73,7 @@ function List() {
 
 /** Pick what you are about to do, and see every step it would close. */
 function Before() {
-  const t = useTicks(), [open] = useSpoilers(), [at, setAt] = useState(MOMENTS[4].id);
+  const t = useTicks(), [open] = useSpoilers(), [at, setAt] = useState(MOMENTS[0].id);
   const m = MOMENT.get(at)!, hits = useMemo(() => QUESTS.map(q => ({ q, s: q.s.flatMap((s, n) => (s.x?.includes(at) ? [{ s, id: stepId(q, n) }] : [])) })).filter(h => h.s.length), [at]);
   const left = hits.map(h => ({ ...h, s: h.s.filter(x => !t.has(x.id)) })).filter(h => h.s.length);
   const name = (x: (typeof MOMENTS)[number]) => (open || !x.veil ? x.n : x.veil);

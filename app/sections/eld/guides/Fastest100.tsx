@@ -6,7 +6,7 @@ const BY = new Map(CUPS.map(c => [c.id, c]));
 /** What a leg gives, with a check on what your ticks already cover. */
 function Gives({ cups }: { cups: string }) {
   const t = useTicks();
-  return <ul className="eld-gives">{cups.split(' ').map(id => { const c = BY.get('x' + id)!, done = !!c.of && c.of.filter(x => t.has(x)).length >= (c.any ?? c.of.length); return <li key={id} className={done ? 'is-done' : undefined}><a {...to(c.href ?? '/elden-ring/tools/checklist')}>{done && <Icon n="check" />}{c.name}</a></li>; })}</ul>;
+  return <ul className="eld-gives">{cups.split(' ').map(id => { const c = BY.get('x' + id)!, done = !!c.of && c.of.filter(x => t.has(x)).length >= (c.any ?? c.of.length); return <li key={id} className={done ? 'is-done' : undefined}><a {...to(c.href && !c.href.startsWith('#') ? c.href : '/elden-ring/tools/checklist' + (c.href ?? ''))}>{done && <Icon n="check" />}{c.name}</a></li>; })}</ul>;
 }
 export const Fastest100 = () => (
   <EldGuide slug="fastest-100" next={['missables', 'hidden-places', 'new-game-plus']}
