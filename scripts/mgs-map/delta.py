@@ -1,6 +1,7 @@
 """Snake Eater Delta: every place on the map, in story order. at = a spot in the 610 square of its plate (plates.py).
 Frogs and ducks: PowerPyx and PC Gamer agree on each place, Gamepressure's map on where it lies. Films: Game8 and
 Gameranx. Camos, paints, food, weapons and gear: two or more of PowerPyx, Push Square, GamingBolt, Gameranx, PC Gamer, Game8."""
+from delta_video import clip
 P = []
 def add(kind, id, plate, x, y, name, how, gets='', **more): P.append(dict(id='d-' + id, kind=kind, plate=plate, at=(x, y), name=name, how=how, gets=gets, **more))
 VM, SE = 'Virtuous Mission (the first mission)', 'Operation Snake Eater'
@@ -73,7 +74,7 @@ K = [
  ('rok', 318, 340, 'Rokovoj Bereg', 'At the top of the tall tree near the middle of the field.', dict(lose=dict(title='The last one', before='you beat The Boss'))),
 ]
 for n, (plate, x, y, area, how, more) in enumerate(K, 1):
-  more = {k: v for k, v in more.items() if v}; add('kerotan', f'kerotan-{n}', plate, x, y, f'Kerotan {n}: {area}', how, 'One of the 64 frogs behind the Stealth Camo.', **more)
+  more = {k: v for k, v in more.items() if v}; add('kerotan', f'kerotan-{n}', plate, x, y, f'Kerotan {n}: {area}', how, 'One of the 64 frogs behind the Stealth Camo.', video=clip(n), **more)
 
 # ---- 64 GA-KOs ----
 G = [
@@ -143,7 +144,7 @@ G = [
  ('rok', 338, 254, 'Rokovoj Bereg', 'On a tree to the northeast of the middle.', dict(lose=dict(title='The last one', before='you beat The Boss'))),
 ]
 for n, (plate, x, y, area, how, more) in enumerate(G, 1):
-  add('gako', f'gako-{n}', plate, x, y, f'GA-KO {n}: {area}', how, 'One of the 64 ducks behind the Ghillie Suit camo.', **more)
+  add('gako', f'gako-{n}', plate, x, y, f'GA-KO {n}: {area}', how, 'One of the 64 ducks behind the Ghillie Suit camo.', video=clip(n), **more)
 
 # ---- 15 films for the Secret Theater ----
 def film(id, plate, x, y, name, how, **more): add('film', 'film-' + id, plate, x, y, f'Film: {name}', how, 'A short joke film for the Secret Theater.', **more)
@@ -274,10 +275,10 @@ food('noodles', 'warehouse', 370, 228, 'Instant Noodles', 'One floor up, behind 
 food('fly-agaric', 'gg-south', 282, 440, 'Fly Agaric', 'On the tree straight ahead after you drop down.')
 food('avadavat', 'walls', 356, 452, 'Red Avadavat', 'In the grass ahead and to the right, outside the walls.')
 food('tsuchinoko', 'gg-south', 362, 262, 'Tsuchinoko', 'Set mousetraps around here and check them. You also find it at the warehouse.', 'Keep it alive to the end and you get the Infinity face paint.', lose=dict(title='Never eat it', before='you want endless ammo: it has to be alive when the story ends'))
-food('spatsa', 'sv-south', 160, 292, 'Spatsa', 'At the foot of the first tree.')
+food('spatsa', 'sv-south', 160, 292, 'Spatsa', 'At the foot of the first tree.', 'Counts once you eat it. It puts Snake to sleep, so eat it somewhere quiet.')
 food('melon', 'sv-south', 186, 262, 'Vine Melon', 'On the vine before the slope, left of the GA-KO.')
-food('baikal', 'sv-south', 176, 206, 'Baikal Scaly Tooth', 'At the foot of the trees.')
-food('ural', 'sv-west', 222, 366, 'Ural Luminescent', 'On the left path, on the second tree behind the fallen log.', 'Recharges your battery when you eat it.')
+food('baikal', 'sv-south', 176, 206, 'Baikal Scaly Tooth', 'At the foot of the trees.', 'Counts once you eat it. Also cures food poisoning.')
+food('ural', 'sv-west', 222, 366, 'Ural Luminescent', 'On the left path, on the second tree behind the fallen log.', 'Counts once you eat it. It is poisonous, so cure yourself after.')
 food('parrot', 'sok-south', 272, 424, 'Parrot', 'The End’s parrot sits on a stump at the start of the fight.', lose=dict(title='Only during the fight', before='you beat The End'))
 food('thai', 'mbase', 296, 442, 'Thai Cobra', 'In the grass after the first ledge.')
 food('vulture', 'mbase', 190, 352, 'White-rumped Vulture', 'At the edge of the cliff on the left.')
