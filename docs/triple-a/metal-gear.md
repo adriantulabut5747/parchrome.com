@@ -1,6 +1,8 @@
 # metal-gear status
 
-Last active: 2026-12-25 09:17 UTC
+ALL DONE
+
+Last active: 2026-12-25 09:28 UTC
 
 ## Done
 - Lobby for both games: banner, facts, PC needs, stores, photos, series order, where players stop, tips, tool and guide cards
@@ -22,7 +24,7 @@ Last active: 2026-12-25 09:17 UTC
 - **Last pass, 09:14 UTC, on the newest build:** every button on all 37 pages tapped on a phone in both games, no error and nothing cut off
 
 ## Doing now
-- Test site update, then the final report
+- Nothing. The test site has these pages since the 09:26 UTC update (Elden Ring's push, built from triple-a with our newest work in it: all 726 pages compared with our own build, same content)
 
 ## Next
 - Only Adrian's own files: screenshots (docs/triple-a/metal-gear-shots.md), one V save to read, and ready-made saves
