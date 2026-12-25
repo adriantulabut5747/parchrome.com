@@ -27,7 +27,7 @@ export const VShortcuts = () => (
         <li>Give your men orders from the iDroid. You never have to go there for it.</li>
       </ul> },
       { id: 'work', title: 'Less work', body: <ul>
-        <li><b>Breaking an air defence radar is forever.</b> Do it once, and you land right there next time. <L at="tools/s-rank">Where it pays</L></li>
+        <li><b>Breaking an anti-air radar is forever.</b> Do it once, and you land right there next time. <L at="tools/s-rank">Where it pays</L></li>
         <li><b>Do two Side Ops on one trip.</b> Look at the list for ones close together before you land.</li>
         <li><b>A minefield Side Op</b> is over in a minute with an air strike on it.</li>
         <li><b>Stop a truck</b> by leaving your horse on the road. Drivers stop for it.</li>

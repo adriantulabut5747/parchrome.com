@@ -12,7 +12,7 @@ export const MISSIONS: Mission[] = [
   m(3, 'A Hero’s Way', 'afg', 'quiet', 'Land in the east and ride to the hilltop above the village. Shoot the commander in the red hat from there and ride off.', 'Sniper rifle'),
   m(4, 'C2W', 'afg', 'fast', 'With the radar gone you can land inside the base. Shoot the antennas from the helicopter’s door gun.', 'Its radar destroyed before'),
   m(5, 'Over the Fence', 'afg', 'quiet', 'Climb the crack in the rock on the west side. Put the two guards by the engineer to sleep, carry him under the hole in the ceiling and Fulton him.'),
-  m(6, 'Where Do the Bees Sleep?', 'afg', 'fast', 'Land close, shoot the air defence from the helicopter door, run straight in for the weapon and ride out.', 'Its radar destroyed before'),
+  m(6, 'Where Do the Bees Sleep?', 'afg', 'fast', 'Land close, shoot the anti-air guns from the helicopter door, run straight in for the weapon and ride out.', 'Its radar destroyed before'),
   m(7, 'Red Brass', 'afg', 'quiet', 'Land in the north. Put the three commanders to sleep and Fulton them: one on the north road, one in the village, one on the south road.', 'Sleep gun'),
   m(8, 'Occupation Forces', 'afg', 'loud', 'Land in the west and wait at the empty house. Stop the convoy with your horse and Fulton all three vehicles from behind.', 'Cargo +2'),
   m(9, 'Backup, Back Down', 'afg', 'loud', 'Block the north road with a tank and your horse, then Fulton the vehicles from behind as they queue up. Deal with the first seven quickly so the last four come.', 'Cargo +2, a tank'),

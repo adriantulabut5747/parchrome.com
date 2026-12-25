@@ -43,7 +43,7 @@ export function Camo() {
       <Section id="index" title="How hiding works">
         <Tips tips={[
           ['Look top right', 'The number there is your camo index. At 100% nobody sees you, at 0% or less everyone does.'],
-          ['Lie down, then stop', 'Standing still counts for more than the colour. Lying still in grass counts most, and moving takes it away.'],
+          ['Lie down, then stop', 'Standing still counts for more than the color. Lying still in grass counts most, and moving takes it away.'],
           ['The uniform matters most', 'Face paint only adds a little. Change the uniform first, and the paint when you have a second.'],
         ]} />
         <p className="aa-note mg-gap">For the 90% trophy, wear Leaf and Woodland and lie in tall grass. Moss in the same spot gets you to 100%.</p>

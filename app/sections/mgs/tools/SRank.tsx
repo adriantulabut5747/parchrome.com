@@ -46,7 +46,7 @@ export function SRank() {
       <Section id="rules" title="What makes it easy">
         <Tips tips={[
           ['Skip every scene', 'The clock keeps running while you watch.'],
-          ['Break the radars first', 'Destroy the air defence radars in free roam. Then your helicopter lands inside the base.'],
+          ['Break the radars first', 'Destroy the anti-air radars in free roam. Then your helicopter lands inside the base.'],
           ['Leave the extras', 'Tasks and prisoners give points, but a faster finish gives more. Do them on another run.'],
           ['Ride out', 'You don’t have to wait for the helicopter. Leaving the mission area on your horse counts.'],
           ['Turn Reflex Mode off', 'It is in the options. You keep the bonus and stop leaning on it.'],

@@ -37,7 +37,7 @@ export const VStealth = () => (
         <table><thead><tr><th>Break this</th><th>And this happens</th></tr></thead><tbody>
           <tr><td><b>Radio station</b></td><td>They can’t call other bases for help.</td></tr>
           <tr><td><b>Power box</b></td><td>Lights and cameras go out.</td></tr>
-          <tr><td><b>Air defence radar</b></td><td>Your helicopter can land there from now on, forever.</td></tr>
+          <tr><td><b>Anti-air radar</b></td><td>Your helicopter can land there from now on, forever.</td></tr>
         </tbody></table>
       </> },
       { id: 'seen', title: 'When someone sees you', body: <ol>
