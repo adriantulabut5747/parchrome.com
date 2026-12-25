@@ -60,10 +60,11 @@ export const MODS: Mod[] = [
 export const MOD_SOURCES: Source[] = MODS.map(m => ['Nexus Mods: ' + m.name, m.href]);
 
 /** Team Cherry's own help page lists these three. */
-export const SAVE_PLACES = [
-  ['Windows', '%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight'], ['Mac', '~/Library/Application Support/unity.Team Cherry.Hollow Knight'], ['Linux', '~/.config/unity3d/Team Cherry/Hollow Knight'],
-] as const;
+export const SAVE_PLACES: Record<'hk' | 'ss', readonly (readonly [string, string])[]> = {
+  hk: [['Windows', '%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight'], ['Mac', '~/Library/Application Support/unity.Team Cherry.Hollow Knight'], ['Linux', '~/.config/unity3d/Team Cherry/Hollow Knight']],
+  ss: [['Windows', '%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong']],
+};
 export const SAVE_SOURCES: Source[] = [
   ['Team Cherry: help', 'https://www.hollowknight.com/help'], ['Hollow Knight Wiki: save data', 'https://hollowknight.wiki/w/Save_Data_(Hollow_Knight)'], ['Hollow Knight Modding API: charms', 'https://radiance.synthagen.net/apidocs/_images/Charms.html'],
-  ['ReznorMichael: completion check, used to compare', 'https://github.com/ReznorMichael/hollow-knight-completion-check'],
+  ['ReznorMichael: completion check, used to compare', 'https://github.com/ReznorMichael/hollow-knight-completion-check'], ['Silksong Completionist, by Br3zzly and Sai Kishore Komanduri (MIT)', 'https://github.com/br3zzly/silksong-completionist'],
 ];

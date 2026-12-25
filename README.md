@@ -129,6 +129,8 @@ app/
                       social (likes and share), one file per page
   routes/ml/, sections/ml/  Mobile Legends (see "Mobile Legends" below)
   routes/tekken/, sections/tekken/  Tekken (see "Tekken" below)
+  sections/aaa/       what the Triple A games share (see "Triple A games" below)
+  routes/gta-5/, sections/gta-5/  Grand Theft Auto V (see below)
   routes/mc/          phase 2: the rebuilt Minecraft pages (layout, one page file, rebuilt.ts
                       lists them)
   sections/mc/        their pieces:
@@ -446,6 +448,34 @@ are committed.
   `node scripts/tekken-icons.mjs`.
 - `node --test tests/tekken.test.mjs` checks the commands, the search, the ladder and that every picture exists.
 
+## Triple A games
+
+Big single-player games. They all look and work the same, so what they share lives in one place, `app/sections/aaa/`: the page
+with its banner, the lobby, the map, the guide, puzzle cards, spoiler boxes, warnings, mods, the save check, save files, the
+button switch and the pop-up sheets. `docs/triple-a/shared-parts.md` lists every part with an example, and how to add a page.
+
+- Classes start with `aa-` (`aaa.css`), sized by the page's own width (`@container aa`). A game adds its own prefix for what only it has.
+- Kept in the browser for every game at once: `pc-aaa-buttons` (PlayStation, Xbox or keyboard) and `pc-aaa-spoilers`. Ticks are kept
+  per game (`pc-aaa-<game>-found`) and are the same list on the map, in the guides and in the save check.
+- Every page has a "Last checked" date and its sources at the bottom. Change the date when you check a page again.
+- Pictures are the makers' own, with a credit, in `public/aaa/<game>/` (committed, unlike the rest of `public/`).
+
+## Grand Theft Auto V
+
+`/gta-5/` (`routes/gta-5/`, `sections/gta-5/`, classes `g5-`): the lobby, the map, 12 tools and 15 guides, about the story only.
+Nothing here is for GTA Online, and there is nothing about GTA 6.
+
+- **Map**: `places.json` holds every pin (more than 500 in 19 kinds, listed in `places.ts`). `x` and `y` run from 0 to 1 over the
+  map picture. From the game's own coordinates: `x = (gx + 4500) / 9400` and `y = (8250 - gy) / 12320`. `at` is the second in the
+  kind's video. `/gta-5/map?pin=<id>` and `?kind=<kind>` open the map on one pin or one kind. The two pictures are Rockstar's own map.
+- **Little cuts of the map** on puzzle cards are `public/aaa/gta-5/spots/<pin>.webp`, drawn by `Spot.tsx`.
+- **Heist planner**: `heists.ts` holds the crews and the sums, and counts a crew member's experience from one heist to the next.
+- **Save check**: `hundred.ts` is the game's own 100% list with its shares. PC saves are packed and there is no safe reader, so it is by hand.
+- **Can I run it**: `pc.ts` compares graphics cards and processors with Rockstar's two lists (Legacy and Enhanced).
+- **A new guide**: a file in `guides/`, a line in `guides/list.ts`, a route, two pictures in `public/aaa/gta-5/art/`, and the usual
+  entries in `added.json`, `search.json` and `game-nav.json`.
+- `node --test tests/gta5.test.mjs` checks pins, links between pages, pictures, the heist sums, the codes and the PC lines.
+- Screenshots that are still missing are listed in `docs/triple-a/gta-5-shots.md`. An empty place never shows on the page.
 ## Ghost of Tsushima
 
 `/ghost-of-tsushima/` with Iki Island, built on the shared Triple A parts (`sections/aaa/`): the lobby, the map, 13 tools

@@ -616,12 +616,12 @@
       "name": "Hollow Knight", "game": "hollow-knight", "icon": "/aaa/hollow-knight/icon.svg",
       "pages": [
         {"name": "Hollow Knight Lobby", "tags": "Hollow Knight · Silksong · Sea of Sorrow", "link": "/hollow-knight/", "k": "hollow knight silksong hornet team cherry hallownest pharloom sea of sorrow"},
-        {"name": "Hollow Knight Map", "tags": "Benches, grubs, charms, mask shards and bosses", "link": "/hollow-knight/map", "k": "hollow knight map hallownest interactive grub locations mask shards pale ore charms benches stag stations"},
+        {"name": "Hollow Knight and Silksong Map", "tags": "Grubs, fleas, charms, tools, mask shards and bosses", "link": "/hollow-knight/map", "k": "hollow knight silksong map hallownest pharloom sea of sorrow lost fleas spool fragments interactive grub locations mask shards pale ore charms benches stag stations"},
         {"name": "Sea of Sorrow", "tags": "How to start it, the bells, the crest and five bosses", "link": "/hollow-knight/tools/sea-of-sorrow", "k": "silksong hollow knight sea of sorrow"},
         {"name": "Silksong Last Judge", "tags": "The boss that stops most players, step by step", "link": "/hollow-knight/tools/last-judge", "k": "silksong hollow knight last judge"},
         {"name": "Silksong Crests", "tags": "Where each one is and what opens it", "link": "/hollow-knight/tools/crests", "k": "silksong hollow knight crests"},
         {"name": "Silksong Mods", "tags": "Silksong mods, what they need and how to install them", "link": "/hollow-knight/tools/mods", "k": "silksong hollow knight mods"},
-        {"name": "Hollow Knight Save Check", "tags": "See what you still miss", "link": "/hollow-knight/tools/save-check", "k": "hollow knight save file analyzer completion 112 charms checklist"}
+        {"name": "Hollow Knight and Silksong Save Check", "tags": "What you still miss for 112% or 107%", "link": "/hollow-knight/tools/save-check", "k": "hollow knight silksong save file analyzer completion 112 100 107 percent charms fleas checklist"}
       ]
     },
     {
