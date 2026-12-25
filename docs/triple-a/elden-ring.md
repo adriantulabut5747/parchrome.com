@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 03:46 UTC
+Last active: 2026-12-25 03:56 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -56,6 +56,7 @@ Last active: 2026-12-25 03:46 UTC
 - New optional fields in two shared parts, nothing changes if you don’t use them. SaveCheck: `lazy` (rows drawn when a group is opened, for long lists) and `who` / `at` in what `read` gives back (several characters in one save file). Fold: `onOpen`.
 - ItemFor now reads `?q=Name` from the address, so a link can open the page on one thing. The total on the save check counts a thing once even when it is in two groups.
 - Two more optional fields in GameMap: `fill` on a sheet (the map opens filling its box, so a phone has no empty bars) and `area` on a pin (a long list under the map folds into one row for each area). Nothing changes without them
+- Guides, for all games: on a PC the "On this page" list now stays beside the text while you read (`.aa-toc` in aaa.css). It used to scroll away after the first screen
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
 
 ## Not proven
