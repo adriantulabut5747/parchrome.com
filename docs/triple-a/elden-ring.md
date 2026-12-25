@@ -1,21 +1,22 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 00:16 UTC
+Last active: 2026-12-25 00:27 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
 - Read the site's rules
 - Found open data to check facts against: the game's own tables (game version 2.7.2), two open checklists, three open maps, the save reader
-- Checked in two places: 45 Golden Seeds, 12 Sacred Tears, 8 Memory Stones, 50 Scadutree Fragments, 25 Revered Spirit Ashes, 24 map pieces, 414 graces, 104 cookbooks, 10 paintings, 25 remembrances, 58 fake walls
+- Checked in two places: 45 Golden Seeds, 12 Sacred Tears, 8 Memory Stones, 50 Scadutree Fragments, 25 Revered Spirit Ashes, 24 map pieces, 414 graces, 104 cookbooks, 10 paintings, 25 remembrances, 49 quest lines, 58 fake walls
 - Wrote the directions for each of those pins in our own words
 - Wrote all 207 bosses: where, how to get there, what they give, moves to watch and how to win. Every reward checked against the game's own tables
 - Lobby facts checked in two places: releases, director, sales, scores, awards, PC requirements
 - The Lobby: /elden-ring/ (hero, facts, scores, PC requirements, stores, photos)
 - The Map: /elden-ring/map, 927 pins on the three official maps
 - Test site updated 00:04 UTC
+- Tools, all bosses: /elden-ring/tools/bosses (207 bosses, 25 remembrances and what they trade for)
 
 ## Doing now
-- Tools: the bosses page, then puzzles, quests, endings, classes, builds, items, areas, checklist, save check, save files, mods, fixes
+- Tools: the quests page (all 49 written), then endings, puzzles, classes, builds, items, areas, checklist, save check, save files, mods, fixes
 
 ## Next
 - The rest of Tools, then Guides
@@ -32,4 +33,3 @@ Last active: 2026-12-25 00:16 UTC
 
 ## Not proven
 - 209 bosses: two lists and the game's own flags both give 207 bosses with a boss bar (165 and 42 in the DLC). Using 207 until a source shows the other two
-- 49 quest lines: the open lists give 48. Still looking for the 49th
