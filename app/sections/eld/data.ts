@@ -32,8 +32,8 @@ export const STORES: Store[] = [
 const photo = (id: string, alt: string): Photo => ({ src: `/aaa/elden-ring/photos/${id}.webp`, small: `/aaa/elden-ring/photos/${id}-s.webp`, alt });
 export const PHOTOS = [
   photo('erdtree', 'Limgrave under the Erdtree, with Stormveil Castle on the left'), photo('godrick', 'Godrick the Grafted'), photo('stormveil', 'The walls of Stormveil Castle'),
-  photo('sunset-duel', 'A fight on horseback at sunset'), photo('fire-spirit', 'A new spell burns a foe in Shadow of the Erdtree'), photo('leap', 'Torrent jumps a canyon'),
-  photo('ant-cave', 'A torch in the giant ants’ cave'), photo('giant', 'A rider charges a hooded stone giant in the autumn woods'), photo('nights-cavalry', 'A rider in the rain below the Academy of Raya Lucaria'),
+  photo('sunset-duel', 'A fight on horseback at sunset'), photo('castle', 'A castle in the Land of Shadow, under the Scadutree'), photo('leap', 'Torrent jumps a canyon'),
+  photo('crystal-cave', 'A torch in a cave of purple crystal'), photo('gravebirds', 'Bird spirits in a forest of the Land of Shadow'), photo('nights-cavalry', 'A rider in the rain below the Academy of Raya Lucaria'),
 ];
 
 export const LOBBY_SOURCES: Source[] = [

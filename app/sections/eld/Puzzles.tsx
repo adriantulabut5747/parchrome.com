@@ -1,6 +1,6 @@
 // Tools: every puzzle with the answer first, the ten paintings, what copies a Remembrance, and all 58 fake walls.
 import { useEffect, useState } from 'react';
-import { Icon, Missable, None, Page, PuzzleCard, Search, Section, Seg, Tips, type MapPin } from '~/sections/aaa';
+import { Icon, Missable, None, Page, PuzzleCard, Search, Section, Seg, Shot, Tips, type MapPin } from '~/sections/aaa';
 import { Done, mapPin, Pic, PinGo, Tick, useFind } from './bits';
 import { CHECKED, ELD } from './data';
 import { PINS } from './map';
@@ -30,7 +30,7 @@ const Gets = ({ list }: { list: readonly Got[] }) => <span className="eld-got">{
 const pinOf = (r: Riddle) => r.pin ?? r.id;
 const Card = ({ r }: { r: Riddle }) => (
   <PuzzleCard id={r.id} title={r.title} answer={r.answer} landmark={r.landmark} needs={r.needs} when={r.when} lose={r.lose} steps={r.steps} tick map={mapPin(pinOf(r))}
-    gets={r.gets && <Gets list={r.gets} />} pic={r.spot && <Spot n={r.spot} name={r.title} pin={pinOf(r)} />} />
+    gets={r.gets && <Gets list={r.gets} />} shot={r.id} pic={r.spot && <Spot n={r.spot} name={r.title} pin={pinOf(r)} />} />
 );
 
 function Paint({ p }: { p: Painting }) {
@@ -40,8 +40,8 @@ function Paint({ p }: { p: Painting }) {
       <header><Pic i={p.icon} size={56} /><h3>{p.name}<small>{p.dlc ? 'Land of Shadow' : 'Lands Between'}</small></h3><Gets list={p.gets} /><Tick id={id} name={p.name} /></header>
       {p.lose && <Missable title="This painting" before={p.lose} />}
       <div>
-        <figure><Spot n={p.id} name={`The painting ${p.name}`} pin={id} graces={1} /><figcaption><b>The painting</b>{p.art}</figcaption></figure>
-        <figure><Spot n={p.id + '-p'} name={`The painter of ${p.name}`} pin={id + '-p'} graces={1} /><figcaption><b>The painter</b>{p.painter}</figcaption></figure>
+        <figure><Spot n={p.id} name={`The painting ${p.name}`} pin={id} graces={1} /><Shot name={id} alt={p.name + ', the painting'} /><figcaption><b>The painting</b>{p.art}</figcaption></figure>
+        <figure><Spot n={p.id + '-p'} name={`The painter of ${p.name}`} pin={id + '-p'} graces={1} /><Shot name={id + '-p'} alt={p.name + ', where the painter stood'} /><figcaption><b>The painter</b>{p.painter}</figcaption></figure>
       </div>
     </article>
   );
