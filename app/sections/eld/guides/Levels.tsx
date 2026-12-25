@@ -13,7 +13,7 @@ const STATS: readonly (readonly [string, string, ReactNode])[] = [
   ['Arcane', 'Faster bleed, better drops, dragon and blood spells', <>45 for a bleed weapon, up to 80 for blood and dragon spells.</>],
 ];
 const PLAN: readonly (readonly [string, string])[] = [
-  ['Level 1 to 30', 'Vigor to 20 and exactly what your weapon asks for. Nothing else yet.'],
+  ['Level 1 to 30', 'Vigor to 20 or 25, and exactly what your weapon asks for. Nothing else yet.'],
   ['Level 30 to 60', 'Vigor to 30, then your damage stat to 30 or 40.'],
   ['Level 60 to 100', 'Vigor to 40 before the capital. Then your damage stat to 50 or 60.'],
   ['Level 100 to 150', 'Vigor to 60, and your damage stat to 80. That is a finished build.'],
