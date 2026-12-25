@@ -10,6 +10,7 @@ import { useLevel, useMine } from './Mine';
 import { TOP } from './level';
 import { QUESTS, stepId } from './questList';
 import { readSave, type Character } from './save';
+import './eld.css';
 
 const ids = IDS as unknown as SaveIds, n = (v: number) => v.toLocaleString('en-US');
 const STEPS = QUESTS.flatMap(q => q.s.map((_, i) => stepId(q, i)));

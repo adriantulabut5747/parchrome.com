@@ -1,7 +1,7 @@
 // node --test tests/elden-ring.test.mjs : Elden Ring's weapon numbers and item lists, no browser needed.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { near, price, total, up } from '../app/sections/eld/level.ts';
 import { hits, letter, somber, stonesFor } from '../app/sections/eld/power.ts';
 
@@ -166,4 +166,8 @@ test('the bosses you must beat are in the list: eight, three in the expansion, a
   const must = ids('MUST'), runes = ids('RUNES');
   for (const id of [...must, ...runes]) assert.ok(dlc.has(id), id);
   assert.deepEqual([must.filter(i => !dlc.get(i)).length, must.filter(i => dlc.get(i)).length, runes.length], [8, 3, 5]);
+});
+test('every page brings its own style sheet, also when it is the first one you open', () => {
+  const dir = new URL('../app/sections/eld/', import.meta.url), pages = readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.tsx')).map(f => [f, readFileSync(new URL(f, dir), 'utf8')]).filter(([, s]) => s.includes('className="eld-page"'));
+  assert.ok(pages.length > 15); for (const [f, s] of pages) assert.match(s, /import '\.{1,2}\/eld\.css'|from '\.{1,2}\/bits'/, f);
 });
