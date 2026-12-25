@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 04:13 UTC
+Last active: 2026-12-25 04:27 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -36,7 +36,7 @@ Last active: 2026-12-25 04:13 UTC
 - Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 
 ## Doing now
-- Testing every page on phone and PC sizes, and fixing what looks off. All 15 tools looked at and fixed. The Lobby is checked, the 28 guides are read through. The Map had ten legendary items pinned twice: fixed, 1,641 pins now. All 15 test files pass (04:04 UTC). The Map is pressed through on both sizes too. Next: every button in the tools with every button pressed, the guides on a PC
+- Pressing every button of every page on PC and phone and fixing what looks off. Lobby and Map done. Tools done on a PC: Items, Best Weapon, Mods, Save Files, What Is It For, Fix My Game, 100% Checklist, Starting Classes, Best Builds. All 28 guides read through. All 15 test files pass (04:27 UTC)
 
 ## Next
 - Test site updated 03:47 UTC, the next one is after 04:48; then /rate on every page and one look at the other games
@@ -58,6 +58,7 @@ Last active: 2026-12-25 04:13 UTC
 - Two more optional fields in GameMap: `fill` on a sheet (the map opens filling its box, so a phone has no empty bars) and `area` on a pin (a long list under the map folds into one row for each area). Nothing changes without them
 - Guides, for all games: on a PC the "On this page" list now stays beside the text while you read (`.aa-toc` in aaa.css). It used to scroll away after the first screen
 - GameMap, for all games: a search that only fits places on another map now opens that map, each hit says what kind of place it is, and the search box has one focus ring instead of two. Four tips in a row now sit two by two on a PC, so none stands alone (`.aa-tips` in aaa.css)
+- ItemFor, for all games: the answer card now stays in view on a PC while you scroll the names, and on a phone it opens right under the name you tapped (it used to open at the top, out of sight). A name without a picture lines up with the others. Nothing to change on your side
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
 
 ## Not proven
