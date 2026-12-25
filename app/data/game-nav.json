@@ -778,7 +778,8 @@
     "name": "Elden Ring",
     "home": "/elden-ring/",
     "groups": [
-      { "name": "Lobby", "link": "/elden-ring/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] }
+      { "name": "Lobby", "link": "/elden-ring/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] },
+      { "name": "Map", "link": "/elden-ring/map", "icon": "<path d=\"M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z\"/><path d=\"M9 5v12M15 7v12\"/>", "pages": [] }
     ]
   },
   "gta-5": {
