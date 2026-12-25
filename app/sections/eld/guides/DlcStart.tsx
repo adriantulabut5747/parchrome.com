@@ -1,5 +1,5 @@
 import { Hush } from '~/sections/aaa';
-import { At, EldGuide, L, P, Pts } from './bits';
+import { At, EldGuide, L, P, Pts, Way } from './bits';
 
 export const DlcStart = () => (
   <EldGuide slug="dlc-start" next={['blessings', 'messmer', 'missables']}
@@ -32,13 +32,13 @@ export const DlcStart = () => (
         <P i={3864}><b>A Larval Tear or two:</b> the expansion has great new weapons, and you may want new levels for them.</P>
         <P i={554}><b>New items on top:</b> in System, Display, turn on the mark for new items and the tab for recent ones.</P>
       </Pts> },
-      { id: 'first', icon: 'fragment', title: 'Your first two hours in there', body: <ol>
+      { id: 'first', icon: 'fragment', title: 'Your first two hours in there', body: <><Way n="dlc-first" name="The first stops" pin="f2046427700" /><ol>
         <li>Pick up fragments. <At pin="f2046427700">Three-Path Cross</At>, <At pin="f2045427700">Main Gate Cross</At> and the <At pin="f2048417700">Church of Consolation</At> give four, and you can ride to all of them. <L at="guides/blessings#easy">The next easy ones</L>.</li>
         <li>Ride past the giant basket of fire. You can kill it, but not today.</li>
         <li>Talk to the people at the crosses: Freyja and a masked man at <At pin="g76802">Three-Path Cross</At>, Ansbach and Moore at <At pin="g76803">Main Gate Cross</At>. Moore is also a shop.</li>
         <li>Clear <At pin="g72001">Belurat</At>, the tower in the northwest. It is the best first dungeon, and its boss drops a great prize.</li>
         <li>Then Castle Ensis in the northeast, and the rest of the map opens.</li>
-      </ol> },
+      </ol></> },
       { id: 'order', icon: 'areas', title: 'A good order for the whole expansion', body: <><p>Gravesite Plain, Belurat, Castle Ensis, Scadu Altus, the Cerulean Coast, Shadow Keep, Jagged Peak, the Ancient Ruins of Rauh, the Abyssal Woods, and Enir-Ilim last. The <L at="tools/areas#shadow">Areas page</L> has the way into each one, and how many blessings to have.</p><p>A road that ends at a cliff is not the end. Look down: many places here lie under other places. <Hush>Half the map hides under the half you see.</Hush></p></> },
     ]}
     sources={[['Windows Central: Mohg', 'https://www.windowscentral.com/elden-ring-how-beat-mohg-lord-blood'], ['Elden Ring Wiki: Mohg’s Shackle', 'https://eldenring.wiki.gg/wiki/Mohg%27s_Shackle'], ['PC Gamer: how to start it', 'https://pcgamer.com/games/rpg/elden-ring-how-to-start-shadow-of-the-erdtree-dlc'], ['Push Square: how to start it', 'https://pushsquare.com/guides/elden-ring-how-to-start-shadow-of-the-erdtree-dlc'], ['GamesRadar: tips', 'https://gamesradar.com/games/action-rpg/shadow-of-the-erdtree-tips'], ['PC Gamer: tips', 'https://www.pcgamer.com/elden-ring-shadow-of-the-erdtree-tips'], ['PlayStation Blog: five tips', 'https://blog.playstation.com/2024/06/20/elden-ring-shadow-of-the-erdtree-5-spoiler-free-tips/'], ['VideoGamer: the order', 'https://www.videogamer.com/guides/elden-ring-shadow-of-the-erdtree-progression-rout']]} />

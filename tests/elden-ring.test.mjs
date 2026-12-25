@@ -188,3 +188,10 @@ test('every small picture a page asks for is there', () => {
   assert.deepEqual([...nav].filter(n => !used.has(n)), []);
   for (const m of code.flatMap(([, s]) => [...s.matchAll(/hard\('([\w-]+)'\)/g)])) readFileSync(new URL(`../public/aaa/gta-5/icons/${m[1]}.svg`, import.meta.url));
 });
+test('every cut of the map has its picture, and each boss guide has one', () => {
+  const spots = json('spots.json'), have = new Set(readdirSync(new URL('../public/aaa/elden-ring/spots/', import.meta.url)).map(f => f.replace('.webp', ''))), dir = new URL('../app/sections/eld/guides/', import.meta.url);
+  assert.deepEqual(Object.keys(spots).filter(k => !have.has(k)), []);
+  const text = readdirSync(dir).map(f => readFileSync(new URL(f, dir), 'utf8')).join('\n'), boss = [...text.matchAll(/ boss="(b\d+)"/g)].map(m => m[1]), way = [...text.matchAll(/<Way n="([\w-]+)"/g)].map(m => m[1]);
+  assert.ok(boss.length === 11 && way.length > 4); for (const k of [...boss, ...way]) assert.ok(spots[k], k);
+  for (const { at, g } of Object.values(spots)) for (const [x, y] of [...at, ...g]) assert.ok(x > 0 && x < 100 && y > 0 && y < 100);
+});

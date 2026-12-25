@@ -5,9 +5,12 @@ import { Guide, GuideCards, Hush, Icon, Section, to, useSpoilers, type GuidePart
 import { bestHits, BOSSES, KINDS, noWeak } from '../bossList';
 import { at, Hurts, mapPin, Row, Tick } from '../bits';
 import { ELD } from '../data';
+import { Spot } from '../Spot';
 import { card, find, SIGNS } from './list';
 
 export { L } from '../bits';
+/** The steps of a list on the map: the numbers on it are the numbers in the list. */
+export const Way = ({ n, name, pin }: { n: string; name: string; pin: string }) => <Spot n={n} name={name} pin={pin} graces={1} wide />;
 /** The day the guides were last checked. */
 export const READ_ON = '2026-12-25';
 /** Where the weaknesses, rewards and places come from. */
@@ -40,6 +43,7 @@ export function Foe({ id, level }: { id: string; level?: string }) {
   const b = BOSSES.find(x => x.id === id)!, k = KINDS[b.k], best = bestHits(k), [open] = useSpoilers(), name = b.veil && !open ? b.veil : b.n;
   return (
     <div className="aa-box eld-foe">
+      <Spot n={id} name={name} pin={id} wide />
       <Tick id={id} name={name} say="Beaten" />
       <b>{name}</b>
       <a className="aa-key is-small" {...to(mapPin(id))}><Icon n="pin" />On the map</a>

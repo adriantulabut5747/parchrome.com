@@ -109,6 +109,10 @@
 .eld-spot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
 .eld-spot img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .eld-spot > i { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 7px; background: #c23b3b; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 2px #0a0a0b; font: 700 14px/1 'Sora', sans-serif; color: #fff; }
+/* Twice as wide as high: in the text of a guide, and on top of a boss at a glance */
+.eld-spot.is-wide img { aspect-ratio: 2 / 1; }
+.aa-read .eld-spot.is-wide + :is(ol, p) { margin-top: 16px; }
+.eld-foe > .eld-spot { grid-column: 1 / -1; margin: 10px 0 10px 10px; }
 .eld-spot-p { position: absolute; width: 34px; height: 34px; margin: -33px 0 0 -17px; fill: #e7c978; stroke: #0a0a0b; stroke-width: 1.8; paint-order: stroke; }
 .eld-spot-p circle { fill: #0a0a0b; stroke: none; }
 .eld-spot-g { position: absolute; display: flex; align-items: center; gap: 6px; height: 22px; margin: -11px 0 0 -11px; }
