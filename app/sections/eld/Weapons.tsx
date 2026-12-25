@@ -1,7 +1,7 @@
 // Tools: type your stats and see which weapon hits hardest for you. The sums are the game's own (power.ts).
 import { useMemo, useState } from 'react';
-import { Icon, Key, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
-import { HURT_COLOR, Hurt, Hurts, L, Pic, PinGo, Row, useFind } from './bits';
+import { Icon, Key, None, Page, Search, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
+import { at, Hurt, HURT_COLOR, Hurts, L, Pic, PinGo, Row, Sec, useFind } from './bits';
 import { Choose, options } from './Choose';
 import { CHECKED, ELD } from './data';
 import AR from './data/ar.json';
@@ -80,15 +80,15 @@ function List() {
 export function Weapons() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Best weapon for you" art="/aaa/elden-ring/photos/troll.webp" intro="Put in your stats. See which weapon hits hardest for you, and where to pick it up." sources={SOURCES} noButtons>
-      <Section id="list" title="What hits hardest" sub="The number is the attack power your equip screen shows. The colors are the kinds of damage in it."><List /></Section>
-      <Section id="tips" title="Read the number right" sub="The biggest number is not always the best weapon.">
+      <Sec id="list" ico="weapon" title="What hits hardest" sub="The number is the attack power your equip screen shows. The colors are the kinds of damage in it."><List /></Sec>
+      <Sec id="tips" ico="hidden-rules" title="Read the number right" sub="The biggest number is not always the best weapon.">
         <Tips tips={[
-          ['One color beats two', 'An enemy’s armor takes a bite out of each kind of damage on its own. With two close numbers, pick the weapon that has one kind.'],
-          ['Big weapons swing slowly', 'A colossal weapon tops every list, but a katana lands two hits in the same time. Pick a type you like first, then the best one in it.'],
-          ['Blood loss does its own damage', 'It bursts for a share of the enemy’s health, so a bleed weapon with a smaller number can still win against a big boss.'],
-          ['Affinities come from whetblades', 'Heavy, Keen, Magic and the others open up as you find whetblades. The Whetstone Knife in the Gatefront Ruins is the first.'],
+          ['One color beats two', 'An enemy’s armor takes a bite out of each kind of damage on its own. With two close numbers, pick the weapon that has one kind.', at(64)],
+          ['Big weapons swing slowly', 'A colossal weapon tops every list, but a katana lands two hits in the same time. Pick a type you like first, then the best one in it.', at(10442)],
+          ['Blood loss does its own damage', 'It bursts for a share of the enemy’s health, so a bleed weapon with a smaller number can still win against a big boss.', at(68)],
+          ['Affinities come from whetblades', 'Heavy, Keen, Magic and the others open up as you find whetblades. The Whetstone Knife in the Gatefront Ruins is the first.', at('key')],
         ]} />
-      </Section>
+      </Sec>
     </Page>
   );
 }

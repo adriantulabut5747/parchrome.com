@@ -1,14 +1,14 @@
-import { At, BossGuide, L, TABLES } from './bits';
+import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Godrick = () => (
   <BossGuide slug="godrick" boss="b10000800" level="Level 30 to 40, weapon +3 or better" next={['great-runes', 'radahn', 'levels']}
     intro="Two fights in one: an axe in the first half, a dragon’s head in the second."
     lead={<p><b>In short:</b> stay close and a little behind him. Hit after the ground slams. When he cuts off his arm at half health, run in: the long scene is free damage.</p>}
-    ready={<ul>
-      <li><b>Find Nepheli.</b> <At pin="c10000730">She stands in a small room</At> before the big courtyard. Talk to her until she repeats herself, and her gold sign appears by the fog door.</li>
-      <li><b>Call a group.</b> Wolves or soldiers are best here, because he turns to each one and shows you his back.</li>
-      <li><b>Rest close by.</b> The grace just outside the door makes every new try short.</li>
-    </ul>}
+    ready={<Pts>
+      <P i={481}><b>Find Nepheli.</b> <At pin="c10000730">She stands in a small room</At> before the big courtyard. Talk to her until she repeats herself, and her gold sign appears by the fog door.</P>
+      <P i={104}><b>Call a group.</b> Wolves or soldiers are best here, because he turns to each one and shows you his back.</P>
+      <P i="grace"><b>Rest close by.</b> The grace just outside the door makes every new try short.</P>
+    </Pts>}
     first={[
       ['The axe goes up over his head', 'He slams the ground two times and each slam sends out a ring. Step back out of it, then run in and hit.'],
       ['Wind turns around him', 'Get away. Two gusts follow, or one rolling slam.'],

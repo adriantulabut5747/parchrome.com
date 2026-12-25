@@ -317,6 +317,7 @@
 .eld-fix { grid-template-columns: 250px minmax(0, 1fr); }
 .eld-fix .aa-item-l { grid-template-columns: minmax(0, 1fr); }
 .eld-fix .aa-steps { margin-top: 16px; }
+.eld-fix h3 { display: flex; align-items: center; gap: 13px; margin-bottom: 4px; } .eld-fix h3 img { flex: none; width: 36px; height: 36px; }
 .eld-pad .aa-paste { margin-top: 8px; }
 .eld-fix > article { scroll-margin-top: calc(var(--topbar-height, 52px) + 24px); }
 .eld-page :is(p, dd, small, .aa-fold-in) > a:not([class]) { color: #f2f3f5; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); }
@@ -405,3 +406,15 @@
   }
   @container aa (max-width: 740px) { .eld-page .aa-hero-art img { object-position: 24% 50%; } }
 }
+
+/* Guides: the short answer with its picture, and lists with a game picture before each line */
+.eld-lead { display: flex; align-items: center; gap: 18px; } .eld-lead > img { flex: none; width: 66px; height: 66px; object-fit: contain; } .eld-lead > div { min-width: 0; } .eld-lead > div > * + * { margin-top: 10px; }
+.aa-read section > .eld-pts { display: grid; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.aa-read section > .eld-pts > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; margin: 0; padding: 14px 20px 14px 16px; border-top: 1px solid rgba(255, 255, 255, 0.07); } .aa-read section > .eld-pts > li:first-child { border-top: 0; }
+.eld-pts > li > img { width: 42px; height: 42px; object-fit: contain; } .eld-pts b { color: #f2f3f5; } .eld-pts > li > div { font-size: 15px; line-height: 1.6; } .eld-pts li a { padding-block: 14px; } /* the thumb gets more than the line */
+@container aa (max-width: 460px) { .eld-lead { align-items: flex-start; gap: 14px; } .eld-lead > img { width: 52px; height: 52px; } .aa-read section > .eld-pts > li { padding: 13px 14px 13px 12px; gap: 13px; } }
+
+/* A section's line with its game picture, like the other games' */
+.eld-say { display: flex; align-items: center; gap: 14px; max-width: 680px; margin-top: 6px; } .eld-say > img { flex: none; width: 46px; height: 46px; object-fit: contain; }
+.eld-say > span { position: relative; padding: 9px 15px 10px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-box); box-shadow: var(--lb-shadow); font-size: 14.5px; line-height: 1.5; color: #d6d8dd; text-wrap: pretty; }
+.eld-say > span::before { position: absolute; top: 50%; left: -7px; width: 10px; height: 10px; margin-top: -5px; border: solid var(--lb-edge); border-width: 0 0 2px 2px; background: var(--lb-box); content: ''; transform: rotate(45deg); clip-path: polygon(0 0, 0 100%, 100% 100%); }

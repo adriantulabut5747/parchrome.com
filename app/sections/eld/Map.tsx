@@ -1,5 +1,6 @@
 // The Elden Ring map page.
-import { GameMap, Page, Section, Tips } from '~/sections/aaa';
+import { GameMap, Page, Tips } from '~/sections/aaa';
+import { at, Sec } from './bits';
 import { CHECKED, ELD } from './data';
 import { KINDS, PINS, SHEETS } from './mapData';
 import './eld.css';
@@ -19,15 +20,15 @@ const SOURCES = [
 export function Map() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Map" art="/aaa/elden-ring/photos/erdtree.webp" intro="Every grace, seed, tear, boss, gesture and fake wall, on the game’s own map. Tick what you have, and it stays ticked on this device." sources={SOURCES} noButtons>
-      <Section id="map" title="All places" sub="Tap a pin to see how to get there and what you get."><GameMap sheets={SHEETS} kinds={KINDS} pins={PINS} /></Section>
-      <Section id="tips" title="Do it faster" sub="How to use the map without losing an evening to it.">
+      <Sec id="map" ico="map" title="All places" sub="Tap a pin to see how to get there and what you get."><GameMap sheets={SHEETS} kinds={KINDS} pins={PINS} /></Sec>
+      <Sec id="tips" ico={3900} title="Do it faster" sub="How to use the map without losing an evening to it.">
         <Tips tips={[
-          ['Map pieces first', 'When you reach a new area, follow the road to its pillar and take the map piece. The empty map already shows the pillar.'],
-          ['Seeds, then tears', 'More flasks help every build. Show only seeds and tears, and clear the area you are in before its big boss.'],
-          ['Read the level on a grace', 'Each grace says the level and weapon that suit its area. If you are far under it, turn around and come back later.'],
-          ['In the Land of Shadow', 'Your level matters less there. Take fragments and spirit ashes before you fight the big bosses.'],
+          ['Map pieces first', 'When you reach a new area, follow the road to its pillar and take the map piece. The empty map already shows the pillar.', at('map')],
+          ['Seeds, then tears', 'More flasks help every build. Show only seeds and tears, and clear the area you are in before its big boss.', at('seed')],
+          ['Read the level on a grace', 'Each grace says the level and weapon that suit its area. If you are far under it, turn around and come back later.', at('grace')],
+          ['In the Land of Shadow', 'Your level matters less there. Take fragments and spirit ashes before you fight the big bosses.', at('fragment')],
         ]} />
-      </Section>
+      </Sec>
     </Page>
   );
 }

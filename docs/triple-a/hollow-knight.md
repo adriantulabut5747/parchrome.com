@@ -4,7 +4,7 @@ Last active: 2026-12-25 02:45 UTC. Everything is done.
 
 ## Done
 - Brief saved, repo docs read, old site imported
-- Save reader for both games (app/sections/hk/save.ts) with its test (tests/hk-save.test.mjs)
+- Save reader for both games (app/sections/hk/saveReader.ts) with its test (tests/hk-save.test.mjs)
 - Lobby, first version: /hollow-knight/ with a Hollow Knight / Silksong switch (?game=silksong). Facts, dates, scores, PC specs, stores
 - Tools: the hub, Sea of Sorrow, Last Judge, Crests, Mods (three mods so far)
 - Maps: Hallownest and the White Palace, Pharloom and Sea of Sorrow (438 Silksong places), with how to get there, what you need and what you get

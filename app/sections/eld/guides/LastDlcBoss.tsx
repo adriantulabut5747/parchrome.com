@@ -1,16 +1,16 @@
-import { BossGuide, Hush, L, TABLES } from './bits';
+import { BossGuide, Hush, L, P, Pts, TABLES } from './bits';
 
 export const LastDlcBoss = () => (
   <BossGuide slug="last-dlc-boss" boss="b20010800" level="Scadutree Blessing 15 to 20" next={['blessings', 'missables', 'new-game-plus']}
     intro="At the top of Enir-Ilim. The names stay hidden here until you ask for them."
     lead={<p><b>In short:</b> collect fragments until your blessing is at 15 or more. Stay close, at his right side, and roll after the hits, not only through them, because in the second half light falls behind each one.</p>}
-    ready={<ul>
-      <li><b>Blessing 15 at least, and 17 or more is better.</b> It is the best thing you can do for this fight. <L at="guides/blessings">All 50 fragments</L>.</li>
-      <li><b>Holy protection.</b> Most of the second half is holy damage.</li>
-      <li><b>A big shield and a thrusting sword or spear</b> is the calm way: block, poke, wait. Rot, bleed and frost all work on him.</li>
-      <li><b>One rune cures the grab.</b> The Scadutree Avatar drops {<Hush>Miquella’s Great Rune</Hush>}. Use it when he has grabbed you once, because a second grab ends the try.</li>
-      <li><b>Helpers cost something.</b> Every person you call raises his health. Your own spirits don’t.</li>
-    </ul>}
+    ready={<Pts>
+      <P i="fragment"><b>Blessing 15 at least, and 17 or more is better.</b> It is the best thing you can do for this fight. <L at="guides/blessings">All 50 fragments</L>.</P>
+      <P i={18530}><b>Holy protection.</b> Most of the second half is holy damage.</P>
+      <P i={12091}><b>A big shield and a thrusting sword or spear</b> is the calm way: block, poke, wait. Rot, bleed and frost all work on him.</P>
+      <P i={3801}><b>One rune cures the grab.</b> The Scadutree Avatar drops {<Hush>Miquella’s Great Rune</Hush>}. Use it when he has grabbed you once, because a second grab ends the try.</P>
+      <P i="spirit"><b>Helpers cost something.</b> Every person you call raises his health. Your own spirits don’t.</P>
+    </Pts>}
     first={[
       ['He opens with a leap from far away', 'Roll left or right just before he lands, then hit him. Call your spirit after that, not before.'],
       ['Three swings in a row', 'Roll into him and end up behind him.'],

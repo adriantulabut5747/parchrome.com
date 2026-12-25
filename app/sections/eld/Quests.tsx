@@ -1,7 +1,7 @@
 // Tools: all 49 quests, step by step, with a red line where a step can be lost, and a check before each big moment.
 import { useEffect, useMemo, useState } from 'react';
-import { Hush, Icon, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
-import { Pic, PinGo } from './bits';
+import { Hush, Icon, None, Page, Search, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
+import { at, Pic, PinGo, Sec } from './bits';
 import { CHECKED, ELD } from './data';
 import { canMiss, GROUPS, MOMENT, MOMENTS, mustIds, plain, QUESTS, stepId, type Quest, type Step } from './questList';
 
@@ -98,16 +98,16 @@ export function Quests() {
   useEffect(() => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); } }, []);
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Quests" art="/aaa/elden-ring/photos/melina.webp" intro="All 49 quests, one step at a time. A red line marks every step you can lose." sources={SOURCES} noButtons>
-      <Section id="before" title="Before you go on" sub="Eight moments in the game, and four in the expansion, end quests for good. Pick the one you are about to do."><Before /></Section>
-      <Section id="list" title="Every quest" sub="Tick a step and the ones before it are ticked too. The pin shows the nearest grace."><List /></Section>
-      <Section id="tips" title="How quests work here">
+      <Sec id="before" ico="missables" title="Before you go on" sub="Eight moments in the game, and four in the expansion, end quests for good. Pick the one you are about to do."><Before /></Sec>
+      <Sec id="list" ico="quests" title="Every quest" sub="Tick a step and the ones before it are ticked too. The pin shows the nearest grace."><List /></Sec>
+      <Sec id="tips" ico="hidden-rules" title="How quests work here" sub="Four rules for everybody you meet.">
         <Tips tips={[
-          ['Talk until they repeat', 'People only move on once they have said everything. Keep talking until you hear the same line twice.'],
-          ['Rest or travel, then look again', 'Most people move while you are away. If someone is not where a step says, rest at a grace or travel somewhere and come back.'],
-          ['Never hit a friend', 'If you do, take a Celestial Dew to the Church of Vows in Liurnia. It makes everyone forgive you.'],
-          ['The dead still help', 'When a seller dies, their Bell Bearing brings the shop back at Roundtable Hold.'],
+          ['Talk until they repeat', 'People only move on once they have said everything. Keep talking until you hear the same line twice.', at('hidden-rules')],
+          ['Rest or travel, then look again', 'Most people move while you are away. If someone is not where a step says, rest at a grace or travel somewhere and come back.', at('grace')],
+          ['Never hit a friend', 'If you do, take a Celestial Dew to the Church of Vows in Liurnia. It makes everyone forgive you.', at(624)],
+          ['The dead still help', 'When a seller dies, their Bell Bearing brings the shop back at Roundtable Hold.', at('bell')],
         ]} />
-      </Section>
+      </Sec>
     </Page>
   );
 }

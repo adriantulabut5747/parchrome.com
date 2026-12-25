@@ -1,15 +1,15 @@
-import { At, BossGuide, L, TABLES } from './bits';
+import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const GodskinDuo = () => (
   <BossGuide slug="godskin-duo" boss="b13000850" level="Level 100 to 120, weapon +20" next={['maliketh', 'spirit-ashes', 'status-effects']}
     intro="It looks like two bosses. It is one health bar with two bodies."
     lead={<p><b>In short:</b> they share one health bar, so hit whichever is closer. Put them to sleep, keep a pillar between you and the other one, and bring a spirit that can take a beating.</p>}
     ready={<>
-      <ul>
-        <li><b>Sleep is the big trick.</b> Sleep Pots, Soporific Grease on your weapon, or St. Trina’s Arrows. One falls asleep and you fight only the other.</li>
-        <li><b>Call a strong spirit.</b> A Mimic Tear or any with a lot of health holds one of them while you work on the other.</li>
-        <li><b>Learn the six pillars.</b> They stop fireballs completely. The spin attack and the rolling ball break them, and the stumps still block your way.</li>
-      </ul>
+      <Pts>
+        <P i={69}><b>Sleep is the big trick.</b> Sleep Pots, Soporific Grease on your weapon, or St. Trina’s Arrows. One falls asleep and you fight only the other.</P>
+        <P i={117}><b>Call a strong spirit.</b> A Mimic Tear or any with a lot of health holds one of them while you work on the other.</P>
+        <P i="ruins"><b>Learn the six pillars.</b> They stop fireballs completely. The spin attack and the rolling ball break them, and the stumps still block your way.</P>
+      </Pts>
       <p>The thin one with the twin blade is the Apostle. The big one with the thin sword is the Noble.</p>
     </>}
     first={[

@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { near, price, total, up } from '../app/sections/eld/level.ts';
 import { hits, letter, somber, stonesFor } from '../app/sections/eld/power.ts';
 
@@ -78,7 +79,7 @@ test('every class adds up, and every build can use what it is told to carry', as
 // The lists import each other the way Vite reads them, so they are bundled first.
 const bundle = async file => {
   const { rolldown } = await import('rolldown');
-  const b = await rolldown({ input: new URL('../app/sections/eld/' + file, import.meta.url).pathname, logLevel: 'silent' }), { output } = await b.generate({ format: 'esm' });
+  const b = await rolldown({ input: fileURLToPath(new URL('../app/sections/eld/' + file, import.meta.url)), logLevel: 'silent' }), { output } = await b.generate({ format: 'esm' });
   return import('data:text/javascript;base64,' + Buffer.from(output[0].code).toString('base64'));
 };
 const IDS = json('saveids.json'), KNOWN = new Set([...Object.keys(IDS.f), ...Object.values(IDS.i).flat(), ...Object.keys(IDS.s)]);
@@ -171,4 +172,19 @@ test('the bosses you must beat are in the list: eight, three in the expansion, a
 test('every page brings its own style sheet, also when it is the first one you open', () => {
   const dir = new URL('../app/sections/eld/', import.meta.url), pages = readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.tsx')).map(f => [f, readFileSync(new URL(f, dir), 'utf8')]).filter(([, s]) => s.includes('className="eld-page"'));
   assert.ok(pages.length > 15); for (const [f, s] of pages) assert.match(s, /import '\.{1,2}\/eld\.css'|from '\.{1,2}\/bits'/, f);
+});
+test('every small picture a page asks for is there', () => {
+  const dir = new URL('../app/sections/eld/', import.meta.url), have = p => new Set(readdirSync(new URL('../public/aaa/elden-ring/' + p, import.meta.url)).map(f => f.replace('.webp', '')));
+  const code = readdirSync(dir, { recursive: true }).filter(f => /\.tsx?$/.test(f)).map(f => [f, readFileSync(new URL(f, dir), 'utf8')]), used = new Set();
+  const take = (s, re) => { for (const m of s.matchAll(re)) used.add(m[1] ?? m[2]); };
+  for (const [f, s] of code) {
+    take(s, /\bat\((?:'([\w-]+)'|(\d+))\)/g); take(s, /<P i=(?:"([\w-]+)"|\{(\d+)\})/g); take(s, /\bico=(?:"([\w-]+)"|\{(\d+)\})/g);
+    if (f.includes('guides')) take(s, /icon: (?:'([\w-]+)'|(\d+))/g);
+    if (f.endsWith('list.ts')) for (const m of s.matchAll(/: \['([\w-]+)', (?:'([\w-]+)'|(\d+))\]/g)) used.add(m[1]).add(m[2] ?? m[3]);
+  }
+  take(readFileSync(new URL('../app/data/game-nav.json', import.meta.url), 'utf8'), /elden-ring\/nav\/([\w-]+)\.webp/g);
+  const nav = have('nav/'), items = have('items/'); assert.ok(used.size > 150, String(used.size));
+  assert.deepEqual([...used].filter(u => !(/^\d+$/.test(u) ? items : nav).has(u)), []);
+  assert.deepEqual([...nav].filter(n => !used.has(n)), []);
+  for (const m of code.flatMap(([, s]) => [...s.matchAll(/hard\('([\w-]+)'\)/g)])) readFileSync(new URL(`../public/aaa/gta-5/icons/${m[1]}.svg`, import.meta.url));
 });

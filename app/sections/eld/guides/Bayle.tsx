@@ -1,20 +1,20 @@
-import { At, BossGuide, L, TABLES } from './bits';
+import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Bayle = () => (
   <BossGuide slug="bayle" boss="b2054390800" level="Scadutree Blessing 14 or more" next={['messmer', 'blessings', 'last-dlc-boss']}
     intro="Bring the right sword and the loudest helper in the game."
     lead={<p><b>In short:</b> get the Dragon-Hunter’s Great Katana on the way up, call Igon, and hit the head. When fire and lightning grow on his back, stay close.</p>}
-    extra={[{ id: 'way', title: 'The way up', body: <ol>
+    extra={[{ id: 'way', icon: 'areas', title: 'The way up', body: <ol>
       <li>Find the Dragon’s Pit, a cave in the southeast of the Gravesite Plain, south of Castle Ensis.</li>
       <li>At its end, beat the Ancient Dragon-Man. He drops the Dragon-Hunter’s Great Katana, made for this fight.</li>
       <li>Go on through to the <At pin="g76850">Foot of the Jagged Peak</At> and climb. Drakes live on the way.</li>
       <li>Rest at the <At pin="g76852">Jagged Peak Summit</At>. He is just above.</li>
     </ol> }]}
-    ready={<ul>
-      <li><b>Call Igon.</b> Talk to <At pin="c2048420700">Igon</At> by the road, and again on the mountain after the dragons there are dead. His gold sign only appears once the fight has started, left of the way in.</li>
-      <li><b>Dress for lightning and fire.</b></li>
-      <li><b>Spears and thrusting swords</b> do well too. Most other damage does less, and he never sleeps.</li>
-    </ul>}
+    ready={<Pts>
+      <P i={3802}><b>Call Igon.</b> Talk to <At pin="c2048420700">Igon</At> by the road, and again on the mountain after the dragons there are dead. His gold sign only appears once the fight has started, left of the way in.</P>
+      <P i={18520}><b>Dress for lightning and fire.</b></P>
+      <P i={10646}><b>Spears and thrusting swords</b> do well too. Most other damage does less, and he never sleeps.</P>
+    </Pts>}
     first={[
       ['Three swipes, one after another', 'Roll toward him each time and stay near the leg that has no foot.'],
       ['Lightning gathers in his mouth', 'A grab. Roll to the side.'],

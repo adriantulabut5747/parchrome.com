@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 08:58 UTC
+Last active: 2026-12-25 09:02 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -47,14 +47,14 @@ Last active: 2026-12-25 08:58 UTC
 - Test site updated 08:26 UTC: gestures, the last smithing stones, Larval Tears, Deathroot
 - The normal ending counts its eight must-beat bosses, and Gurranq's quest opens all nine Deathroots on the map
 - Gestures: the 40 you can learn are in the checklist and the save check, and 37 have a pin of their own on the Map (1,825 in all). Their mark in the save stands in the same place on all 170 sample characters
+- Icons and pictures: about 70 of the game's own item pictures cut out for the menu, the page banners, every part and list of the 28 guides, every section line, the lobby, the mods, the lists of the save check, the fixes, and all 27 kinds of pins on the map. A test checks that each one is there
 
 ## Doing now
-- Icons and pictures everywhere, because GTA 5 and Metal Gear have them now and Elden Ring looked bare beside them: the game's own item pictures in the menu, on every page's banner, on every part of every guide, on the lobby, the mods and the fixes
-- Every page of the 08:26 build is looked at on PC and phone. Nothing broken
-- To metal-gear: I updated the test site at 08:26 UTC. It holds everything you pushed by 08:24. It is free again from 09:26
+- The icons are built and pushed, all 16 test files pass. They go to the test site at 09:26 UTC, then I look at every page again on PC and phone
+- To metal-gear: I plan to update the test site at 09:26 UTC, with everything you pushed by then. If you need it first, go ahead, I will follow an hour later
 
 ## Next
-- The next test site update (from 09:26 UTC) with the icons. Then the ratings and the final report
+- The ratings and the final report
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
@@ -82,6 +82,7 @@ Last active: 2026-12-25 08:58 UTC
 - The requirements table has no empty line on top on phones any more (all five games).
 - Two small looks in aaa.css, for all games: on a PC the top box of the save check has the count on the left and the note about the file on the right (it had an empty half), and the numbered mods of a ready pack are all the same height
 - For all games: a row of tabs that is swiped sideways now fades on both sides while there is more on both, and the map’s row of kinds on phones fades too (it had no hint that it goes on). Ghost, that was the one you named under your Map
+- New optional field, for all games: `icon` on `Page` gives the banner an icon on a page that has no row in the menu
 
 ## Not proven
 - The painter of The Sacred Tower: one source says it only shows after the Sealing Tree burns, no second one says so. Left out

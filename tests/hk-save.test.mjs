@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { decrypt, readSave } from '../app/sections/hk/save.ts';
+import { decrypt, readSave } from '../app/sections/hk/saveReader.ts';
 
 const KEY = 'UKu52ePUBwetZ9wNX88o54dnfKRu0T1l';
 const lock = t => { const c = crypto.createCipheriv('aes-256-ecb', KEY, null); return Buffer.concat([c.update(t, 'utf8'), c.final()]); };

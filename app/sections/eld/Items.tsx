@@ -1,7 +1,7 @@
 // Tools: every weapon, armor set, talisman, Ash of War, Spirit Ash and spell: where it is, what it needs, and whether you can use it.
 import { useEffect, useState } from 'react';
-import { forgetScroll, Icon, Key, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
-import { Done, Hurt, Hurts, Pic, PinGo, Row, Tick, useFind } from './bits';
+import { forgetScroll, Icon, Key, None, Page, Search, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
+import { at, Done, Hurt, Hurts, Pic, PinGo, Row, Sec, Tick, useFind } from './bits';
 import { Choose, options } from './Choose';
 import { CHECKED, ELD } from './data';
 import { BUILDS_UP, cover, GEAR, needs, TYPES, type Gear, type Kind } from './gear';
@@ -101,15 +101,15 @@ function List() {
 export function Items() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Items" art="/aaa/elden-ring/photos/carriage.webp" intro="Every weapon, armor set, talisman, Ash of War, Spirit Ash and spell, and exactly where to pick it up." sources={SOURCES} noButtons>
-      <Section id="list" title="Find an item" sub="Search a name, a place or what it does. The pin opens it on the map."><List /></Section>
-      <Section id="tips" title="Good to know" sub="Small things that save runes and stones.">
+      <Sec id="list" ico="items" title="Find an item" sub="Search a name, a place or what it does. The pin opens it on the map."><List /></Sec>
+      <Sec id="tips" ico="hidden-rules" title="Good to know" sub="Small things that save runes and stones.">
         <Tips tips={[
-          ['Hold it with both hands', 'That counts your Strength as one and a half times as much, so 40 Strength lifts a weapon that needs 60.'],
-          ['Ashes of War can be copied', 'Hand a Lost Ashes of War to Smithing Master Hewg and he makes a second one of any you own.'],
-          ['Two kinds of stones', 'A normal weapon goes to +25, a somber one to +10. Each somber level is worth two and a half normal ones.'],
-          ['Rare drops', 'Rest at the grace next to the enemy, beat it, and rest again. The Silver Scarab talisman and a Silver-Pickled Fowl Foot make it drop more.'],
+          ['Hold it with both hands', 'That counts your Strength as one and a half times as much, so 40 Strength lifts a weapon that needs 60.', at(10120)],
+          ['Ashes of War can be copied', 'Hand a Lost Ashes of War to Smithing Master Hewg and he makes a second one of any you own.', at('war-ash')],
+          ['Two kinds of stones', 'A normal weapon goes to +25, a somber one to +10. Each somber level is worth two and a half normal ones.', at(2010)],
+          ['Rare drops', 'Rest at the grace next to the enemy, beat it, and rest again. The Silver Scarab talisman and a Silver-Pickled Fowl Foot make it drop more.', at(18110)],
         ]} />
-      </Section>
+      </Sec>
     </Page>
   );
 }

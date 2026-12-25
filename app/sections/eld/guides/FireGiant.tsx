@@ -1,15 +1,15 @@
-import { At, BossGuide, L, TABLES } from './bits';
+import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const FireGiant = () => (
   <BossGuide slug="fire-giant" boss="b1052520800" level="Level 100 to 120, weapon +20" next={['godskin-duo', 'maliketh', 'missables']}
     intro="Long, loud and slower than it looks. One ankle decides the first half."
     lead={<p><b>In short:</b> hit the left ankle, the one with the brace, until it breaks. In the second half ride behind him and hit the hands when they land near you.</p>}
-    ready={<ul>
-      <li><b>Alexander can help.</b> His sign is by the door if you followed <L at="tools/quests#alexander">his quest</L>. But calling any helper takes Torrent away for the whole fight. Pick one or the other.</li>
-      <li><b>Take a spirit with a lot of health,</b> or Latenna. She stays where you call her and shoots from far away.</li>
-      <li><b>Dress for fire.</b> Almost everything he does is fire or a heavy hit.</li>
-      <li><b>Don’t bring fire yourself.</b> He hardly feels it. Lightning and magic work.</li>
-    </ul>}
+    ready={<Pts>
+      <P i={18871}><b>Alexander can help.</b> His sign is by the door if you followed <L at="tools/quests#alexander">his quest</L>. But calling any helper takes Torrent away for the whole fight. Pick one or the other.</P>
+      <P i={115}><b>Take a spirit with a lot of health,</b> or Latenna. She stays where you call her and shoots from far away.</P>
+      <P i={18510}><b>Dress for fire.</b> Almost everything he does is fire or a heavy hit.</P>
+      <P i={65}><b>Don’t bring fire yourself.</b> He hardly feels it. Lightning and magic work.</P>
+    </Pts>}
     first={[
       ['The plate comes down or sweeps the snow', 'Roll as it arrives. You are safest between his feet.'],
       ['A wave of snow rolls at you', 'Roll through it when it reaches you, not before.'],

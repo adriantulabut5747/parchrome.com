@@ -1,9 +1,12 @@
 // Small pieces every Elden Ring page shares: what hurts something, an item's picture, links to the map, and filters.
 import './eld.css';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import { withBase } from '~/shell/paths';
-import { Icon, to, useTicks } from '~/sections/aaa';
+import { Icon, Section, to, useTicks } from '~/sections/aaa';
 import { PLATE } from './data';
+import { at } from './pic';
+
+export { at };
 
 // Damage and status, each with its own color and mark. The marks are drawn on a 24 grid.
 const HURT: Record<string, readonly [color: string, d: string]> = {
@@ -26,6 +29,11 @@ export const Hurts = ({ list }: { list: readonly string[] }) => <span className=
 
 /** An item's own picture from the game, by its number. */
 export const Pic = ({ i, size = 40 }: { i: number; size?: number }) => !i ? <svg className="eld-pic" viewBox="-7 -7 38 38" fill="#747b88" aria-hidden="true"><path d={PLATE} /></svg> : <img className="eld-pic" src={withBase(`/aaa/elden-ring/items/${i}.webp`)} alt="" width={size} height={size} loading="lazy" decoding="async" />;
+
+/** A section with a game picture beside its line. */
+export const Sec = ({ ico, sub, ...rest }: ComponentProps<typeof Section> & { ico: number | string; sub: ReactNode }) => (
+  <Section {...rest} sub={<span className="eld-say"><img src={withBase(at(ico))} alt="" width="46" height="46" loading="lazy" decoding="async" /><span>{sub}</span></span>} />
+);
 
 export const mapPin = (id: string) => `/elden-ring/map?pin=${id}`;
 export const PinGo = ({ id, name }: { id: string; name: string }) => <a className="aa-go" {...to(mapPin(id))} aria-label={'Show on the map: ' + name}><Icon n="pin" /></a>;

@@ -1,6 +1,6 @@
 // Tools: the six endings, what each one takes, how to pick it at the end, and how to undo the Frenzied Flame.
-import { Icon, Missable, Page, Section, Spoiler, Steps, Tips, to, useSpoilers } from '~/sections/aaa';
-import { Done, mapPin, Pic } from './bits';
+import { Icon, Missable, Page, Spoiler, Steps, Tips, to, useSpoilers } from '~/sections/aaa';
+import { at, Done, mapPin, Pic, Sec } from './bits';
 import { CHECKED, ELD } from './data';
 import { MUST_BASE } from './must';
 import { mustIds, QUESTS } from './questList';
@@ -42,8 +42,8 @@ function EndBox({ e }: { e: End }) {
 export function Endings() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="All six endings" art="/aaa/elden-ring/photos/leap.webp" intro="What each ending takes, and how to pick it after the last boss. Names and stories stay hidden until you show them." sources={SOURCES} noButtons>
-      <Section id="endings" title="The six endings" sub="Five of them need a quest or a visit. You can prepare all of them in one game and choose at the very end. The percent is how many players on Steam have the achievement."><div className="eld-ends">{ENDS.map(e => <EndBox key={e.id} e={e} />)}</div></Section>
-      <Section id="last" title="After the last boss" sub="You get one choice for each playthrough, so do these first.">
+      <Sec id="endings" ico="erdtree" title="The six endings" sub="Five of them need a quest or a visit. You can prepare all of them in one game and choose at the very end. The percent is how many players on Steam have the achievement."><div className="eld-ends">{ENDS.map(e => <EndBox key={e.id} e={e} />)}</div></Sec>
+      <Sec id="last" ico="grace" title="After the last boss" sub="You get one choice for each playthrough, so do these first.">
         <Steps steps={[
           ['Stop before you touch the statue', 'Nothing happens until you do. You can still leave and finish quests.'],
           ['Back up your save on a PC', 'Copy the save folder now. Load it again after the credits, and you can see the next ending without a new game.'],
@@ -51,8 +51,8 @@ export function Endings() {
           ['Choose your rune', 'Touch the statue. Every mending rune you own is in the list.'],
           ['Stay or start again', 'After the credits the game asks if you want to begin the next journey. Say no to keep exploring. You can start it later at the big grace in Roundtable Hold, but you can’t choose another ending until then.'],
         ]} />
-      </Section>
-      <Section id="flame" title="The Frenzied Flame, and how to undo it" sub="The hand of the Three Fingers closes every other ending. One quest item opens them again.">
+      </Sec>
+      <Sec id="flame" ico={11249} title="The Frenzied Flame, and how to undo it" sub="The hand of the Three Fingers closes every other ending. One quest item opens them again.">
         <Missable title="Every other ending" before="you take the hand of the Three Fingers">Melina leaves you for good, and the burns on your body stay, even after you undo it.</Missable>
         <div className="eld-two">
           <div className="aa-box eld-pad"><h3>How to reach the Three Fingers</h3><Steps steps={[
@@ -69,15 +69,15 @@ export function Endings() {
             ['Use the needle there', 'Stand in the arena and use Miquella’s Needle from your items. The flame is gone, and it can’t come back in this playthrough.'],
           ]} /></div>
         </div>
-      </Section>
-      <Section id="tips" title="Good to know">
+      </Sec>
+      <Sec id="tips" ico="hidden-rules" title="Good to know" sub="Before you pick the last one.">
         <Tips tips={[
-          ['Three endings are enough', 'The four endings that mend the ring all give the same achievement. Ranni’s ending and the flame each have their own. So see three endings, and you have every one.'],
-          ['Do Ranni’s quest anyway', 'It gives you the Cursemark of Death that Fia needs, one of the best swords, and a whole area.'],
-          ['Leave the flame for last', 'It is the only one that takes something away from you. Back up your save before you go down.'],
-          ['The new story has no ending of its own', 'Beating the last boss of the Land of Shadow changes nothing about these six.'],
+          ['Three endings are enough', 'The four endings that mend the ring all give the same achievement. Ranni’s ending and the flame each have their own. So see three endings, and you have every one.', at('erdtree')],
+          ['Do Ranni’s quest anyway', 'It gives you the Cursemark of Death that Fia needs, one of the best swords, and a whole area.', at(3050)],
+          ['Leave the flame for last', 'It is the only one that takes something away from you. Back up your save before you go down.', at(11249)],
+          ['The new story has no ending of its own', 'Beating the last boss of the Land of Shadow changes nothing about these six.', at('dlc-start')],
         ]} />
-      </Section>
+      </Sec>
     </Page>
   );
 }
