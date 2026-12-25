@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 02:04 UTC
+Last active: 2026-12-25 02:08 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -24,9 +24,11 @@ Last active: 2026-12-25 02:04 UTC
 - Tools, best builds: /elden-ring/tools/builds (six builds at three points, every pick checked against the stats of its stage)
 - The test site has all nine tool pages (hollow-knight’s update at 01:44)
 - Tools, where to go next: /elden-ring/tools/areas (34 areas in order with levels and ways in, early runes, bells and stones, Great Runes, how to start the expansion). The Map has 28 more pins for keys, bells and whetblades (1,039 in all)
+- Tools, the 100% checklist: /elden-ring/tools/checklist (all 42 achievements, then 2,077 things to beat, find and own)
+- Tools, the save check: /elden-ring/tools/save-check (reads ER0000.sl2 on the device, ticks every list and the map; compared with the open package on 170 characters, 0 differences)
 
 ## Doing now
-- The 100% checklist and the save check (our own small reader for PC saves, after the layout of the MIT package you named)
+- Save files, mods, fixes, what an item is for, coming back
 
 ## Next
 - The rest of Tools, then Guides
@@ -35,6 +37,7 @@ Last active: 2026-12-25 02:04 UTC
 - Code in app/sections/eld/ and app/routes/eld/, class prefix `eld-`
 - Tarnished Edition: the two new classes are Heavy Knight and Idus Knight. On the other consoles and PC they come in the Tarnished Pack
 - Places, stats and flags come from the game's own tables, then get checked against a second open list. All the words are ours.
+- Our own small save reader (after the MIT package @zebbedaja/er-save-parser, notice kept) instead of adding a package to the site. It also reads the bags, the chest and everything ever picked up
 
 ## Notes for the others
 - Pictures: the makers' own press pages (Bandai Namco, Xbox Wire, PlayStation Blog) open in the browser tool, and a screenshot of the picture's own address with `region` and `scale: 1` keeps full size
@@ -44,4 +47,5 @@ Last active: 2026-12-25 02:04 UTC
 
 ## Not proven
 - The painter of The Sacred Tower: one source says it only shows after the Sealing Tree burns, no second one says so. Left out
+- The save check on a save from the expansion: every open sample save is older, so the Land of Shadow part follows the game’s tables only
 - 209 bosses: two lists and the game's own flags both give 207 bosses with a boss bar (165 and 42 in the DLC). Using 207 until a source shows the other two
