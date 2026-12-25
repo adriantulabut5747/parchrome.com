@@ -101,8 +101,8 @@ export const matches = (text: string, q: string) => { const t = plain(text); ret
 export const None = ({ children, clear }: { children: ReactNode; clear?: () => void }) => <div className="aa-none"><p>{children}</p>{clear && <Key onClick={clear}>Show all</Key>}</div>;
 
 /** A box that opens under its own title. `end` = what stands at the right of the title. */
-export const Fold = ({ title, sub, end, open, id, children }: { title: ReactNode; sub?: ReactNode; end?: ReactNode; open?: boolean; id?: string; children: ReactNode }) => (
-  <details className="aa-fold" open={open} id={id}>
+export const Fold = ({ title, sub, end, open, id, onOpen, children }: { title: ReactNode; sub?: ReactNode; end?: ReactNode; open?: boolean; id?: string; /** Called each time it is opened. */ onOpen?: () => void; children: ReactNode }) => (
+  <details className="aa-fold" open={open} id={id} onToggle={onOpen && (e => { if (e.currentTarget.open) onOpen(); })}>
     <summary><span className="aa-fold-t"><b>{title}</b>{sub && <small>{sub}</small>}</span>{end}<Icon n="chev" className="aa-chev" /></summary>
     <div className="aa-fold-in">{children}</div>
   </details>

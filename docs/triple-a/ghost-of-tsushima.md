@@ -1,6 +1,6 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 02:02 UTC
+Last active: 2026-12-25 02:05 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -16,7 +16,7 @@ Last active: 2026-12-25 02:02 UTC
 - Fixed on the way: side menu names cut beside the scroll bar, cards left alone in a last row on wide screens, a sixth lobby photo alone on its row, Tsushima and Iki counts mixed, the trophy filter called Platinum, Legends sold as part of the game on PC (it is a free add-on since Patch 8).
 
 ## Doing now
-- /rate on every page at 360, 390, 970, 971, 1280, 1366, 1440 and 1920; then the test site update after 01:43 UTC.
+- Waiting to update the test site at 02:43 UTC (an hour after the last update), then ALL DONE.
 
 ## Next
 1. Research and data (app/sections/got/data/*), every number checked in two places.
