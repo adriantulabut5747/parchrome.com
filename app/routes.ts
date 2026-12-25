@@ -63,6 +63,11 @@ export default [
   ]),
   layout('routes/hk/layout.tsx', [
     route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
+    route('hollow-knight/tools', 'routes/hk/tools.tsx', { id: 'hk-tools' }),
+    route('hollow-knight/tools/sea-of-sorrow', 'routes/hk/sea-of-sorrow.tsx', { id: 'hk-sea-of-sorrow' }),
+    route('hollow-knight/tools/last-judge', 'routes/hk/last-judge.tsx', { id: 'hk-last-judge' }),
+    route('hollow-knight/tools/crests', 'routes/hk/crests.tsx', { id: 'hk-crests' }),
+    route('hollow-knight/tools/mods', 'routes/hk/mods.tsx', { id: 'hk-mods' }),
   ]),
   layout('routes/got/layout.tsx', [
     route('ghost-of-tsushima', 'routes/got/lobby.tsx', { id: 'got-lobby' }),

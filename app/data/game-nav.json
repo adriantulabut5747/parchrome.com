@@ -958,7 +958,13 @@
     "name": "Hollow Knight",
     "home": "/hollow-knight/",
     "groups": [
-      { "name": "Lobby", "link": "/hollow-knight/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] }
+      { "name": "Lobby", "link": "/hollow-knight/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] },
+      { "name": "Tools", "link": "/hollow-knight/tools/", "icon": "<path d=\"M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z\"/>", "pages": [
+        {"name": "Sea of Sorrow", "link": "/hollow-knight/tools/sea-of-sorrow", "icon": "<path d=\"M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0\"/>", "sub": "How to start it, the bells, the crest and five bosses."},
+        {"name": "Last Judge", "link": "/hollow-knight/tools/last-judge", "icon": "<path d=\"M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8\"/>", "sub": "The boss that stops most players, step by step."},
+        {"name": "Crests", "link": "/hollow-knight/tools/crests", "icon": "<path d=\"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 8v7M9 11h6\"/>", "sub": "Where each one is and what opens it."},
+        {"name": "Mods", "link": "/hollow-knight/tools/mods", "icon": "<path d=\"M9 4h6v4h5v6h-4v6H8v-6H4V8h5z\"/>", "sub": "Silksong mods, what they need and how to install them."}
+      ] }
     ]
   },
   "ghost-of-tsushima": {
