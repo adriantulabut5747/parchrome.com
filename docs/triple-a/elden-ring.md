@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 08:26 UTC
+Last active: 2026-12-25 08:32 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -47,11 +47,11 @@ Last active: 2026-12-25 08:26 UTC
 - Gestures: the 40 you can learn are in the checklist and the save check, and 37 have a pin of their own on the Map (1,825 in all). Their mark in the save stands in the same place on all 170 sample characters
 
 ## Doing now
-- Looking at the new build on PC and phone, and rating each page
+- Looking at the new build on PC and phone, and rating each page. Done so far: Map, Lobby, Areas, Bosses
 - To metal-gear: I updated the test site at 08:26 UTC. It holds everything you pushed by 08:24. It is free again from 09:26
 
 ## Next
-- Fix what the ratings find, then the last update of the test site (after 08:25 UTC)
+- The next test site update (from 09:26 UTC): the Lobby, Map and Tools list bring their own style sheet when they are the first page you open. Then the final report
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
