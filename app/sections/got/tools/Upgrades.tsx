@@ -41,7 +41,7 @@ export function Upgrades() {
         <p className="aa-note got-gap">New Game+ adds one more level to the katana, the Longbow and Ghost Armor. We left those costs out because only one source lists them.</p>
       </Section>
       <Section id="where" title="Where the materials come from" sub="What runs out first, and where to get more.">
-        <ul className="aa-tips got-rules">
+        <ul className="aa-tips got-rules got-two-col">
           <li className="aa-box"><b>Steel and gold</b><p>These hold the katana back. Gold comes from freeing Mongol strongholds; steel from outposts and their tents. Free every camp you pass.</p></li>
           <li className="aa-box"><b>Wax wood</b><p>Only Shinto shrine climbs give it. The two top levels of each bow need six in all.</p></li>
           <li className="aa-box"><b>Silk</b><p>Character tales, like Ishikawa's and Lady Masako's. Save it for the last armor level.</p></li>
