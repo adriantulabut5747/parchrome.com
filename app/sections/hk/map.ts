@@ -21,6 +21,11 @@ export const SHEETS: Record<Which, MapSheet[]> = {
 };
 export const PINS: Record<Which, MapPin[]> = { hk: rows(hk as Row[]), ss: rows(ss as Row[]) };
 
+/** Which part of Silksong a place belongs to. */
+export const act = (p: MapPin) => { const n = String(p.needs ?? ''), sea = p.sheet === 'ss-sea'; return sea ? 'Sea of Sorrow' : /Act 3/.test(n) || /Act 3/.test(String(p.how)) ? 'Act 3' : /Act 2/.test(n) ? 'Act 2' : 'Act 1'; };
+/** Names the last part of Silksong gives away: shut until spoilers are on. */
+export const late = (p: MapPin) => p.id.startsWith('ss-') && (act(p) === 'Act 3' || p.id === 'ss-boss-plasmidia' || p.id === 'ss-boss-silk');
+
 const BENCH = 'M3 9h18v3H3zM5 13h3v6H5zM16 13h3v6h-3zM4 5h16v2.5H4z', SHOP = 'M4 4h16l2 6a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2zM4 14h16v7h-6v-5h-4v5H4z';
 const MASK = 'M12 2c5 0 8 3 8 8 0 6-4 9-8 12-4-3-8-6-8-12 0-5 3-8 8-8zM7 9c0 3 1 5 4 5 0-3-1-5-4-5zM17 9c-3 0-4 2-4 5 3 0 4-2 4-5z', SKULL = 'M12 2a9 9 0 0 1 6 15.7V21H6v-3.3A9 9 0 0 1 12 2zM8 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM16 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4z';
 const MAP = 'M3 5l6-2v16l-6 2zM10 3l4 2v16l-4-2zM15 5l6-2v16l-6 2z', KEY = 'M8 7a5 5 0 1 0 4.6 7H15v3h3v-3h3v-4h-8.4A5 5 0 0 0 8 7zM8 10.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z';

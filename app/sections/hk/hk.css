@@ -48,4 +48,7 @@
 .hk-bosses dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; }
 .hk-bosses dt { color: var(--dim); }
 .hk-bosses dd { color: #e6e7ea; }
-@media (max-width: 970px) { .hk .pb-art { opacity: 0.7; } } /* the map's names stay behind the words */
+@media (max-width: 970px) { .hk .pb-art { opacity: 0.45; } } /* the map's names stay behind the words */
+/* The hero's picture is a map full of names, so the words get a darker ground than a photo needs. */
+@media (min-width: 971px) { .hk .aa-hero::before { background: linear-gradient(90deg, rgba(10, 10, 11, 0.97) 0%, rgba(10, 10, 11, 0.92) 34%, rgba(10, 10, 11, 0.25) 62%, rgba(10, 10, 11, 0.2) 100%), linear-gradient(0deg, #0a0a0b 0%, rgba(10, 10, 11, 0.5) 16%, rgba(10, 10, 11, 0) 40%); } .hk .aa-hero-t > p { max-width: 38ch; } }
+@media (min-width: 971px) and (max-width: 1240px) { .hk .aa-hero::before { background: linear-gradient(90deg, rgba(10, 10, 11, 0.97) 0%, rgba(10, 10, 11, 0.93) 56%, rgba(10, 10, 11, 0.4) 84%, rgba(10, 10, 11, 0.3) 100%); } .hk .aa-hero-t > p { max-width: 32ch; } }

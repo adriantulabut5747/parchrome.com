@@ -60,10 +60,11 @@ def grid(W, H):
   for y in range(200, H, 200): g.line([(0, y), (W, y)], fill=SEA_LINE, width=3)
   return img
 
-def title(g, W, name, sub, x=110, y=80):
-  g.text((x, y), name.upper(), font=F(92, True), fill=WHITE, anchor='la')
-  g.text((x + 4, y + 110), sub, font=F(40), fill=LABEL, anchor='la')
+def title(g, W, name, sub, x=110, y=80, right=False):
   nx, ny = W - 130, 150
+  if right: x = nx - 90  # the zoom buttons lie over the left top corner of a sheet that fills the map
+  g.text((x, y), name.upper(), font=F(92, True), fill=WHITE, anchor='ra' if right else 'la')
+  g.text((x + (0 if right else 4), y + 110), sub, font=F(40), fill=LABEL, anchor='ra' if right else 'la')
   g.polygon([(nx, ny - 70), (nx + 26, ny + 10), (nx, ny - 6), (nx - 26, ny + 10)], fill=(200, 202, 208))
   g.text((nx, ny + 54), 'N', font=F(40), fill=(200, 202, 208), anchor='mm')
 
@@ -188,8 +189,8 @@ def base():
       else:
         for bx, by, bw, bh in [(-52, -40, 44, 26), (6, -46, 40, 34), (-46, 2, 30, 40), (-4, 6, 54, 20), (6, 34, 32, 16)]: g.rectangle([X + bx, Y + by, X + bx + bw, Y + by + bh], fill=(82, 85, 96))
   put, f = {}, F(42)  # each name stands on the free side of its platform
-  for n, (dx, dy, side) in {'Command Platform': (140, 0, 'l'), 'R&D Platform': (140, 40, 'l'), 'Combat Platform': (140, -40, 'l'), 'Intel Platform': (0, 140, 'm'), 'Medical Platform': (0, -140, 'm'),
-                            'Support Platform': (0, 140, 'm'), 'Base Development Platform': (0, -160, 'm'), 'Animal Conservation': (0, 140, 'm'), 'Quarantine Platform': (0, 140, 'm')}.items():
+  for n, (dx, dy, side) in {'Command Platform': (140, 0, 'l'), 'R&D Platform': (140, 40, 'l'), 'Combat Platform': (140, -40, 'l'), 'Intel Platform': (0, 152, 'm'), 'Medical Platform': (0, -152, 'm'),
+                            'Support Platform': (0, 152, 'm'), 'Base Development Platform': (0, -178, 'm'), 'Animal Conservation': (0, 140, 'm'), 'Quarantine Platform': (0, 140, 'm')}.items():
     x, y = to(V.MB[n]); ln = tuple(wrap(n, 18)); w = max(g.textlength(t, font=f) for t in ln) + 16; h = 46 * len(ln); x0 = x + dx - (0 if side == 'l' else w if side == 'r' else w / 2)
     put[ln] = (x0, y + dy - h / 2, x0 + w, y + dy + h / 2)
   for ln, b in put.items():
