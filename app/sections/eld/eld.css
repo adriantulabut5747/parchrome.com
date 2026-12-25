@@ -1,0 +1,47 @@
+/* Elden Ring's own pieces (app/sections/eld). Every class starts with eld-. Boxes, wells, keys and lists are the shared ones in aaa.css. */
+.eld-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.eld-hurt { display: inline-flex; align-items: center; gap: 7px; }
+.eld-hurt i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 1.5px #060708; }
+.eld-hurt svg { width: 14px; height: 14px; fill: #0b0c0e; }
+.eld-hurts { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.eld-marks { flex: none; display: flex; gap: 4px; }
+.eld-pic { flex: none; object-fit: contain; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.eld-n { flex: none; font: 600 13px/1 'Sora', sans-serif; color: var(--dim); font-variant-numeric: tabular-nums; }
+
+/* ---------- a list with its progress ---------- */
+.eld-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin: 0 2px 12px; }
+.eld-bar .aa-link { min-height: 44px; }
+.eld-done { flex: 1 1 260px; display: flex; align-items: center; gap: 7px; max-width: 460px; font-size: 13.5px; color: var(--dim); white-space: nowrap; }
+.eld-done b { color: #f2f3f5; font-variant-numeric: tabular-nums; }
+.eld-done i { flex: 1; min-width: 60px; height: 8px; margin-left: 9px; border-radius: 4px; background: var(--lb-well); box-shadow: var(--lb-ring-well); overflow: hidden; }
+.eld-done u { display: block; height: 100%; border-radius: 4px; background: #3d8a5a; transition: width 0.3s var(--lb-ease); }
+
+/* ---------- bosses ---------- */
+.eld-bosses .aa-fold-in { padding: 0 8px 10px 6px; }
+.eld-bosses .aa-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 26px; }
+.eld-bosses .aa-list li { content-visibility: auto; contain-intrinsic-size: auto 58px; align-items: flex-start; border-top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.eld-bosses .aa-list :is(.aa-tick, .aa-go) { height: 58px; }
+.eld-bosses details { flex: 1; min-width: 0; }
+.eld-bosses li summary { display: flex; align-items: center; gap: 10px; min-height: 58px; list-style: none; cursor: pointer; }
+.eld-bosses li summary::-webkit-details-marker { display: none; }
+.eld-boss { flex: 1; min-width: 0; padding: 7px 0; }
+.eld-bosses .eld-boss small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 0; }
+.eld-bosses .aa-pin-more { padding: 2px 0 18px; }
+.eld-win { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); color: #e6e7ea; }
+.eld-bosses .eld-win b { margin-bottom: 3px; font-size: 13px; color: var(--lb-red-text); }
+.is-done .eld-marks { opacity: 0.45; }
+
+/* ---------- remembrances ---------- */
+.eld-rems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.eld-rems > li { padding: 16px 16px 14px; }
+.eld-rems header { display: flex; align-items: center; gap: 13px; padding-bottom: 13px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.eld-rems h3 { font: 600 15px/1.35 'Sora', sans-serif; color: #f2f3f5; }
+.eld-rems small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--dim); }
+.eld-rems ul { display: grid; gap: 10px; margin-top: 13px; }
+.eld-rems ul li { display: flex; align-items: center; gap: 12px; }
+.eld-rems ul b { display: block; font: 600 14px/1.35 'Sora', sans-serif; color: #e6e7ea; }
+.eld-foot { margin-top: 16px; max-width: 78ch; }
+
+@container aa (max-width: 1080px) { .eld-rems { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container aa (max-width: 860px) { .eld-bosses .aa-list { grid-template-columns: minmax(0, 1fr); } }
+@container aa (max-width: 620px) { .eld-rems { grid-template-columns: minmax(0, 1fr); } .eld-done { max-width: none; } }
