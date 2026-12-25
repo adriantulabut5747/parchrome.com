@@ -30,8 +30,14 @@ export function Gear() {
       </Section>
       <Section id="buddies" title="The four buddies" sub="You can swap them in the middle of a mission from the iDroid.">
         <Cards items={BUDDIES.map(b => ({ name: b.name, text: b.best, rows: [['Get', b.get], ['Bond', b.bond], ['Build', b.build], ['Careful', b.watch]] as const }))} />
-        <div className="mg-gap mg-clip"><VideoAt id="QlRlduCDoGA" at={0} by="PowerPyx" title="Where the D-Dog puppy waits" /></div>
-        <p className="aa-note mg-gap">Orders only raise the bond a few points per trip, so it needs many trips. Letting a buddy get hurt, or sending one home, takes some away.</p>
+        <div className="mg-watch">
+          <VideoAt id="QlRlduCDoGA" at={0} by="PowerPyx" title="Where the D-Dog puppy waits" />
+          <div>
+            <h3 className="mg-h">Get D-Dog first</h3>
+            <p className="mg-how">He is a small gray puppy at the landing zone of Mission 4. Walk up slowly, use the Fulton, and forget about him. One day Ocelot calls you to Mother Base, and he is ready.</p>
+            <p className="mg-how">Raising a bond takes many trips, because orders only add a few points each time. A buddy who gets hurt, or who you send home, loses some.</p>
+          </div>
+        </div>
       </Section>
       <Section id="grow" title="Make Mother Base grow">
         <div className="aa-box mg-pad"><Steps steps={[

@@ -41,7 +41,7 @@ export function Trophies() {
         <div className="aa-tools"><Search what="trophies" value={q} set={setQ} /><Seg label="Which ones" items={groups} value={on} pick={setG} /></div>
         <div className="mg-bar"><Seg label="Order" items={ORDER} value={by} pick={setBy} /><Seg label="Show" items={[['0', 'All'], ['1', 'Still to get']] as const} value={open ? '1' : '0'} pick={v => setOpen(v === '1')} /></div>
         <Done n={mine.count(all.map(t => t.id))} of={all.length} what="ticked" />
-        {list.length ? <Lines list="trophies" items={list.map(t => ({ id: t.id, name: t.name, tag: t.grade, text: t.hush ? <Hush>{t.text}</Hush> : t.text, href: t.tool && `${HOME}/tools/${t.tool}`, link: 'How to do it', side: t.pct != null ? <span className="mg-num" title="Share of Steam players who have it">{t.pct}%</span> : undefined }))} />
+        {list.length ? <div className="mg-two"><Lines list="trophies" items={list.map(t => ({ id: t.id, name: t.name, tag: t.grade, text: t.hush ? <Hush>{t.text}</Hush> : t.text, href: t.tool && `${HOME}/tools/${t.tool}`, link: 'How to do it', side: t.pct != null ? <span className="mg-num" title="Share of Steam players who have it">{t.pct}%</span> : undefined }))} /></div>
           : <None clear={() => { setQ(''); setG(''); setBy(''); setOpen(false); }}>Nothing left here with that filter.</None>}
       </Section>
     </MgPage>

@@ -10,6 +10,10 @@ const DELTA = src(['GamesRadar: The End', 'https://www.gamesradar.com/games/meta
 const PAIN = src(['GamesRadar: birthday surprise', 'https://www.gamesradar.com/metal-gear-solid-5-phantom-pain-birthday-surprise'], ['PC Gamer: the birthday Easter egg', 'https://www.pcgamer.com/metal-gear-solid-5-has-the-best-birthday-easter-egg-ever'], ['GameSkinny: 16 Easter eggs', 'https://www.gameskinny.com/listicle/top-16-metal-gear-solid-5-easter-eggs/'], ['SegmentNext: Easter eggs', 'https://segmentnext.com/mgsv-phantom-pain-easter-eggs-guide/'],
   ['Metal Gear Wiki: secrets', 'https://metalgear.fandom.com/wiki/Metal_Gear_Solid_V:_The_Phantom_Pain/Secrets'], ['GamingBolt: 20 secrets', 'https://gamingbolt.com/20-amazing-secrets-and-gameplay-mechanics-in-metal-gear-solid-5-the-phantom-pain/4']);
 
+const PRIZE = {
+  ape: 'Finish all seven for the Banana Cap. An Astro Bot hides in every stage: find all of them for the gold one. Both are only for looks.',
+  bomb: 'Finish all seven for the Bomb Cap. A Bomberman dressed like Snake hides in every stage: find all of them for the gold one. Both are only for looks.',
+};
 function Delta() {
   const [box, setBox] = useState<'ape' | 'bomb'>('ape');
   return (
@@ -40,8 +44,8 @@ function Delta() {
       <Section id="apes" title="Snake vs Monkey and Bomberman" sub="Same idea, two guests: catch every one on the stage with a stun gun. PlayStation and Steam get the apes, Xbox gets Bomberman.">
         <div className="mg-bar"><Seg label="Mode" items={[['ape', 'Snake vs Monkey'], ['bomb', 'Snake vs Bomberman']] as const} value={box} pick={setBox} /></div>
         <div className="mg-two"><Lines items={(box === 'ape' ? MONKEY : BOMB).map(([n, c, o], i) => ({ id: `egg-${box}-${i}`, name: `${i + 1}. ${n}`, text: o, side: <span className="mg-num">{c}</span> }))} /></div>
-        <p className="aa-note mg-gap">{box === 'ape' ? 'Finish all seven for the Banana Cap. An Astro Bot hides in every stage: find all of them for the gold one. Both are only for looks.' : 'Finish all seven for the Bomb Cap. A Bomberman dressed like Snake hides in every stage: find all of them for the gold one. Both are only for looks.'}</p>
-        {box === 'ape' && <div className="mg-gap mg-clip"><VideoAt id="81vFIW4ursM" at={0} by="Ben-Gun" title="Every stage, with each Astro Bot" /></div>}
+        {box === 'ape' && <div className="mg-watch"><VideoAt id="81vFIW4ursM" at={0} by="Ben-Gun" title="Every stage, with each Astro Bot" /><div><h3 className="mg-h">What you get</h3><p className="mg-how">{PRIZE.ape}</p></div></div>}
+        {box === 'bomb' && <p className="aa-note mg-gap">{PRIZE.bomb}</p>}
       </Section>
       <Section id="small" title="Small ones worth trying">
         <Cards tick items={[

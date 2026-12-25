@@ -21,7 +21,14 @@ export function Unlocks() {
           { id: GOALS[2], name: 'Infinity Bandana', tag: 'Late', text: 'Every weapon has endless ammo, rockets too.', rows: [['Do this', 'Finish Mission 46. You get the Star of Bethlehem, its key item.'], ['Then build', 'R&D level 48 and 1,000,000 GMP.'], ['Note', 'It caps your rank at A.']], href: HOME + '/tools/unlocks#truth', link: 'How to open Mission 46' },
           { id: GOALS[3], name: 'Cyborg Ninja suit', tag: 'Easier', text: 'The orange ninja from the first Metal Gear Solid. The same speed idea as Raiden, much earlier.', rows: [['Do this', 'Finish every normal story mission, any rank.'], ['Then build', 'R&D level 40, 460,000 GMP, 40 Digitalis (Purpurea) and 10 Digitalis (Lutea).']] },
         ]} />
-        <div className="mg-gap mg-clip"><VideoAt id="Vz6uYY5wb3s" at={0} by="VGFAQ" title="How both suits are unlocked and what they do" /></div>
+        <div className="mg-watch">
+          <VideoAt id="Vz6uYY5wb3s" at={0} by="VGFAQ" title="How both suits are unlocked and what they do" />
+          <div>
+            <h3 className="mg-h">Raiden or Cyborg Ninja?</h3>
+            <p className="mg-how">Take the Cyborg Ninja first. It asks for no rank at all, only that every normal story mission is finished.</p>
+            <p className="mg-how">Raiden is the same list with an S rank on each. Go back with late gear: most early missions then take five minutes.</p>
+          </div>
+        </div>
       </Section>
       <Section id="truth" title="Secret Mission 46" sub="The game never says how to open it. Work down this list and it appears on its own.">
         <Done n={TRUTH.filter(s => mine.has(t(s.id))).length} of={TRUTH.length} what="steps done" />

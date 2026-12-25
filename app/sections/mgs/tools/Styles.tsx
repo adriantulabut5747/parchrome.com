@@ -23,9 +23,11 @@ export function Styles() {
           { name: 'New Style', tag: 'Best for most', text: 'Plays like a game of today.', rows: [['Camera', 'Behind your shoulder, and you turn it freely.'], ['Aiming', 'You can walk while you aim. Bullets drop over distance.'], ['Help', 'Aim assist is on at first. You can turn it off.'], ['Good for', 'Everyone new, and most people coming back.']] },
           { name: 'Legacy Style', tag: 'Like 2004', text: 'Plays like the original on PlayStation 2.', rows: [['Camera', 'Fixed from above, as it was then.'], ['Aiming', 'In first person, standing still. Bullets fly straight.'], ['Look', 'You can switch on the old color filter.'], ['Good for', 'People who know the original by heart.']] },
         ]} />
-        <div className="mg-gap mg-clip"><VideoAt id="ep8hyuEDbw4" at={605} by="Luca Games Channel" title="Both styles side by side" /></div>
-        <div className="mg-gap"><Missable title="Changing the style sends you back">You can change it at any time in the options, but you start the area again from its entrance. Do it right after you walk into a new one.</Missable></div>
-        <p className="aa-note mg-gap">Starting a game in each style gives a trophy of its own. Start, get the trophy, and go back to the style you like.</p>
+        <div className="mg-watch">
+          <VideoAt id="ep8hyuEDbw4" at={605} by="Luca Games Channel" title="Both styles side by side" />
+          <div><Missable title="Changing the style sends you back">You can change it at any time in the options, but you start the area again from its entrance. Do it right after you walk into a new one.</Missable>
+            <p className="mg-how">Starting a game in each style gives a trophy of its own. Start, get the trophy, and go back to the style you like.</p></div>
+        </div>
       </Section>
       <Section id="buttons" title="The buttons">
         <div className="mg-bar"><Seg label="Style" items={[['new', 'New Style'], ['old', 'Legacy Style']] as const} value={style} pick={set} /></div>
@@ -38,14 +40,13 @@ export function Styles() {
           { name: 'Survival Capture', rows: [['Win by', 'Holding a Kerotan frog when the time runs out.'], ['Rounds', 'Three, with fewer frogs each time.'], ['Tip', 'Give a spare frog to your partner.']] },
           { name: 'Survival Intrude', rows: [['Win by', 'Shooting GA-KO ducks and staying in the zones.'], ['Rounds', 'Three, with less room each time.'], ['Tip', 'Be in the next zone early and lie still.']] },
         ]} />
-        <div className="aa-box mg-pad mg-gap"><Steps steps={[
+        <div className="mg-watch"><VideoAt id="8ROe5YTMIpc" at={0} by="GamingBolt" title="Fox Hunt explained in eight minutes" /><div className="aa-box mg-pad"><Steps steps={[
           ['Search crates first', 'You start with nothing. Weapons, food and tools lie in crates.'],
           ['Match the ground', 'You pick your pattern from a wheel. Change it each time the ground changes.'],
           ['Use Naked Sense, but not all the time', 'It shows enemies and items close by. It costs stamina, and others can notice you using it.'],
           ['Aim at heads', 'One good headshot decides most fights. Lie still first, then shoot.'],
           ['Stay with your partner', 'Two people see twice as much, and one can cover while the other searches.'],
-        ]} /></div>
-        <div className="mg-gap mg-clip"><VideoAt id="8ROe5YTMIpc" at={0} by="GamingBolt" title="Fox Hunt explained in eight minutes" /></div>
+        ]} /></div></div>
       </Section>
       <Section id="tips" title="Good to know">
         <Tips tips={[
