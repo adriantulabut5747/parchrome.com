@@ -1,0 +1,26 @@
+import { At, EldGuide, L } from './bits';
+import { RUNES } from '../areas';
+
+export const Farming = () => (
+  <EldGuide slug="farming" next={['levels', 'flasks', 'hidden-places']}
+    intro="Four places, from the first hour to the end. You rarely need more than one evening of this."
+    lead={<p><b>In short:</b> early, the rolling ball at Lenne’s Rise. Later, the ledge at Mohgwyn Palace. Nothing else in the main game comes close.</p>}
+    parts={[
+      { id: 'places', title: 'The four places', body: <>{RUNES.map(r => <div key={r.n}><h3>{r.n}</h3><p><b>{r.when}. {r.get}.</b> {r.how} <At pin={r.pin}>Open it on the map</At></p></div>)}</> },
+      { id: 'mohgwyn', title: 'How to get to Mohgwyn early', body: <><p>You don’t have to be strong to stand there. You only need the door.</p><ol>
+        <li>Get one Great Rune. Godrick’s is the easiest.</li>
+        <li>Do <L at="tools/quests#varre">Varré’s quest</L>. It has three short fights against other players. If you play offline, one fight at the Writheblood Ruins counts instead.</li>
+        <li>He gives you a medal. Use it from your bag and you stand in the palace.</li>
+      </ol><p>Without him, a red portal in the west of the <L at="guides/hidden-places#mohgwyn">Consecrated Snowfield</L> goes to the same place.</p></> },
+      { id: 'more', title: 'Get more from every kill', body: <ul>
+        <li><b>Gold Scarab, +20%:</b> a talisman from the two Cleanrot Knights in the <At pin="g73120">Abandoned Cave</At> in Caelid. Wear it only while you farm.</li>
+        <li><b>Gold-Pickled Fowl Foot, +30%:</b> eat one before a big kill. You can craft it once you have the right cookbook, and Patches sells a few.</li>
+        <li>Both count for bosses too. Eat the foot before the boss is down, not after.</li>
+      </ul> },
+      { id: 'worth', title: 'What the big bosses pay', body: <><p>Sometimes the next boss is the better farm:</p><table><thead><tr><th scope="col">Boss</th><th scope="col">Runes</th></tr></thead><tbody>
+        {[['Margit', '12,000'], ['Godrick', '20,000'], ['Rennala', '40,000'], ['Starscourge Radahn', '70,000'], ['Morgott', '120,000'], ['Fire Giant', '180,000'], ['Placidusax', '280,000'], ['Mohg, Lord of Blood', '420,000'], ['Malenia', '480,000']].map(([a, b]) => <tr key={a}><td>{a}</td><td>{b}</td></tr>)}
+      </tbody></table><p>And a Remembrance you don’t want gives runes too. Sell it only after you copied it, because each one also buys a weapon. <L at="tools/puzzles#zmausoleums">Where to copy</L>.</p></> },
+      { id: 'enough', title: 'How much is enough', body: <p>Stop when your level fits <L at="tools/areas#route">the area you are going to</L>. Far above it the bosses fall over before they do anything, and the game loses its best part.</p> },
+    ]}
+    sources={[['PC Gamer: rune farms', 'https://www.pcgamer.com/uk/elden-ring-rune-farm-guide/'], ['Push Square: where to farm runes', 'https://www.pushsquare.com/guides/elden-ring-best-locations-to-farm-runes-to-level-up-fast'], ['Game8: rune farms', 'https://game8.co/games/Elden-Ring/archives/352143'], ['Windows Central: 10 things to know', 'https://www.windowscentral.com/10-things-every-elden-ring-player-should-know'], ['Push Square: Mohgwyn Palace', 'https://www.pushsquare.com/guides/elden-ring-how-to-reach-mohgwyn-palace']]} />
+);
