@@ -531,6 +531,11 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
   .aa-save-top { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
   .aa-save-top > [aria-live] { grid-column: 1 / -1; }
   .aa-save-top > [aria-live]:empty { display: none; }
+  /* with a note on where the file is, the count takes the whole width and the note stands beside the button */
+  .aa-save-top:has(.aa-save-w) { grid-template-columns: minmax(0, 1fr); }
+  .aa-save-pick:has(.aa-save-w) { display: grid; grid-template: auto 1fr / minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0 32px; align-items: start; justify-items: start; }
+  .aa-save-pick > .aa-save-w { grid-area: 1 / 2 / span 2; justify-self: stretch; margin-top: 0; }
+  .aa-save-w > :first-child { margin-top: 0; }
 }
 @container aa (max-width: 1100px) {
   .aa-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 28px; }
