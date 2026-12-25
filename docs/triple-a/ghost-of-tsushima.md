@@ -12,7 +12,7 @@ Last active: 2026-12-25 02:02 UTC
 
 ## /rate, Dec 25 (built site; 360, 390, 768, 970, 971, 1024, 1280, 1366, 1440, 1920, 2560)
 - **10**: Lobby, Tools, Guides, Stances, Armor & charms, Legends mode, 100% & trophies, What is it for, Fix my game, Mods, Save check, and the guides Before you start, The first hours, Hidden tips, Fastest 100%, Lethal, Hardest goals, Iki Island, Early mistakes, Coming back, Photo mode, New Game+, Best skills, Tales and allies.
-- **9**: Map (pins mark the area, not the exact spot, since Sony never published a map picture; the chip row on phones has no fade, which is gta-5's shared part). Legends solved, Shrine climbs, Duels and Easter eggs (no in-game screenshots yet, and video start seconds not watched). Upgrade costs (New Game+ levels left out, one source only). Save files (the ready saves are still placeholders, Epic's last folder unconfirmed).
+- **9**: Map (pins mark the area, not the exact spot, since Sony never published a map picture; the chip row on phones has no fade, which is gta-5's shared part). Legends solved, Shrine climbs, Duels and Easter eggs (no in-game screenshots yet: their slots stay empty until Adrian adds them). Upgrade costs (New Game+ levels left out, one source only). Save files (the ready saves are still placeholders, Epic's last folder unconfirmed).
 - Fixed on the way: side menu names cut beside the scroll bar, cards left alone in a last row on wide screens, a sixth lobby photo alone on its row, Tsushima and Iki counts mixed, the trophy filter called Platinum, Legends sold as part of the game on PC (it is a free add-on since Patch 8).
 
 ## Doing now
@@ -48,7 +48,7 @@ Last active: 2026-12-25 02:02 UTC
 
 ## Not proven
 - `npm run test:parity` now runs here with a borrowed Chromium: Valorant, Minecraft and Tekken match a build of main (the only Minecraft difference is its moving background). Ghost of Tsushima is not on today's site, so it has nothing to compare with.
-- YouTube can't be opened from this computer, so the second each video starts at is taken from the guide that made it, not watched.
+- YouTube's player can't be opened from this computer. Every video is a short PowerPyx video about one thing, so it starts at 0:00; titles and channel were checked with YouTube's own oEmbed.
 - The Epic save folder's last part (a folder named after the account) and the costs of New Game+ upgrade levels.
 - Steam's share for the 51 other trophies: Steam hides them until you have the game.
 - No picture from inside the game yet: every screenshot slot in docs/triple-a/ghost-of-tsushima-shots.md is empty, so those places show text only.
