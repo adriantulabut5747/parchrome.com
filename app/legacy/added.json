@@ -1,4 +1,5 @@
 [
+  {"from": "/tekken/", "gameNav": "hollow-knight", "secondary": {"className": "secondary-top-bar", "leftClass": "secondary-left", "leftHtml": "<img src=\"/aaa/hollow-knight/icon.svg\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Hollow Knight</div>", "hasCrumbs": false, "hasDivider": true, "hub": {"off": false, "label": "Hollow Knight pages"}}, "key": "hollow-knight/index", "path": "/hollow-knight/", "title": "Hollow Knight and Silksong: Facts, PC Requirements and Sea of Sorrow | Parchrome", "description": "Hollow Knight and Silksong in one place: release dates, scores and PC requirements, how to start the free Sea of Sorrow expansion, and the Sharpshoal Reef bell answer."},
   {
     "from": "/call-of-duty-mobile/color-codes",
     "key": "call-of-duty-mobile/sensitivity",

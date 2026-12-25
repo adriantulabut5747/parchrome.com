@@ -588,6 +588,12 @@
       "pages": [
         {"name": "Ghost of Tsushima Lobby", "tags": "Map · Mythic Tales · Duels · Armor", "link": "/ghost-of-tsushima/", "k": "ghost of tsushima got jin sakai sucker punch directors cut iki island"}
       ]
+    },
+    {
+      "name": "Hollow Knight", "game": "hollow-knight", "icon": "/aaa/hollow-knight/icon.svg",
+      "pages": [
+        {"name": "Hollow Knight Lobby", "tags": "Hollow Knight · Silksong · Sea of Sorrow", "link": "/hollow-knight/", "k": "hollow knight silksong hornet team cherry hallownest pharloom sea of sorrow"}
+      ]
     }
   ]
 }

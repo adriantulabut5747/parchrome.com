@@ -63,6 +63,9 @@ export default [
     route('elden-ring/tools', 'routes/eld/tools.tsx', { id: 'elden-ring-tools' }),
     route('elden-ring/tools/bosses', 'routes/eld/bosses.tsx', { id: 'elden-ring-tools-bosses' }),
   ]),
+  layout('routes/hk/layout.tsx', [
+    route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
+  ]),
   layout('routes/got/layout.tsx', [
     route('ghost-of-tsushima', 'routes/got/lobby.tsx', { id: 'got-lobby' }),
   ]),
