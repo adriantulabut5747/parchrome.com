@@ -28,6 +28,7 @@ html, body { touch-action: pan-x pan-y; overscroll-behavior: contain; }
 :where(.aa) img { display: block; max-width: 100%; }
 :where(.aa) a { color: inherit; text-decoration: none; }
 :where(.aa) button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+:where(.aa) :where(a, button, input, summary):where(:not(.aa-map-row *)) { scroll-margin-block: calc(var(--head-top, 52px) + 12px) 96px; } /* Tab never stops on something under the fixed bars */
 :where(.aa) :is(b, strong) { font-weight: 600; color: #f2f3f5; }
 :where(.aa) p { text-wrap: pretty; }
 .aa :focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
@@ -488,6 +489,7 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 .aa-read h2 { margin-bottom: 14px; font: 900 clamp(21px, 2.6cqw, 27px)/1.15 var(--orb); letter-spacing: -0.3px; text-transform: uppercase; text-wrap: balance; color: #f2f3f5; }
 .aa-read section > h3 { margin: 24px 0 8px; font: 700 17px/1.4 'Sora', sans-serif; color: #f2f3f5; }
 .aa-read section > :is(p, ul, ol, div, aside, article, table, figure, details) + * { margin-top: 14px; }
+.aa-read section > * + h3 { margin-top: 26px; }
 .aa-read section > ul > li { position: relative; padding-left: 20px; }
 .aa-read section > ul > li + li { margin-top: 8px; }
 .aa-read section > ul:not([class]) > li::before { content: ''; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; background: var(--lb-red); }

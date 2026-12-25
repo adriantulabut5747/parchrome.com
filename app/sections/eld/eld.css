@@ -21,7 +21,7 @@
 /* ---------- bosses ---------- */
 .eld-bosses .aa-fold-in { padding: 0 8px 10px 6px; }
 .eld-bosses .aa-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; column-gap: 26px; }
-.eld-bosses .aa-list li:has(> details[open]) { grid-column: 1 / -1; } /* an open boss takes the whole row, and the next one moves up beside its neighbour */
+.eld-bosses .aa-list li:is(:has(> details[open]), :only-child) { grid-column: 1 / -1; } /* an open boss, or the only one of an area, takes the whole row, and the next one moves up beside its neighbour */
 .eld-bosses .aa-list li { content-visibility: auto; contain-intrinsic-size: auto 58px; align-items: flex-start; border-top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .eld-bosses .aa-list li:is(:last-child, :nth-last-child(2):nth-child(odd)) { border-bottom: 0; }
 .eld-bosses .aa-list :is(.aa-tick, .aa-go) { height: 58px; }
