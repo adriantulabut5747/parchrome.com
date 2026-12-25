@@ -504,6 +504,12 @@
       ]
     },
     {
+      "name": "Metal Gear", "game": "metal-gear", "icon": "/aaa/metal-gear/icon.webp",
+      "pages": [
+        {"name": "Metal Gear Lobby", "tags": "Metal Gear Solid V · Snake Eater Delta", "link": "/metal-gear/", "k": "mgs mgsv mgs5 phantom pain mgs3 snake eater delta big boss kojima konami"}
+      ]
+    },
+    {
       "name": "Tekken 8",
       "game": "tekken",
       "icon": "/icons/tekken.jpg",

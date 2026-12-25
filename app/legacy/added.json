@@ -20,6 +20,7 @@
     "title": "HUD Settings | CODM | Parchrome",
     "description": "CODM HUD and control layouts: two, three and four finger claw setups, Simple vs Advanced fire mode, and where to change it all in game."
   },
+  {"from": "/tekken/", "gameNav": "metal-gear", "secondary": {"className": "secondary-top-bar", "leftClass": "secondary-left", "leftHtml": "<img src=\"/aaa/metal-gear/icon.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Metal Gear</div>", "hasCrumbs": false, "hasDivider": true, "hub": {"off": false, "label": "Metal Gear pages"}}, "key": "metal-gear/index", "path": "/metal-gear/", "title": "Metal Gear Solid V and Snake Eater Delta: Maps, Tools and Guides | Parchrome", "description": "Metal Gear Solid V and Snake Eater Delta in one place: maps with every collectible, no-alert routes, boss rewards, camo and radio helpers, S ranks, mods and guides."},
   {
     "from": "/valorant/sensitivity",
     "key": "valorant/economy",

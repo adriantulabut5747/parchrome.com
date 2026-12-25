@@ -1,0 +1,2 @@
+/* What only the Metal Gear pages need (every class starts with mg-). Everything else is ../aaa/aaa.css. */
+.mg-only { font: 900 12.5px/1 'Orbitron Title', sans-serif; letter-spacing: 0.18em; color: var(--lb-ivory-dim); }

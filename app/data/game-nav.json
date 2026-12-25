@@ -578,6 +578,12 @@
       ]}
     ]
   },
+  "metal-gear": {
+    "name": "Metal Gear", "home": "/metal-gear/",
+    "groups": [
+      { "name": "Lobby", "link": "/metal-gear/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] }
+    ]
+  },
   "articles-coc": {
     "_note": "Articles section, Clash of Clans pages (and /articles/ while CoC has the newest article). Bottom nav: All · this game · More · related game · Search (Adrian's layout). Another game's articles get their own 'articles-<game>' key; related pairs are in articles.json games.",
     "name": "Articles",

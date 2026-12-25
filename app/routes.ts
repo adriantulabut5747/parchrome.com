@@ -23,6 +23,9 @@ export default [
     route('call-of-duty-mobile', 'routes/codm/tool.tsx', { id: 'codm-lobby' }),
     ...CODM_PAGES.map(p => route(p.slice(1), 'routes/codm/tool.tsx', { id: 'codm' + p.slice('/call-of-duty-mobile'.length).replace(/\//g, '-') })),
   ]),
+  layout('routes/mgs/layout.tsx', [
+    route('metal-gear', 'routes/mgs/lobby.tsx', { id: 'mgs-lobby' }),
+  ]),
   layout('routes/cr/layout.tsx', [
     route('clash-royale', 'routes/cr/tool.tsx', { id: 'cr-lobby' }),
     ...CR_PAGES.map(p => route(p.slice(1), 'routes/cr/tool.tsx', { id: 'cr' + p.slice('/clash-royale'.length).replace(/\//g, '-') })),

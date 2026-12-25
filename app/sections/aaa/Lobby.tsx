@@ -8,20 +8,21 @@ import { useGame } from './store';
 import { Icon, Key, Mark, to } from './ui';
 
 export interface HeroProps {
+  /** Over the title: the switch of a page with two games (<GameTabs>). */ top?: ReactNode;
   /** Two lines, the second one red: "Grand Theft" and "Auto V". */ name: string; red: string; text: ReactNode;
   /** A dark picture over the whole banner, 1920 wide, and one for phones (4:3). */ art: string; phone?: string; /** Where the art is kept in view: "70% 30%". */ at?: string;
   /** The first one is grey, the second red: ["Open the map", "/gta-5/map"]. */ keys: readonly (readonly [name: string, href: string])[];
   /** A window on the right with official pictures that take turns. Leave it out where the art has its own figures on the right. */ pics?: readonly Photo[]; credit?: Credit; label?: string;
   /** The strip at the foot: up to four, [value, what it is]. */ strip: readonly (readonly [value: ReactNode, what: string])[];
 }
-export function Hero({ name, red, text, art, phone, at, keys, pics = [], credit, label = 'From the game', strip }: HeroProps) {
+export function Hero({ top, name, red, text, art, phone, at, keys, pics = [], credit, label = 'From the game', strip }: HeroProps) {
   const [on, setOn] = useState(0), [hold, setHold] = useState(false), [open, setOpen] = useState(-1), last = keys.length - 1;
   return (
     <header className="aa-hero">
       <picture className="aa-hero-art">{phone && <source media="(max-width: 970px)" srcSet={withBase(phone)} />}<img src={withBase(art)} alt="" fetchPriority="high" decoding="async" style={at ? { objectPosition: at } : undefined} /></picture>
       <div className="aa-hero-in">
         <div className="aa-hero-t">
-          <h1>{name}<em>{red}</em></h1><p>{text}</p>
+          {top}<h1>{name}<em>{red}</em></h1><p>{text}</p>
           <div className="aa-hero-k">{keys.map(([n, href], i) => <Key key={href} href={href} red={i === last} end={i === last ? 'go' : undefined}>{n}</Key>)}</div>
         </div>
         {pics.length > 0 && <section className={'aa-win' + (hold || open >= 0 ? ' is-hold' : '')} aria-label={label} onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setHold(false); }}>
