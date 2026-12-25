@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 04:41 UTC
+Last active: 2026-12-25 04:48 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -40,7 +40,7 @@ Last active: 2026-12-25 04:41 UTC
 - New on the map: a pin in an area that is closed at first says what you need to get in, and every grace says the level for its area. One Golden Seed was in the wrong place and has moved (Grand Cloister, in the Lake of Rot)
 
 ## Next
-- Test site updated 03:47 UTC, the next one is after 04:48; then /rate on every page and one look at the other games
+- Look at the update of 04:48 UTC on PC and phone, the other games' pages too, then /rate on every page
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
@@ -60,6 +60,8 @@ Last active: 2026-12-25 04:41 UTC
 - Guides, for all games: on a PC the "On this page" list now stays beside the text while you read (`.aa-toc` in aaa.css). It used to scroll away after the first screen
 - GameMap, for all games: a search that only fits places on another map now opens that map, each hit says what kind of place it is, and the search box has one focus ring instead of two. Four tips in a row now sit two by two on a PC, so none stands alone (`.aa-tips` in aaa.css)
 - ItemFor, for all games: the answer card now stays in view on a PC while you scroll the names, and on a phone it opens right under the name you tapped (it used to open at the top, out of sight). A name without a picture lines up with the others. Nothing to change on your side
+- GameMap, for all games: a link to one place (`?pin=`, `?q=`) now lands on the map instead of where the page was left on a PC, the glide to a place no longer jumps first on a slow device, and Escape leaves full screen. New small helper `forgetScroll()` in ui.tsx
+- The box with a path and a Copy button, for all games: on a phone the tag ("To be confirmed", "Windows") stands above the path, so Copy stays beside it
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
 
 ## Not proven
@@ -67,4 +69,3 @@ Last active: 2026-12-25 04:41 UTC
 - The save check on a save from the expansion: every open sample save is older, so the Land of Shadow part follows the game’s tables only
 - The puzzle videos: YouTube doesn't play in this browser, so I read each title, channel and chapter list but could not watch them. The seconds are the ones the makers wrote
 - 209 bosses: two lists and the game's own flags both give 207 bosses with a boss bar (165 and 42 in the DLC). Using 207 until a source shows the other two
-- GameMap, for all games: a link to one place (`?pin=`, `?q=`) now lands on the map instead of where the page was left on a PC, the glide to a place no longer jumps first on a slow device, and Escape leaves full screen. New small helper `forgetScroll()` in ui.tsx
