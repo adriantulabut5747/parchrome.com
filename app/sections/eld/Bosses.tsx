@@ -1,9 +1,9 @@
 // Tools: every boss, what hurts it and how to win, and what each remembrance is worth.
 import { useState } from 'react';
-import { Fold, Hush, Icon, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
+import { Fold, Hush, Icon, None, Page, Search, Section, Seg, Spoiler, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Done, Hurt, Hurts, Pic, PinGo, Row, Tick } from './bits';
 import { levelOf } from './areaList';
-import { AREAS, BOSSES, KINDS, REMS, type Boss } from './bossList';
+import { AREAS, bestHits, BOSSES, KINDS, noWeak, REMS, type Boss } from './bossList';
 import { CHECKED, ELD } from './data';
 import { BEAT } from './guides/list';
 
@@ -24,24 +24,28 @@ function BossRow({ b, done, open, asked }: { b: Boss; done: boolean; open: boole
   const k = KINDS[b.k], name = open || !b.veil ? b.n : b.veil;
   // A weakness you search for comes first, so every hit shows why it is in the list.
   const hit = [...(k.weak ?? []), ...(k.fast ?? [])].filter(n => asked.some(w => w.length > 2 && n.toLowerCase().includes(w))), marks = [...new Set([...hit, ...(k.weak ?? k.fast ?? [])])].slice(0, 3);
+  const best = bestHits(k), plan = (
+    <>
+      <p>{b.how}</p>
+      <p className="eld-win"><b>How to win</b>{k.win}</p>
+      <dl>
+        <Row k="Watch for" v={k.watch} />
+        <Row k="Weak to" v={k.weak ? <Hurts list={k.weak} /> : noWeak(k) && 'Nothing. It resists every kind of damage'} />
+        <Row k="Hits best" v={best.length > 0 && <Hurts list={best} />} />
+        <Row k="Works fast" v={k.fast && <Hurts list={k.fast} />} />
+        <Row k="Resists" v={k.res?.join(', ')} />
+        <Row k="No use" v={k.no?.join(', ')} />
+        <Row k="You get" v={b.gets} />
+      </dl>
+      {BEAT[b.id] && <a className="aa-link" {...to('/elden-ring/guides/' + BEAT[b.id])}>The whole fight, move by move<Icon n="go" /></a>}
+    </>
+  );
   return (
     <li className={done ? 'is-done' : ''}>
       <Tick id={b.id} name={name} say="Beaten" />
       <details>
         <summary><span className="eld-boss"><b>{name}</b><small>{b.at}</small></span><span className="eld-marks">{marks.map(n => <Hurt key={n} n={n} />)}</span><Icon n="chev" className="aa-chev" /></summary>
-        <div className="aa-pin-more">
-          <p>{b.how}</p>
-          <p className="eld-win"><b>How to win</b>{k.win}</p>
-          <dl>
-            <Row k="Watch for" v={k.watch} />
-            <Row k="Weak to" v={k.weak && <Hurts list={k.weak} />} />
-            <Row k="Works fast" v={k.fast && <Hurts list={k.fast} />} />
-            <Row k="Resists" v={k.res?.join(', ')} />
-            <Row k="No use" v={k.no?.join(', ')} />
-            <Row k="You get" v={b.veil && !open ? 'Turn spoilers on to see it' : b.gets} />
-          </dl>
-          {BEAT[b.id] && <a className="aa-link" {...to('/elden-ring/guides/' + BEAT[b.id])}>The whole fight, move by move<Icon n="go" /></a>}
-        </div>
+        <div className="aa-pin-more">{b.veil ? <Spoiler what="Where it is and how to win">{plan}</Spoiler> : plan}</div>
       </details>
       <PinGo id={b.id} name={name} />
     </li>

@@ -9,3 +9,9 @@ export interface Thing { n: string; i: number; k: string }
 export interface Rem { id: string; n: string; i: number; b: string; veil?: string; dlc?: number; two: Thing[] }
 export const { kinds: KINDS, areas: AREAS, rem: REMS } = RAW as unknown as { kinds: Record<string, Kind>; areas: Area[]; rem: Rem[] };
 export const BOSSES = AREAS.flatMap(a => a.list);
+
+const HITS = ['Slash', 'Strike', 'Pierce', 'Magic', 'Fire', 'Lightning', 'Holy'];
+/** With no weakness, what to hit it with: the kinds it doesn't resist. Empty when it has one, or when nothing is known. */
+export const bestHits = (k: Kind) => (k.weak || !k.res ? [] : HITS.filter(h => !k.res!.includes(h)));
+/** It has no weakness and resists every kind. */
+export const noWeak = (k: Kind) => !k.weak && HITS.every(h => k.res?.includes(h));

@@ -1,7 +1,7 @@
 // What every Elden Ring guide is built from: the page around it, a boss at a glance, and a table of moves.
 import type { ReactNode } from 'react';
 import { Guide, GuideCards, Hush, Icon, Section, to, useSpoilers, type GuidePart, type Source } from '~/sections/aaa';
-import { BOSSES, KINDS } from '../bossList';
+import { bestHits, BOSSES, KINDS, noWeak } from '../bossList';
 import { Hurts, mapPin, Row, Tick } from '../bits';
 import { ELD } from '../data';
 import { card, find } from './list';
@@ -28,14 +28,15 @@ export function EldGuide({ slug, next, buttons, calm, ...rest }: Props) {
 
 /** A boss at a glance, from the same list as the Bosses page. */
 export function Foe({ id, level }: { id: string; level?: string }) {
-  const b = BOSSES.find(x => x.id === id)!, k = KINDS[b.k], [open] = useSpoilers(), name = b.veil && !open ? b.veil : b.n;
+  const b = BOSSES.find(x => x.id === id)!, k = KINDS[b.k], best = bestHits(k), [open] = useSpoilers(), name = b.veil && !open ? b.veil : b.n;
   return (
     <div className="aa-box eld-foe">
       <Tick id={id} name={name} say="Beaten" />
       <b>{name}</b>
       <a className="aa-key is-small" {...to(mapPin(id))}><Icon n="pin" />On the map</a>
       <dl className="aa-pin-more">
-        <Row k="Weak to" v={k.weak && <Hurts list={k.weak} />} />
+        <Row k="Weak to" v={k.weak ? <Hurts list={k.weak} /> : noWeak(k) && 'Nothing. It resists every kind of damage'} />
+        <Row k="Hits best" v={best.length > 0 && <Hurts list={best} />} />
         <Row k="Builds up fast" v={k.fast && <Hurts list={k.fast} />} />
         <Row k="Resists" v={k.res && <Hurts list={k.res} />} />
         <Row k="Does nothing" v={k.no && <Hurts list={k.no} />} />
