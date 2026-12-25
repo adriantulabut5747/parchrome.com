@@ -31,7 +31,7 @@ export const ComingBack = () => (
         <li><b>Beat one boss you know.</b> A small cave with a boss you skipped is perfect.</li>
         <li><b>Still bad?</b> A <L at="tools/what-for?q=Larval%20Tear">Larval Tear</L> gives all your levels back at Rennala, so you can build something you like today.</li>
       </ol> },
-      { id: 'next', icon: 'grace', title: 'Where to pick up', body: <Pts>
+      { id: 'pick-up', icon: 'grace', title: 'Where to pick up', body: <Pts>
         <P i="grace"><b>Rest at any grace.</b> The golden light that points away from it shows the main road.</P>
         <P i="save-check"><b>Read your own save.</b> The <L at="tools/save-check">save check</L> shows the bosses, seeds and quests you have done. It works on a PC, and the file stays there.</P>
         <P i="quests"><b>Find people again.</b> The <L at="tools/quests">Quests page</L> has every step with its place. Tick what you remember.</P>

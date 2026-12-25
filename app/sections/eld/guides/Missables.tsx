@@ -41,7 +41,7 @@ export const Missables = () => (
         <P i={1026}>Don’t hit a <L at="tools/quests#jarbairn">jar in Jarburg</L>. Not even one.</P>
         <P i={3097}>Don’t give <L at="tools/quests#boc">Boc</L> a Larval Tear.</P>
         <P i={3098}>Think twice about the potion from <L at="tools/quests#seluvis">Seluvis</L>. Nobody who drinks it is ever the same.</P>
-        <P i={11249}>Don’t touch the door at the bottom of the <L at="tools/endings#flame">sewers under the capital</L> before you know what it does.</P>
+        <P i={11249}>Don’t touch the door at the bottom of the <L at="tools/endings#undo">sewers under the capital</L> before you know what it does.</P>
         <P i={624}>Hit a friend by mistake? The Church of Vows in Liurnia can make them forget, for one Celestial Dew. The dead stay dead.</P>
       </Pts> },
       { id: 'safe', icon: 383, title: 'What you can’t miss', body: <p>Every Golden Seed and Sacred Tear, all Scadutree Fragments and nearly every boss stay where they are. So don’t play with a list in your hand. Look here when you are close to one of the moments above.</p> },

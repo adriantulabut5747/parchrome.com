@@ -52,7 +52,7 @@ export function Endings() {
           ['Stay or start again', 'After the credits the game asks if you want to begin the next journey. Say no to keep exploring. You can start it later at the big grace in Roundtable Hold, but you can’t choose another ending until then.'],
         ]} />
       </Sec>
-      <Sec id="flame" ico={11249} title="The Frenzied Flame, and how to undo it" sub="The hand of the Three Fingers closes every other ending. One quest item opens them again.">
+      <Sec id="undo" ico={11249} title="The Frenzied Flame, and how to undo it" sub="The hand of the Three Fingers closes every other ending. One quest item opens them again.">
         <Missable title="Every other ending" before="you take the hand of the Three Fingers">Melina leaves you for good, and the burns on your body stay, even after you undo it.</Missable>
         <div className="eld-two">
           <div className="aa-box eld-pad"><h3>How to reach the Three Fingers</h3><Steps steps={[

@@ -28,6 +28,6 @@ export const Placidusax = () => (
     ]]}
     hit={<p>After each slow slam, when the heads hang low. Two hits, then back to middle distance, where you can see both necks.</p>}
     stuck={<ul><li>Pierce weapons, like spears and thrusting swords, are what he feels most. Other damage does less.</li><li>Sleep doesn’t work on him.</li><li>The way back is short: you start right at the place where you lay down.</li></ul>}
-    prize={<><p>280,000 runes and a Remembrance for the Dragon King’s Cragblade or the spell Placidusax’s Ruin.</p><p>His arena is also the only place where Miquella’s Needle works. It takes <L at="tools/endings#flame">the Frenzied Flame</L> out of you if you let it in.</p></>}
+    prize={<><p>280,000 runes and a Remembrance for the Dragon King’s Cragblade or the spell Placidusax’s Ruin.</p><p>His arena is also the only place where Miquella’s Needle works. It takes <L at="tools/endings#undo">the Frenzied Flame</L> out of you if you let it in.</p></>}
     sources={[['GamesRadar: Placidusax', 'https://gamesradar.com/elden-ring-dragonlord-placidusax-location-boss-fight-how-to-beat'], ['PC Gamer: how to find him', 'https://www.pcgamer.com/elden-ring-dragonlord-placidusax-location'], TABLES]} />
 );
