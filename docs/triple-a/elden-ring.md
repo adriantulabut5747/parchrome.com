@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 02:24 UTC
+Last active: 2026-12-25 02:40 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -29,7 +29,7 @@ Last active: 2026-12-25 02:24 UTC
 - Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (91 things from the bag)
 
 ## Doing now
-- Guides: coming back and co-op first
+- Guides: 11 boss guides are written, 17 more to write (28 in all), then the hub
 
 ## Next
 - The rest of the Guides, then the Lobby extras (before you start, where players stop, challenges), then testing on phone and PC
