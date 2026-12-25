@@ -1043,73 +1043,63 @@
           },
           {
             "name": "Stances",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/stances",
             "icon": "<path d=\"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 3.5c-2.5 2.5-2.5 6 0 8.5s2.5 6 0 8.5M3.5 12h17\"/>",
-            "sub": "Stone, Water, Wind and Moon: who each one breaks.",
-            "soon": true
+            "sub": "Stone, Water, Wind and Moon: who each one breaks."
           },
           {
             "name": "Armor and Charms",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/armor",
             "icon": "<path d=\"M5 10c0-4 3-6.5 7-6.5S19 6 19 10v3H5zM3 13h18M7.5 13v4.5c1.5 1.5 7.5 1.5 9 0V13M12 3.5V8\"/>",
-            "sub": "Every set, how to get it, and the best picks.",
-            "soon": true
+            "sub": "Every set, how to get it, and the best picks."
           },
           {
             "name": "Upgrade Costs",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/upgrades",
             "icon": "<path d=\"M12 20V5M6 11l6-6 6 6M5 20h14\"/>",
-            "sub": "What each sword, bow and armor level needs.",
-            "soon": true
+            "sub": "What each sword, bow and armor level needs."
           },
           {
             "name": "Easter Eggs",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/easter-eggs",
             "icon": "<path d=\"M12 3.5c-3.5 0-6.5 6-6.5 10a6.5 6.5 0 0 0 13 0c0-4-3-10-6.5-10zM8 13.5l2.5 2 3-3 2.5 2\"/>",
-            "sub": "Hidden altars and the PlayStation shrines on Iki.",
-            "soon": true
+            "sub": "Hidden altars and the PlayStation shrines on Iki."
           },
           {
             "name": "Legends Mode",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/legends",
             "icon": "<path d=\"M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19.5c.5-3.5 2.5-5.5 5.5-5.5s5 2 5.5 5.5M16 11a2.5 2.5 0 1 0 0-5M17 14c2.5.3 3.7 2.3 4 5.5\"/>",
-            "sub": "Classes, best start and how to join the co-op.",
-            "soon": true
+            "sub": "Classes, best start and how to join the co-op."
           },
           {
             "name": "100% and Trophies",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/checklist",
             "icon": "<path d=\"M4 6.5l1.5 1.5L8.5 5M4 12.5l1.5 1.5 3-3M4 18.5 5.5 20l3-3M11.5 7h8.5M11.5 13h8.5M11.5 19h8.5\"/>",
-            "sub": "Every trophy and a 100% list kept on your device.",
-            "soon": true
+            "sub": "Every trophy and a 100% list kept on your device."
           },
           {
             "name": "What Is It For",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/items",
             "icon": "<path d=\"M6 8h12l-1 12H7zM9 8V6.5a3 3 0 0 1 6 0V8\"/>",
-            "sub": "Tap a material or charm and see what it does.",
-            "soon": true
+            "sub": "Tap a material or charm and see what it does."
           },
           {
             "name": "Fix My Game",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/fix-my-game",
             "icon": "<path d=\"M3.5 5.5h17v10h-17zM9 20h6M12 15.5V20M8.5 10.5l2 2 4-4\"/>",
-            "sub": "Crashes, stutter and the best settings on PC and Deck.",
-            "soon": true
+            "sub": "Crashes, stutter and the best settings on PC and Deck."
           },
           {
             "name": "Mods",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/mods",
             "icon": "<path d=\"M10 3.5h4v3a1.5 1.5 0 0 0 3 0v-.5h3.5v4H20a1.5 1.5 0 0 0 0 3h.5v4H17v-.5a1.5 1.5 0 0 0-3 0v.5h-4v-4h.5a1.5 1.5 0 0 0 0-3H10zM3.5 6.5h4M3.5 17.5h4\"/>",
-            "sub": "The best mods, what each needs, and two ready packs.",
-            "soon": true
+            "sub": "The best mods, what each needs, and two ready packs."
           },
           {
             "name": "Save Check and Files",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/saves",
             "icon": "<path d=\"M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6\"/>",
-            "sub": "See what you still miss, and where your save lives.",
-            "soon": true
+            "sub": "See what you still miss, and where your save lives."
           }
         ]
       },

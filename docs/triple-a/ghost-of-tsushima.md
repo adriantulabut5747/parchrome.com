@@ -1,6 +1,6 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-25T00:41Z
+Last active: 2026-12-25 00:51 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -8,10 +8,10 @@ Last active: 2026-12-25T00:41Z
 - Research for every page, each fact checked in two places (notes kept outside the repo; facts go in app/sections/got/data with their sources).
 - Lobby built: /ghost-of-tsushima/ (banner, facts, specs, what needs a PlayStation account, stores, photos, where players stop). Its tools and guides sections appear as those pages land.
 - Map built: /ghost-of-tsushima/map, 223 places on four boards (Izuhara, Toyotama, Kamiagata, Iki). Boards are drawn by scripts/got-map.py from app/sections/got/data/places.json.
-- Tools so far: the tools page, Legends Solved (all 9 Mythic Tales), Shrine Climbs (all 17), Duels (all 25 plus Iki and the Hidden Cove).
+- Tools, all 13: Legends Solved (9 Mythic Tales), Shrine Climbs (17), Duels (25 plus Iki and the Hidden Cove), Stances, Armor & charms, Upgrade costs, Easter eggs, Legends mode, 100% & trophies (77, ticks), What is this item for, Fix my game, Mods (8 mods, 2 packs), Save check & save files.
 
 ## Doing now
-- Tools: Legends Solved first, then shrines, duels, stances, armor, upgrades, easter eggs, Legends mode, checklist, items, fix my game, mods, saves.
+- Guides: the guides page and 13 guides.
 
 ## Next
 1. Research and data (app/sections/got/data/*), every number checked in two places.
@@ -27,11 +27,16 @@ Last active: 2026-12-25T00:41Z
 - Map: no official map picture exists (the only one was the cloth map in the 2020 Collector's Edition), and copying a fan map is not allowed, so the map is our own board of the named areas. A pin marks its area; the card says the exact way there.
 - A menu row stays "soon" until its page is built, so no link leads nowhere.
 
+- Save check is by hand: no reader exists for this game's save files (searched GitHub, Nexus and the web). Its ticks are the map's ticks.
+- Steam save folder shown as sure (two sources agree); the Epic subfolder is marked "To be confirmed".
+- New Game+ upgrade levels left out of the cost table (one source only).
+
 ## Notes for the others
 - Shared part change: `Page` and `YourButtons` take an optional `xboxName`, so a game with no Xbox version can call that key "Xbox controller on PC". Nothing changes for a game that leaves it out.
 - I made triple-a from main at 5048c19 because it wasn't there.
 
 ## Not proven
+- `npm run test:parity` can't run here: Playwright has no browser in this container. Typecheck and the full build pass.
 - Left off the map because only one guide gives them: 5 hidden altar spots beyond the 10 the trophy needs, 3 of Iki's 4 pillars of honor, and a 4th Iki forgotten shrine.
 - 12 fox dens keep their area but not their landmark (one guide only).
 - How many Inari shrines add each charm slot (guides disagree), so the page only says "every few".
