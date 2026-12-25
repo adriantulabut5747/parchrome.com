@@ -581,7 +581,9 @@
         {"name": "Elden Ring Map", "tags": "Graces · Golden Seeds · Bosses · Fake walls", "link": "/elden-ring/map", "k": "locations scadutree fragments sacred tears map pieces interactive"},
         {"name": "Elden Ring Tools", "tags": "Bosses · Quests · Builds", "link": "/elden-ring/tools/", "k": "all tools list"},
         {"name": "Elden Ring Bosses", "tags": "Weakness · Remembrances · How to win", "link": "/elden-ring/tools/bosses", "k": "boss weakness resist bleed margit malenia radahn remembrance messmer rellana guide"},
-        {"name": "Elden Ring Quests", "tags": "Ranni · Millicent · Leda", "link": "/elden-ring/tools/quests", "k": "quest npc questline missable ranni blaidd millicent fia volcano manor"}
+        {"name": "Elden Ring Quests", "tags": "Ranni · Millicent · Leda", "link": "/elden-ring/tools/quests", "k": "quest npc questline missable ranni blaidd millicent fia volcano manor"},
+        {"name": "Elden Ring Puzzles and secrets", "tags": "Towers · Paintings · Fake walls", "link": "/elden-ring/tools/puzzles", "k": "puzzle rise tower turtle painting illusory wall imbued sword key mausoleum siofra nokron sellia ordina"},
+        {"name": "Elden Ring Endings", "tags": "Ranni · Goldmask · Frenzied Flame", "link": "/elden-ring/tools/endings", "k": "ending endings age of the stars order duskborn fracture frenzied flame miquella needle"}
       ]
     },
     {
