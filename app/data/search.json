@@ -594,13 +594,6 @@
       ]
     },
     {
-      "name": "Ghost of Tsushima", "game": "ghost-of-tsushima", "icon": "/aaa/ghost-of-tsushima/icon.webp",
-      "pages": [
-        {"name": "Ghost of Tsushima Lobby", "tags": "Map · Mythic Tales · Duels · Armor", "link": "/ghost-of-tsushima/", "k": "ghost of tsushima got jin sakai sucker punch directors cut iki island"},
-        {"name": "Ghost of Tsushima Map", "tags": "Fox dens · Hot springs · Bamboo strikes", "link": "/ghost-of-tsushima/map", "k": "collectibles locations inari shrines haiku lighthouses pillars of honor iki sanctuaries archery"}
-      ]
-    },
-    {
       "name": "Hollow Knight", "game": "hollow-knight", "icon": "/aaa/hollow-knight/icon.svg",
       "pages": [
         {"name": "Hollow Knight Lobby", "tags": "Hollow Knight · Silksong · Sea of Sorrow", "link": "/hollow-knight/", "k": "hollow knight silksong hornet team cherry hallownest pharloom sea of sorrow"},
@@ -609,6 +602,16 @@
         {"name": "Silksong Crests", "tags": "Where each one is and what opens it", "link": "/hollow-knight/tools/crests", "k": "silksong hollow knight crests"},
         {"name": "Silksong Mods", "tags": "Silksong mods, what they need and how to install them", "link": "/hollow-knight/tools/mods", "k": "silksong hollow knight mods"},
         {"name": "Hollow Knight Save Check", "tags": "See what you still miss", "link": "/hollow-knight/tools/save-check", "k": "hollow knight save file analyzer completion 112 charms checklist"}
+      ]
+    },
+    {
+      "name": "Ghost of Tsushima", "game": "ghost-of-tsushima", "icon": "/aaa/ghost-of-tsushima/icon.webp",
+      "pages": [
+        {"name": "Ghost of Tsushima Lobby", "tags": "Map · Mythic Tales · Duels · Armor", "link": "/ghost-of-tsushima/", "k": "ghost of tsushima got jin sakai sucker punch directors cut iki island"},
+        {"name": "Ghost of Tsushima Map", "tags": "Fox dens · Hot springs · Bamboo strikes", "link": "/ghost-of-tsushima/map", "k": "collectibles locations inari shrines haiku lighthouses pillars of honor iki sanctuaries archery"},
+        {"name": "Ghost of Tsushima Legends Solved", "tags": "Every Mythic Tale: the drawing, the place, each step and the reward", "link": "/ghost-of-tsushima/tools/mythic-tales", "k": "mythic tales"},
+        {"name": "Ghost of Tsushima Shrine Climbs", "tags": "All 17 Shinto shrines: the way up and the charm at the top", "link": "/ghost-of-tsushima/tools/shrines", "k": "shrines"},
+        {"name": "Ghost of Tsushima Duels", "tags": "All 25 duels and the Iki fights: best stance and one tip each", "link": "/ghost-of-tsushima/tools/duels", "k": "duels"}
       ]
     }
   ]

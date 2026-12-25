@@ -1,0 +1,948 @@
+{
+ "data": {
+  "summary": {
+   "counts": "Director’s Cut list (PS5/PC, and PS4 after update): 77 trophies = 52 base (incl. platinum) + 13 Iki + 2 New Game+ + 10 Legends. Grade split per 1 Platinum, 4 Gold, 13 Silver, 59 Bronze.",
+   "platinum_rule": "Living Legend needs only the base-game trophies; Iki, NG+ and Legends trophies are extra (Epic store text ’all base game achievements’; PlayStation LifeStyle).",
+   "missables": "None. 0 missable in base game and 0 in Iki; all duels, tales and collectibles stay available in free roam. Story missions can’t be replayed, but story trophies can’t be skipped.",
+   "difficulty": "No difficulty trophies; Easy is fine. Base platinum about 40-60 h; Iki about 8-10 h.",
+   "online": "Only the 10 Legends trophies need online play (PSN on PC). Common Courtesy’s old Legends requirement was removed in patch 2.10.",
+   "rarity_note": "gamerguides_psn_pct = rarity shown on GamerGuides’ PS trophy page (aggregator source not stated). epic_pct = Epic Games Store PC unlock % for visible achievements (hidden ones show no name). steam_pct = Steam global % for the 26 entries I could read (page was truncated). Numbers are snapshots and drift over time; PC percentages are far lower than PlayStation ones."
+  },
+  "list": [
+   {
+    "name": "Living Legend",
+    "grade": "Platinum",
+    "category": "Base",
+    "description": "Earn every base-game trophy (DLC, Legends and NG+ not needed).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 16.5,
+     "epic_pct": 0.3,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Gathering Storm",
+    "grade": "Bronze",
+    "category": "Story",
+    "description": "Get the Sakai clan katana back (prologue).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 93.0,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Point of No Return",
+    "grade": "Bronze",
+    "category": "Story",
+    "description": "Bend your samurai code to help Yuna.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 86.7,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Company of Wolves",
+    "grade": "Bronze",
+    "category": "Story",
+    "description": "Bring the Straw Hat ronin onto your side.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 74.2,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Stoking the Flame",
+    "grade": "Bronze",
+    "category": "Story",
+    "description": "Free Taka from the Mongols.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 75.9,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Family Reunion",
+    "grade": "Bronze",
+    "category": "Story",
+    "description": "Rescue Lord Shimura from the Khan (end of Act 1).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 70.0,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Leader of the People",
+    "grade": "Bronze",
+    "category": "Story",
+    "description": "Rally Yarikawa’s peasants.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 59.1,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Birthright",
+    "grade": "Bronze",
+    "category": "Story",
+    "description": "Reclaim your father’s armor.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 60.3,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Dying Embers",
+    "grade": "Bronze",
+    "category": "Story",
+    "description": "Punish the traitors in a fallen friend’s name.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 55.7,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "The Ghost",
+    "grade": "Bronze",
+    "category": "Story",
+    "description": "Accept your new identity as the Ghost.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 55.0,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "The Exiled Alliance",
+    "grade": "Bronze",
+    "category": "Story",
+    "description": "Rejoin your allies in the snowy north.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 53.5,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Sovereign End",
+    "grade": "Bronze",
+    "category": "Story",
+    "description": "Face the Khan.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 50.5,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Mono No Aware",
+    "grade": "Gold",
+    "category": "Story",
+    "description": "Finish the main story.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 50.0,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "The Warrior Monk",
+    "grade": "Silver",
+    "category": "Tales",
+    "description": "Finish all of Norio’s tales.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 39.3,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "The Vengeful Warrior",
+    "grade": "Silver",
+    "category": "Tales",
+    "description": "Finish all of Masako’s tales.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 42.1,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "The Unbending Archer",
+    "grade": "Silver",
+    "category": "Tales",
+    "description": "Finish all of Ishikawa’s tales.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 42.5,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "The Headstrong Thief",
+    "grade": "Silver",
+    "category": "Tales",
+    "description": "Finish all of Yuna’s tales.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 47.4,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Teller of Tales",
+    "grade": "Silver",
+    "category": "Tales",
+    "description": "Finish all seven Tsushima Mythic Tales.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 42.7,
+     "epic_pct": 11,
+     "steam_pct": 26.2
+    }
+   },
+   {
+    "name": "Helping Sword Hand",
+    "grade": "Gold",
+    "category": "Tales",
+    "description": "Finish every Tale of Tsushima (side quests).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 26.1,
+     "epic_pct": 3,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Flash of Steel",
+    "grade": "Bronze",
+    "category": "Combat",
+    "description": "Kill 20 enemies with the counter after a perfect parry.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 59.7,
+     "epic_pct": 23,
+     "steam_pct": 52.8
+    }
+   },
+   {
+    "name": "Witness Protection",
+    "grade": "Bronze",
+    "category": "Combat",
+    "description": "Shoot a terrified enemy with an arrow while they run.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 57.4,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "All in the Wrist",
+    "grade": "Bronze",
+    "category": "Combat",
+    "description": "Kill the maximum number of enemies in one Standoff.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 37.7,
+     "epic_pct": 10,
+     "steam_pct": 26.6
+    }
+   },
+   {
+    "name": "Open for Business",
+    "grade": "Bronze",
+    "category": "Combat",
+    "description": "Stagger enemies 50 times.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 78.7,
+     "epic_pct": 35,
+     "steam_pct": 71.1
+    }
+   },
+   {
+    "name": "There Can Be Only One",
+    "grade": "Bronze",
+    "category": "Combat",
+    "description": "Win every duel (25).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 35.1,
+     "epic_pct": 8,
+     "steam_pct": 19.9
+    }
+   },
+   {
+    "name": "Have a Nice Fall",
+    "grade": "Silver",
+    "category": "Combat",
+    "description": "Kill an enemy by knocking them off a ledge.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 41.7,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Haunting Precision",
+    "grade": "Bronze",
+    "category": "Combat",
+    "description": "Kill 20 enemies with Ghost Stance strikes.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 54.1,
+     "epic_pct": 21,
+     "steam_pct": 40.3
+    }
+   },
+   {
+    "name": "The Ghost of Legend",
+    "grade": "Bronze",
+    "category": "Progression",
+    "description": "Raise your Legend to the ’Ghost of Tsushima’ title.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 40.0,
+     "epic_pct": 11,
+     "steam_pct": 26.0
+    }
+   },
+   {
+    "name": "Quick Study",
+    "grade": "Bronze",
+    "category": "Progression",
+    "description": "Learn Stone, Water, Wind and Moon stances.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 67.1,
+     "epic_pct": 27,
+     "steam_pct": 57.2
+    }
+   },
+   {
+    "name": "Every Trick in the Book",
+    "grade": "Bronze",
+    "category": "Progression",
+    "description": "Unlock all throwable ghost weapon techniques.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 52.4,
+     "epic_pct": 17,
+     "steam_pct": 38.7
+    }
+   },
+   {
+    "name": "The Perfect Storm",
+    "grade": "Bronze",
+    "category": "Progression",
+    "description": "Fully upgrade the katana.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 46.0,
+     "epic_pct": 15,
+     "steam_pct": 34.3
+    }
+   },
+   {
+    "name": "A Charming Man",
+    "grade": "Bronze",
+    "category": "Progression",
+    "description": "Fill all 6 charm slots.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 52.7,
+     "epic_pct": 15,
+     "steam_pct": 39.9
+    }
+   },
+   {
+    "name": "Gifted",
+    "grade": "Bronze",
+    "category": "Exploration",
+    "description": "Collect 10 gifts.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 61.7,
+     "epic_pct": 23,
+     "steam_pct": 49.1
+    }
+   },
+   {
+    "name": "Slay",
+    "grade": "Bronze",
+    "category": "Exploration",
+    "description": "Own 30 pieces of vanity gear.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 64.7,
+     "epic_pct": 25,
+     "steam_pct": 54.5
+    }
+   },
+   {
+    "name": "Light the Way",
+    "grade": "Bronze",
+    "category": "Exploration",
+    "description": "Light every lighthouse on Tsushima.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 27.7,
+     "epic_pct": 5,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Den of Thieves",
+    "grade": "Bronze",
+    "category": "Story/Exploration",
+    "description": "Find Umugi Cove.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 61.0,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Favor of the Kami",
+    "grade": "Bronze",
+    "category": "Exploration",
+    "description": "Find and pray at all 16 Shinto Shrines on Tsushima.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 28.1,
+     "epic_pct": 4,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Honor the Unseen",
+    "grade": "Bronze",
+    "category": "Exploration",
+    "description": "Bow at 10 hidden altars.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 21.8,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Lost and Found",
+    "grade": "Bronze",
+    "category": "Exploration",
+    "description": "Find a Pillar of Honor and take its sword kit.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 73.0,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Monochrome Masters",
+    "grade": "Bronze",
+    "category": "Exploration",
+    "description": "Buy from the Black and White dye merchants.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 35.8,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Cooper Clan Cosplayer",
+    "grade": "Silver",
+    "category": "Easter egg",
+    "description": "Wear the Sly Cooper-style thief outfit.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 19.1,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Dirge of the Fallen Forge",
+    "grade": "Bronze",
+    "category": "Easter egg",
+    "description": "Play ’Lament of the Storm’ on the flute at Taka’s grave (needs 5 singing crickets; after Act 2).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 19.8,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "A Moment in Time",
+    "grade": "Bronze",
+    "category": "Misc",
+    "description": "Customize a scene in Photo Mode.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 68.1,
+     "epic_pct": 16,
+     "steam_pct": 33.0
+    }
+   },
+   {
+    "name": "Avid Reader",
+    "grade": "Bronze",
+    "category": "Exploration",
+    "description": "Collect 20 records.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 28.9,
+     "epic_pct": 3,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Know Your Enemy",
+    "grade": "Bronze",
+    "category": "Exploration",
+    "description": "Collect 20 Mongol artifacts.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 44.0,
+     "epic_pct": 11,
+     "steam_pct": 28.0
+    }
+   },
+   {
+    "name": "Body, Mind, and Spirit",
+    "grade": "Silver",
+    "category": "Exploration",
+    "description": "Do every hot spring, haiku, Inari shrine and bamboo strike on Tsushima.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 24.2,
+     "epic_pct": 3,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Hero of the People",
+    "grade": "Bronze",
+    "category": "Liberation",
+    "description": "Liberate 12 occupied areas in Izuhara.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 63.6,
+     "epic_pct": 23,
+     "steam_pct": 53.4
+    }
+   },
+   {
+    "name": "A Fight For The Isle",
+    "grade": "Bronze",
+    "category": "Liberation",
+    "description": "Liberate all of Izuhara.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 47.7,
+     "epic_pct": 14,
+     "steam_pct": 34.1
+    }
+   },
+   {
+    "name": "Good Riddance",
+    "grade": "Bronze",
+    "category": "Liberation",
+    "description": "Liberate 8 occupied areas in Toyotama.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 53.0,
+     "epic_pct": 18,
+     "steam_pct": 39.1
+    }
+   },
+   {
+    "name": "Securing Sanctuary",
+    "grade": "Bronze",
+    "category": "Liberation",
+    "description": "Liberate all of Toyotama.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 41.4,
+     "epic_pct": 12,
+     "steam_pct": 26.9
+    }
+   },
+   {
+    "name": "Mass Eviction",
+    "grade": "Bronze",
+    "category": "Liberation",
+    "description": "Liberate 7 occupied areas in Kamiagata.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 43.2,
+     "epic_pct": 13,
+     "steam_pct": 28.3
+    }
+   },
+   {
+    "name": "A New Safe Haven",
+    "grade": "Bronze",
+    "category": "Liberation",
+    "description": "Liberate all of Kamiagata.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 37.0,
+     "epic_pct": 9,
+     "steam_pct": 22.2
+    }
+   },
+   {
+    "name": "Master Liberator",
+    "grade": "Silver",
+    "category": "Liberation",
+    "description": "Liberate the whole island.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 36.7,
+     "epic_pct": 9,
+     "steam_pct": 22.0
+    }
+   },
+   {
+    "name": "Out of the Past",
+    "grade": "Silver",
+    "category": "Iki",
+    "description": "Finish the Iki story (the Eagle’s ’medicine’ and the farewell).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 35.3,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Friend to All Raiders",
+    "grade": "Gold",
+    "category": "Iki",
+    "description": "Finish all Tales of Iki (9 main, 7 side, 2 mythic; unwritten tales not needed).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 10.6,
+     "epic_pct": 2,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "The Benefit of All Beings",
+    "grade": "Bronze",
+    "category": "Iki",
+    "description": "Max your Legend on Iki (Legacy Redeemer title).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 34.0,
+     "epic_pct": 12,
+     "steam_pct": 25.9
+    }
+   },
+   {
+    "name": "The Butcher Redeemed",
+    "grade": "Bronze",
+    "category": "Iki",
+    "description": "Beat the Eagle and clear Iki’s Mongol camps.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 27.4,
+     "epic_pct": 10,
+     "steam_pct": 21.5
+    }
+   },
+   {
+    "name": "Treasures of the Past",
+    "grade": "Bronze",
+    "category": "Iki",
+    "description": "Finish both Iki Mythic Tales.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 32.8,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Elegy for Kazumasa",
+    "grade": "Bronze",
+    "category": "Iki",
+    "description": "Find all 5 Memories of Your Father.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 20.1,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Common Courtesy",
+    "grade": "Bronze",
+    "category": "Iki",
+    "description": "Complete all Unwritten Tales on Iki (reported glitchy; keep a save).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 6.6,
+     "epic_pct": 2,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Monkey See",
+    "grade": "Bronze",
+    "category": "Iki",
+    "description": "Embody the monkey spirit on Mount Saruiwa (3 monkey statues + summit sanctuary).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 8.4,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Pride of Ishikawa",
+    "grade": "Bronze",
+    "category": "Iki",
+    "description": "Bronze or better on all 8 archery challenges.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 12.7,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Chiyoko’s Song",
+    "grade": "Bronze",
+    "category": "Iki",
+    "description": "Finish all 9 animal sanctuaries (3 deer, 3 cat, 3 monkey).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 21.1,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "A Few Splinters",
+    "grade": "Bronze",
+    "category": "Iki",
+    "description": "Win all Hidden Cove bokken duels (after ’Jin from Yarikawa’).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 28.8,
+     "epic_pct": 10,
+     "steam_pct": 23.9
+    }
+   },
+   {
+    "name": "Well-Rounded Warrior",
+    "grade": "Bronze",
+    "category": "Iki",
+    "description": "Do all Iki haiku (3), onsen (2), the Shinto shrine (1) and bamboo strikes (4).",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 20.6,
+     "epic_pct": 5,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Blood on Your Hands",
+    "grade": "Bronze",
+    "category": "Iki",
+    "description": "Buy from the Crimson Dye Merchant and get a horse armor dye.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 16.2,
+     "epic_pct": null,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "A Legend for All Time",
+    "grade": "Silver",
+    "category": "New Game+",
+    "description": "Finish the story in New Game+.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 4.5,
+     "epic_pct": 0.9,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Grand Opening",
+    "grade": "Bronze",
+    "category": "New Game+",
+    "description": "Buy something from Baku the Voiceless in NG+.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 12.5,
+     "epic_pct": 3,
+     "steam_pct": 35.0
+    }
+   },
+   {
+    "name": "Promising Start",
+    "grade": "Bronze",
+    "category": "Legends (online)",
+    "description": "Finish a Legends story.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 28.0,
+     "epic_pct": 11,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "True Understanding",
+    "grade": "Bronze",
+    "category": "Legends (online)",
+    "description": "Finish all Legends stories on one difficulty.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 13.5,
+     "epic_pct": 4,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Ultimate Truth",
+    "grade": "Silver",
+    "category": "Legends (online)",
+    "description": "Clear the final wave of a Gold Survival.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 9.6,
+     "epic_pct": 2,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Self-Actualized",
+    "grade": "Bronze",
+    "category": "Legends (online)",
+    "description": "Reach rank 20 with any class.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 11.0,
+     "epic_pct": 3,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Ultimate Warrior",
+    "grade": "Silver",
+    "category": "Legends (online)",
+    "description": "Reach rank 20 with all classes.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 3.0,
+     "epic_pct": 1,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Transcendence",
+    "grade": "Gold",
+    "category": "Legends (online)",
+    "description": "Finish all 3 Raid chapters.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 2.6,
+     "epic_pct": 1,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Honor Bound",
+    "grade": "Bronze",
+    "category": "Legends (online)",
+    "description": "Bind a gear piece to a class.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 5.1,
+     "epic_pct": 2,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Champion of the Kami",
+    "grade": "Bronze",
+    "category": "Legends (online)",
+    "description": "Win a Rivals match.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 5.9,
+     "epic_pct": 2,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "Cursed No More",
+    "grade": "Bronze",
+    "category": "Legends (online)",
+    "description": "Purify a cursed gear piece.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 3.7,
+     "epic_pct": 1,
+     "steam_pct": null
+    }
+   },
+   {
+    "name": "A Painful Blockage",
+    "grade": "Bronze",
+    "category": "Legends (online)",
+    "description": "Summon five Shades in one Rivals match.",
+    "missable": false,
+    "rarity": {
+     "gamerguides_psn_pct": 2.5,
+     "epic_pct": 1,
+     "steam_pct": null
+    }
+   }
+  ]
+ },
+ "sources": [
+  "https://playstationlifestyle.net/2021/08/19/ghost-of-tsushima-directors-cut-trophy-list",
+  "https://steamcommunity.com/stats/2215430/achievements",
+  "https://store.epicgames.com/achievements/ghost-of-tsushima?lang=en-US",
+  "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/psn-trophies/overview",
+  "https://www.gamesradar.com/ghost-of-tsushima-sly-cooper-easter-egg",
+  "https://www.powerpyx.com/ghost-of-tsushima-iki-island-dlc-trophy-guide-roadmap/",
+  "https://www.powerpyx.com/ghost-of-tsushima-trophy-guide-roadmap/",
+  "https://www.pushsquare.com/guides/ghost-of-tsushima-how-to-dress-up-as-a-legendary-thief"
+ ]
+}

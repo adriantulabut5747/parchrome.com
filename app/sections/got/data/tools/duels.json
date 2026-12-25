@@ -1,0 +1,263 @@
+{
+ "data": {
+  "glint_rules": {
+   "red_glint": "Can’t be blocked or parried. Dodge (sidestep) or roll away. Common from spearmen, Khan, and sheathed-sword draw attacks.",
+   "blue_glint": "Breaks a normal block. Parry it if you’ve bought the Deflection technique ’Unyielding Sword Parry’; otherwise dodge it like a red attack.",
+   "sheathed_sword": "When a duelist sheathes and waits, an unblockable draw-strike is coming; don’t swing first unless you can interrupt instantly. Sidestep, then punish.",
+   "duel_rules": "One-on-one; bow, kunai, bombs, smoke and other ghost tools are disabled in most duels (the final Khan fight on his ship is the exception)."
+  },
+  "trophy_note": "All 25 base-game duels count toward ’There Can Be Only One’; none are missable (all optional ones can be done after the story). Outpost bosses killed outside the duel don’t count.",
+  "list": [
+   {
+    "opponent": "Khotun Khan (1st)",
+    "quest": "Prologue",
+    "region": "Komoda Beach / Castle Kaneda (story)",
+    "stance": "Story fight (Stone is the only stance at this point)",
+    "watch": "Scripted loss.",
+    "tip": "Can’t be won; just survive."
+   },
+   {
+    "opponent": "Ryuzo (1st)",
+    "quest": "Shadow of the Samurai (Act 1)",
+    "region": "Castle Kaneda courtyard, Izuhara",
+    "stance": "Stone (swordsman)",
+    "watch": "Red: the two-hit follow-up after he briefly sheathes (dodge, pause, dodge; don’t double-tap roll). Blue: chained after a red; parry only with Unyielding Sword Parry.",
+    "tip": "After each dodge/parry take 2-3 hits, then reset; back off to heal."
+   },
+   {
+    "opponent": "General Temuge",
+    "quest": "The Ghost of Yarikawa (Act 2)",
+    "region": "Yarikawa Stronghold, Toyotama",
+    "stance": "Water",
+    "watch": "Slow red strings of 2-3 swings; he can light his weapon on fire (roll twice to put flames out).",
+    "tip": "Dodge the whole red string, then answer with Water heavy attacks; finishing him unlocks Ghost Stance."
+   },
+   {
+    "opponent": "Ryuzo (2nd)",
+    "quest": "From the Darkness (Act 2)",
+    "region": "Castle Shimura keep",
+    "stance": "Stone",
+    "watch": "Red into blue, or red into a kick and 1-2 blues.",
+    "tip": "After dodging a red, be ready to parry immediately; perfect parries end it fastest."
+   },
+   {
+    "opponent": "Khotun Khan (2nd)",
+    "quest": "Eternal Blue Sky (Act 3)",
+    "region": "Port Izumi duel, then his flagship",
+    "stance": "Match his weapon; Wind for his spear phase, then adapt (his sword-and-shield phase suits Water)",
+    "watch": "Red: three big spear sweeps then a fourth red, and a long-reach opener. Blue strings after a grapple animation. Ship phase: archers and a flaming sword.",
+    "tip": "First duel ends with him escaping. On the ship, clear guards and archers first (tools allowed), break his spear when prompted, roll if set alight."
+   },
+   {
+    "opponent": "Lord Shimura",
+    "quest": "The Tale of Lord Shimura (Act 3)",
+    "region": "Sakai family cemetery / Omi Lake area, Kamiagata",
+    "stance": "Stone",
+    "watch": "Sheathe = three reds coming; another string is red, red, blue.",
+    "tip": "Dodge the reds, parry the blue if you have the skill, and punish in the slow-motion after a perfect dodge/parry."
+   },
+   {
+    "opponent": "Kanetomo (Straw Hat)",
+    "quest": "Duel Under Autumn Leaves (Six Blades of Kojiro)",
+    "region": "Toyotama, peninsula east of Castle Kaneda",
+    "stance": "Stone",
+    "watch": "Sheathed draw-strikes; red strings.",
+    "tip": "Keep distance, dodge, counter 2-3 times, back off."
+   },
+   {
+    "opponent": "Tomotsugu (Straw Hat)",
+    "quest": "Duel of Crashing Waves",
+    "region": "Toyotama east coast, north of Urashima’s Village (by Cloud Ridge torii)",
+    "stance": "Stone",
+    "watch": "Unblockable strings.",
+    "tip": "Heavenly Strike and Dance of Wrath shred straw-hat guards."
+   },
+   {
+    "opponent": "Yasumasa (Straw Hat)",
+    "quest": "Duel in the Drowning Marsh",
+    "region": "Toyotama coast left of Akashima Village / south of Old Kanzawa Marsh",
+    "stance": "Stone",
+    "watch": "Red combos.",
+    "tip": "He frees a hostage when you approach; then a standard straw-hat duel."
+   },
+   {
+    "opponent": "Hirotsune (Straw Hat)",
+    "quest": "Duel Among Spider Lilies",
+    "region": "Toyotama, Field of the Equinox Flower / river north of Umugi Cove",
+    "stance": "Stone",
+    "watch": "Fast strings.",
+    "tip": "Parry early hits, dodge reds."
+   },
+   {
+    "opponent": "Kiyochika (Straw Hat)",
+    "quest": "Duel Under Falling Water",
+    "region": "Toyotama, waterfall southwest of Senzo’s Inn",
+    "stance": "Stone",
+    "watch": "Fast strings.",
+    "tip": "Same pattern as the other ronin: dodge, counter, retreat."
+   },
+   {
+    "opponent": "Kojiro",
+    "quest": "The Six Blades of Kojiro (Mythic)",
+    "region": "Omi Monastery hideout, Toyotama",
+    "stance": "Stone",
+    "watch": "Very fast flurries plus unblockables; sheathe = draw-strike.",
+    "tip": "Unlock Perfect Dodge first and play patiently."
+   },
+   {
+    "opponent": "Yasuhira Koga",
+    "quest": "The Heavenly Strike (Mythic)",
+    "region": "Shigenori’s Rest, Izuhara",
+    "stance": "Stone",
+    "watch": "Sheathed unblockable draw; sidestep into another unblockable.",
+    "tip": "Single dodge (not roll), then hit before he recovers; finish with Heavenly Strike."
+   },
+   {
+    "opponent": "Tengu Demon",
+    "quest": "The Curse of Uchitsune (Mythic)",
+    "region": "Uchitsune grotto, Hiyoshi, Izuhara",
+    "stance": "Stone",
+    "watch": "Long unblockable rush (4 slashes + a Heavenly Strike) from range; kicks.",
+    "tip": "Roll away from the rush, then use quick light combos."
+   },
+   {
+    "opponent": "Kaede",
+    "quest": "The Legend of Tadayori (Mythic)",
+    "region": "Tadayori’s Rest, Izuhara",
+    "stance": "Stone",
+    "watch": "Unblockable overhead from mid-range; sheathed strike.",
+    "tip": "Perfect-parry the first hits of her strings."
+   },
+   {
+    "opponent": "The Spirit of Yarikawa",
+    "quest": "The Spirit of Yarikawa’s Vengeance (Mythic)",
+    "region": "Garden of the Gods, Old Yarikawa, Toyotama",
+    "stance": "Stone",
+    "watch": "Ronin-style strings with unblockables.",
+    "tip": "Parry early in her strings; finish with Dance of Wrath when prompted."
+   },
+   {
+    "opponent": "Bettomaru",
+    "quest": "The Undying Flame (Mythic)",
+    "region": "Mount Jogaku dojo, Kamiagata",
+    "stance": "Stone",
+    "watch": "Flaming blade makes his swings unblockable and ignites you.",
+    "tip": "Roll and wait; parry when the flame dies; use Way of the Flame once you get it."
+   },
+   {
+    "opponent": "Warlord Harunori",
+    "quest": "Unfinished Business (side tale) / Azamo Bay",
+    "region": "Azamo Bay, Izuhara",
+    "stance": "Stone (general rule vs swordsmen)",
+    "watch": "Standard duel glints.",
+    "tip": "Winning liberates Azamo Bay."
+   },
+   {
+    "opponent": "Jinroku",
+    "quest": "The Other Side of Honor (side tale)",
+    "region": "North of Shigenori Peak, Izuhara",
+    "stance": "Stone",
+    "watch": "Standard duel glints.",
+    "tip": "Dodge reds, parry the rest."
+   },
+   {
+    "opponent": "Warlord Dogar",
+    "quest": "Liberate Ogawa Dojo",
+    "region": "Izuhara (southwest of Yoichi’s Slope)",
+    "stance": "Match his weapon",
+    "watch": "Standard duel glints.",
+    "tip": "Liberating the dojo triggers the duel."
+   },
+   {
+    "opponent": "The Conspirator",
+    "quest": "The Conspirator (Masako tale 8/9)",
+    "region": "South of Old Toyotama Hills, Toyotama",
+    "stance": "Stone",
+    "watch": "Standard duel glints.",
+    "tip": "Story-locked to Masako’s chain."
+   },
+   {
+    "opponent": "Altan",
+    "quest": "Message in Blood (Yuna tale 4/4)",
+    "region": "Southwest of Mamushi’s Farmstead, Toyotama",
+    "stance": "Match his weapon",
+    "watch": "Standard duel glints.",
+    "tip": "Last of Yuna’s tales."
+   },
+   {
+    "opponent": "Sanetoki",
+    "quest": "A Thief of Innocence (side tale)",
+    "region": "Southwest of Lady Sanjo’s Bridge, Toyotama",
+    "stance": "Stone",
+    "watch": "Standard duel glints.",
+    "tip": "Side tale ending duel."
+   },
+   {
+    "opponent": "General Bartu",
+    "quest": "Liberate General Bartu’s camp (’Fit for the Khan’)",
+    "region": "Jogaku, Kamiagata",
+    "stance": "Match his weapon",
+    "watch": "Standard duel glints.",
+    "tip": "Clearing the camp triggers the duel."
+   },
+   {
+    "opponent": "General Dogshin",
+    "quest": "Liberate General Dogshin’s camp (’Fit for the Khan’)",
+    "region": "West of Mount Jogaku, Kamiagata",
+    "stance": "Match his weapon",
+    "watch": "Standard duel glints.",
+    "tip": "Clearing the camp triggers the duel."
+   },
+   {
+    "opponent": "Black Hand Riku",
+    "quest": "The Legend of Black Hand Riku (Iki mythic)",
+    "region": "Cave on Iki’s northeast coast (’Duel in the Pit of Darkness’)",
+    "stance": "Stone",
+    "watch": "Chained strings; he can deflect your sword mid-exchange.",
+    "tip": "Parry blues, dodge reds, strike only after he finishes a string; after he deflects you, parry the next swing at once."
+   },
+   {
+    "opponent": "Khunbish",
+    "quest": "The Lightning in the Storm (Iki story)",
+    "region": "Iki Island",
+    "stance": "Water while he has the shield; Wind for his spear; Stone for his dual swords",
+    "watch": "Red flashes when he switches weapons.",
+    "tip": "He telegraphs weapon swaps, giving you time to change stance."
+   },
+   {
+    "opponent": "The Eagle",
+    "quest": "The Blessing of Death (Iki finale)",
+    "region": "Iki Island",
+    "stance": "Stone vs her sword, Wind vs her glaive",
+    "watch": "Mixed red/blue sword chains, mostly-red glaive moves incl. a roll-in strike, and 3-knife throws (unblockable).",
+    "tip": "Sidestep-jump the knives; at ~70% health a vision phase drains Resolve, just survive to the cutscene. Sarugami armor shines if your parries are good."
+   },
+   {
+    "opponent": "Hidden Cove Tournament (4 bokken duels)",
+    "quest": "Unlocked after ’Jin from Yarikawa’ (Iki)",
+    "region": "Fune’s Refuge, Iki",
+    "stance": "Varies per opponent",
+    "watch": "Practice-sword bouts: first to land 5 hits wins.",
+    "tip": "Opponents per Kai, Owan, Take, Sao; them by title (Exiled Monk, Brutal Raider, Murderous Merchant, Crimson Fisherman, the last unlocking after the first three)."
+   }
+  ]
+ },
+ "sources": [
+  "https://collider.com/ghost-of-tsushima-combat-explained/",
+  "https://gamingbolt.com/ghost-of-tsushima-guide-how-to-beat-all-bosses-and-duels",
+  "https://gamingbolt.com/ghost-of-tsushima-iki-island-guide-how-to-defeat-all-bosses-and-duels",
+  "https://samurai-gamers.com/ghost-of-tsushima/duels/",
+  "https://www.gamepressure.com/ghost-of-tsushima/eternal-blue-sky/z1d74b",
+  "https://www.gamepressure.com/ghost-of-tsushima/general-temuge-boss-fight-walkthrough-video-guide/z0d6a5",
+  "https://www.gamepressure.com/ghost-of-tsushima/ryuzo-first-boss-fight-walkthrough-video-guide/zfd6a4",
+  "https://www.gamepressure.com/ghost-of-tsushima/ryuzo-second-boss-fight-walkthrough-video-guide/z1d6a6",
+  "https://www.gamepressure.com/ghost-of-tsushima/the-blessing-of-death/z6ee57",
+  "https://www.gamepressure.com/ghost-of-tsushima/the-hidden-cove-tournament-arena-battles/zfee41",
+  "https://www.gamepressure.com/ghost-of-tsushima/the-tale-of-lord-shimura/z1d73c",
+  "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/duel-locations",
+  "https://www.gamesradar.com/ghost-of-tsushima-duels-tips",
+  "https://www.powerpyx.com/ghost-of-tsushima-all-duels-locations/",
+  "https://www.powerpyx.com/ghost-of-tsushima-the-heavenly-strike-walkthrough/",
+  "https://www.thegamer.com/ghost-of-tsushima-six-blades-of-kojiro-mythic-tale-walkthrough-drowning-marsh/"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "data": {
+  "how_points_work": "Stances 2-4 unlock in fixed order by earning points from Mongol leaders: observing a leader unseen (hold R2 / interact while looking at them during their practice) gives a point, killing them gives another, so one leader can give 2. Leaders are usually drilling sword swings in camps; stay in tall grass.",
+  "list": [
+   {
+    "stance": "Stone",
+    "vs": "Swordsmen",
+    "unlock": "Available from the start",
+    "ps_switch": "Hold R2 + Cross (X)",
+    "key_attacks": "Swordbreaker (Triangle x3: two downward cuts + rising slash); Piercing Strike (hold Triangle: heavy thrust, big damage to staggered foes); upgrades Puncture / Full Puncture add extra thrusts, Momentum speeds them up."
+   },
+   {
+    "stance": "Water",
+    "vs": "Shieldmen",
+    "unlock": "3 leader points (observe and/or kill)",
+    "ps_switch": "Hold R2 + Circle",
+    "key_attacks": "Shieldbreaker (Triangle x3); Flurry Strike (hold Triangle, then Triangle Triangle: rapid strikes that break shields); upgrades Flowing Strikes, Strength of Tides, Surging Strikes, Downpour."
+   },
+   {
+    "stance": "Wind",
+    "vs": "Spearmen",
+    "unlock": "8 leader points total (5 more after Water)",
+    "ps_switch": "Hold R2 + Triangle",
+    "key_attacks": "Spearbreaker (Triangle x3: leaping strikes ending in a kick); Typhoon Kick (hold Triangle: low lunge kick that knocks back and breaks guard); upgrades include Spear Defense (auto-parry)."
+   },
+   {
+    "stance": "Moon",
+    "vs": "Brutes (any weapon)",
+    "unlock": "Conflict: 12 leader points total vs 15 total / 7 more after Wind",
+    "ps_switch": "Hold R2 + Square",
+    "key_attacks": "Heavy Strike (Triangle x3: two kicks then an overhead slam); Spinning Strike (hold Triangle: spinning sweep that staggers groups); Whirlwind and Tornado add extra spins."
+   },
+   {
+    "stance": "Ghost (bonus)",
+    "vs": "Non-boss enemies",
+    "unlock": "Story: ’The Ghost of Yarikawa’ (after Temuge)",
+    "ps_switch": "L3 + R3 when the Ghost meter is full",
+    "key_attacks": "Each strike kills instantly for a few kills (3 base). Fill the meter by chaining kills without getting hit or by assassinating a leader."
+   }
+  ],
+  "controls": {
+   "playstation": "Hold R2 and press X (Stone), Circle (Water), Triangle (Wind), Square (Moon). Switching is instant and free, also mid-combo.",
+   "pc_keyboard_default": "Number keys 1 (Stone), 2 (Water), 3 (Wind), 4 (Moon) switch directly; T opens the stance selection. Other defaults: light attack Left Mouse, heavy Right Mouse, block/parry Q, dodge Left Alt, mythic technique V, standoff X, heal Z, aim bow Left Ctrl, Guiding Wind G, call horse H.",
+   "pc_keyboard_confidence": "Agreed by three third-party pages (Sportskeeda PC settings, TutorialTactic, Keyboardista) that may copy each other; no official Nixxes/Sony control sheet found. Tell readers to confirm in Options > Controls (fully rebindable).",
+   "xbox_controller_on_pc": "Hold RT and press the face button in the same position as the PS one: A = Stone, B = Water, Y = Wind, X = Moon. The face-button mapping is inferred from the PS layout (same positions), not confirmed by a written source."
+  }
+ },
+ "sources": [
+  "https://gamesradar.com/ghost-of-tsushima-observe-leader-how-to",
+  "https://ghostfranchise.fandom.com/wiki/Moon_Stance",
+  "https://ghostfranchise.fandom.com/wiki/Stone_Stance",
+  "https://ghostfranchise.fandom.com/wiki/Water_Stance",
+  "https://ghostfranchise.fandom.com/wiki/Wind_Stance",
+  "https://keyboardista.pages.dev/en/shortcuts/ghost-of-tsushima-game",
+  "https://samurai-gamers.com/ghost-of-tsushima/stances-list-and-guide/",
+  "https://screenrant.com/ghost-tsushima-unlock-different-stances/",
+  "https://sportskeeda.com/gaming-tech/best-ghost-tsushima-pc-controller-settings",
+  "https://tutorialtactic.com/blog/ghost-of-tsushima-shortcuts/",
+  "https://www.avclub.com/ghost-of-tsushima-stances-guide-how-to-stand-with",
+  "https://www.gamepressure.com/ghost-of-tsushima/stance-how-to-unlock-when-to-use/zcd6a1",
+  "https://www.gamepur.com/guides/how-to-get-the-water-stance-in-ghost-of-tsuhima"
+ ]
+}
