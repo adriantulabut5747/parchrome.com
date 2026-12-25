@@ -1,0 +1,208 @@
+{
+ "data": [
+  {
+   "name": "The Heavenly Strike",
+   "region": "Izuhara (Act 1)",
+   "act_requirement": "Act 1. ’Hammer and Forge’ as the prerequisite; GameSpot saw it appear after ’The Tale of Sensei Ishikawa’. Treat exact trigger as ’early Act 1 after a few story missions’.",
+   "musician_location": "Komatsu, at a crossroads a little south of River Falls Bridge (biwa player)",
+   "steps": [
+    "Hear the musician’s tale at the crossroads in Komatsu.",
+    "Ride north to the bridge and find the crying woman hiding beneath it; she names the killer, Yasuhira Koga.",
+    "Pick up the horse tracks on the far bank and follow them north (take the left fork) to a small Mongol camp; clear it (about 8 enemies incl. 2 archers).",
+    "Talk to the villager, then search the watchtower: a painting on the wall shows a dueling ring, and white leaves sit on a table.",
+    "The woman tells you about white-leafed trees; check the road just south of Shigenori’s Peak and use the Guiding Wind to reach the white-tree grove.",
+    "Free the peasant being questioned by Mongols at the house in the grove; he says Yasuhira took his grandfather to a dueling ring on the Komatsu coast.",
+    "Ride to Shigenori’s Rest in the southwest: cross the fallen log and squeeze through the rocks.",
+    "Clear the Mongols in the tall grass (good stealth spot; start with the patrolling brute).",
+    "Climb to the dueling ring and examine the body, the bloodied sword and the footprints; Yasuhira then arrives.",
+    "Win the duel, then bury the grandfather to finish."
+   ],
+   "clue_points_to": "The watchtower painting shows a dueling ring = Shigenori’s Rest (Komatsu coast); the white leaves point to the white-tree grove near Shigenori’s Peak.",
+   "reward": "Heavenly Strike (Mythic Art): Triangle + Circle (PS); costs 1 Resolve; a fast unblockable slash that does bonus damage to staggered enemies and can terrify nearby foes when it kills. Also a sword kit and a moderate Legend increase.",
+   "final_fight": "Duel with Yasuhira Koga. Tip: do not swing first when he sheathes his sword; wait, sidestep the unblockable draw-slash (single dodge, not a roll) and punish at once. When the blades lock near the end, press Triangle + Circle to finish with the Heavenly Strike.",
+   "conflicts": "Boss name spelled ’Yasuhira’ vs ’Yasuhiro’. the musician is Yamato; PowerPyx just says ’a musician’. GameSpot also mentions passing the Plum Blossom Shinto Shrine en route (optional)."
+  },
+  {
+   "name": "The Curse of Uchitsune",
+   "region": "Izuhara (Act 1)",
+   "act_requirement": "Act 1, after The Tale of Lady Masako, The Tale of Ryuzo and The Tale of Sensei Ishikawa have started/been completed. GameSpot saw it after ’Blood on the Grass’.",
+   "musician_location": "Hiyoshi Springs (Hiyoshi area)",
+   "steps": [
+    "Sit and hear the Legend of Uchitsune at Hiyoshi Springs.",
+    "Search the Hiyoshi coast for blue flowers and follow them to a rocky mound; squeeze into Uchitsune’s Tomb.",
+    "Inside, crawl through, drop down and examine the painting on the pole: it shows an island ringed by blue flowers.",
+    "Leave through the far crack; flaming arrows and a monk warn you off the bow.",
+    "Follow the flowers to the shore, swim to the island and enter the cave at its base; take the second painting.",
+    "The second painting shows a mountain: follow the blue flowers up to a grotto of graves.",
+    "Take the longbow from the central pedestal (it’s a trap) and defeat the Tengu Demon."
+   ],
+   "clue_points_to": "Painting 1 (tomb) = the blue-flowered island off the Hiyoshi coast. Painting 2 (island) = a blue-flowered mountain west of Hiyoshi Springs.",
+   "reward": "The Longbow (Uchitsune’s longbow: long-range, heavy arrows) plus Explosive Arrows (arrow bursts on impact; good on groups) and a moderate Legend increase.",
+   "final_fight": "Tengu Demon. Fast and hits hard with several unblockables; don’t just hold block. Parry or sidestep, then answer with quick light-attack combos. If he gets distance he may rush in with a string of unblockable slashes; roll away (double-tap dodge) and re-engage once he settles.",
+   "conflicts": "PowerPyx reader comments report the musician sometimes fails to spawn; picking up another peasant rumor fixed it."
+  },
+  {
+   "name": "The Legend of Tadayori",
+   "region": "Izuhara (Act 1)",
+   "act_requirement": "Act 1.",
+   "musician_location": "Yamato tells the tale in the Azamo area; the Guiding Wind then leads east of Archer’s Rise.",
+   "steps": [
+    "Hear the tale of Tadayori from Yamato.",
+    "Go to northern Azamo and follow violet chrysanthemums up to the peak called the Violet Crown (Crown of Violets).",
+    "At the summit, examine the incense and the map/painting in the box.",
+    "Go to the north edge of the search zone (Houren’s Pasture), find a lamp at the foot of the purple-flowered mountain and crawl through the gap beside it into Tadayori’s Rest.",
+    "Follow the flowers, jump the gaps, and examine the two gravestones and incense; this starts a duel with the guardian, Kaede.",
+    "After the duel she gives a riddle: Tadayori watches over Azamo Bay.",
+    "Head to the peak above Azamo Bay where Mongols hold Yamato; free him (if a skull icon shows, rush in or he dies and the quest fails).",
+    "Move the memorial statue to take the armor, then defend Yamato from more Mongols using the half bow (unlimited arrows nearby).",
+    "Talk to Yamato to finish."
+   ],
+   "clue_points_to": "The Violet Crown map points to Tadayori’s Rest in Houren’s Pasture; Kaede’s riddle points to the clifftop memorial above Azamo Bay.",
+   "reward": "Tadayori’s Armor (archery armor: more bow damage and faster draw/reload, more Concentration time, and headshots build Resolve/meter) plus a moderate Legend increase.",
+   "final_fight": "Duel with Kaede (guardian). Fast with unblockable combos; perfect-parry the opening hits of her normal strings and punish; when she sheathes and waits, sidestep the unblockable and counter. Don’t overextend combos.",
+   "conflicts": "Guardian name ’Kaede’ vs ’Kaeda’. The Longbow is NOT from this tale; it comes from The Curse of Uchitsune."
+  },
+  {
+   "name": "The Six Blades of Kojiro",
+   "region": "Toyotama (Act 2)",
+   "act_requirement": "Act 2, after ’A New Horizon’. after the first part of ’A Message in Fire’ in Umugi Cove.",
+   "musician_location": "Umugi Cove",
+   "steps": [
+    "Hear Yamato’s warning in Umugi Cove: six straw-hat ronin are hunting Jin.",
+    "Find and win five duels marked on the map (order doesn’t matter): Duel Under Autumn Leaves (Kanetomo), Duel of Crashing Waves (Tomotsugu), Duel in the Drowning Marsh (Yasumasa), Duel Among Spider Lilies (Hirotsune), Duel Under Falling Water (Kiyochika).",
+    "Return to Yamato in Umugi Cove; he points you to Kojiro.",
+    "Go to Omi Monastery in northwest Toyotama, take the path right of the giant Buddha and squeeze through the rock gap to Kojiro’s hideout.",
+    "Speak to Kojiro and duel him."
+   ],
+   "duel_locations_per_thegamer": {
+    "Drowning Marsh": "coast to the left of Akashima Village, by a dead tree (he holds a hostage)",
+    "Spider Lilies": "by the river north of Umugi Cove",
+    "Crashing Waves": "east coast north of Akashima Village, fishing near the torii toward Cloud Ridge Shrine",
+    "Falling Water": "by a waterfall on the opposite coast",
+    "Autumn Leaves": "small peninsula east of Castle Kaneda"
+   },
+   "clue_points_to": "No paintings; duel spots are marked on the map.",
+   "reward": "Kensei Armor + headband (bigger Resolve gains; ghost weapons hit harder and weaken the enemies they hit) and a moderate Legend increase.",
+   "final_fight": "Kojiro: fast and aggressive with unblockables. Stay patient, parry his quick strings, don’t swing when he sheathes; dodge the draw-strike and counter. Unlocking Perfect Dodge helps. Kunai/smoke bombs can’t be used in duels.",
+   "conflicts": "Opponent names are from Fextralife only. Duel locations from TheGamer only. Doing the duels before talking to Yamato doesn’t break the quest."
+  },
+  {
+   "name": "The Unbreakable Gosaku",
+   "region": "Toyotama (Act 2)",
+   "act_requirement": "Act 2, after ’A New Horizon’; available right after Act 2 starts.",
+   "musician_location": "Akashima Village",
+   "steps": [
+    "Hear Yamato’s story of Gosaku in Akashima Village.",
+    "Liberate six Mongol-held farmsteads and take the key each one yields after freeing the hostages: Aoi, Kuta, Ohama, Yagata (Izuhara) and Koshimizu, Iijima (Toyotama).",
+    "Go to the marked hill in Akashima.",
+    "Fight off the Mongol ambush (about 10), or snipe the guards first.",
+    "Open the stone gate with the keys, climb with the grapple and ledges to the top.",
+    "Open the chest for Gosaku’s Armor."
+   ],
+   "clue_points_to": "No painting; the six farmsteads show on the map as farm icons.",
+   "reward": "Gosaku’s Armor (more stagger damage, a little more health, and killing a staggered enemy heals you) plus a Legend increase.",
+   "final_fight": "None; only a Mongol ambush.",
+   "conflicts": "’minor’ Legend increase, PowerPyx/Fextralife say ’moderate’. You can collect keys before talking to Yamato, but must speak to him to get the armor."
+  },
+  {
+   "name": "The Spirit of Yarikawa’s Vengeance",
+   "region": "Toyotama (Act 2)",
+   "act_requirement": "Act 2, after ’A New Horizon’.",
+   "musician_location": "Yarikawa, surrounded by listeners",
+   "steps": [
+    "Hear Yamato’s tale in Yarikawa.",
+    "Search Old Yarikawa for white smoke (northwest, by a bridge) and take the scroll offering.",
+    "Head southwest to a burning Mongol camp, inspect the horse, the shield soldier and the man on the ground, then break open the prisoner’s cage.",
+    "Find the next white smoke (southwest) and its scroll, then visit the nearby survivor camp.",
+    "Follow Heitaro up the hill to a grave; then check the smoke in the middle of the circle (no offering this time).",
+    "Follow sounds of fighting west to a house; squeeze in through the back and examine the banner, offerings, helmet rug and scrolls.",
+    "Find the last smoke (north edge) and read the ominous scroll.",
+    "Go to the Garden of the Gods (southeast, firefly-filled grassland), read the second ominous scroll and duel the spirit."
+   ],
+   "clue_points_to": "No painting: white smoke plumes and scroll offerings around Old Yarikawa lead to the Garden of the Gods.",
+   "reward": "Dance of Wrath (Mythic Art): L1 + R1 (PS); costs 3 Resolve; three linked unblockable heavy strikes, steer each with the left stick to hit different targets; kills can terrify. Also a sword kit and a moderate Legend increase.",
+   "final_fight": "The Spirit of Yarikawa (a woman swordfighter). Parry early in her strings and counter; dodge unblockables. Heavenly Strike helps chip her down. At low health you’re prompted to finish with Dance of Wrath (L1 + R1).",
+   "conflicts": "None significant."
+  },
+  {
+   "name": "The Undying Flame",
+   "region": "Kamiagata (Act 3)",
+   "act_requirement": "Act 3. rumor from a peasant after liberating Kawachi Whaling Village; once Jogaku Temple area is reachable.",
+   "musician_location": "Foot of Mount Jogaku (Jogaku area)",
+   "steps": [
+    "Hear the tale of the Way of the Flame at the base of Mount Jogaku.",
+    "Climb the mountain in the freezing cold, hopping between campfires to warm up (cold meter resets at each fire).",
+    "Shoot the wolves from range (headshots), grapple across gaps, light the unlit fires with the interact button.",
+    "Sneak or fight past the bear near the end of the climb.",
+    "At the dojo, talk to Bettomaru, then pick up the stone in the dueling ring to start the duel.",
+    "After the duel, descend and speak to Yamato."
+   ],
+   "clue_points_to": "No painting; the campfire trail is the guide.",
+   "reward": "Way of the Flame (Mythic Art): coat the katana with Incendiary Oil so strikes set enemies alight (uses Incendiary Oil, a ghost tool). Also the Izanami’s Grief sword kit, the ’Purity of War’ mask and a moderate Legend increase.",
+   "final_fight": "Bettomaru: his burning sword makes his attacks unblockable and sets you on fire. Keep distance and roll, parry when the flame goes out. Midway you gain Way of the Flame and can turn it on him.",
+   "extras": "a Sashimono Banner is on the dojo roof (climb to second floor, out the window).",
+   "conflicts": "Way of the Flame Resolve cost not confirmed by two sources (not recorded). Mask/banner extras are GameSpot only."
+  },
+  {
+   "name": "The Legend of Black Hand Riku",
+   "region": "Iki Island",
+   "act_requirement": "After the Iki main tale ’A Raider’s Return’ (which unlocks Fune’s Refuge).",
+   "musician_location": "No musician: storyteller Kashira at Fune’s Refuge (raider hideout).",
+   "steps": [
+    "Talk to Kashira at Fune’s Refuge, then leave through the big gate.",
+    "Climb Mount Takenotsuji and find Minato, held by enemies; kill the shaman first, then archers, then melee, and free her.",
+    "Sit at Minato’s campfire until night (moonlight reveals the path).",
+    "Go to the northeast coast, drop from the cliffs into the glowing water (deep water = no fall damage) and swim north to the cave.",
+    "Inside the dark cave, shoot fire arrows at braziers for light, and pull barricades down with the grappling hook (hold R2, then L2).",
+    "Duel Black Hand Riku in the ’Pit of Darkness’ at the end of the cave.",
+    "Grapple down the last barricade to exit; Kashira and his men ambush you outside. Beat them to finish."
+   ],
+   "clue_points_to": "No painting; Minato’s directions and the moonlit glowing water lead to Riku’s lair on the northeast coast.",
+   "reward": "Sarugami Armor + Sarugami Helmet. The armor reworks parry/dodge: normal parries are replaced by a stronger perfect-parry counter chain, the perfect-parry/dodge window is wider, and perfect dodges hurt nearby foes. Moderate Legend increase.",
+   "final_fight": "Black Hand Riku: chains several attacks, so one dodge may not be enough. Parry blue-glint strikes, dodge red-glint ones, and attack only after he finishes a string. Kashira’s ambush afterwards is a good place to practise perfect parries with the new armor.",
+   "conflicts": "Minato is in a high area but not the summit; center/top of the mountain search area."
+  },
+  {
+   "name": "The Legacy of Kazumasa Sakai",
+   "region": "Iki Island",
+   "act_requirement": "Available once you discover its start in the open world (blue icon appears when near).",
+   "musician_location": "No musician: storyteller Jiro at the Sheltered Campsite on the east shore by Zasho Bay. Tip: don’t wear the Sakai Clan Armor or the villagers run off.",
+   "steps": [
+    "Sit by the campfire for Jiro’s story; Jin objects to the tale about his father and gets thrown out.",
+    "Sneak back in: crawl under the wreck on the left and creep behind the two people to eavesdrop (getting spotted resets you).",
+    "Head to the ship graveyard in Zasho Bay; the armor is on the Sakai-flagged wreck (easternmost) sitting on rocks.",
+    "Platforming puzzle: swim and climb wrecks, pull masts down and roll a hull with the grappling hook, cross ropes, and time jumps to the rocks just after a wave breaks.",
+    "Grab the high grapple point and take the horse armor from the wreck.",
+    "Charge through several Mongol waves on horseback (hold L1) to test it, then talk to the survivors."
+   ],
+   "clue_points_to": "No painting; the story points to the wreck-strewn waters of Zasho Bay.",
+   "reward": "Sakai Horse Armor: stronger horse charge (more damage) and less chance of being knocked off when your horse is hit; moderate Legend increase.",
+   "final_fight": "None; only Mongol waves on the beach.",
+   "conflicts": "None significant."
+  }
+ ],
+ "sources": [
+  "https://ghostoftsushima.wiki.fextralife.com/Dance+of+Wrath",
+  "https://ghostoftsushima.wiki.fextralife.com/Heavenly+Strike",
+  "https://ghostoftsushima.wiki.fextralife.com/Mythic+Tales",
+  "https://ghostoftsushima.wiki.fextralife.com/Tales+of+Iki",
+  "https://ghostoftsushima.wiki.fextralife.com/The+Six+Blades+of+Kojiro",
+  "https://sportskeeda.com/esports/how-unlock-way-flame-mythic-technique-ghost-tsushima",
+  "https://www.gamepressure.com/ghost-of-tsushima/mythical-techniques/z2d752",
+  "https://www.gamepressure.com/ghost-of-tsushima/the-legacy-of-kazumasa-sakai/z0ee5a",
+  "https://www.gamepressure.com/ghost-of-tsushima/the-legend-of-black-hand-riku/z8ee59",
+  "https://www.gamespot.com/articles/ghost-of-tsushima-guidehow-to-finish-all-of-the-my/1100-6479680/",
+  "https://www.powerpyx.com/ghost-of-tsushima-how-to-get-all-mythic-combat-arts/",
+  "https://www.powerpyx.com/ghost-of-tsushima-the-curse-of-uchitsune-walkthrough/",
+  "https://www.powerpyx.com/ghost-of-tsushima-the-heavenly-strike-walkthrough/",
+  "https://www.powerpyx.com/ghost-of-tsushima-the-legacy-of-kazumasa-sakai-walkthrough/",
+  "https://www.powerpyx.com/ghost-of-tsushima-the-legend-of-black-hand-riku-walkthrough/",
+  "https://www.powerpyx.com/ghost-of-tsushima-the-legend-of-tadayori-walkthrough/",
+  "https://www.powerpyx.com/ghost-of-tsushima-the-six-blades-of-kojiro-walkthrough/",
+  "https://www.powerpyx.com/ghost-of-tsushima-the-spirit-of-yarikawas-vengeance-walkthrough/",
+  "https://www.powerpyx.com/ghost-of-tsushima-the-unbreakable-gosaku-walkthrough/",
+  "https://www.powerpyx.com/ghost-of-tsushima-the-undying-flame-walkthrough/",
+  "https://www.pushsquare.com/guides/ghost-of-tsushima-all-techniques-and-best-techniques-to-learn",
+  "https://www.thegamer.com/ghost-of-tsushima-six-blades-of-kojiro-mythic-tale-walkthrough-drowning-marsh/"
+ ]
+}

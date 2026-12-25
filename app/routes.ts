@@ -23,6 +23,9 @@ export default [
     route('call-of-duty-mobile', 'routes/codm/tool.tsx', { id: 'codm-lobby' }),
     ...CODM_PAGES.map(p => route(p.slice(1), 'routes/codm/tool.tsx', { id: 'codm' + p.slice('/call-of-duty-mobile'.length).replace(/\//g, '-') })),
   ]),
+  layout('routes/mgs/layout.tsx', [
+    route('metal-gear', 'routes/mgs/lobby.tsx', { id: 'mgs-lobby' }),
+  ]),
   layout('routes/cr/layout.tsx', [
     route('clash-royale', 'routes/cr/tool.tsx', { id: 'cr-lobby' }),
     ...CR_PAGES.map(p => route(p.slice(1), 'routes/cr/tool.tsx', { id: 'cr' + p.slice('/clash-royale'.length).replace(/\//g, '-') })),
@@ -95,6 +98,11 @@ export default [
   ]),
   layout('routes/got/layout.tsx', [
     route('ghost-of-tsushima', 'routes/got/lobby.tsx', { id: 'got-lobby' }),
+    route('ghost-of-tsushima/map', 'routes/got/map.tsx', { id: 'got-map' }),
+    route('ghost-of-tsushima/tools', 'routes/got/tools.tsx', { id: 'got-tools' }),
+    route('ghost-of-tsushima/tools/mythic-tales', 'routes/got/tools/mythic-tales.tsx', { id: 'got-tool-mythic-tales' }),
+    route('ghost-of-tsushima/tools/shrines', 'routes/got/tools/shrines.tsx', { id: 'got-tool-shrines' }),
+    route('ghost-of-tsushima/tools/duels', 'routes/got/tools/duels.tsx', { id: 'got-tool-duels' }),
   ]),
   layout('routes/gi/layout.tsx', [
     route('genshin-impact', 'routes/gi/tool.tsx', { id: 'gi-lobby' }),

@@ -116,8 +116,8 @@
    "card": { "name": "Life is Strange", "cover": "/icons/covers/life-is-strange.webp", "soon": true }},
 
  {"name": "# Metal Gear Solid",
-   "icon": "/icons/mgs.jpg",
-   "card": { "name": "Metal Gear Solid V", "cover": "/icons/covers/metal-gear-solid.webp", "soon": true }},
+   "icon": "/aaa/metal-gear/icon.webp", "link": "/metal-gear/",
+   "card": { "name": "Metal Gear Solid", "cover": "/aaa/metal-gear/cover.webp", "tile": "/aaa/metal-gear/tile.webp" }},
 
  {"name": "# Spider Man",
    "icon": "/icons/spiderman.jpg",

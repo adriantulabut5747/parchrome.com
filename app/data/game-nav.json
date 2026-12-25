@@ -578,6 +578,12 @@
       ]}
     ]
   },
+  "metal-gear": {
+    "name": "Metal Gear", "home": "/metal-gear/",
+    "groups": [
+      { "name": "Lobby", "link": "/metal-gear/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] }
+    ]
+  },
   "articles-coc": {
     "_note": "Articles section, Clash of Clans pages (and /articles/ while CoC has the newest article). Bottom nav: All · this game · More · related game · Search (Adrian's layout). Another game's articles get their own 'articles-<game>' key; related pairs are in articles.json games.",
     "name": "Articles",
@@ -1006,16 +1012,9 @@
       },
       {
         "name": "Map",
+        "link": "/ghost-of-tsushima/map",
         "icon": "<path d=\"M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5-5.5 2.5zM9 4v13.5M15 6.5V20\"/>",
-        "pages": [
-          {
-            "name": "Map",
-            "link": "",
-            "icon": "<path d=\"M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5-5.5 2.5zM9 4v13.5M15 6.5V20\"/>",
-            "sub": "Every fox den, hot spring and bamboo strike.",
-            "soon": true
-          }
-        ]
+        "pages": []
       },
       {
         "name": "Tools",
@@ -1023,24 +1022,21 @@
         "pages": [
           {
             "name": "Legends Solved",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/mythic-tales",
             "icon": "<path d=\"M7 4h11v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h12v1a3 3 0 0 0 3 3M7 4a2 2 0 0 0-2 2v10M10 8h5M10 11.5h5\"/>",
-            "sub": "Every Mythic Tale: the drawing, the place, each step and the reward.",
-            "soon": true
+            "sub": "Every Mythic Tale: the drawing, the place, each step and the reward."
           },
           {
             "name": "Shrine Climbs",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/shrines",
             "icon": "<path d=\"M3 6.5c6 1 12 1 18 0M5 10h14M7 6.8V20M17 6.8V20M12 7v3\"/>",
-            "sub": "All 17 Shinto shrines: the way up and the charm at the top.",
-            "soon": true
+            "sub": "All 17 Shinto shrines: the way up and the charm at the top."
           },
           {
             "name": "Duels",
-            "link": "",
+            "link": "/ghost-of-tsushima/tools/duels",
             "icon": "<path d=\"M4 4l11 11M15 15l2.5-.5L20 17l-3 3-2.5-2.5zM20 4 9 15M9 15l-2.5-.5L4 17l3 3 2.5-2.5z\"/>",
-            "sub": "All 25 duels and the Iki fights: best stance and one tip each.",
-            "soon": true
+            "sub": "All 25 duels and the Iki fights: best stance and one tip each."
           },
           {
             "name": "Stances",
