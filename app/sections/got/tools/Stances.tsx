@@ -1,7 +1,7 @@
 // Stances: tap the enemy in front of you and see the stance that breaks it, with your own buttons to switch.
 import { useState } from 'react';
 import { Btn, Controls, Section, Seg } from '~/sections/aaa';
-import { ART, GotPage, sources } from '../core';
+import { ART, GotPage, Ico, sources } from '../core';
 import SRC from '../data/sources.json';
 
 type Foe = 'sword' | 'shield' | 'spear' | 'brute';
@@ -20,14 +20,21 @@ const STANCES = [
     moves: [['Heavy Strike', 'Three heavy attacks: two kicks and a slam from above.'], ['Spinning Strike', 'Hold the heavy attack for a wide spin that staggers a group.']] },
 ];
 
+/** The enemy's weapon, drawn by us. */
+const WEAPON: Record<Foe, string> = {
+  sword: 'M5 19 17 7l1.5-3.5L22 2l-1.5 3.5L17 7M5 19l-2 2M4 15l5 5',
+  shield: 'M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6zM12 3v18M4.5 11.5h15',
+  spear: 'M4 20 16 8M16 8l1-4.5L21 3l-.5 4L16 8M6.5 15.5l2 2',
+  brute: 'M4 20l9-9M11 6.5l6.5 6.5 3-3L14 3.5zM8.5 9l6.5 6.5',
+};
 const PLURAL: Record<Foe, string> = { sword: 'swordsmen', shield: 'shieldmen', spear: 'spearmen', brute: 'brutes' };
 
 export function Stances() {
   const [foe, setFoe] = useState<Foe>('sword'), s = STANCES.find(x => x.foe === foe)!;
   return (
-    <GotPage title="Stances" art={ART('lilies')} intro="Stone, Water, Wind and Moon: which enemy each one breaks, and your buttons to switch in a blink." sources={sources(SRC.stances)}>
+    <GotPage title="Stances" art={ART('autumn')} intro="Stone, Water, Wind and Moon: which enemy each one breaks, and your buttons to switch in a blink." sources={sources(SRC.stances)}>
       <Section id="pick" title="Who is in front of you?" sub="Tap the enemy. The stance that breaks it comes up with your buttons.">
-        <Seg label="Enemy" items={STANCES.map(x => [x.foe, x.enemy] as const)} value={foe} pick={setFoe} />
+        <Seg label="Enemy" className="got-seg-i" items={STANCES.map(x => [x.foe, <><Ico d={WEAPON[x.foe]} />{x.enemy}</>] as const)} value={foe} pick={setFoe} />
         <article className="aa-box got-stance" aria-live="polite">
           <header><small>Use</small><h3>{s.name} stance</h3><Btn ps={s.ps} pc={s.pc} /></header>
           <p>{s.breaks}</p>

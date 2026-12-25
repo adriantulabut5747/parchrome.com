@@ -43,7 +43,7 @@ export function Armor() {
   const [style, setStyle] = useState<Style>('stealth'), p = PICKS[style];
   const go = (w: string) => w === 'map' ? `${HOME}/map` : `${HOME}/tools/${w}`;
   return (
-    <GotPage title="Armor & charms" art={ART('ride')} intro="Tell us how you fight and get the set and charms for it. Then every armor set, where it comes from, and the charms worth a slot." sources={sources([...SRC.armor, ...SRC.charms])}>
+    <GotPage title="Armor & charms" art={ART('bamboo')} intro="Tell us how you fight and get the set and charms for it. Then every armor set, where it comes from, and the charms worth a slot." sources={sources([...SRC.armor, ...SRC.charms])}>
       <Section id="pick" title="How do you play?" sub="Our pick for each style, from what the sets do.">
         <Seg label="Your style" items={[['stealth', 'Sneaky'], ['bow', 'Bow'], ['melee', 'Sword'], ['lethal', 'Lethal']] as const} value={style} pick={setStyle} />
         <article className="aa-box got-stance" aria-live="polite">

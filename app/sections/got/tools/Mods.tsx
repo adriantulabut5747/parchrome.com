@@ -35,7 +35,7 @@ const PACKS: ModPack[] = [
 
 export function Mods() {
   return (
-    <GotPage title="Mods" art={ART('lilies')} intro="The best rated mods for the PC version, with what each one needs and how to put it in. Two ready packs come first." sources={sources(SRC.mods)}>
+    <GotPage title="Mods" art={ART('flute')} intro="The best rated mods for the PC version, with what each one needs and how to put it in. Two ready packs come first." sources={sources(SRC.mods)}>
       <Section id="note" title="Few mods, and that's fine" sub="There are no official mod tools. Most mods are picture presets, file swaps and new colors for armor.">
         <ul className="aa-tips got-rules">
           <li className="aa-box"><b>Copy your save first</b><p>Before any mod, copy the save folder somewhere safe. Our <a {...to(`${HOME}/tools/save-files`)}>save files page</a> shows where it is.</p></li>

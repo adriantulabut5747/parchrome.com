@@ -8,6 +8,9 @@ const SOURCES = [
   ['Maxroll: Golden Seeds', 'https://maxroll.gg/elden-ring/guides/golden-seed-locations'], ['Game Checklists: Golden Seeds', 'https://game-checklists.com/elden-ring/all-golden-seeds/'],
   ['Prima Games: fragments and spirit ashes', 'https://primagames.com/gaming/all-scadutree-fragment-and-revered-spirit-ash-locations-in-elden-ring-shadow-of-the-erdtree'], ['Gameranx: fake walls', 'https://gameranx.com/features/id/292789'],
   ['Dot Esports: fake walls', 'https://dotesports.com/general/news/all-illusory-wall-locations-in-elden-ring'], ['Dot Esports: the best order', 'https://dotesports.com/general/news/best-progression-route-and-boss-order-in-elden-ring'],
+  ['GameSkinny: Larval Tears', 'https://www.gameskinny.com/tips/elden-ring-where-to-find-all-larval-tears/'], ['Prima Games: Larval Tears in the expansion', 'https://primagames.com/gaming/all-larval-tear-locations-in-elden-ring-shadow-of-the-erdtree'],
+  ['GamesRadar: Deathroot', 'https://www.gamesradar.com/elden-ring-deathroot-locations-gurranq'], ['Gamer Guides: Ancient Dragon Smithing Stones', 'https://www.gamerguides.com/elden-ring/guide/smithing-stones/ancient-dragon-smithing-stones/where-to-find-all-ancient-dragon-smithing-stones'],
+  ['Gamer Guides: the Somber ones', 'https://www.gamerguides.com/elden-ring/guide/smithing-stones/somber-ancient-dragon-smithing-stones/where-to-find-all-somber-ancient-dragon-smithing-stones'],
   ['GamerTweak: level for each area', 'https://gamertweak.com/recommended-level-elden-ring'], ['CharlieIntel: levels, with the expansion', 'https://charlieintel.com/games/elden-ring-progression-best-route-recommended-levels-311691'],
 ] as const;
 

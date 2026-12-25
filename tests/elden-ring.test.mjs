@@ -117,11 +117,19 @@ test('a later quest step means the ones before it', async () => {
   q.s.forEach((s, i) => { if (!s.o && i < +late.split('-')[2]) assert.ok(got.has(`q-ranni-${i + 1}`), 'step ' + (i + 1)); });
 });
 test('no item is on the map twice', () => {
-  const ids = [...json('pins.json').map(p => p.id), ...json('gearpins.json').map(p => p[0]), ...json('books.json').pins.map(p => p[0])];
+  const ids = [...json('pins.json').map(p => p.id), ...json('gearpins.json').map(p => p[0]), ...json('books.json').pins.map(p => p[0]), ...json('rare.json').map(p => p[0])];
   assert.equal(new Set(ids).size, ids.length);
   // a legendary item's pin carries the item's own id, so one tick counts on the map, in the lists and in the save check
   const legends = json('pins.json').filter(p => p.kind === 'legend').map(p => p.id);
   assert.equal(legends.length, 17); for (const id of legends) assert.ok(IDS.f[id], id);
+});
+test('every Larval Tear, Deathroot and last smithing stone has its pin and its mark in the save', () => {
+  const rows = json('rare.json'), n = kind => rows.filter(r => r[1] === kind).length, pins = new Set(json('pins.json').map(p => p.id)), quests = new Set(json('quests.json').map(q => q.id));
+  assert.deepEqual([n('larval'), n('deathroot'), n('stones')], [26, 9, 36]); // the Mimic Tear gives two tears, Senessax two stones
+  for (const [id, , , x, y, name, how, , more] of rows) {
+    assert.ok(IDS.f[id], id); assert.ok(x > 0 && x < 1 && y > 0 && y < 1, id); assert.ok(how.length > 30 && !/undefined|\.$/.test(how), name);
+    const [, pin, quest] = more?.[1].match(/pin=(.+)|quests#(.+)/) ?? []; if (pin) assert.ok(pins.has(pin), pin); if (quest) assert.ok(quests.has(quest), quest);
+  }
 });
 test('what you can carry matches both wikis', async () => {
   const { carry } = await import('../app/sections/eld/level.ts');

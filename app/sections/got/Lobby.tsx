@@ -2,7 +2,7 @@
 // the stores and Sony's pictures.
 import { Challenge, Facts, Gallery, GuideCards, Hero, Section, Specs, Stops, Stores, Tips, ToolIndex } from '~/sections/aaa';
 import { gameNav } from '~/shell/nav';
-import { ART, GOT, GotPage, HOME, P, PHOTOS, pic, SONY, sources } from './core';
+import { ART, GOT, GotPage, HOME, PHOTOS, pic, SONY, sources } from './core';
 import SRC from './data/sources.json';
 import { GUIDE_CARDS } from './guides/list';
 /** Only pages that are built: a menu row without a link is still coming. */
@@ -52,7 +52,7 @@ export function Lobby() {
         </ul>
       </Section>
       <Section id="get" title="Get the game" sub="The official stores only. Every one sells the Director’s Cut with Iki Island."><Stores stores={STORES} /></Section>
-      <Section id="photos" title="Photos" sub="Sony’s own pictures, captured on PS5. The last one is Iki Island."><Gallery pics={PHOTOS.filter(x => !x.src.includes(P.duel) && !x.src.includes(P.ride))} credit={SONY} /></Section>
+      <Section id="photos" title="Photos" sub="Sony’s own pictures, most from Sucker Punch’s Photo Mode gallery. The last one is Iki Island."><Gallery pics={PHOTOS} credit={SONY} /></Section>
     </GotPage>
   );
 }

@@ -88,7 +88,7 @@ export function Areas() {
           <thead><tr><th scope="col">Stone</th><th scope="col">Normal weapons to</th><th scope="col">Somber weapons to</th></tr></thead>
           <tbody>{STONES.map(([n, a, b]) => <tr key={n}><th scope="row">{/\d/.test(n) ? `Smithing Stone [${n}]` : `${n} Smithing Stone`}</th><td>{a || <span className="eld-no">not used</span>}</td><td>{b}</td></tr>)}</tbody>
         </table></div>
-        <p className="aa-note">Somber weapons use Somber Smithing Stones, one for each level. The table in the Church of Elleh goes up to +3. Hewg at Roundtable Hold does the rest.</p>
+        <p className="aa-note">Somber weapons use Somber Smithing Stones, one for each level. The table in the Church of Elleh goes up to +3. Hewg at Roundtable Hold does the rest. The Ancient Dragon ones have <a className="aa-link" {...to('/elden-ring/map?kind=stones')}>their own pins on the map</a>.</p>
         <div className="eld-gap"><Bells /></div>
       </Section>
       <Section id="whetblades" title="Whetblades" sub="They change what a normal weapon grows with. Magic for a mage, Heavy for a strong arm, Blood for bleed."><Things list={WHET} /></Section>

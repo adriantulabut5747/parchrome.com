@@ -27,7 +27,7 @@ const mats = (lv: Lv[]) => (Object.keys(NAME) as Mat[]).filter(m => lv.some(([, 
 export function Upgrades() {
   const [g, setG] = useState<Gear>('katana'), gear = GEAR[g], cols = mats(gear.lv), all = sum(gear.lv);
   return (
-    <GotPage title="Upgrade costs" art={ART('bridge')} intro="Every level of your katana, tanto, bows and armor: what it costs, what it adds up to, and who sells it." sources={sources(SRC.upgrades)}>
+    <GotPage title="Upgrade costs" art={ART('swords')} intro="Every level of your katana, tanto, bows and armor: what it costs, what it adds up to, and who sells it." sources={sources(SRC.upgrades)}>
       <Section id="costs" title="Pick what to upgrade" sub="Costs for each level, then the total from the first level to the last.">
         <Seg label="Gear" items={(Object.keys(GEAR) as Gear[]).map(k => [k, GEAR[k].name.split(' or ')[0]] as const)} value={g} pick={setG} />
         <div className="aa-box got-cost" aria-live="polite">

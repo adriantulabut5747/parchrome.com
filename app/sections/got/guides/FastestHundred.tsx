@@ -1,12 +1,12 @@
 import { Steps } from '~/sections/aaa';
-import { ART, Go, GotGuide } from '../core';
+import { ART, Fig, Go, GotGuide } from '../core';
 
 const FULL: [string, string][] = [['Side tales', '61'], ['Mythic Tales', '7'], ['Duels', '25'], ['Fox dens', '49'], ['Hot springs', '18'], ['Bamboo strikes', '16'], ['Shinto shrines', '16'], ['Haiku', '19'], ['Lighthouses', '8'], ['Hidden altars', '10'], ['Dye merchants', 'both']];
 const PART: [string, string][] = [['Vanity gear', '30'], ['Records', '20'], ['Mongol artifacts', '20'], ['Singing crickets', '5'], ['Pillars of Honor', '1'], ['Gifts', '10']];
 
 export function FastestHundred() {
   return (
-    <GotGuide title="The fastest 100%" art={ART('ride')} sources={[66, 52, 67, 61]}
+    <GotGuide title="The fastest 100%" art={ART('rider')} sources={[66, 52, 67, 61]}
       intro="The order that wastes nothing, what the platinum really needs, and what you can leave half done."
       lead={<p><b>In short:</b> nothing can be missed, no trophy asks for a difficulty, and several collectibles only need part of the total. Play the story, free every area to clear the fog, then sweep up.</p>}
       parts={[
@@ -20,7 +20,7 @@ export function FastestHundred() {
           ]} />
           <p>Lighthouses can only all be lit once you reach Act 3, so leave the last of them for the north.</p>
         </> },
-        { id: 'all', title: 'What you need all of', body: <table><tbody>{FULL.map(([a, b]) => <tr key={a}><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody></table> },
+        { id: 'all', title: 'What you need all of', body: <><Fig k="foxden" /><table><tbody>{FULL.map(([a, b]) => <tr key={a}><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody></table></> },
         { id: 'part', title: 'What you only need part of', body: <>
           <table><tbody>{PART.map(([a, b]) => <tr key={a}><th scope="row">{a}</th><td>{b}</td></tr>)}</tbody></table>
           <p>Sashimono banners count for no trophy at all.</p>

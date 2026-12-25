@@ -487,7 +487,7 @@ Nothing here is for GTA Online, and there is nothing about GTA 6.
 and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, status in `docs/triple-a/ghost-of-tsushima.md`.
 
 - Pictures are Sony's own PlayStation Store and PlayStation Blog screenshots, cut free of their black film bars and kept in
-  `public/aaa/ghost-of-tsushima/photos/` (full size and `-s` for cards; `pic()` in `sections/got/core.tsx`), credited on the page. No official map picture exists, so the four map boards in `public/aaa/ghost-of-tsushima/map/`
+  `public/aaa/ghost-of-tsushima/photos/` (full size and `-s` for cards; `pic()`, `Fig` and the list `KEYS` in `sections/got/core.tsx`), credited on the page: Store pictures, Sucker Punch's Photo Mode gallery and the Legends art. Our own drawings of each material are in `public/aaa/ghost-of-tsushima/icons/`. No official map picture exists, so the four map boards in `public/aaa/ghost-of-tsushima/map/`
   are our own, drawn by `python3 scripts/got-map.py` from `sections/got/data/places.json`, which also writes `pins.json`.
 - Every fact sits in `sections/got/data/` with its sources (`sources.json`); each page lists them at the bottom.
 - Your own screenshots: drop `app/sections/aaa/shots/ghost-of-tsushima/<name>.webp`; the names are in
@@ -506,10 +506,10 @@ and 28 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, s
 
 - **The data** is in `sections/eld/data/`, worked out from the game's own tables and checked against guides: `pins.json` (graces, bosses,
   seeds, fake walls and more), `gear.json` (every weapon, armor set, talisman, Ash of War, spirit and spell, with where to find it), `gearpins.json`,
-  `books.json`, `bosses.json`, `quests.json`, `whatfor.json`, `saveids.json` (the mark each thing leaves in a save), `spots.json` (the
+  `books.json`, `rare.json` (Larval Tears, Deathroot, the last smithing stones), `bosses.json`, `quests.json`, `whatfor.json`, `saveids.json` (the mark each thing leaves in a save), `spots.json` (the
   little maps on puzzle cards), `ar.json` (the numbers behind weapon damage). Change a line there and every page that shows it follows.
 - **Pins** have fixed names, used in links (`/elden-ring/map?pin=<name>`), in ticks and in the save check: `g` + number is a grace, `b` a boss,
-  `s` a seed, `z…` a puzzle, `iw-` `iar-` `it-` `ia-` `is-` `im-` an item. Never rename one, or people lose that tick.
+  `s` a seed, `z…` a puzzle, `iw-` `iar-` `it-` `ia-` `is-` `im-` an item, `ol-` a Larval Tear, `od-` Deathroot, `oa-` `oz-` a last smithing stone. Never rename one, or people lose that tick.
 - **Spoilers**: only three bosses are hidden until asked for (`veil` in `bosses.json`). `{{…}}` in a text covers those words.
 - **Save check** (`save.ts`, `check.ts`) reads the file on the device and never sends it. It takes a PC save (`.sl2`, or Seamless
   Co-op's `.co2`). Its ticks are the map's ticks (`pc-aaa-elden-ring-found`).

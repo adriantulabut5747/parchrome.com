@@ -1,4 +1,4 @@
-import { ART, Go, GotGuide } from '../core';
+import { ART, Fig, Go, GotGuide } from '../core';
 
 const ALLIES: [who: string, tales: string, last: string, gets: string, trophy: string][] = [
   ['Sensei Ishikawa', '8 tales, from The Sensei and the Student', 'Laid to Rest', 'A ranged charm and a half bow dye', 'The Unbending Archer'],
@@ -10,11 +10,11 @@ const ALLIES: [who: string, tales: string, last: string, gets: string, trophy: s
 
 export function TalesAndAllies() {
   return (
-    <GotGuide title="Tales and allies" art={ART('lilies')} sources={[60, 47, 46, 56, 62, 18, 30, 22, 63, 49, 64, 21, 65, 23, 20]}
+    <GotGuide title="Tales and allies" art={ART('ishikawa')} sources={[60, 47, 46, 56, 62, 18, 30, 22, 63, 49, 64, 21, 65, 23, 20]}
       intro="Every ally’s chain of tales, what the last one gives, and how many tales there are in all."
       lead={<p><b>In short:</b> Tsushima has 61 side tales and 7 Mythic Tales; Iki adds 9 main, 7 side and 2 Mythic Tales. Each ally’s last tale gives a charm and a lot of Legend, and silk for your armor comes from these tales.</p>}
       parts={[
-        { id: 'allies', title: 'Each ally’s tales', body: <>
+        { id: 'allies', title: 'Each ally’s tales', body: <><Fig k="traveler" />
           <table>
             <thead><tr><th scope="col">Ally</th><th scope="col">The last tale gives</th><th scope="col">Trophy</th></tr></thead>
             <tbody>{ALLIES.map(([w, , last, g, tr]) => <tr key={w}><th scope="row">{w}</th><td>{last}: {g}</td><td>{tr}</td></tr>)}</tbody>
