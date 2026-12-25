@@ -1,8 +1,8 @@
-"""Snake Eater Delta: draws the area plates of plates.py on six boards, in story order, and puts the places of delta.py on them."""
+"""Snake Eater Delta: draws the area plates of plates.py on seven boards, in story order, and puts the places of delta.py on them."""
 import json, math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from draw import DATA, F, LABEL, WHITE, BANDS, grid, noise, save, spread, title, wrap
+from draw import DATA, F, LABEL, WHITE, BANDS, grid, noise, save, smooth, spread, title, wrap
 from plates import P, SHEETS
 import delta as D
 
@@ -33,7 +33,7 @@ def picture(p, w, h):
     lg.line(pts, fill=255, width=int(74 * k), joint='curve')
   for poly in p.get('land', []): lg.polygon(shape(poly), fill=255)
   for pts, wide in p.get('paths', []):
-    q = [to(a) for a in pts]; r = wide * k / 2; lg.line(q, fill=255, width=int(wide * k), joint='curve')
+    q = [to(a) for a in (smooth(pts, 3) if len(pts) > 2 else pts)]; r = wide * k / 2; lg.line(q, fill=255, width=int(wide * k), joint='curve')
     for x, y in q: lg.ellipse([x - r, y - r, x + r, y + r], fill=255)
   if cave:
     img = Image.new('RGB', (w2, h2), (19, 20, 24)); g = ImageDraw.Draw(img)

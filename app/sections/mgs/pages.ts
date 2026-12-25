@@ -13,4 +13,6 @@ export const notFor = (w: Which) => rows('Tools').map(p => p.link!).filter(l => 
 export const hasTools = () => rows('Tools').length > 0;
 /** The banner's two keys: only pages that are built. */
 export const heroKeys = () => [...(hasTools() ? [['Browse tools', T] as const] : []), ...((gameNav[MG]?.groups ?? []).some(g => g.name === 'Map') ? [['Open the map', HOME + '/map'] as const] : [['About the game', '#facts'] as const])];
+/** A tool page that is built: a pin or a card links only to those. */
+export const isTool = (href: string) => !href.startsWith(T) || rows('Tools').some(p => p.link === href.split(/[?#]/)[0]);
 export const isLive = (href: string) => rows('Guides').some(p => p.link === href);
