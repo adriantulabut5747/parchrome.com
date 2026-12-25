@@ -400,6 +400,8 @@
   .eld-page .aa-tips:not(:has(> li:nth-child(3n):last-child)) > li:nth-child(odd):last-child { grid-column: 1 / -1; }
   .eld-page .aa-cards:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+/* nine cards stay three by three on a tablet too */
+@container aa (min-width: 560px) { .eld-page .aa-cards:has(> li:nth-child(9):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* the Lobby on a smaller PC: the ring moves right and the words stay left of it, never over the light */
 @media (min-width: 971px) {
