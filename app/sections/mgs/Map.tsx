@@ -62,7 +62,7 @@ const COPY = {
     note: 'Konami only printed these maps on paper, so the boards are our own: roads, bases and guard posts sit where they do in the game. The Mother Base board shows which platform is which. Yours has its own shape.',
     count: 'These have no spot on the map. They come from what you do.',
     counted: [['9', 'Blueprints from dispatch missions', 'Send a combat team from the iDroid. Each one comes with a “key” dispatch mission.'], ['2', 'Blueprints we can’t place', 'The Stun Arm and the infrared sensor. Guides name no exact spot, so we left them off the map.'], ['11', 'Key items for feats', 'Finish all missions, get S ranks, or extract enough people. No place to visit.'], ['4', 'Tapes from the story', 'Heavens Divide, Quiet’s Theme, Sins of the Father and The Man Who Sold the World come with missions.']],
-    lose: ['Quiet can leave for good', 'Take her alive in Mission 11 and let her join. Much later, once your bond is full, Mission 45 can take her away. Read the Quiet guide before you start it.'],
+    lose: ['Quiet can leave', 'Take her alive in Mission 11 and let her join. Much later, once your bond is full, Side Op 150 leads into Mission 45 and she is gone. Build her best gear before it. She comes back if you finish Mission 11 again six to eight times.'],
   },
   delta: {
     intro: 'Area by area in story order: all 64 frogs, all 64 ducks, the secret films, camos, face paints, weapons, gear and food.',
