@@ -59,6 +59,9 @@ React (not on today's site) go in `app/legacy/added.json`: each borrows the
 layout settings of a page in its section and gets its own address, title and
 description. `app/legacy/allPages.ts` puts both lists together.
 
+On a computer that never had the site, run `node scripts/fill-public.mjs` after `import-old`: it adds the 2,200 pictures and
+the newer files (Town Hall 19, two game icons) that only Adrian's own `public/` had, from his last push of the test site.
+
 ### GitHub Pages test site
 
 The test site lives at https://adriantulabut5747.github.io/parchrome.com/, under
