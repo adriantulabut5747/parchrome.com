@@ -1,6 +1,6 @@
 // Tools: every weapon, talisman, Ash of War, Spirit Ash and spell: where it is, what it needs, and whether you can use it.
 import { useEffect, useState } from 'react';
-import { Icon, Key, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
+import { forgetScroll, Icon, Key, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Done, Hurt, Hurts, Pic, PinGo, Row, Tick, useFind } from './bits';
 import { Choose, options } from './Choose';
 import { CHECKED, ELD } from './data';
@@ -55,7 +55,7 @@ function List() {
   const t = useTicks(), [open] = useSpoilers(), [mine] = useMine(), f = useFind(GEAR, text);
   const [kind, setKind] = useState<Kind | ''>(''), [type, setType] = useState(''), [status, setStatus] = useState(''), [place, setPlace] = useState<(typeof PLACE)[number][0]>('');
   const [fit, setFit] = useState(false), [miss, setMiss] = useState(false), [n, setN] = useState(STEP);
-  useEffect(() => { const q = new URLSearchParams(location.search).get('q'); if (q) f.setQ(q); }, []); // a pin on the map links here by name
+  useEffect(() => { const q = new URLSearchParams(location.search).get('q'); if (q) { forgetScroll(); f.setQ(q); } }, []); // a pin on the map links here by name
   const set = <T,>(go: (v: T) => void) => (v: T) => { go(v); setN(STEP); };
   // Two hands count for a weapon, never for a spell.
   const short = (g: Gear) => !!g.q?.some((v, i) => v > (i || g.kind !== 'weapon' ? mine.v[i] : strength(g, mine)));

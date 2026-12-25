@@ -8,7 +8,7 @@ import { useBackClose } from '~/shell/useBackClose';
 import { Missable } from './Missable';
 import { Shot, useShot } from './Shot';
 import { useTicks } from './store';
-import { Fold, Icon, isCalm, Key, matches, None, Search, Seg, to } from './ui';
+import { Fold, forgetScroll, Icon, isCalm, Key, matches, None, Search, Seg, to } from './ui';
 import { VideoAt, type Clip } from './VideoAt';
 
 export interface MapSheet { id: string; name: string; /** The picture, up to 4096 wide. */ src: string; /** The same at about 1024 wide: shown at once, and on its own until somebody zooms in. */ small?: string; /** Size of `src` in pixels. */ w: number; h: number; credit: string; href?: string; /** The colour around the picture. */ sea?: string; /** Opens filling the box, as near to this point as the edges allow, and not as the whole picture with bars around it. For pictures that are small on a phone. */ fill?: { x: number; y: number }; /** The id of the sheet this is another look of (streets for satellite): it shows the same pins. */ as?: string }
@@ -96,8 +96,8 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   const flyTo = (to: View) => {
     cancelAnimationFrame(glide.current);
     if (isCalm()) return place(to);
-    const a = { ...view.current }, t0 = performance.now();
-    const go = (now: number) => { const k = Math.min(1, (now - t0) / 380), e = 1 - (1 - k) ** 3; place({ x: a.x + (to.x - a.x) * e, y: a.y + (to.y - a.y) * e, z: a.z * (to.z / a.z) ** e }); if (k < 1) glide.current = requestAnimationFrame(go); };
+    const a = { ...view.current }; let t0 = 0; // the first frame's own time: a slow phone can hand out an older one than performance.now()
+    const go = (now: number) => { t0 ||= now; const k = clamp((now - t0) / 380, 0, 1), e = 1 - (1 - k) ** 3; place({ x: a.x + (to.x - a.x) * e, y: a.y + (to.y - a.y) * e, z: a.z * (to.z / a.z) ** e }); if (k < 1) glide.current = requestAnimationFrame(go); };
     glide.current = requestAnimationFrame(go);
   };
   const zoomBy = (k: number) => { const { w, h } = size.current, v = view.current, z = clamp(v.z * k, fit(), far()), r = z / v.z; flyTo({ z, x: w / 2 - (w / 2 - v.x) * r, y: h / 2 - (h / 2 - v.y) * r }); };
@@ -168,7 +168,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
     const p = at(e), over = hit(p.x, p.y, e.pointerType === 'mouse' ? 4 : 14), last = lastTap.current;
     if (over) { choose(over.id === picked ? '' : over.id); return; }
     if (e.timeStamp - last.t < 320 && Math.hypot(p.x - last.x, p.y - last.y) < 30) { lastTap.current = { t: 0, x: 0, y: 0 }; const v = view.current, z = clamp(v.z * 2, fit(), far()), r = z / v.z; flyTo({ z, x: p.x - (p.x - v.x) * r, y: p.y - (p.y - v.y) * r }); return; }
-    lastTap.current = { t: e.timeStamp, ...p }; if (picked) setPicked('');
+    lastTap.current = { t: e.timeStamp, ...p }; if (picked) choose('');
   };
   useEffect(() => {
     const c = canvas.current!;
@@ -179,7 +179,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   const onKey = (e: React.KeyboardEvent) => {
     const v = view.current, go: Record<string, () => void> = {
       ArrowLeft: () => place({ ...v, x: v.x + 60 }), ArrowRight: () => place({ ...v, x: v.x - 60 }), ArrowUp: () => place({ ...v, y: v.y + 60 }), ArrowDown: () => place({ ...v, y: v.y - 60 }),
-      '+': () => zoomBy(1.6), '=': () => zoomBy(1.6), '-': () => zoomBy(1 / 1.6), Escape: () => setPicked(''),
+      '+': () => zoomBy(1.6), '=': () => zoomBy(1.6), '-': () => zoomBy(1 / 1.6), Escape: () => choose(''),
     };
     if (go[e.key]) { e.preventDefault(); go[e.key](); }
   };
@@ -205,13 +205,19 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
       return one || !!(k && kindOf[k]);
     };
     // a link to a place lands on the map, not on the banner above it
-    if (go()) requestAnimationFrame(() => wrap.current?.scrollIntoView({ block: 'center' }));
+    if (go()) { forgetScroll(); requestAnimationFrame(() => wrap.current?.scrollIntoView({ block: 'center' })); }
     addEventListener('popstate', go); return () => removeEventListener('popstate', go);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- the whole screen: the same box in the browser's top layer ----
   const stage = useRef<HTMLDivElement>(null);
   useBackClose(full, () => setFull(false));
+  // Escape closes the open place first, then the full screen. Caught before the map's own keys, so one press does one thing.
+  useEffect(() => {
+    if (!full) return;
+    const esc = (e: KeyboardEvent) => { if (e.key !== 'Escape') return; e.preventDefault(); e.stopPropagation(); if (live.current.picked) { choose(''); canvas.current!.focus({ preventScroll: true }); } else setFull(false); };
+    addEventListener('keydown', esc, true); return () => removeEventListener('keydown', esc, true);
+  }, [full]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => { const el = stage.current!; if (!full) return; try { el.showPopover(); } catch { /* it still covers the page */ } document.documentElement.classList.add('no-scroll'); return () => { document.documentElement.classList.remove('no-scroll'); }; }, [full]);
 
   // what you look for is on another map: open that one
