@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 05:20 UTC
+Last active: 2026-12-25 05:25 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -36,7 +36,7 @@ Last active: 2026-12-25 05:20 UTC
 - Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 
 ## Doing now
-- Pressing the last few tabs of the tools and looking at the update of 04:48 UTC on PC and phone. Fixed on the way: names use the same curly apostrophe everywhere, the pin key of an open row stays at the top, quest steps name their grace, the staves and seals say what their number means
+- Every tab, tick and switch of the tools is pressed now. Next: the update of the test site after 05:48 UTC, then rating each page. Fixed on the way: names use the same curly apostrophe everywhere, the pin key of an open row stays at the top, quest steps name their grace, the staves and seals say what their number means
 - New on the map: a pin in an area that is closed at first says what you need to get in, and every grace says the level for its area. One Golden Seed was in the wrong place and has moved (Grand Cloister, in the Lake of Rot)
 
 ## Next
