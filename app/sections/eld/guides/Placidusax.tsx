@@ -1,7 +1,7 @@
 import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Placidusax = () => (
-  <BossGuide slug="placidusax" boss="b13000830" level="Level 120 or more, weapon +20 to +25" next={['hidden-places', 'maliketh', 'fastest-100']}
+  <BossGuide slug="placidusax" boss="b13000830" level="Level 120 or more, weapon +24 or better" next={['hidden-places', 'maliketh', 'fastest-100']}
     intro="An old dragon in the middle of a storm. The hard part is finding the door."
     lead={<p><b>In short:</b> in Farum Azula, drop down the floating rocks under the great bridge and lie down where one place is empty. In the fight, hit the heads and look up when he turns into a cloud.</p>}
     extra={[{ id: 'way', icon: 'areas', title: 'The way there', body: <><ol>
@@ -29,5 +29,5 @@ export const Placidusax = () => (
     hit={<p>After each slow slam, when the heads hang low. Two hits, then back to middle distance, where you can see both necks.</p>}
     stuck={<ul><li>Pierce weapons, like spears and thrusting swords, are what he feels most. Other damage does less.</li><li>Sleep doesn’t work on him.</li><li>The way back is short: you start right at the place where you lay down.</li></ul>}
     prize={<><p>280,000 runes and a Remembrance for the Dragon King’s Cragblade or the spell Placidusax’s Ruin.</p><p>His arena is also the only place where Miquella’s Needle works. It takes <L at="tools/endings#undo">the Frenzied Flame</L> out of you if you let it in.</p></>}
-    sources={[['GamesRadar: Placidusax', 'https://gamesradar.com/elden-ring-dragonlord-placidusax-location-boss-fight-how-to-beat'], ['PC Gamer: how to find him', 'https://www.pcgamer.com/elden-ring-dragonlord-placidusax-location'], TABLES]} />
+    sources={[['GamesRadar: Placidusax', 'https://gamesradar.com/elden-ring-dragonlord-placidusax-location-boss-fight-how-to-beat'], ['PC Gamer: how to find him', 'https://www.pcgamer.com/elden-ring-dragonlord-placidusax-location'], ['GameLeap: levels', 'https://gameleap.com/articles/elden-ring-all-areas-listed-by-level'], ['Twinfinite: levels', 'https://twinfinite.net/guides/elden-ring-recommended-areas-by-level/'], TABLES]} />
 );
