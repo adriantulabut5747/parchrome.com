@@ -11,7 +11,7 @@ const W = 340, SIDES = ['', ' is-left', ' is-mid'] as const;
 const over = (a: Box, b: Box) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
 /** Where each grace's name goes, in a picture about 340 pixels wide: right of the flame, left of it or under it. The first one that stays inside and off the numbers wins. */
 const sides = (s: Place, graces: number, H: number) => {
-  const taken = s.at.map(([x, y, n]): Box => { const X = x * W / 100, Y = y * H / 100; return n ? [X - 15, Y - 15, X + 15, Y + 15] : [X - 17, Y - 33, X + 17, Y + 1]; });
+  const taken = s.at.map(([x, y, n]): Box => { const X = x * W / 100, Y = y * H / 100; const w = Math.max(15, n.length * 4.4 + 7); return n ? [X - w, Y - 15, X + w, Y + 15] : [X - 17, Y - 33, X + 17, Y + 1]; });
   return s.g.slice(0, graces).map(([x, y, name]) => {
     const X = x * W / 100, Y = y * H / 100, w = name.length * 6.6 + 20;
     const all = SIDES.map((side, i) => {

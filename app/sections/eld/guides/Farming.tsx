@@ -1,4 +1,4 @@
-import { At, EldGuide, L, P, Pts } from './bits';
+import { At, EldGuide, L, P, Pts, Way } from './bits';
 import { RUNES } from '../areaList';
 
 export const Farming = () => (
@@ -6,7 +6,7 @@ export const Farming = () => (
     intro="Four places, from the first hour to the end. You rarely need more than one evening of this."
     lead={<p><b>In short:</b> early, the rolling ball at Lenne’s Rise. Later, the ledge at Mohgwyn Palace. Nothing else in the main game comes close.</p>}
     parts={[
-      { id: 'places', icon: 161, title: 'The four places', body: <>{RUNES.map(r => <div key={r.n}><h3>{r.n}</h3><p><b>{r.when}. {r.get}.</b> {r.how} <At pin={r.pin}>Open it on the map</At></p></div>)}</> },
+      { id: 'places', icon: 161, title: 'The four places', body: <>{RUNES.map((r, i) => <div key={r.n}><h3>{r.n}</h3><Way n={'farm-' + (i + 1)} name={r.n} pin={r.pin} /><p><b>{r.when}. {r.get}.</b> {r.how} <At pin={r.pin}>Open it on the map</At></p></div>)}</> },
       { id: 'mohgwyn', icon: 'palace', title: 'How to get to Mohgwyn early', body: <><p>You don’t have to be strong to stand there. You only need the door.</p><ol>
         <li>Get one Great Rune. Godrick’s is the easiest.</li>
         <li>Do <L at="tools/quests#varre">Varré’s quest</L>. It has three short fights against other players. If you play offline, one fight at the Writheblood Ruins counts instead.</li>

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { At, EldGuide, L, P, Pts } from './bits';
+import { At, EldGuide, L, P, Pts, Way } from './bits';
 
 const RUNES: readonly (readonly [string, string, ReactNode, ReactNode])[] = [
   ['Godrick', 'rgodrick-s-great-rune', <>+5 to every stat. The best one while your level is low.</>, <>Limgrave. Take the bridge behind Stormveil and the portal on it.</>],
@@ -20,7 +20,7 @@ export const GreatRunes = () => (
         <li>Rest at any grace and pick Great Runes. You can wear one.</li>
         <li>Use a Rune Arc from your bag. A small mark beside your health bar shows that it is on.</li>
       </ol> },
-      { id: 'all', icon: 3078, title: 'What each one gives', body: <><table><thead><tr><th scope="col">Rune</th><th scope="col">While it is on</th><th scope="col">Its tower</th></tr></thead><tbody>{RUNES.map(([n, pin, what, where]) => <tr key={n}><td><At pin={pin}>{n}</At></td><td>{what}</td><td>{where}</td></tr>)}</tbody></table><p>There is a seventh. <At pin="rgreat-rune-of-the-unborn">Rennala’s</At> needs no tower and no arc: with it she can reset your levels for a Larval Tear. The puzzles in the towers are on the <L at="tools/puzzles">puzzles page</L>.</p></> },
+      { id: 'all', icon: 3078, title: 'What each one gives', body: <><Way n="towers" name="The Divine Towers" pin="rgodrick-s-great-rune" tall /><table><thead><tr><th scope="col">Rune</th><th scope="col">While it is on</th><th scope="col">Its tower</th></tr></thead><tbody>{RUNES.map(([n, pin, what, where]) => <tr key={n}><td><At pin={pin}>{n}</At></td><td>{what}</td><td>{where}</td></tr>)}</tbody></table><p>There is a seventh. <At pin="rgreat-rune-of-the-unborn">Rennala’s</At> needs no tower and no arc: with it she can reset your levels for a Larval Tear. The puzzles in the towers are on the <L at="tools/puzzles">puzzles page</L>.</p></> },
       { id: 'arcs', icon: 'arc', title: 'Where to get Rune Arcs', body: <Pts>
         <P i={5}><b>Help other players.</b> Beat a boss in someone else’s world and you often get one. <L at="guides/co-op">How to join</L>.</P>
         <P i="animal"><b>Rats.</b> The ones in Stormveil and in the graves drop them now and then.</P>

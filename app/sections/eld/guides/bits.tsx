@@ -10,7 +10,7 @@ import { card, find, SIGNS } from './list';
 
 export { L } from '../bits';
 /** The steps of a list on the map: the numbers on it are the numbers in the list. */
-export const Way = ({ n, name, pin }: { n: string; name: string; pin: string }) => <Spot n={n} name={name} pin={pin} graces={1} wide />;
+export const Way = ({ n, name, pin, graces = 1, tall }: { n: string; name: string; pin: string; graces?: number; /** A whole country, so it needs the height. */ tall?: boolean }) => <Spot n={n} name={name} pin={pin} graces={graces} wide={!tall} />;
 /** The day the guides were last checked. */
 export const READ_ON = '2026-12-25';
 /** Where the weaknesses, rewards and places come from. */
