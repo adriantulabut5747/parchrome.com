@@ -570,6 +570,12 @@
       "pages": [
         {"name": "Elden Ring Lobby", "tags": "Map · Bosses · Quests · Save check", "link": "/elden-ring/", "k": "elden ring eldenring er fromsoftware souls shadow of the erdtree sote"}
       ]
+    },
+    {
+      "name": "Ghost of Tsushima", "game": "ghost-of-tsushima", "icon": "/aaa/ghost-of-tsushima/icon.webp",
+      "pages": [
+        {"name": "Ghost of Tsushima Lobby", "tags": "Map · Mythic Tales · Duels · Armor", "link": "/ghost-of-tsushima/", "k": "ghost of tsushima got jin sakai sucker punch directors cut iki island"}
+      ]
     }
   ]
 }

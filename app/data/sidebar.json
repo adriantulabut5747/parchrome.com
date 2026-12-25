@@ -92,8 +92,8 @@
    "card": { "name": "Final Fantasy VII Remake", "cover": "/icons/covers/final-fantasy.webp", "soon": true }},
 
  {"name": "# Ghost of Tsushima",
-   "icon": "/icons/got.jpg",
-   "card": { "name": "Ghost of Tsushima", "cover": "/icons/covers/ghost-of-tsushima.webp", "soon": true }},
+   "icon": "/aaa/ghost-of-tsushima/icon.webp", "link": "/ghost-of-tsushima/",
+   "card": { "name": "Ghost of Tsushima", "cover": "/aaa/ghost-of-tsushima/cover.webp", "tile": "/aaa/ghost-of-tsushima/tile.webp" }},
 
  {"name": "# God of War III",
    "icon": "/icons/gow.jpg",

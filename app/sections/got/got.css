@@ -1,0 +1,10 @@
+/* Ghost of Tsushima: only what the shared Triple A parts (aaa.css) don't already draw. Every class starts with got-. */
+
+/* What needs a PlayStation account on PC: three boxes under the system requirements */
+.got-psn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.got-psn li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 6px 12px; padding: 16px 18px 18px; }
+.got-psn b { font-size: 15px; line-height: 1.35; }
+.got-psn small { align-self: start; height: 24px; padding: 0 9px; border-radius: 5px; background: var(--lb-well); box-shadow: var(--lb-ring-well); font: 600 12px/24px 'Sora', sans-serif; color: #c9ccd2; white-space: nowrap; }
+.got-psn .is-yes small { color: var(--lb-red-text); }
+.got-psn p { grid-column: 1 / -1; font-size: 13.5px; line-height: 1.5; color: var(--txt); }
+@container aa (max-width: 760px) { .got-psn { grid-template-columns: minmax(0, 1fr); } }

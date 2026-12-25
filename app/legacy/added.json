@@ -2359,5 +2359,6 @@
     "description": "How much experience any Minecraft level takes, and how many mobs, ores or bottles o’ enchanting that is.",
     "canonical": "https://parchrome.netlify.app/minecraft/tools/xp",
     "scripts": []
-  }
+  },
+  {"from": "/tekken/", "gameNav": "ghost-of-tsushima", "secondary": {"className": "secondary-top-bar", "leftClass": "secondary-left", "leftHtml": "<img src=\"/aaa/ghost-of-tsushima/icon.webp\" alt=\"\" class=\"th-icon\" decoding=\"async\">\n    <div class=\"secondary-content\">Ghost of Tsushima</div>", "hasCrumbs": false, "hasDivider": true, "hub": {"off": false, "label": "Ghost of Tsushima pages"}}, "key": "ghost-of-tsushima/index", "path": "/ghost-of-tsushima/", "title": "Ghost of Tsushima: Map, Mythic Tales, Duels, Armor and Guides | Parchrome", "description": "Everything for Ghost of Tsushima and Iki Island: a map of every fox den, hot spring and bamboo strike, every Mythic Tale solved, duels, armor, mods and guides."}
 ]
