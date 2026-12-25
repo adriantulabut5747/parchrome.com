@@ -11,11 +11,12 @@ const ABXY = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" 
 const KEYS = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h19v11h-19zM6 10v.01M9 10v.01M12 10v.01M15 10v.01M18 10v.01M8 14h8" /></svg>;
 const PADS: [Pad, string, ReactNode][] = [['ps', 'PlayStation', SHAPES], ['xbox', 'Xbox', ABXY], ['pc', 'Keyboard', KEYS]];
 
-export function YourButtons() {
+/** `xbox` renames the middle key for a game with no Xbox version: "Xbox controller on PC". */
+export function YourButtons({ xbox }: { xbox?: string } = {}) {
   const [pad, set] = usePad();
   return (
     <div className="aa-pads" role="group" aria-label="Your buttons">
-      {PADS.map(([k, name, pic]) => <button key={k} type="button" aria-pressed={pad === k} aria-label={name} onClick={() => set(k)}>{pic}<span>{name}</span></button>)}
+      {PADS.map(([k, name, pic]) => { const n = k === 'xbox' && xbox ? xbox : name; return <button key={k} type="button" aria-pressed={pad === k} aria-label={n} onClick={() => set(k)}>{pic}<span>{n}</span></button>; })}
     </div>
   );
 }
