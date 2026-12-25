@@ -803,6 +803,23 @@
           {"name": "Mods", "link": "/elden-ring/tools/mods", "icon": "<path d=\"M4 7h5V4h6v3h5v13H4zM9 12h6M12 9v6\"/>", "sub": "The best ones, and four ready packs."},
           {"name": "Save files", "link": "/elden-ring/tools/save-files", "icon": "<path d=\"M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6\"/>", "sub": "Where they are, and how to swap one."},
           {"name": "Fix my game", "link": "/elden-ring/tools/fix", "icon": "<path d=\"M14.5 5.5a4 4 0 0 0 4.8 5.2L11 19a2.8 2.8 0 0 1-4-4l8.3-8.3M6 4l4 4M4 6l2-2\"/>", "sub": "Crashes, stutter, best settings."}
+      ] },
+      { "name": "Guides", "link": "/elden-ring/guides/", "icon": "<path d=\"M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0zM12 5.5V19\"/>", "pages": [
+          {"name": "First five hours", "link": "/elden-ring/guides/first-hours", "icon": "<path d=\"M12 3l3 6 6 1-4.5 4.2L17.5 21 12 17.8 6.5 21l1-6.8L3 10l6-1z\"/>", "sub": "Where to go, what to pick up."},
+          {"name": "Common mistakes", "link": "/elden-ring/guides/common-mistakes", "icon": "<path d=\"M12 4l9 16H3zM12 10v4M12 17v.5\"/>", "sub": "Twelve, with the easy fix."},
+          {"name": "Hidden mechanics", "link": "/elden-ring/guides/hidden-mechanics", "icon": "<path d=\"M12 3a6 6 0 0 1 3.5 10.9V17h-7v-3.1A6 6 0 0 1 12 3zM9.5 20h5\"/>", "sub": "What the game never tells you."},
+          {"name": "Margit", "link": "/elden-ring/guides/margit", "icon": "<path d=\"M14 4l6-1-1 6-9 9-3-3zM5 13l6 6M4 20l3-3\"/>", "sub": "The first wall."},
+          {"name": "Starscourge Radahn", "link": "/elden-ring/guides/radahn", "icon": "<path d=\"M14 4l6-1-1 6-9 9-3-3zM5 13l6 6M4 20l3-3\"/>", "sub": "Ride, and call everyone."},
+          {"name": "Malenia", "link": "/elden-ring/guides/malenia", "icon": "<path d=\"M14 4l6-1-1 6-9 9-3-3zM5 13l6 6M4 20l3-3\"/>", "sub": "The hardest one in the main game."},
+          {"name": "Messmer", "link": "/elden-ring/guides/messmer", "icon": "<path d=\"M14 4l6-1-1 6-9 9-3-3zM5 13l6 6M4 20l3-3\"/>", "sub": "Fire, spears and snakes."},
+          {"name": "Where levels go", "link": "/elden-ring/guides/levels", "icon": "<path d=\"M4 20h16M6 20v-5M10 20v-8M14 20v-11M18 20V5\"/>", "sub": "Every stat, and where it stops."},
+          {"name": "Rune farming", "link": "/elden-ring/guides/farming", "icon": "<path d=\"M12 3l7 9-7 9-7-9zM12 8l3 4-3 4-3-4z\"/>", "sub": "Early, middle and late."},
+          {"name": "Play with a friend", "link": "/elden-ring/guides/co-op", "icon": "<path d=\"M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6M3 19c0-3 2-5 5-5s5 2 5 5M15 14c3 0 6 2 6 5\"/>", "sub": "Signs, or the co-op mod."},
+          {"name": "Hidden places", "link": "/elden-ring/guides/hidden-places", "icon": "<path d=\"M4 20V8l8-5 8 5v12M9 20v-6h6v6\"/>", "sub": "Six areas, and the way in."},
+          {"name": "What you can miss", "link": "/elden-ring/guides/missables", "icon": "<path d=\"M12 7v5l3 2M12 3a9 9 0 1 1-8.5 6M3 4v5h5\"/>", "sub": "Before each point of no return."},
+          {"name": "Coming back", "link": "/elden-ring/guides/coming-back", "icon": "<path d=\"M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4M12 8v4l3 2\"/>", "sub": "The story and your buttons."},
+          {"name": "Start the expansion", "link": "/elden-ring/guides/dlc-start", "icon": "<path d=\"M12 21V9M12 9c-4 0-6-2-6-5 4 0 6 2 6 5zM12 12c4 0 6-2 6-5-4 0-6 2-6 5z\"/>", "sub": "What opens it, what to do first."},
+          {"name": "Fastest 100%", "link": "/elden-ring/guides/fastest-100", "icon": "<path d=\"M4 5h16v3a5 5 0 0 1-5 5h-6a5 5 0 0 1-5-5zM12 13v4M8 21h8M9 17h6\"/>", "sub": "42 achievements, one run."}
       ] }
     ]
   },
