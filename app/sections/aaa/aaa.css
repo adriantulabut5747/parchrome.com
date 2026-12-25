@@ -283,7 +283,7 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 .aa-pack-in > p { margin-top: 8px; }
 .aa-pack ol { counter-reset: p; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 14px; }
 .aa-pack li { counter-increment: p; }
-.aa-pack li button { display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 0 12px; width: 100%; min-height: 58px; padding: 8px 14px 8px 10px; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); text-align: left; }
+.aa-pack li button { display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 0 12px; width: 100%; height: 100%; min-height: 58px; padding: 8px 14px 8px 10px; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); text-align: left; }
 .aa-pack li button::before { content: counter(p); grid-row: span 2; font: 800 17px/1 'Oxanium', sans-serif; text-align: center; color: var(--lb-red-text); }
 .aa-pack li b { font-size: 14px; line-height: 1.3; }
 .aa-pack li small { grid-column: 2; font-size: 12.5px; line-height: 1.4; color: var(--dim); }
