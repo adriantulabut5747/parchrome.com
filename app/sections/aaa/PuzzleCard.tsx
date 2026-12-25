@@ -1,7 +1,7 @@
 // One puzzle or secret spot: the answer first, then a picture or a video of the place, then the nearest landmark.
 import type { ReactNode } from 'react';
 import { Missable } from './Missable';
-import { Shot } from './Shot';
+import { Shot, useShot } from './Shot';
 import { useTicks } from './store';
 import { Icon, Steps, to, type Step } from './ui';
 import { VideoAt, type Clip } from './VideoAt';
@@ -15,9 +15,9 @@ export interface Puzzle {
 }
 /** `n` numbers it in a list. `tick` lets the visitor tick it off (kept on the device under its id). */
 export function PuzzleCard({ id, title, answer, landmark, needs, gets, when, steps, video, shot, pic, map, lose, n, tick }: Puzzle & { n?: number; tick?: boolean }) {
-  const t = useTicks(), done = t.has(id);
+  const t = useTicks(), done = t.has(id), side = video || pic || useShot()(shot); // an empty slot takes no room
   return (
-    <article className={'aa-box aa-puz' + (video || shot || pic ? ' has-pic' : '') + (tick && done ? ' is-done' : '')} id={id}>
+    <article className={'aa-box aa-puz' + (side ? ' has-pic' : '') + (tick && done ? ' is-done' : '')} id={id}>
       <div className="aa-puz-t">
         <header>{n != null && <i>{n}</i>}<h3>{title}</h3>{tick && <button type="button" className="aa-tick" aria-pressed={done} aria-label={`Done: ${title}`} onClick={() => t.toggle(id)}><Icon n="check" /></button>}</header>
         {lose && <Missable title={lose.title} before={lose.before}>{lose.text}</Missable>}
@@ -29,7 +29,7 @@ export function PuzzleCard({ id, title, answer, landmark, needs, gets, when, ste
         {steps && <Steps steps={steps} />}
         {map && <a className="aa-key is-small" {...to(map)}><Icon n="pin" />Show on the map</a>}
       </div>
-      {(video || shot || pic) && <div className="aa-puz-p">{pic}{shot && <Shot name={shot} alt={title} />}{video && <VideoAt {...video} />}</div>}
+      {side && <div className="aa-puz-p">{pic}{shot && <Shot name={shot} alt={title} />}{video && <VideoAt {...video} />}</div>}
     </article>
   );
 }

@@ -1,28 +1,13 @@
-// Saves: tick off what is done by hand (no reader exists for this game's saves), and the save folder with ready files.
-import { SaveCheck, SaveFiles, Section, type SaveGroup } from '~/sections/aaa';
-import { ART, GotPage, HOME, sources } from '../core';
-import PINS from '../data/pins.json';
+// Save files: where the PC save lives, with a copy button, how to swap one in safely, and ready saves (placeholders for now).
+import { SaveFiles as Files, Section } from '~/sections/aaa';
+import { ART, Go, GotPage, sources } from '../core';
 import SRC from '../data/sources.json';
 
-const KINDS: [kind: string, name: string][] = [
-  ['mythic', 'Mythic Tales'], ['fox-den', 'Fox dens'], ['shinto-shrine', 'Shinto shrines'], ['hot-spring', 'Hot springs'], ['bamboo-strike', 'Bamboo strikes'], ['haiku', 'Haiku spots'],
-  ['lighthouse', 'Lighthouses'], ['pillar-of-honor', 'Pillars of Honor'], ['singing-cricket', 'Singing crickets'], ['hidden-altar', 'Hidden altars'],
-  ['animal-sanctuary', 'Animal sanctuaries'], ['archery-challenge', 'Archery challenges'], ['memory', 'Memories of your father'], ['forgotten-shrine', 'Forgotten shrines'],
-];
-const GROUPS: SaveGroup[] = KINDS.map(([k, name]) => {
-  const list = PINS.filter(p => p.kind === k);
-  return { id: k, name, sub: [...new Set(list.map(p => p.sheet === 'iki' ? 'Iki' : 'Tsushima'))].join(' and '), byHand: true,
-    items: list.map(p => ({ id: p.id, name: p.name, how: p.region, href: `${HOME}/map?pin=${p.id}` })) };
-});
-
-export function Saves() {
+export function SaveFiles() {
   return (
-    <GotPage title="Save check & save files" art={ART('ride')} intro="Tick off what you have done, and find your save folder with the files to drop in it." sources={sources(SRC.saves)}>
-      <Section id="check" title="What is still missing?" sub="The ticks are shared with the map: tick a pin there and it is ticked here too.">
-        <SaveCheck groups={GROUPS} why={<>No tool can read this game's save files yet, on PC or PlayStation, so this list is ticked by hand. Nothing you tick leaves this device.</>} />
-      </Section>
+    <GotPage title="Save files" art={ART('ride')} intro="Where your save lives on PC, how to put another one in without losing yours, and ready saves to start from." sources={sources(SRC.saves)}>
       <Section id="files" title="Save files" sub="Ready saves to start from, and where they go.">
-        <SaveFiles
+        <Files
           files={[
             { name: 'Everything done', progress: 'Tsushima and Iki at 100%, ready for New Game+', version: "Director's Cut on PC" },
             { name: 'Start of Iki Island', progress: 'Act 2 just begun, the boat to Iki ready', version: "Director's Cut on PC" },
@@ -42,6 +27,7 @@ export function Saves() {
         />
         <p className="aa-note got-gap">On Epic, the save folder holds one more folder named after your account, and we could not yet confirm its name. Open the folder above and look for the one with .sav files inside.</p>
       </Section>
+      <Section id="more" title="Also"><p className="aa-note">Want to see what is still missing in your own game? The <Go href="tools/save-check">save check</Go> lists it, ticked from the map.</p></Section>
     </GotPage>
   );
 }

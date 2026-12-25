@@ -9,7 +9,7 @@ export const GUIDE_CARDS: GuideCard[] = [
   g('hidden-tips', 'Hidden tips', 'What the game never tells you', 'coast'),
   g('fastest-100', 'The fastest 100%', 'The order that wastes nothing', 'ride'),
   g('lethal', 'Lethal difficulty', 'What changes and how to win', 'duel'),
-  g('iki-island', 'When to go to Iki', 'When it opens and what to bring', 'coast'),
+  g('iki-island', 'When to go to Iki', 'When it opens and what to bring', 'iki'),
   g('where-players-stop', 'Where players stop', 'The hard spots, by the numbers', 'duel'),
   g('common-mistakes', 'Common mistakes', 'What new players get wrong', 'temple'),
   g('coming-back', 'Coming back', 'A story recap and the controls', 'lilies'),

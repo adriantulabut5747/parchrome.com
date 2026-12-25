@@ -482,7 +482,7 @@ Nothing here is for GTA Online, and there is nothing about GTA 6.
 - Screenshots that are still missing are listed in `docs/triple-a/gta-5-shots.md`. An empty place never shows on the page.
 ## Ghost of Tsushima
 
-`/ghost-of-tsushima/` with Iki Island, built on the shared Triple A parts (`sections/aaa/`): the lobby, the map, 13 tools
+`/ghost-of-tsushima/` with Iki Island, built on the shared Triple A parts (`sections/aaa/`): the lobby, the map, 14 tools
 and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, status in `docs/triple-a/ghost-of-tsushima.md`.
 
 - Pictures are Sony's own PlayStation Store screenshots, loaded from Sony's image server (`pic()` in `sections/got/core.tsx`)
@@ -496,6 +496,23 @@ and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, s
   worked out this game's save format.
 - A link inside the game goes through `to()` or `<Go>` so it keeps the base path on the test site.
 - `node --test tests/got.test.mjs` checks the counts, the pins, the links and that every picture exists.
+
+## Hollow Knight and Silksong
+
+`/hollow-knight/` holds both games: the lobby, the maps, 18 tools and 16 guides, built on the shared Triple A parts
+(`sections/aaa/`). Code in `routes/hk/` and `sections/hk/`, class prefix `hk-`, status in `docs/triple-a/hollow-knight.md`.
+
+- One switch picks the game (`useWhich()` in `HkPage.tsx`). It is kept on the device, `?game=silksong` in a link wins, and ids of
+  Silksong start with `ss-`.
+- The maps are our own drawings of how the rooms join. `map-hk.json` and `map-ss.json` hold the pins; bosses, abilities, charms,
+  tools and wishes read their places from there, so a fix in one spot shows everywhere. Fight tips: `fights.ts`.
+- Banners and guide pictures (`public/aaa/hollow-knight/banners/`, `cards/`, `hero-*.webp`) are pieces of those maps.
+- The guides are one route file, `routes/hk/guide.tsx`, with the texts in `guide-texts.tsx`. A new one also needs its line in
+  `routes.ts`, `added.json`, `game-nav.json` and `search.json`, and its picture in `cards/` and `banners/`.
+- The save check (`save.ts`, `check.ts`) reads the file on the device and never sends it. Its ticks are the map's ticks
+  (`pc-aaa-hollow-knight-found`).
+- Your own screenshots: drop `app/sections/aaa/shots/hollow-knight/<name>.webp`; names in `docs/triple-a/hollow-knight-shots.md`.
+- `node --test tests/hk-save.test.mjs tests/hk.test.mjs` checks the save reader, the counts, the links and that every picture exists.
 
 ## Phone menus
 
