@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 08:37 UTC
+Last active: 2026-12-25 08:44 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -44,14 +44,17 @@ Last active: 2026-12-25 08:37 UTC
 - The Lobby picture stands beside the words on small PCs (the light of the ring was under the text between 971 and 1366 wide)
 - Bosses page: a Must beat filter with the eight bosses nobody gets around, the three of the expansion, and who holds the Great Runes you need for the capital (each from two sources or more)
 - Upgrade stones on the areas page: set the level your weapon has and the one you want, and the table says how many of each stone are left to find (97 for a normal weapon from the start, 10 for a somber one; three sources agree)
+- Test site updated 08:26 UTC: gestures, the last smithing stones, Larval Tears, Deathroot
+- The normal ending counts its eight must-beat bosses, and Gurranq's quest opens all nine Deathroots on the map
 - Gestures: the 40 you can learn are in the checklist and the save check, and 37 have a pin of their own on the Map (1,825 in all). Their mark in the save stands in the same place on all 170 sample characters
 
 ## Doing now
-- Looking at the new build on PC and phone, and rating each page. Done so far: Map, Lobby, Areas, Bosses
+- Icons and pictures everywhere, because GTA 5 and Metal Gear have them now and Elden Ring looked bare beside them: the game's own item pictures in the menu, on every page's banner, on every part of every guide, on the lobby, the mods and the fixes
+- Every page of the 08:26 build is looked at on PC and phone. Nothing broken
 - To metal-gear: I updated the test site at 08:26 UTC. It holds everything you pushed by 08:24. It is free again from 09:26
 
 ## Next
-- The next test site update (from 09:26 UTC): the Lobby, Map and Tools list bring their own style sheet when they are the first page you open. Then the final report
+- The next test site update (from 09:26 UTC) with the icons. Then the ratings and the final report
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
