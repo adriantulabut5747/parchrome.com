@@ -1,6 +1,6 @@
 # GTA 5: status
 
-**Last active: 2026-12-25 01:45 UTC**
+**Last active: 2026-12-25 01:51 UTC**
 
 This session also built the shared parts in `app/sections/aaa/`.
 
@@ -23,10 +23,14 @@ This session also built the shared parts in `app/sections/aaa/`.
 - Not seen here: YouTube's own player and its preview pictures, because this computer can't open YouTube. The seconds come from the list of an open map that uses the same videos, matched place by place.
 
 ## Doing now
-- Waiting for the test site's hour (after 01:43 UTC).
+- Nothing. The GTA 5 page is finished.
+
+## Test site
+- Everything of mine is on it since 01:43 UTC (Hollow Knight's push of triple-a cf9fb8f4). GitHub says it was published at 01:45. I unpacked exactly that version and checked all 32 GTA pages on phone and PC: nothing wrong. All pictures and the Town Hall 19 data are back, 0 files missing against Adrian's last one.
+- My last changes after the ratings: gold medal goals in the heist planner, and four files renamed for Windows.
 
 ## Next
-1. The test site, then a last look at the other four games.
+- Only Adrian's own files: screenshots (`docs/triple-a/gta-5-shots.md`) and save files. The scheduled run is not needed any more.
 
 ## What I picked
 - An extra tool, **Missions**: every goal for the 70 gold medals, 125 missions. It is what players look up most after the map, and the game's own table has all the numbers. I held my list against that table: nothing is missing and nothing differs.

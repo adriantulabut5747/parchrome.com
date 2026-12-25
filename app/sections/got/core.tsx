@@ -31,7 +31,7 @@ export const ART = (k: keyof typeof P) => pic(k);
 
 type GotProps = Omit<PageProps, 'game' | 'checked' | 'xboxName'> & { checked?: string; children: ReactNode };
 /** A Ghost of Tsushima page: the shared Triple A frame with this game's settings. */
-export const GotPage = ({ checked = CHECKED, ...p }: GotProps) => <Page game={GOT} checked={checked} xboxName={XBOX} {...p} />;
+export const GotPage = ({ checked = CHECKED, className = '', ...p }: GotProps) => <Page game={GOT} checked={checked} xboxName={XBOX} className={('got-page ' + className).trim()} {...p} />;
 
 export const src = (...list: Source[]) => list;
 
@@ -57,7 +57,7 @@ export const sources = (urls: readonly string[]) => [...new Map(urls.map(x => [x
 
 type GuideProps = Omit<PageProps, 'game' | 'checked' | 'xboxName' | 'children' | 'hero' | 'sources'> & { parts: readonly GuidePart[]; lead?: ReactNode; after?: ReactNode; checked?: string; sources: readonly number[] };
 /** A Ghost of Tsushima guide. `sources` are places in data/sources.json's guides list. */
-export const GotGuide = ({ checked = CHECKED, sources: n, ...p }: GuideProps) => <Guide game={GOT} checked={checked} xboxName={XBOX} sources={sources(n.map(i => SRC.guides[i]))} {...p} />;
+export const GotGuide = ({ checked = CHECKED, sources: n, className = '', ...p }: GuideProps) => <Guide game={GOT} checked={checked} xboxName={XBOX} className={('got-page ' + className).trim()} sources={sources(n.map(i => SRC.guides[i]))} {...p} />;
 
 /** A link inside this game: <Go href="guides/lethal">, with the site's base path on the test site. */
 export const Go = ({ href, children }: { href: string; children: ReactNode }) => <a {...to(href.startsWith('/') || href.startsWith('http') ? href : `${HOME}/${href}`)}>{children}</a>;

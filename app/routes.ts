@@ -25,6 +25,7 @@ export default [
   ]),
   layout('routes/mgs/layout.tsx', [
     route('metal-gear', 'routes/mgs/lobby.tsx', { id: 'mgs-lobby' }),
+    route('metal-gear/map', 'routes/mgs/map.tsx', { id: 'mgs-map' }),
   ]),
   layout('routes/cr/layout.tsx', [
     route('clash-royale', 'routes/cr/tool.tsx', { id: 'cr-lobby' }),

@@ -1,6 +1,6 @@
 # hollow-knight status
 
-Last active: 2026-12-25 01:42 UTC
+Last active: 2026-12-25 01:50 UTC
 
 ## Done
 - Brief saved, repo docs read, old site imported
@@ -18,7 +18,7 @@ Last active: 2026-12-25 01:42 UTC
 - Looking at every page on phone and PC, /rate, tests
 
 ## Next
-- Test site (after 01:43 UTC, the last one went up at 00:43)
+- Test site: pushed 01:43 UTC (triple-a cf9fb8f4). The last fixes (map spoiler switch, darker banners) go up after 02:43 UTC
 
 ## What I picked
 - Code in app/sections/hk/ and app/routes/hk/, class prefix `hk-`
@@ -42,3 +42,11 @@ Last active: 2026-12-25 01:42 UTC
 - The turns of the Cogwork Core pillars
 - Dreadclaw's exact spot; the rewards of Plasmidia
 - The exact rooms of the Seafarer Crest and the Saltpillo. Their pins stand at the way into the fort and say so
+
+## /rate, Dec 25 (built site, phone and PC, 13 widths from 360 to 2560)
+Scores are not rounded up. What keeps a page under 10 is always the same: the maker's sites are blocked from here, so there is no official art and no video yet.
+- Lobby 8.5, Map 9.5, Tools page 9, Guides page 8.5
+- Bosses 9, Charms and Builds 9, Crests 9, Abilities 9, Wishes 9, Reelbugs 9, Endings 9, Steel Soul 9, What Is It For 9, Save Check 9 (not tried on a real save), Mods 9, Fix My Game 9
+- Sea of Sorrow 8.5, Last Judge 8.5, Songs and Bells 8 (the pillars need a picture), Path of Pain 8 (needs a video), Pantheons 9, Save Files 7.5 (the files come later)
+- The 18 guides 8.5 to 9
+Fixed in the last round: spoiler switch on the Silksong map, late cards fully closed, words on the banners no longer lie over map names, menu names that were cut, clearer rows, console stores and age rating.

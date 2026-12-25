@@ -60,7 +60,15 @@
 @container aa (max-width: 520px) { .got-stance dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 
 /* Armor, charms and other card lists */
-.got-armor { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.got-armor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@container aa (min-width: 560px) {
+  .got-armor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .got-armor > :nth-child(odd):last-child { grid-column: 1 / -1; }
+}
+@container aa (min-width: 861px) {
+  .got-armor:has(> :nth-child(3n):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .got-armor:has(> :nth-child(3n):last-child) > :last-child { grid-column: auto; }
+}
 .got-armor > li { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; }
 .got-armor h3 { font-size: 16px; font-weight: 700; line-height: 1.3; color: #fff; }
 .got-armor p { font-size: 14px; line-height: 1.55; color: #d4d6da; }
@@ -120,3 +128,16 @@
 
 /* Four short tips: two by two, so no row is left with one */
 @container aa (min-width: 560px) { .got-four > .aa-tips, .aa-tips.got-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* the guides page: four new-player guides in one row on a wide page, so none stands alone */
+@container aa (min-width: 861px) { .got-cards4 > .aa-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* no card left alone in the last row: three across only when the count fills every row, else two with an odd last one full width */
+@container aa (min-width: 761px) { .got-duels > :nth-child(odd):last-child { grid-column: 1 / -1; } }
+@container aa (min-width: 861px) {
+  .got-page .aa-tips:not(:has(> li:nth-child(3n):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .got-page .aa-tips:not(:has(> li:nth-child(3n):last-child)) > li:nth-child(odd):last-child { grid-column: 1 / -1; }
+}
+.got-page .aa-pack ol > li:nth-child(odd):last-child { grid-column: 1 / -1; }
+@container aa (min-width: 861px) { .got-page .aa-sf-l:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container aa (max-width: 860px) { .got-page .aa-sf-l { grid-template-columns: minmax(0, 1fr); } }

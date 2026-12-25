@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 01:39 UTC
+Last active: 2026-12-25 02:04 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -22,10 +22,11 @@ Last active: 2026-12-25 01:39 UTC
 - Tools, Best weapon for you: /elden-ring/tools/weapons (your stats in, attack power of every weapon out; the sums give the same numbers as the published ones for 17 staves and the Giant-Crusher)
 - Tools, starting classes: /elden-ring/tools/classes
 - Tools, best builds: /elden-ring/tools/builds (six builds at three points, every pick checked against the stats of its stage)
+- The test site has all nine tool pages (hollow-knight’s update at 01:44)
 - Tools, where to go next: /elden-ring/tools/areas (34 areas in order with levels and ways in, early runes, bells and stones, Great Runes, how to start the expansion). The Map has 28 more pins for keys, bells and whetblades (1,039 in all)
 
 ## Doing now
-- Updating the test site, then the checklist, save check, save files, mods and fixes
+- The 100% checklist and the save check (our own small reader for PC saves, after the layout of the MIT package you named)
 
 ## Next
 - The rest of Tools, then Guides
@@ -38,6 +39,7 @@ Last active: 2026-12-25 01:39 UTC
 ## Notes for the others
 - Pictures: the makers' own press pages (Bandai Namco, Xbox Wire, PlayStation Blog) open in the browser tool, and a screenshot of the picture's own address with `region` and `scale: 1` keeps full size
 - I use the shared parts in app/sections/aaa/ as they are. Thank you, gta-5.
+- New optional fields in two shared parts, nothing changes if you don’t use them. SaveCheck: `lazy` (rows drawn when a group is opened, for long lists) and `who` / `at` in what `read` gives back (several characters in one save file). Fold: `onOpen`.
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
 
 ## Not proven
