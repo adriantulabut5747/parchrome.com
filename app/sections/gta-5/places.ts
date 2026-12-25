@@ -1,7 +1,7 @@
 // The GTA 5 map: its kinds and its pins. The places themselves are in places.json, taken from the game's own files and
 // matched with a second map; `at` there is the second of the kind's video.
 import type { MapKind, MapPin, MapSheet } from '~/sections/aaa';
-import { CLIPS } from './clips';
+import { CLIPS, STOPS } from './clips';
 import RAW from './places.json';
 
 export const SHEETS: MapSheet[] = [
@@ -59,7 +59,7 @@ const FILM: Record<string, MapPin['video']> = {
   'car-adder': CLIPS.adder, 'car-fib': CLIPS.fib, 'car-ranger': CLIPS.ranger, 'car-tractor': CLIPS.tractor, 'car-dozer': CLIPS.dozer, 'car-tank': CLIPS.tank, 'car-buzzard': CLIPS.buzzard, 'car-docker': CLIPS.docker,
   'egg-zancudo-ufo': CLIPS.ufoZancudo, 'egg-hippy-ufo': CLIPS.ufoSandy, 'egg-chiliad-ufo': CLIPS.ufoChiliad, 'egg-sunken-ufo': CLIPS.ufoSea, 'egg-mural': CLIPS.mural, 'egg-hatch': CLIPS.hatch, 'egg-gordo-ghost': CLIPS.ghost, 'egg-sea-monster': CLIPS.bones,
   'ep-vacca': CLIPS.vacca, 'ep-surano': CLIPS.surano, 'ep-tornado': CLIPS.tornado, 'ep-superd': CLIPS.diamond, 'ep-double1': CLIPS.doublet, 'ep-double2': CLIPS.doublet, 'ep-double3': CLIPS.doublet,
-  'rampage-1': CLIPS.rednecks, 'rampage-2': CLIPS.vagos, 'rampage-3': CLIPS.ballas, 'rampage-4': CLIPS.rampages, 'rampage-5': CLIPS.hipsters,
+  'rampage-1': CLIPS.rednecks, 'rampage-2': CLIPS.vagos, 'rampage-3': CLIPS.ballas, 'rampage-4': CLIPS.rampages, 'rampage-5': CLIPS.hipsters, ...STOPS,
 };
 export const PINS: MapPin[] = KINDS.flatMap(k => (RAW as Record<string, Raw[]>)[k.id].map(p => ({
   id: p.id, kind: k.id, x: p.x, y: p.y, name: p.name, how: p.how, gets: p.gets ?? k.gets, needs: p.needs ?? k.needs, lose: LOSE[p.id], more: MORE[p.id],

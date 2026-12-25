@@ -43,8 +43,8 @@ export function Secrets() {
       <Sec id="mountains" title="The mountains" by="Michael" say="A drawing nobody has solved, and a woman who fell.">{cards('chiliad')}</Sec>
       <Sec id="sea" title="Under the sea" by="Trevor" say="Bring a submarine. The Sonar Collections Dock comes with one.">{cards('sea')}</Sec>
       <Sec id="more" title="More to see" ico="eye" say="Short ones, for when you are close.">
-        <ul className="g5-peeks">{MORE.map(([b, when, text, video]) => <li key={b} className="aa-box"><Peek clip={video}><p>{text}</p></Peek><div><b>{b}</b><small><Ico n="clock" />{when}</small><p>{text}</p></div></li>)}</ul>
-        <p className="g5-hint"><Ico n="party" /><span><b>The party at the mansion</b> In Richman, in the north-west of the city, a big house has a pool party every night. Walk in through the gate and go round the back.</span></p>
+        <ul className="g5-peeks">{MORE.map(([b, when, text, video]) => <li key={b} className="aa-box"><Peek clip={video}><p>{text}</p></Peek><div><b>{b}</b><small><Ico n="clock" />{when}</small><p>{text}</p></div></li>)}
+          <li className="aa-box"><span className="g5-tile"><Ico n="party" /></span><div><b>The party at the mansion</b><small><Ico n="clock" />Every night</small><p>A big house in Richman, in the north-west of the city, has a pool party. Walk in through the gate and go round the back.</p></div></li></ul>
       </Sec>
       <Sec id="mystery" title="Two bigger mysteries" ico="secrets" say="They have their own pages.">
         <div className="g5-two">{BIG.map(([b, icon, text, href, video]) => <div key={href} className="aa-box g5-bigm"><VideoAt {...video} wide /><a className="g5-link" {...to(href)}><Ico n={icon} /><span><b>{b}</b><small>{text}</small></span></a></div>)}</div>

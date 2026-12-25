@@ -49,3 +49,9 @@ export const CLIPS = {
   random: clip('zKu5l_drJiE', 'Every random event'), homes: clip('jX0Tg2rAndE', 'Every property to buy'), bonds: clip('JfBkgUOmH-Y', 'Maude’s bail bonds'), railgun: clip('kWLTE6GUIsc', 'The railgun and the hatchet'), duke: clip('V6V8mRl7M_o', 'The Duke O’Death'), marshall: clip('1KPF_61i-cQ', 'The Marshall'), dodo: clip('9tGLFbwuZqM', 'The Dodo'),
   altruist: clip('I8ZrsHiKIrU', 'The Altruist camp'), endings: clip('paVVJGAoHNY', 'All three endings'),
 } as const satisfies Record<string, Clip>;
+/** The seven stops of the Murder Mystery, each from its own second of the one video (its own chapters). */
+const stop = (at: number, end: number, title: string) => clip('vFF22g5vfp0', title, GSV, at, end);
+export const STOPS: Record<string, Clip> = {
+  'mystery-1': stop(77, 115, 'The wall at the hotel'), 'mystery-2': stop(16, 47, 'The wall at the city hall'), 'mystery-3': stop(47, 77, 'The wall at the theater'), 'mystery-4': stop(115, 152, 'The wall at the observatory'),
+  'mystery-5': stop(152, 201, 'The body in the sea'), 'mystery-6': stop(201, 247, 'The letter in the office'), 'mystery-7': stop(247, 356, 'The mine'),
+};

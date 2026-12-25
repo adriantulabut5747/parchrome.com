@@ -55,3 +55,19 @@ Please don't change a shared part for one game. If something is missing, add an 
 | **Challenge** | `<Challenge dares={[{ name, rules }]} />` |
 
 Kept on the device: `pc-aaa-buttons`, `pc-aaa-spoilers`, and the ticks per game in `pc-aaa-<game>-found` (`useTicks()`).
+
+## Pictures and icons (all optional)
+Every one takes an address like `/aaa/your-game/icons/x.svg`. Leave it out and the part looks as before.
+
+| Part | How |
+|---|---|
+| Tips, Facts | a third value: `['Title', 'Text', '/aaa/…/x.svg']` |
+| Stops, Challenge | `img` on each row |
+| Specs | `icons={{ Memory: '/aaa/…/ram.svg' }}` by the name of the row |
+| ModList, SaveCheck groups, SaveFiles | `icon` on each one |
+| Guide | `icon` and `pic` on each part; the icon also stands in "On this page" |
+| ItemFor | `show` = a video or a large picture over the answer |
+| GameMap | `icon` and `look` (a video) on a kind, `most={12}` for a short list with "Show all" |
+| PuzzleCard | `big` = the picture first and large, `signs={{ look, when, need, get }}`, `keys` = more keys |
+| Peek | `<Peek clip={clip} />` a small picture that opens the video over the page |
+| Watch | `<Watch clip={clip}>Watch the spot</Watch>` the same behind a key |
