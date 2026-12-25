@@ -62,7 +62,7 @@ test('missions: each once, with a goal, a real pin and a sane time', () => {
 });
 test('businesses: the money guide and the stock page name the same numbers', () => {
   const guide = new Map([...text('app/sections/gta-5/guides/Money.tsx').matchAll(/\['([^']+)', '[^']+', (\d+), (\d+), /g)].map(m => [m[1], m[2] + ' ' + m[3]]));
-  const page = [...text('app/sections/gta-5/Stocks.tsx').matchAll(/\['([^',]+)[^']*', (\d+), '\$([\d,]+) a week'/g)];
+  const page = [...text('app/sections/gta-5/Stocks.tsx').matchAll(/'([^',]+)[^']*', (\d+), '\$([\d,]+) a week'/g)];
   assert.ok(page.length >= 10);
   for (const [, name, price, week] of page) assert.equal(guide.get(name), price + ' ' + week.replaceAll(',', ''), name);
 });

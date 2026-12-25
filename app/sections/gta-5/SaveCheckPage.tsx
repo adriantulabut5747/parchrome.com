@@ -1,6 +1,7 @@
 // The save check: the game's own 100% list with the share of each group, ticked by hand (PC saves are locked) or on the map.
 import { useEffect } from 'react';
-import { Fold, SaveCheck, Section, useTicks } from '~/sections/aaa';
+import { Fold, SaveCheck, useTicks } from '~/sections/aaa';
+import { Ico, Sec } from './bits';
 import { GtaPage } from './GtaPage';
 import { GROUPS, SHARES, SUMS } from './hundred';
 import { PINS } from './places';
@@ -12,7 +13,8 @@ const idsOf = (kind: string) => PINS.filter(p => p.kind === kind).map(p => p.id)
 const PARTS = SUMS.map(([line, kind, need]) => ({ line, need, ids: idsOf(kind) }));
 /** "32 of 50 ticked on your map" */
 const OnMap = ({ line, how }: { line: string; how?: string }) => { const t = useTicks(), p = PARTS.find(x => x.line === line)!, n = t.count(p.ids); return <>{how && how + ' '}{n} of {p.need} ticked on your map.</>; };
-const LIST = GROUPS.map(g => (g.id === 'misc' ? { ...g, items: g.items.map(x => (PARTS.some(p => p.line === x.id) ? { ...x, how: <OnMap line={x.id} how={typeof x.how === 'string' ? x.how : undefined} /> } : x)) } : g));
+const ICON: Record<string, string> = { story: 'missions', misc: 'collectibles', sf: 'people', hobby: 'golf', event: 'star-plus', friend: 'drunk' };
+const LIST = GROUPS.map(x => ({ ...x, icon: `/aaa/gta-5/icons/${ICON[x.id] ?? 'save-check'}.svg` })).map(g => (g.id === 'misc' ? { ...g, items: g.items.map(x => (PARTS.some(p => p.line === x.id) ? { ...x, how: <OnMap line={x.id} how={typeof x.how === 'string' ? x.how : undefined} /> } : x)) } : g));
 
 function Percent() {
   const t = useTicks(), rows = SHARES.map(s => ({ ...s, got: Math.min(1, t.count(s.items) / s.need) })), all = rows.reduce((n, r) => n + r.got * r.share, 0);
@@ -20,23 +22,23 @@ function Percent() {
   return (
     <div className="aa-box g5-pct">
       <p aria-live="polite"><b>{all >= 99.95 ? 100 : all.toFixed(1)}<small>%</small></b><span>{all >= 99.95 ? 'All done. Franklin has one more visitor, The Last One.' : 'of the game, from what you ticked'}</span></p>
-      <ul>{rows.map(r => <li key={r.id}><span>{r.name}</span><i aria-hidden="true"><u style={{ transform: `scaleX(${r.got})` }} /></i><b>{(r.got * r.share).toFixed(r.got * r.share % 1 ? 1 : 0)}<small> of {r.share}%</small></b></li>)}</ul>
+      <ul>{rows.map(r => <li key={r.id}><span><Ico n={ICON[r.id]} />{r.name}</span><i aria-hidden="true"><u style={{ transform: `scaleX(${r.got})` }} /></i><b>{(r.got * r.share).toFixed(r.got * r.share % 1 ? 1 : 0)}<small> of {r.share}%</small></b></li>)}</ul>
     </div>
   );
 }
 export function SaveCheckPage() {
   return (
     <GtaPage pic="save-check" at="50% 40%" title="Save check" intro="Everything that counts for 100%, just as the game counts it. Tick what you have and see what is left." sources={SOURCES} noButtons noSpoilers>
-      <Section id="how-far" title="How far are you" sub="What you tick on the map counts here too."><Percent /></Section>
-      <Section id="list" title="The whole list" sub="Mission names give away a little of the story. For the events, any 14 are enough.">
+      <Sec id="how-far" title="How far are you" by="Michael" say="What you tick on the map counts here too."><Percent /></Sec>
+      <Sec id="list" title="The whole list" ico="save-check" say="Mission names give away a little of the story. For the events, any 14 are enough.">
         <SaveCheck groups={LIST} why="GTA 5 locks its save files, and the way to read them isn’t public. So you tick this one by hand, on PC and console. Pause the game and open Stats, 100% Completion, to see what your game has." />
-      </Section>
-      <Section id="ask" title="Good to know" sub="What the list doesn’t say.">
+      </Sec>
+      <Sec id="ask" title="Good to know" ico="tips" say="What the list doesn’t say.">
         <Fold title="Golden peyotes, mosaics, rampages, Epsilon" sub="None of them count for 100%.">They give you achievements or fun, not percent. The same goes for the submarine parts, the nuclear waste, the bail bonds and the hunting.</Fold>
         <Fold title="My game says 14 events, but nothing happens" sub="Events need you to be close, and some need a certain hour.">Drive through the places on the map without a wanted level. If one doesn’t start, go about a kilometer away and come back later. Each place counts once, and only 14 are needed.</Fold>
         <Fold title="My game stands at 99%" sub="It is nearly always a hobby.">Look at the flight school, the shooting range and the triathlons first. All six guns need bronze in all three challenges.</Fold>
         <Fold title="What do I get for 100%" sub="More than a trophy.">The achievement Career Criminal, the UFOs in the sky, and a last mission for Franklin with a man who hunts Bigfoot.</Fold>
-      </Section>
+      </Sec>
     </GtaPage>
   );
 }

@@ -1,8 +1,9 @@
 // Can my PC run it, and Legacy or Enhanced: four picks give the answer, then the two versions side by side.
 import { useEffect, useState } from 'react';
-import { Fold, Icon, Key, Section, Seg, Specs, Steps } from '~/sections/aaa';
+import { Fold, Icon, Key, Seg, Specs, Steps } from '~/sections/aaa';
+import { Ico, Sec } from './bits';
 import { GtaPage } from './GtaPage';
-import { SPECS } from './data';
+import { SPEC_ICONS, SPECS } from './data';
 import { CPUS, GPUS, LINES } from './pc';
 
 const SOURCES = [
@@ -24,12 +25,12 @@ function grade(p: Pick) {
   return { enh, leg, on, bad, ray: enh === 'good' };
 }
 const WORD: Record<Grade, string> = { good: 'Runs well', ok: 'Runs, on lower settings', no: 'Doesn’t run' };
-const Choose = ({ label, value, set, groups }: { label: string; value: string; set: (v: string) => void; groups: readonly (readonly [string, readonly (readonly [string, ...unknown[]])[]])[] }) => (
-  <label className="g5-sel"><span>{label}</span><span><select value={value} onChange={e => set(e.target.value)}>{groups.map(([g, list]) => <optgroup key={g} label={g}>{list.map(x => <option key={x[0]}>{x[0]}</option>)}</optgroup>)}</select><Icon n="chev" /></span></label>
+const Choose = ({ icon, label, value, set, groups }: { icon: string; label: string; value: string; set: (v: string) => void; groups: readonly (readonly [string, readonly (readonly [string, ...unknown[]])[]])[] }) => (
+  <label className="g5-sel"><span><Ico n={icon} />{label}</span><span><select value={value} onChange={e => set(e.target.value)}>{groups.map(([g, list]) => <optgroup key={g} label={g}>{list.map(x => <option key={x[0]}>{x[0]}</option>)}</optgroup>)}</select><Icon n="chev" /></span></label>
 );
 const DIFF = [
-  ['Looks', 'The PC version from 2015', 'Ray tracing, DLSS and FSR, faster loading'], ['Mods', 'Nearly all of them', 'Only the ones made for it'], ['Disk', '125 GB, any disk', '105 GB, an SSD'], ['Steam Deck', 'Story runs well, about 3 hours on a charge', 'Not supported, about 2 hours on a charge'],
-  ['GTA Online', 'Yes, but only with other Legacy players', 'Yes, with the faster cars from the new consoles'], ['Price', 'Both come with one buy', 'Free if you own Legacy'],
+  ['eye', 'Looks', 'The PC version from 2015', 'Ray tracing, DLSS and FSR, faster loading'], ['mods', 'Mods', 'Nearly all of them', 'Only the ones made for it'], ['ssd', 'Disk', '125 GB, any disk', '105 GB, an SSD'], ['deck', 'Steam Deck', 'Story runs well, about 3 hours on a charge', 'Not supported, about 2 hours on a charge'],
+  ['net', 'GTA Online', 'Yes, but only with other Legacy players', 'Yes, with the faster cars from the new consoles'], ['cash', 'Price', 'Both come with one buy', 'Free if you own Legacy'],
 ] as const;
 
 export function CanRun() {
@@ -38,31 +39,31 @@ export function CanRun() {
   const best = g.enh === 'good' ? 'Take Enhanced.' : g.enh === 'ok' ? (g.leg === 'good' ? 'Take Legacy for smooth play, Enhanced for looks.' : 'Take Enhanced, on lower settings.') : g.leg === 'good' ? 'Take Legacy.' : g.leg === 'ok' ? 'Take Legacy, on low settings.' : 'This PC is too old for GTA 5.';
   return (
     <GtaPage pic="can-i-run-it" at="50% 45%" title="Can I run it" intro="Pick what is in your PC and see which version fits it. Your choice stays on this device." sources={SOURCES} noButtons noSpoilers>
-      <Section id="your-pc" title="Your PC" sub="Your exact card isn’t there? Take the one closest to it.">
+      <Sec id="your-pc" title="Your PC" by="Franklin" say="Your exact card isn’t there? Take the one closest to it.">
         <div className="g5-run">
           <div className="aa-box g5-pad g5-form">
-            <Choose label="Graphics card" value={p.gpu} set={set('gpu')} groups={GPUS} /><Choose label="Processor" value={p.cpu} set={set('cpu')} groups={CPUS} />
-            <div><span>Memory</span><Seg label="Memory" items={[['4', '4 GB'], ['8', '8 GB'], ['16', '16 GB or more']]} value={p.ram} pick={set('ram')} /></div>
-            <div><span>Disk</span><Seg label="Disk" items={[['ssd', 'SSD'], ['hdd', 'Hard disk']]} value={p.disk} pick={set('disk')} /></div>
+            <Choose icon="gpu" label="Graphics card" value={p.gpu} set={set('gpu')} groups={GPUS} /><Choose icon="cpu" label="Processor" value={p.cpu} set={set('cpu')} groups={CPUS} />
+            <div><span><Ico n="ram" />Memory</span><Seg label="Memory" items={[['4', '4 GB'], ['8', '8 GB'], ['16', '16 GB or more']]} value={p.ram} pick={set('ram')} /></div>
+            <div><span><Ico n="ssd" />Disk</span><Seg label="Disk" items={[['ssd', 'SSD'], ['hdd', 'Hard disk']]} value={p.disk} pick={set('disk')} /></div>
           </div>
           <div className="aa-box g5-pad g5-ans" aria-live="polite">
             <h3>{best}</h3>
             {([['Enhanced', g.enh, g.on], ['Legacy', g.leg, g.bad]] as const).map(([name, how, why]) => <div key={name} className={'is-' + how}><Icon n={how === 'no' ? 'x' : 'check'} /><p><b>{name}</b><span>{WORD[how]}</span>{why.map(w => <small key={w}>{w}</small>)}</p></div>)}
           </div>
         </div>
-      </Section>
-      <Section id="find-out" title="Find out what you have" sub="On Windows 10 and 11.">
+      </Sec>
+      <Sec id="find-out" title="Find out what you have" ico="windows" say="On Windows 10 and 11.">
         <div className="aa-box g5-pad"><Steps steps={[<>Press <b>Ctrl</b>, <b>Shift</b> and <b>Esc</b> together. The Task Manager opens.</>, <>Open <b>Performance</b>. Click CPU, Memory and GPU: the name stands at the top right.</>, 'Click Disk. It says SSD or HDD under the name.']} /></div>
-      </Section>
-      <Section id="which" title="Legacy or Enhanced" sub="Both are the full game with the same story.">
-        <div className="aa-box g5-cmp"><table><thead><tr><td /><th scope="col">Legacy</th><th scope="col">Enhanced</th></tr></thead><tbody>{DIFF.map(([k, a, b]) => <tr key={k}><th scope="row">{k}</th><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div>
-      </Section>
-      <Section id="needs" title="What Rockstar asks for" sub="The official numbers."><Specs versions={SPECS} /></Section>
-      <Section id="weak" title="Weak PC or Steam Deck" sub="What to change first.">
+      </Sec>
+      <Sec id="which" title="Legacy or Enhanced" ico="can-i-run-it" say="Both are the full game with the same story.">
+        <div className="aa-box g5-cmp"><table><thead><tr><td /><th scope="col">Legacy</th><th scope="col">Enhanced</th></tr></thead><tbody>{DIFF.map(([icon, k, a, b]) => <tr key={k}><th scope="row"><span className="aa-spec-i"><Ico n={icon} />{k}</span></th><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div>
+      </Sec>
+      <Sec id="needs" title="What Rockstar asks for" ico="gpu" say="The official numbers."><Specs versions={SPECS} icons={SPEC_ICONS} /></Sec>
+      <Sec id="weak" title="Weak PC or Steam Deck" ico="deck" say="What to change first.">
         <Fold title="On a weak PC" sub="These cost the most and show the least." open><ul className="g5-ul"><li>Turn MSAA off and FXAA on.</li><li>Set grass, water and shadows to Normal.</li><li>Leave textures on High if your card has 2 GB or more.</li><li>In the advanced graphics, set all the distance sliders to zero.</li><li>Cap the frame rate. A steady 40 feels better than a jumping 60.</li></ul></Fold>
         <Fold title="On a Steam Deck" sub="Take Legacy. The story plays well, GTA Online doesn’t work."><ul className="g5-ul"><li>Cap it at 40 frames a second and set the screen to 40 Hz.</li><li>Textures on High, everything else on Normal, MSAA off, FXAA on.</li><li>If the story won’t start, add <b>-nobattleye</b> to the launch options in Steam.</li><li>GTA Online needs BattlEye, and Rockstar hasn’t turned that on for the Deck.</li></ul></Fold>
         <div className="g5-more"><Key href="/gta-5/tools/fix" end="go">Fix my game</Key></div>
-      </Section>
+      </Sec>
     </GtaPage>
   );
 }
