@@ -1,6 +1,6 @@
 // Tools: all 49 quests, step by step, with a red line where a step can be lost, and a check before each big moment.
 import { useEffect, useMemo, useState } from 'react';
-import { Hush, Icon, None, Page, Search, Section, Seg, Tips, useSpoilers, useTicks } from '~/sections/aaa';
+import { Hush, Icon, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Pic, PinGo } from './bits';
 import { CHECKED, ELD } from './data';
 import { canMiss, GROUPS, MOMENT, MOMENTS, mustIds, plain, QUESTS, stepId, type Quest, type Step } from './questList';
@@ -27,6 +27,7 @@ function StepRow({ q, n, s }: { q: Quest; n: number; s: Step }) {
       <div className="eld-step">
         <p>{s.o && <span className="aa-tag">Extra</span>}<Words t={s.t} /></p>
         {s.r && <p className="eld-step-get"><b>You get</b> {s.r}</p>}
+        {s.all && <p className="eld-step-get"><a className="aa-link" {...to('/elden-ring/map?kind=' + s.all[0])}>{s.all[1]}</a></p>}
         {(lose || s.m) && <p className="eld-lose"><Icon n="warn" /><span>{lose && <>Do this before you {lose}. </>}{s.m && <Words t={s.m} />}</span></p>}
       </div>
       {s.g && <PinGo id={s.g} name={`step ${n + 1} of ${q.n}`} />}

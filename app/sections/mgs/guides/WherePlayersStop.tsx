@@ -1,7 +1,7 @@
 import { Stops, type Stop } from '~/sections/aaa';
 import { DELTA, HOME, Tabs, useWhich, V } from '../core';
 import { at } from '../signs';
-import { L, read } from './bits';
+import { L, Pts, read } from './bits';
 import { MgGuide } from './MgGuide';
 
 const G = HOME + '/guides/', T = HOME + '/tools/';
@@ -31,29 +31,29 @@ export function WherePlayersStop() {
         : <p><b>In short:</b> the first boss stops one in five. After him fewer and fewer leave: nearly nine in ten of those who beat The Fury see the end.</p>}
       parts={v ? [
         { id: 'numbers', title: 'The numbers', body: <><p>How many Steam players got each achievement, read in November 2026:</p><Stops stops={STOPS_V} /></> },
-        { id: 'six', title: 'Mission 6: Where Do the Bees Sleep?', body: <ul>
+        { id: 'six', title: 'Mission 6: Where Do the Bees Sleep?', body: <Pts i="rifle horse dish">
           <li>You need the weapon, not the fight. Land close, go straight in and take it.</li>
           <li>Strange soldiers show up in the fog when you leave. You don’t have to beat them: ride away on D-Horse.</li>
           <li>Break the radar at that base before you start. Then the helicopter can land closer.</li>
-        </ul> },
-        { id: 'twelve', title: 'Mission 12: Hellbound', body: <ul>
+        </Pts> },
+        { id: 'twelve', title: 'Mission 12: Hellbound', body: <Pts i="night eye people">
           <li>Go at night. Hang off the side of D-Horse and ride past the guard posts on the road.</li>
           <li>When the huge machine looks for you, don’t shoot at it. Crawl when its searchlight comes, and move when it turns away.</li>
           <li>Leave the same way with the engineer, and get out of the area in the south.</li>
-        </ul> },
+        </Pts> },
         { id: 'end', title: 'The second chapter', body: <p>Many people stop because they don’t know that it goes on, or because the list fills up with harder repeats. You can skip all of those. <L at="guides/v-true-ending">The real ending</L> shows the ten steps that count.</p> },
       ] : [
         { id: 'numbers', title: 'The numbers', body: <><p>How many of the Steam players that Exophase follows got each achievement, read in December 2026. Among all Steam players 37.9% have finished the story.</p><Stops stops={STOPS_DELTA} /></> },
-        { id: 'pain', title: 'The Pain', body: <ul>
+        { id: 'pain', title: 'The Pain', body: <Pts i="grenade swim mistakes">
           <li>His hornets stop your darts. A smoke grenade, a stun grenade or a shotgun blast blows them off him. Then shoot his head.</li>
           <li>The swarm comes at you? Jump in the water and dive.</li>
           <li>Don’t throw normal grenades. He throws them back.</li>
-        </ul> },
-        { id: 'fear', title: 'The Fear', body: <ul>
+        </Pts> },
+        { id: 'fear', title: 'The Fear', body: <Pts i="goggles frog syringe">
           <li>Put on the thermal goggles. Without them you can’t see him.</li>
           <li>His trick costs him STAMINA, so he gets hungry. Throw rotten meat or a poison frog near him when he jumps down: he eats it and gets ill.</li>
           <li>His first arrow poisons you. Open the Cure menu: Serum first, then knife, disinfectant and styptic.</li>
-        </ul> },
+        </Pts> },
         { id: 'end', title: 'The End takes long', body: <p>He is an old sniper in a huge forest, and the hunt for him can take very long. Follow his footprints with the thermal goggles and walk up behind him. There are also two ways to skip him. <L at="tools/easter-eggs">Both tricks</L></p> },
       ]} />
   );

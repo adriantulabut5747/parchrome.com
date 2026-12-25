@@ -10,8 +10,7 @@ export interface Rem { id: string; n: string; i: number; b: string; veil?: strin
 export const { kinds: KINDS, areas: AREAS, rem: REMS } = RAW as unknown as { kinds: Record<string, Kind>; areas: Area[]; rem: Rem[] };
 export const BOSSES = AREAS.flatMap(a => a.list);
 
-/** The bosses nobody gets around on the way to an ending: eight in the main game, three in the expansion. */
-export const MUST = new Set(['b11000850', 'b11000800', 'b1052520800', 'b13000850', 'b13000800', 'b11050850', 'b11050800', 'b19000800', 'b21010800', 'b2044450800', 'b20010800']);
+export { MUST } from './must';
 /** Any two of these open the capital: each holds a Great Rune you can win before it. */
 export const RUNES = new Set(['b10000800', 'b14000800', 'b1252380800', 'b16000800', 'b12050800']);
 

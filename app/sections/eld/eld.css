@@ -170,7 +170,8 @@
 .eld-num input { width: 34px; padding: 0; border: 0; outline: 0; background: none; color: #f2f3f5; font: 700 18px/1.35 'Sora', sans-serif; font-variant-numeric: tabular-nums; appearance: textfield; }
 .eld-num input::-webkit-inner-spin-button { display: none; }
 .eld-num small { align-self: center; justify-self: end; font-size: 11.5px; color: var(--dim); white-space: nowrap; }
-.eld-num:focus-within { box-shadow: var(--lb-ring-well), 0 0 0 2px rgba(255, 255, 255, 0.35); }
+.eld-num:has(input:focus) { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+.aa .eld-num input:focus-visible { outline: 0; } /* the ring is on the box */
 .eld-num button { flex: none; display: grid; place-items: center; width: 40px; color: #a9acb4; transition: color 0.15s; }
 .eld-num button + button { margin-right: 4px; }
 .eld-num button:hover { color: #fff; }

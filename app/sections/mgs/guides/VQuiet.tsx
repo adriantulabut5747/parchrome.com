@@ -1,5 +1,5 @@
 import { Missable, Spoiler, VideoAt } from '~/sections/aaa';
-import { L, P, read } from './bits';
+import { L, P, Pts, read } from './bits';
 import { MgGuide } from './MgGuide';
 
 export const VQuiet = () => (
@@ -15,20 +15,20 @@ export const VQuiet = () => (
           <li><b>After Mission 14</b> do Side Op 111, Visit Quiet. <P id="v-mb-quiet">Her cell</P> is on the Medical Platform. Then she is yours to call.</li>
         </ol>
       </> },
-      { id: 'use', title: 'How to use her', body: <ul>
+      { id: 'use', title: 'How to use her', body: <Pts i="binos scope hush rain grenade people">
         <li><b>Scout:</b> send her to a spot on the map. She marks everyone in the base before you arrive.</li>
         <li><b>Cover me:</b> from then on she shoots who comes near you.</li>
         <li><b>Give her a silencer</b> and later the tranquilizer rifle. Until then each of her shots wakes the whole base.</li>
         <li><b>Rain and water</b> slow her down.</li>
         <li><b>Shoot a grenade out of the air:</b> with a strong bond, throw one up and she hits it toward the enemy.</li>
         <li>Not sure she is the right one? <L at="tools/gear">Which buddy for which job</L></li>
-      </ul> },
-      { id: 'bond', title: 'Raise the bond quickly', body: <ul>
+      </Pts> },
+      { id: 'bond', title: 'Raise the bond quickly', body: <Pts i="again door heli unlocks">
         <li>Take her along and give orders. They count a few times in each mission, so short missions are best.</li>
         <li>Visit her cell each time you are home, once per stay.</li>
         <li>In the helicopter, look at her for a few seconds.</li>
         <li>From 20% on, every step of 10% opens new gear for her.</li>
-      </ul> },
+      </Pts> },
       { id: 'leave', title: 'What happens later', body: <>
         <Spoiler what="How her story ends">
           <p>She leaves. It happens in Mission 45, which starts right out of Side Op 150, Secure Quiet. That Side Op only shows up when all of this is true:</p>
@@ -39,7 +39,7 @@ export const VQuiet = () => (
         <h3>Ready for Mission 45</h3>
         <Spoiler what="How to win it">
           <p>Side Op 150 gives you no time to get ready. Before you start it, put on your best Battle Dress and take a rocket launcher that locks on.</p>
-          <ul><li>Stay near the building where the fight starts, shoot from behind it, and take the tanks first.</li><li>Order rockets all the time: call the next drop when one lands.</li><li>Keep shooting. When you hide for long, they turn on Quiet, and she must live.</li></ul>
+          <Pts i="house balloon aim"><li>Stay near the building where the fight starts, shoot from behind it, and take the tanks first.</li><li>Order rockets all the time: call the next drop when one lands.</li><li>Keep shooting. When you hide for long, they turn on Quiet, and she must live.</li></Pts>
         </Spoiler>
       </> },
       { id: 'back', title: 'How to bring her back', body: <Spoiler what="Getting her back after she left">

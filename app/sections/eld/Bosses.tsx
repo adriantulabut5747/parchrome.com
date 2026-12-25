@@ -1,6 +1,6 @@
 // Tools: every boss, what hurts it and how to win, and what each remembrance is worth.
-import { useState } from 'react';
-import { Fold, Hush, Icon, None, Page, Search, Section, Seg, Spoiler, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
+import { useEffect, useState } from 'react';
+import { Fold, forgetScroll, Hush, Icon, None, Page, Search, Section, Seg, Spoiler, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Done, Hurt, Hurts, Pic, PinGo, Row, Tick } from './bits';
 import { levelOf } from './areaList';
 import { AREAS, bestHits, BOSSES, KINDS, MUST, noWeak, REMS, RUNES, type Boss } from './bossList';
@@ -57,6 +57,7 @@ function BossRow({ b, done, open, asked }: { b: Boss; done: boolean; open: boole
 
 function List() {
   const t = useTicks(), [open] = useSpoilers(), [q, setQ] = useState(''), [at, setAt] = useState<(typeof WHERE)[number][0]>(''), [hide, setHide] = useState(false);
+  useEffect(() => { if (new URLSearchParams(location.search).get('show') === 'must') { setAt('must'); forgetScroll(); } }, []); // the endings page links here
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean), asked = words.length > 0 || at === 'rem' || at === 'must' || hide;
   const areas = AREAS.filter(a => (at === 'base' ? !a.dlc : at === 'dlc' ? a.dlc : true))
     .map(a => ({ ...a, all: a.list, list: a.list.filter(b => (at !== 'rem' || HAS_REM.has(b.id)) && (at !== 'must' || MUST.has(b.id)) && (!hide || !t.has(b.id)) && words.every(w => TEXT.get(b.id)!.includes(w))) })).filter(a => a.list.length);

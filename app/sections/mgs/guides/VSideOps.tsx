@@ -1,5 +1,5 @@
 import { Missable } from '~/sections/aaa';
-import { L, P, read } from './bits';
+import { L, P, Pts, read } from './bits';
 import { MgGuide } from './MgGuide';
 
 const FIRST = [
@@ -30,12 +30,12 @@ export const VSideOps = () => (
         <p>Yellow means that the story waits for it. In Chapter 2 those are 143 and 145 to 149 for most people. <L at="guides/v-true-ending">The way to the real ending</L></p>
         <Missable title="Quiet’s last Side Op" before="you start Side Op 150">It leads straight into her last mission, with no way to get ready in between. <L at="guides/v-quiet">Read this first</L></Missable>
       </> },
-      { id: 'fun', title: 'Just nice to have', body: <ul>
+      { id: 'fun', title: 'Just nice to have', body: <Pts i="photo blueprint hand people aim">
         <li><b>51 to 60, wandering soldiers:</b> each brings an old photo. Take them to <P id="v-mb-paz">the door with the blue light</P>.</li>
         <li><b>5 to 10:</b> blueprints for the Riot SMG, the Stun Arm, a sensor scope and more.</li>
         <li><b>113, Eli:</b> beat him with your hands only, and you get a key item.</li>
         <li><b>112:</b> an intel agent who has something to do with the man who made the game.</li>
         <li><b>151 to 157:</b> target practice at Mother Base. Night vision makes the targets glow.</li>
-      </ul> },
+      </Pts> },
     ]} />
 );
