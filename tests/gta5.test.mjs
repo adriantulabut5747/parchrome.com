@@ -1,0 +1,55 @@
+// node --test tests/gta5.test.mjs : the map's places, the heist sums, the cheats, the PC lines and the guides of GTA 5. No browser needed.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import test from 'node:test';
+import { CHEATS, buttons, dial } from '../app/sections/gta-5/cheats.ts';
+import { GUIDES, HARD, card } from '../app/sections/gta-5/guides/list.ts';
+import { CREW, HEISTS, work } from '../app/sections/gta-5/heists.ts';
+import { CPUS, GPUS, LINES } from '../app/sections/gta-5/pc.ts';
+
+const at = p => new URL('../' + p, import.meta.url), text = p => fs.readFileSync(at(p), 'utf8'), json = p => JSON.parse(text(p));
+const places = json('app/sections/gta-5/places.json'), pins = Object.values(places).flat(), ids = new Set(pins.map(p => p.id));
+const sources = fs.readdirSync(at('app/sections/gta-5'), { recursive: true }).filter(f => /\.tsx?$/.test(f)).map(f => [f, text('app/sections/gta-5/' + f)]);
+
+test('the map: every place is inside it, named, explained and there once', () => {
+  assert.equal(ids.size, pins.length, 'an id is used twice');
+  for (const p of pins) { assert.ok(p.x > 0 && p.x < 1 && p.y > 0 && p.y < 1, p.id); assert.ok(p.name && p.how?.length > 4, p.id); assert.doesNotMatch(JSON.stringify(p), /\$-|undefined|NaN|[–—]/, p.id); }
+  for (const [kind, n] of Object.entries({ part: 50, scrap: 50, jump: 50, mosaic: 50, bridge: 50, knife: 15, waste: 30, peyote: 27, golden: 7, tract: 10, rampage: 5, store: 19, mystery: 7 })) assert.equal(places[kind].length, n, kind);
+});
+test('every link to a pin or a kind of pin leads somewhere', () => {
+  const kinds = new Set(Object.keys(places));
+  for (const [f, t] of sources) {
+    for (const [, id] of t.matchAll(/map\?pin=([a-z0-9-]+)/g)) assert.ok(ids.has(id) || id.endsWith('-'), f + ' ' + id);
+    for (const [, k] of t.matchAll(/map\?kind=([a-z]+)/g)) assert.ok(kinds.has(k), f + ' ' + k);
+  }
+});
+test('every inner link has a page', () => {
+  const routes = text('app/routes.ts');
+  for (const [f, t] of sources) for (const [, p] of t.matchAll(/['"`]\/gta-5\/((?:tools|guides)\/[a-z0-9-]+)/g)) assert.ok(routes.includes(`'gta-5/${p}'`), f + ' ' + p);
+  for (const [slug] of GUIDES) assert.ok(routes.includes(`'gta-5/guides/${slug}'`), slug);
+});
+test('guides: at least twelve, each with its picture', () => {
+  assert.ok(GUIDES.length >= 12); assert.ok(HARD.every(h => GUIDES.some(g => g[0] === h)));
+  for (const g of GUIDES) assert.ok(fs.existsSync(at('public' + card(g).img)), card(g).img);
+});
+test('the heists pay what the game pays', () => {
+  const pay = (id, plan, crew) => Object.fromEntries(work(HEISTS.find(h => h.id === id), { plan, crew }, new Set()).lines.map(l => [l.who, Math.round(l.money)]));
+  const jewel = pay('jewel', 'smart', ['packie', 'rickie', 'karim']); assert.equal(jewel.Michael, 1223077); assert.equal(jewel.Franklin, 293538);
+  assert.equal(pay('paleto', 'one', ['norm']).Trevor, 455577);
+  assert.equal(pay('bureau', 'roof', ['daryl', 'rickie', 'taliana']).Franklin, 242349);
+  assert.equal(pay('big', 'obvious', ['taliana', 'karim', 'daryl', 'hugh']).Trevor, 41664000);
+  for (const h of HEISTS) for (const c of h.best) assert.ok(CREW.some(m => m.id === c), h.id + ' ' + c);
+});
+test('cheats: codes only hold buttons, phone numbers start with 1-999', () => {
+  assert.ok(CHEATS.length >= 34);
+  for (const c of CHEATS) { if (c.code) { assert.match(c.code, /^[XCST1234UDLR]+$/, c.name); assert.ok(!buttons(c.code).includes('undefined'), c.name); } assert.match(dial(c), /999/, c.name); }
+  assert.equal(new Set(CHEATS.map(c => c.word)).size, CHEATS.length);
+});
+test('can I run it: the cards Rockstar names stand on their own lines', () => {
+  const all = Object.fromEntries(GPUS.flatMap(g => g[1]).map(([n, s, gb]) => [n, { s, gb }]));
+  for (const [n, l, g] of [['GTX 1630', LINES.enh.min, LINES.enh.minGb], ['RX 6400', LINES.enh.min, LINES.enh.minGb], ['RTX 3060', LINES.enh.rec, LINES.enh.recGb], ['RX 6600 XT', LINES.enh.rec, LINES.enh.recGb], ['9800 GT', LINES.leg.min, LINES.leg.minGb], ['HD 4870', LINES.leg.min, LINES.leg.minGb], ['GTX 660', LINES.leg.rec, LINES.leg.recGb]]) assert.ok(all[n].s >= l && all[n].gb >= g, n);
+  assert.ok(CPUS.flatMap(g => g[1]).every(c => c[1] >= 0 && c[1] <= 4));
+});
+test('no page of ours has a long dash or an em dash in its words', () => {
+  for (const [f, t] of sources) for (const line of t.split('\n')) if (!/^\s*(\/\/|\/?\*|\{\/\*)/.test(line)) assert.doesNotMatch(line.replace(/\/\/.*$/, ''), /[–—]/, f);
+});

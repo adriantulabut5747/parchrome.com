@@ -46,3 +46,70 @@
 .got-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .got-pad { padding: 18px 20px; display: grid; gap: 10px; }
 @container aa (max-width: 760px) { .got-duels, .got-two { grid-template-columns: minmax(0, 1fr); } }
+
+/* Stances */
+.got-stance { margin-top: 14px; padding: 20px 22px 22px; max-width: 760px; }
+.got-stance header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.got-stance small { width: 100%; font: 700 10px/1 'Orbitron', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+.got-stance h3 { font: 900 clamp(24px, 3cqw, 34px)/1 var(--orb); text-transform: uppercase; color: #fff; }
+.got-stance > p { margin-top: 12px; font-size: 15px; color: #d4d6da; }
+.got-stance dl { display: grid; gap: 10px; margin-top: 14px; }
+.got-stance dl div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 1.5; }
+.got-stance dt { font-weight: 700; color: #f2f3f5; }
+.got-gap { margin-top: 12px; max-width: 72ch; }
+@container aa (max-width: 520px) { .got-stance dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+/* Armor, charms and other card lists */
+.got-armor { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.got-armor > li { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; }
+.got-armor h3 { font: 800 15px/1.25 var(--orb); color: #fff; }
+.got-armor p { font-size: 14px; line-height: 1.55; color: #d4d6da; }
+.got-armor dl { display: grid; gap: 6px; margin-top: auto; font-size: 13px; }
+.got-armor dl div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; }
+.got-armor dt { color: var(--dim); }
+.got-armor .aa-key { align-self: flex-start; }
+
+/* Upgrade cost table */
+.got-cost { margin-top: 14px; padding: 6px 0 16px; max-width: 820px; }
+.got-cost-scroll { overflow-x: auto; }
+.got-cost table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.got-cost th, .got-cost td { padding: 11px 16px; text-align: right; white-space: nowrap; border-bottom: 1px solid rgba(255,255,255,.07); }
+.got-cost th:first-child { text-align: left; }
+.got-cost thead th { font: 700 11px/1 var(--orb); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.got-cost tbody th { font-weight: 700; color: #fff; }
+.got-cost tfoot th, .got-cost tfoot td { border: 0; font-weight: 800; color: #fff; }
+.got-cost dl { display: grid; gap: 6px; padding: 12px 16px 0; font-size: 13.5px; line-height: 1.5; }
+.got-cost dl div { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; }
+.got-cost dt { color: var(--dim); }
+
+/* Hidden altars */
+.got-altars { margin-top: 12px; padding: 6px 18px; counter-reset: alt; max-width: 760px; }
+.got-altars li { counter-increment: alt; display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 11px 0; font-size: 14px; line-height: 1.5; border-top: 1px solid rgba(255,255,255,.07); }
+.got-altars li:first-child { border-top: 0; }
+.got-altars li::before { content: counter(alt); font: 700 12px/1.7 var(--orb); color: var(--dim); }
+
+/* 100% counts and trophies */
+.got-count-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.got-count-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; padding: 14px 16px; min-height: 44px; color: inherit; text-decoration: none; }
+.got-count-list b { font-weight: 700; color: #fff; }
+.got-count-list span { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--dim); }
+.got-count-list i { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; }
+.got-count-list u { display: block; height: 100%; background: var(--lb-red); }
+.got-count-list small { font-size: 12px; color: var(--dim); }
+.got-count-list svg { width: 16px; height: 16px; color: var(--dim); }
+.got-count-list .is-done span { color: #fff; }
+.got-tr-sum { margin: 14px 0 8px; font-size: 13px; color: var(--dim); }
+.got-tr-sum b { font: 800 16px/1 var(--orb); color: #fff; }
+.got-tr { padding: 4px 16px; }
+.got-tr li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.07); }
+.got-tr li:first-child { border-top: 0; }
+.got-tr b { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 700; color: #fff; font-size: 14.5px; }
+.got-tr p { margin-top: 2px; font-size: 13.5px; line-height: 1.5; color: #c9ccd1; }
+.got-tr .is-done b, .got-tr .is-done p { opacity: .6; }
+.got-gr { font: 700 10px/1 var(--orb); letter-spacing: .08em; text-transform: uppercase; padding: 4px 6px; border-radius: 4px; background: rgba(255,255,255,.07); color: var(--dim); }
+.got-gr.is-platinum { color: #dfe6ef; } .got-gr.is-gold { color: #e7c45a; } .got-gr.is-silver { color: #c6cad1; } .got-gr.is-bronze { color: #c98b5a; }
+.got-tr-pct { font: 700 13px/1 var(--orb); font-variant-numeric: tabular-nums; color: var(--dim); }
+
+/* Fix my game */
+.got-fix { margin-top: 14px; padding: 18px 20px; max-width: 760px; display: grid; gap: 14px; }
+.got-fix > p { font-size: 15px; line-height: 1.55; color: #d4d6da; }
