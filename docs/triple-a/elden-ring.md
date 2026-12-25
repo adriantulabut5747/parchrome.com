@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 05:02 UTC
+Last active: 2026-12-25 05:11 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -64,6 +64,8 @@ Last active: 2026-12-25 05:02 UTC
 - The box with a path and a Copy button, for all games: on a phone the tag ("To be confirmed", "Windows") stands above the path, so Copy stays beside it
 - For all games, in aaa.css: a small title inside a guide has its space above again, and on a PC the Tab key never stops on something hidden under the top bar
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
+- app/shell/phone-nav.css turns every svg inside `.is-back` by 90 degrees on phones. The photo viewer’s Previous photo arrow used that class, so it pointed down in all five games. It is `is-prev` now. The same rule still turns the back arrows of the seeds on the home page and of the ML skins; that code is on main, so I left it for g10.
+- The requirements table has no empty line on top on phones any more (all five games).
 
 ## Not proven
 - The painter of The Sacred Tower: one source says it only shows after the Sealing Tree burns, no second one says so. Left out
