@@ -18,6 +18,7 @@ const SOURCES = [
 const TABS = [['', 'All'], ['weapon', 'Weapons'], ['armor', 'Armor'], ['talisman', 'Talismans'], ['ash', 'Ashes of War'], ['spirit', 'Spirits'], ['spell', 'Spells']] as const;
 const ONE = { weapon: 'Weapon', armor: 'Armor', talisman: 'Talisman', ash: 'Ash of War', spirit: 'Spirit Ash', spell: 'Spell' } as const;
 const PLACE = [['', 'Everywhere'], ['base', 'Lands Between'], ['dlc', 'Land of Shadow']] as const;
+const ORDER = [['', 'A to Z'], ['poise', 'Most poise first']] as const;
 const STONES = ['Can’t be upgraded', 'Smithing Stones, up to +25', 'Somber Smithing Stones, up to +10'] as const;
 const text = (g: Gear) => [g.n, g.k, g.w, g.d, g.pc?.join(' '), g.s, g.e, g.f?.join(' '), ONE[g.kind], g.x ? 'dlc shadow of the erdtree' : ''].join(' ');
 const STEP = 40;
@@ -31,7 +32,7 @@ function ItemRow({ g, open, short }: { g: Gear; open: boolean; short: boolean })
     <li className={t.has(g.id) ? 'is-done' : ''}>
       <Tick id={g.id} name={g.n} say="I have it" />
       <details>
-        <summary><Pic i={g.i} size={44} /><span className="eld-it"><b>{g.n}{g.e && <Hurt n={g.e} />}</b><small>{g.d ?? where}</small></span><span className="eld-it-k">{brief(g)}</span><Icon n="chev" className="aa-chev" /></summary>
+        <summary><Pic i={g.i} size={44} /><span className="eld-it"><b>{g.n}{g.e && <Hurt n={g.e} />}</b>{g.kind === 'armor' && <small className="eld-it-p">{g.po} poise, {g.lb} weight</small>}<small>{g.d ?? where}</small></span><span className="eld-it-k">{brief(g)}</span><Icon n="chev" className="aa-chev" /></summary>
         <div className="aa-pin-more">
           <dl>
             <Row k="Where" v={g.d && `${where}.`} />
@@ -59,27 +60,29 @@ function ItemRow({ g, open, short }: { g: Gear; open: boolean; short: boolean })
 function List() {
   const t = useTicks(), [open] = useSpoilers(), [mine] = useMine(), f = useFind(GEAR, text);
   const [kind, setKind] = useState<Kind | ''>(''), [type, setType] = useState(''), [status, setStatus] = useState(''), [place, setPlace] = useState<(typeof PLACE)[number][0]>('');
-  const [fit, setFit] = useState(false), [miss, setMiss] = useState(false), [n, setN] = useState(STEP);
-  useEffect(() => { const q = new URLSearchParams(location.search).get('q'); if (q) { forgetScroll(); f.setQ(q); } }, []); // a pin on the map links here by name
+  const [firm, setFirm] = useState(false), [fit, setFit] = useState(false), [miss, setMiss] = useState(false), [n, setN] = useState(STEP);
+  useEffect(() => { const at = new URLSearchParams(location.search), q = at.get('q'), k = at.get('kind'); if (q) f.setQ(q); if (k && k in ONE) setKind(k as Kind); if (q || k) forgetScroll(); }, []); // a pin on the map links here by name, a guide by kind
   const set = <T,>(go: (v: T) => void) => (v: T) => { go(v); setN(STEP); };
   // Two hands count for a weapon, never for a spell.
   const own = mine.v.join() !== FRESH.join(); // stats nobody typed say nothing about you
   const short = (g: Gear) => !!g.q?.some((v, i) => v > (i || g.kind !== 'weapon' ? mine.v[i] : strength(g, mine)));
   const picked = (g: Gear) => (!kind || g.kind === kind) && (!type || g.k === type) && (!status || g.e === status) && (!place || !!g.x === (place === 'dlc'));
   const shown = GEAR.filter(picked), list = GEAR.filter((g, i) => picked(g) && (!miss || !t.has(g.id)) && (!fit || !short(g)) && f.fits(i));
+  if (firm) list.sort((a, b) => b.po! - a.po!);
   if (f.words.length) { const q = f.words.join(' '); list.sort((a, b) => +b.n.toLowerCase().includes(q) - +a.n.toLowerCase().includes(q)); } // a name first, then a place that has the word
   // The words are right and only a filter is in the way: keep the words.
   const hid = f.words.length > 0 && !list.length && GEAR.some((_, i) => f.fits(i));
-  const clear = () => { if (!hid) f.setQ(''); setKind(''); setType(''); setStatus(''); setPlace(''); setFit(false); setMiss(false); setN(STEP); };
+  const clear = () => { if (!hid) f.setQ(''); setKind(''); setType(''); setStatus(''); setFirm(false); setPlace(''); setFit(false); setMiss(false); setN(STEP); };
   return (
     <div className="eld-items">
-      <div className="aa-tools"><Search what={GEAR.length.toLocaleString('en-US') + ' items'} value={f.q} set={set(f.setQ)} /><Seg label="Kind" items={TABS} value={kind} pick={set(v => { setKind(v); if (v !== 'weapon') { setType(''); setStatus(''); } })} /></div>
+      <div className="aa-tools"><Search what={GEAR.length.toLocaleString('en-US') + ' items'} value={f.q} set={set(f.setQ)} /><Seg label="Kind" items={TABS} value={kind} pick={set(v => { setKind(v); if (v !== 'weapon') { setType(''); setStatus(''); } if (v !== 'armor') setFirm(false); })} /></div>
       <div className="eld-picks">
         <Key small icon="check" pressed={fit} onClick={() => set(setFit)(!fit)}>Only what I can use</Key>
         <Key small icon="hide" pressed={miss} onClick={() => set(setMiss)(!miss)}>Only what I miss</Key>
         <Choose name="Type and place" show={'Show ' + list.length.toLocaleString('en-US')} groups={[
-          { title: 'Weapon type', items: options('All types', TYPES), value: type, pick: set(v => { setType(v); if (v) setKind('weapon'); }) },
-          { title: 'Builds up', items: options('Anything', BUILDS_UP), value: status, pick: set(v => { setStatus(v); if (v) setKind('weapon'); }) },
+          { title: 'Weapon type', items: options('All types', TYPES), value: type, pick: set(v => { setType(v); if (v) { setKind('weapon'); setFirm(false); } }) },
+          { title: 'Builds up', items: options('Anything', BUILDS_UP), value: status, pick: set(v => { setStatus(v); if (v) { setKind('weapon'); setFirm(false); } }) },
+          { title: 'Armor', items: ORDER, value: firm ? 'poise' : '', pick: set(v => { setFirm(!!v); if (v) { setKind('armor'); setType(''); setStatus(''); } }) },
           { title: 'Where it is', items: PLACE, value: place, pick: set(v => setPlace(v as typeof place)) },
         ]} />
       </div>

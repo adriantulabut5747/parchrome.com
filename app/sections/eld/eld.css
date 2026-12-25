@@ -187,6 +187,7 @@
 .eld-it b { display: flex; align-items: center; gap: 8px; }
 .eld-it .eld-hurt i { width: 18px; height: 18px; border-radius: 5px; }
 .eld-it .eld-hurt svg { width: 11px; height: 11px; }
+.eld-it-p { display: none; }
 .eld-it-k { flex: none; font-size: 13px; color: var(--dim); }
 .eld-its .aa-pin-more { padding: 2px 0 18px 57px; }
 .eld-page .aa-pin-more dl > div { align-items: baseline; }
@@ -210,7 +211,7 @@
   .eld-num { display: grid; grid-template-columns: minmax(0, 1fr) 44px 48px; padding-top: 7px; } .eld-num label { display: contents; }
   .eld-num span { padding-left: 11px; } .eld-num input { grid-area: 2 / 1 / span 2; width: 100% !important; padding-left: 11px; } .eld-num:has(small) input { grid-row: 2; } .eld-num small { grid-area: 3 / 1; align-self: start; justify-self: start; padding: 0 0 7px 11px; line-height: 1.2; }
   .eld-num button { grid-area: 2 / 2 / span 2; width: 44px; min-height: 44px; } .eld-num button + button { grid-column: 3; }
-  .eld-its { padding: 2px 4px; } .eld-it-k { display: none; } .eld-its .aa-pin-more { padding-left: 0; } .eld-its summary { gap: 11px; }
+  .eld-its { padding: 2px 4px; } .eld-it-k { display: none; } .eld-it-p { display: block; } .eld-its .aa-pin-more { padding-left: 0; } .eld-its summary { gap: 11px; }
   .eld-rank { width: 32px; }
   .eld-count { flex-basis: 100%; margin: 0; }
 }
