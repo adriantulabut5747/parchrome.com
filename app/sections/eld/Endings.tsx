@@ -2,6 +2,7 @@
 import { Icon, Missable, Page, Section, Spoiler, Steps, Tips, to, useSpoilers } from '~/sections/aaa';
 import { Done, mapPin, Pic } from './bits';
 import { CHECKED, ELD } from './data';
+import { MUST_BASE } from './must';
 import { mustIds, QUESTS } from './questList';
 
 const SOURCES = [
@@ -12,7 +13,7 @@ const SOURCES = [
 
 interface End { id: string; /** Its name while spoilers are hidden. */ veil: string; name: string; quest?: string; icon: number; item?: string; take: string; pick: string; what: string; cup: string; pct: number }
 const ENDS: readonly End[] = [
-  { id: 'fracture', veil: 'The normal ending', name: 'Age of Fracture', icon: 176, take: 'Nothing. Finish the game, and this one is always there.', pick: 'Touch the statue and mend the ring without a special rune.', what: 'You mend the Elden Ring as it is and take the throne as Elden Lord.', cup: 'Elden Lord', pct: 23.9 },
+  { id: 'fracture', veil: 'The normal ending', name: 'Age of Fracture', icon: 176, take: 'Nothing extra. Beat the eight bosses on the way to the end, and this one is always there.', pick: 'Touch the statue and mend the ring without a special rune.', what: 'You mend the Elden Ring as it is and take the throne as Elden Lord.', cup: 'Elden Lord', pct: 23.9 },
   { id: 'stars', veil: 'Ranni’s ending', name: 'Age of the Stars', quest: 'ranni', icon: 3050, item: 'Dark Moon Ring', take: 'Finish Ranni’s quest and give her the ring. You need no item at the end.', pick: 'Don’t touch the statue yet. Look for the blue sign on the ground in the same arena, and touch that.', what: 'Ranni comes, ends the rule of the Golden Order and takes it far away with her, and you go with her into the cold night.', cup: 'Age of the Stars', pct: 28.2 },
   { id: 'order', veil: 'Goldmask’s ending', name: 'Age of Order', quest: 'corhyn', icon: 3116, item: 'Mending Rune of Perfect Order', take: 'Finish the quest of Corhyn and Goldmask. The rune lies on Goldmask in the burned capital.', pick: 'Touch the statue and choose this rune.', what: 'You repair the ring with Goldmask’s answer: an order that even the gods can’t bend to their moods.', cup: 'Elden Lord', pct: 23.9 },
   { id: 'duskborn', veil: 'Fia’s ending', name: 'Age of the Duskborn', quest: 'fia', icon: 3117, item: 'Mending Rune of the Death-Prince', take: 'Finish Fia’s quest and beat the dragon in Deeproot Depths. You need the Cursemark of Death from Ranni’s quest.', pick: 'Touch the statue and choose this rune.', what: 'Death becomes a part of the order again, and those who live in death get their place in the world.', cup: 'Elden Lord', pct: 23.9 },
@@ -30,7 +31,10 @@ function EndBox({ e }: { e: End }) {
         <div><dt>At the end</dt><dd>{e.pick}</dd></div>
       </dl>
       <Spoiler what="How it ends"><p className="eld-end-s">{e.what}</p></Spoiler>
-      {q && <footer><Done ids={mustIds(q)} what="steps done" /><a className="aa-key is-small" {...to('/elden-ring/tools/quests#' + q.id)}>{e.id === 'flame' ? 'Hyetta’s quest' : 'Open the quest'}<Icon n="go" /></a></footer>}
+      <footer>
+        {q ? <><Done ids={mustIds(q)} what="steps done" /><a className="aa-key is-small" {...to('/elden-ring/tools/quests#' + q.id)}>{e.id === 'flame' ? 'Hyetta’s quest' : 'Open the quest'}<Icon n="go" /></a></>
+          : <><Done ids={MUST_BASE} what="must-beat bosses" /><a className="aa-key is-small" {...to('/elden-ring/tools/bosses?show=must')}>Who they are<Icon n="go" /></a></>}
+      </footer>
     </article>
   );
 }
@@ -68,7 +72,7 @@ export function Endings() {
       </Section>
       <Section id="tips" title="Good to know">
         <Tips tips={[
-          ['Two achievements in one go', 'The four endings that mend the ring all give the same achievement. The other two come from Ranni’s ending and the flame. So three endings give you all of them.'],
+          ['Three endings are enough', 'The four endings that mend the ring all give the same achievement. Ranni’s ending and the flame each have their own. So see three endings, and you have every one.'],
           ['Do Ranni’s quest anyway', 'It gives you the Cursemark of Death that Fia needs, one of the best swords, and a whole area.'],
           ['Leave the flame for last', 'It is the only one that takes something away from you. Back up your save before you go down.'],
           ['The new story has no ending of its own', 'Beating the last boss of the Land of Shadow changes nothing about these six.'],
