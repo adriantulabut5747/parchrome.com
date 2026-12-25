@@ -597,6 +597,7 @@
       "name": "Hollow Knight", "game": "hollow-knight", "icon": "/aaa/hollow-knight/icon.svg",
       "pages": [
         {"name": "Hollow Knight Lobby", "tags": "Hollow Knight · Silksong · Sea of Sorrow", "link": "/hollow-knight/", "k": "hollow knight silksong hornet team cherry hallownest pharloom sea of sorrow"},
+        {"name": "Hollow Knight Map", "tags": "Benches, grubs, charms, mask shards and bosses", "link": "/hollow-knight/map", "k": "hollow knight map hallownest interactive grub locations mask shards pale ore charms benches stag stations"},
         {"name": "Sea of Sorrow", "tags": "How to start it, the bells, the crest and five bosses", "link": "/hollow-knight/tools/sea-of-sorrow", "k": "silksong hollow knight sea of sorrow"},
         {"name": "Silksong Last Judge", "tags": "The boss that stops most players, step by step", "link": "/hollow-knight/tools/last-judge", "k": "silksong hollow knight last judge"},
         {"name": "Silksong Crests", "tags": "Where each one is and what opens it", "link": "/hollow-knight/tools/crests", "k": "silksong hollow knight crests"},
