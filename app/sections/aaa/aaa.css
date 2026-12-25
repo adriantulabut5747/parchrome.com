@@ -174,6 +174,7 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 .aa-ctrl > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .aa-ctrl dt { color: #d4d6da; }
 .aa-ctrl .aa-btn { justify-content: flex-end; }
+.aa-ctrl + p { margin-top: 16px; }
 
 /* ---------- facts, system requirements, stores ---------- */
 .aa-facts { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; }
