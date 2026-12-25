@@ -56,6 +56,9 @@ export default [
     route('gta-5/tools/murder-mystery', 'routes/gta-5/tools/murder-mystery.tsx', { id: 'gta-5-murder-mystery' }),
     route('gta-5/tools/mods', 'routes/gta-5/tools/mods.tsx', { id: 'gta-5-mods' }),
     route('gta-5/tools/save-check', 'routes/gta-5/tools/save-check.tsx', { id: 'gta-5-save-check' }),
+    route('gta-5/tools/can-i-run-it', 'routes/gta-5/tools/can-i-run-it.tsx', { id: 'gta-5-can-i-run-it' }),
+    route('gta-5/tools/save-files', 'routes/gta-5/tools/save-files.tsx', { id: 'gta-5-save-files' }),
+    route('gta-5/tools/fix', 'routes/gta-5/tools/fix.tsx', { id: 'gta-5-fix' }),
   ]),
   layout('routes/eld/layout.tsx', [
     route('elden-ring', 'routes/eld/lobby.tsx', { id: 'elden-ring-lobby' }),
@@ -66,6 +69,12 @@ export default [
   ]),
   layout('routes/hk/layout.tsx', [
     route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
+    route('hollow-knight/tools', 'routes/hk/tools.tsx', { id: 'hk-tools' }),
+    route('hollow-knight/tools/sea-of-sorrow', 'routes/hk/sea-of-sorrow.tsx', { id: 'hk-sea-of-sorrow' }),
+    route('hollow-knight/tools/last-judge', 'routes/hk/last-judge.tsx', { id: 'hk-last-judge' }),
+    route('hollow-knight/tools/crests', 'routes/hk/crests.tsx', { id: 'hk-crests' }),
+    route('hollow-knight/tools/mods', 'routes/hk/mods.tsx', { id: 'hk-mods' }),
+    route('hollow-knight/tools/save-check', 'routes/hk/save-check.tsx', { id: 'hk-save-check' }),
   ]),
   layout('routes/got/layout.tsx', [
     route('ghost-of-tsushima', 'routes/got/lobby.tsx', { id: 'got-lobby' }),

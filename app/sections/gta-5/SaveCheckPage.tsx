@@ -29,7 +29,7 @@ export function SaveCheckPage() {
     <GtaPage pic="save-check" at="50% 40%" title="Save check" intro="Everything that counts for 100%, just as the game counts it. Tick what you have and see what is left." sources={SOURCES} noButtons noSpoilers>
       <Section id="how-far" title="How far are you" sub="What you tick on the map counts here too."><Percent /></Section>
       <Section id="list" title="The whole list" sub="Mission names give away a little of the story. For the events, any 14 are enough.">
-        <SaveCheck groups={LIST} why="GTA 5 locks its save files, and no open way to read them is known. So this one is by hand, on PC and console alike. Pause the game and open Stats, 100% Completion, to see what your game has." />
+        <SaveCheck groups={LIST} why="GTA 5 locks its save files, and the way to read them isn’t public. So you tick this one by hand, on PC and console. Pause the game and open Stats, 100% Completion, to see what your game has." />
       </Section>
       <Section id="ask" title="Good to know" sub="What the list doesn’t say.">
         <Fold title="Golden peyotes, mosaics, rampages, Epsilon" sub="None of them count for 100%.">They give you achievements or fun, not percent. The same goes for the submarine parts, the nuclear waste, the bail bonds and the hunting.</Fold>

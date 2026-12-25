@@ -571,7 +571,10 @@
         {"name": "GTA 5 Secrets", "tags": "UFOs, the ghost, the mural and the Hatch", "link": "/gta-5/tools/secrets", "k": "gta5 secrets"},
         {"name": "GTA 5 Murder Mystery", "tags": "Solved step by step, with the reward", "link": "/gta-5/tools/murder-mystery", "k": "gta5 murder mystery"},
         {"name": "GTA 5 Mods", "tags": "The best ones, and three ready packs", "link": "/gta-5/tools/mods", "k": "gta5 mods"},
-        {"name": "GTA 5 Save Check", "tags": "See what you still miss for 100%", "link": "/gta-5/tools/save-check", "k": "gta5 save check"}
+        {"name": "GTA 5 Can I Run It", "tags": "Check your PC, and pick Legacy or Enhanced", "link": "/gta-5/tools/can-i-run-it", "k": "gta5 can i run it"},
+        {"name": "GTA 5 Fix My Game", "tags": "Crashes, stutter, weak PCs and Steam Deck", "link": "/gta-5/tools/fix", "k": "gta5 fix my game"},
+        {"name": "GTA 5 Save Check", "tags": "See what you still miss for 100%", "link": "/gta-5/tools/save-check", "k": "gta5 save check"},
+        {"name": "GTA 5 Save Files", "tags": "Where your saves are, and how to swap them", "link": "/gta-5/tools/save-files", "k": "gta5 save files"}
       ]
     },
     {
@@ -593,7 +596,12 @@
     {
       "name": "Hollow Knight", "game": "hollow-knight", "icon": "/aaa/hollow-knight/icon.svg",
       "pages": [
-        {"name": "Hollow Knight Lobby", "tags": "Hollow Knight · Silksong · Sea of Sorrow", "link": "/hollow-knight/", "k": "hollow knight silksong hornet team cherry hallownest pharloom sea of sorrow"}
+        {"name": "Hollow Knight Lobby", "tags": "Hollow Knight · Silksong · Sea of Sorrow", "link": "/hollow-knight/", "k": "hollow knight silksong hornet team cherry hallownest pharloom sea of sorrow"},
+        {"name": "Sea of Sorrow", "tags": "How to start it, the bells, the crest and five bosses", "link": "/hollow-knight/tools/sea-of-sorrow", "k": "silksong hollow knight sea of sorrow"},
+        {"name": "Silksong Last Judge", "tags": "The boss that stops most players, step by step", "link": "/hollow-knight/tools/last-judge", "k": "silksong hollow knight last judge"},
+        {"name": "Silksong Crests", "tags": "Where each one is and what opens it", "link": "/hollow-knight/tools/crests", "k": "silksong hollow knight crests"},
+        {"name": "Silksong Mods", "tags": "Silksong mods, what they need and how to install them", "link": "/hollow-knight/tools/mods", "k": "silksong hollow knight mods"},
+        {"name": "Hollow Knight Save Check", "tags": "See what you still miss", "link": "/hollow-knight/tools/save-check", "k": "hollow knight save file analyzer completion 112 charms checklist"}
       ]
     }
   ]

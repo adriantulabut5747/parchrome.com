@@ -800,7 +800,10 @@
         {"name": "Secrets", "link": "/gta-5/tools/secrets", "icon": "<path d=\"M12 4.5c4.4 0 8 1.6 8 3.5s-3.6 3.5-8 3.5S4 9.9 4 8s3.6-3.5 8-3.5z\"/><path d=\"M8 5.5a4 4 0 0 1 8 0\"/><path d=\"m8.5 11.5-3 8M15.5 11.5l3 8M12 12v4\"/>", "sub": "UFOs, the ghost, the mural and the Hatch."},
         {"name": "Murder Mystery", "link": "/gta-5/tools/murder-mystery", "icon": "<path d=\"M10.5 4.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z\"/><path d=\"M15 15l5 5\"/><path d=\"M8.5 9.5h4M8.5 12h2.5\"/>", "sub": "Solved step by step, with the reward."},
         {"name": "Mods", "link": "/gta-5/tools/mods", "icon": "<path d=\"M14.5 4.5a4.5 4.5 0 0 0-4.3 5.8L4 16.5 7.5 20l6.2-6.2a4.5 4.5 0 0 0 5.7-5.7l-2.9 2.9-2.7-.8-.8-2.7z\"/>", "sub": "The best ones, and three ready packs."},
-        {"name": "Save Check", "link": "/gta-5/tools/save-check", "icon": "<path d=\"M6 4h9l3 3v13H6z\"/><path d=\"m9 13 2.2 2.2L15.5 11\"/>", "sub": "See what you still miss for 100%."}
+        {"name": "Can I Run It", "link": "/gta-5/tools/can-i-run-it", "icon": "<path d=\"M4 5h16v10.5H4z\"/><path d=\"M9 19.5h6M12 15.5v4\"/><path d=\"m9 10 2 2 4-4\"/>", "sub": "Check your PC, and pick Legacy or Enhanced."},
+        {"name": "Fix My Game", "link": "/gta-5/tools/fix", "icon": "<path d=\"M12 3.5 5 6.5v5c0 4.3 3 7.5 7 9 4-1.5 7-4.7 7-9v-5z\"/><path d=\"M12 8.5v4.5M12 15.5h.01\"/>", "sub": "Crashes, stutter, weak PCs and Steam Deck."},
+        {"name": "Save Check", "link": "/gta-5/tools/save-check", "icon": "<path d=\"M6 4h9l3 3v13H6z\"/><path d=\"m9 13 2.2 2.2L15.5 11\"/>", "sub": "See what you still miss for 100%."},
+        {"name": "Save Files", "link": "/gta-5/tools/save-files", "icon": "<path d=\"M12 4v10M8 10.5l4 4 4-4\"/><path d=\"M5 16v4h14v-4\"/>", "sub": "Where your saves are, and how to swap them."}
       ] }
     ]
   },
@@ -961,7 +964,14 @@
     "name": "Hollow Knight",
     "home": "/hollow-knight/",
     "groups": [
-      { "name": "Lobby", "link": "/hollow-knight/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] }
+      { "name": "Lobby", "link": "/hollow-knight/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] },
+      { "name": "Tools", "link": "/hollow-knight/tools/", "icon": "<path d=\"M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z\"/>", "pages": [
+        {"name": "Sea of Sorrow", "link": "/hollow-knight/tools/sea-of-sorrow", "icon": "<path d=\"M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0\"/>", "sub": "How to start it, the bells, the crest and five bosses."},
+        {"name": "Last Judge", "link": "/hollow-knight/tools/last-judge", "icon": "<path d=\"M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8\"/>", "sub": "The boss that stops most players, step by step."},
+        {"name": "Crests", "link": "/hollow-knight/tools/crests", "icon": "<path d=\"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 8v7M9 11h6\"/>", "sub": "Where each one is and what opens it."},
+        {"name": "Mods", "link": "/hollow-knight/tools/mods", "icon": "<path d=\"M9 4h6v4h5v6h-4v6H8v-6H4V8h5z\"/>", "sub": "Silksong mods, what they need and how to install them."},
+        {"name": "Save Check", "link": "/hollow-knight/tools/save-check", "icon": "<path d=\"M5 4h11l3 3v13H5zM8 4v5h7V4M8.5 15l2.5 2.500 4.500-5\"/>", "sub": "See which charms and abilities you still miss."}
+      ] }
     ]
   },
   "ghost-of-tsushima": {
