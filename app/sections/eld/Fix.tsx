@@ -43,7 +43,7 @@ export function FixPage() {
       <Sec id="problem" ico="fix" title="What is wrong?" sub="PC, Steam Deck and consoles.">
         <div className="aa-item-row eld-fix">
           <ul className="aa-item-l">{FIXES.map(x => <li key={x.id}><button type="button" aria-pressed={x.id === on} onClick={() => { pick(x.id); history.replaceState(null, '', '#' + x.id); const c = card.current!; if (c.getBoundingClientRect().top < 90) c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }}><img src={withBase(x.icon)} alt="" width="32" height="32" decoding="async" />{x.name}</button></li>)}</ul>
-          <article ref={card} className="aa-box eld-pad" aria-live="polite"><h3>{f.name}</h3><p>{f.short}</p><Steps key={f.id} steps={f.steps} />{f.more && <div className="eld-fixmore">{f.more}</div>}</article>
+          <article ref={card} className="aa-box eld-pad" aria-live="polite"><h3><img src={withBase(f.icon)} alt="" width="36" height="36" decoding="async" />{f.name}</h3><p>{f.short}</p><Steps key={f.id} steps={f.steps} />{f.more && <div className="eld-fixmore">{f.more}</div>}</article>
         </div>
       </Sec>
       <Sec id="also" ico="hidden-rules" title="Good to know" sub="Four questions that are not really errors.">

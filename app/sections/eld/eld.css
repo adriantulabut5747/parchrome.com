@@ -317,6 +317,7 @@
 .eld-fix { grid-template-columns: 250px minmax(0, 1fr); }
 .eld-fix .aa-item-l { grid-template-columns: minmax(0, 1fr); }
 .eld-fix .aa-steps { margin-top: 16px; }
+.eld-fix h3 { display: flex; align-items: center; gap: 13px; margin-bottom: 4px; } .eld-fix h3 img { flex: none; width: 36px; height: 36px; }
 .eld-pad .aa-paste { margin-top: 8px; }
 .eld-fix > article { scroll-margin-top: calc(var(--topbar-height, 52px) + 24px); }
 .eld-page :is(p, dd, small, .aa-fold-in) > a:not([class]) { color: #f2f3f5; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); }
