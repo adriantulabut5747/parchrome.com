@@ -18,7 +18,7 @@ export const LANDS: Area[] = [
   { id: 'stormveil', n: 'Stormveil Castle', lv: '30 to 40', up: '+3 to +4', story: 1, g: 'g71002', on: ['Stormveil Castle'], line: 'Your first castle, and your first Great Rune.',
     way: 'Beat Margit. Or don’t: a path along the cliffs, east and north of the castle, goes all the way around to Liurnia.', do: 'Ask Gostoc for the hole beside the gate. It is slower and much safer. Get the Iron Whetblade while you are here.', boss: 'b10000800' },
   { id: 'liurnia', n: 'Liurnia of the Lakes', lv: '40 to 50', up: '+3 to +4', story: 1, g: 'g76200', on: ['Liurnia of the Lakes', 'Bellum Highway'], line: 'A wide lake with a school in the middle, and the start of Ranni’s quest.',
-    way: 'Go out the back of Stormveil Castle, or take the path around it.', do: 'Pick up the academy key behind the sleeping dragon. Later, come back for Caria Manor in the north-west. It opens Ranni’s quest, the biggest one in the game.', boss: 'b1035500800' },
+    way: 'Go out the back of Stormveil Castle, or take the path around it.', do: 'Pick up the academy key behind the sleeping dragon. Later, come back for Caria Manor in the northwest. It opens Ranni’s quest, the biggest one in the game.', boss: 'b1035500800' },
   { id: 'academy', n: 'Academy of Raya Lucaria', lv: '50 to 60', up: '+4 to +6', story: 1, g: 'g71402', on: ['Academy of Raya Lucaria'], line: 'The school of sorcery, and the usual second Great Rune.',
     way: 'Open the sealed gate with the Academy Glintstone Key.', do: 'After the last fight here you can change all your stats, for one Larval Tear each time.', boss: 'b14000800' },
   { id: 'siofra', n: 'Siofra River', lv: '50 to 60', up: '+8 to +12', g: 'g71222', on: ['Siofra River'], line: 'A night sky under the ground. Go down once just to see it.',
@@ -60,17 +60,17 @@ export const SHADOW: Area[] = [
   { id: 'gravesite', n: 'Gravesite Plain', bless: '1 to 3', story: 1, g: 'g76800', on: ['Gravesite Plain'], line: 'Your first Scadutree Fragments, and a man made of fire you should run from.',
     way: 'Touch the arm that hangs out of the cocoon, behind Mohg.', do: 'Find fragments before you fight anyone big. Your level hardly counts here, and your blessing does.' },
   { id: 'belurat', n: 'Belurat, Tower Settlement', bless: '3 to 6', g: 'g72001', on: ['Belurat, Tower Settlement'], line: 'A dead city around a tower, with a dancing lion on top.',
-    way: 'Ride north-west across Gravesite Plain. The front door is open.', do: 'A good first dungeon. Clear it for the fragments and spirit ashes before you go to Castle Ensis.', boss: 'b20000800' },
+    way: 'Ride northwest across Gravesite Plain. The front door is open.', do: 'A good first dungeon. Clear it for the fragments and spirit ashes before you go to Castle Ensis.', boss: 'b20000800' },
   { id: 'ensis', n: 'Castle Ensis', bless: '6 to 8', story: 1, g: 'g76821', on: ['Castle Ensis'], line: 'The gate to the rest of the map.',
-    way: 'Follow the road north-east across Gravesite Plain.', do: 'Rellana guards the way out. You can go around her: the poison swamp east of Pillar Path Cross has a sealed spring that throws you up into the next area.', boss: 'b2048440800' },
+    way: 'Follow the road northeast across Gravesite Plain.', do: 'Rellana guards the way out. You can go around her: the poison swamp east of Pillar Path Cross has a sealed spring that throws you up into the next area.', boss: 'b2048440800' },
   { id: 'altus', n: 'Scadu Altus', bless: '8 to 10', story: 1, g: 'g76900', on: ['Scadu Altus'], line: 'The middle of the map, with the most fragments of all.',
     way: 'Go out the back of Castle Ensis.', do: 'Talk to everyone at the crosses first. Riding up to Shadow Keep changes things for some of them.' },
   { id: 'cerulean', n: 'Cerulean Coast and the Stone Coffin', bless: '11 to 12', g: 'g76832', on: ['Cerulean Coast', 'Stone Coffin Fissure', 'Charo’s Hidden Grave'], line: 'A blue shore, and a very deep hole at the end of it.',
     way: 'Go through the Dragon’s Pit, then south from the lake with the drakes, past the huge stone dragon.', do: 'Thiollier’s quest comes through here. Jump down the hole at the south tip of the coast. The coffins break your fall.', boss: 'b22000800' },
-  { id: 'jagged', n: 'Jagged Peak', bless: '12 to 14', g: 'g76850', on: ['Foot of the Jagged Peak', 'Jagged Peak'], line: 'A mountain with one angry dragon at the top.',
-    way: 'Go through the Dragon’s Pit in the south of Gravesite Plain and beat the dragon-man at the bottom.', do: 'Do Igon’s quest on the way up, and he helps you against the dragon at the top.', boss: 'b2054390800' },
   { id: 'keep', n: 'Shadow Keep', bless: '10 to 12', story: 1, g: 'g72102', on: ['Shadow Keep', 'Shadow Keep, Church District', 'Specimen Storehouse'], line: 'A huge castle in the middle, with a way out to almost everywhere.',
     way: 'Ride north through the camp in Scadu Altus to the front door.', do: 'Pull the lever in the flooded church on the east side to drain it. That opens the way down to the Scadutree. {{Messmer waits at the top of the tower.}}', boss: 'b21010800' },
+  { id: 'jagged', n: 'Jagged Peak', bless: '12 to 14', g: 'g76850', on: ['Foot of the Jagged Peak', 'Jagged Peak'], line: 'A mountain with one angry dragon at the top.',
+    way: 'Go through the Dragon’s Pit in the south of Gravesite Plain and beat the dragon-man at the bottom.', do: 'Do Igon’s quest on the way up, and he helps you against the dragon at the top.', boss: 'b2054390800' },
   { id: 'rauh', n: 'Ancient Ruins of Rauh', bless: '13 to 16', story: 1, g: 'g76940', on: ['Ancient Ruins of Rauh', 'Rauh Base'], line: 'Green ruins high above everything, and the tree that blocks the end.',
     way: 'Ride the lift down in the first floor of the Specimen Storehouse, and cross the long bridge in the west.', do: 'Finish the other characters’ quests before you burn the Sealing Tree behind the last fight here. {{Most of them end right there.}}', boss: 'b2044450800' },
   { id: 'woods', n: 'Abyssal Woods', bless: '14 or more', g: 'g76860', on: ['Abyssal Woods', 'Midra’s Manse'], line: 'No horse, no fighting back. You hide.',
@@ -82,14 +82,13 @@ export const SHADOW: Area[] = [
 ];
 /** How many of each thing an area has, read off the map's own pins. */
 type Pin = { id: string; kind: string; name: string; also?: string };
-const norm = (s = '') => s.replace(/'/g, '’');
 export const HAVE = [['seed', 'Golden Seeds'], ['tear', 'Sacred Tears'], ['frag', 'Scadutree Fragments'], ['ash', 'Revered Spirit Ashes'], ['grace', 'Sites of Grace']] as const;
-export const inArea = (a: Area) => HAVE.flatMap(([kind, name]) => { const ids = (RAW as Pin[]).filter(p => p.kind === kind && a.on.includes(norm(p.also))).map(p => p.id); return ids.length ? [{ kind, name, ids }] : []; });
-export const pinName = (id?: string) => id && norm((RAW as Pin[]).find(p => p.id === id)?.name).replace(/: .*/, '').replace(/ \(.*/, '');
+export const inArea = (a: Area) => HAVE.flatMap(([kind, name]) => { const ids = (RAW as Pin[]).filter(p => p.kind === kind && a.on.includes(p.also ?? '')).map(p => p.id); return ids.length ? [{ kind, name, ids }] : []; });
+export const pinName = (id?: string) => id && ((RAW as Pin[]).find(p => p.id === id)?.name ?? '').replace(/: .*/, '').replace(/ \(.*/, '');
 
 /** Places to farm before you're strong, best first for each part of the game. */
 export const RUNES: { n: string; pin: string; when: string; get: string; how: string }[] = [
-  { n: 'The rolling ball at Lenne’s Rise', pin: 'g76455', when: 'From the first hour', get: 'About 1,700 to 1,950 a run, twenty seconds each', how: 'Take the portal behind the Third Church of Marika, run past the big knight at the Bestial Sanctum, and ride south to this grace. Ride up the road until a huge ball rolls at you, step aside so it falls off the cliff, and rest. Its runes are yours.' },
+  { n: 'The rolling ball at Lenne’s Rise', pin: 'g76455', when: 'From the first hour', get: 'About 1,700 to 1,950 a run, twenty seconds each', how: 'Take the portal behind the Third Church of Marika, run past the big knight at the Bestial Sanctum, and ride south to the Lenne’s Rise grace. Ride up the road until a huge ball rolls at you, step aside so it falls off the cliff, and rest. Its runes are yours.' },
   { n: 'Trolls in Limgrave and Stormhill', pin: 'g76118', when: 'From level 10', get: 'About 1,000 each', how: 'Stay on your horse, circle the legs and hit them until the troll falls, then stab the head. Rest at Warmaster’s Shack and start again.' },
   { n: 'The small robed men at the Bestial Sanctum', pin: 'g76454', when: 'From level 20', get: 'About 1,000 each', how: 'A handful of them walk around in front of the building. Crouch, come up behind one and stab it, then rest and do it again. Stay away from the big knight at the door.' },
   { n: 'The ledge at Mohgwyn Palace', pin: 'g71251', when: 'From level 50, with Varré’s medal', get: 'About 2,000 each, or 11,000 for the bird', how: 'The pale men on the slope sit still, so one wide skill clears a dozen of them. If you can’t do that yet, shoot the giant bird across the gap from the ledge by the grace. It runs at you and falls off the cliff.' },
@@ -101,3 +100,18 @@ const pins = (test: (p: Pin) => boolean) => (RAW as (Pin & { how: string; gets?:
 export const BELLS = [['Normal weapons', 'ksmith-'], ['Somber weapons', 'ksomber-'], ['Spirit ashes', 'kglove-'], ['Special spirit ashes', 'kghost-']].map(([name, at]) => ({ name, list: pins(p => p.id.startsWith(at)) }));
 export const WHET = ['kwhetstone', 'kiron-whetblade', 'kglint-whetblade', 'khot-whetblade', 'ksacred-whetblade', 'kblack-whetblade'].map(id => pins(p => p.id === id)[0]);
 export const GREAT = pins(p => p.kind === 'rune');
+
+/** Boss areas that hold more than one stop of the route. */
+const WIDE: Record<string, string[]> = {
+  'Siofra River': ['Siofra River', 'Nokron, Eternal City'], 'Ainsel River': ['Ainsel River', 'Lake of Rot'], 'Gravesite Plain': ['Gravesite Plain', 'Belurat, Tower Settlement', 'Castle Ensis'], 'Scadu Altus': ['Scadu Altus', 'Shadow Keep'],
+};
+const span = (list: (string | undefined)[]) => {
+  const parts = list.filter((x): x is string => !!x), from = parts[0]?.split(' ')[0], last = parts.at(-1)?.split(' to ').at(-1);
+  return parts.length < 2 ? parts[0] : `${from} to ${last}`;
+};
+/** The level that suits an area of the boss list, in the numbers the route uses. */
+export function levelOf(name: string) {
+  const names = WIDE[name] ?? [name], hit = [...LANDS, ...SHADOW].filter(a => a.on.some(x => names.includes(x)));
+  const lv = span(hit.map(a => a.lv)), up = span(hit.map(a => a.up)), bless = span(hit.map(a => a.bless));
+  return lv ? `Level ${lv}, weapon ${up}` : bless && `Scadutree Blessing ${bless}`;
+}

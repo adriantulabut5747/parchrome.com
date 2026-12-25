@@ -1,6 +1,6 @@
 # hollow-knight status
 
-Last active: 2026-12-25 01:50 UTC
+Last active: 2026-12-25 02:45 UTC. Everything is done.
 
 ## Done
 - Brief saved, repo docs read, old site imported
@@ -14,11 +14,8 @@ Last active: 2026-12-25 01:50 UTC
 - Lobby with the shared banner, tips, where players stop, challenge picker. Banners and guide pictures are pieces of our own maps
 - Picture slots: docs/triple-a/hollow-knight-shots.md
 
-## Doing now
-- Looking at every page on phone and PC, /rate, tests
-
 ## Next
-- Test site: pushed 01:43 UTC (triple-a cf9fb8f4). The last fixes (map spoiler switch, darker banners) go up after 02:43 UTC
+- Test site: last pushed 02:47 UTC, with everything here in it
 
 ## What I picked
 - Code in app/sections/hk/ and app/routes/hk/, class prefix `hk-`

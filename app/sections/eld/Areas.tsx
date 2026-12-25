@@ -1,7 +1,7 @@
 // Tools: the areas in order with a level for each, early runes, Great Runes, upgrade stones, and the way into the expansion.
 import { useState } from 'react';
 import { Hush, Icon, Page, Section, Seg, Steps, Tips, to, useTicks } from '~/sections/aaa';
-import { BELLS, GREAT, HAVE, inArea, LANDS, pinName, RUNES, SHADOW, STONES, WHET, type Area } from './areas';
+import { BELLS, GREAT, HAVE, inArea, LANDS, pinName, RUNES, SHADOW, STONES, WHET, type Area } from './areaList';
 import { mapPin, PinGo, Row, Tick } from './bits';
 import { CHECKED, ELD } from './data';
 
@@ -17,15 +17,15 @@ const SOURCES = [
 const Words = ({ t }: { t: string }) => <>{t.split(/(\{\{.*?\}\})/).map((x, i) => (x.startsWith('{{') ? <Hush key={i}>{x.slice(2, -2)}</Hush> : x))}</>;
 const HAD = new Map([...LANDS, ...SHADOW].map(a => [a, inArea(a)]));
 
-function AreaRow({ a, n }: { a: Area; n: number }) {
+function AreaRow({ a, n, tag }: { a: Area; n: number; tag: boolean }) {
   const t = useTicks(), have = HAD.get(a)!, all = have.flatMap(h => h.ids), got = t.count(all), boss = pinName(a.boss);
   return (
     <li className={got === all.length ? 'is-done' : ''} id={'area-' + a.id}>
       <span className="eld-rank">{got === all.length ? <Icon n="check" /> : n}</span>
       <details>
         <summary>
-          <span className="eld-it"><b>{a.n}{a.story && <span className="aa-tag">Story</span>}</b><small>{a.line}</small></span>
-          <span className="eld-hit eld-lv">{a.lv ?? a.bless}<small>{a.up ? 'weapon ' + a.up : 'blessing'}</small></span>
+          <span className="eld-it"><b>{a.n}{tag && a.story && <span className="aa-tag">Story</span>}</b><small>{a.line}</small></span>
+          <span className="eld-hit eld-lv">{a.lv ? 'Level ' + a.lv : 'Blessing ' + a.bless}{a.up && <small>weapon {a.up}</small>}</span>
           <Icon n="chev" className="aa-chev" />
         </summary>
         <div className="aa-pin-more">
@@ -47,7 +47,7 @@ function Route() {
   return (
     <>
       <div className="aa-tools"><Seg label="Which land" items={[['base', 'Lands Between'], ['dlc', 'Land of Shadow']]} value={land} pick={setLand} /><Seg label="How much" items={[['all', 'Everything'], ['story', 'Only the story']]} value={what} pick={setWhat} /></div>
-      <ol className="aa-box aa-list eld-its eld-why eld-route">{list.map((a, i) => <AreaRow key={a.id} a={a} n={i + 1} />)}</ol>
+      <ol className="aa-box aa-list eld-its eld-why eld-route">{list.map((a, i) => <AreaRow key={a.id} a={a} n={i + 1} tag={what === 'all'} />)}</ol>
       <p className="aa-note">The counts come from your ticks on the map. Spots with two items count as one.</p>
     </>
   );
@@ -61,8 +61,8 @@ function Things({ list }: { list: readonly { id: string; name: string; how: stri
         <li key={p.id} className={t.has(p.id) ? 'is-done' : ''}>
           <Tick id={p.id} name={p.name} say="I have it" />
           <details>
-            <summary><span className="eld-it"><b>{p.name.replace(/'/g, '’')}</b><small>{p.gets?.replace(/'/g, '’').replace(/\.$/, '')}</small></span><Icon n="chev" className="aa-chev" /></summary>
-            <div className="aa-pin-more"><dl><Row k="Where" v={p.how.replace(/'/g, '’')} /></dl></div>
+            <summary><span className="eld-it"><b>{p.name}</b><small>{p.gets}</small></span><Icon n="chev" className="aa-chev" /></summary>
+            <div className="aa-pin-more"><dl><Row k="Where" v={p.how} /></dl></div>
           </details>
           <PinGo id={p.id} name={p.name} />
         </li>
@@ -77,7 +77,7 @@ function Bells() {
 
 export function Areas() {
   return (
-    <Page game={ELD} checked={CHECKED} title="Where to go next" art="/aaa/elden-ring/photos/stormveil.webp" intro="Every area in the order most players can handle it, with a level and a weapon to aim for. Plus early runes and upgrade stones." sources={SOURCES}>
+    <Page game={ELD} className="eld-page" checked={CHECKED} noButtons title="Where to go next" art="/aaa/elden-ring/photos/stormveil.webp" intro="Every area in the order most players can handle it, with a level and a weapon to aim for. Plus early runes and upgrade stones." sources={SOURCES}>
       <Section id="route" title="The areas in order" sub="If a place hurts too much, go one row up and come back stronger. In the Land of Shadow your blessing counts, not your level."><Route /></Section>
       <Section id="runes" title="Runes while you’re still weak" sub="Four places that pay well for how little they ask.">
         <ol className="eld-runes">{RUNES.map(r => <li key={r.n} className="aa-box eld-pad"><h3>{r.n}</h3><p className="eld-runes-get"><b>{r.get}</b><span>{r.when}</span></p><p>{r.how}</p><a className="aa-key is-small" {...to(mapPin(r.pin))}><Icon n="pin" />Show on the map</a></li>)}</ol>

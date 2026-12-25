@@ -1,10 +1,11 @@
 // Tools: every puzzle with the answer first, the ten paintings, what copies a Remembrance, and all 58 fake walls.
 import { useEffect, useState } from 'react';
-import { Icon, Missable, None, Page, PuzzleCard, Search, Section, Seg, Tips, type MapPin } from '~/sections/aaa';
+import { Icon, Key, Missable, None, Page, PuzzleCard, Search, Section, Seg, Shot, Tips, VideoAt, type MapPin } from '~/sections/aaa';
 import { Done, mapPin, Pic, PinGo, Tick, useFind } from './bits';
+import { CLIPS } from './clips';
 import { CHECKED, ELD } from './data';
-import { PINS } from './map';
-import { COPIES, PAINTINGS, RIDDLES, type Got, type Painting, type Riddle } from './puzzles';
+import { PINS } from './mapData';
+import { COPIES, PAINTINGS, RIDDLES, type Got, type Painting, type Riddle } from './puzzleList';
 import { Spot } from './Spot';
 
 const SOURCES = [
@@ -26,28 +27,35 @@ const SOURCES = [
 const GROUPS = [['', 'All'], ['towers', 'Towers'], ['fires', 'Fires and seals'], ['paintings', 'Paintings'], ['shadow', 'Land of Shadow'], ['copies', 'Mausoleums'], ['walls', 'Fake walls']] as const;
 type At = (typeof GROUPS)[number][0];
 
-const Gets = ({ list }: { list: readonly Got[] }) => <span className="eld-got">{list.map(([i, n]) => <span key={n}>{i > 0 && <Pic i={i} size={34} />}{n}</span>)}</span>;
+const Gets = ({ list, lead }: { list: readonly Got[]; lead?: string }) => <span className="eld-got">{lead && <small>{lead}</small>}{list.map(([i, n]) => <span key={n}>{i > 0 && <Pic i={i} size={34} />}{n}</span>)}</span>;
 const pinOf = (r: Riddle) => r.pin ?? r.id;
 const Card = ({ r }: { r: Riddle }) => (
   <PuzzleCard id={r.id} title={r.title} answer={r.answer} landmark={r.landmark} needs={r.needs} when={r.when} lose={r.lose} steps={r.steps} tick map={mapPin(pinOf(r))}
-    gets={r.gets && <Gets list={r.gets} />} pic={r.spot && <Spot n={r.spot} name={r.title} pin={pinOf(r)} />} />
+    gets={r.gets && <Gets list={r.gets} />} shot={r.id} video={CLIPS[r.id]} pic={r.spot && <Spot n={r.spot} name={r.title} pin={pinOf(r)} />} />
 );
+
+function Watch({ id }: { id: string }) {
+  const [on, open] = useState(false), v = CLIPS[id];
+  return v ? on ? <VideoAt {...v} /> : <Key onClick={() => open(true)}>Watch the spot</Key> : null;
+}
 
 function Paint({ p }: { p: Painting }) {
   const id = 'z' + p.id;
   return (
     <article className="aa-box eld-paint" id={id}>
-      <header><Pic i={p.icon} size={56} /><h3>{p.name}<small>{p.dlc ? 'Land of Shadow' : 'Lands Between'}</small></h3><Gets list={p.gets} /><Tick id={id} name={p.name} /></header>
+      <header><Pic i={p.icon} size={56} /><h3>{p.name}<small>{p.dlc ? 'Land of Shadow' : 'Lands Between'}</small></h3><Gets list={p.gets} lead="You get" /><Tick id={id} name={p.name} /></header>
       {p.lose && <Missable title="This painting" before={p.lose} />}
       <div>
-        <figure><Spot n={p.id} name={`The painting ${p.name}`} pin={id} graces={1} /><figcaption><b>The painting</b>{p.art}</figcaption></figure>
-        <figure><Spot n={p.id + '-p'} name={`The painter of ${p.name}`} pin={id + '-p'} graces={1} /><figcaption><b>The painter</b>{p.painter}</figcaption></figure>
+        <figure><Spot n={p.id} name={`The painting ${p.name}`} pin={id} graces={1} /><Shot name={id} alt={p.name + ', the painting'} /><figcaption><b>The painting</b>{p.art}</figcaption><Watch id={id} /></figure>
+        <figure><Spot n={p.id + '-p'} name={`The painter of ${p.name}`} pin={id + '-p'} graces={1} /><Shot name={id + '-p'} alt={p.name + ', where the painter stood'} /><figcaption><b>The painter</b>{p.painter}</figcaption><Watch id={id + '-p'} /></figure>
       </div>
     </article>
   );
 }
 
 const WALLS = PINS.filter(p => p.kind === 'wall') as (MapPin & { how: string; gets?: string })[];
+/** The walls of one place stay together: "Sage's Cave: …" under "Sage's Cave: …". */
+const together = (l: typeof WALLS) => { const place = (n: string) => n.split(':')[0], order = [...new Set(l.map(w => place(w.name)))]; return [...l].sort((a, b) => order.indexOf(place(a.name)) - order.indexOf(place(b.name))); };
 const Wall = ({ w }: { w: (typeof WALLS)[number] }) => (
   <li><Tick id={w.id} name={w.name} say="Found" /><span><b>{w.name}</b><small>{w.how}</small>{w.gets && <small className="eld-wall-get">Behind it: {w.gets}</small>}</span><PinGo id={w.id} name={w.name} /></li>
 );
@@ -57,12 +65,14 @@ function List() {
   const [at, setAt] = useState<At>('');
   const r = useFind(RIDDLES, x => [x.title, x.answer, x.landmark, say(x.gets)].join(' ')), { q, words } = r;
   const text = (...x: (string | undefined)[]) => { const t = x.join(' ').toLowerCase(); return words.every(w => t.includes(w)); };
-  const on = (g: At) => !at || at === g;
-  const list = (g: Riddle['group']) => (on(g) ? RIDDLES.filter((x, i) => x.group === g && r.fits(i)) : []);
+  let hid = false;
+  /** What fits the search in one group. A hit in a group that isn't picked is hidden, and the page says so. */
+  const only = <T,>(g: At, hits: T[]) => { if (!at || at === g) return hits; if (hits.length && words.length) hid = true; return []; };
+  const list = (g: Riddle['group']) => only(g, RIDDLES.filter((x, i) => x.group === g && r.fits(i)));
   const towers = list('towers'), fires = list('fires'), shadow = list('shadow');
-  const paint = on('paintings') ? PAINTINGS.filter(p => text(p.name, p.art, p.painter, say(p.gets), 'painting')) : [];
-  const copies = on('copies') ? COPIES.filter(c => text(c.name, c.where, 'walking mausoleum coffin remembrance copy')) : [];
-  const walls = on('walls') ? WALLS.filter(w => text(w.name, w.how, w.gets, 'fake wall')) : [];
+  const paint = only('paintings', PAINTINGS.filter(p => text(p.name, p.art, p.painter, say(p.gets), 'painting')));
+  const copies = only('copies', COPIES.filter(c => text(c.name, c.where, 'walking mausoleum coffin remembrance copy')));
+  const walls = only('walls', WALLS.filter(w => text(w.name, w.how, w.gets, 'fake wall')));
   const none = !(towers.length + fires.length + shadow.length + paint.length + copies.length + walls.length);
   return (
     <>
@@ -74,14 +84,16 @@ function List() {
       {shadow.length > 0 && <Section id="shadow" title="The Land of Shadow" sub="The hidden way north, the flooded church and three ruined forges."><div className="eld-stack">{shadow.map(x => <Card key={x.id} r={x} />)}</div></Section>}
       {copies.length > 0 && <Section id="zmausoleums" title="Copy a Remembrance" sub="Hit the skulls on the legs of a walking mausoleum until it sits down, then go in. Each one makes one copy, so you can get both rewards of a boss.">
         <div className="aa-box eld-copies"><ul className="aa-list">{copies.map(c => (
-          <li key={c.id}><Tick id={c.id} name={c.name} say="Used" /><span><b>{c.name}</b><small>{c.where}</small></span>{c.bell != null ? <span className={'aa-tag'}>{c.bell ? 'Bell: any boss' : 'No bell'}</span> : <span className="aa-tag">Any boss</span>}<PinGo id={c.id} name={c.name} /></li>
+          <li key={c.id}><Tick id={c.id} name={c.name} say="Used" /><span><b>{c.name}</b><small>{c.where}</small><small className="eld-wall-get">{c.bell === false ? 'No bell: not for a boss who dropped a Great Rune' : 'Copies every boss'}</small></span><PinGo id={c.id} name={c.name} /></li>
         ))}</ul></div>
-        <p className="aa-note">The two without a bell can’t copy the Remembrance of a boss who dropped a Great Rune. Save the ones with a bell for those.</p>
+        <p className="aa-note eld-after">Use the two without a bell first, and save the others for the bosses with a Great Rune.</p>
       </Section>}
       {walls.length > 0 && <Section id="walls" title="Every fake wall" sub="Hit the wall or roll into it once, and it fades away.">
         <Done ids={WALLS.map(w => w.id)} what="walls found" />
-        <div className="aa-box eld-copies"><ul className="aa-list eld-walls">{walls.map(w => <Wall key={w.id} w={w} />)}</ul></div></Section>}
-      {none && <None clear={() => { r.setQ(''); setAt(''); }}>No puzzle fits that.</None>}
+        {[...new Set(walls.map(w => w.area))].map(area => { const own = walls.filter(w => w.area === area); return (
+          <section key={area} className="eld-qs"><h3>{area}<span>{own.length}</span></h3>
+            <div className="aa-box eld-copies"><ul className="aa-list eld-walls">{together(own).map(w => <Wall key={w.id} w={w} />)}</ul></div></section>); })}</Section>}
+      {none && <None clear={() => { if (!hid) r.setQ(''); setAt(''); }}>{hid ? 'It is in the list, but a filter hides it.' : 'No puzzle fits that.'}</None>}
     </>
   );
 }
@@ -90,7 +102,7 @@ export function Puzzles() {
   // The map's cards link here by the puzzle's id.
   useEffect(() => { const id = decodeURIComponent(location.hash.slice(1)); if (id) document.getElementById(id)?.scrollIntoView(); }, []);
   return (
-    <Page game={ELD} checked={CHECKED} title="Puzzles and secrets" art="/aaa/elden-ring/photos/raya-lucaria.webp" intro="Every tower, fire, painting and fake wall. The answer comes first, then the exact spot." sources={SOURCES} noButtons noSpoilers>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Puzzles and secrets" art="/aaa/elden-ring/photos/raya-lucaria.webp" intro="Every tower, fire, painting and fake wall. The answer comes first, then the exact spot." sources={SOURCES} noButtons noSpoilers>
       <List />
       <Section id="tips" title="Good to know">
         <Tips tips={[

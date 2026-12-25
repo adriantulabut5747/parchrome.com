@@ -3,6 +3,7 @@
 import type { ReactNode } from 'react';
 import { Guide, Page, to, type GuidePart, type PageProps, type Photo, type Source } from '~/sections/aaa';
 import SRC from './data/sources.json';
+import TITLES from './data/source-titles.json';
 import './got.css';
 
 export const GOT = 'ghost-of-tsushima';
@@ -47,13 +48,17 @@ const SITE: Record<string, string> = {
   'gamingonlinux.com': 'GamingOnLinux', 'primagames.com': 'Prima Games', 'gamerant.com': 'Game Rant', 'shacknews.com': 'Shacknews', 'inverse.com': 'Inverse',
 };
 /** A source's name from its address: the site, then the page's own words. */
+/** Every source's own title, written by hand in data/source-titles.json; a new address without one falls back to its site and path. */
+const TITLE = TITLES as Record<string, string>;
 export function named(url: string): Source {
+  if (TITLE[url]) return [TITLE[url], url];
   const u = new URL(url), host = u.hostname.toLowerCase().replace(/^www\./, ''), site = Object.entries(SITE).find(([d]) => host.endsWith(d))?.[1] ?? host;
   const last = decodeURIComponent(u.pathname.split('/').filter(x => x && !/^\d|^z[0-9a-f]{4,}$|^1100-/.test(x)).pop() ?? '').replace(/^ghost-of-tsushima-?/i, '').replace(/[-+_]/g, ' ').replace(/\.html?$/, '').trim();
   return [last ? `${site}: ${last[0].toUpperCase()}${last.slice(1)}` : site, url];
 }
 /** Sources from a data file's list of addresses, one per page, sorted by site. */
-export const sources = (urls: readonly string[]) => [...new Map(urls.map(x => [x.toLowerCase().replace(/^https:\/\/(www\.)?/, ''), x])).values()].map(named).sort((a, b) => a[0].localeCompare(b[0]));
+/** One line per page: two addresses of the same page share a title, so the title keeps one. */
+export const sources = (urls: readonly string[]) => [...new Map(urls.map(named).map(x => [x[0], x])).values()].sort((a, b) => a[0].localeCompare(b[0]));
 
 type GuideProps = Omit<PageProps, 'game' | 'checked' | 'xboxName' | 'children' | 'hero' | 'sources'> & { parts: readonly GuidePart[]; lead?: ReactNode; after?: ReactNode; checked?: string; sources: readonly number[] };
 /** A Ghost of Tsushima guide. `sources` are places in data/sources.json's guides list. */

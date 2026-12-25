@@ -2,7 +2,7 @@
 // data/saveids.json is written by our build script: `f` is where each id's flag stands in the save, `i` which item gives which id.
 import { CUPS } from './cups';
 import { GEAR } from './gear';
-import { mustIds, QUESTS } from './quests';
+import { mustIds, QUESTS } from './questList';
 import type { Character } from './save';
 
 export interface SaveIds { f: Record<string, number | number[]>; i: Record<string, string | string[]> }

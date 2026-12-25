@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Hush, Icon, None, Page, Search, Section, Seg, Tips, useSpoilers, useTicks } from '~/sections/aaa';
 import { Pic, PinGo } from './bits';
 import { CHECKED, ELD } from './data';
-import { canMiss, GROUPS, MOMENT, MOMENTS, mustIds, plain, QUESTS, stepId, type Quest, type Step } from './quests';
+import { canMiss, GROUPS, MOMENT, MOMENTS, mustIds, plain, QUESTS, stepId, type Quest, type Step } from './questList';
 
 const SOURCES = [
   ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'], ['MapGenie: Elden Ring', 'https://mapgenie.io/elden-ring'],
@@ -62,18 +62,19 @@ function List() {
     if (at === 'now') { const m = mustIds(x), n = t.count(m); return n > 0 && n < m.length; }
     return at === 'base' ? id !== 'dlc' : at === 'dlc' ? id === 'dlc' : true;
   }) })).filter(g => g.list.length);
+  const hid = !groups.length && words.length > 0 && QUESTS.some(x => words.every(w => TEXT.get(x.id)!.includes(w)));
   return (
     <>
       <div className="aa-tools"><Search what="a name or a reward" value={q} set={setQ} /><Seg label="Which quests" items={SHOW} value={at} pick={setAt} /></div>
       {groups.map(g => <section key={g.id} className="eld-qs"><h3>{g.name}<span>{g.list.length}</span></h3>{g.list.map(x => <QuestFold key={x.id} q={x} />)}</section>)}
-      {!groups.length && <None clear={() => { setQ(''); setAt(''); }}>{at === 'now' && !q ? 'You have no quest under way. Tick a step and it shows here.' : 'No quest fits that.'}</None>}
+      {!groups.length && <None clear={() => { if (!hid) setQ(''); setAt(''); }}>{hid ? 'It is in the list, but a filter hides it.' : at === 'now' && !q ? 'You have no quest under way. Tick a step and it shows here.' : 'No quest fits that.'}</None>}
     </>
   );
 }
 
 /** Pick what you are about to do, and see every step it would close. */
 function Before() {
-  const t = useTicks(), [open] = useSpoilers(), [at, setAt] = useState(MOMENTS[4].id);
+  const t = useTicks(), [open] = useSpoilers(), [at, setAt] = useState(MOMENTS[0].id);
   const m = MOMENT.get(at)!, hits = useMemo(() => QUESTS.map(q => ({ q, s: q.s.flatMap((s, n) => (s.x?.includes(at) ? [{ s, id: stepId(q, n) }] : [])) })).filter(h => h.s.length), [at]);
   const left = hits.map(h => ({ ...h, s: h.s.filter(x => !t.has(x.id)) })).filter(h => h.s.length);
   const name = (x: (typeof MOMENTS)[number]) => (open || !x.veil ? x.n : x.veil);
@@ -95,7 +96,7 @@ export function Quests() {
   // A link to one quest opens it.
   useEffect(() => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); } }, []);
   return (
-    <Page game={ELD} checked={CHECKED} title="Quests" art="/aaa/elden-ring/photos/melina.webp" intro="All 49 quests, one step at a time. A red line marks every step you can lose." sources={SOURCES} noButtons>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Quests" art="/aaa/elden-ring/photos/melina.webp" intro="All 49 quests, one step at a time. A red line marks every step you can lose." sources={SOURCES} noButtons>
       <Section id="before" title="Before you go on" sub="Eight moments in the game, and four in the expansion, end quests for good. Pick the one you are about to do."><Before /></Section>
       <Section id="list" title="Every quest" sub="Tick a step and the ones before it are ticked too. The pin shows the nearest grace."><List /></Section>
       <Section id="tips" title="How quests work here">

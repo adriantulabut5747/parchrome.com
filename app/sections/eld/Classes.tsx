@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Page, Section, Seg, Tips } from '~/sections/aaa';
 import { Pic } from './bits';
-import { BUILDS, CLASSES, EIGHT, levelFor, type Class } from './builds';
+import { BUILDS, CLASSES, EIGHT, levelFor, type Class } from './buildList';
 import { CHECKED, ELD } from './data';
 import { GEAR } from './gear';
 
@@ -33,7 +33,7 @@ function Card({ k, need, best }: { k: Class; need?: number; best?: number }) {
     <article className="aa-box eld-class" id={k.id}>
       <header>
         <span className="eld-class-i"><Pic i={gear[0]!.i} size={60} /></span>
-        <h3>{k.name}<small>{need ? <>Has these stats at level {need}{best && need > best ? <>, {need - best} later than the best</> : <>, the best start</>}</> : <>Starts at level {k.level}{k.pack && ' · Tarnished Pack'}</>}</small></h3>
+        <h3>{k.name}<small>{need ? <>Full build at level {need}{best && need > best ? <>, {need - best} {need - best === 1 ? 'level' : 'levels'} later</> : <>, the earliest</>}</> : <>Starts at level {k.level}{k.pack && ' · Tarnished Pack'}</>}</small></h3>
       </header>
       <p>{k.who}</p>
       <Eight v={k.v} max={18} />
@@ -55,8 +55,8 @@ function List() {
 
 export function Classes() {
   return (
-    <Page game={ELD} checked={CHECKED} title="Starting classes" art="/aaa/elden-ring/photos/jars.webp" intro="Your class is only where you start. Any class can become anything. Pick the one that is closest to what you want." sources={SOURCES} noButtons noSpoilers>
-      <Section id="list" title="Which one to pick" sub="Choose what you want to play, and the classes line up by how soon each one gets there."><List /></Section>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Starting classes" art="/aaa/elden-ring/photos/jars.webp" intro="Your class is only where you start. Any class can become anything. Pick the one that is closest to what you want." sources={SOURCES} noButtons noSpoilers>
+      <Section id="list" title="Which one to pick" sub="Choose what you want to play. The classes line up by how soon each one has all the stats of that build."><List /></Section>
       <Section id="tips" title="Before you choose" sub="Three things nobody tells you at the first screen.">
         <Tips tips={[
           ['The level is not a bonus', 'A class that starts at level 9 has already spent those points for you. What counts is how few of them went where you don’t need them.'],

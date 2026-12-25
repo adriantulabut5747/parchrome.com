@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { near, price, total, up } from '../app/sections/eld/level.ts';
 import { hits, letter, somber } from '../app/sections/eld/power.ts';
 
 const json = f => JSON.parse(readFileSync(new URL('../app/sections/eld/data/' + f, import.meta.url), 'utf8'));
@@ -21,6 +22,14 @@ test('a stat you are short of costs 40 percent', () => {
   assert.equal(short.ok, false); assert.ok(Math.abs(short.total - T.w['Uchigatana'][0][3][0] * 0.6) < 0.01);
 });
 test('levels and letters', () => { assert.equal(somber(25), 10); assert.equal(somber(0), 0); assert.equal(somber(12), 5); assert.equal(letter(175), 'S'); assert.equal(letter(0), ''); });
+test('runes for each level match both wikis', () => {
+  assert.deepEqual([1, 2, 10, 50, 100, 150, 200, 300].map(price), [673, 689, 829, 15102, 61591, 153680, 306369, 853547]);
+  assert.deepEqual([10, 50, 100, 150, 200, 300, 713].map(l => total(1, l)), [6667, 262472, 1997878, 7112459, 18253715, 72956252, 1692566842]);
+});
+test('who you can meet online matches the published tables', () => {
+  for (const [me, a, b] of [[1, 1, 11], [9, 1, 19], [20, 8, 32], [21, 9, 33], [29, 17, 41], [30, 17, 43], [60, 44, 76], [125, 103, 147], [150, 125, 175], [200, 170, 230]]) assert.deepEqual([...near(me)], [a, b], 'level ' + me);
+  for (const [me, a, b] of [[0, 0, 3], [3, 0, 6], [5, 2, 8], [6, 3, 10], [9, 6, 13], [10, 6, 14], [11, 7, 15], [12, 8, 17], [13, 9, 18], [16, 12, 21], [17, 12, 22], [18, 13, 24], [19, 14, 25], [20, 15, 25], [25, 20, 25]]) assert.deepEqual([...up(me)], [a, b], '+' + me);
+});
 test('every item says where it is and has its picture', () => {
   const pins = new Set([...json('pins.json').map(p => p.id), ...json('gearpins.json').map(p => p[0])]);
   for (const [kind, list] of Object.entries(GEAR)) {
@@ -42,7 +51,7 @@ test('an item a boss gives is in that boss’s own list of rewards, by its whole
 });
 
 test('every class adds up, and every build can use what it is told to carry', async () => {
-  const { BUILDS, CLASSES } = await import('../app/sections/eld/builds.ts');
+  const { BUILDS, CLASSES } = await import('../app/sections/eld/buildList.ts');
   const by = new Map(Object.entries(GEAR).flatMap(([k, l]) => l.map(x => [k + ':' + x.n, x])));
   for (const c of CLASSES) {
     assert.equal(c.v.reduce((a, b) => a + b, 0) - c.level, 79, c.name);
@@ -97,6 +106,13 @@ test('a later quest step means the ones before it', async () => {
   const { doneIn } = await bundle('check.ts'), late = Object.keys(IDS.f).filter(id => id.startsWith('q-ranni-')).sort((a, b) => +a.split('-')[2] - +b.split('-')[2]).at(-1);
   const got = doneIn(player([late]), IDS), q = json('quests.json').find(x => x.id === 'ranni');
   q.s.forEach((s, i) => { if (!s.o && i < +late.split('-')[2]) assert.ok(got.has(`q-ranni-${i + 1}`), 'step ' + (i + 1)); });
+});
+test('no item is on the map twice', () => {
+  const ids = [...json('pins.json').map(p => p.id), ...json('gearpins.json').map(p => p[0]), ...json('books.json').pins.map(p => p[0])];
+  assert.equal(new Set(ids).size, ids.length);
+  // a legendary item's pin carries the item's own id, so one tick counts on the map, in the lists and in the save check
+  const legends = json('pins.json').filter(p => p.kind === 'legend').map(p => p.id);
+  assert.equal(legends.length, 17); for (const id of legends) assert.ok(IDS.f[id], id);
 });
 test('a file that is not a save is turned away', async () => {
   const { readSave } = await import('../app/sections/eld/save.ts');

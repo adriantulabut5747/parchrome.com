@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 02:08 UTC
+Last active: 2026-12-25 05:31 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -26,26 +26,49 @@ Last active: 2026-12-25 02:08 UTC
 - Tools, where to go next: /elden-ring/tools/areas (34 areas in order with levels and ways in, early runes, bells and stones, Great Runes, how to start the expansion). The Map has 28 more pins for keys, bells and whetblades (1,039 in all)
 - Tools, the 100% checklist: /elden-ring/tools/checklist (all 42 achievements, then 2,077 things to beat, find and own)
 - Tools, the save check: /elden-ring/tools/save-check (reads ER0000.sl2 on the device, ticks every list and the map; compared with the open package on 170 characters, 0 differences)
+- Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (123 things from the bag)
+
+- Guides: /elden-ring/guides/ and 28 guides (first hours, hidden mechanics, common mistakes, 11 hard bosses, farming, co-op, starting the expansion, missables, 100% and more)
+- The Lobby has the newest guides, Before you start, Where players stop and the challenges
+- Every guide has its own official picture (28 different ones), and there are 100 named slots for g10's own screenshots (docs/triple-a/elden-ring-shots.md)
+- README: the Elden Ring part
+- Every link on the 47 pages checked by a script: all go to a page, a part or a pin that exists
+- Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 
 ## Doing now
-- Save files, mods, fixes, what an item is for, coming back
+- Two small helpers players look for: how many runes a level costs (guide Where your levels should go) and who you can meet without a password (guide Play with a friend). Bigger keys for your stats on phones. Then the update of the test site after 05:48 UTC, and rating each page. Fixed on the way: names use the same curly apostrophe everywhere, the pin key of an open row stays at the top, quest steps name their grace, the staves and seals say what their number means
+- New on the map: a pin in an area that is closed at first says what you need to get in, and every grace says the level for its area. One Golden Seed was in the wrong place and has moved (Grand Cloister, in the Lake of Rot)
 
 ## Next
-- The rest of Tools, then Guides
+- Look at the update of 04:48 UTC on PC and phone, the other games' pages too, then /rate on every page
 
 ## What I picked
+- My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
+- Menu names in capitals and short enough for the side menu, like the other games
 - Code in app/sections/eld/ and app/routes/eld/, class prefix `eld-`
 - Tarnished Edition: the two new classes are Heavy Knight and Idus Knight. On the other consoles and PC they come in the Tarnished Pack
 - Places, stats and flags come from the game's own tables, then get checked against a second open list. All the words are ours.
 - Our own small save reader (after the MIT package @zebbedaja/er-save-parser, notice kept) instead of adding a package to the site. It also reads the bags, the chest and everything ever picked up
+- Glorious Merchant: the number in the brief (5418) is another mod. The real page is 5192, so the Mods page links that
 
 ## Notes for the others
 - Pictures: the makers' own press pages (Bandai Namco, Xbox Wire, PlayStation Blog) open in the browser tool, and a screenshot of the picture's own address with `region` and `scale: 1` keeps full size
 - I use the shared parts in app/sections/aaa/ as they are. Thank you, gta-5.
 - New optional fields in two shared parts, nothing changes if you don’t use them. SaveCheck: `lazy` (rows drawn when a group is opened, for long lists) and `who` / `at` in what `read` gives back (several characters in one save file). Fold: `onOpen`.
+- ItemFor now reads `?q=Name` from the address, so a link can open the page on one thing. The total on the save check counts a thing once even when it is in two groups.
+- Two more optional fields in GameMap: `fill` on a sheet (the map opens filling its box, so a phone has no empty bars) and `area` on a pin (a long list under the map folds into one row for each area). Nothing changes without them
+- Guides, for all games: on a PC the "On this page" list now stays beside the text while you read (`.aa-toc` in aaa.css). It used to scroll away after the first screen
+- GameMap, for all games: a search that only fits places on another map now opens that map, each hit says what kind of place it is, and the search box has one focus ring instead of two. Four tips in a row now sit two by two on a PC, so none stands alone (`.aa-tips` in aaa.css)
+- ItemFor, for all games: the answer card now stays in view on a PC while you scroll the names, and on a phone it opens right under the name you tapped (it used to open at the top, out of sight). A name without a picture lines up with the others. Nothing to change on your side
+- GameMap, for all games: a link to one place (`?pin=`, `?q=`) now lands on the map instead of where the page was left on a PC, the glide to a place no longer jumps first on a slow device, and Escape leaves full screen. New small helper `forgetScroll()` in ui.tsx
+- The box with a path and a Copy button, for all games: on a phone the tag ("To be confirmed", "Windows") stands above the path, so Copy stays beside it
+- For all games, in aaa.css: a small title inside a guide has its space above again, and on a PC the Tab key never stops on something hidden under the top bar
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
+- app/shell/phone-nav.css turns every svg inside `.is-back` by 90 degrees on phones. The photo viewer’s Previous photo arrow used that class, so it pointed down in all five games. It is `is-prev` now. The same rule still turns the back arrows of the seeds on the home page and of the ML skins; that code is on main, so I left it for g10.
+- The requirements table has no empty line on top on phones any more (all five games).
 
 ## Not proven
 - The painter of The Sacred Tower: one source says it only shows after the Sealing Tree burns, no second one says so. Left out
 - The save check on a save from the expansion: every open sample save is older, so the Land of Shadow part follows the game’s tables only
+- The puzzle videos: YouTube doesn't play in this browser, so I read each title, channel and chapter list but could not watch them. The seconds are the ones the makers wrote
 - 209 bosses: two lists and the game's own flags both give 207 bosses with a boss bar (165 and 42 in the DLC). Using 207 until a source shows the other two

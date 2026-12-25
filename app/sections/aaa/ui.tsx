@@ -3,7 +3,7 @@
 import './aaa.css';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { PageBanner } from '~/shell/PageBanner';
-import { withBase } from '~/shell/paths';
+import { normalizePage, stripBase, withBase } from '~/shell/paths';
 import { useBackClose } from '~/shell/useBackClose';
 import { Checked } from './Checked';
 import { SpoilerSwitch } from './Spoiler';
@@ -30,6 +30,8 @@ export const Mark = ({ svg, className = 'aa-mark' }: { svg?: string; className?:
 
 /** Link attributes: other sites open in a new tab, our own get the base path. */
 export const to = (href: string) => (/^https?:/.test(href) ? { href, target: '_blank', rel: 'noopener' } : { href: href.startsWith('#') ? href : withBase(href) });
+/** On a PC the site opens a page where you left it. A link to one thing (?pin=, ?q=) has its own spot, so call this first in the effect that reads the address. */
+export const forgetScroll = () => { try { for (const k of Object.keys(sessionStorage)) if (k.startsWith('scrollPos_') && normalizePage(k.slice(10)) === normalizePage(stripBase(location.pathname))) sessionStorage.removeItem(k); } catch { /* private mode */ } };
 export const isCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const favicon = (href: string) => 'https://www.google.com/s2/favicons?sz=64&domain=' + new URL(href).hostname;
 /** 125 -> "2:05" */

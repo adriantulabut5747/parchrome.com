@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Icon, Key, Page, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Pic, PinGo, Row, Tick } from './bits';
-import { BUILDS, CAPS, CLASSES, levelFor, type Build, type Pick } from './builds';
+import { BUILDS, CAPS, CLASSES, levelFor, type Build, type Pick } from './buildList';
 import { byName, Eight } from './Classes';
 import { CHECKED, ELD } from './data';
 import { cover, needs } from './gear';
@@ -32,7 +32,7 @@ function PickRow({ p }: { p: Pick }) {
           </dl>
         </div>
       </details>
-      {g.g ? <PinGo id={g.g} name={g.n} /> : <span className="aa-go is-off" />}
+      {g.g ? <PinGo id={g.g} name={g.n} /> : <i className="aa-go is-off" />}
     </li>
   );
 }
@@ -72,7 +72,7 @@ function List() {
 
 export function Builds() {
   return (
-    <Page game={ELD} checked={CHECKED} title="Best builds" art="/aaa/elden-ring/photos/nights-cavalry.webp" intro="Six ways to play, each one early, in the middle and late. What to raise, what to carry, and where it lies." sources={SOURCES} noButtons>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Best builds" art="/aaa/elden-ring/photos/nights-cavalry.webp" intro="Six ways to play, each one early, in the middle and late. What to raise, what to carry, and where it lies." sources={SOURCES} noButtons>
       <Section id="list" title="Pick how you want to fight"><List /></Section>
       <Section id="stats" title="What each stat does" sub="Every stat has a point where one more level gives you much less. Stop there and raise something else.">
         <div className="aa-box eld-caps"><dl>{CAPS.map(([n, what, cap]) => <div key={n}><dt>{n}<small>{what}</small></dt><dd>{cap}</dd></div>)}</dl></div>

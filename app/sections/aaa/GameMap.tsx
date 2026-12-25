@@ -8,14 +8,15 @@ import { useBackClose } from '~/shell/useBackClose';
 import { Missable } from './Missable';
 import { Shot, useShot } from './Shot';
 import { useTicks } from './store';
-import { Icon, isCalm, Key, matches, None, Search, Seg, to } from './ui';
+import { Fold, forgetScroll, Icon, isCalm, Key, matches, None, Search, Seg, to } from './ui';
 import { VideoAt, type Clip } from './VideoAt';
 
-export interface MapSheet { id: string; name: string; /** The picture, up to 4096 wide. */ src: string; /** The same at about 1024 wide: shown at once, and on its own until somebody zooms in. */ small?: string; /** Size of `src` in pixels. */ w: number; h: number; credit: string; href?: string; /** The colour around the picture. */ sea?: string; /** The id of the sheet this is another look of (streets for satellite): it shows the same pins. */ as?: string }
+export interface MapSheet { id: string; name: string; /** The picture, up to 4096 wide. */ src: string; /** The same at about 1024 wide: shown at once, and on its own until somebody zooms in. */ small?: string; /** Size of `src` in pixels. */ w: number; h: number; credit: string; href?: string; /** The colour around the picture. */ sea?: string; /** Opens filling the box, as near to this point as the edges allow, and not as the whole picture with bars around it. For pictures that are small on a phone. */ fill?: { x: number; y: number }; /** The id of the sheet this is another look of (streets for satellite): it shows the same pins. */ as?: string }
 export interface MapKind { id: string; name: string; /** A filled path in a 24 by 24 box. */ d: string; /** The pin's colour; the icon on it is white. */ color: string; /** Switched on when the page opens. */ on?: boolean; /** One line under the list: what they are for. */ about?: string }
 export interface MapPin {
   id: string; kind: string; /** Its sheet; the first one when left out. */ sheet?: string; /** 0 to 1 from the left and from the top of the picture. */ x: number; y: number;
   name: string; /** How to get there. */ how: ReactNode; /** What you get. */ gets?: ReactNode; /** The story progress it needs. */ needs?: ReactNode;
+  /** The part of the game it is in. With it, a long list under the map folds into one group for each part. Keep the pins of one part together. */ area?: string;
   /** Extra words the search finds it by. */ also?: string; video?: Clip; shot?: string; /** A page that says more. */ more?: readonly [name: string, href: string]; lose?: { title: string; before?: string };
 }
 export const mapLink = (game: string, pin: string) => `/${game}/map?pin=${encodeURIComponent(pin)}`;
@@ -34,7 +35,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   const kindOf = useMemo(() => Object.fromEntries(kinds.map(k => [k.id, k])), [kinds]);
   const text = useMemo(() => new Map(pins.map(p => [p.id, [p.name, kindOf[p.kind]?.name, p.also, typeof p.how === 'string' ? p.how : ''].join(' ')])), [pins, kindOf]);
   const onSheet = (p: MapPin) => (p.sheet ?? sheets[0].id) === place0;
-  const asked = q.trim(), found = asked ? pins.filter(p => matches(text.get(p.id)!, asked)) : [];
+  const asked = q.trim(), found = asked ? pins.filter(p => matches(text.get(p.id)!, asked)) : [], here = found.filter(onSheet).length;
   const shown = (asked ? found.filter(onSheet) : pins.filter(p => onSheet(p) && on.has(p.kind))).filter(p => !hide || !t.has(p.id) || p.id === picked);
   const pin = pins.find(p => p.id === picked);
 
@@ -43,6 +44,10 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   const frame = useRef(0), glide = useRef(0);
   const fit = () => Math.min(size.current.w / sheet.w, size.current.h / sheet.h);
   const far = () => Math.max(fit() * 1.5, 2);
+  const cover = () => Math.max(size.current.w / sheet.w, size.current.h / sheet.h);
+  // up to here the small picture is sharp enough
+  const soft = (f: number) => (live.current.sheet.fill ? Math.max(f * 1.35, cover() * 1.1) : f * 1.35);
+  const start = (): View => { const { w, h } = size.current, a = sheet.fill, z = a ? cover() : fit(); return a ? { z, x: w / 2 - a.x * sheet.w * z, y: h / 2 - a.y * sheet.h * z } : { z, x: 0, y: 0 }; };
 
   // ---- drawing: only when something changed ----
   const live = useRef({ shown, picked, has: t.has, kindOf, sheet });
@@ -84,15 +89,15 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
     const more = live.current.picked && innerWidth <= 700 ? h * 0.6 : 0;
     view.current = { z, x: W <= w ? (w - W) / 2 : clamp(v.x, w - W, 0), y: H <= h ? (h - H) / 2 : clamp(v.y, h - H - more, 0) };
     if (tip.current) tip.current.hidden = true;
-    if (!img.current.big && z > f * 1.35) loadBig();
+    if (!img.current.big && z > soft(f)) loadBig();
     dirty();
   }, [dirty]); // eslint-disable-line react-hooks/exhaustive-deps
   const zoomAt = (k: number, px: number, py: number) => { const v = view.current, z = clamp(v.z * k, fit(), far()), r = z / v.z; place({ z, x: px - (px - v.x) * r, y: py - (py - v.y) * r }); };
   const flyTo = (to: View) => {
     cancelAnimationFrame(glide.current);
     if (isCalm()) return place(to);
-    const a = { ...view.current }, t0 = performance.now();
-    const go = (now: number) => { const k = Math.min(1, (now - t0) / 380), e = 1 - (1 - k) ** 3; place({ x: a.x + (to.x - a.x) * e, y: a.y + (to.y - a.y) * e, z: a.z * (to.z / a.z) ** e }); if (k < 1) glide.current = requestAnimationFrame(go); };
+    const a = { ...view.current }; let t0 = 0; // the first frame's own time: a slow phone can hand out an older one than performance.now()
+    const go = (now: number) => { t0 ||= now; const k = clamp((now - t0) / 380, 0, 1), e = 1 - (1 - k) ** 3; place({ x: a.x + (to.x - a.x) * e, y: a.y + (to.y - a.y) * e, z: a.z * (to.z / a.z) ** e }); if (k < 1) glide.current = requestAnimationFrame(go); };
     glide.current = requestAnimationFrame(go);
   };
   const zoomBy = (k: number) => { const { w, h } = size.current, v = view.current, z = clamp(v.z * k, fit(), far()), r = z / v.z; flyTo({ z, x: w / 2 - (w / 2 - v.x) * r, y: h / 2 - (h / 2 - v.y) * r }); };
@@ -116,14 +121,14 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
     // another look of the same sheet stays where you were
     const same = spot.current === place0, z = view.current.z; spot.current = place0;
     img.current = { now: same ? img.current.now : undefined }; loading.current = ''; if (!same) view.current = { x: 0, y: 0, z: 0 };
-    if (sheet.small && !(same && z > fit() * 1.35)) load(sheet.small, false); else loadBig();
+    if (sheet.small && !(same && z > soft(fit()))) load(sheet.small, false); else loadBig();
     const fitBox = () => {
       const w = box.clientWidth, h = box.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), old = size.current, was = view.current;
       if (!w || !h) return;
       const f0 = old.w ? Math.min(old.w / sheet.w, old.h / sheet.h) : 0, mid = old.w && was.z ? { x: (old.w / 2 - was.x) / was.z, y: (old.h / 2 - was.y) / was.z } : null;
       size.current = { w, h }; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-      const z = mid ? (was.z / f0) * fit() : fit();
-      place(mid ? { z, x: w / 2 - mid.x * z, y: h / 2 - mid.y * z } : { x: 0, y: 0, z });
+      const z = mid ? (was.z / f0) * fit() : 0;
+      place(mid ? { z, x: w / 2 - mid.x * z, y: h / 2 - mid.y * z } : start());
     };
     fitBox();
     const ro = new ResizeObserver(fitBox); ro.observe(box);
@@ -163,7 +168,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
     const p = at(e), over = hit(p.x, p.y, e.pointerType === 'mouse' ? 4 : 14), last = lastTap.current;
     if (over) { choose(over.id === picked ? '' : over.id); return; }
     if (e.timeStamp - last.t < 320 && Math.hypot(p.x - last.x, p.y - last.y) < 30) { lastTap.current = { t: 0, x: 0, y: 0 }; const v = view.current, z = clamp(v.z * 2, fit(), far()), r = z / v.z; flyTo({ z, x: p.x - (p.x - v.x) * r, y: p.y - (p.y - v.y) * r }); return; }
-    lastTap.current = { t: e.timeStamp, ...p }; if (picked) setPicked('');
+    lastTap.current = { t: e.timeStamp, ...p }; if (picked) choose('');
   };
   useEffect(() => {
     const c = canvas.current!;
@@ -174,7 +179,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   const onKey = (e: React.KeyboardEvent) => {
     const v = view.current, go: Record<string, () => void> = {
       ArrowLeft: () => place({ ...v, x: v.x + 60 }), ArrowRight: () => place({ ...v, x: v.x - 60 }), ArrowUp: () => place({ ...v, y: v.y + 60 }), ArrowDown: () => place({ ...v, y: v.y - 60 }),
-      '+': () => zoomBy(1.6), '=': () => zoomBy(1.6), '-': () => zoomBy(1 / 1.6), Escape: () => setPicked(''),
+      '+': () => zoomBy(1.6), '=': () => zoomBy(1.6), '-': () => zoomBy(1 / 1.6), Escape: () => choose(''),
     };
     if (go[e.key]) { e.preventDefault(); go[e.key](); }
   };
@@ -200,14 +205,23 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
       return one || !!(k && kindOf[k]);
     };
     // a link to a place lands on the map, not on the banner above it
-    if (go()) requestAnimationFrame(() => wrap.current?.scrollIntoView({ block: 'center' }));
+    if (go()) { forgetScroll(); requestAnimationFrame(() => wrap.current?.scrollIntoView({ block: 'center' })); }
     addEventListener('popstate', go); return () => removeEventListener('popstate', go);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- the whole screen: the same box in the browser's top layer ----
   const stage = useRef<HTMLDivElement>(null);
   useBackClose(full, () => setFull(false));
+  // Escape closes the open place first, then the full screen. Caught before the map's own keys, so one press does one thing.
+  useEffect(() => {
+    if (!full) return;
+    const esc = (e: KeyboardEvent) => { if (e.key !== 'Escape') return; e.preventDefault(); e.stopPropagation(); if (live.current.picked) { choose(''); canvas.current!.focus({ preventScroll: true }); } else setFull(false); };
+    addEventListener('keydown', esc, true); return () => removeEventListener('keydown', esc, true);
+  }, [full]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => { const el = stage.current!; if (!full) return; try { el.showPopover(); } catch { /* it still covers the page */ } document.documentElement.classList.add('no-scroll'); return () => { document.documentElement.classList.remove('no-scroll'); }; }, [full]);
+
+  // what you look for is on another map: open that one. An open place that doesn't fit the search closes
+  useEffect(() => { if (asked && picked && !found.some(p => p.id === picked)) choose(''); if (found.length && !here) setSheet(found[0].sheet ?? sheets[0].id); }, [asked]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const flip = (k: string) => { setQ(''); setOn(s => { const n = new Set(s); if (n.has(k)) n.delete(k); else { n.add(k); setList(k); } return n; }); };
   const counts = useMemo(() => Object.fromEntries(kinds.map(k => { const ids = pins.filter(p => p.kind === k.id).map(p => p.id); return [k.id, ids]; })), [kinds, pins]);
@@ -239,7 +253,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
               <button type="button" aria-label="Show the whole map" onClick={() => flyTo({ x: 0, y: 0, z: fit() })}><Icon n="fit" /></button>
               <button type="button" aria-label={full ? 'Leave full screen' : 'Full screen'} onClick={() => setFull(!full)}><Icon n={full ? 'x' : 'full'} /></button>
             </div>
-            {asked && <p className="aa-stage-say" role="status">{found.length ? `${found.length} of ${total} places` : 'No place fits that'}</p>}
+            {asked && <p className="aa-stage-say" role="status">{!found.length ? 'No place fits that' : here === found.length ? `${here} of ${total} places` : `${here} here, ${found.length - here} on ${sheets.length > 2 ? 'the other maps' : 'the other map'}`}</p>}
             {!asked && !on.size && <p className="aa-stage-say">Pick what to show</p>}
             {pin && onSheet(pin) && <PinCard key={pin.id} p={pin} k={kindOf[pin.kind]} done={t.has(pin.id)} toggle={() => t.toggle(pin.id)} close={() => choose('')} />}
           </div>
@@ -249,7 +263,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
       <div className="aa-pins">
         {asked ? <h3>Places that fit “{asked}”</h3> : <Seg label="List" items={kinds.map(k => [k.id, k.name] as const)} value={list} pick={setList} />}
         {!asked && kindOf[list].about && <p className="aa-note">{kindOf[list].about}</p>}
-        <PinList pins={asked ? found : pins.filter(p => p.kind === list)} picked={picked} show={id => choose(id, true)} />
+        <PinList key={asked ? '' : list} pins={asked ? found : pins.filter(p => p.kind === list)} group={!asked} kindOf={kindOf} picked={picked} show={id => choose(id, true)} />
         {asked && !found.length && <None clear={() => setQ('')}>No place on the map fits that.</None>}
       </div>
     </div>
@@ -279,17 +293,20 @@ function PinCard({ p, k, done, toggle, close }: { p: MapPin; k: MapKind; done: b
   );
 }
 
-const PinList = memo(function PinList({ pins, picked, show }: { pins: readonly MapPin[]; picked: string; show: (id: string) => void }) {
+const PinList = memo(function PinList({ pins, picked, group, kindOf, show }: { pins: readonly MapPin[]; picked: string; /** One kind, under its parts. Off in a search, where each row says what it is. */ group: boolean; kindOf: Record<string, MapKind>; show: (id: string) => void }) {
   const t = useTicks();
+  const row = (p: MapPin) => (
+    <li key={p.id} className={(t.has(p.id) ? 'is-done' : '') + (picked === p.id ? ' is-on' : '')}>
+      <button type="button" className="aa-tick" aria-pressed={t.has(p.id)} aria-label={'Found: ' + p.name} onClick={() => t.toggle(p.id)}><Icon n="check" /></button>
+      <details><summary><span><b>{p.name}</b>{!group && <small>{kindOf[p.kind].name}{p.area && ', ' + p.area}</small>}</span><Icon n="chev" className="aa-chev" /></summary><div className="aa-pin-more"><More p={p} />{p.video && <VideoAt {...p.video} />}</div></details>
+      <button type="button" className="aa-go" aria-label={'Show on the map: ' + p.name} onClick={() => show(p.id)}><Icon n="pin" /></button>
+    </li>
+  );
+  const parts = [...new Set(pins.map(p => p.area))];
+  if (!group || pins.length < 20 || parts.length < 2 || !parts[0]) return <ul className="aa-list">{pins.map(row)}</ul>;
   return (
-    <ul className="aa-list">
-      {pins.map(p => (
-        <li key={p.id} className={(t.has(p.id) ? 'is-done' : '') + (picked === p.id ? ' is-on' : '')}>
-          <button type="button" className="aa-tick" aria-pressed={t.has(p.id)} aria-label={'Found: ' + p.name} onClick={() => t.toggle(p.id)}><Icon n="check" /></button>
-          <details><summary><b>{p.name}</b><Icon n="chev" className="aa-chev" /></summary><div className="aa-pin-more"><More p={p} />{p.video && <VideoAt {...p.video} />}</div></details>
-          <button type="button" className="aa-go" aria-label={'Show on the map: ' + p.name} onClick={() => show(p.id)}><Icon n="pin" /></button>
-        </li>
-      ))}
-    </ul>
+    <div className="aa-parts">
+      {parts.map((a, i) => { const own = pins.filter(p => p.area === a); return <Fold key={a} title={a} end={<span className="aa-part-n">{t.count(own.map(p => p.id))}/{own.length}</span>} open={!i}><ul className="aa-list">{own.map(row)}</ul></Fold>; })}
+    </div>
   );
 });

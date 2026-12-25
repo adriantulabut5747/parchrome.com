@@ -1,11 +1,11 @@
 // Tools: every weapon, talisman, Ash of War, Spirit Ash and spell: where it is, what it needs, and whether you can use it.
 import { useEffect, useState } from 'react';
-import { Icon, Key, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
+import { forgetScroll, Icon, Key, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Done, Hurt, Hurts, Pic, PinGo, Row, Tick, useFind } from './bits';
 import { Choose, options } from './Choose';
 import { CHECKED, ELD } from './data';
 import { BUILDS_UP, cover, GEAR, needs, TYPES, type Gear, type Kind } from './gear';
-import { Mine, useMine } from './Mine';
+import { FRESH, Mine, useMine } from './Mine';
 import { strength } from './power';
 
 const SOURCES = [
@@ -32,7 +32,8 @@ function ItemRow({ g, open, short }: { g: Gear; open: boolean; short: boolean })
         <summary><Pic i={g.i} size={44} /><span className="eld-it"><b>{g.n}{g.e && <Hurt n={g.e} />}</b><small>{g.d ?? where}</small></span><span className="eld-it-k">{brief(g)}</span><Icon n="chev" className="aa-chev" /></summary>
         <div className="aa-pin-more">
           <dl>
-            <Row k="Where" v={<>{where}.{g.to && <> <a className="aa-link" {...to('/elden-ring/tools/quests#' + g.to)}>The quest<Icon n="go" /></a></>}</>} />
+            <Row k="Where" v={g.d && `${where}.`} />
+            <Row k="Quest" v={g.to && <a className="aa-link" {...to('/elden-ring/tools/quests#' + g.to)}>See its steps<Icon n="go" /></a>} />
             <Row k="Needs" v={needs(g.q) && <span className={short ? 'eld-short' : ''}>{needs(g.q)}</span>} />
             <Row k="Type" v={g.kind === 'weapon' || g.kind === 'spell' ? g.k : null} />
             <Row k="Builds up" v={g.e && <Hurts list={[g.e]} />} />
@@ -46,7 +47,7 @@ function ItemRow({ g, open, short }: { g: Gear; open: boolean; short: boolean })
           </dl>
         </div>
       </details>
-      {g.g ? <PinGo id={g.g} name={g.n} /> : g.to ? <a className="aa-go" {...to('/elden-ring/tools/quests#' + g.to)} aria-label={'The quest that gives ' + g.n}><Icon n="go" /></a> : <span className="aa-go is-off" />}
+      {g.g ? <PinGo id={g.g} name={g.n} /> : g.to ? <a className="aa-go" {...to('/elden-ring/tools/quests#' + g.to)} aria-label={'The quest that gives ' + g.n}><Icon n="go" /></a> : <i className="aa-go is-off" />}
     </li>
   );
 }
@@ -55,14 +56,17 @@ function List() {
   const t = useTicks(), [open] = useSpoilers(), [mine] = useMine(), f = useFind(GEAR, text);
   const [kind, setKind] = useState<Kind | ''>(''), [type, setType] = useState(''), [status, setStatus] = useState(''), [place, setPlace] = useState<(typeof PLACE)[number][0]>('');
   const [fit, setFit] = useState(false), [miss, setMiss] = useState(false), [n, setN] = useState(STEP);
-  useEffect(() => { const q = new URLSearchParams(location.search).get('q'); if (q) f.setQ(q); }, []); // a pin on the map links here by name
+  useEffect(() => { const q = new URLSearchParams(location.search).get('q'); if (q) { forgetScroll(); f.setQ(q); } }, []); // a pin on the map links here by name
   const set = <T,>(go: (v: T) => void) => (v: T) => { go(v); setN(STEP); };
   // Two hands count for a weapon, never for a spell.
+  const own = mine.v.join() !== FRESH.join(); // stats nobody typed say nothing about you
   const short = (g: Gear) => !!g.q?.some((v, i) => v > (i || g.kind !== 'weapon' ? mine.v[i] : strength(g, mine)));
-  const list = GEAR.filter((g, i) => (!kind || g.kind === kind) && (!type || g.k === type) && (!status || g.e === status) && (!place || !!g.x === (place === 'dlc')) && (!miss || !t.has(g.id)) && (!fit || !short(g)) && f.fits(i));
+  const picked = (g: Gear) => (!kind || g.kind === kind) && (!type || g.k === type) && (!status || g.e === status) && (!place || !!g.x === (place === 'dlc'));
+  const shown = GEAR.filter(picked), list = GEAR.filter((g, i) => picked(g) && (!miss || !t.has(g.id)) && (!fit || !short(g)) && f.fits(i));
   if (f.words.length) { const q = f.words.join(' '); list.sort((a, b) => +b.n.toLowerCase().includes(q) - +a.n.toLowerCase().includes(q)); } // a name first, then a place that has the word
-  const clear = () => { f.setQ(''); setKind(''); setType(''); setStatus(''); setPlace(''); setFit(false); setMiss(false); setN(STEP); };
-  const of = GEAR.filter(g => !kind || g.kind === kind);
+  // The words are right and only a filter is in the way: keep the words.
+  const hid = f.words.length > 0 && !list.length && GEAR.some((_, i) => f.fits(i));
+  const clear = () => { if (!hid) f.setQ(''); setKind(''); setType(''); setStatus(''); setPlace(''); setFit(false); setMiss(false); setN(STEP); };
   return (
     <div className="eld-items">
       <div className="aa-tools"><Search what={GEAR.length.toLocaleString('en-US') + ' items'} value={f.q} set={set(f.setQ)} /><Seg label="Kind" items={TABS} value={kind} pick={set(v => { setKind(v); if (v !== 'weapon') { setType(''); setStatus(''); } })} /></div>
@@ -76,18 +80,18 @@ function List() {
         ]} />
       </div>
       {fit && <Mine />}
-      <div className="eld-bar"><Done ids={of.map(g => g.id)} what="you have" /><p className="eld-count" aria-live="polite">{list.length.toLocaleString('en-US')} {list.length === 1 ? 'item' : 'items'}</p></div>
-      {list.length > 0 && <ul className="aa-box aa-list eld-its">{list.slice(0, n).map(g => <ItemRow key={g.id} g={g} open={open} short={short(g)} />)}</ul>}
+      <div className="eld-bar"><Done ids={shown.map(g => g.id)} what="you have" />{list.length !== shown.length && <p className="eld-count">{list.length.toLocaleString('en-US')} {list.length === 1 ? 'item' : 'items'}</p>}</div>
+      {list.length > 0 && <ul className="aa-box aa-list eld-its">{list.slice(0, n).map(g => <ItemRow key={g.id} g={g} open={open} short={own && short(g)} />)}</ul>}
       {list.length > n && <div className="eld-more"><Key onClick={() => setN(n + STEP * 2)}>Show {Math.min(STEP * 2, list.length - n)} more</Key></div>}
-      {!list.length && <None clear={clear}>No item fits that.</None>}
+      {!list.length && <None clear={clear}>{hid ? 'It is in the list, but a filter hides it.' : 'No item fits that.'}</None>}
     </div>
   );
 }
 
 export function Items() {
   return (
-    <Page game={ELD} checked={CHECKED} title="Items" art="/aaa/elden-ring/photos/carriage.webp" intro="Every weapon, talisman, Ash of War, Spirit Ash and spell, and exactly where to pick it up." sources={SOURCES} noButtons>
-      <Section id="list" title="Find an item" sub="Search a name, a place or what it does. The arrow opens it on the map."><List /></Section>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Items" art="/aaa/elden-ring/photos/carriage.webp" intro="Every weapon, talisman, Ash of War, Spirit Ash and spell, and exactly where to pick it up." sources={SOURCES} noButtons>
+      <Section id="list" title="Find an item" sub="Search a name, a place or what it does. The pin opens it on the map."><List /></Section>
       <Section id="tips" title="Good to know" sub="Small things that save runes and stones.">
         <Tips tips={[
           ['Hold it with both hands', 'That counts your Strength as one and a half times as much, so 40 Strength lifts a weapon that needs 60.'],

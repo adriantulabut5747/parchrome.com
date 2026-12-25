@@ -4,7 +4,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { withBase } from '~/shell/paths';
 import { Icon, to, useTicks } from '~/sections/aaa';
 
-// Damage and status, each with its own colour and mark. The marks are drawn on a 24 grid.
+// Damage and status, each with its own color and mark. The marks are drawn on a 24 grid.
 const HURT: Record<string, readonly [color: string, d: string]> = {
   Fire: ['#d8683c', 'M12 3c1 4 5.5 6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.4 1.2-3.8 2.3-5 .3 1.6 1 2.5 2 3C10.5 9 10.8 6 12 3z'], Lightning: ['#d9a93a', 'M13.5 3 6 13.5h5L10 21l8-11h-5.2z'],
   Magic: ['#5a86d8', 'm12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z'], Holy: ['#c9ad62', 'M10.5 3h3v5.5H19v3h-5.5V21h-3v-9.5H5v-3h5.5z'],
@@ -14,9 +14,9 @@ const HURT: Record<string, readonly [color: string, d: string]> = {
   Madness: ['#dc9a35', 'M12 5.500c5 0 9 6.500 9 6.500s-4 6.500-9 6.500S3 12 3 12s4-6.500 9-6.500zm0 3a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z'],
   Poison: ['#7c9f45', 'M12 3a7 7 0 0 1 4 12.8V20H8v-4.2A7 7 0 0 1 12 3zM9.3 9a1.7 1.7 0 1 0 0 3.4A1.7 1.7 0 0 0 9.3 9zm5.4 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4z'], Sleep: ['#9a83cf', 'M14 3a9 9 0 1 0 7 13.5A8 8 0 0 1 14 3z'],
 };
-/** The colour of each kind of damage, for bars. */
+/** The color of each kind of damage, for bars. */
 export const HURT_COLOR: Record<string, string> = { Physical: '#8b9099', Magic: HURT.Magic[0], Fire: HURT.Fire[0], Lightning: HURT.Lightning[0], Holy: HURT.Holy[0] };
-/** One mark on its own colour. The word is there for a screen reader, or beside it with `word`. */
+/** One mark on its own color. The word is there for a screen reader, or beside it with `word`. */
 export function Hurt({ n, word }: { n: string; word?: boolean }) {
   const [color, d] = HURT[n];
   return <span className={'eld-hurt' + (word ? ' is-word' : '')} title={word ? undefined : n}><i style={{ background: color }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d={d} /></svg></i>{word ? n : <span className="eld-sr">{n}</span>}</span>;
@@ -36,10 +36,13 @@ export function Tick({ id, name, say = 'Done' }: { id: string; name: string; say
 }
 export const Row = ({ k, v }: { k: string; v?: ReactNode }) => (v ? <div><dt>{k}</dt><dd>{v}</dd></div> : null);
 
+/** A link inside a text: `tools/quests#ranni`, or a whole address. */
+export const L = ({ at, children }: { at: string; children: ReactNode }) => <a {...to(/^(https?:|\/|#)/.test(at) ? at : '/elden-ring/' + at)}>{children}</a>;
+
 /** How much of a list is ticked: a number and a thin bar. */
 export function Done({ ids, what }: { ids: readonly string[]; what: string }) {
   const t = useTicks(), n = t.count(ids as string[]);
-  return <p className="eld-done"><b>{n} of {ids.length}</b> {what}<i aria-hidden="true"><u style={{ width: (n / ids.length) * 100 + '%' }} /></i></p>;
+  return <p className="eld-done"><b>{n.toLocaleString('en-US')} of {ids.length.toLocaleString('en-US')}</b> {what}<i aria-hidden="true"><u style={{ width: (n / ids.length) * 100 + '%' }} /></i></p>;
 }
 
 /** A search box's text and what is left of the list, kept together. */

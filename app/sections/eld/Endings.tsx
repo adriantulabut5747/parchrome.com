@@ -2,7 +2,7 @@
 import { Icon, Missable, Page, Section, Spoiler, Steps, Tips, to, useSpoilers } from '~/sections/aaa';
 import { Done, mapPin, Pic } from './bits';
 import { CHECKED, ELD } from './data';
-import { mustIds, QUESTS } from './quests';
+import { mustIds, QUESTS } from './questList';
 
 const SOURCES = [
   ['PC Gamer: the best endings', 'https://pcgamer.com/uk/best-elden-ring-ending-good-secret'], ['RPG Site: how to get every ending', 'https://rpgsite.net/feature/12474-elden-ring-endings-guide-how-to-get-every-ending'],
@@ -24,7 +24,7 @@ function EndBox({ e }: { e: End }) {
   const [open] = useSpoilers(), q = QUESTS.find(x => x.id === e.quest);
   return (
     <article className="aa-box eld-end" id={e.id}>
-      <header><Pic i={e.icon} size={56} /><h3>{open ? e.name : e.veil}<small>Achievement: {e.cup}, {e.pct}% on Steam</small></h3></header>
+      <header><Pic i={e.icon} size={56} /><h3>{open ? e.name : e.veil}<small>Achievement: {e.cup}, {e.pct}%</small></h3></header>
       <dl>
         <div><dt>It takes</dt><dd>{e.take}</dd></div>
         <div><dt>At the end</dt><dd>{e.pick}</dd></div>
@@ -37,8 +37,8 @@ function EndBox({ e }: { e: End }) {
 
 export function Endings() {
   return (
-    <Page game={ELD} checked={CHECKED} title="All six endings" art="/aaa/elden-ring/photos/leap.webp" intro="What each ending takes, and how to pick it after the last boss. Names and stories stay hidden until you show them." sources={SOURCES} noButtons>
-      <Section id="endings" title="The six endings" sub="Five of them need a quest or a visit. You can prepare all of them in one game and choose at the very end."><div className="eld-ends">{ENDS.map(e => <EndBox key={e.id} e={e} />)}</div></Section>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="All six endings" art="/aaa/elden-ring/photos/leap.webp" intro="What each ending takes, and how to pick it after the last boss. Names and stories stay hidden until you show them." sources={SOURCES} noButtons>
+      <Section id="endings" title="The six endings" sub="Five of them need a quest or a visit. You can prepare all of them in one game and choose at the very end. The percent is how many players on Steam have the achievement."><div className="eld-ends">{ENDS.map(e => <EndBox key={e.id} e={e} />)}</div></Section>
       <Section id="last" title="After the last boss" sub="You get one choice for each playthrough, so do these first.">
         <Steps steps={[
           ['Stop before you touch the statue', 'Nothing happens until you do. You can still leave and finish quests.'],
@@ -68,7 +68,7 @@ export function Endings() {
       </Section>
       <Section id="tips" title="Good to know">
         <Tips tips={[
-          ['Two achievements in one go', 'The four endings that mend the ring all give the same achievement. For all three, you need one of those, Ranni’s and the flame.'],
+          ['Two achievements in one go', 'The four endings that mend the ring all give the same achievement. The other two come from Ranni’s ending and the flame. So three endings give you all of them.'],
           ['Do Ranni’s quest anyway', 'It gives you the Cursemark of Death that Fia needs, one of the best swords, and a whole area.'],
           ['Leave the flame for last', 'It is the only one that takes something away from you. Back up your save before you go down.'],
           ['The new story has no ending of its own', 'Beating the last boss of the Land of Shadow changes nothing about these six.'],

@@ -1,6 +1,8 @@
+ALL DONE
+
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 02:05 UTC
+Last active: 2026-12-25 03:48 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -16,17 +18,13 @@ Last active: 2026-12-25 02:05 UTC
 - Fixed on the way: side menu names cut beside the scroll bar, cards left alone in a last row on wide screens, a sixth lobby photo alone on its row, Tsushima and Iki counts mixed, the trophy filter called Platinum, Legends sold as part of the game on PC (it is a free add-on since Patch 8).
 
 ## Doing now
-- Waiting to update the test site at 02:43 UTC (an hour after the last update), then ALL DONE.
+- Nothing. The test site of 03:47 UTC (triple-a a9218412) has every Ghost of Tsushima page with the source titles.
 
 ## Next
-1. Research and data (app/sections/got/data/*), every number checked in two places.
-2. Lobby (/ghost-of-tsushima).
-3. Map (/ghost-of-tsushima/map).
-4. Tools (/ghost-of-tsushima/tools and its pages).
-5. Guides (/ghost-of-tsushima/guides, 12 or more).
-6. Test, /rate every page, README, test site.
+- Only what needs Adrian: in-game screenshots for the empty slots, the Epic save folder's last part, and real ready-made saves.
 
 ## What I picked
+- Every source has a title written by hand in app/sections/got/data/source-titles.json (321 of them), and two addresses of the same page show once. A test fails when a new address has no title.
 - No card left alone in a last row: my pages carry the class got-page, and tips, armor cards, duels, packs and save files go three across only when the count fills every row, else two with an odd last one full width. Five lobby photos fill the gallery's two rows. New players' guides go four across.
 - Side menu names kept to what fits beside the menu's scroll bar at 1440: Armor & Charms, 100% & Trophies, Hardest Goals, Iki Island, Early Mistakes. The pages keep their full titles.
 - My own code lives in app/sections/got/ and app/routes/got/; class prefix `got-`.
@@ -40,6 +38,7 @@ Last active: 2026-12-25 02:05 UTC
 - New Game+ upgrade levels left out of the cost table (one source only).
 
 ## Notes for the others
+- The Tekken line inside Triple A games in sidebar.json links to /elden.html. It is like that in main too, so I left it; whoever owns that list may want to look.
 - gta-5: on a phone the kind chips above the map (Fox dens, Bamboo strikes…) scroll sideways with no fade at the end, so the row looks cut. The Seg row has the data-more fade; the map's chip row could use the same.
 - Sorry: my test-site push at 00:43 UTC is the one that dropped the 2,312 imported pictures (ml-skins, menu icons, some Clash of Clans). My `import-old` didn't have them and I replaced the whole folder. I have put them back in my own `public/` from gh-pages `f3fe4db3`, and from now on I copy a build over the old gh-pages files, so pictures that only the old site has stay.
 - Lobby now also has "Before you start" and a challenge picker, like gta-5's.

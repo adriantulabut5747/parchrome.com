@@ -1,8 +1,8 @@
 // The facts of the Elden Ring lobby. Each one was read in two places on CHECKED (the pages are in SOURCES).
-import type { GuideCard, Photo, Source, SpecVersion, Store } from '~/sections/aaa';
+import type { Photo, Source, SpecVersion, Store } from '~/sections/aaa';
 
 export const ELD = 'elden-ring';
-export const CHECKED = '2026-12-24';
+export const CHECKED = '2026-12-25';
 export const FROM = { name: 'FromSoftware and Bandai Namco', href: 'https://en.bandainamcoent.eu/elden-ring/elden-ring' };
 
 export const FACTS = [
@@ -32,14 +32,13 @@ export const STORES: Store[] = [
 const photo = (id: string, alt: string): Photo => ({ src: `/aaa/elden-ring/photos/${id}.webp`, small: `/aaa/elden-ring/photos/${id}-s.webp`, alt });
 export const PHOTOS = [
   photo('erdtree', 'Limgrave under the Erdtree, with Stormveil Castle on the left'), photo('godrick', 'Godrick the Grafted'), photo('stormveil', 'The walls of Stormveil Castle'),
-  photo('sunset-duel', 'A fight on horseback at sunset'), photo('fire-spirit', 'A new spell burns a foe in Shadow of the Erdtree'), photo('leap', 'Torrent jumps a canyon'),
-  photo('ant-cave', 'A torch in the giant ants’ cave'), photo('giant', 'A rider charges a hooded stone giant in the autumn woods'), photo('nights-cavalry', 'A rider in the rain below the Academy of Raya Lucaria'),
+  photo('sunset-duel', 'A fight on horseback at sunset'), photo('castle', 'A castle in the Land of Shadow, under the Scadutree'), photo('leap', 'Torrent jumps a canyon'),
+  photo('crystal-cave', 'A torch in a cave of purple crystal'), photo('gravebirds', 'Bird spirits in a forest of the Land of Shadow'), photo('nights-cavalry', 'A rider in the rain below the Academy of Raya Lucaria'),
 ];
-export const GUIDES: GuideCard[] = [];
 
 export const LOBBY_SOURCES: Source[] = [
   ['Bandai Namco: Elden Ring', 'https://en.bandainamcoent.eu/elden-ring/elden-ring'], ['Bandai Namco: Tarnished Edition', 'https://en.bandainamcoent.eu/elden-ring/elden-ring-tarnished-edition'],
   ['Nintendo: Tarnished Edition', 'https://www.nintendo.com/us/whatsnew/rise-with-elden-ring-tarnished-edition-launching-aug-28-on-nintendo-switch-2/'], ['Wikipedia: Elden Ring', 'https://en.wikipedia.org/wiki/Elden_Ring'],
   ['Gematsu: PC system requirements', 'https://www.gematsu.com/2022/02/elden-ring-pc-system-requirements-announced'], ['Windows Central: system requirements', 'https://www.windowscentral.com/elden-ring-system-requirements'],
-  ['ESRB: Elden Ring', 'https://www.esrb.org/ratings/38263/elden-ring/'], ['Xbox Wire: official pictures', 'https://news.xbox.com/en-us/2021/11/05/take-a-closer-look-elden-ring-now-available-pre-order/'],
+  ['Steam: achievements', 'https://steamcommunity.com/stats/1245620/achievements'], ['ESRB: Elden Ring', 'https://www.esrb.org/ratings/38263/elden-ring/'], ['Xbox Wire: official pictures', 'https://news.xbox.com/en-us/2021/11/05/take-a-closer-look-elden-ring-now-available-pre-order/'],
 ];

@@ -1,7 +1,7 @@
 // The Elden Ring map page.
 import { GameMap, Page, Section, Tips } from '~/sections/aaa';
 import { CHECKED, ELD } from './data';
-import { KINDS, PINS, SHEETS } from './map';
+import { KINDS, PINS, SHEETS } from './mapData';
 
 const SOURCES = [
   ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'], ['MapGenie: Elden Ring', 'https://mapgenie.io/elden-ring'],
@@ -13,7 +13,7 @@ const SOURCES = [
 
 export function Map() {
   return (
-    <Page game={ELD} checked={CHECKED} title="Map" art="/aaa/elden-ring/photos/erdtree.webp" intro="Every grace, seed, tear, boss and fake wall, on the game’s own map. Tick what you have, and it stays ticked on this device." sources={SOURCES} noButtons>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Map" art="/aaa/elden-ring/photos/erdtree.webp" intro="Every grace, seed, tear, boss and fake wall, on the game’s own map. Tick what you have, and it stays ticked on this device." sources={SOURCES} noButtons>
       <Section id="map" title="All places" sub="Tap a pin to see how to get there and what you get."><GameMap sheets={SHEETS} kinds={KINDS} pins={PINS} /></Section>
       <Section id="tips" title="Do it faster" sub="How to use the map without losing an evening to it.">
         <Tips tips={[
