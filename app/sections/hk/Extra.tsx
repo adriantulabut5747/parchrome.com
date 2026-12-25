@@ -6,7 +6,7 @@ import { CHARM_BUILDS, CHARMS, TOOL_BUILDS } from './charms';
 import type { Which } from './data';
 import { FIGHT, MAIN } from './fights';
 import { HkPage, useWhich } from './HkPage';
-import { MAP_SOURCES, PINS } from './map';
+import { act, late, MAP_SOURCES, PINS } from './map';
 import { CONTROLS, DARES, ENDINGS, ENDING_SOURCES, FIXES, FIX_SOURCES, ITEMS, ITEM_SOURCES, PAIN, PAIN_SOURCES, PAIN_TIPS, PANTHEONS, PANTHEON_SOURCES, RUN_SOURCES, SONGS, SONG_SOURCES } from './more';
 import { REELBUGS } from './reelbugs';
 import { SAVE_PLACES, SAVE_SOURCES, SEA_PUZZLES } from './tools';
@@ -14,12 +14,11 @@ import { SAVE_PLACES, SAVE_SOURCES, SEA_PUZZLES } from './tools';
 const T = '/hollow-knight/tools/';
 const of = (w: Which, kind: string) => PINS[w].filter(p => p.kind === kind);
 const card = (p: MapPin, x: Partial<Card>): Card => ({ id: p.id, name: p.name, tag: p.also ?? '', where: p.how, needs: p.needs, gets: p.gets, also: p.also, ...x });
-const act = (p: MapPin) => { const n = String(p.needs ?? ''), sea = p.sheet === 'ss-sea'; return sea ? 'Sea of Sorrow' : /Act 3/.test(n) || /Act 3/.test(String(p.how)) ? 'Act 3' : /Act 2/.test(n) ? 'Act 2' : 'Act 1'; };
 
 const DREAM = new Set('boss-elder-hu boss-xero boss-gorb boss-marmu boss-no-eyes boss-galien boss-markoth'.split(' ')), AGAIN = new Set('boss-failed-champion boss-soul-tyrant boss-lost-kin boss-white-defender boss-grey-prince-zote'.split(' '));
 const BOSSES: Record<Which, Card[]> = {
   hk: of('hk', 'boss').map(p => card(p, { tag: DREAM.has(p.id) ? 'Warrior Dreams' : AGAIN.has(p.id) ? 'In a dream' : 'Bosses', note: MAIN.has(p.id) ? 'Story' : undefined, text: FIGHT[p.id] })),
-  ss: of('ss', 'boss').map(p => { const a = act(p); return card(p, { tag: a, hush: a === 'Act 3' || p.id === 'ss-boss-plasmidia' || p.id === 'ss-boss-silk', note: MAIN.has(p.id) ? 'Story' : undefined, text: FIGHT[p.id], href: p.id === 'ss-boss-last-judge' ? ['The whole fight', T + 'last-judge'] : undefined }); }),
+  ss: of('ss', 'boss').map(p => { const a = act(p); return card(p, { tag: a, hush: late(p), note: MAIN.has(p.id) ? 'Story' : undefined, text: FIGHT[p.id], href: p.id === 'ss-boss-last-judge' ? ['The whole fight', T + 'last-judge'] : undefined }); }),
 };
 export function Bosses() {
   const tabs = useWhich(), [which] = tabs;
@@ -35,7 +34,7 @@ export function Bosses() {
 const SPELLS = new Set('spirit soul dive dark wraiths shriek'.split(' ')), ARTS = new Set('cyclone dash-slash great-slash'.split(' ')), SILK = new Set('silkspear thread-storm cross-stitch sharpdart rune-rage pale-nails'.split(' ').map(x => 'ss-' + x));
 const ABILITIES: Record<Which, Card[]> = {
   hk: of('hk', 'ability').map(p => card(p, { tag: SPELLS.has(p.id) ? 'Spells' : ARTS.has(p.id) ? 'Nail arts' : 'Abilities' })),
-  ss: of('ss', 'ability').map(p => card(p, { tag: SILK.has(p.id) ? 'Silk skills' : 'Abilities', hush: act(p) === 'Act 3' })),
+  ss: of('ss', 'ability').map(p => card(p, { tag: SILK.has(p.id) ? 'Silk skills' : 'Abilities', hush: late(p) })),
 };
 export function Abilities() {
   const tabs = useWhich(), [which] = tabs;
@@ -51,7 +50,7 @@ const CHARM_CARDS: Card[] = CHARMS.map(([n, does, kind], i) => {
   const id = i === 35 ? 'white-king' : `charm-${i + 1}`, p = PINS.hk.find(x => x.id === id)!;
   return card(p, { id: `charm-${i + 1}`, pin: id, name: i === 35 ? 'Kingsoul' : p.name, tag: kind, note: `${n} ${n === 1 ? 'notch' : 'notches'}`, text: does, gets: undefined, where: i === 35 ? 'Two halves: one from the White Lady in Queen’s Gardens, one at the end of the White Palace.' : p.how, href: i === 35 ? ['The other half', '/hollow-knight/map?pin=white-queen'] : undefined });
 });
-const TOOL_CARDS: Card[] = of('ss', 'tool').map(p => card(p, { tag: act(p), hush: act(p) === 'Act 3', gets: undefined, text: String(p.gets ?? '').startsWith('The tool ') ? undefined : p.gets }));
+const TOOL_CARDS: Card[] = of('ss', 'tool').map(p => card(p, { tag: act(p), hush: late(p), gets: undefined, text: String(p.gets ?? '').startsWith('The tool ') ? undefined : p.gets }));
 const cost = (list: readonly number[]) => list.reduce((s, n) => s + CHARMS[n - 1][0], 0);
 export function Builds() {
   const tabs = useWhich(), [which] = tabs, hk = which === 'hk';
@@ -75,7 +74,7 @@ export function Endings() {
   return (
     <HkPage tabs={tabs} title="Endings" intro="Every ending and how to see it. All of it is a spoiler, so tap to open." sources={ENDING_SOURCES} noButtons>
       <Section id="order" title="Do them in this order"><Tips tips={which === 'hk' ? [['The plain one first', 'One ending is gone for good once you carry a certain charm. Finish the game once before you look for it.'], ['One fight, three endings', 'You can go back in and choose again. The game puts you at the bench before the last fight.'], ['The big one last', 'One ending needs the hardest challenge in the game. You see everything else without it.']] : [['Two are only in Act 2', 'Look at the third card before you start the last part of the story.'], ['The game goes on', 'After the first endings you load your save and stand before the last fight again.'], ['Act 3 is worth it', 'It has new bosses, a new ability and the real ending.']]} /></Section>
-      <Section id="all" title={which === 'hk' ? 'All six' : 'All five'} sub="Tap one to see its name and how to get it."><ul className="hk-row" key={which}>{ENDINGS[which].map((e, i) => <li key={e.name} className="aa-box"><h3>Ending {i + 1}</h3><Spoiler what="Its name and how to get it"><h3>{e.name}</h3><p>{e.how}</p>{e.needs && <p><b>You need:</b> {e.needs}.</p>}{e.lose && <div className="hk-gap"><Missable title="Watch out">{e.lose}</Missable></div>}</Spoiler></li>)}</ul></Section>
+      <Section id="all" title={which === 'hk' ? 'All six' : 'All five'} sub="Tap one to see its name and how to get it."><ul className="hk-row" key={which}>{ENDINGS[which].map((e, i) => <li key={e.name} className="aa-box"><h3>Ending {i + 1}</h3><Spoiler what="How to get it"><h3>{e.name}</h3><p>{e.how}</p>{e.needs && <p><b>You need:</b> {e.needs}.</p>}{e.lose && <div className="hk-gap"><Missable title="Watch out">{e.lose}</Missable></div>}</Spoiler></li>)}</ul></Section>
     </HkPage>
   );
 }
@@ -123,7 +122,7 @@ export function Runs() {
 }
 
 const PLACES = [['Bone Bottom', /Bone Bottom wish/], ['Bellhart', /Bellhart/], ['Songclave', /Songclave/], ['Pharloom Bay', /Pharloom Bay|Scratch|Peep/]] as const;
-const WISHES: Card[] = of('ss', 'wish').map(p => { const by = `${p.how} ${p.gets ?? ''}`; return card(p, { tag: p.sheet === 'ss-sea' ? 'Pharloom Bay' : PLACES.find(([, x]) => x.test(by))?.[0] ?? 'From people', hush: act(p) === 'Act 3' }); });
+const WISHES: Card[] = of('ss', 'wish').map(p => { const by = `${p.how} ${p.gets ?? ''}`; return card(p, { tag: p.sheet === 'ss-sea' ? 'Pharloom Bay' : PLACES.find(([, x]) => x.test(by))?.[0] ?? 'From people', hush: late(p) }); });
 export const Wishes = () => (
   <HkPage only="ss" title="Wishes" intro="All the wishes, who gives them, when they show up and what you get." sources={MAP_SOURCES} noButtons>
     <Section id="soon" title="Do these in time"><Missable title="Some wishes move or end in Act 3">In Act 3, Pebb’s and Mort’s goods are at Grindle’s. The fight with Garmond and Zaza is only in Act 2. And before you start Silk and Soul, look at the ending that needs the curse.</Missable></Section>
