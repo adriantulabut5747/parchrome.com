@@ -1,0 +1,46 @@
+// The Elden Ring map: its three pictures, its kinds and its pins. The places in data/pins.json come from the game's own
+// tables and were matched with a second map; the ids carry the game's own event flag, so the save check ticks the same pins.
+import { createElement } from 'react';
+import { Hush, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
+import RAW from './data/pins.json';
+import { FROM } from './data';
+
+const sheet = (id: string, name: string, file: string, w: number, h: number, sea: string): MapSheet =>
+  ({ id, name, src: `/aaa/elden-ring/map/${file}.webp`, small: `/aaa/elden-ring/map/${file}-s.webp`, w, h, credit: FROM.name, href: FROM.href, sea });
+export const SHEETS: MapSheet[] = [
+  sheet('lands', 'Lands Between', 'lands-between', 4001, 4096, '#8b8671'),
+  sheet('under', 'Underground', 'underground', 3740, 4096, '#000000'),
+  sheet('shadow', 'Land of Shadow', 'land-of-shadow', 3373, 4096, '#33322c'),
+];
+
+export const KINDS: MapKind[] = [
+  { id: 'grace', name: 'Sites of Grace', on: true, color: '#b98a2e', d: 'M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-6 1-10zM5 19h14v2H5z',
+    about: 'Rest, level up and fast travel. All 414, each with the level and weapon that suit the area.' },
+  { id: 'map', name: 'Map pieces', on: true, color: '#8a6b4a', d: 'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z',
+    about: 'Each one draws a part of the map in full. Most lie at a stone pillar beside the road, and the empty map already shows that pillar.' },
+  { id: 'seed', name: 'Golden Seeds', on: true, color: '#7a8f2e', d: 'M11 21v-7C6 14 4 11 4 6c5 0 8 2 8 7 0-6 3-9 8-9 0 6-3 10-7 10v7z',
+    about: '45 in all: 43 places here give 44, and the last one is a gift you can pick when you make your character. 30 of them give you all 14 flask charges.' },
+  { id: 'tear', name: 'Sacred Tears', on: true, color: '#3f8fb0', d: 'M12 2s7 8 7 13a7 7 0 0 1-14 0c0-5 7-13 7-13z',
+    about: 'All 12. Each one makes every sip of your flasks stronger.' },
+  { id: 'boss', name: 'Bosses', color: '#b23a3a', d: 'M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3.5 6.2V20h9v-2.8C18.5 16 20 14 20 11a8 8 0 0 0-8-8zM9 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm6 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z',
+    about: 'All 207 bosses with a health bar, with what they drop.' },
+  { id: 'rune', name: 'Great Runes', color: '#8a4fb0', d: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm0 3.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11z',
+    about: 'Beat the boss for the rune, then light it up in its Divine Tower. The pins stand at the towers.' },
+  { id: 'stone', name: 'Memory Stones', color: '#4f62b8', d: 'M12 2l7 8-7 12-7-12z', about: 'All 8. Each one gives you one more slot for spells.' },
+  { id: 'legend', name: 'Legendary items', color: '#c46a1f', d: 'M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z',
+    about: '9 weapons and 8 talismans. Each set gives you an achievement.' },
+  { id: 'wall', name: 'Fake walls', color: '#5b5048', d: 'M3 5h8v4H3zM13 5h8v4h-8zM3 10.5h4v4H3zM9 10.5h6v4H9zM17 10.5h4v4h-4zM3 16h8v4H3zM13 16h8v4h-8z',
+    about: 'Hit or roll into these walls and they fade away.' },
+  { id: 'merchant', name: 'Merchants', color: '#2f8a6b', d: 'M9 3h6l-1.5 3.5C18 8.5 20 12 20 15.5 20 19 17 21 12 21s-8-2-8-5.5C4 12 6 8.5 10.5 6.5z',
+    about: 'Who sells what, and where they sit.' },
+  { id: 'people', name: 'Quest characters', color: '#6a7280', d: 'M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21c0-5 3.5-8 8-8s8 3 8 8z',
+    about: 'Where you meet each one for the first time.' },
+  { id: 'frag', name: 'Scadutree Fragments', on: true, color: '#c04f7a', d: 'M12 2l3 7-2 1 4 5-3 .5L16 22h-3l-1-5-1 5H8l2-6.5-3-.5 4-5-2-1z',
+    about: 'All 50, on 46 pins because four places give two. They make you hit harder and take less damage in the Land of Shadow, and nowhere else.' },
+  { id: 'ash', name: 'Revered Spirit Ashes', on: true, color: '#4a7f93', d: 'M12 3a7 7 0 0 0-7 7v11l2.5-2 2.3 2L12 19l2.2 2 2.3-2 2.5 2V10a7 7 0 0 0-7-7z',
+    about: 'All 25, on 23 pins because two places give two. They make your spirits and Torrent stronger in the Land of Shadow.' },
+];
+
+// Words between two ¦ marks tell part of the story, so the Spoiler switch covers them.
+const hush = (s: string) => s.split('¦').map((w, i) => (i % 2 ? createElement(Hush, { key: i, children: w }) : w));
+export const PINS = (RAW as MapPin[]).map(p => (typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p));

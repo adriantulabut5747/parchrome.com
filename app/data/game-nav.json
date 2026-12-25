@@ -778,7 +778,8 @@
     "name": "Elden Ring",
     "home": "/elden-ring/",
     "groups": [
-      { "name": "Lobby", "link": "/elden-ring/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] }
+      { "name": "Lobby", "link": "/elden-ring/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] },
+      { "name": "Map", "link": "/elden-ring/map", "icon": "<path d=\"M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z\"/><path d=\"M9 5v12M15 7v12\"/>", "pages": [] }
     ]
   },
   "gta-5": {
@@ -941,6 +942,234 @@
             "link": "/mobile-legends/codes",
             "icon": "/icons/ml/codes.svg",
             "sub": "Codes worth a try, dated, and what is free without one."
+          }
+        ]
+      }
+    ]
+  },
+  "ghost-of-tsushima": {
+    "name": "Ghost of Tsushima",
+    "short": "Ghost",
+    "home": "/ghost-of-tsushima/",
+    "_groups": "Dec 25 2026: Lobby / Map / Tools / Guides (Guides always last). Icons are SVG paths (24 box, drawn as lines). A row with soon has no page yet.",
+    "groups": [
+      {
+        "name": "Lobby",
+        "link": "/ghost-of-tsushima/",
+        "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>",
+        "pages": []
+      },
+      {
+        "name": "Map",
+        "icon": "<path d=\"M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5-5.5 2.5zM9 4v13.5M15 6.5V20\"/>",
+        "pages": [
+          {
+            "name": "Map",
+            "link": "",
+            "icon": "<path d=\"M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5-5.5 2.5zM9 4v13.5M15 6.5V20\"/>",
+            "sub": "Every fox den, hot spring and bamboo strike.",
+            "soon": true
+          }
+        ]
+      },
+      {
+        "name": "Tools",
+        "icon": "<path d=\"M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z\"/>",
+        "pages": [
+          {
+            "name": "Legends Solved",
+            "link": "",
+            "icon": "<path d=\"M7 4h11v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h12v1a3 3 0 0 0 3 3M7 4a2 2 0 0 0-2 2v10M10 8h5M10 11.5h5\"/>",
+            "sub": "Every Mythic Tale: the drawing, the place, each step and the reward.",
+            "soon": true
+          },
+          {
+            "name": "Shrine Climbs",
+            "link": "",
+            "icon": "<path d=\"M3 6.5c6 1 12 1 18 0M5 10h14M7 6.8V20M17 6.8V20M12 7v3\"/>",
+            "sub": "All 17 Shinto shrines: the way up and the charm at the top.",
+            "soon": true
+          },
+          {
+            "name": "Duels",
+            "link": "",
+            "icon": "<path d=\"M4 4l11 11M15 15l2.5-.5L20 17l-3 3-2.5-2.5zM20 4 9 15M9 15l-2.5-.5L4 17l3 3 2.5-2.5z\"/>",
+            "sub": "All 25 duels and the Iki fights: best stance and one tip each.",
+            "soon": true
+          },
+          {
+            "name": "Stances",
+            "link": "",
+            "icon": "<path d=\"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 3.5c-2.5 2.5-2.5 6 0 8.5s2.5 6 0 8.5M3.5 12h17\"/>",
+            "sub": "Stone, Water, Wind and Moon: who each one breaks.",
+            "soon": true
+          },
+          {
+            "name": "Armor and Charms",
+            "link": "",
+            "icon": "<path d=\"M5 10c0-4 3-6.5 7-6.5S19 6 19 10v3H5zM3 13h18M7.5 13v4.5c1.5 1.5 7.5 1.5 9 0V13M12 3.5V8\"/>",
+            "sub": "Every set, how to get it, and the best picks.",
+            "soon": true
+          },
+          {
+            "name": "Upgrade Costs",
+            "link": "",
+            "icon": "<path d=\"M12 20V5M6 11l6-6 6 6M5 20h14\"/>",
+            "sub": "What each sword, bow and armor level needs.",
+            "soon": true
+          },
+          {
+            "name": "Easter Eggs",
+            "link": "",
+            "icon": "<path d=\"M12 3.5c-3.5 0-6.5 6-6.5 10a6.5 6.5 0 0 0 13 0c0-4-3-10-6.5-10zM8 13.5l2.5 2 3-3 2.5 2\"/>",
+            "sub": "Hidden altars and the PlayStation shrines on Iki.",
+            "soon": true
+          },
+          {
+            "name": "Legends Mode",
+            "link": "",
+            "icon": "<path d=\"M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19.5c.5-3.5 2.5-5.5 5.5-5.5s5 2 5.5 5.5M16 11a2.5 2.5 0 1 0 0-5M17 14c2.5.3 3.7 2.3 4 5.5\"/>",
+            "sub": "Classes, best start and how to join the co-op.",
+            "soon": true
+          },
+          {
+            "name": "100% and Trophies",
+            "link": "",
+            "icon": "<path d=\"M4 6.5l1.5 1.5L8.5 5M4 12.5l1.5 1.5 3-3M4 18.5 5.5 20l3-3M11.5 7h8.5M11.5 13h8.5M11.5 19h8.5\"/>",
+            "sub": "Every trophy and a 100% list kept on your device.",
+            "soon": true
+          },
+          {
+            "name": "What Is It For",
+            "link": "",
+            "icon": "<path d=\"M6 8h12l-1 12H7zM9 8V6.5a3 3 0 0 1 6 0V8\"/>",
+            "sub": "Tap a material or charm and see what it does.",
+            "soon": true
+          },
+          {
+            "name": "Fix My Game",
+            "link": "",
+            "icon": "<path d=\"M3.5 5.5h17v10h-17zM9 20h6M12 15.5V20M8.5 10.5l2 2 4-4\"/>",
+            "sub": "Crashes, stutter and the best settings on PC and Deck.",
+            "soon": true
+          },
+          {
+            "name": "Mods",
+            "link": "",
+            "icon": "<path d=\"M10 3.5h4v3a1.5 1.5 0 0 0 3 0v-.5h3.5v4H20a1.5 1.5 0 0 0 0 3h.5v4H17v-.5a1.5 1.5 0 0 0-3 0v.5h-4v-4h.5a1.5 1.5 0 0 0 0-3H10zM3.5 6.5h4M3.5 17.5h4\"/>",
+            "sub": "The best mods, what each needs, and two ready packs.",
+            "soon": true
+          },
+          {
+            "name": "Save Check and Files",
+            "link": "",
+            "icon": "<path d=\"M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6\"/>",
+            "sub": "See what you still miss, and where your save lives.",
+            "soon": true
+          }
+        ]
+      },
+      {
+        "name": "Guides",
+        "icon": "<path d=\"M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5v13c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0zM12 5.5v13\"/>",
+        "pages": [
+          {
+            "name": "All Guides",
+            "link": "",
+            "icon": "<path d=\"M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5v13c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0zM12 5.5v13\"/>",
+            "sub": "Every guide in one place.",
+            "soon": true
+          },
+          {
+            "name": "Before You Start",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "Short tips with no spoilers.",
+            "soon": true
+          },
+          {
+            "name": "The First Hours",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "What to do and unlock first in Izuhara.",
+            "soon": true
+          },
+          {
+            "name": "Hidden Tips",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "What the game never tells you.",
+            "soon": true
+          },
+          {
+            "name": "Fastest Way to 100%",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "The order that wastes nothing.",
+            "soon": true
+          },
+          {
+            "name": "Lethal Difficulty",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "What changes and how to survive it.",
+            "soon": true
+          },
+          {
+            "name": "Where Players Stop",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "The hard spots, by the numbers.",
+            "soon": true
+          },
+          {
+            "name": "When to Go to Iki",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "When Iki opens and what to bring.",
+            "soon": true
+          },
+          {
+            "name": "Common Mistakes",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "What new players get wrong.",
+            "soon": true
+          },
+          {
+            "name": "Coming Back",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "A story recap and the controls again.",
+            "soon": true
+          },
+          {
+            "name": "Photo Mode and Spots",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "The settings and the places to shoot.",
+            "soon": true
+          },
+          {
+            "name": "New Game+",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "What carries over and what is new.",
+            "soon": true
+          },
+          {
+            "name": "Skills and Ghost Weapons",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "What to unlock first and why.",
+            "soon": true
+          },
+          {
+            "name": "Tales and Allies",
+            "link": "",
+            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "sub": "Every ally story and its reward.",
+            "soon": true
           }
         ]
       }

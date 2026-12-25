@@ -53,6 +53,10 @@ export default [
   ]),
   layout('routes/eld/layout.tsx', [
     route('elden-ring', 'routes/eld/lobby.tsx', { id: 'elden-ring-lobby' }),
+    route('elden-ring/map', 'routes/eld/map.tsx', { id: 'elden-ring-map' }),
+  ]),
+  layout('routes/got/layout.tsx', [
+    route('ghost-of-tsushima', 'routes/got/lobby.tsx', { id: 'got-lobby' }),
   ]),
   layout('routes/gi/layout.tsx', [
     route('genshin-impact', 'routes/gi/tool.tsx', { id: 'gi-lobby' }),

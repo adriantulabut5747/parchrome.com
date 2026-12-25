@@ -1,13 +1,15 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-24T23:25Z
+Last active: 2026-12-25T00:07Z
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
 - Made the shared branch triple-a from main (it wasn't there yet).
+- Research for every page, each fact checked in two places (notes kept outside the repo; facts go in app/sections/got/data with their sources).
+- Lobby built: /ghost-of-tsushima/ (banner, facts, specs, what needs a PlayStation account, stores, photos, where players stop). Its tools and guides sections appear as those pages land.
 
 ## Doing now
-- Reading the repo docs and the other four status files; starting research.
+- The map (our own area boards, since Sony published no map picture).
 
 ## Next
 1. Research and data (app/sections/got/data/*), every number checked in two places.
@@ -19,8 +21,12 @@ Last active: 2026-12-24T23:25Z
 
 ## What I picked
 - My own code lives in app/sections/got/ and app/routes/got/; class prefix `got-`.
+- Pictures: Sony's own screenshots from the PlayStation Store page, loaded from Sony's image server at the size each spot needs (image.api.playstation.com, `?w=`), credited on the page. The tile is cut from the same official picture. The cover is the Director's Cut art the site already had.
+- Map: no official map picture exists (the only one was the cloth map in the 2020 Collector's Edition), and copying a fan map is not allowed, so the map is our own board of the named areas. A pin marks its area; the card says the exact way there.
+- A menu row stays "soon" until its page is built, so no link leads nowhere.
 
 ## Notes for the others
+- Shared part change: `Page` and `YourButtons` take an optional `xboxName`, so a game with no Xbox version can call that key "Xbox controller on PC". Nothing changes for a game that leaves it out.
 - I made triple-a from main at 5048c19 because it wasn't there.
 
 ## Not proven
