@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 03:34 UTC
+Last active: 2026-12-25 03:35 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -42,6 +42,8 @@ Last active: 2026-12-25 03:34 UTC
 - The test site (after 03:48 UTC), then every page, tab and button there, /rate on every page, the other games
 
 ## What I picked
+- My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
+- Menu names in capitals and short enough for the side menu, like the other games
 - Code in app/sections/eld/ and app/routes/eld/, class prefix `eld-`
 - Tarnished Edition: the two new classes are Heavy Knight and Idus Knight. On the other consoles and PC they come in the Tarnished Pack
 - Places, stats and flags come from the game's own tables, then get checked against a second open list. All the words are ours.
