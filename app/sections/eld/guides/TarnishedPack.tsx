@@ -11,7 +11,7 @@ export const TarnishedPack = () => (
         <P i="fix"><b>Nothing there?</b> The pack needs version 1.17 of the game. That update is free, so get it first.</P>
         <P i="dlc-start"><b>It isn’t the big expansion.</b> Shadow of the Erdtree is sold on its own. <L at="guides/dlc-start">How to start that one</L>.</P>
       </Pts> },
-      { id: 'buy', icon: 'bell', title: 'Buy these with runes', body: <><p>Nobody has to be beaten for these, and the first one is for sale from your first visit to Roundtable Hold.</p><Pts>
+      { id: 'buy', icon: 'bell', title: 'Buy these with runes', body: <><p>You don’t have to beat anyone for these, and the first one is for sale from your first visit to Roundtable Hold.</p><Pts>
         <P i={12403}><b>Reverse-Bladed Sword</b>, a Backhand Blade. 1,000 runes from the <At pin="n11100700">Twin Maiden Husks</At>. Needs 9 Strength and 11 Dexterity.</P>
         <P i={12400}><b>Hefty Scimitar</b>, a Curved Greatsword. 2,400 runes from the <At pin="n1045360700">merchant in East Limgrave</At>. Needs 13 Strength and 11 Dexterity.</P>
         <P i="classes"><b>Steel Set</b>, the heaviest of the four with 77 poise. 4,500 runes from the <At pin="n1041320700">Isolated Merchant</At> on the west cliff of the Weeping Peninsula.</P>

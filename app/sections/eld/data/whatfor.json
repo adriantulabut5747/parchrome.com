@@ -1336,5 +1336,16 @@
   "also": "light dark cave torch",
   "href": "/elden-ring/map?pin=n1038410730",
   "link": "A merchant who sells it"
+ },
+ {
+  "name": "Spectral Steed Regalia",
+  "i": 3900,
+  "kind": "Sell or keep",
+  "keep": "keep",
+  "use": "It changes how Torrent looks. Rest at any grace and pick the look there.",
+  "from": "The Tarnished Pack. There are three: Tree Sentinel, Carian Silver and Funereal Night.",
+  "also": "torrent skin horse armor",
+  "href": "/elden-ring/guides/tarnished-pack#torrent",
+  "link": "Where all three lie"
  }
 ]
