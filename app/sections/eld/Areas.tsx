@@ -61,8 +61,8 @@ function Things({ list }: { list: readonly { id: string; name: string; how: stri
         <li key={p.id} className={t.has(p.id) ? 'is-done' : ''}>
           <Tick id={p.id} name={p.name} say="I have it" />
           <details>
-            <summary><span className="eld-it"><b>{p.name.replace(/'/g, '’')}</b><small>{p.gets?.replace(/'/g, '’')}</small></span><Icon n="chev" className="aa-chev" /></summary>
-            <div className="aa-pin-more"><dl><Row k="Where" v={p.how.replace(/'/g, '’')} /></dl></div>
+            <summary><span className="eld-it"><b>{p.name}</b><small>{p.gets}</small></span><Icon n="chev" className="aa-chev" /></summary>
+            <div className="aa-pin-more"><dl><Row k="Where" v={p.how} /></dl></div>
           </details>
           <PinGo id={p.id} name={p.name} />
         </li>

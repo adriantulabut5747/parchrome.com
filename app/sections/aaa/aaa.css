@@ -377,6 +377,7 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 .aa-pins .aa-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; margin-top: 12px; }
 .aa-pins .aa-list > li { content-visibility: auto; contain-intrinsic-size: auto 47px; border-top: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .aa-pins .aa-list > .is-on { background: var(--lb-row); }
+.aa-pins .aa-list :focus-visible { outline-offset: -2px; } /* the rows clip what sticks out */
 .aa-pins li > details { flex: 1; min-width: 0; }
 .aa-pins li summary { display: flex; align-items: center; gap: 10px; min-height: 46px; list-style: none; cursor: pointer; }
 .aa-pins li summary > span { flex: 1; min-width: 0; padding: 6px 0; }

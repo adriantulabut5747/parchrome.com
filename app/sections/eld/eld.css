@@ -27,7 +27,7 @@
 .eld-bosses .aa-list :is(.aa-tick, .aa-go) { height: 58px; }
 .eld-bosses details { flex: 1; min-width: 0; }
 .eld-bosses li summary { display: flex; align-items: center; gap: 10px; min-height: 58px; list-style: none; cursor: pointer; }
-.eld-bosses li summary:focus-visible { outline-offset: -2px; }
+:is(.eld-bosses li, .eld-its, .eld-walls) :focus-visible { outline-offset: -2px; } /* these rows clip what sticks out */
 .eld-bosses li summary::-webkit-details-marker { display: none; }
 .eld-boss { flex: 1; min-width: 0; padding: 7px 0; }
 .eld-bosses .eld-boss small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 0; }
@@ -244,7 +244,7 @@
 .eld-stats .aa-key { min-height: 44px; }
 .eld-build .eld-qs { margin-top: 10px; }
 .eld-why .eld-it small { display: block; margin-top: 3px; }
-.eld-why > li > :is(.aa-tick, .aa-go) { height: auto; min-height: 68px; align-self: stretch; }
+.eld-why > li > :is(.aa-tick, .aa-go) { height: auto; min-height: 68px; } /* an open row keeps its keys at the top */
 .eld-caps { padding: 4px 22px; }
 .eld-caps dl > div { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 4px 20px; padding: 15px 0; font-size: 14.5px; line-height: 1.55; }
 .eld-caps dl > div + div { border-top: 1px solid var(--lb-edge); }

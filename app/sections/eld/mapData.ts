@@ -72,13 +72,13 @@ const ALL = [...(RAW as MapPin[]).map(p => beat(typeof p.gets === 'string' && p.
 const GRACES = ALL.filter(p => p.kind === 'grace');
 const WITH: Record<string, string> = {
   'Stranded Graveyard': 'Limgrave', 'Bellum Highway': 'Liurnia of the Lakes', 'Ruin-Strewn Precipice': 'Liurnia of the Lakes', 'Swamp of Aeonia': 'Caelid', 'Ainsel River Main': 'Nokstella and the Lake of Rot', 'Lake of Rot': 'Nokstella and the Lake of Rot',
-  'Forbidden Lands': 'Mountaintops of the Giants', 'Flame Peak': 'Mountaintops of the Giants', 'Elphael, Brace of the Haligtree': "Miquella's Haligtree", 'Shadow Keep, Church District': 'Shadow Keep', 'Specimen Storehouse': 'Shadow Keep',
-  'Stone Coffin Fissure': 'Cerulean Coast', 'Foot of the Jagged Peak': 'Jagged Peak', 'Rauh Base': 'Ancient Ruins of Rauh', "Midra's Manse": 'Abyssal Woods',
+  'Forbidden Lands': 'Mountaintops of the Giants', 'Flame Peak': 'Mountaintops of the Giants', 'Elphael, Brace of the Haligtree': 'Miquella’s Haligtree', 'Shadow Keep, Church District': 'Shadow Keep', 'Specimen Storehouse': 'Shadow Keep',
+  'Stone Coffin Fissure': 'Cerulean Coast', 'Foot of the Jagged Peak': 'Jagged Peak', 'Rauh Base': 'Ancient Ruins of Rauh', 'Midra’s Manse': 'Abyssal Woods',
 };
 const OWN: Record<string, string> = {
   b1044350800: 'Limgrave', b31040800: 'Liurnia of the Lakes', b10010800: 'Liurnia of the Lakes', b31060800: 'Liurnia of the Lakes', b1036500800: 'Liurnia of the Lakes', b1035420800: 'Liurnia of the Lakes', b1034420800: 'Moonlight Altar', b1033420800: 'Moonlight Altar',
-  b31200800: "Greyoll's Dragonbarrow", b1049390850: "Greyoll's Dragonbarrow", b32040800: 'Altus Plateau', b30120800: 'Altus Plateau', b30070800: 'Altus Plateau', b1038520800: 'Altus Plateau', b30090800: 'Mt. Gelmir', b1035530800: 'Mt. Gelmir',
-  b19000800: 'Leyndell, Ashen Capital', b34140850: 'Leyndell, Royal Capital', b30200800: 'Consecrated Snowfield', b1050570800: 'Mountaintops of the Giants', b2046400800: "Charo's Hidden Grave", b43010800: 'Jagged Peak', b41000800: 'Gravesite Plain',
+  b31200800: 'Greyoll’s Dragonbarrow', b1049390850: 'Greyoll’s Dragonbarrow', b32040800: 'Altus Plateau', b30120800: 'Altus Plateau', b30070800: 'Altus Plateau', b1038520800: 'Altus Plateau', b30090800: 'Mt. Gelmir', b1035530800: 'Mt. Gelmir',
+  b19000800: 'Leyndell, Ashen Capital', b34140850: 'Leyndell, Royal Capital', b30200800: 'Consecrated Snowfield', b1050570800: 'Mountaintops of the Giants', b2046400800: 'Charo’s Hidden Grave', b43010800: 'Jagged Peak', b41000800: 'Gravesite Plain',
   b43000800: 'Gravesite Plain', b2050470800: 'Scaduview', b2050480860: 'Scaduview', b1039500800: 'Altus Plateau', b2052430800: 'Abyssal Woods', b1050560800: 'Consecrated Snowfield', b40000800: 'Scadu Altus', b31110800: 'Caelid',
   n1035450700: 'Liurnia of the Lakes', 'iw-crystal-staff': 'Liurnia of the Lakes', 'im-terra-magica': 'Liurnia of the Lakes', 'iw-bolt-of-gransax': 'Leyndell, Royal Capital', 'it-erdtrees-favor-2': 'Leyndell, Ashen Capital', 'iw-golden-epitaph': 'Capital Outskirts', 'it-crucible-feather-talisman': 'Capital Outskirts',
   w30200560: 'Consecrated Snowfield', 'it-silver-scarab': 'Consecrated Snowfield', 'it-spelldrake-talisman-2': 'Consecrated Snowfield', g73020: 'Consecrated Snowfield', 'ob-greater-potentates-cookbook-11': 'Gravesite Plain',
@@ -97,16 +97,16 @@ const GATE: Record<string, string> = {
   'Leyndell, Royal Capital': 'Two Great Runes, to get past the capital’s gate.', 'Subterranean Shunning-Grounds': 'Two Great Runes for the capital. Then climb down the well in its streets.',
   'Mountaintops of the Giants': ROLD, 'Consecrated Snowfield': 'Both halves of the Haligtree Secret Medallion. Show them at the Grand Lift of Rold.',
   'Mohgwyn Palace': 'The medal from Varré’s quest. Or take the portal in the west of the Consecrated Snowfield.',
-  "Miquella's Haligtree": 'To solve the four figures in Ordina, in the Consecrated Snowfield.', 'Crumbling Farum Azula': 'To beat the Fire Giant. Then talk to Melina at the great forge.',
+  'Miquella’s Haligtree': 'To solve the four figures in Ordina, in the Consecrated Snowfield.', 'Crumbling Farum Azula': 'To beat the Fire Giant. Then talk to Melina at the great forge.',
   'Leyndell, Ashen Capital': 'To win the last fight in Crumbling Farum Azula.', 'Gravesite Plain': 'The expansion, and both Radahn and Mohg beaten in the main game.',
-  'Jagged Peak': PIT, 'Cerulean Coast': PIT, "Charo's Hidden Grave": PIT, 'Enir-Ilim': 'To burn the Sealing Tree in the Ancient Ruins of Rauh.',
+  'Jagged Peak': PIT, 'Cerulean Coast': PIT, 'Charo’s Hidden Grave': PIT, 'Enir-Ilim': 'To burn the Sealing Tree in the Ancient Ruins of Rauh.',
 };
 const NEEDS: Record<string, string | undefined> = { 'it-pearldrake-talisman': 'An Imbued Sword Key for the gate at The Four Belfries.', b34140850: ROLD };
 const part = (g?: MapPin) => { const a = g?.also ?? 'Leyndell, Ashen Capital'; return WITH[a] ?? a; };
 const PARTS = [...new Set(GRACES.map(part))], KNOWN = new Set(GRACES.map(g => g.also));
 const near = (p: MapPin) => { let best: MapPin | undefined, d = 9; for (const g of GRACES) if (g.sheet === p.sheet) { const e = Math.hypot(g.x - p.x, g.y - p.y); if (e < d) { d = e; best = g; } } return best; };
-const bare = (s?: string) => s?.replace(/^The /, '').replace(/’/g, "'") ?? '', NAMED = new Map(GRACES.map(g => [bare(g.name), g]));
+const bare = (s?: string) => s?.replace(/^The /, '') ?? '', NAMED = new Map(GRACES.map(g => [bare(g.name), g]));
 const named = (p: MapPin) => NAMED.get(bare(p.also)) ?? NAMED.get(bare(p.name.split(':')[0])) ?? NAMED.get(bare(typeof p.how === 'string' ? p.how.match(/.*\bthe ([A-Z][^.]*?) grace/)?.[1] : ''));
-const said = (p: MapPin) => { const m = typeof p.how === 'string' && p.how.replace(/’/g, "'").match(/, in (?:the )?(Mt\. Gelmir|[^.,]+)/); return m && PARTS.includes(m[1]) ? m[1] : undefined; };
+const said = (p: MapPin) => { const m = typeof p.how === 'string' && p.how.match(/, in (?:the )?(Mt\. Gelmir|[^.,]+)/); return m && PARTS.includes(m[1]) ? m[1] : undefined; };
 // Each place also takes a picture of our own, by its pin's name (docs/triple-a/elden-ring-shots.md).
 export const PINS: MapPin[] = ALL.map((p): MapPin => { const area = OWN[p.id] ?? (p.kind === 'grace' ? part(p) : said(p) ?? part(p.also && KNOWN.has(p.also) ? p : named(p) ?? near(p))); return { ...p, shot: p.id, video: CLIPS[p.id], area, needs: p.needs ?? NEEDS[p.id] ?? GATE[area] }; }).sort((a, b) => PARTS.indexOf(a.area!) - PARTS.indexOf(b.area!));

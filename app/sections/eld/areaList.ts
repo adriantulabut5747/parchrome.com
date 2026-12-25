@@ -82,10 +82,9 @@ export const SHADOW: Area[] = [
 ];
 /** How many of each thing an area has, read off the map's own pins. */
 type Pin = { id: string; kind: string; name: string; also?: string };
-const norm = (s = '') => s.replace(/'/g, '’');
 export const HAVE = [['seed', 'Golden Seeds'], ['tear', 'Sacred Tears'], ['frag', 'Scadutree Fragments'], ['ash', 'Revered Spirit Ashes'], ['grace', 'Sites of Grace']] as const;
-export const inArea = (a: Area) => HAVE.flatMap(([kind, name]) => { const ids = (RAW as Pin[]).filter(p => p.kind === kind && a.on.includes(norm(p.also))).map(p => p.id); return ids.length ? [{ kind, name, ids }] : []; });
-export const pinName = (id?: string) => id && norm((RAW as Pin[]).find(p => p.id === id)?.name).replace(/: .*/, '').replace(/ \(.*/, '');
+export const inArea = (a: Area) => HAVE.flatMap(([kind, name]) => { const ids = (RAW as Pin[]).filter(p => p.kind === kind && a.on.includes(p.also ?? '')).map(p => p.id); return ids.length ? [{ kind, name, ids }] : []; });
+export const pinName = (id?: string) => id && ((RAW as Pin[]).find(p => p.id === id)?.name ?? '').replace(/: .*/, '').replace(/ \(.*/, '');
 
 /** Places to farm before you're strong, best first for each part of the game. */
 export const RUNES: { n: string; pin: string; when: string; get: string; how: string }[] = [
@@ -112,7 +111,7 @@ const span = (list: (string | undefined)[]) => {
 };
 /** The level that suits an area of the boss list, in the numbers the route uses. */
 export function levelOf(name: string) {
-  const names = WIDE[name] ?? [name.replace(/'/g, '’')], hit = [...LANDS, ...SHADOW].filter(a => a.on.some(x => names.includes(x)));
+  const names = WIDE[name] ?? [name], hit = [...LANDS, ...SHADOW].filter(a => a.on.some(x => names.includes(x)));
   const lv = span(hit.map(a => a.lv)), up = span(hit.map(a => a.up)), bless = span(hit.map(a => a.bless));
   return lv ? `Level ${lv}, weapon ${up}` : bless && `Scadutree Blessing ${bless}`;
 }
