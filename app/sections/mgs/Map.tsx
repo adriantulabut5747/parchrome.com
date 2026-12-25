@@ -51,8 +51,9 @@ const KINDS: Record<Which, MapKind[]> = {
 };
 
 type Raw = Omit<MapPin, 'more'> & { area?: string; more?: string[] };
-/** A link to a tool that isn't built yet stays off the card. */
-const pins = (list: Raw[]): MapPin[] => list.map(({ area, more, also, ...p }) => ({ ...p, shot: p.id, also: [also, area].filter(Boolean).join(' '), more: more && isTool(more[1]) ? [more[0], more[1]] as const : undefined }));
+/** `area` is the board a pin is on, so a long list folds into one group for each. A link to a tool that isn't built yet stays off the card. */
+const BOARD = Object.fromEntries([...SHEETS.v, ...SHEETS.delta].map(b => [b.id, b.name]));
+const pins = (list: Raw[]): MapPin[] => list.map(({ area, more, also, ...p }) => ({ ...p, area: BOARD[p.sheet ?? ''], shot: p.id, also: [also, area].filter(Boolean).join(' '), more: more && isTool(more[1]) ? [more[0], more[1]] as const : undefined }));
 const PINS: Record<Which, MapPin[]> = { v: pins(VPINS as unknown as Raw[]), delta: pins(DPINS as unknown as Raw[]) };
 
 const COPY = {

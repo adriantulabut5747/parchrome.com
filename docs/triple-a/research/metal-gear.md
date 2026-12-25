@@ -13,7 +13,7 @@ Written in our own words. A fact goes on a page only when two places agree. PP =
 - Delta, players tracked by Exophase: The Pain 63.7, The Fear 56.0, The End 54.9, The Fury 50.5, The Sorrow 46.9, Volgin 45.4, Shagohod 45.2, The Boss 44.2, all Kerotans 12.5, all GA-KOs 12.6, no kills 19.4, all food 10.5, all camos and face paints 10.7, FOXHOUND 10.3.
 
 ## Kerotan and GA-KO
-- The places are in app/sections/mgs/delta-spots.ts. PP and PCG list them in another order: areas 7 to 11 and 43 to 46 swap. We go by area name, never by number.
+- The places are in scripts/mgs-map/delta.py, which writes app/sections/mgs/data/map-delta.json. PP and PCG list them in another order: areas 7 to 11 and 43 to 46 swap. We go by area name, never by number.
 - They disagree on: GA-KO at Bolshaya Past Base (roof, north-west or north-east), GA-KO at Svyatogornyj South (rocks or branch), GA-KO at Runway South (first or second stop).
 - All 64 Kerotans: Stealth Camo. All 64 GA-KOs: AT-Camo (Ghillie Suit).
 
@@ -23,3 +23,18 @@ Written in our own words. A fact goes on a page only when two places agree. PP =
 - Blueprints: PowerPyx and Shacknews list the same 27. Key items: PowerPyx and GosuNoob list the same 20.
 - Animals: PowerPyx and Gamer Guides list the same 47. Three only come from side ops: Jehuty (49), Anubis (50), Himalayan Brown Bear (48).
 - Tapes: Push Square and Shacknews list the same songs. They split on The Man Who Sold the World (prologue or Mission 46).
+
+## Delta tools (checked Dec 25 2026)
+- Radio: GamingBolt and Game8 agree on every number on the page except Bolshaya Past Base 149.46, which is not proven. A guard at a base has to be questioned first, once for each base.
+- Boss rewards: GamingBolt, Game8, PowerPyx, PCGamesN and Push Square list the same camo for every boss.
+- Titles: Game8 and gameranbu.jp give the same rules for FOXHOUND, FOX, DOBERMAN and HOUND.
+- Items that block a title: Stealth Camo, EZ Gun, Infinity face paint (Game8 twice, PowerPyx).
+- Camos and face paints: PowerPyx and Push Square, with Gameranx for the places.
+
+## V tools (checked Dec 25 2026)
+- Side Ops 111 to 157, the photos for Paz (Side Ops 51 to 60) and the 20 key items: Gamepressure and Gamer Guides.
+- Gunsmith: Side Op 107 opens after Mission 13, then 108 and 109 (PowerPyx, Twinfinite).
+- Kills that count without you pulling the trigger: a sleeping guard eaten by a vulture (Sportskeeda, GamingBolt).
+
+## Delta basics for the guides
+- Suppressors fit only the Mk22 and the M1911 (Sportskeeda, GamesRadar). Manual save: radio 140.96, the autosave has one slot (GamesRadar).
