@@ -1,5 +1,6 @@
 // The map, both games. Our own boards: Metal Gear Solid V's two countries and Mother Base (scripts/mgs-map/v.py) and
 // Snake Eater Delta area by area in story order (scripts/mgs-map/delta.py), with every place in data/map-*.json pinned.
+import { useEffect } from 'react';
 import { GameMap, Missable, Section, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
 import { HOME, MgPage, src, Tabs, useWhich, type Which } from './core';
 import { isTool } from './pages';
@@ -95,8 +96,11 @@ const SOURCES = {
 
 export function MapPage() {
   const [which, pick] = useWhich(), c = COPY[which];
+  // a shared link to one pin opens that pin's game, and a pin never follows you to the other game
+  useEffect(() => { const q = new URLSearchParams(location.search), pin = q.get('pin'); if (pin && !q.has('game')) pick(pin.startsWith('d-') ? 'delta' : 'v'); }, []);
+  const swap = (w: Which) => { const u = new URL(location.href); u.searchParams.delete('pin'); history.replaceState(history.state, '', u); pick(w); };
   return (
-    <MgPage title="The map" art={which === 'v' ? 'v7' : 'd4'} intro={c.intro} tabs={<Tabs which={which} pick={pick} />} sources={SOURCES[which]}>
+    <MgPage title="The map" art={which === 'v' ? 'v7' : 'd4'} intro={c.intro} tabs={<Tabs which={which} pick={swap} />} sources={SOURCES[which]}>
       <Section id="map" title={c.title} sub={c.sub}>
         <GameMap key={which} sheets={SHEETS[which]} kinds={KINDS[which]} pins={PINS[which]} />
         <p className="aa-note mg-mapnote">{c.note}</p>
