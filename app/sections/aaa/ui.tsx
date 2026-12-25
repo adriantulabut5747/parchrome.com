@@ -141,18 +141,19 @@ export interface PageProps {
   /** The day the facts on this page were last checked: "2026-12-24". */ checked: string;
   /** Where they come from, listed at the foot. */ sources?: readonly Source[];
   title?: ReactNode; /** The banner's one line. */ intro?: ReactNode; /** The banner's picture, faded in from the right. */ art?: ReactNode;
+  /** Over the title: the switch of a page with two games (<GameTabs>). */ top?: ReactNode;
   /** The lobby's own big banner, instead of title, intro and art. */ hero?: ReactNode;
   /** Leave out the buttons or the spoiler switch where a page has neither. */ noButtons?: boolean; noSpoilers?: boolean;
   /** The middle key's name where the game is not on Xbox: "Xbox controller on PC". */ xboxName?: string;
   /** For a game's own styles. */ className?: string; children: ReactNode;
 }
 /** Every Triple A page: the banner, the bar with your buttons, spoilers and the date, the page, its sources. */
-export function Page({ game, checked, sources = [], title, intro, art, hero, noButtons, noSpoilers, xboxName, className = '', children }: PageProps) {
+export function Page({ game, checked, sources = [], title, intro, art, top, hero, noButtons, noSpoilers, xboxName, className = '', children }: PageProps) {
   return (
     <Game.Provider value={game}>
       <div className="coc-content">
         <div className={('aa ' + (hero ? 'is-lobby ' : '') + className).trim()}>
-          {hero ?? <PageBanner title={title} art={art ?? null}>{intro}</PageBanner>}
+          {hero ?? <PageBanner title={title} art={art ?? null} kicker={top ? [top] : undefined}>{intro}</PageBanner>}
           <div className="aa-bar">{!noButtons && <YourButtons xbox={xboxName} />}{!noSpoilers && <SpoilerSwitch />}<Checked date={checked} /></div>
           {children}
           {sources.length > 0 && (
