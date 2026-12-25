@@ -23,6 +23,7 @@ export const mapLink = (game: string, pin: string) => `/${game}/map?pin=${encode
 
 type View = { x: number; y: number; z: number }; // z = screen px per picture px, x/y = where the picture's corner is
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+const big = (n: number) => n.toLocaleString('en-US');
 const paths = new Map<string, Path2D>();
 const path = (d: string) => { let p = paths.get(d); if (!p) paths.set(d, (p = new Path2D(d))); return p; };
 
@@ -39,7 +40,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   const shown = (asked ? found.filter(onSheet) : pins.filter(p => onSheet(p) && on.has(p.kind))).filter(p => !hide || !t.has(p.id) || p.id === picked);
   const pin = pins.find(p => p.id === picked);
 
-  const wrap = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), tip = useRef<HTMLSpanElement>(null);
+  const wrap = useRef<HTMLDivElement>(null), legend = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), tip = useRef<HTMLSpanElement>(null);
   const view = useRef<View>({ x: 0, y: 0, z: 0 }), size = useRef({ w: 0, h: 0 }), img = useRef<{ now?: HTMLImageElement; big?: boolean }>({});
   const frame = useRef(0), glide = useRef(0);
   const fit = () => Math.min(size.current.w / sheet.w, size.current.h / sheet.h);
@@ -201,11 +202,16 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
     const go = () => {
       const s = new URLSearchParams(location.search), id = s.get('pin'), k = s.get('kind');
       if (k && kindOf[k]) { setOn(new Set([k])); setList(k); const first = pins.find(p => p.kind === k); if (first?.sheet) setSheet(first.sheet); }
-      const one = !!id && pins.some(p => p.id === id); if (one) choose(id!);
-      return one || !!(k && kindOf[k]);
+      const one = pins.find(p => p.id === id); if (one) choose(one.id);
+      return one?.kind ?? (k && kindOf[k] ? k : '');
     };
-    // a link to a place lands on the map, not on the banner above it
-    if (go()) { forgetScroll(); requestAnimationFrame(() => wrap.current?.scrollIntoView({ block: 'center' })); }
+    // a link to a place lands on the map, not on the banner above it, with its kind in sight in the row of kinds
+    const kind = go();
+    if (kind) { forgetScroll(); requestAnimationFrame(() => {
+      const row = legend.current, el = row?.children[kinds.findIndex(k => k.id === kind)];
+      if (el) { const a = row!.getBoundingClientRect(), b = el.getBoundingClientRect(); row!.scrollBy(b.left - a.left - (a.width - b.width) / 2, b.top - a.top - (a.height - b.height) / 2); }
+      wrap.current?.scrollIntoView({ block: 'center' });
+    }); }
     addEventListener('popstate', go); return () => removeEventListener('popstate', go);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -230,12 +236,12 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   return (
     <div className="aa-map">
       <div className="aa-tools">
-        <Search what={total + ' places'} value={q} set={setQ} />
+        <Search what={big(total) + ' places'} value={q} set={setQ} />
         {sheets.length > 1 && <Seg label="Map" items={sheets.map(s => [s.id, s.name] as const)} value={sheetId} pick={id => { if ((sheets.find(s => s.id === id)!.as ?? id) !== place0) setPicked(''); setSheet(id); }} />}
       </div>
       <div className="aa-map-row">
         <div className="aa-kinds">
-          <div className="aa-kinds-l" role="group" aria-label="What to show">
+          <div ref={legend} className="aa-kinds-l" role="group" aria-label="What to show">
             {kinds.map(k => <button key={k.id} type="button" aria-pressed={!asked && on.has(k.id)} onClick={() => flip(k.id)}><i style={{ background: k.color }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={k.d} /></svg></i><span>{k.name}</span><small>{t.count(counts[k.id])}/{counts[k.id].length}</small></button>)}
           </div>
           <div className="aa-kinds-a">
@@ -253,13 +259,13 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
               <button type="button" aria-label="Show the whole map" onClick={() => flyTo({ x: 0, y: 0, z: fit() })}><Icon n="fit" /></button>
               <button type="button" aria-label={full ? 'Leave full screen' : 'Full screen'} onClick={() => setFull(!full)}><Icon n={full ? 'x' : 'full'} /></button>
             </div>
-            {asked && <p className="aa-stage-say" role="status">{!found.length ? 'No place fits that' : here === found.length ? `${here} of ${total} places` : `${here} here, ${found.length - here} on ${sheets.length > 2 ? 'the other maps' : 'the other map'}`}</p>}
+            {asked && <p className="aa-stage-say" role="status">{!found.length ? 'No place fits that' : here === found.length ? `${big(here)} of ${big(total)} places` : `${here} here, ${found.length - here} on ${sheets.length > 2 ? 'the other maps' : 'the other map'}`}</p>}
             {!asked && !on.size && <p className="aa-stage-say">Pick what to show</p>}
             {pin && onSheet(pin) && <PinCard key={pin.id} p={pin} k={kindOf[pin.kind]} done={t.has(pin.id)} toggle={() => t.toggle(pin.id)} close={() => choose('')} />}
           </div>
         </div>
       </div>
-      <p className="aa-credit"><span>Map: {sheet.href ? <a {...to(sheet.href)}>{sheet.credit}<Icon n="ext" /></a> : sheet.credit}</span><span>{done} of {total} found</span></p>
+      <p className="aa-credit"><span>Map: {sheet.href ? <a {...to(sheet.href)}>{sheet.credit}<Icon n="ext" /></a> : sheet.credit}</span><span>{big(done)} of {big(total)} found</span></p>
       <div className="aa-pins">
         {asked ? <h3>Places that fit “{asked}”</h3> : <Seg label="List" items={kinds.map(k => [k.id, k.name] as const)} value={list} pick={setList} />}
         {!asked && kindOf[list].about && <p className="aa-note">{kindOf[list].about}</p>}

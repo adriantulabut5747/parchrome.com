@@ -1,7 +1,12 @@
 // What is this item for: tap one and see what it does, who wants it and where more of it is.
 import { ItemFor, Section } from '~/sections/aaa';
 import { MgPage, src, Tabs, useWhich } from '../core';
-import { DELTA_THINGS, V_THINGS } from '../data/items';
+import { DELTA_THINGS, V_THINGS, type Thing } from '../data/items';
+import { withBase } from '~/shell/paths';
+
+/** The sign of its kind, in the colors of the map. Drawn for this page: public/aaa/metal-gear/kind/. */
+const signed = (list: Thing[]) => list.map(x => ({ ...x, img: withBase(`/aaa/metal-gear/kind/${x.kind.toLowerCase().replace(' ', '-')}.svg`) }));
+const V = signed(V_THINGS), DELTA = signed(DELTA_THINGS);
 
 export function Items() {
   const [which, pick] = useWhich(), v = which === 'v';
@@ -14,7 +19,7 @@ export function Items() {
       ['Samurai Gamers: equipment', 'https://samurai-gamers.com/metal-gear-solid-3-snake-eater/equipment-list-3/'], ['GamingBolt: all items', 'https://gamingbolt.com/?p=627333'], ['Deltia’s Gaming: Fake Death Pill', 'https://deltiasgaming.com/?p=333021'],
     )}>
       <Section id="items" title={v ? 'Everything you find in the field' : 'Everything in your backpack'} sub={v ? 'Materials, plants, gear, all 27 blueprints and all 20 key items.' : 'Sensors, medicine, the cure kit, disguises and tricks. Food has a page of its own.'}>
-        <ItemFor key={which} items={v ? V_THINGS : DELTA_THINGS} what="items" />
+        <ItemFor key={which} items={v ? V : DELTA} what="items" />
       </Section>
     </MgPage>
   );

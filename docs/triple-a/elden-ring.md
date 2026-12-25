@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 07:21 UTC
+Last active: 2026-12-25 07:38 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -24,7 +24,7 @@ Last active: 2026-12-25 07:21 UTC
 - Tools, best builds: /elden-ring/tools/builds (six builds at three points, every pick checked against the stats of its stage)
 - The test site has all nine tool pages (hollow-knight’s update at 01:44)
 - Tools, where to go next: /elden-ring/tools/areas (34 areas in order with levels and ways in, early runes, bells and stones, Great Runes, how to start the expansion). The Map has 28 more pins for keys, bells and whetblades (1,039 in all)
-- Tools, the 100% checklist: /elden-ring/tools/checklist (all 42 achievements, then 2,077 things to beat, find and own)
+- Tools, the 100% checklist: /elden-ring/tools/checklist (all 42 achievements, then 2,307 things to beat, find and own)
 - Tools, the save check: /elden-ring/tools/save-check (reads ER0000.sl2 on the device, ticks every list and the map; compared with the open package on 170 characters, 0 differences)
 - Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (123 things from the bag)
 
@@ -36,12 +36,16 @@ Last active: 2026-12-25 07:21 UTC
 - Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 - Armor: 230 sets on the All items page, each with its pieces, weight, poise and where to get it, 83 of them with a pin of their own on the Map. The save check ticks a set once every piece is in the save (altered pieces count), tried on the 170 sample characters
 - Checked every item with a pin a third time, against where the thing that drops it really stands. Eight were off and are fixed: Magic Downpour (Carian Study Hall), Order Healing (Nokron), Great Oracular Bubble (Siofra River), Antspur Rapier, Gavel of Haima, Demi-Human Queen’s Staff, Crystal Burst, Bloody Slash. One Golden Seed pin moved 70 m
+- Test site updated 07:25 UTC: armor sets on the items page and the map (with an order by most poise), what to hit a boss with when it has no weakness, the plans for the last bosses behind the spoiler switch, and Metal Gear’s newest pages
+- The search at the top of the site finds Elden Ring bosses, quest characters, places and famous items by name (only my own lines in search.json)
+- The front board of the checklist has 12 parts now, so its rows are full on PC and phone
 
 ## Doing now
-- Putting the armor sets, the hidden plans for the last bosses and Metal Gear’s newest pages on the test site
+- Adding exact places for Larval Tears, Deathroot and the last smithing stones to the Map. Each one has to be in the game's tables and in a second map or guide
+- Looking at the new build on PC and phone, and rating each page
 
 ## Next
-- The armor sets go on the test site after 06:48 UTC, then /rate on every page
+- Fix what the ratings find, then the last update of the test site (after 08:25 UTC)
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5

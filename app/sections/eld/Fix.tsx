@@ -38,7 +38,7 @@ export function FixPage() {
   useEffect(() => { const h = location.hash.slice(1); if (FIXES.some(x => x.id === h)) pick(h); }, []);
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Fix my game" art="/aaa/elden-ring/photos/volcano-manor.webp" intro="Pick what is wrong, then go down the steps. Try the game after each one and stop when it works." sources={SOURCES} noButtons noSpoilers>
-      <Section id="problem" title="What is wrong" sub="PC, Steam Deck and consoles.">
+      <Section id="problem" title="What is wrong?" sub="PC, Steam Deck and consoles.">
         <div className="aa-item-row eld-fix">
           <ul className="aa-item-l">{FIXES.map(x => <li key={x.id}><button type="button" aria-pressed={x.id === on} onClick={() => { pick(x.id); history.replaceState(null, '', '#' + x.id); const c = card.current!; if (c.getBoundingClientRect().top < 90) c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }}>{x.name}</button></li>)}</ul>
           <article ref={card} className="aa-box eld-pad" aria-live="polite"><h3>{f.name}</h3><p>{f.short}</p><Steps key={f.id} steps={f.steps} />{f.more && <div className="eld-fixmore">{f.more}</div>}</article>
@@ -46,7 +46,7 @@ export function FixPage() {
       </Section>
       <Section id="also" title="Good to know">
         <Fold title="It won’t go over 60 frames" sub="That is how the game is made.">The limit is built in on every platform. Only a mod takes it off, and that means playing offline.</Fold>
-        <Fold title="Where is the game folder" sub="On Steam.">Right-click Elden Ring, Manage, Browse local files. The game itself, eldenring.exe, is in the folder Game.</Fold>
+        <Fold title="Where is the game folder?" sub="On Steam.">Right-click Elden Ring, Manage, Browse local files. The game itself, eldenring.exe, is in the folder Game.</Fold>
         <Fold title="The expansion doesn’t show up" sub="It has no line of its own in the menu.">You get in through the game: beat Radahn and Mohg, then touch the hand in the egg in Mohg’s palace. <L at="tools/areas">Where to go next</L></Fold>
         <Fold title="A character or a door is gone" sub="Rarely a mistake of the game.">Most people move on when you beat a boss or rest at a grace. Look for the name under <L at="tools/quests">Quests</L>. It says where each one waits, and when they leave for good.</Fold>
       </Section>
