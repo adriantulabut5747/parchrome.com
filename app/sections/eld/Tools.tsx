@@ -1,0 +1,9 @@
+// Tools: the page that lists them all.
+import { Page, Section, ToolIndex } from '~/sections/aaa';
+import { CHECKED, ELD } from './data';
+
+export const Tools = () => (
+  <Page game={ELD} checked={CHECKED} title="Tools" art="/aaa/elden-ring/photos/sunset-duel.webp" intro="Everything you look up while you play. What you tick stays on this device, and every page knows it." noButtons noSpoilers>
+    <Section id="all" title="All tools" sub="Free, no account, and they work on your phone beside the game."><ToolIndex /></Section>
+  </Page>
+);

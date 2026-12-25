@@ -31,3 +31,13 @@ Read through web search results on Dec 24 2026; the pages themselves were blocke
 - Steam achievements move every day. steamcommunity.com on the day of the search: Judge 58.2%, Flea Finder 47.8%, Fleafriend 33.0%. The brief's 59.1 / 50.3 / 35.2 are an earlier day. Always print the date read.
 - (2) Silksong PC saves: %USERPROFILE%\AppData\LocalLow\Team Cherry\Hollow Knight Silksong\<Steam account number>\user1.dat to user4.dat. steamdb.info, primagames.com. The Linux path: guides disagree.
 - Not proven: that Silksong's saves are encrypted like Hollow Knight's.
+
+## Read on Dec 25
+- (2) Metacritic: Hollow Knight PC 87 and Switch 90. Silksong PS5 92, PC 90 from 49 reviews; the 91 to 93 seen for PC are older snapshots.
+- (2) The Grand Gate opens after the five Bellshrines of lower Pharloom are rung, in any order. The Marrow, Deep Docks, Bellhart and Shellwood are named; the fifth is not yet.
+- DISAGREE: whether the Last Judge comes out of the gate or is met on the Blasted Steps before it.
+- Cogwork Core: the four pillars. Guides only show pictures and don't agree in words, so there is no answer on the page yet.
+- (1) Plasmidia gives the Deep Pearl; Plasmalax needs the Researcher's Key; Gamorga first, for Abersham's wish.
+- (2) Abersham: Groll Plume, to Gurly at the Salty Shell for a Pale Rosary Necklace.
+- 112%: guides disagree on whether shards or whole masks count. Silksong 100%: tools 51 or 52. 107% with the expansion: one checklist, 132 items.
+- Not found: a Nexus page for "Boss Health Bar", and any word on mods working with Sea of Sorrow.

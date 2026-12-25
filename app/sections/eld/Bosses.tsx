@@ -1,0 +1,96 @@
+// Tools: every boss, what hurts it and how to win, and what each remembrance is worth.
+import { useState } from 'react';
+import { Fold, Icon, None, Page, Search, Section, Seg, Tips, useSpoilers, useTicks } from '~/sections/aaa';
+import { Done, Hurt, Hurts, Pic, PinGo, Row, Tick } from './bits';
+import { AREAS, BOSSES, KINDS, REMS, type Boss } from './bosses';
+import { CHECKED, ELD } from './data';
+
+const SOURCES = [
+  ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'], ['MapGenie: Elden Ring', 'https://mapgenie.io/elden-ring'],
+  ['RPG Site: every remembrance and its rewards', 'https://www.rpgsite.net/feature/12459-elden-ring-remembrance-all-remembrances-what-boss-weapons-they-unlock-and-how-to-clone-them'],
+  ['Twinfinite: the expansion’s remembrances', 'https://twinfinite.net/guides/all-elden-ring-shadow-of-the-erdtree-remembrances-rewards/'],
+  ['GamerTweak: level for each area', 'https://gamertweak.com/recommended-level-elden-ring'], ['Dot Esports: the best order', 'https://dotesports.com/general/news/best-progression-route-and-boss-order-in-elden-ring'],
+  ['Prima Games: levels in the Land of Shadow', 'https://primagames.com/gaming/all-elden-ring-shadow-of-the-erdtree-recommended-level-guide-bosses-and-locations'], ['CharlieIntel: levels, with the expansion', 'https://charlieintel.com/games/elden-ring-progression-best-route-recommended-levels-311691'],
+] as const;
+const WHERE = [['', 'All'], ['base', 'Lands Between'], ['dlc', 'Land of Shadow'], ['rem', 'With a remembrance']] as const;
+const HAS_REM = new Set(REMS.map(r => r.id));
+/** What the search looks through: the name, the place, the area, the reward, and what it is weak to. */
+const TEXT = new Map(AREAS.flatMap(a => a.list.map(b => { const k = KINDS[b.k]; return [b.id, [b.n, b.at, a.n, b.gets, ...(k.weak ?? []), ...(k.fast ?? [])].join(' ').toLowerCase()] as const; })));
+
+function BossRow({ b, done, open }: { b: Boss; done: boolean; open: boolean }) {
+  const k = KINDS[b.k], name = open || !b.veil ? b.n : b.veil;
+  return (
+    <li className={done ? 'is-done' : ''}>
+      <Tick id={b.id} name={name} say="Beaten" />
+      <details>
+        <summary><span className="eld-boss"><b>{name}</b><small>{b.at}</small></span><span className="eld-marks">{(k.weak ?? k.fast ?? []).slice(0, 3).map(n => <Hurt key={n} n={n} />)}</span><Icon n="chev" className="aa-chev" /></summary>
+        <div className="aa-pin-more">
+          <p>{b.how}</p>
+          <p className="eld-win"><b>How to win</b>{k.win}</p>
+          <dl>
+            <Row k="Watch for" v={k.watch} />
+            <Row k="Weak to" v={k.weak && <Hurts list={k.weak} />} />
+            <Row k="Works fast" v={k.fast && <Hurts list={k.fast} />} />
+            <Row k="Resists" v={k.res?.join(', ')} />
+            <Row k="No use" v={k.no?.join(', ')} />
+            <Row k="You get" v={b.veil && !open ? 'Turn spoilers on to see it' : b.gets} />
+          </dl>
+        </div>
+      </details>
+      <PinGo id={b.id} name={name} />
+    </li>
+  );
+}
+
+function List() {
+  const t = useTicks(), [open] = useSpoilers(), [q, setQ] = useState(''), [at, setAt] = useState<(typeof WHERE)[number][0]>(''), [hide, setHide] = useState(false);
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean), asked = words.length > 0 || at === 'rem' || hide;
+  const areas = AREAS.filter(a => (at === 'base' ? !a.dlc : at === 'dlc' ? a.dlc : true))
+    .map(a => ({ ...a, all: a.list, list: a.list.filter(b => (at !== 'rem' || HAS_REM.has(b.id)) && (!hide || !t.has(b.id)) && words.every(w => TEXT.get(b.id)!.includes(w))) })).filter(a => a.list.length);
+  const clear = () => { setQ(''); setAt(''); setHide(false); };
+  return (
+    <div className="eld-bosses">
+      <div className="aa-tools"><Search what="a boss, a place or a weakness" value={q} set={setQ} /><Seg label="Where" items={WHERE} value={at} pick={setAt} /></div>
+      <div className="eld-bar"><Done ids={BOSSES.map(b => b.id)} what="bosses beaten" /><button type="button" className="aa-link" aria-pressed={hide} onClick={() => setHide(!hide)}>{hide ? 'Show beaten' : 'Hide beaten'}</button></div>
+      {areas.map((a, i) => (
+        <Fold key={a.n + (asked ? '+' : '')} title={a.n} sub={a.lv} open={asked ? areas.length < 9 || i < 3 : i === 0} end={<span className="eld-n">{asked ? a.list.length : `${t.count(a.all.map(b => b.id))}/${a.all.length}`}</span>}>
+          <ul className="aa-list">{a.list.map(b => <BossRow key={b.id} b={b} done={t.has(b.id)} open={open} />)}</ul>
+        </Fold>
+      ))}
+      {!areas.length && <None clear={clear}>No boss fits that.</None>}
+    </div>
+  );
+}
+
+function Remembrances() {
+  const [open] = useSpoilers();
+  return (
+    <ul className="eld-rems">{REMS.map(r => (
+      <li key={r.id} className="aa-box">
+        <header><Pic i={r.i} size={48} /><div><h3>{r.n}</h3><small>{open || !r.veil ? r.b : r.veil}</small></div></header>
+        <ul>{r.two.map(x => <li key={x.n}><Pic i={x.i} /><span><b>{x.n}</b><small>{x.k}</small></span></li>)}</ul>
+      </li>
+    ))}</ul>
+  );
+}
+
+export function Bosses() {
+  return (
+    <Page game={ELD} checked={CHECKED} title="Bosses" art="/aaa/elden-ring/photos/duel.webp" intro="All 207 bosses with a health bar: what hurts them, the attack to watch, and the calm way to win." sources={SOURCES} noButtons>
+      <Section id="list" title="Every boss" sub="In the order you reach them. Tap one for the plan. The coloured marks are what it is weak to."><List /></Section>
+      <Section id="tips" title="When you are stuck" sub="Five things that beat almost every wall in this game.">
+        <Tips tips={[
+          ['Upgrade the weapon first', 'A better weapon level adds more damage than a few levels of your own. Each area here says the level and weapon that suit it.'],
+          ['Leave and come back', 'Nothing you walk away from is lost. Stuck at Margit? The Weeping Peninsula is open, and a broken path leads around the castle into Liurnia.'],
+          ['Bring what it is weak to', 'Grease for a weapon, a pot to throw, or a different Ash of War. The coloured marks show which one to bring.'],
+          ['Call a spirit', 'Ring the bell when the small gate mark shows on the left. It gives you time to heal, and most bosses stop looking at you.'],
+          ['Roll late, not early', 'Bosses here hold a swing to catch an early roll. Watch the arm come down, then roll into it.'],
+        ]} />
+      </Section>
+      <Section id="remembrances" title="Remembrances" sub="Enia at Roundtable Hold trades each one for one of these. Pick the one your build can use.">
+        <Remembrances />
+        <p className="aa-note eld-foot">Want both? Take the remembrance to a Walking Mausoleum before you trade it, or after, and it gives you a second one. Each mausoleum copies one, and the ones without a bell underneath copy only the smaller bosses’. Item pictures © FromSoftware, Bandai Namco.</p>
+      </Section>
+    </Page>
+  );
+}

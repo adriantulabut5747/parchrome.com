@@ -1,0 +1,10 @@
+/* Hollow Knight's own few rules. Everything else is the shared aaa.css. */
+.aa .hk-switch { margin: 20px var(--side) 0; max-width: calc(100% - 2 * var(--side)); }
+.aa .hk-switch + .aa-sec { margin-top: 36px; }
+.hk-bosses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 14px; list-style: none; }
+.hk-bosses li { padding: 18px 20px; }
+.hk-bosses h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 17px; }
+.hk-bosses dl { display: grid; gap: 8px; margin-top: 12px; font-size: 14px; line-height: 1.5; }
+.hk-bosses dl > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 10px; }
+.hk-bosses dt { color: var(--dim); }
+.hk-bosses dd { color: #e6e7ea; }
