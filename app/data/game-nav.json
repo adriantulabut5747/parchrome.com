@@ -781,7 +781,8 @@
       { "name": "Lobby", "link": "/elden-ring/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] },
       { "name": "Map", "link": "/elden-ring/map", "icon": "<path d=\"M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z\"/><path d=\"M9 5v12M15 7v12\"/>", "pages": [] },
       { "name": "Tools", "link": "/elden-ring/tools/", "icon": "<path d=\"M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z\"/>", "pages": [
-          {"name": "Bosses", "link": "/elden-ring/tools/bosses", "icon": "<path d=\"M5 9.5C5 5.5 8 3 12 3s7 2.5 7 6.5c0 2.5-1 4-2.5 5V18h-9v-3.5C6 13.5 5 12 5 9.5zM9 21h6M9.5 10v.5M14.5 10v.5M12 13v1.5\"/>", "sub": "What hurts each one, and how to win."}
+          {"name": "Bosses", "link": "/elden-ring/tools/bosses", "icon": "<path d=\"M5 9.5C5 5.5 8 3 12 3s7 2.5 7 6.5c0 2.5-1 4-2.5 5V18h-9v-3.5C6 13.5 5 12 5 9.5zM9 21h6M9.5 10v.5M14.5 10v.5M12 13v1.5\"/>", "sub": "What hurts each one, and how to win."},
+          {"name": "Quests", "link": "/elden-ring/tools/quests", "icon": "<path d=\"M7 3h11v15a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2h11v2a2 2 0 0 0 2 2M7 3v13M10 8h5M10 12h5\"/>", "sub": "All 49, with what you can miss."}
       ] }
     ]
   },
@@ -797,7 +798,9 @@
         {"name": "Stock Market", "link": "/gta-5/tools/stocks", "icon": "<path d=\"M4 19V5\"/><path d=\"M4 19h16\"/><path d=\"m7 15 4-4 3 3 5.5-6.5\"/><path d=\"M15.5 7.5h4v4\"/>", "sub": "What to buy before each Lester mission."},
         {"name": "Rare Cars", "link": "/gta-5/tools/rare-cars", "icon": "<path d=\"M4 14.5 6 9.5h12l2 5v4H4z\"/><path d=\"M4 14.5h16\"/><path d=\"M7.5 18.5V20M16.5 18.5V20M7 16.7h.01M17 16.7h.01\"/>", "sub": "Where and when each one appears."},
         {"name": "Secrets", "link": "/gta-5/tools/secrets", "icon": "<path d=\"M12 4.5c4.4 0 8 1.6 8 3.5s-3.6 3.5-8 3.5S4 9.9 4 8s3.6-3.5 8-3.5z\"/><path d=\"M8 5.5a4 4 0 0 1 8 0\"/><path d=\"m8.5 11.5-3 8M15.5 11.5l3 8M12 12v4\"/>", "sub": "UFOs, the ghost, the mural and the Hatch."},
-        {"name": "Murder Mystery", "link": "/gta-5/tools/murder-mystery", "icon": "<path d=\"M10.5 4.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z\"/><path d=\"M15 15l5 5\"/><path d=\"M8.5 9.5h4M8.5 12h2.5\"/>", "sub": "Solved step by step, with the reward."}
+        {"name": "Murder Mystery", "link": "/gta-5/tools/murder-mystery", "icon": "<path d=\"M10.5 4.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z\"/><path d=\"M15 15l5 5\"/><path d=\"M8.5 9.5h4M8.5 12h2.5\"/>", "sub": "Solved step by step, with the reward."},
+        {"name": "Mods", "link": "/gta-5/tools/mods", "icon": "<path d=\"M14.5 4.5a4.5 4.5 0 0 0-4.3 5.8L4 16.5 7.5 20l6.2-6.2a4.5 4.5 0 0 0 5.7-5.7l-2.9 2.9-2.7-.8-.8-2.7z\"/>", "sub": "The best ones, and three ready packs."},
+        {"name": "Save Check", "link": "/gta-5/tools/save-check", "icon": "<path d=\"M6 4h9l3 3v13H6z\"/><path d=\"m9 13 2.2 2.2L15.5 11\"/>", "sub": "See what you still miss for 100%."}
       ] }
     ]
   },
