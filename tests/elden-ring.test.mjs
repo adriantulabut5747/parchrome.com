@@ -121,7 +121,7 @@ test('a later quest step means the ones before it', async () => {
   q.s.forEach((s, i) => { if (!s.o && i < +late.split('-')[2]) assert.ok(got.has(`q-ranni-${i + 1}`), 'step ' + (i + 1)); });
 });
 test('no item is on the map twice', () => {
-  const ids = [...json('pins.json').map(p => p.id), ...json('gearpins.json').map(p => p[0]), ...json('books.json').pins.map(p => p[0]), ...json('rare.json').map(p => p[0])];
+  const ids = [...json('pins.json').map(p => p.id), ...json('gearpins.json').map(p => p[0]), ...json('books.json').pins.map(p => p[0]), ...json('rare.json').map(p => p[0]), ...json('gestures.json').map(p => p[0])];
   assert.equal(new Set(ids).size, ids.length);
   // a legendary item's pin carries the item's own id, so one tick counts on the map, in the lists and in the save check
   const legends = json('pins.json').filter(p => p.kind === 'legend').map(p => p.id);
@@ -138,6 +138,18 @@ test('every Larval Tear, Deathroot and last smithing stone has its pin and its m
     assert.ok(IDS.f[id], id); assert.ok(x > 0 && x < 1 && y > 0 && y < 1, id); assert.ok(how.length > 30 && !/undefined|\.$/.test(how), name);
     const [, pin, quest] = more?.[1].match(/pin=(.+)|quests#(.+)/) ?? []; if (pin) assert.ok(pins.has(pin), pin); if (quest) assert.ok(quests.has(quest), quest);
   }
+});
+test('all 40 gestures you can learn are in the list, on the map and in the save', async () => {
+  const rows = json('gestures.json'), marks = Object.entries(IDS.i).filter(([k]) => k[0] === 'e'), ids = new Set(marks.map(m => m[1])), quests = new Set(json('quests.json').map(q => q.id));
+  assert.equal(rows.length, 39); assert.equal(ids.size, 40); assert.ok(ids.has('zmother')); // O Mother is learned at its puzzle's own pin
+  for (const [id, kind, sheet, x, y, name, how, , more] of rows) {
+    assert.ok(ids.has(id), id); assert.equal(kind, 'gesture'); assert.ok(how.length > 30 && !/\.$/.test(how), name);
+    if (sheet) assert.ok(x > 0 && x < 1 && y > 0 && y < 1, id);
+    const quest = more?.[1].match(/quests#(.+)/)?.[1]; if (quest) assert.ok(quests.has(quest), quest);
+  }
+  assert.deepEqual(rows.filter(r => !r[2]).map(r => r[0]), ['e-ring', 'e-ring-of-miquella']); // from a pre-order, or from another player
+  const { doneIn } = await bundle('check.ts'), got = doneIn(player([], ['e3', 'e217']), IDS);
+  assert.ok(got.has('e-polite-bow') && got.has('e-ring') && !got.has('e-bravo'));
 });
 test('what you can carry matches both wikis', async () => {
   const { carry } = await import('../app/sections/eld/level.ts');

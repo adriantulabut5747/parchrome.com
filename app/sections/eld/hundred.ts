@@ -3,6 +3,7 @@
 import type { SaveGroup, SaveItem } from '~/sections/aaa';
 import { CUPS, LEGENDS, type Cup } from './cups';
 import BOOKS from './data/books.json';
+import MOVES from './data/gestures.json';
 import RAW from './data/pins.json';
 import { cover, GEAR, type Gear, type Kind } from './gear';
 import { mustIds, QUESTS } from './questList';
@@ -29,6 +30,11 @@ const POUCHES: SaveItem[] = [
   { id: 'pouch-2', name: 'Talisman Pouch from Margit', how: 'Beat Margit, the Fell Omen on the way to Stormveil Castle.', href: pin('b10000850') },
   { id: 'pouch-3', name: 'Talisman Pouch from the golden shade of Godfrey', how: 'Beat him in Leyndell.', href: pin('b11000850') },
 ];
+/** The gestures you don't start with. O Mother is learned at the pin of its own puzzle, and the two from a pre-order have no place. */
+const GESTURES: SaveItem[] = (MOVES as unknown as [string, string, string | null, number, number, string, string][]).flatMap(([id, , sheet, , , name, how]) => {
+  const mother = PINS.find(p => p.id === 'zmother')!, row = { id, name, how: how + '.', href: sheet ? pin(id) : '/elden-ring/guides/co-op' };
+  return id === 'e-two-fingers' ? [{ id: mother.id, name: 'O Mother', how: mother.how, href: pin(mother.id) }, row] : [row];
+});
 const HIDDEN = new Set(['xstars', 'xlord', 'xflame']);
 /** An ending's name stays covered until spoilers are on. */
 export const cupName = (x: Cup, open: boolean) => (open || !HIDDEN.has(x.id) ? x.name : `An ending (${[...HIDDEN].indexOf(x.id) + 1} of 3)`);
@@ -53,6 +59,7 @@ export const groups = (open: boolean): SaveGroup[] => [
   { id: 'keys', name: 'Keys, bells and whetblades', items: pins('key') },
   { id: 'crystals', name: 'Crystal Tears', items: books('oc-', open) },
   { id: 'scrolls', name: 'Scrolls and prayerbooks', sub: 'Each one lets a teacher sell more spells.', items: books('os-', open) },
+  { id: 'gestures', name: 'Gestures', sub: 'The 12 you start with are not in this list.', items: GESTURES },
   { id: 'arms', name: 'Legendary weapons', items: some(LEGENDS.arms, open) },
   { id: 'charms', name: 'Legendary talismans', items: some(LEGENDS.charms, open) },
   { id: 'ashes', name: 'Legendary Spirit Ashes', items: some(LEGENDS.ashes, open) },

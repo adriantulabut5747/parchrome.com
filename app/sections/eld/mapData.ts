@@ -5,6 +5,7 @@ import { Hush, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
 import BOOKS from './data/books.json';
 import { CLIPS } from './clips';
 import GEAR from './data/gearpins.json';
+import MOVES from './data/gestures.json';
 import { BEAT } from './guides/list';
 import RAW from './data/pins.json';
 import RARE from './data/rare.json';
@@ -55,6 +56,8 @@ export const KINDS: MapKind[] = [
     about: 'All 9. Gurranq in the Bestial Sanctum gives you something for each one, and an Ancient Dragon Smithing Stone for the last.' },
   { id: 'stones', name: 'Last smithing stones', color: '#a2583a', d: 'M8 3h8l5 7-4 11H7L3 10zM9 6l-2.500 4H11l1.500-4z',
     about: 'The Ancient Dragon Smithing Stones that take a normal weapon to +25, and the Somber ones that take a special weapon to +10. Here are 22 and 15, each one found in two places.' },
+  { id: 'gesture', name: 'Gestures', color: '#a0587a', d: 'M6 12V6.200a1.300 1.300 0 0 1 2.600 0V11h.7V4a1.300 1.300 0 0 1 2.600 0v7h.7V4.800a1.300 1.300 0 0 1 2.600 0V11h.7V7a1.300 1.300 0 0 1 2.600 0v8.500A6.500 6.500 0 0 1 12 22c-3 0-4.700-1.500-6-4l-2.800-5a1.400 1.400 0 0 1 2.300-1.500z',
+    about: 'Bows, cheers and poses. You start with 12, and the other 40 are given by people or lie on the ground. Two came with a pre-order, so they have no place here.' },
   { id: 'book', name: 'Cookbooks and scrolls', color: '#94603a', d: 'M4 4h7a2 2 0 0 1 1 1 2 2 0 0 1 1-1h7v15h-7l-1 1-1-1H4z', about: 'The ones you pick up yourself. Merchants sell the rest, so look at their pins.' },
   // The gear with a place of its own. What a boss, a merchant or a quest gives stands at that pin instead, and in the item list.
   { id: 'weapon', name: 'Weapons and shields', color: '#7d828c', d: 'M20 3c.6 8-4.5 14-12.5 15.5L5 21l-2-2 2.500-2.500C13 15 17 10 20 3z', about: 'The ones you pick up at a place of their own. The 9 legendary ones have their own filter, and the item list has the rest.' },
@@ -79,8 +82,11 @@ const RARE_GIVES: Record<string, [gets: string, more: MapPin['more']]> = {
 };
 const rare = (RARE as unknown as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, gets?: string | null, more?: [string, string]][])
   .map(([id, kind, sheet, x, y, name, how, gets, more]): MapPin => ({ id, kind, sheet, x, y, name, how: how + '.', gets: gets ?? RARE_GIVES[kind][0], more: more ?? RARE_GIVES[kind][1] }));
+// The gestures. The two that came with a pre-order have no place, and O Mother is learned at the pin of its own puzzle.
+export type Move = [id: string, kind: string, sheet: string | null, x: number, y: number, name: string, how: string, good?: string | null, more?: [string, string] | null];
+const moves = (MOVES as unknown as Move[]).filter(m => m[2]).map(([id, kind, sheet, x, y, name, how, good, more]): MapPin => ({ id, kind, sheet: sheet!, x, y, name, how: how + '.', gets: 'The gesture ' + name + (good ? (/[!?]$/.test(name) ? ' ' : '. ') + good : ''), more: more ?? undefined }));
 const beat = (p: MapPin): MapPin => (p.kind === 'legend' ? { ...p, more: item(p.name) } : BEAT[p.id] ? { ...p, more: ['The whole fight, move by move', '/elden-ring/guides/' + BEAT[p.id]] } : p);
-const ALL = [...(RAW as MapPin[]).map(p => beat(typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p)), ...gear, ...books, ...rare];
+const ALL = [...(RAW as MapPin[]).map(p => beat(typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p)), ...gear, ...books, ...rare, ...moves];
 
 // The part of the game a pin is in: what its own row says, or the part of the grace its words name, or else of the nearest
 // grace. A few bosses stand closer to a grace of the next part, so they have their own line. The parts stand in the
@@ -97,7 +103,7 @@ const OWN: Record<string, string> = {
   b19000800: 'Leyndell, Ashen Capital', b34140850: 'Leyndell, Royal Capital', b30200800: 'Consecrated Snowfield', b1050570800: 'Mountaintops of the Giants', b2046400800: 'Charo’s Hidden Grave', b43010800: 'Jagged Peak', b41000800: 'Gravesite Plain',
   b43000800: 'Gravesite Plain', b2050470800: 'Scaduview', b2050480860: 'Scaduview', b1039500800: 'Altus Plateau', b2052430800: 'Abyssal Woods', b1050560800: 'Consecrated Snowfield', b40000800: 'Scadu Altus', b31110800: 'Caelid',
   n1035450700: 'Liurnia of the Lakes', 'iw-crystal-staff': 'Liurnia of the Lakes', 'im-terra-magica': 'Liurnia of the Lakes', 'iw-bolt-of-gransax': 'Leyndell, Royal Capital', 'it-erdtrees-favor-2': 'Leyndell, Ashen Capital', 'iw-golden-epitaph': 'Capital Outskirts', 'it-crucible-feather-talisman': 'Capital Outskirts',
-  w30200560: 'Consecrated Snowfield', 'it-silver-scarab': 'Consecrated Snowfield', 'it-spelldrake-talisman-2': 'Consecrated Snowfield', g73020: 'Consecrated Snowfield', 'ob-greater-potentates-cookbook-11': 'Gravesite Plain', 'od-wyndham': 'Altus Plateau', 'oz-ghostflame-coast': 'Cerulean Coast', 'oa-taylew-2': 'Ancient Ruins of Rauh',
+  w30200560: 'Consecrated Snowfield', 'it-silver-scarab': 'Consecrated Snowfield', 'it-spelldrake-talisman-2': 'Consecrated Snowfield', g73020: 'Consecrated Snowfield', 'ob-greater-potentates-cookbook-11': 'Gravesite Plain', 'od-wyndham': 'Altus Plateau', 'oz-ghostflame-coast': 'Cerulean Coast', 'oa-taylew-2': 'Ancient Ruins of Rauh', 'e-hoslows-oath': 'Mountaintops of the Giants',
 };
 // What has to happen before you can stand there. The map card shows it as "You need".
 const MEDAL = 'Both halves of the Dectus Medallion for the Grand Lift. Or climb the Ruin-Strewn Precipice, at the north end of Liurnia.';
