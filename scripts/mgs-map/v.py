@@ -72,8 +72,8 @@ key('afghanistan', 'memento', A('Central Base Camp', 34, -14), 'Strangelove’s 
 key('afghanistan', 'man-on-fire', A('Yakho Oboo Supply Outpost', 28, 6), 'Man on Fire (Corpse)', 'Side Op 144. Clear the central yard, then look at the body beside the coffin.', 'The Furicorn uniform for D-Horse.', needs='Side Op 144')
 key('afghanistan', 'handkerchief', A('Aabe Shifap Ruins', -30, 14), 'Handkerchief', 'Finish Mission 40, the harder duel with Quiet.', 'The Sniper Wolf uniform for Quiet.', needs='Mission 40')
 key('mother-base', 'conch', M('R&D Platform', -52, -26), 'Conch Shell', 'Side Op 113, Eli’s Challenge. He waits on the upper level: night vision helps you see him. Beat him with your hands only.', 'The upgrade that lets your Fulton lift children.', needs='Side Op 113, after Mission 26')
-key('mother-base', 'emmerich', M('Command Platform', 60, 46), 'Emmerich’s Research Notes', 'Keep playing after Mission 43 until the scene where Emmerich leaves Mother Base.', 'Stealth Camo.', needs='After Mission 43', also='Huey stealth camo')
-key('mother-base', 'quiet-report', M('Medical Platform', 56, -26), 'Quiet’s Examination Report', 'Watch the scene where Quiet is questioned, or finish Mission 40.', 'The Gray XOF uniform for Quiet.', needs='Quiet is your buddy')
+key('mother-base', 'emmerich', M('Command Platform', 60, 46), 'Emmerich’s Research Notes', 'Keep playing after Mission 43. A later scene on Mother Base gives it to you.', 'Stealth Camo.', needs='After Mission 43', also='Huey stealth camo')
+key('mother-base', 'quiet-report', M('Medical Platform', 56, -26), 'Quiet’s Examination Report', 'A scene with Quiet on Mother Base gives it to you. Finishing Mission 40 does too.', 'The Gray XOF uniform for Quiet.', needs='Quiet is your buddy')
 
 # ---- prisoners: Side Ops 1 to 4 and 27 to 46 ----
 def pri(sheet, n, xy, where, how, gmp, needs): add(sheet, 'prisoner', f'so-{n:02d}', xy, f'Side Op {n:02d}: {where}', how, f'{gmp:,} GMP and the prisoner for your staff.', needs=needs, also='prisoner extraction side op')
@@ -245,3 +245,6 @@ mb('birthday', M('Command Platform', 62, -26), 'Your birthday', 'Fly home on the
 mb('box', M('Command Platform', -64, -6), 'Travel between platforms', 'Stand on a loading plate in a cardboard box and hold the action button, then pick a platform.', 'A quick trip instead of a long drive.', also='fast travel')
 mb('animals', M('Animal Conservation', 0, 44), 'Animal Conservation Platform', 'Fly here to see every animal you caught.', 'A walk among your animals. Reach it by helicopter.', also='zoo')
 mb('peace-walker', M('Quarantine Platform', 0, 44), 'Peace Walker Main Theme', 'In Mission 43, look in the basement.', 'A song for your iDroid.', needs='Mission 43', also='tape music')
+
+from v_video import attach
+attach(P)

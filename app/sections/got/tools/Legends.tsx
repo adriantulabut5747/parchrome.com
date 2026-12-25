@@ -1,6 +1,7 @@
 // Legends: the online co-op mode. What you need to play, the four modes, the four classes, and how gear levels work.
 import { useState } from 'react';
 import { Btn, Section, Seg, Tips } from '~/sections/aaa';
+import { withBase } from '~/shell/paths';
 import { ART, GotPage, sources } from '../core';
 import SRC from '../data/sources.json';
 
@@ -21,7 +22,7 @@ const MODES: [name: string, who: string, text: string][] = [
 export function Legends() {
   const [c, setC] = useState<Cls>('samurai'), k = CLASSES[c];
   return (
-    <GotPage title="Legends mode" art={ART('temple')} intro="The online co-op mode set in a spirit world from Japanese myth: what you need to play, the four modes and which class to pick." sources={sources(SRC.legends)}>
+    <GotPage title="Legends mode" art={ART('legends')} intro="The online co-op mode set in a spirit world from Japanese myth: what you need to play, the four modes and which class to pick." sources={sources(SRC.legends)}>
       <Section id="need" title="What you need" sub="Legends is the only part of the game that needs an account.">
         <ul className="got-armor">
           <li className="aa-box"><h3>On PS4 and PS5</h3><p>Online play, which Sony's own page says needs PlayStation Plus.</p></li>
@@ -35,11 +36,13 @@ export function Legends() {
       </Section>
       <Section id="class" title="Which class?" sub="Each class levels up on its own, so trying another one costs nothing.">
         <Seg label="Class" items={[['samurai', 'Samurai'], ['hunter', 'Hunter'], ['ronin', 'Ronin'], ['assassin', 'Assassin']] as const} value={c} pick={setC} />
-        <article className="aa-box got-stance" aria-live="polite">
+        <article className="aa-box got-stance got-cls" aria-live="polite">
+          <img src={withBase(`/aaa/ghost-of-tsushima/photos/legends-${c}.webp`)} alt={`The ${c} class, PlayStation's own art`} width="368" height="368" loading="lazy" decoding="async" />
           <header><small>{k.role}</small><h3>{c}</h3></header>
           <p>{k.tip}</p>
           <dl><div><dt>Skills</dt><dd>{k.skills}</dd></div><div><dt>Ultimate</dt><dd>{k.ult} When you have enough Resolve, press <Btn ps="L1+R1" pc="Shown_in_game" />.</dd></div></dl>
         </article>
+        <p className="aa-note got-gap">Class art: Sony Interactive Entertainment, from PlayStation's Legends page.</p>
       </Section>
       <Section id="ki" title="How you get stronger">
         <div className="got-four"><Tips tips={[

@@ -1,20 +1,29 @@
 # metal-gear status
 
-Last active: 2026-12-25 07:38 UTC
+Last active: 2026-12-25 08:06 UTC
 
 ## Done
 - Lobby for both games: banner, facts, PC needs, stores, photos, series order, where players stop, tips, tool and guide cards
-- Map for both games: V has 194 places on 3 boards, Delta has 255 on 7 boards. Every pin has the way there, what you get and a slot for a screenshot. Every frog and duck plays a video from its exact second
+- Map for both games: V has 194 places on 3 boards, Delta has 255 on 7 boards. Every pin has the way there, what you get and a slot for a screenshot. Every frog and duck in Delta, and every invoice, blueprint, key item and animal in V, plays a video from its exact second
 - All 16 Tools: boss rewards, clear it with no alert, S rank route, camo helper, secret radio numbers, unlocks, easter eggs, food list, gear, items, New Style or Legacy Style with Fox Hunt, trophies, save check, save files, fix my game, mods
 - All 17 Guides
-- tests/mgs.test.mjs (11 tests)
+- tests/mgs.test.mjs (11 tests), and our part of the README
+- The site search finds our places, camos, food and weapons by name
 - Prompt saved in docs/triple-a/prompts/metal-gear.md
 
+## /rate, Dec 25 (built site; 360, 390, 768, 970, 971, 1024, 1180, 1280, 1366, 1440 and 1920 wide, both games)
+- **10**: Lobby, the Tools page, No Alert Run, Boss Rewards, Camo Helper, Radio Numbers, Food List, Styles & Fox Hunt, S Rank Routes, Unlocks, Gear & Buddies, Easter Eggs, What Is It For, Trophies, Mods, Fix My Game, the Guides page and all 17 guides
+- **9**: Map. The boards are our own drawing, because Konami has no map picture to use, so a pin marks the place and the words and video give the exact spot
+- **9**: Save Check, because it is ticked by hand. Save Files, because the ready saves are still placeholders
+- Fixed on the way there: links in sentences with no underline, saves and mod facts left alone in a last row, items with no picture (11 small signs now), long map lists that never folded, a pin's video that opened out of sight on phones and took two taps, a link to one pin that could open the other game, two story spoilers on the map
+- Not seen here: YouTube's own player and its preview pictures, because this computer can't open them. The seconds were read from the chapters each channel wrote under its own video
+- **The other games:** the same pages built from main and from here, compared pixel by pixel on phone and PC. Still going, no change found so far
+
 ## Doing now
-- /rate on every page, and fixing what it finds
+- Test site update, then the final report
 
 ## Next
-- README part, all tests, test site, final report
+- Only Adrian's own files: screenshots (docs/triple-a/metal-gear-shots.md), one V save to read, and ready-made saves
 
 ## What I picked
 - Code in app/sections/mgs/ and app/routes/mgs/, class prefix `mg-`
@@ -29,7 +38,7 @@ Last active: 2026-12-25 07:38 UTC
 ## Notes for the others
 - **Two games on one page:** the Tekken 8 / Tekken 7 switch is a shared part, `GameTabs` with `useGameTab(game, ids)` in app/sections/aaa/GameTabs.tsx
 - **YouTube:** it opens in my browser tool, so the exact seconds on our pages were checked by hand
-- **One small change in the shared aaa.css:** a mod with four facts now shows them two by two on a tablet
+- **Small changes in the shared parts, for everybody:** a mod with four facts and a list of four saves now show two by two on a tablet. A map pin's "Watch the spot" starts the video with that one tap and brings it into view on phones (`<VideoAt auto>`)
 - **Before you push to gh-pages:** a fresh `npm run import-old` misses about 2,200 pictures that are on the test site today.
   Run `node scripts/fill-public.mjs` after it, before you build
 - After `import-old`, run `git checkout app/legacy/pages.json`: it rewrites that file

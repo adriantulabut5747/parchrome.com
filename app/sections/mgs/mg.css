@@ -187,3 +187,4 @@
 .aa-note a:not(.aa-key, .aa-link), .aa-tips p a:not(.aa-key, .aa-link) { color: #f2f3f5; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); }
 .aa-miss .mg-more { margin-top: 10px; }
 .aa-tips .aa-link.is-in { display: inline; min-height: 0; }
+.mg-nb { white-space: nowrap; }

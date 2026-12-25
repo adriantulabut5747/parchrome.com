@@ -2,9 +2,10 @@ ALL DONE
 
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 03:48 UTC
+Last active: 2026-12-25 07:44 UTC (test site update waits for the hourly limit, 08:25 UTC)
 
 ## Done
+- Dec 25, after the user asked for more pictures, icons and clarity: 17 Photo Mode pictures from Sucker Punch's PlayStation Blog gallery and the Legends art from PlayStation's Legends page, cut free of black bars and the "Captured on PS4 Pro" line. Every guide card and nearly every banner now has its own picture, 16 pictures sit inside the guides, the lobby gallery has 13, Legends shows each class. Each guide has its own menu icon, What Is It For has our own drawing of each material, and Stances shows each enemy's weapon. The map slots for exact places stay empty: no official picture shows one exact spot.
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
 - Made the shared branch triple-a from main (it wasn't there yet).
 - Research for every page, each fact checked in two places (notes kept outside the repo; facts go in app/sections/got/data with their sources).

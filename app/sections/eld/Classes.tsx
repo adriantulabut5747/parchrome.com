@@ -20,7 +20,7 @@ export function Eight({ v, max, base }: { v: readonly number[]; max: number; bas
     <dl className="eld-eight">
       {EIGHT.map((n, i) => (
         <div key={n} className={(base ? v[i] > base[i] : v[i] >= Math.max(13, Math.max(...v) - 2)) ? 'is-high' : ''}>
-          <dt>{n}</dt><dd>{v[i]}</dd><i aria-hidden="true"><u style={{ width: Math.min(100, (v[i] / max) * 100) + '%' }} /></i>
+          <dt>{n}</dt><dd>{v[i]}</dd><i aria-hidden="true"><u style={{ transform: `scaleX(${Math.min(1, v[i] / max)})` }} /></i>
         </div>
       ))}
     </dl>

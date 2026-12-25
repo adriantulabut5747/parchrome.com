@@ -1,5 +1,6 @@
 // The map, both games. Our own boards: Metal Gear Solid V's two countries and Mother Base (scripts/mgs-map/v.py) and
 // Snake Eater Delta area by area in story order (scripts/mgs-map/delta.py), with every place in data/map-*.json pinned.
+import { useEffect } from 'react';
 import { GameMap, Missable, Section, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
 import { HOME, MgPage, src, Tabs, useWhich, type Which } from './core';
 import { isTool } from './pages';
@@ -77,7 +78,10 @@ const COPY = {
 
 const SOURCES = {
   v: src(
-    ['PowerPyx: every collectible of The Phantom Pain', 'https://www.powerpyx.com/guide/metal-gear-solid-v-the-phantom-pain-collector-trophy-achievement-guide.html'], ['Gamepressure: delivery point invoices', 'https://www.gamepressure.com/mgs5thephantompain/delivery-point-invoices/z19a5b'],
+    ['PowerPyx: every collectible of The Phantom Pain', 'https://www.powerpyx.com/guide/metal-gear-solid-v-the-phantom-pain-collector-trophy-achievement-guide.html'],
+    ['PowerPyx on video: blueprints', 'https://www.youtube.com/watch?v=rY0XNSqRgjU'], ['PowerPyx on video: key items', 'https://www.youtube.com/watch?v=BxcoIXMCs4s'], ['PowerPyx on video: animals', 'https://www.youtube.com/watch?v=dEzPe4lioso'],
+    ['PowerPyx on video: invoices, Afghanistan', 'https://www.youtube.com/watch?v=Ub3E0GlVY0E'], ['PowerPyx on video: invoices, Africa', 'https://www.youtube.com/watch?v=p6YQsTkjZY4'],
+    ['Gamepressure: delivery point invoices', 'https://www.gamepressure.com/mgs5thephantompain/delivery-point-invoices/z19a5b'],
     ['Gamepressure: blueprints', 'https://gamepressure.com/mgs5thephantompain/blueprints/zd7d02'], ['Gamer Guides: blueprints', 'https://gamerguides.com/metal-gear-solid-v-the-phantom-pain/guide/extras-22/collectibles-16/blueprints-5'],
     ['Shacknews: all blueprint locations', 'https://shacknews.com/article/91102/metal-gear-solid-5-the-phantom-pain-all-the-blueprint-locations'], ['Gamepressure: key items', 'https://www.gamepressure.com/mgs5thephantompain/key-items/ze7d03'],
     ['Gamer Guides: cassette tapes', 'https://www.gamerguides.com/metal-gear-solid-v-the-phantom-pain/guide/extras-22/collectibles-16/cassette-tapes'], ['SegmentNext: cassette tapes', 'https://segmentnext.com/metal-gear-solid-5/items/cassette-tapes'], ['GameZone: all key items', 'https://gamezone.com/?p=112981'],
@@ -92,8 +96,11 @@ const SOURCES = {
 
 export function MapPage() {
   const [which, pick] = useWhich(), c = COPY[which];
+  // a shared link to one pin opens that pin's game, and a pin never follows you to the other game
+  useEffect(() => { const q = new URLSearchParams(location.search), pin = q.get('pin'); if (pin && !q.has('game')) pick(pin.startsWith('d-') ? 'delta' : 'v'); }, []);
+  const swap = (w: Which) => { const u = new URL(location.href); u.searchParams.delete('pin'); history.replaceState(history.state, '', u); pick(w); };
   return (
-    <MgPage title="The map" art={which === 'v' ? 'v7' : 'd4'} intro={c.intro} tabs={<Tabs which={which} pick={pick} />} sources={SOURCES[which]}>
+    <MgPage title="The map" art={which === 'v' ? 'v7' : 'd4'} intro={c.intro} tabs={<Tabs which={which} pick={swap} />} sources={SOURCES[which]}>
       <Section id="map" title={c.title} sub={c.sub}>
         <GameMap key={which} sheets={SHEETS[which]} kinds={KINDS[which]} pins={PINS[which]} />
         <p className="aa-note mg-mapnote">{c.note}</p>

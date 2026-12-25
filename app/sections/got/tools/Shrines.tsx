@@ -13,7 +13,7 @@ export function Shrines() {
   const [reg, setReg] = useState<(typeof REGIONS)[number]>('Izuhara');
   const list = SHRINES.filter(s => s.region.startsWith(reg));
   return (
-    <GotPage title="Shrine climbs" art={ART('temple')} intro="All 17 Shinto shrines: the way up, where they stand and the charm each one gives." sources={SOURCES}>
+    <GotPage title="Shrine climbs" art={ART('rope')} intro="All 17 Shinto shrines: the way up, where they stand and the charm each one gives." sources={SOURCES}>
       <Section id="rules" title="Before you climb" sub="The same few moves get you up every one.">
         <ul className="aa-tips got-rules">
           <li className="aa-box"><b>Follow the white cloth</b><p>Ledges you can grab and posts you can grapple are marked with white cloth. If you can’t see the way, look for it.</p></li>

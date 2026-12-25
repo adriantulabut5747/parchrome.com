@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 07:38 UTC
+Last active: 2026-12-25 08:05 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -26,7 +26,7 @@ Last active: 2026-12-25 07:38 UTC
 - Tools, where to go next: /elden-ring/tools/areas (34 areas in order with levels and ways in, early runes, bells and stones, Great Runes, how to start the expansion). The Map has 28 more pins for keys, bells and whetblades (1,039 in all)
 - Tools, the 100% checklist: /elden-ring/tools/checklist (all 42 achievements, then 2,307 things to beat, find and own)
 - Tools, the save check: /elden-ring/tools/save-check (reads ER0000.sl2 on the device, ticks every list and the map; compared with the open package on 170 characters, 0 differences)
-- Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (123 things from the bag)
+- Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (125 things from the bag)
 
 - Guides: /elden-ring/guides/ and 28 guides (first hours, hidden mechanics, common mistakes, 11 hard bosses, farming, co-op, starting the expansion, missables, 100% and more)
 - The Lobby has the newest guides, Before you start, Where players stop and the challenges
@@ -39,9 +39,13 @@ Last active: 2026-12-25 07:38 UTC
 - Test site updated 07:25 UTC: armor sets on the items page and the map (with an order by most poise), what to hit a boss with when it has no weakness, the plans for the last bosses behind the spoiler switch, and Metal Gear’s newest pages
 - The search at the top of the site finds Elden Ring bosses, quest characters, places and famous items by name (only my own lines in search.json)
 - The front board of the checklist has 12 parts now, so its rows are full on PC and phone
+- The Map has 71 more pins (1,788 in all): 27 Larval Tears, all 9 Deathroot, and every last smithing stone (22 normal, 15 somber) that is in the game’s tables and in a second map or guide. The save check ticks them too
+- Every one of the 1,788 pins now says what you get there: what a weapon, armor set, talisman or spell is and does, what a cookbook teaches, what a Crystal Tear is for, and what each puzzle part opens
+- The Lobby picture stands beside the words on small PCs (the light of the ring was under the text between 971 and 1366 wide)
+- Bosses page: a Must beat filter with the eight bosses nobody gets around, the three of the expansion, and who holds the Great Runes you need for the capital (each from two sources or more)
+- Upgrade stones on the areas page: set the level your weapon has and the one you want, and the table says how many of each stone are left to find (97 for a normal weapon from the start, 10 for a somber one; three sources agree)
 
 ## Doing now
-- Adding exact places for Larval Tears, Deathroot and the last smithing stones to the Map. Each one has to be in the game's tables and in a second map or guide
 - Looking at the new build on PC and phone, and rating each page
 
 ## Next
@@ -71,6 +75,8 @@ Last active: 2026-12-25 07:38 UTC
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
 - app/shell/phone-nav.css turns every svg inside `.is-back` by 90 degrees on phones. The photo viewer’s Previous photo arrow used that class, so it pointed down in all five games. It is `is-prev` now. The same rule still turns the back arrows of the seeds on the home page and of the ML skins; that code is on main, so I left it for g10.
 - The requirements table has no empty line on top on phones any more (all five games).
+- Two small looks in aaa.css, for all games: on a PC the top box of the save check has the count on the left and the note about the file on the right (it had an empty half), and the numbered mods of a ready pack are all the same height
+- For all games: a row of tabs that is swiped sideways now fades on both sides while there is more on both, and the map’s row of kinds on phones fades too (it had no hint that it goes on). Ghost, that was the one you named under your Map
 
 ## Not proven
 - The painter of The Sacred Tower: one source says it only shows after the Sealing Tree burns, no second one says so. Left out

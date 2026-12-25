@@ -100,7 +100,7 @@ def save(img, id):
   img.resize((1024, round(img.height * 1024 / img.width)), Image.LANCZOS).save(OUT / f'{id}-s.webp', quality=86, method=6)
 
 def done(pins, W, H, blocks, **k):
-  keep = ['id', 'kind', 'sheet', 'name', 'how', 'gets', 'needs', 'also', 'more', 'lose']
+  keep = ['id', 'kind', 'sheet', 'name', 'how', 'gets', 'needs', 'also', 'video', 'more', 'lose']
   return [{**{a: p[a] for a in keep if p.get(a)}, 'x': round(x / W, 4), 'y': round(y / H, 4)} for p, (x, y) in zip(pins, spread(pins, W, H, blocks, **k))]
 
 def place_names(names, taken, g, font, land, dist=58):

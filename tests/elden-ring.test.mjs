@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { near, price, total, up } from '../app/sections/eld/level.ts';
-import { hits, letter, somber } from '../app/sections/eld/power.ts';
+import { hits, letter, somber, stonesFor } from '../app/sections/eld/power.ts';
 
 const json = f => JSON.parse(readFileSync(new URL('../app/sections/eld/data/' + f, import.meta.url), 'utf8'));
 const T = json('ar.json'), GEAR = json('gear.json'), W = Object.fromEntries(GEAR.weapon.map(w => [w.n, w]));
@@ -22,6 +22,10 @@ test('a stat you are short of costs 40 percent', () => {
   assert.equal(short.ok, false); assert.ok(Math.abs(short.total - T.w['Uchigatana'][0][3][0] * 0.6) < 0.01);
 });
 test('levels and letters', () => { assert.equal(somber(25), 10); assert.equal(somber(0), 0); assert.equal(somber(12), 5); assert.equal(letter(175), 'S'); assert.equal(letter(0), ''); });
+test('upgrade stones: twelve of each kind and one at the end, 97 in all', () => {
+  assert.deepEqual(stonesFor(0, 25), [12, 12, 12, 12, 12, 12, 12, 12, 0, 1]);
+  assert.deepEqual(stonesFor(0, 3).slice(0, 2), [12, 0]); assert.deepEqual(stonesFor(4, 8).slice(0, 4), [0, 10, 6, 0]); assert.equal(stonesFor(24, 25).at(-1), 1); assert.ok(stonesFor(9, 9).every(n => !n));
+});
 test('runes for each level match both wikis', () => {
   assert.deepEqual([1, 2, 10, 50, 100, 150, 200, 300].map(price), [673, 689, 829, 15102, 61591, 153680, 306369, 853547]);
   assert.deepEqual([10, 50, 100, 150, 200, 300, 713].map(l => total(1, l)), [6667, 262472, 1997878, 7112459, 18253715, 72956252, 1692566842]);
@@ -117,11 +121,23 @@ test('a later quest step means the ones before it', async () => {
   q.s.forEach((s, i) => { if (!s.o && i < +late.split('-')[2]) assert.ok(got.has(`q-ranni-${i + 1}`), 'step ' + (i + 1)); });
 });
 test('no item is on the map twice', () => {
-  const ids = [...json('pins.json').map(p => p.id), ...json('gearpins.json').map(p => p[0]), ...json('books.json').pins.map(p => p[0])];
+  const ids = [...json('pins.json').map(p => p.id), ...json('gearpins.json').map(p => p[0]), ...json('books.json').pins.map(p => p[0]), ...json('rare.json').map(p => p[0])];
   assert.equal(new Set(ids).size, ids.length);
   // a legendary item's pin carries the item's own id, so one tick counts on the map, in the lists and in the save check
   const legends = json('pins.json').filter(p => p.kind === 'legend').map(p => p.id);
   assert.equal(legends.length, 17); for (const id of legends) assert.ok(IDS.f[id], id);
+});
+test('every pin says what you get', () => {
+  for (const p of json('pins.json')) assert.ok(p.gets, p.name);
+  for (const r of [...json('gearpins.json'), ...json('books.json').pins]) assert.ok(typeof r[7] === 'string' && r[7].length > 5 && !/undefined|None\b/.test(r[7]), r[5]);
+});
+test('every Larval Tear, Deathroot and last smithing stone has its pin and its mark in the save', () => {
+  const rows = json('rare.json'), n = kind => rows.filter(r => r[1] === kind).length, pins = new Set(json('pins.json').map(p => p.id)), quests = new Set(json('quests.json').map(q => q.id));
+  assert.deepEqual([n('larval'), n('deathroot'), n('stones')], [26, 9, 36]); // the Mimic Tear gives two tears, Senessax two stones
+  for (const [id, , , x, y, name, how, , more] of rows) {
+    assert.ok(IDS.f[id], id); assert.ok(x > 0 && x < 1 && y > 0 && y < 1, id); assert.ok(how.length > 30 && !/undefined|\.$/.test(how), name);
+    const [, pin, quest] = more?.[1].match(/pin=(.+)|quests#(.+)/) ?? []; if (pin) assert.ok(pins.has(pin), pin); if (quest) assert.ok(quests.has(quest), quest);
+  }
 });
 test('what you can carry matches both wikis', async () => {
   const { carry } = await import('../app/sections/eld/level.ts');
@@ -131,4 +147,11 @@ test('what you can carry matches both wikis', async () => {
 test('a file that is not a save is turned away', async () => {
   const { readSave } = await import('../app/sections/eld/save.ts');
   assert.throws(() => readSave(new ArrayBuffer(100))); assert.throws(() => readSave(new ArrayBuffer(0x1c00000)));
+});
+test('the bosses you must beat are in the list: eight, three in the expansion, and five who hold an early Great Rune', () => {
+  const src = readFileSync(new URL('../app/sections/eld/bossList.ts', import.meta.url), 'utf8'), { areas } = JSON.parse(readFileSync(new URL('../app/sections/eld/data/bosses.json', import.meta.url), 'utf8'));
+  const ids = name => src.match(new RegExp(`export const ${name} = new Set\\(\\[(.*?)\\]\\)`))[1].match(/b\d+/g), dlc = new Map(areas.flatMap(a => a.list.map(b => [b.id, !!a.dlc])));
+  const must = ids('MUST'), runes = ids('RUNES');
+  for (const id of [...must, ...runes]) assert.ok(dlc.has(id), id);
+  assert.deepEqual([must.filter(i => !dlc.get(i)).length, must.filter(i => dlc.get(i)).length, runes.length], [8, 3, 5]);
 });

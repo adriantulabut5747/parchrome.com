@@ -57,7 +57,10 @@ html, body { touch-action: pan-x pan-y; overscroll-behavior: contain; }
 .aa-key:disabled { opacity: 0.5; cursor: default; transform: none; box-shadow: none; }
 .aa-seg { position: relative; display: flex; gap: 2px; width: fit-content; max-width: 100%; min-height: 44px; padding: 4px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); overflow-x: auto; scrollbar-width: none; }
 .aa-seg::-webkit-scrollbar { display: none; }
-.aa-seg[data-more] { mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+/* a row that goes on fades on that side (useEdges in ui.tsx) */
+.aa-seg:is([data-back], [data-more]), .aa-kinds-l:is([data-back], [data-more]) { mask-image: linear-gradient(90deg, transparent, #000 var(--back, 0px), #000 calc(100% - var(--more, 0px)), transparent); }
+[data-back]:is(.aa-seg, .aa-kinds-l) { --back: 44px; }
+[data-more]:is(.aa-seg, .aa-kinds-l) { --more: 44px; }
 .aa-seg button { flex: none; min-height: 36px; padding: 0 14px; border-radius: 6px; color: #a9acb4; font: 600 13.5px/1 'Sora', sans-serif; white-space: nowrap; transition: color 0.15s, background-color 0.15s; }
 .aa-seg button:hover { color: #fff; }
 .aa-seg button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
@@ -304,7 +307,7 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 .aa-pack-in > p { margin-top: 8px; }
 .aa-pack ol { counter-reset: p; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 14px; }
 .aa-pack li { counter-increment: p; }
-.aa-pack li button { display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 0 12px; width: 100%; min-height: 58px; padding: 8px 14px 8px 10px; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); text-align: left; }
+.aa-pack li button { display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 0 12px; width: 100%; height: 100%; min-height: 58px; padding: 8px 14px 8px 10px; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); text-align: left; }
 .aa-pack li button::before { content: counter(p); grid-row: span 2; font: 800 17px/1 'Oxanium', sans-serif; text-align: center; color: var(--lb-red-text); }
 .aa-pack li b { font-size: 14px; line-height: 1.3; }
 .aa-pack li small { grid-column: 2; font-size: 12.5px; line-height: 1.4; color: var(--dim); }
@@ -397,7 +400,7 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 :is(.aa-pin-in, .aa-pin-more) :is(.aa-shot, .aa-miss) { margin-bottom: 10px; }
 :is(.aa-pin-in, .aa-pin-more) .aa-vid { max-width: 420px; margin-top: 14px; }
 .aa-pin-i ~ h3 { min-height: 24px; } .aa-pin-i ~ h3 + * { clear: left; }
-@media (max-width: 970px) { .aa-pin-v:not(.is-on) { display: none; } } @media (min-width: 971px) { .aa-pin-w { display: none; } }
+@media (max-width: 970px) { .aa-pin-v { display: none; } } @media (min-width: 971px) { .aa-pin-w { display: none; } }
 .aa-pin-k { display: flex; gap: 8px; padding: 12px 14px 14px; }
 .aa-pin-k .aa-key { flex: 1; padding: 0 10px; }
 .aa-pins { margin-top: 34px; }
@@ -576,6 +579,11 @@ img.aa-index-i { width: 42px; height: 42px; margin-left: -2px; }
   .aa-save-top { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; }
   .aa-save-top > [aria-live] { grid-column: 1 / -1; }
   .aa-save-top > [aria-live]:empty { display: none; }
+  /* with a note on where the file is, the count takes the whole width and the note stands beside the button */
+  .aa-save-top:has(.aa-save-w) { grid-template-columns: minmax(0, 1fr); }
+  .aa-save-pick:has(.aa-save-w) { display: grid; grid-template: auto 1fr / minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0 32px; align-items: start; justify-items: start; }
+  .aa-save-pick > .aa-save-w { grid-area: 1 / 2 / span 2; justify-self: stretch; margin-top: 0; }
+  .aa-save-w > :first-child { margin-top: 0; }
 }
 @container aa (max-width: 1100px) {
   .aa-hero-in { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 28px; }
@@ -672,6 +680,7 @@ img.aa-index-i { width: 42px; height: 42px; margin-left: -2px; }
   .aa-view-go.is-prev { left: calc(50% - 58px); }
   /* a pin opens over the foot of the map */
   .aa-pin { inset: auto 8px 8px; width: auto; max-height: 64%; animation-name: aa-up; }
+  .aa-pin:has(.aa-vid) { max-height: max(64%, 332px); } /* the whole player shows on a small phone */
   .aa-sheet, .aa-sheet.is-wide { inset: auto 0 0; width: 100vw; max-width: none; max-height: 86dvh; margin: 0; border-radius: 14px 14px 0 0; border-width: 2px 0 0; animation-name: aa-up !important; }
   .aa-sheet-in { padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); }
 }

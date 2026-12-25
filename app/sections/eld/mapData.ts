@@ -7,6 +7,7 @@ import { CLIPS } from './clips';
 import GEAR from './data/gearpins.json';
 import { BEAT } from './guides/list';
 import RAW from './data/pins.json';
+import RARE from './data/rare.json';
 import { FROM, PLATE } from './data';
 
 const sheet = (id: string, name: string, file: string, w: number, h: number, sea: string, fill: MapSheet['fill']): MapSheet =>
@@ -48,6 +49,12 @@ export const KINDS: MapKind[] = [
   { id: 'ash', name: 'Revered Spirit Ashes', on: true, color: '#4a7f93', d: 'M12 3a7 7 0 0 0-7 7v11l2.5-2 2.3 2L12 19l2.2 2 2.3-2 2.5 2V10a7 7 0 0 0-7-7z',
     about: 'All 25, on 23 pins because two places give two. They make your spirits and Torrent stronger in the Land of Shadow.' },
   { id: 'crystal', name: 'Crystal Tears', color: '#3c8f86', d: 'M12 2l5 5v8l-5 7-5-7V7z', about: 'What you mix in the Flask of Wondrous Physick. These 20 lie at a place of their own. Bosses drop the other 17, so look at their pins.' },
+  { id: 'larval', name: 'Larval Tears', color: '#77709c', d: 'M12 2c4 5 6 8 6 12a6 6 0 0 1-12 0c0-4 2-7 6-12zm0 8.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',
+    about: '27 in one journey: 18 in the main game, and 9 in the Land of Shadow that only show at night. One tear lets Rennala give you all your levels to spend again.' },
+  { id: 'deathroot', name: 'Deathroot', color: '#6b7a35', d: 'M11 2h2v5l4-3 1 1.500-5 4.500v3l6 2 2 6h-2l-1.500-4.500L13 14v8h-2v-8l-4.500 2.500L5 21H3l2-6 6-2v-3L6 5.500 7 4l4 3z',
+    about: 'All 9. Gurranq in the Bestial Sanctum gives you something for each one, and an Ancient Dragon Smithing Stone for the last.' },
+  { id: 'stones', name: 'Last smithing stones', color: '#a2583a', d: 'M8 3h8l5 7-4 11H7L3 10zM9 6l-2.500 4H11l1.500-4z',
+    about: 'The Ancient Dragon Smithing Stones that take a normal weapon to +25, and the Somber ones that take a special weapon to +10. Here are 22 and 15, each one found in two places.' },
   { id: 'book', name: 'Cookbooks and scrolls', color: '#94603a', d: 'M4 4h7a2 2 0 0 1 1 1 2 2 0 0 1 1-1h7v15h-7l-1 1-1-1H4z', about: 'The ones you pick up yourself. Merchants sell the rest, so look at their pins.' },
   // The gear with a place of its own. What a boss, a merchant or a quest gives stands at that pin instead, and in the item list.
   { id: 'weapon', name: 'Weapons and shields', color: '#7d828c', d: 'M20 3c.6 8-4.5 14-12.5 15.5L5 21l-2-2 2.500-2.500C13 15 17 10 20 3z', about: 'The ones you pick up at a place of their own. The 9 legendary ones have their own filter, and the item list has the rest.' },
@@ -60,12 +67,20 @@ export const KINDS: MapKind[] = [
 
 // Words between two ¦ marks tell part of the story, so the Spoiler switch covers them.
 const hush = (s: string) => s.split('¦').map((w, i) => (i % 2 ? createElement(Hush, { key: i, children: w }) : w));
-const item = (name: string): MapPin['more'] => ['What it needs', '/elden-ring/tools/items?q=' + encodeURIComponent(name)];
-const gear = (GEAR as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, pic: number][])
-  .map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind: kind === 'ash' ? 'warash' : kind, sheet, x, y, name, how: how + '.', more: item(name) }));
-const books = (BOOKS.pins as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, pic: number][]).map(([id, kind, sheet, x, y, name, how]): MapPin => ({ id, kind, sheet, x, y, name, how: how + '.' }));
+const item = (name: string): MapPin['more'] => ['See it in the item list', '/elden-ring/tools/items?q=' + encodeURIComponent(name)];
+const gear = (GEAR as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, gets: string][])
+  .map(([id, kind, sheet, x, y, name, how, gets]): MapPin => ({ id, kind: kind === 'ash' ? 'warash' : kind, sheet, x, y, name, how: how + '.', gets, more: item(name) }));
+const books = (BOOKS.pins as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, gets: string][]).map(([id, kind, sheet, x, y, name, how, gets]): MapPin => ({ id, kind, sheet, x, y, name, how: how + '.', gets }));
+// Larval Tears, Deathroot and the last smithing stones. A row adds its own reward or link only where it differs from its kind's.
+const RARE_GIVES: Record<string, [gets: string, more: MapPin['more']]> = {
+  larval: ['A Larval Tear. Give it to Rennala to spend all your levels again', ['Builds to change to', '/elden-ring/tools/builds']],
+  deathroot: ['A Deathroot for Gurranq', ['What Gurranq gives you for it', '/elden-ring/tools/quests#gurranq']],
+  stones: ['The last step for one weapon', ['How high each stone goes', '/elden-ring/tools/areas#stones']],
+};
+const rare = (RARE as unknown as [id: string, kind: string, sheet: string, x: number, y: number, name: string, how: string, gets?: string | null, more?: [string, string]][])
+  .map(([id, kind, sheet, x, y, name, how, gets, more]): MapPin => ({ id, kind, sheet, x, y, name, how: how + '.', gets: gets ?? RARE_GIVES[kind][0], more: more ?? RARE_GIVES[kind][1] }));
 const beat = (p: MapPin): MapPin => (p.kind === 'legend' ? { ...p, more: item(p.name) } : BEAT[p.id] ? { ...p, more: ['The whole fight, move by move', '/elden-ring/guides/' + BEAT[p.id]] } : p);
-const ALL = [...(RAW as MapPin[]).map(p => beat(typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p)), ...gear, ...books];
+const ALL = [...(RAW as MapPin[]).map(p => beat(typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p)), ...gear, ...books, ...rare];
 
 // The part of the game a pin is in: what its own row says, or the part of the grace its words name, or else of the nearest
 // grace. A few bosses stand closer to a grace of the next part, so they have their own line. The parts stand in the
@@ -82,7 +97,7 @@ const OWN: Record<string, string> = {
   b19000800: 'Leyndell, Ashen Capital', b34140850: 'Leyndell, Royal Capital', b30200800: 'Consecrated Snowfield', b1050570800: 'Mountaintops of the Giants', b2046400800: 'Charo’s Hidden Grave', b43010800: 'Jagged Peak', b41000800: 'Gravesite Plain',
   b43000800: 'Gravesite Plain', b2050470800: 'Scaduview', b2050480860: 'Scaduview', b1039500800: 'Altus Plateau', b2052430800: 'Abyssal Woods', b1050560800: 'Consecrated Snowfield', b40000800: 'Scadu Altus', b31110800: 'Caelid',
   n1035450700: 'Liurnia of the Lakes', 'iw-crystal-staff': 'Liurnia of the Lakes', 'im-terra-magica': 'Liurnia of the Lakes', 'iw-bolt-of-gransax': 'Leyndell, Royal Capital', 'it-erdtrees-favor-2': 'Leyndell, Ashen Capital', 'iw-golden-epitaph': 'Capital Outskirts', 'it-crucible-feather-talisman': 'Capital Outskirts',
-  w30200560: 'Consecrated Snowfield', 'it-silver-scarab': 'Consecrated Snowfield', 'it-spelldrake-talisman-2': 'Consecrated Snowfield', g73020: 'Consecrated Snowfield', 'ob-greater-potentates-cookbook-11': 'Gravesite Plain',
+  w30200560: 'Consecrated Snowfield', 'it-silver-scarab': 'Consecrated Snowfield', 'it-spelldrake-talisman-2': 'Consecrated Snowfield', g73020: 'Consecrated Snowfield', 'ob-greater-potentates-cookbook-11': 'Gravesite Plain', 'od-wyndham': 'Altus Plateau', 'oz-ghostflame-coast': 'Cerulean Coast', 'oa-taylew-2': 'Ancient Ruins of Rauh',
 };
 // What has to happen before you can stand there. The map card shows it as "You need".
 const MEDAL = 'Both halves of the Dectus Medallion for the Grand Lift. Or climb the Ruin-Strewn Precipice, at the north end of Liurnia.';

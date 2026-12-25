@@ -1222,79 +1222,79 @@
           {
             "name": "Before You Start",
             "link": "/ghost-of-tsushima/guides/before-you-start",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12\"/>",
             "sub": "Short tips with no spoilers."
           },
           {
             "name": "The First Hours",
             "link": "/ghost-of-tsushima/guides/first-hours",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M3 17.5h18M6.5 17.5a5.5 5.5 0 0 1 11 0M12 5v3M5 9.5l2 1.5M19 9.5 17 11M8 21h8\"/>",
             "sub": "What to do and unlock first in Izuhara."
           },
           {
             "name": "Hidden Tips",
             "link": "/ghost-of-tsushima/guides/hidden-tips",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.8.6 1.5 1.6 1.5 2.6v.5h4v-.5c0-1 .7-2 1.5-2.6A6 6 0 0 0 12 3z\"/>",
             "sub": "What the game never tells you."
           },
           {
             "name": "Fastest 100%",
             "link": "/ghost-of-tsushima/guides/fastest-100",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M12 21a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM12 10v3.5l2.5 2M10 2.5h4M12 2.5v3M18 6.5l1.5-1.5\"/>",
             "sub": "The order that wastes nothing."
           },
           {
             "name": "Lethal Difficulty",
             "link": "/ghost-of-tsushima/guides/lethal",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M12 3a7.5 7.5 0 0 0-7.5 7.5c0 2.5 1.2 4.3 3 5.4V20h9v-4.1c1.8-1.1 3-2.9 3-5.4A7.5 7.5 0 0 0 12 3zM8.5 11a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0zM12.5 11a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0zM10.5 20v-2.5M13.5 20v-2.5\"/>",
             "sub": "What changes and how to survive it."
           },
           {
             "name": "Hardest Goals",
             "link": "/ghost-of-tsushima/guides/where-players-stop",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M2.5 20 9 8.5l3.5 6 2.5-3.5 6.5 9zM9 8.5V3l4.5 1.5L9 6\"/>",
             "sub": "The hard spots, by the numbers."
           },
           {
             "name": "Iki Island",
             "link": "/ghost-of-tsushima/guides/iki-island",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M2.5 18.5c2.4 1.5 4.6 1.5 7 0s4.6-1.5 7 0 3.6 1.4 5 .5M5.5 15.5 9.5 8l3 4.5 2-2.5 4 5.5\"/>",
             "sub": "When Iki opens and what to bring."
           },
           {
             "name": "Early Mistakes",
             "link": "/ghost-of-tsushima/guides/common-mistakes",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M12 3.5 21.5 20h-19zM12 9.5v5M12 17v.5\"/>",
             "sub": "What new players get wrong."
           },
           {
             "name": "Coming Back",
             "link": "/ghost-of-tsushima/guides/coming-back",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M9 4.5 4 9.5l5 5M4 9.5h10a5.5 5.5 0 0 1 0 11h-4\"/>",
             "sub": "A story recap and the controls again."
           },
           {
             "name": "Photo Mode",
             "link": "/ghost-of-tsushima/guides/photo-mode",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M3.5 7.5h4L9 5h6l1.5 2.5h4V19h-17zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z\"/>",
             "sub": "The settings and the places to shoot."
           },
           {
             "name": "New Game+",
             "link": "/ghost-of-tsushima/guides/new-game-plus",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M20 12a8 8 0 1 1-2.3-5.6M20 3.5V8h-4.5M12 9v6M9 12h6\"/>",
             "sub": "What carries over and what is new."
           },
           {
             "name": "Best Skills",
             "link": "/ghost-of-tsushima/guides/ghost-weapons",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M12 2.5 15 9l-3 8.5L9 9zM12 17.5v3M9 21h6\"/>",
             "sub": "What to unlock first and why."
           },
           {
             "name": "Tales and Allies",
             "link": "/ghost-of-tsushima/guides/tales-and-allies",
-            "icon": "<path d=\"M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6\"/>",
+            "icon": "<path d=\"M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 20c.4-3.4 2.4-5.5 5.5-5.5 1.6 0 2.9.6 3.8 1.6M21.5 20c-.4-3.4-2.4-5.5-5.5-5.5s-5.1 2.1-5.5 5.5\"/>",
             "sub": "Every ally story and its reward."
           }
         ]

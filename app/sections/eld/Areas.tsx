@@ -4,12 +4,15 @@ import { Hush, Icon, Page, Section, Seg, Steps, Tips, to, useTicks } from '~/sec
 import { BELLS, GREAT, HAVE, inArea, LANDS, pinName, RUNES, SHADOW, STONES, WHET, type Area } from './areaList';
 import { mapPin, PinGo, Row, Tick } from './bits';
 import { CHECKED, ELD } from './data';
+import { somber, stonesFor } from './power';
+import { Stepper } from './Stepper';
 
 const SOURCES = [
   ['Elden Ring Wiki: levels for each place', 'https://eldenring.wiki.gg/wiki/Recommended_Level_by_Location'], ['Dot Esports: route and boss order', 'https://dotesports.com/general/news/best-progression-route-and-boss-order-in-elden-ring'], ['Gamer Tweak: levels', 'https://gamertweak.com/recommended-level-elden-ring'], ['Charlie Intel: route and blessing levels', 'https://charlieintel.com/games/elden-ring-progression-best-route-recommended-levels-311691'],
   ['GamesRadar: how to reach each expansion area', 'https://www.gamesradar.com/games/action-rpg/shadow-of-the-erdtree-unlock-map-regions-areas'], ['GGRecon: the expansion’s areas', 'https://ggrecon.com/guides/elden-ring-shadow-of-the-erdtree-areas'], ['Upcomer: the way around Stormveil', 'https://upcomer.com/how-to-skip-the-margit-and-godrick-boss-fights-in-elden-ring'],
   ['PC Gamer: runes', 'https://www.pcgamer.com/uk/elden-ring-rune-farm-guide/'], ['Push Square: runes', 'https://www.pushsquare.com/guides/elden-ring-best-locations-to-farm-runes-to-level-up-fast'], ['GameSpot: early runes', 'https://gamespot.com/articles/elden-ring-best-early-rune-farming-areas-to-level-up-fast/1100-6501200/'], ['Beebom: runes', 'https://beebom.com/elden-ring-rune-farm-locations/amp/'],
   ['RPG Site: Great Runes', 'https://www.rpgsite.net/feature/12451-elden-ring-great-runes-rune-arc-how-to-equip-a-great-rune-to-power-up'], ['Windows Central: stones and bells', 'https://www.windowscentral.com/elden-ring-list-smithing-stone-and-bell-bearing-locations'], ['GameSpot: how to upgrade weapons', 'https://www.gamespot.com/articles/elden-ring-how-to-upgrade-weapons/1100-6501026/'],
+  ['Elden Ring Wiki: how many stones', 'https://eldenring.wiki.gg/wiki/Smithing_Stones'], ['PC Gamer: smithing stones', 'https://www.pcgamer.com/where-to-get-smithing-stones-elden-ring'],
   ['PowerPyx: smithing bells', 'https://www.powerpyx.com/elden-ring-all-smithing-stone-miners-bell-bearing-locations/'], ['PowerPyx: somber bells', 'https://www.powerpyx.com/elden-ring-all-somberstone-miners-bell-bearing-locations/'], ['Gamepur: whetblades', 'https://www.gamepur.com/guides/all-whetblades-in-elden-ring-and-where-to-find-them'],
   ['PlayStation Blog: tips for the expansion', 'https://blog.playstation.com/2024/06/20/elden-ring-shadow-of-the-erdtree-5-spoiler-free-tips/'],
 ] as const;
@@ -75,6 +78,29 @@ function Bells() {
   return <><Seg label="Which bells" items={BELLS.map((x, i) => [String(i), x.name] as const)} value={at} pick={setAt} /><div className="eld-gap"><Things key={at} list={b.list} /></div></>;
 }
 
+/** How many stones a weapon still needs, from the level it has to the one you want. */
+function Stones() {
+  const [now, setNow] = useState(0), [goal, setGoal] = useState(25), a = somber(now), b = somber(goal), need = stonesFor(now, goal);
+  const cell = (n: number, to: number) => (n ? <><b>{n}</b> <small>to +{to}</small></> : <span className="eld-no">0</span>);
+  return (
+    <div className="eld-calc">
+      <div className="eld-mine">
+        <Stepper name="Your weapon" value={now} min={0} max={24} set={v => { setNow(v); setGoal(g => Math.max(v + 1, g)); }} say={'Somber +' + a} />
+        <Stepper name="The level you want" value={goal} min={now + 1} max={25} set={setGoal} say={'Somber +' + b} />
+      </div>
+      <div className="aa-box eld-stones"><table>
+        <thead><tr><th scope="col">Stone</th><th scope="col">Normal weapon</th><th scope="col">Somber weapon</th></tr></thead>
+        <tbody>{STONES.map((n, i) => (
+          <tr key={n} className={need[i] || (i >= a && i < b) ? '' : 'is-off'}>
+            <th scope="row">{i < 9 ? `Smithing Stone [${n}]` : `${n} Smithing Stone`}</th><td>{i === 8 ? <span className="eld-no">not used</span> : cell(need[i], i === 9 ? 25 : Math.min(goal, i * 3 + 3))}</td><td>{cell(i >= a && i < b ? 1 : 0, i + 1)}</td>
+          </tr>
+        ))}</tbody>
+        <tfoot><tr><th scope="row">All together</th><td><b>{need.reduce((x, y) => x + y)}</b></td><td><b>{Math.max(0, b - a)}</b></td></tr></tfoot>
+      </table></div>
+    </div>
+  );
+}
+
 export function Areas() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} noButtons title="Where to go next" art="/aaa/elden-ring/photos/stormveil.webp" intro="Every area in the order most players can handle it, with a level and a weapon to aim for. Plus early runes and upgrade stones." sources={SOURCES}>
@@ -84,11 +110,8 @@ export function Areas() {
         <p className="aa-note">A Gold-Pickled Fowl Foot adds 30% to the runes you get for a few minutes. The <a className="aa-link" {...to('/elden-ring/tools/items?q=gold scarab')}>Gold Scarab</a> adds 20% for as long as you wear it. Use both.</p>
       </Section>
       <Section id="stones" title="Upgrade stones" sub="Twelve of a kind is a lot to find. Get the bells, and the shop at Roundtable Hold sells them to you.">
-        <div className="aa-box eld-stones"><table>
-          <thead><tr><th scope="col">Stone</th><th scope="col">Normal weapons to</th><th scope="col">Somber weapons to</th></tr></thead>
-          <tbody>{STONES.map(([n, a, b]) => <tr key={n}><th scope="row">{/\d/.test(n) ? `Smithing Stone [${n}]` : `${n} Smithing Stone`}</th><td>{a || <span className="eld-no">not used</span>}</td><td>{b}</td></tr>)}</tbody>
-        </table></div>
-        <p className="aa-note">Somber weapons use Somber Smithing Stones, one for each level. The table in the Church of Elleh goes up to +3. Hewg at Roundtable Hold does the rest.</p>
+        <Stones />
+        <p className="aa-note">Somber weapons use Somber Smithing Stones, one for each level. The anvil in the Church of Elleh goes up to +3. Hewg at Roundtable Hold does the rest. The Ancient Dragon ones have <a className="aa-link" {...to('/elden-ring/map?kind=stones')}>their own pins on the map</a>.</p>
         <div className="eld-gap"><Bells /></div>
       </Section>
       <Section id="whetblades" title="Whetblades" sub="They change what a normal weapon grows with. Magic for a mage, Heavy for a strong arm, Blood for bleed."><Things list={WHET} /></Section>

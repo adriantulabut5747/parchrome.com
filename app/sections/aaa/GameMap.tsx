@@ -8,7 +8,7 @@ import { useBackClose } from '~/shell/useBackClose';
 import { Missable } from './Missable';
 import { Shot, useShot } from './Shot';
 import { useTicks } from './store';
-import { Fold, forgetScroll, Icon, isCalm, Key, matches, None, Search, Seg, to } from './ui';
+import { Fold, forgetScroll, Icon, isCalm, Key, matches, None, Search, Seg, to, useEdges } from './ui';
 import { Peek, VideoAt, type Clip } from './VideoAt';
 
 export interface MapSheet { id: string; name: string; /** The picture, up to 4096 wide. */ src: string; /** The same at about 1024 wide: shown at once, and on its own until somebody zooms in. */ small?: string; /** Size of `src` in pixels. */ w: number; h: number; credit: string; href?: string; /** The colour around the picture. */ sea?: string; /** Opens filling the box, as near to this point as the edges allow, and not as the whole picture with bars around it. For pictures that are small on a phone. */ fill?: { x: number; y: number }; /** The id of the sheet this is another look of (streets for satellite): it shows the same pins. */ as?: string }
@@ -228,6 +228,8 @@ export function GameMap({ sheets, kinds, pins, most }: { sheets: readonly MapShe
     addEventListener('popstate', go); return () => removeEventListener('popstate', go);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEdges(legend, kinds.length); // on phones the kinds are a row to swipe
+
   // ---- the whole screen: the same box in the browser's top layer ----
   const stage = useRef<HTMLDivElement>(null);
   useBackClose(full, () => setFull(false));
@@ -298,15 +300,16 @@ const More = ({ p }: { p: MapPin }) => <>
 </>;
 
 function PinCard({ p, k, done, toggle, close }: { p: MapPin; k: MapKind; done: boolean; toggle: () => void; close: () => void }) {
-  const [watch, setWatch] = useState(false), shot = useShot()(p.shot);
+  const [watch, setWatch] = useState(false), shot = useShot()(p.shot), inside = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (watch) inside.current!.scrollTop = 1e4; }, [watch]);  // on a phone the player opens below the words
   return (
     <div className="aa-box aa-pin" role="region" aria-label={p.name}>
       <button type="button" className="aa-x" aria-label="Close" onClick={close}><Icon n="x" /></button>
-      <div className="aa-pin-in">
+      <div className="aa-pin-in" ref={inside}>
         {k.icon && <img className="aa-pin-i" src={withBase(k.icon)} alt="" width="48" height="48" decoding="async" />}<small style={{ color: 'var(--lb-ivory)' }}>{k.name}</small><h3>{p.name}</h3>
         {shot && <Shot name={p.shot!} alt={p.name} />}
         <More p={p} />
-        {p.video && <div className={watch ? 'aa-pin-v is-on' : 'aa-pin-v'}><VideoAt {...p.video} /></div>}
+        {p.video && (watch ? <VideoAt {...p.video} auto /> : <div className="aa-pin-v"><VideoAt {...p.video} /></div>)}
       </div>
       <div className="aa-pin-k"><Key red={!done} icon="check" pressed={done} onClick={toggle}>{done ? 'Found' : 'Found it'}</Key>{p.video && !watch && <Key className="aa-pin-w" onClick={() => setWatch(true)}>Watch the spot</Key>}</div>
     </div>

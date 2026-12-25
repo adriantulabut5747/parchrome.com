@@ -15,9 +15,9 @@ function Still({ id, poster, size = 'sddefault' }: { id: string; poster?: string
 }
 const PLAY = <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></i>;
 
-/** `wide` = the sharpest picture, for one that fills the page. `now` = it plays at once. */
-export function VideoAt({ id, at = 0, end, by, title, poster, wide, now = false }: Clip & { poster?: string; wide?: boolean; now?: boolean }) {
-  const [on, play] = useState(now);
+/** `wide` = the sharpest picture, for one that fills the page. `auto` = the tap that opened it already asked for it, so it plays at once. */
+export function VideoAt({ id, at = 0, end, by, title, poster, wide, auto }: Clip & { poster?: string; wide?: boolean; auto?: boolean }) {
+  const [on, play] = useState(!!auto);
   return (
     <figure className="aa-vid">
       <div className="aa-vid-box">
@@ -35,7 +35,7 @@ export function VideoAt({ id, at = 0, end, by, title, poster, wide, now = false 
 export function useClip(clip: Clip, under?: ReactNode): [() => void, ReactNode] {
   const [open, setOpen] = useState(false), [here, setHere] = useState(false), t = useRef(0);
   const close = () => { setOpen(false); t.current = window.setTimeout(() => setHere(false), 350); }; // gone for good once it has slid away, so the sound stops
-  return [() => { clearTimeout(t.current); setHere(true); setOpen(true); }, here && <Sheet open={open} close={close} label={clip.title} wide><VideoAt {...clip} wide now />{under && <div className="aa-peek-t">{under}</div>}</Sheet>];
+  return [() => { clearTimeout(t.current); setHere(true); setOpen(true); }, here && <Sheet open={open} close={close} label={clip.title} wide><VideoAt {...clip} wide auto />{under && <div className="aa-peek-t">{under}</div>}</Sheet>];
 }
 /** A small picture of a video for a row in a list. A tap opens the video over the page, with `children` under it. */
 export function Peek({ clip, children, className = '' }: { clip: Clip; children?: ReactNode; className?: string }) {

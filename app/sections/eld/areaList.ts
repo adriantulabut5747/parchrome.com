@@ -95,7 +95,8 @@ export const RUNES: { n: string; pin: string; when: string; get: string; how: st
 ];
 
 /** What each stone does, normal weapons first and somber ones after. */
-export const STONES = [['1', '+3', '+1'], ['2', '+6', '+2'], ['3', '+9', '+3'], ['4', '+12', '+4'], ['5', '+15', '+5'], ['6', '+18', '+6'], ['7', '+21', '+7'], ['8', '+24', '+8'], ['9', '', '+9'], ['Ancient Dragon', '+25', '+10']] as const;
+/** The upgrade stones in order. The last one is the Ancient Dragon's. */
+export const STONES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Ancient Dragon'] as const;
 const pins = (test: (p: Pin) => boolean) => (RAW as (Pin & { how: string; gets?: string })[]).filter(test);
 export const BELLS = [['Normal weapons', 'ksmith-'], ['Somber weapons', 'ksomber-'], ['Spirit ashes', 'kglove-'], ['Special spirit ashes', 'kghost-']].map(([name, at]) => ({ name, list: pins(p => p.id.startsWith(at)) }));
 export const WHET = ['kwhetstone', 'kiron-whetblade', 'kglint-whetblade', 'khot-whetblade', 'ksacred-whetblade', 'kblack-whetblade'].map(id => pins(p => p.id === id)[0]);
