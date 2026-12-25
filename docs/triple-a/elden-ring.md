@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 08:05 UTC
+Last active: 2026-12-25 08:14 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -24,7 +24,7 @@ Last active: 2026-12-25 08:05 UTC
 - Tools, best builds: /elden-ring/tools/builds (six builds at three points, every pick checked against the stats of its stage)
 - The test site has all nine tool pages (hollow-knight’s update at 01:44)
 - Tools, where to go next: /elden-ring/tools/areas (34 areas in order with levels and ways in, early runes, bells and stones, Great Runes, how to start the expansion). The Map has 28 more pins for keys, bells and whetblades (1,039 in all)
-- Tools, the 100% checklist: /elden-ring/tools/checklist (all 42 achievements, then 2,307 things to beat, find and own)
+- Tools, the 100% checklist: /elden-ring/tools/checklist (all 42 achievements, then 2,347 things to beat, find and own)
 - Tools, the save check: /elden-ring/tools/save-check (reads ER0000.sl2 on the device, ticks every list and the map; compared with the open package on 170 characters, 0 differences)
 - Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (125 things from the bag)
 
@@ -40,10 +40,11 @@ Last active: 2026-12-25 08:05 UTC
 - The search at the top of the site finds Elden Ring bosses, quest characters, places and famous items by name (only my own lines in search.json)
 - The front board of the checklist has 12 parts now, so its rows are full on PC and phone
 - The Map has 71 more pins (1,788 in all): 27 Larval Tears, all 9 Deathroot, and every last smithing stone (22 normal, 15 somber) that is in the game’s tables and in a second map or guide. The save check ticks them too
-- Every one of the 1,788 pins now says what you get there: what a weapon, armor set, talisman or spell is and does, what a cookbook teaches, what a Crystal Tear is for, and what each puzzle part opens
+- Every pin now says what you get there: what a weapon, armor set, talisman or spell is and does, what a cookbook teaches, what a Crystal Tear is for, and what each puzzle part opens
 - The Lobby picture stands beside the words on small PCs (the light of the ring was under the text between 971 and 1366 wide)
 - Bosses page: a Must beat filter with the eight bosses nobody gets around, the three of the expansion, and who holds the Great Runes you need for the capital (each from two sources or more)
 - Upgrade stones on the areas page: set the level your weapon has and the one you want, and the table says how many of each stone are left to find (97 for a normal weapon from the start, 10 for a somber one; three sources agree)
+- Gestures: the 40 you can learn are in the checklist and the save check, and 37 have a pin of their own on the Map (1,825 in all). Their mark in the save stands in the same place on all 170 sample characters
 
 ## Doing now
 - Looking at the new build on PC and phone, and rating each page
