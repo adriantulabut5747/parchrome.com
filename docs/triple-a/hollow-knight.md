@@ -14,9 +14,6 @@ Last active: 2026-12-25 02:45 UTC. Everything is done.
 - Lobby with the shared banner, tips, where players stop, challenge picker. Banners and guide pictures are pieces of our own maps
 - Picture slots: docs/triple-a/hollow-knight-shots.md
 
-## Doing now
-- Looking at every page on phone and PC, /rate, tests
-
 ## Next
 - Test site: last pushed 02:47 UTC, with everything here in it
 
