@@ -13,7 +13,7 @@ export interface Character {
   slot: number; name: string; level: number; /** Hours played. */ hours: number; deaths: number; runes: number;
   /** Vigor, Mind, Endurance, Strength, Dexterity, Intelligence, Faith, Arcane. */ stats: number[]; /** Runes spent and found in all. */ earned: number;
   /** Is this bit of the game's own memory on? `bit` counts from the start of its flags. */ flag: (bit: number) => boolean;
-  /** Everything in the bags and the chest, and everything this character ever had: what kind of thing, and its number in the game. */ items: Set<string>;
+  /** Everything in the bags and the chest, everything this character ever had, and the gestures: what kind of thing, and its number in the game. */ items: Set<string>;
 }
 
 const SLOTS = 10, SLOT = 0x280010, FLAGS = 0x1bf99f, PROFILES = 0x1901d04;
@@ -58,7 +58,8 @@ export function readSave(buf: ArrayBuffer): Character[] {
     at += 4 + u32(at) * 8;
     at += 156 + 12 + 303;
     at += 4; bag(0x780); at += 4; bag(0x80); at += 8; // the chest at a grace
-    at += 256;
+    // The gestures: 64 numbers. An odd one is a gesture you have, and the even one below it is the same gesture, not learned yet.
+    for (let i = 0; i < 64; i++, at += 4) { const n = u32(at); if (n % 2 && n < 1000) items.add('e' + n); }
     at += 4 + u32(at) * 4;
     at += 40 + 1 + 68 + 8 + 4;
     const menu = u32(at); at += 4 + (menu > 0x10000 ? 0x1000 : menu);

@@ -57,7 +57,7 @@ export function SaveCheckPage() {
         </>} />
       </Section>
       <Section id="ask" title="Good to know">
-        <Fold title="What does it read?" sub="Everything the lists above show.">Every boss, grace, quest step, map piece, Golden Seed, cookbook and key, straight from the game’s own notes in the save. For weapons, talismans, spells and ashes it looks through your bags, your chest and the list of all you ever picked up, so something you sold still counts.</Fold>
+        <Fold title="What does it read?" sub="Everything the lists above show.">Every boss, grace, quest step, map piece, Golden Seed, cookbook, key and gesture, straight from the game’s own notes in the save. For weapons, talismans, spells and ashes it looks through your bags, your chest and the list of all you ever picked up, so something you sold still counts.</Fold>
         <Fold title="It misses something I have" sub="Leave the game first.">The game saves when you quit to the menu. If you copied the file while playing, it can be a few minutes old. Pick the right character too: one file holds up to ten. If a line is still wrong, tick it yourself.</Fold>
         <Fold title="I play on a console" sub="No console lets you open the save.">Tick the list by hand, here or on the <a className="aa-link" {...to('/elden-ring/map')}>map</a>. It is one list, and it stays on this device.</Fold>
         <Fold title="What is the long number?" sub="Your Steam ID.">Each save belongs to one Steam account, and the folder is named after it. That is why a save from someone else won’t load until its number is changed. For this page it doesn’t matter.</Fold>

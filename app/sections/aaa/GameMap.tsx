@@ -9,10 +9,10 @@ import { Missable } from './Missable';
 import { Shot, useShot } from './Shot';
 import { useTicks } from './store';
 import { Fold, forgetScroll, Icon, isCalm, Key, matches, None, Search, Seg, to, useEdges } from './ui';
-import { VideoAt, type Clip } from './VideoAt';
+import { Peek, VideoAt, type Clip } from './VideoAt';
 
 export interface MapSheet { id: string; name: string; /** The picture, up to 4096 wide. */ src: string; /** The same at about 1024 wide: shown at once, and on its own until somebody zooms in. */ small?: string; /** Size of `src` in pixels. */ w: number; h: number; credit: string; href?: string; /** The colour around the picture. */ sea?: string; /** Opens filling the box, as near to this point as the edges allow, and not as the whole picture with bars around it. For pictures that are small on a phone. */ fill?: { x: number; y: number }; /** The id of the sheet this is another look of (streets for satellite): it shows the same pins. */ as?: string }
-export interface MapKind { id: string; name: string; /** A filled path in a 24 by 24 box. */ d: string; /** The pin's colour; the icon on it is white. */ color: string; /** Switched on when the page opens. */ on?: boolean; /** One line under the list: what they are for. */ about?: string }
+export interface MapKind { id: string; name: string; /** A filled path in a 24 by 24 box. */ d: string; /** The pin's colour; the icon on it is white. */ color: string; /** Switched on when the page opens. */ on?: boolean; /** One line under the list: what they are for. */ about?: string; /** The address of a small colored picture of it, used in place of the white icon in the list and on the pins. */ icon?: string; /** A video that shows what one looks like: its preview stands over the list. */ look?: Clip }
 export interface MapPin {
   id: string; kind: string; /** Its sheet; the first one when left out. */ sheet?: string; /** 0 to 1 from the left and from the top of the picture. */ x: number; y: number;
   name: string; /** How to get there. */ how: ReactNode; /** What you get. */ gets?: ReactNode; /** The story progress it needs. */ needs?: ReactNode;
@@ -25,9 +25,18 @@ type View = { x: number; y: number; z: number }; // z = screen px per picture px
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const big = (n: number) => n.toLocaleString('en-US');
 const paths = new Map<string, Path2D>();
+const small = new Map<string, HTMLCanvasElement | null>(); // the colored pictures for the pins, each drawn once
+const picture = (src: string, again: () => void) => {
+  if (!small.has(src)) {
+    small.set(src, null); const i = new Image();
+    i.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 72; c.getContext('2d')!.drawImage(i, 0, 0, 72, 72); small.set(src, c); again(); };
+    i.src = withBase(src);
+  }
+  return small.get(src);
+};
 const path = (d: string) => { let p = paths.get(d); if (!p) paths.set(d, (p = new Path2D(d))); return p; };
 
-export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; kinds: readonly MapKind[]; pins: readonly MapPin[] }) {
+export function GameMap({ sheets, kinds, pins, most }: { sheets: readonly MapSheet[]; kinds: readonly MapKind[]; pins: readonly MapPin[]; /** How many rows a long list under the map shows before "Show all". */ most?: number }) {
   const t = useTicks();
   const [sheetId, setSheet] = useState(sheets[0].id), sheet = sheets.find(s => s.id === sheetId)!, place0 = sheet.as ?? sheet.id;
   const [on, setOn] = useState(() => new Set(kinds.filter(k => k.on).map(k => k.id)));
@@ -54,6 +63,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   const live = useRef({ shown, picked, has: t.has, kindOf, sheet });
   live.current = { shown, picked, has: t.has, kindOf, sheet };
   const radius = () => clamp(5 + (view.current.z / fit() - 1) * 2.4, 5, 13);
+  const redraw = useRef(() => {});
   const paint = useCallback(() => {
     frame.current = 0;
     const c = canvas.current, g = c?.getContext('2d'), { w, h } = size.current;
@@ -64,13 +74,15 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
     if (pic) { g.imageSmoothingQuality = 'high'; g.drawImage(pic, v.x, v.y, sheet.w * v.z, sheet.h * v.z); }
     const r = radius();
     const draw = (p: MapPin, big: boolean) => {
-      const x = v.x + p.x * sheet.w * v.z, y = v.y + p.y * sheet.h * v.z, R = big ? Math.max(r + 5, 15) : r;
+      const x = v.x + p.x * sheet.w * v.z, y = v.y + p.y * sheet.h * v.z, R = (big ? Math.max(r + 5, 15) : r) * (kindOf[p.kind].icon && r >= 8.5 ? 1.2 : 1);
       if (x < -30 || y < -30 || x > w + 30 || y > h + 30) return;
       const k = kindOf[p.kind], done = has(p.id);
       g.globalAlpha = done && !big ? 0.5 : 1;
       g.beginPath(); g.arc(x, y, R + 2, 0, 7); g.fillStyle = big ? '#fff' : '#060708'; g.fill();
       g.beginPath(); g.arc(x, y, R, 0, 7); g.fillStyle = done ? '#3a3d46' : k.color; g.fill();
-      if (R >= 8.5) { const s = (R * 1.24) / 24; g.save(); g.translate(x - 12 * s, y - 12 * s); g.scale(s, s); g.fillStyle = '#fff'; g.fill(path(k.d)); g.restore(); }
+      const face = R >= 8.5 && !done && k.icon ? picture(k.icon, () => redraw.current()) : null;
+      if (face) { g.beginPath(); g.arc(x, y, R - 2.5, 0, 7); g.fillStyle = '#1d2027'; g.fill(); g.drawImage(face, x - R * 0.68, y - R * 0.68, R * 1.36, R * 1.36); }
+      else if (R >= 8.5) { const s = (R * 1.24) / 24; g.save(); g.translate(x - 12 * s, y - 12 * s); g.scale(s, s); g.fillStyle = '#fff'; g.fill(path(k.d)); g.restore(); }
       if (done && R >= 7) { g.beginPath(); g.arc(x + R * 0.78, y - R * 0.78, 5, 0, 7); g.fillStyle = '#2f7d55'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x + R * 0.78 - 2.2, y - R * 0.78); g.lineTo(x + R * 0.78 - 0.5, y - R * 0.78 + 1.8); g.lineTo(x + R * 0.78 + 2.4, y - R * 0.78 - 1.8); g.stroke(); }
       g.globalAlpha = 1;
     };
@@ -78,6 +90,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
     const top = shown.find(p => p.id === picked); if (top) draw(top, true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- reads live.current
   const dirty = useCallback(() => { frame.current ||= requestAnimationFrame(paint); }, [paint]);
+  redraw.current = dirty;
   useEffect(dirty); // any new state
   useEffect(() => () => { cancelAnimationFrame(frame.current); cancelAnimationFrame(glide.current); frame.current = 0; }, []);
 
@@ -244,7 +257,7 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
       <div className="aa-map-row">
         <div className="aa-kinds">
           <div ref={legend} className="aa-kinds-l" role="group" aria-label="What to show">
-            {kinds.map(k => <button key={k.id} type="button" aria-pressed={!asked && on.has(k.id)} onClick={() => flip(k.id)}><i style={{ background: k.color }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={k.d} /></svg></i><span>{k.name}</span><small>{t.count(counts[k.id])}/{counts[k.id].length}</small></button>)}
+            {kinds.map(k => <button key={k.id} type="button" aria-pressed={!asked && on.has(k.id)} onClick={() => flip(k.id)}>{k.icon ? <i className="is-pic" style={{ '--k': k.color } as React.CSSProperties}><img src={withBase(k.icon)} alt="" width="48" height="48" loading="lazy" decoding="async" /></i> : <i style={{ background: k.color }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={k.d} /></svg></i>}<span>{k.name}</span><small>{t.count(counts[k.id])}/{counts[k.id].length}</small></button>)}
           </div>
           <div className="aa-kinds-a">
             <button type="button" className="aa-link" onClick={() => { setQ(''); setOn(on.size === kinds.length ? new Set() : new Set(kinds.map(k => k.id))); }}>{on.size === kinds.length ? 'Hide all' : 'Show all'}</button>
@@ -270,8 +283,9 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
       <p className="aa-credit"><span>Map: {sheet.href ? <a {...to(sheet.href)}>{sheet.credit}<Icon n="ext" /></a> : sheet.credit}</span><span>{big(done)} of {big(total)} found</span></p>
       <div className="aa-pins">
         {asked ? <h3>Places that fit “{asked}”</h3> : <Seg label="List" items={kinds.map(k => [k.id, k.name] as const)} value={list} pick={setList} />}
-        {!asked && kindOf[list].about && <p className="aa-note">{kindOf[list].about}</p>}
-        <PinList key={asked ? '' : list} pins={asked ? found : pins.filter(p => p.kind === list)} group={!asked} kindOf={kindOf} picked={picked} show={id => choose(id, true)} />
+        {!asked && (kindOf[list].look ? <div className="aa-box aa-look"><Peek key={list} clip={kindOf[list].look} /><div><h3>{kindOf[list].name}</h3><p>{kindOf[list].about}</p></div></div>
+          : kindOf[list].about && <p className="aa-note">{kindOf[list].about}</p>)}
+        <PinList key={asked ? '' : list} most={most} pins={asked ? found : pins.filter(p => p.kind === list)} group={!asked} kindOf={kindOf} picked={picked} show={id => choose(id, true)} />
         {asked && !found.length && <None clear={() => setQ('')}>No place on the map fits that.</None>}
       </div>
     </div>
@@ -292,18 +306,18 @@ function PinCard({ p, k, done, toggle, close }: { p: MapPin; k: MapKind; done: b
     <div className="aa-box aa-pin" role="region" aria-label={p.name}>
       <button type="button" className="aa-x" aria-label="Close" onClick={close}><Icon n="x" /></button>
       <div className="aa-pin-in" ref={inside}>
-        <small style={{ color: 'var(--lb-ivory)' }}>{k.name}</small><h3>{p.name}</h3>
+        {k.icon && <img className="aa-pin-i" src={withBase(k.icon)} alt="" width="48" height="48" decoding="async" />}<small style={{ color: 'var(--lb-ivory)' }}>{k.name}</small><h3>{p.name}</h3>
         {shot && <Shot name={p.shot!} alt={p.name} />}
         <More p={p} />
-        {watch && p.video && <VideoAt {...p.video} auto />}
+        {p.video && (watch ? <VideoAt {...p.video} auto /> : <div className="aa-pin-v"><VideoAt {...p.video} /></div>)}
       </div>
-      <div className="aa-pin-k"><Key red={!done} icon="check" pressed={done} onClick={toggle}>{done ? 'Found' : 'Found it'}</Key>{p.video && !watch && <Key onClick={() => setWatch(true)}>Watch the spot</Key>}</div>
+      <div className="aa-pin-k"><Key red={!done} icon="check" pressed={done} onClick={toggle}>{done ? 'Found' : 'Found it'}</Key>{p.video && !watch && <Key className="aa-pin-w" onClick={() => setWatch(true)}>Watch the spot</Key>}</div>
     </div>
   );
 }
 
-const PinList = memo(function PinList({ pins, picked, group, kindOf, show }: { pins: readonly MapPin[]; picked: string; /** One kind, under its parts. Off in a search, where each row says what it is. */ group: boolean; kindOf: Record<string, MapKind>; show: (id: string) => void }) {
-  const t = useTicks();
+const PinList = memo(function PinList({ pins, picked, group, kindOf, show, most = Infinity }: { pins: readonly MapPin[]; most?: number; picked: string; /** One kind, under its parts. Off in a search, where each row says what it is. */ group: boolean; kindOf: Record<string, MapKind>; show: (id: string) => void }) {
+  const t = useTicks(), [all, setAll] = useState(false);
   const row = (p: MapPin) => (
     <li key={p.id} className={(t.has(p.id) ? 'is-done' : '') + (picked === p.id ? ' is-on' : '')}>
       <button type="button" className="aa-tick" aria-pressed={t.has(p.id)} aria-label={'Found: ' + p.name} onClick={() => t.toggle(p.id)}><Icon n="check" /></button>
@@ -312,7 +326,7 @@ const PinList = memo(function PinList({ pins, picked, group, kindOf, show }: { p
     </li>
   );
   const parts = [...new Set(pins.map(p => p.area))];
-  if (!group || pins.length < 20 || parts.length < 2 || !parts[0]) return <ul className="aa-list">{pins.map(row)}</ul>;
+  if (!group || pins.length < 20 || parts.length < 2 || !parts[0]) return <><ul className="aa-list">{(all || pins.length < most + 5 ? pins : pins.slice(0, most)).map(row)}</ul>{!all && pins.length >= most + 5 && <Key className="aa-more-k" onClick={() => setAll(true)}>Show all {pins.length}</Key>}</>;
   return (
     <div className="aa-parts">
       {parts.map((a, i) => { const own = pins.filter(p => p.area === a); return <Fold key={a} title={a} end={<span className="aa-part-n">{t.count(own.map(p => p.id))}/{own.length}</span>} open={!i}><ul className="aa-list">{own.map(row)}</ul></Fold>; })}

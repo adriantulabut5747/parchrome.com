@@ -1,6 +1,7 @@
 // The GTA 5 lobby.
-import { Challenge, Facts, Gallery, GuideCards, Hero, Page, Section, Specs, Stops, Stores, Tips, ToolIndex } from '~/sections/aaa';
-import { CHECKED, DARES, FACTS, GTA, PHOTOS, RELEASES, ROCKSTAR, SCORES, SPECS, STOPS, STORES, TIPS } from './data';
+import { Challenge, Facts, Gallery, GuideCards, Hero, Page, Specs, Stops, Stores, Tips, ToolIndex } from '~/sections/aaa';
+import { Sec } from './bits';
+import { CHECKED, DARES, FACTS, GTA, PHOTOS, RELEASES, ROCKSTAR, SCORES, SPEC_ICONS, SPECS, STOPS, STORES, TIPS } from './data';
 import { card, GUIDES } from './guides/list';
 import './gta.css';
 
@@ -18,15 +19,15 @@ export function Lobby() {
         keys={[['Browse tools', '/gta-5/tools/'], ['Open the map', '/gta-5/map']]}
         strip={[['230 million+', 'copies sold'], ['97', 'on Metacritic, PS4'], ['69', 'story missions'], ['Sept 2013', 'first released']]} />
     }>
-      <Section id="tools" title="Every tool" sub="Free, with nothing to install." all={['All tools', '/gta-5/tools/']}><ToolIndex /></Section>
-      <Section id="guides" title="Newest guides" sub="In plain words, and the endings stay hidden until you open them." all={['All guides', '/gta-5/guides/']}><GuideCards guides={TOP.map(t => card(GUIDES.find(g => g[0] === t)!))} /></Section>
-      <Section id="before" title="Before you start" sub="Six things you will be glad you knew. No spoilers."><Tips tips={TIPS} /></Section>
-      <Section id="stops" title="Where players stop" sub="The share of Steam players who got each one, and the guide that gets you past it."><Stops stops={STOPS} /></Section>
-      <Section id="dare" title="Bored? Try this" sub="A small challenge for tonight."><Challenge dares={DARES} /></Section>
-      <Section id="facts" title="About the game" sub="Who made it, when it came out and what it scored."><Facts items={FACTS} releases={RELEASES} scores={SCORES} /></Section>
-      <Section id="specs" title="System requirements" sub="Two versions are on PC. Buying one gives you both." all={['Check your PC', '/gta-5/tools/can-i-run-it']}><Specs versions={SPECS} /></Section>
-      <Section id="get" title="Get the game" sub="The official stores only."><Stores stores={STORES} /></Section>
-      <Section id="photos" title="Photos" sub="Rockstar’s own pictures from GTA V Enhanced."><Gallery pics={PHOTOS} credit={ROCKSTAR} /></Section>
+      <Sec id="tools" title="Every tool" by="Michael" say="Free, with nothing to install." all={['All tools', '/gta-5/tools/']}><ToolIndex /></Sec>
+      <Sec id="guides" title="Newest guides" by="Franklin" say="In plain words, and the endings stay hidden until you open them." all={['All guides', '/gta-5/guides/']}><GuideCards guides={TOP.map(t => card(GUIDES.find(g => g[0] === t)!))} /></Sec>
+      <Sec id="before" title="Before you start" by="Trevor" say="Six things you will be glad you knew. No spoilers."><Tips tips={TIPS} /></Sec>
+      <Sec id="stops" title="Where players stop" ico="achievements" say="The share of Steam players who got each one, and the guide that gets you past it."><Stops stops={STOPS} /></Sec>
+      <Sec id="dare" title="Bored? Try this" by="Trevor" say="A small challenge for tonight."><Challenge dares={DARES} /></Sec>
+      <Sec id="facts" title="About the game" ico="lobby" say="Who made it, when it came out and what it scored."><Facts items={FACTS} releases={RELEASES} scores={SCORES} /></Sec>
+      <Sec id="specs" title="System requirements" ico="can-i-run-it" say="Two versions are on PC. Buying one gives you both." all={['Check your PC', '/gta-5/tools/can-i-run-it']}><Specs versions={SPECS} icons={SPEC_ICONS} /></Sec>
+      <Sec id="get" title="Get the game" ico="bag" say="The official stores only."><Stores stores={STORES} /></Sec>
+      <Sec id="photos" title="Photos" ico="camera" say="Rockstar’s own pictures from GTA V Enhanced."><Gallery pics={PHOTOS} credit={ROCKSTAR} /></Sec>
     </Page>
   );
 }
