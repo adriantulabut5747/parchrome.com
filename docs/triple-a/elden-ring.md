@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 05:40 UTC
+Last active: 2026-12-25 06:04 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -18,7 +18,7 @@ Last active: 2026-12-25 05:40 UTC
 - The Map has 84 more pins: every ghost turtle, fire, seal, painting, painter, mausoleum and forge (1,011 in all)
 - Tools, all puzzles: /elden-ring/tools/puzzles (22 puzzles with a numbered cut of the map, 10 paintings, 10 places that copy a Remembrance, 58 fake walls)
 - Tools, the endings: /elden-ring/tools/endings (six endings behind the spoiler switch, and how to undo the Frenzied Flame)
-- Tools, all items: /elden-ring/tools/items (1,050 weapons, talismans, Ashes of War, Spirit Ashes and spells, each with where to get it; 484 of them are new pins on the Map, in five layers that start switched off)
+- Tools, all items: /elden-ring/tools/items (1,280 weapons, armor sets, talismans, Ashes of War, Spirit Ashes and spells, each with where to get it; 564 of them have a pin of their own on the Map, in six layers that start switched off)
 - Tools, Best weapon for you: /elden-ring/tools/weapons (your stats in, attack power of every weapon out; the sums give the same numbers as the published ones for 17 staves and the Giant-Crusher)
 - Tools, starting classes: /elden-ring/tools/classes
 - Tools, best builds: /elden-ring/tools/builds (six builds at three points, every pick checked against the stats of its stage)
@@ -34,13 +34,14 @@ Last active: 2026-12-25 05:40 UTC
 - README: the Elden Ring part
 - Every link on the 47 pages checked by a script: all go to a page, a part or a pin that exists
 - Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
+- Armor: 230 sets on the All items page, each with its pieces, weight, poise and where to get it, 83 of them with a pin of their own on the Map. The save check ticks a set once every piece is in the save (altered pieces count), tried on the 170 sample characters
+- Checked every item with a pin a third time, against where the thing that drops it really stands. Eight were off and are fixed: Magic Downpour (Carian Study Hall), Order Healing (Nokron), Great Oracular Bubble (Siofra River), Antspur Rapier, Gavel of Haima, Demi-Human Queen’s Staff, Crystal Burst, Bloody Slash. One Golden Seed pin moved 70 m
 
 ## Doing now
-- Update of the test site after 05:48 UTC, with three small helpers players look for: how many runes a level costs and how heavy you can go (guide Where your levels should go), and who you can meet without a password (guide Play with a friend). Then armor sets on the All items page, each with where to get it, and rating each page. Fixed on the way: names use the same curly apostrophe everywhere, the pin key of an open row stays at the top, quest steps name their grace, the staves and seals say what their number means
-- New on the map: a pin in an area that is closed at first says what you need to get in, and every grace says the level for its area. One Golden Seed was in the wrong place and has moved (Grand Cloister, in the Lake of Rot)
+- The last looks on PC and phone, and rating each page
 
 ## Next
-- Look at the update of 04:48 UTC on PC and phone, the other games' pages too, then /rate on every page
+- The armor sets go on the test site after 06:48 UTC, then /rate on every page
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5

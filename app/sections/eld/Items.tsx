@@ -1,4 +1,4 @@
-// Tools: every weapon, talisman, Ash of War, Spirit Ash and spell: where it is, what it needs, and whether you can use it.
+// Tools: every weapon, armor set, talisman, Ash of War, Spirit Ash and spell: where it is, what it needs, and whether you can use it.
 import { useEffect, useState } from 'react';
 import { forgetScroll, Icon, Key, None, Page, Search, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Done, Hurt, Hurts, Pic, PinGo, Row, Tick, useFind } from './bits';
@@ -12,16 +12,18 @@ const SOURCES = [
   ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'], ['MapGenie: Elden Ring', 'https://mapgenie.io/elden-ring'],
   ['RPG Site: every remembrance and its rewards', 'https://www.rpgsite.net/feature/12459-elden-ring-remembrance-all-remembrances-what-boss-weapons-they-unlock-and-how-to-clone-them'],
   ['Twinfinite: the expansion’s remembrances', 'https://twinfinite.net/guides/all-elden-ring-shadow-of-the-erdtree-remembrances-rewards/'],
+  ['Elden Ring Wiki: armor sets', 'https://eldenring.wiki.gg/wiki/Armor_Sets'], ['Pro Game Guides: where to find all armor sets', 'https://progameguides.com/elden-ring/where-to-find-all-armor-sets-in-elden-ring/'],
+  ['Vulkk: every armor set and its place', 'https://vulkk.com/2022/04/24/full-elden-ring-armor-sets-catalog-and-locations-guide/'], ['GamingBolt: the expansion’s armor sets', 'https://gamingbolt.com/elden-ring-shadow-of-the-erdtree-all-armor-sets-and-their-locations/amp'],
 ] as const;
-const TABS = [['', 'All'], ['weapon', 'Weapons'], ['talisman', 'Talismans'], ['ash', 'Ashes of War'], ['spirit', 'Spirits'], ['spell', 'Spells']] as const;
-const ONE = { weapon: 'Weapon', talisman: 'Talisman', ash: 'Ash of War', spirit: 'Spirit Ash', spell: 'Spell' } as const;
+const TABS = [['', 'All'], ['weapon', 'Weapons'], ['armor', 'Armor'], ['talisman', 'Talismans'], ['ash', 'Ashes of War'], ['spirit', 'Spirits'], ['spell', 'Spells']] as const;
+const ONE = { weapon: 'Weapon', armor: 'Armor', talisman: 'Talisman', ash: 'Ash of War', spirit: 'Spirit Ash', spell: 'Spell' } as const;
 const PLACE = [['', 'Everywhere'], ['base', 'Lands Between'], ['dlc', 'Land of Shadow']] as const;
 const STONES = ['Can’t be upgraded', 'Smithing Stones, up to +25', 'Somber Smithing Stones, up to +10'] as const;
-const text = (g: Gear) => [g.n, g.k, g.w, g.d, g.s, g.e, g.f?.join(' '), ONE[g.kind], g.x ? 'dlc shadow of the erdtree' : ''].join(' ');
+const text = (g: Gear) => [g.n, g.k, g.w, g.d, g.pc?.join(' '), g.s, g.e, g.f?.join(' '), ONE[g.kind], g.x ? 'dlc shadow of the erdtree' : ''].join(' ');
 const STEP = 40;
 
 /** What stands at the right of a row: the one fact you compare by. */
-const brief = (g: Gear) => (g.kind === 'spirit' ? (g.c![0] ? g.c![0] + ' FP' : g.c![1] + ' HP') : g.kind === 'spell' ? g.c![0] + ' FP' : g.kind === 'weapon' ? g.k : '');
+const brief = (g: Gear) => (g.kind === 'spirit' ? (g.c![0] ? g.c![0] + ' FP' : g.c![1] + ' HP') : g.kind === 'spell' ? g.c![0] + ' FP' : g.kind === 'weapon' ? g.k : g.kind === 'armor' ? g.po + ' poise' : '');
 
 function ItemRow({ g, open, short }: { g: Gear; open: boolean; short: boolean }) {
   const t = useTicks(), where = cover(g.w, open);
@@ -38,7 +40,9 @@ function ItemRow({ g, open, short }: { g: Gear; open: boolean; short: boolean })
             <Row k="Type" v={g.kind === 'weapon' || g.kind === 'spell' ? g.k : null} />
             <Row k="Builds up" v={g.e && <Hurts list={[g.e]} />} />
             <Row k="Skill" v={g.s} />
-            <Row k="Weight" v={g.lb} />
+            <Row k="Pieces" v={g.pc?.join(', ')} />
+            <Row k="Weight" v={g.lb && (g.pc ? `${g.lb} for the whole set` : g.lb)} />
+            <Row k="Poise" v={g.po} />
             <Row k="Upgrades" v={g.u == null ? null : STONES[g.u]} />
             <Row k="Fits" v={g.f?.join(', ')} />
             <Row k="Affinity" v={g.a} />
@@ -90,7 +94,7 @@ function List() {
 
 export function Items() {
   return (
-    <Page game={ELD} className="eld-page" checked={CHECKED} title="Items" art="/aaa/elden-ring/photos/carriage.webp" intro="Every weapon, talisman, Ash of War, Spirit Ash and spell, and exactly where to pick it up." sources={SOURCES} noButtons>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Items" art="/aaa/elden-ring/photos/carriage.webp" intro="Every weapon, armor set, talisman, Ash of War, Spirit Ash and spell, and exactly where to pick it up." sources={SOURCES} noButtons>
       <Section id="list" title="Find an item" sub="Search a name, a place or what it does. The pin opens it on the map."><List /></Section>
       <Section id="tips" title="Good to know" sub="Small things that save runes and stones.">
         <Tips tips={[

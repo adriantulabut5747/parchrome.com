@@ -505,11 +505,11 @@ and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, s
 and 28 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, status in `docs/triple-a/elden-ring.md`.
 
 - **The data** is in `sections/eld/data/`, worked out from the game's own tables and checked against guides: `pins.json` (graces, bosses,
-  seeds, fake walls and more), `gear.json` (every weapon, talisman, Ash of War, spirit and spell, with where to find it), `gearpins.json`,
+  seeds, fake walls and more), `gear.json` (every weapon, armor set, talisman, Ash of War, spirit and spell, with where to find it), `gearpins.json`,
   `books.json`, `bosses.json`, `quests.json`, `whatfor.json`, `saveids.json` (the mark each thing leaves in a save), `spots.json` (the
   little maps on puzzle cards), `ar.json` (the numbers behind weapon damage). Change a line there and every page that shows it follows.
 - **Pins** have fixed names, used in links (`/elden-ring/map?pin=<name>`), in ticks and in the save check: `g` + number is a grace, `b` a boss,
-  `s` a seed, `z…` a puzzle, `iw-` `it-` `ia-` `is-` `im-` an item. Never rename one, or people lose that tick.
+  `s` a seed, `z…` a puzzle, `iw-` `iar-` `it-` `ia-` `is-` `im-` an item. Never rename one, or people lose that tick.
 - **Spoilers**: only three bosses are hidden until asked for (`veil` in `bosses.json`). `{{…}}` in a text covers those words.
 - **Save check** (`save.ts`, `check.ts`) reads the file on the device and never sends it. It takes a PC save (`.sl2`, or Seamless
   Co-op's `.co2`). Its ticks are the map's ticks (`pc-aaa-elden-ring-found`).

@@ -37,7 +37,7 @@ test('every item says where it is and has its picture', () => {
     for (const r of list) {
       assert.ok(r.w && r.w.length < 165 && !/ {2}|undefined|None/.test(r.w), r.n + ': ' + r.w);
       if (r.g) assert.ok(pins.has(r.g), r.n + ' has no pin ' + r.g);
-      readFileSync(new URL(`../public/aaa/elden-ring/items/${r.i}.webp`, import.meta.url));
+      if (r.i || kind !== 'armor') readFileSync(new URL(`../public/aaa/elden-ring/items/${r.i}.webp`, import.meta.url));
     }
   }
 });
@@ -77,7 +77,7 @@ const bundle = async file => {
   const b = await rolldown({ input: new URL('../app/sections/eld/' + file, import.meta.url).pathname, logLevel: 'silent' }), { output } = await b.generate({ format: 'esm' });
   return import('data:text/javascript;base64,' + Buffer.from(output[0].code).toString('base64'));
 };
-const IDS = json('saveids.json'), KNOWN = new Set([...Object.keys(IDS.f), ...Object.values(IDS.i).flat()]);
+const IDS = json('saveids.json'), KNOWN = new Set([...Object.keys(IDS.f), ...Object.values(IDS.i).flat(), ...Object.keys(IDS.s)]);
 const player = (ids, items = [], more = []) => { const on = new Set([...ids.flatMap(id => [IDS.f[id]].flat().slice(0, 1)), ...more]); return { flag: b => on.has(b), items: new Set(items), stats: [], hours: 0 }; };
 
 test('the save check has a mark in the save for every line it shows', async () => {
@@ -87,6 +87,15 @@ test('the save check has a mark in the save for every line it shows', async () =
   for (const x of lines) assert.ok(x.how && !/undefined|\.\./.test(x.how) && x.href, x.id + ': ' + x.how);
   const n = Object.fromEntries(groups(true).map(g => [g.id, g.items.length]));
   assert.deepEqual([n.graces, n.bosses, n.quests, n.talismans, n.cookbooks, n.paintings], [414, 207, 49, 154, 104, 10]);
+});
+test('an armor set is yours once you hold every piece, altered or not', async () => {
+  const { doneIn } = await bundle('check.ts'), { slug } = await bundle('gear.ts'), sets = GEAR.armor.map(r => [r, IDS.s['iar-' + slug(r.n)]]);
+  assert.equal(sets.length, 230); assert.equal(Object.keys(IDS.s).length, 230);
+  for (const [r, s] of sets) assert.equal(s?.length, r.pc?.length ?? 1, r.n);
+  assert.ok(GEAR.armor.filter(r => !r.i).length === 3);
+  const bull = IDS.s['iar-bull-goat-set'].map(p => 'p' + p[0]), alb = IDS.s['iar-alberichs-set'].map(p => 'p' + p.at(-1));
+  assert.equal(doneIn(player([], bull.slice(1)), IDS).has('iar-bull-goat-set'), false);
+  assert.ok(doneIn(player([], bull), IDS).has('iar-bull-goat-set')); assert.ok(doneIn(player([], alb), IDS).has('iar-alberichs-set'));
 });
 test('a save ticks what it holds and nothing else', async () => {
   const { bestLevel, doneIn, journey } = await bundle('check.ts');
