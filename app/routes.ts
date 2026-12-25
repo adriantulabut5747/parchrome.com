@@ -51,6 +51,8 @@ export default [
   layout('routes/eld/layout.tsx', [
     route('elden-ring', 'routes/eld/lobby.tsx', { id: 'elden-ring-lobby' }),
     route('elden-ring/map', 'routes/eld/map.tsx', { id: 'elden-ring-map' }),
+    route('elden-ring/tools', 'routes/eld/tools.tsx', { id: 'elden-ring-tools' }),
+    route('elden-ring/tools/bosses', 'routes/eld/bosses.tsx', { id: 'elden-ring-tools-bosses' }),
   ]),
   layout('routes/gi/layout.tsx', [
     route('genshin-impact', 'routes/gi/tool.tsx', { id: 'gi-lobby' }),
