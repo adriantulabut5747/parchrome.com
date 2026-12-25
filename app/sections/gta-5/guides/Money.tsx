@@ -3,7 +3,7 @@ import { GtaGuide } from '../GtaPage';
 import { L } from './bits';
 
 const OWN: [name: string, who: string, price: number, week: number, extra: string][] = [
-  ['Smoke on the Water', 'Franklin', 204000, 9300, 'The quickest to pay back'], ['Doppler Cinema', 'Michael', 10000000, 132200, 'Free films'], ['Ten Cent Theater', 'Michael', 20000000, 264000, 'Free films'], ['The Hen House', 'Anyone', 80000, 900, 'The cheapest of all'], ['Downtown Cab Co.', 'Franklin', 200000, 2000, 'Free taxis, and an achievement'], ['Pitchers', 'Anyone', 750000, 7100, ''], ['Tequi-la-la', 'Anyone', 2000000, 16500, ''], ['Hookies', 'Michael or Franklin', 600000, 4700, ''],
+  ['Smoke on the Water', 'Franklin', 204000, 9300, 'The quickest to pay back'], ['Doppler Cinema', 'Michael', 10000000, 132200, 'Free films'], ['Ten Cent Theater', 'Michael', 20000000, 264000, 'Free films'], ['The Hen House', 'Anyone', 80000, 920, 'The cheapest of all'], ['Downtown Cab Co.', 'Franklin', 200000, 2000, 'Free taxis, and an achievement'], ['Pitchers', 'Anyone', 750000, 7100, ''], ['Tequi-la-la', 'Anyone', 2000000, 16500, ''], ['Hookies', 'Michael or Franklin', 600000, 4700, ''],
   ['Tivoli Cinema', 'Michael', 30000000, 142300, 'Free films'], ['Los Santos Customs', 'Franklin', 349000, 1600, 'Every change to a car on Route 68 is free'], ['Los Santos Golf Club', 'Anyone', 150000000, 264500, 'Free golf. Only for the ones who have it all.'],
 ];
 const $ = (n: number) => '$' + n.toLocaleString('en-US');

@@ -62,7 +62,7 @@
 /* Armor, charms and other card lists */
 .got-armor { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .got-armor > li { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; }
-.got-armor h3 { font: 800 15px/1.25 var(--orb); color: #fff; }
+.got-armor h3 { font-size: 16px; font-weight: 700; line-height: 1.3; color: #fff; }
 .got-armor p { font-size: 14px; line-height: 1.55; color: #d4d6da; }
 .got-armor dl { display: grid; gap: 6px; margin-top: auto; font-size: 13px; }
 .got-armor dl div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; }
@@ -89,7 +89,7 @@
 .got-altars li::before { content: counter(alt); font: 700 12px/1.7 var(--orb); color: var(--dim); }
 
 /* 100% counts and trophies */
-.got-count-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.got-count-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .got-count-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; padding: 14px 16px; min-height: 44px; color: inherit; text-decoration: none; }
 .got-count-list b { font-weight: 700; color: #fff; }
 .got-count-list span { font-variant-numeric: tabular-nums; font-size: 13px; color: var(--dim); }
@@ -99,7 +99,7 @@
 .got-count-list svg { width: 16px; height: 16px; color: var(--dim); }
 .got-count-list .is-done span { color: #fff; }
 .got-tr-sum { margin: 14px 0 8px; font-size: 13px; color: var(--dim); }
-.got-tr-sum b { font: 800 16px/1 var(--orb); color: #fff; }
+.got-tr-sum b { font-weight: 800; font-size: 16px; color: #fff; }
 .got-tr { padding: 4px 16px; }
 .got-tr li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.07); }
 .got-tr li:first-child { border-top: 0; }
@@ -113,3 +113,9 @@
 /* Fix my game */
 .got-fix { margin-top: 14px; padding: 18px 20px; max-width: 760px; display: grid; gap: 14px; }
 .got-fix > p { font-size: 15px; line-height: 1.55; color: #d4d6da; }
+.got-tr .aa-hush { min-height: 44px; }
+.got-count-h { margin: 6px 0 10px; font: 700 11px/1 var(--orb); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.got-count-list + .got-count-h { margin-top: 22px; }
+
+/* Four short tips: two by two, so no row is left with one */
+@container aa (min-width: 560px) { .got-four > .aa-tips, .aa-tips.got-two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

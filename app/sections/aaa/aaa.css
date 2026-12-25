@@ -83,7 +83,7 @@ html, body { touch-action: pan-x pan-y; overscroll-behavior: contain; }
 .aa-games button:hover { color: #d6d8dd; }
 .aa-games button[aria-pressed='true'] { color: var(--lb-ivory); text-shadow: var(--lb-ivory-glow); }
 .aa-games button[aria-pressed='true']::after { content: ''; position: absolute; inset: auto 0.18em 0 0; height: 2px; background: var(--lb-red); }
-.pb-kicker .aa-games { margin: -6px 0 0; }
+.pb-kicker .aa-games { gap: 0 26px; margin: -6px 0 0; } /* the banner's own small gap would push the names together */
 
 /* ---------- the bar under it: your buttons, spoilers, the date ---------- */
 .aa-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 14px var(--side) 0; }
@@ -418,6 +418,7 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 .aa-index a { display: grid; grid-template-columns: 40px minmax(0, 1fr) 18px; align-content: center; align-items: center; gap: 3px 18px; height: 100%; min-height: 82px; padding: 14px 14px 14px 10px; border-top: 1px solid rgba(255, 255, 255, 0.07); transition: background-color 0.25s; }
 .aa-index li:nth-last-child(-n + 2) a { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .aa-index li:nth-child(even):nth-last-child(2) a { border-bottom: 0; }
+.aa-index li:last-child:nth-child(odd) { grid-column: 1 / -1; } /* an odd one takes the whole row, so none stands half empty */
 .aa-index-i { grid-row: 1 / 3; width: 34px; height: 34px; fill: none; stroke: #c9ccd2; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s, transform 0.35s var(--lb-ease); }
 .aa-index b { font: 900 21px/1.15 var(--orb); letter-spacing: -0.3px; text-transform: uppercase; text-wrap: balance; color: #d4d6da; transition: color 0.2s, transform 0.4s var(--lb-ease); }
 .aa-index span { grid-column: 2; font-size: 13px; line-height: 1.45; color: var(--dim); transition: transform 0.4s var(--lb-ease); }
@@ -621,6 +622,6 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 @media (max-width: 970px) {
   .aa-all { min-height: 44px; }
   .aa-find { height: 48px; }
-  .aa-vid figcaption a, .aa-link { position: relative; }
-  .aa-vid figcaption a::after, .aa-link::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+  .aa-vid figcaption a, .aa-link, .aa-hush { position: relative; }
+  .aa-vid figcaption a::after, .aa-link::after, .aa-hush::after { content: ''; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
 }

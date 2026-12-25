@@ -1,3 +1,3 @@
 export { loader } from '../../aaa/page.server';
 export { meta, shouldRevalidate } from '../../aaa/page';
-export { Saves as default } from '~/sections/got/tools/Saves';
+export { Missions as default } from '~/sections/gta-5/Missions';

@@ -42,12 +42,12 @@ export function Legends() {
         </article>
       </Section>
       <Section id="ki" title="How you get stronger">
-        <Tips tips={[
+        <div className="got-four"><Tips tips={[
           ['Ki is your power', 'It is the level of the gear you wear. Harder missions drop better gear; the most anyone can reach is Ki 110.'],
           ['Match your team', 'A mission goes badly with one player far below the rest. Keep everyone close in Ki.'],
           ['Dismantle what you outgrow', 'Old gear breaks down into what you spend on reforging and new perks.'],
           ['Rank each class', 'Each class has its own rank. Two trophies ask you to max one out.'],
-        ]} />
+        ]} /></div>
       </Section>
     </GotPage>
   );
