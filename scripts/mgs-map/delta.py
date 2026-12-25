@@ -260,7 +260,7 @@ food('rabbit', 'drem-s', 240, 330, 'European Rabbit', 'In the grass near the goa
 food('coral', 'prud', 356, 494, 'Coral Snake', 'On the right side before you enter the water.')
 food('milk', 'prud', 262, 508, 'Milk Snake', 'On the left side before you enter the water.')
 food('otton', 'prud', 262, 470, 'Otton Frog', 'In the shallow water at the left shore.')
-food('dart-frog', 'prud', 326, 462, 'Poison Dart Frog', 'In the shallow water in the middle of the shore. Poisonous: throw it, or cure yourself after.')
+food('dart-frog', 'prud', 326, 462, 'Poison Dart Frog', 'In the shallow water in the middle of the shore. Throw it at a guard, or cure yourself after.')
 food('arowana', 'prud', 316, 340, 'Arowana', 'Fish in the deeper water, in the middle.')
 food('ration', 'base', 196, 322, 'Russian Ration', 'In the food store.')
 food('calorie', 'base', 212, 340, 'Calorie Mate', 'In the food store, next to the rations.', 'Fills your STAMINA and never goes bad.')

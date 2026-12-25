@@ -28,6 +28,7 @@
 .mg-cards p { font-size: 14px; line-height: 1.55; color: #d4d6da; }
 .mg-cards dl { display: grid; gap: 6px; font-size: 13px; line-height: 1.5; }
 .mg-cards dl div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px; }
+.mg-sets .mg-cards dl div { grid-template-columns: 118px minmax(0, 1fr); }
 .mg-cards dt { color: var(--dim); }
 .mg-cards .aa-link { align-self: flex-start; margin-top: auto; }
 .mg-cards .is-done > :not(header), .mg-cards .is-done h3 { opacity: .6; }
@@ -73,7 +74,7 @@
 /* Camo helper */
 .mg-wear { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: start; gap: 14px; }
 .mg-wear-c { padding: 20px 22px 18px; }
-.mg-wear-c header small { display: block; margin-bottom: 6px; font: 700 10px/1 'Orbitron', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.mg-wear-c header small { display: block; margin-bottom: 6px; font: 700 11px/1 'Orbitron', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
 .mg-wear-c header b { font-size: 15.5px; font-weight: 700; color: #f2f3f5; }
 .mg-wear-c dl { display: grid; gap: 8px; margin: 14px 0; }
 .mg-wear-c dl div { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 54px; padding: 10px 16px; border-radius: 8px; background: #0b0c0e; box-shadow: var(--card-well); }
@@ -86,8 +87,8 @@
 @container aa (min-width: 861px) { .mg-wear .aa-item-l { grid-template-columns: minmax(0, 1fr); } }
 .mg-wear .aa-item-l button { justify-content: space-between; }
 .mg-wear .aa-item-l small { font-size: 12.5px; font-weight: 500; text-align: right; color: var(--dim); }
-@container aa (max-width: 860px) { .mg-wear { grid-template-columns: minmax(0, 1fr); } .mg-wear .aa-item-l small { display: none; } }
-@container aa (max-width: 560px) { .mg-wear-c { padding: 16px; } .mg-wear .aa-item-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container aa (max-width: 860px) { .mg-wear { grid-template-columns: minmax(0, 1fr); } .mg-wear .aa-item-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mg-wear .aa-item-l small { display: none; } }
+@container aa (max-width: 560px) { .mg-wear-c { padding: 16px; } }
 .mg-how { color: var(--dim); }
 .mg-like { padding: 4px 18px; columns: 2; column-gap: 40px; }
 .mg-like li { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; break-inside: avoid; border-bottom: 1px solid rgba(255, 255, 255, .07); font-size: 14px; line-height: 1.45; }
@@ -142,6 +143,7 @@
 .mg-cards + .mg-cards { margin-top: 12px; }
 /* A single video that is not beside a card: never wider than a card */
 .mg-pad { padding: 20px 22px; }
+.mg-fix > p { margin-bottom: 16px; font-size: 14px; line-height: 1.55; }
 @container aa (max-width: 560px) { .mg-pad { padding: 16px; } }
 .mg-num { min-width: 34px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; color: #e4e6ea; }
 /* found so far: one key per kind, straight to it on the map */
@@ -158,10 +160,22 @@
 @container aa (max-width: 900px) { .mg-found { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container aa (max-width: 560px) { .mg-found { grid-template-columns: 1fr; gap: 10px; } }
 /* a video with what matters about it beside it, under each other on a phone */
-.mg-watch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px; margin-top: 14px; }
+.mg-watch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 24px; margin-top: 28px; } h2 + .mg-watch { margin-top: 14px; }
 .mg-watch > div:last-child { display: grid; gap: 14px; }
 @container aa (max-width: 760px) { .mg-watch { grid-template-columns: 1fr; gap: 14px; } }
 .mg-watch .mg-h { margin: 0; }
 /* the names in the game switch: long on a PC, short enough for one line on a phone */
-.mg-brief { display: none; }
-@media (max-width: 560px) { .mg-full { display: none; } .mg-brief { display: inline; } }
+.aa-games button .mg-full, .aa-games button .mg-brief { display: inline; margin: 0; padding: 0; }
+.aa-games button .mg-full::before, .aa-games button .mg-brief::before { content: none; }
+.aa-games button .mg-brief { display: none; }
+@media (max-width: 560px) { .aa-games button .mg-full { display: none; } .aa-games button .mg-brief { display: inline; } }
+/* Four guides in one row on a PC, two and two below that. */
+@container aa (min-width: 861px) { .mg-cards4 > .aa-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Steps and points beside a video look like the ones in the text. */
+.mg-watch > div > ol { display: grid; gap: 10px; counter-reset: r; }
+.mg-watch > div > ol > li { counter-increment: r; position: relative; padding: 2px 0 2px 40px; }
+.mg-watch > div > ol > li::before { content: counter(r); position: absolute; left: 0; top: 3px; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 6px; background: #0b0c0e; box-shadow: var(--lb-ring-well); font: 600 13px/1 'Sora', sans-serif; color: #d4d6da; }
+
+/* The banner's text stops before Snake's face where the page is narrow. */
+.mg-hero-p { display: block; }
+@container aa (min-width: 640px) and (max-width: 900px) { .mg-hero-p { max-width: 33ch; } }

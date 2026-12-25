@@ -60,7 +60,7 @@ def grid(W, H):
   for y in range(200, H, 200): g.line([(0, y), (W, y)], fill=SEA_LINE, width=3)
   return img
 
-def title(g, W, name, sub, x=110, y=80, right=False):
+def title(g, W, name, sub, x, y, right=False):
   nx, ny = W - 130, 150
   if right: x = nx - 90  # the zoom buttons lie over the left top corner of a sheet that fills the map
   g.text((x, y), name.upper(), font=F(92, True), fill=WHITE, anchor='ra' if right else 'la')
@@ -120,7 +120,7 @@ def place_names(names, taken, g, font, land, dist=58):
     put[name] = best[1]
   return put
 
-def country(id, name, sub, W, H, to, edge, roads, outposts, posts, relief, pipe=None, at=(110, 80)):
+def country(id, name, sub, W, H, to, edge, roads, outposts, posts, relief, pipe=None):
   """A contour map: roads run in the valleys, the land rises away from them."""
   rnd = random.Random(id); rng = np.random.default_rng(sum(map(ord, id)))
   img = grid(W, H); pins = [{**p, 'at': to(p['at'])} for p in V.P if p['sheet'] == id]
@@ -157,7 +157,7 @@ def country(id, name, sub, W, H, to, edge, roads, outposts, posts, relief, pipe=
   put = place_names(names, [p['at'] for p in pins] + [to(p) for p in posts.values()], g, F(42), land)
   for lines_, b in put.items():
     for i, t in enumerate(lines_): g.text(((b[0] + b[2]) / 2, b[1] + 23 + 46 * i), t, font=F(42), fill=WHITE, anchor='mm', stroke_width=7, stroke_fill=(17, 18, 22))
-  title(g, W, name, sub, *at); save(img, id)
+  title(g, W, name, sub, 64, 60, right=True); save(img, id)
   return done(pins, W, H, list(put.values()))
 
 def wrap(n, at=16):
@@ -195,12 +195,12 @@ def base():
     put[ln] = (x0, y + dy - h / 2, x0 + w, y + dy + h / 2)
   for ln, b in put.items():
     for i, t in enumerate(ln): g.text(((b[0] + b[2]) / 2, b[1] + 23 + 46 * i), t, font=F(42), fill=WHITE, anchor='mm', stroke_width=7, stroke_fill=(17, 18, 22))
-  title(g, W, 'Mother Base', 'Your home on the sea, with every platform built'); save(img, 'mother-base')
+  title(g, W, 'Mother Base', 'Your home on the sea, with every platform built', 64, 60, right=True); save(img, 'mother-base')
   return done(pins, W, H, list(put.values()))
 
 SIZES = {}
 def v():
-  a = country('afghanistan', 'Afghanistan', 'Northern Kabul · where the game starts', 2400, 3180, lambda p: (125 + p[0] * 1.55, 110 + p[1] * 1.55), AFG_EDGE, AFG_ROADS, V.AFG, V.AFG_GP, .95)
+  a = country('afghanistan', 'Afghanistan', 'Northern Kabul · where the game starts', 2400, 3300, lambda p: (125 + p[0] * 1.55, 230 + p[1] * 1.55), AFG_EDGE, AFG_ROADS, V.AFG, V.AFG_GP, .95)
   b = country('africa', 'Central Africa', 'The Angola-Zaire border · opens in Chapter 1', 3000, 2540, lambda p: (160 + (p[0] - 301) * 2.2, 330 + (p[1] + 86) * 2.2), AFR_EDGE, AFR_ROADS, V.AFR, V.AFR_GP, .6, AFR_PIPE)
   c = base(); out = a + b + c
   DATA.mkdir(parents=True, exist_ok=True)

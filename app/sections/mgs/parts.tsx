@@ -1,7 +1,7 @@
 // The pieces most Metal Gear tools are made of: a grid of cards, a list to tick off, and a bar that shows how much is done.
 import type { ReactNode } from 'react';
-import { Icon, mapLink, useTicks, to } from '~/sections/aaa';
-import { MG } from './core';
+import { Icon, useTicks, to } from '~/sections/aaa';
+import { onMap } from './core';
 import { isTool } from './pages';
 
 export type Row = readonly [label: string, value: ReactNode];
@@ -39,7 +39,7 @@ export function Lines({ items, list }: { items: readonly Line[]; list?: string }
         <li key={c.id + c.name} className={on ? 'is-done' : undefined}>
           {c.fixed ? <span /> : <Tick on={on} name={c.name} flip={() => t.toggle(c.id)} />}
           <div><b>{c.name}{c.tag && <small className="aa-tag">{c.tag}</small>}{c.badge}</b>{c.text && <p>{c.text}</p>}{c.href && isTool(c.href) && <a className="aa-link" {...to(c.href)}>{c.link ?? 'Show on the map'}<Icon n="go" /></a>}</div>
-          {(c.side || c.pin) && <span className="mg-side">{c.side}{c.pin && <a className="mg-pin" {...to(mapLink(MG, c.pin))} aria-label={`${c.name} on the map`}><Icon n="pin" /></a>}</span>}
+          {(c.side || c.pin) && <span className="mg-side">{c.side}{c.pin && <a className="mg-pin" {...to(onMap(c.pin))} aria-label={`${c.name} on the map`}><Icon n="pin" /></a>}</span>}
         </li>
       );
     })}</ul>

@@ -1,7 +1,7 @@
 // Boss rewards (Delta): every fight in story order, without killing or the quick way, and the camouflage each one gives.
 import { useState } from 'react';
-import { Missable, mapLink, PuzzleCard, Section, Seg, Spoiler, Tips, to, useTicks } from '~/sections/aaa';
-import { HOME, MG, MgPage, src } from '../core';
+import { Missable, PuzzleCard, Section, Seg, Spoiler, Tips, to, useTicks } from '~/sections/aaa';
+import { HOME, MgPage, onMap, src } from '../core';
 import { BOSSES, VIDEO, type Boss } from '../data/bosses';
 import { Done } from '../parts';
 
@@ -10,8 +10,8 @@ export function Bosses() {
   const [way, setWay] = useState<'soft' | 'hard'>('soft'), t = useTicks(), ids = BOSSES.map(b => b.pin ?? 'd-boss-' + b.id);
   const card = (b: Boss) => {
     const w = b[way], n = BOSSES.indexOf(b) + 1;
-    return <PuzzleCard key={b.id} id={b.pin ?? 'd-boss-' + b.id} n={n} tick title={b.name} answer={w.answer} landmark={b.look} when={b.where} needs={way === 'soft' ? b.needs : undefined}
-      gets={way === 'soft' ? b.gets ?? 'Nothing to pick up' : b.id === 'sorrow' ? b.gets : 'No camouflage'} steps={w.steps} map={b.pin && mapLink(MG, b.pin)} lose={way === 'soft' ? b.lose : undefined}
+    return <PuzzleCard key={b.id} id={b.pin ?? 'd-boss-' + b.id} shot={b.pin ?? 'd-boss-' + b.id} n={n} tick title={b.name} answer={w.answer} landmark={b.look} when={`You reach ${b.where}`} needs={way === 'soft' ? b.needs : undefined}
+      gets={way === 'soft' ? b.gets ?? 'Nothing to pick up' : b.id === 'sorrow' ? b.gets : 'No camouflage'} steps={w.steps} map={b.pin && onMap(b.pin)} lose={way === 'soft' ? b.lose : undefined}
       video={{ ...VIDEO, at: b.at, end: next(b), title: b.name + ' without killing' }} />;
   };
   return (
@@ -23,7 +23,7 @@ export function Bosses() {
         {way === 'hard' && <Missable title="You lose the reward" before="you use real bullets">A boss you kill gives no camouflage. You can’t go back for it in the same run.</Missable>}
         <Done n={ids.filter(i => t.has(i)).length} of={ids.length} what="fights won" />
         <div className="mg-stack">{BOSSES.slice(0, 5).map(card)}</div>
-        <div className="mg-stack mg-gap"><Spoiler what="the last four fights"><div className="mg-stack">{BOSSES.slice(5).map(card)}</div></Spoiler></div>
+        <div className="mg-stack mg-gap"><Spoiler what="The last four fights"><div className="mg-stack">{BOSSES.slice(5).map(card)}</div></Spoiler></div>
       </Section>
       <Section id="any" title="In every fight">
         <Tips tips={[

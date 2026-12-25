@@ -20,8 +20,8 @@ function Snake() {
       <Section id="get" title="What you get">
         <Cards items={[
           { name: 'Stealth Camouflage', tag: 'No alert', text: 'Finish the story with no alert at all, on any difficulty. Kills and continues don’t matter for this one.', rows: [['Proof', 'PowerPyx, GamingBolt and three Japanese guides say so. Game8’s English page leaves it out.']] },
-          { name: 'Stealth Camouflage', id: 'k64', tag: '64 Kerotans', text: 'The sure way, if you got seen: shoot every frog, over as many runs as you like, then finish the game.', href: HOME + '/map?kind=kerotan', link: 'All 64 frogs on the map' },
-          { name: 'Ghillie Suit', tag: '64 GA-KOs', text: 'Shoot every duck and finish the game. It is called AT-Camo and doubles your camouflage bonus.', href: HOME + '/map?kind=gako', link: 'All 64 ducks on the map' },
+          { name: 'Stealth Camouflage', id: 'k64', tag: '64 Kerotans', text: 'The sure way, if you got seen: shoot every frog, over as many runs as you like, then finish the game.', href: HOME + '/map?game=delta&kind=kerotan', link: 'All 64 frogs on the map' },
+          { name: 'Ghillie Suit', tag: '64 GA-KOs', text: 'Shoot every duck and finish the game. It is called AT-Camo and doubles your camouflage bonus.', href: HOME + '/map?game=delta&kind=gako', link: 'All 64 ducks on the map' },
         ]} />
         <Cards items={[{ name: 'FOXHOUND rank', tag: 'The hardest one', text: 'Stealth Camouflage, Infinity face paint and the EZ Gun in one go.', rows: [
           ['Difficulty', 'Extreme or European Extreme'], ['Time', 'Under 5 hours'], ['Alerts', 'None'], ['Kills', 'None'], ['Continues', 'None'], ['Also', 'No Life Medicine, at most 20 serious injuries, and none of the special items: Stealth Camouflage, Infinity face paint, EZ Gun'],
@@ -62,7 +62,7 @@ function Phantom() {
         {rows.length ? <div className="mg-two"><Lines list="unseen" items={rows.map(m => ({ id: 'u-' + m.n, name: m.n + '. ' + m.name, text: <>{m.how}{m.needs && <span className="mg-how"> Take: {m.needs}.</span>}</> }))} /></div> : <None clear={() => setQ('')}>No mission fits that.</None>}
       </Section>
       <Section id="traces" title="How to get No Traces">
-        <Missable title="One dart is too much" before="you touch anybody">No Traces means the guards never know you came. Sleep darts and grabs end it, but you keep Perfect Stealth.</Missable>
+        <Missable title="One dart is too much">No Traces means the guards never know you came. Sleep darts and grabs end it, but you keep Perfect Stealth.</Missable>
         <div className="mg-gap"><Tips tips={[
           ['Start with mission 30', 'Skull Face has a clear path along the edge and nothing to fight. PowerPyx counts 120,000 points for it there.'],
           ['Mission 1 works too', 'On a second run you can walk past every guard to Miller.'],
