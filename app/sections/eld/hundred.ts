@@ -67,4 +67,4 @@ export const cups = (open: boolean): SaveGroup => ({
   id: 'cups', name: 'Achievements', items: CUPS.map(x => ({ id: x.id, name: cupName(x, open), how: cupHow(x, open) + (x.miss && (open || !HIDDEN.has(x.id)) ? ' ' + x.miss : ''), href: cupHref(x, open) })),
 });
 /** What the board counts first: these are the ones people ask about. */
-export const BOARD = ['graces', 'maps', 'bosses', 'quests', 'talismans', 'weapons', 'spells', 'cookbooks'] as const;
+export const BOARD = ['graces', 'maps', 'bosses', 'quests', 'weapons', 'armor', 'talismans', 'cookbooks', 'spells', 'wars', 'spirits'] as const;
