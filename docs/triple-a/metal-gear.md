@@ -1,13 +1,14 @@
 # metal-gear status
 
-Last active: 2026-12-25 09:05 UTC
+Last active: 2026-12-25 09:13 UTC
 
 ## Done
 - Lobby for both games: banner, facts, PC needs, stores, photos, series order, where players stop, tips, tool and guide cards
 - Map for both games: V has 194 places on 3 boards, Delta has 255 on 7 boards. Every pin has the way there, what you get and a slot for a screenshot. Every frog and duck in Delta, and every invoice, blueprint, key item and animal in V, plays a video from its exact second
 - All 16 Tools: boss rewards, clear it with no alert, S rank route, camo helper, secret radio numbers, unlocks, easter eggs, food list, gear, items, New Style or Legacy Style with Fox Hunt, trophies, save check, save files, fix my game, mods
 - All 17 Guides
-- tests/mgs.test.mjs (11 tests), and our part of the README
+- Its own pictures: 281 small drawings (every camo, face paint, food, animal, weapon, plant and backpack item has one), used on the tools, the map pins, the save check and the guides. scripts/mgs-icons.mjs and scripts/mgs-swatches.mjs draw them
+- tests/mgs.test.mjs (12 tests), and our part of the README
 - The site search finds our places, camos, food and weapons by name
 - Prompt saved in docs/triple-a/prompts/metal-gear.md
 
@@ -15,9 +16,10 @@ Last active: 2026-12-25 09:05 UTC
 - **10**: Lobby, the Tools page, No Alert Run, Boss Rewards, Camo Helper, Radio Numbers, Food List, Styles & Fox Hunt, S Rank Routes, Unlocks, Gear & Buddies, Easter Eggs, What Is It For, Trophies, Mods, Fix My Game, the Guides page and all 17 guides
 - **9**: Map. The boards are our own drawing, because Konami has no map picture to use, so a pin marks the place and the words and video give the exact spot
 - **9**: Save Check, because it is ticked by hand. Save Files, because the ready saves are still placeholders
-- Fixed on the way there: links in sentences with no underline, saves and mod facts left alone in a last row, items with no picture (11 small signs now), long map lists that never folded, a pin's video that opened out of sight on phones and took two taps, a link to one pin that could open the other game, two story spoilers on the map
+- Fixed on the way there: links in sentences with no underline, saves and mod facts left alone in a last row, items with no picture (281 small drawings now), long map lists that never folded, a pin's video that opened out of sight on phones and took two taps, a link to one pin that could open the other game, two story spoilers on the map
 - Not seen here: YouTube's own player and its preview pictures, because this computer can't open them. The seconds were read from the chapters each channel wrote under its own video
 - **The other games:** 326 of their pages, built from main and from here and compared pixel by pixel on phone and PC (the top of each page). 638 of 652 pictures are the same. The other 14 only had a picture still loading, or the seed map's random seed. Nothing moved
+- **Last pass, 09:14 UTC, on the newest build:** every button on all 37 pages tapped on a phone in both games, no error and nothing cut off
 
 ## Doing now
 - Test site update, then the final report
