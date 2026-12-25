@@ -222,7 +222,7 @@ test('the menu lists every tool and every guide', () => {
   const listed = new Set(nav.flatMap(g => [g.link, ...g.pages.map(p => p.link)]));
   const routes = readFileSync(new URL('../app/routes.ts', import.meta.url), 'utf8');
   const ours = [...routes.matchAll(/route\('(elden-ring\/(?:tools|guides)\/[\w-]+)'/g)].map(m => '/' + m[1]);
-  assert.equal(ours.length, 43);
+  assert.equal(ours.length, 44);
   for (const at of ours) assert.ok(listed.has(at), at + ' is not in the menu');
 });
 
