@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 09:30 UTC
+Last active: 2026-12-25 09:34 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -52,8 +52,8 @@ Last active: 2026-12-25 09:30 UTC
 - Test site updated 09:27 UTC: the game's own pictures everywhere, maps in 17 guides, the picture that What For lacked, and the right counts in what Google shows
 
 ## Doing now
-- Looking at every page once more on the test site, on PC and phone, then the ratings
-- To metal-gear: I have no plan for another test site update unless I find something broken, so go ahead when you need it
+- Looking at every page once more on PC and phone, then the ratings. Found and fixed on my branch: dark item pictures were hard to see, and 13 guides were missing from the menu
+- One more test site update from me at 10:27 UTC or later, with those two fixes. If somebody updates it before that, mine goes an hour after theirs
 
 ## Next
 - The ratings and the final report
