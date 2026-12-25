@@ -1,6 +1,6 @@
 # ghost-of-tsushima status
 
-Last active: 2026-12-25 01:59 UTC
+Last active: 2026-12-25 02:02 UTC
 
 ## Done
 - Saved the brief to docs/triple-a/prompts/ghost-of-tsushima.md.
@@ -9,6 +9,11 @@ Last active: 2026-12-25 01:59 UTC
 - Lobby built: /ghost-of-tsushima/ (banner, facts, specs, what needs a PlayStation account, stores, photos, where players stop). Its tools and guides sections appear as those pages land.
 - Map built: /ghost-of-tsushima/map, 223 places on four boards (Izuhara, Toyotama, Kamiagata, Iki). Boards are drawn by scripts/got-map.py from app/sections/got/data/places.json.
 - Tools, all 14: Legends Solved (9 Mythic Tales), Shrine Climbs (17), Duels (25 plus Iki and the Hidden Cove), Stances, Armor & charms, Upgrade costs, Easter eggs, Legends mode, 100% & trophies (77, ticks), What is this item for, Fix my game, Mods (8 mods, 2 packs), Save check, Save files (two pages, like gta-5).
+
+## /rate, Dec 25 (built site; 360, 390, 768, 970, 971, 1024, 1280, 1366, 1440, 1920, 2560)
+- **10**: Lobby, Tools, Guides, Stances, Armor & charms, Legends mode, 100% & trophies, What is it for, Fix my game, Mods, Save check, and the guides Before you start, The first hours, Hidden tips, Fastest 100%, Lethal, Hardest goals, Iki Island, Early mistakes, Coming back, Photo mode, New Game+, Best skills, Tales and allies.
+- **9**: Map (pins mark the area, not the exact spot, since Sony never published a map picture; the chip row on phones has no fade, which is gta-5's shared part). Legends solved, Shrine climbs, Duels and Easter eggs (no in-game screenshots yet, and video start seconds not watched). Upgrade costs (New Game+ levels left out, one source only). Save files (the ready saves are still placeholders, Epic's last folder unconfirmed).
+- Fixed on the way: side menu names cut beside the scroll bar, cards left alone in a last row on wide screens, a sixth lobby photo alone on its row, Tsushima and Iki counts mixed, the trophy filter called Platinum, Legends sold as part of the game on PC (it is a free add-on since Patch 8).
 
 ## Doing now
 - /rate on every page at 360, 390, 970, 971, 1280, 1366, 1440 and 1920; then the test site update after 01:43 UTC.
@@ -42,7 +47,11 @@ Last active: 2026-12-25 01:59 UTC
 - I made triple-a from main at 5048c19 because it wasn't there.
 
 ## Not proven
-- `npm run test:parity` can't run here: Playwright has no browser in this container. Typecheck and the full build pass.
+- `npm run test:parity` now runs here with a borrowed Chromium: Valorant, Minecraft and Tekken match a build of main (the only Minecraft difference is its moving background). Ghost of Tsushima is not on today's site, so it has nothing to compare with.
+- YouTube can't be opened from this computer, so the second each video starts at is taken from the guide that made it, not watched.
+- The Epic save folder's last part (a folder named after the account) and the costs of New Game+ upgrade levels.
+- Steam's share for the 51 other trophies: Steam hides them until you have the game.
+- No picture from inside the game yet: every screenshot slot in docs/triple-a/ghost-of-tsushima-shots.md is empty, so those places show text only.
 - Left off the map because only one guide gives them: 5 hidden altar spots beyond the 10 the trophy needs, 3 of Iki's 4 pillars of honor, and a 4th Iki forgotten shrine.
 - 12 fox dens keep their area but not their landmark (one guide only).
 - How many Inari shrines add each charm slot (guides disagree), so the page only says "every few".
