@@ -80,14 +80,14 @@ export function Stocks() {
           </div>
         </div>
       </Section>
-      <Section id="places" title="What is worth buying" sub="Most businesses never pay for themselves. A week in the game takes about 5 and a half hours.">
+      <Section id="places" title="What is worth buying" sub="Most businesses take years in the game to pay for themselves. A week in the game takes about 5 and a half hours.">
         <ul className="aa-box g5-buy">{PLACES.map(([name, price, gets, who, weeks, note]) => (
           <li key={name}><div><b>{name}</b><p>{note || `It takes ${weeks} weeks to pay for itself.`}</p></div><span><small>Price</small>{cash(price)}</span><span><small>Earns</small>{gets}</span><span><small>Who can buy it</small>{who}</span></li>
         ))}</ul>
       </Section>
       <Section id="quick" title="Quick money" sub="Before the heists pay out.">
         <ul className="g5-wants">{([
-          ['Money cases in the sea', 'Twelve cases lie in wrecks on the sea floor.', 'cash'], ['Nuclear waste', '$23,000 for each of 30 barrels, and $250,000 at the end. You need the dock.', 'waste'], ['Rob a store', 'A few hundred to $3,000 in a minute. There are 19 of them.', 'store'],
+          ['Money cases in the sea', 'Eleven cases lie in wrecks on the sea floor.', 'cash'], ['Nuclear waste', '$23,000 for each of 30 barrels, and $250,000 at the end. You need the dock.', 'waste'], ['Rob a store', 'A few hundred dollars in a minute. There are 19 of them.', 'store'],
         ] as const).map(([b, text, kind]) => <li key={kind} className="aa-box g5-pad"><h3>{b}</h3><p>{text}</p><a className="aa-key" {...to('/gta-5/map?kind=' + kind)}><Icon n="pin" />On the map</a></li>)}</ul>
       </Section>
     </GtaPage>
