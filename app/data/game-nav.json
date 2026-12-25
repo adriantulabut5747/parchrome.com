@@ -589,7 +589,12 @@
         {"name": "Camo Helper", "link": "/metal-gear/tools/camo", "icon": "<path d=\"M8.5 4 4 6.5 5.5 11l2-.8V20h9v-9.8l2 .8L20 6.5 15.5 4a3.5 3.5 0 0 1-7 0z\"/><path d=\"M7.5 15.5c2-1.5 3 .8 5 0s2.5-1.5 4-1\"/>", "sub": "What to wear in each area, and all 59 camos."},
         {"name": "Radio Numbers", "link": "/metal-gear/tools/radio", "icon": "<path d=\"M12 13.5v7M9.5 20.5h5M12 9.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z\"/><path d=\"M7.8 15.7a5.9 5.9 0 0 1 0-8.4M16.2 7.3a5.9 5.9 0 0 1 0 8.4M5 18.5a9.9 9.9 0 0 1 0-14M19 4.5a9.9 9.9 0 0 1 0 14\"/>", "sub": "Healing, cancel an alert, fire support and doors."},
         {"name": "Food List", "link": "/metal-gear/tools/food", "icon": "<path d=\"M7 4v6a2.5 2.5 0 0 0 5 0V4M9.5 4v16\"/><path d=\"M17 13.5V4c-2 .8-3 3-3 5.5s1 4 3 4zM17 13.5V20\"/>", "sub": "All 48: where they are and what they do."},
-        {"name": "S Rank Routes", "link": "/metal-gear/tools/s-rank", "icon": "<path d=\"M12 14.5a5 5 0 1 0 0-10 5 5 0 0 0 0 10z\"/><path d=\"m9 13.7-1.5 6.3 4.5-2.3 4.5 2.3-1.5-6.3\"/>", "sub": "The simplest way through every mission."}
+        {"name": "Styles & Fox Hunt", "link": "/metal-gear/tools/styles", "icon": "<path d=\"M8 8h8a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.4 1.8L13.8 14h-3.6l-.8 1.3A3 3 0 0 1 4 13.5V12a4 4 0 0 1 4-4z\"/><path d=\"M8 10.5v2.4M6.8 11.7h2.4M15.5 11h.01M17 12.5h.01\"/>", "sub": "New or Legacy, the buttons, and online."},
+        {"name": "S Rank Routes", "link": "/metal-gear/tools/s-rank", "icon": "<path d=\"M12 14.5a5 5 0 1 0 0-10 5 5 0 0 0 0 10z\"/><path d=\"m9 13.7-1.5 6.3 4.5-2.3 4.5 2.3-1.5-6.3\"/>", "sub": "The simplest way through every mission."},
+        {"name": "Unlocks", "link": "/metal-gear/tools/unlocks", "icon": "<path d=\"M7 11V8a5 5 0 0 1 9.6-2M5.5 11h13v9h-13z\"/><path d=\"M12 14.5v2\"/>", "sub": "Raiden, Stealth Camo, the bandana, Mission 46."},
+        {"name": "Gear & Buddies", "link": "/metal-gear/tools/gear", "icon": "<path d=\"M9 7V5.5a3 3 0 0 1 6 0V7M7 7h10a2 2 0 0 1 2 2v11H5V9a2 2 0 0 1 2-2z\"/><path d=\"M5 13h14M10 13v2.5h4V13\"/>", "sub": "Build this first, take this buddy."},
+        {"name": "Easter Eggs", "link": "/metal-gear/tools/easter-eggs", "icon": "<path d=\"M12 3.5c-3.5 0-6.5 6-6.5 10a6.5 6.5 0 0 0 13 0c0-4-3-10-6.5-10zM8 13.5l2.5 2 3-3 2.5 2\"/>", "sub": "The secrets most people walk past."},
+        {"name": "Trophies", "link": "/metal-gear/tools/trophies", "icon": "<path d=\"M7 5h10v5a5 5 0 0 1-10 0z\"/><path d=\"M7 7H4c0 3 1 4.5 3.5 5M17 7h3c0 3-1 4.5-3.5 5M12 15v4M8.5 19h7\"/>", "sub": "Every trophy, with ticks and Steam numbers."}
       ] }
     ]
   },

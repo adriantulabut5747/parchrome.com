@@ -10,7 +10,7 @@ export const CHECKED = '2026-12-25';
 
 export type Which = 'v' | 'delta';
 export const V = 'Metal Gear Solid V', DELTA = 'Snake Eater Delta';
-const GAMES = [['v', V], ['delta', DELTA]] as const;
+const GAMES = [['v', <><span className="mg-full">{V}</span><span className="mg-brief">MGS V</span></>], ['delta', DELTA]] as const; // the full name doesn't fit beside the other on a phone
 export const useWhich = () => useGameTab<Which>(MG, ['v', 'delta']);
 /** The two tabs of every page that covers both games. */
 export const Tabs = ({ which, pick }: { which: Which; pick: (w: Which) => void }) => <GameTabs label="Which Metal Gear" items={GAMES} value={which} pick={pick} />;

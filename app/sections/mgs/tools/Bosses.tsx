@@ -1,6 +1,6 @@
 // Boss rewards (Delta): every fight in story order, without killing or the quick way, and the camouflage each one gives.
 import { useState } from 'react';
-import { Missable, mapLink, PuzzleCard, Section, Seg, Spoiler, Tips, useTicks } from '~/sections/aaa';
+import { Missable, mapLink, PuzzleCard, Section, Seg, Spoiler, Tips, to, useTicks } from '~/sections/aaa';
 import { HOME, MG, MgPage, src } from '../core';
 import { BOSSES, VIDEO, type Boss } from '../data/bosses';
 import { Done } from '../parts';
@@ -30,7 +30,7 @@ export function Bosses() {
           ['Watch the lower bar', 'A boss has LIFE and STAMINA. Darts, stun grenades and CQC throws drain STAMINA. Only an empty STAMINA bar gives the camouflage.'],
           ['Heads, always', 'A dart in the head takes far more than one in the body.'],
           ['Save at the door', 'The game saves when you enter a new area. Keep your own save from before the fight too.'],
-          ['Refill with a song', <>Tune the radio to a healing number and your STAMINA fills. <a className="aa-link is-in" href={HOME + '/tools/radio'}>Radio numbers</a></>],
+          ['Refill with a song', <>Tune the radio to a healing number and your STAMINA fills. <a className="aa-link is-in" {...to(HOME + '/tools/radio')}>Radio numbers</a></>],
           ['Bring good food', 'Calorie Mate and Instant Noodles fill nearly everything and never go bad.'],
           ['Cure in the pause', 'Open the Cure menu at any time. The fight waits for you.'],
         ]} />

@@ -514,7 +514,12 @@
         {"name": "Camo Helper", "tags": "What to wear in each area, and all 59 camos", "link": "/metal-gear/tools/camo", "k": "mgs3 delta camo camouflage face paint uniform index stealth ghillie spider snake"},
         {"name": "Radio Numbers", "tags": "Healing, cancel an alert, fire support and doors", "link": "/metal-gear/tools/radio", "k": "mgs3 delta radio frequency frequencies codec healing cancel alert fire support"},
         {"name": "Food List", "tags": "All 48: where they are and what they do", "link": "/metal-gear/tools/food", "k": "mgs3 delta food stamina gastronome tsuchinoko calorie mate mushroom poison ez gun"},
-        {"name": "S Rank Routes", "tags": "The simplest way through every mission", "link": "/metal-gear/tools/s-rank", "k": "mgsv s rank 130000 points missions phantom pain elite trophy raiden"}
+        {"name": "Styles & Fox Hunt", "tags": "New or Legacy, the buttons, and online", "link": "/metal-gear/tools/styles", "k": "mgs3 delta new style legacy style controls buttons fox hunt online multiplayer survival capture intrude"},
+        {"name": "S Rank Routes", "tags": "The simplest way through every mission", "link": "/metal-gear/tools/s-rank", "k": "mgsv s rank 130000 points missions phantom pain elite trophy raiden"},
+        {"name": "Unlocks", "tags": "Raiden, Stealth Camo, the bandana, Mission 46", "link": "/metal-gear/tools/unlocks", "k": "mgsv raiden suit cyborg ninja stealth camo infinity bandana mission 46 truth key items quiet come back sneaking suit"},
+        {"name": "Gear & Buddies", "tags": "Build this first, take this buddy", "link": "/metal-gear/tools/gear", "k": "mgsv best weapons develop first buddy d-dog quiet d-horse d-walker mother base fast gmp money wormhole fulton"},
+        {"name": "Easter Eggs", "tags": "The secrets most people walk past", "link": "/metal-gear/tools/easter-eggs", "k": "mgs easter eggs secrets the end early old age time paradox guy savage secret theater snake vs monkey bomberman birthday water pistol paz kojima"},
+        {"name": "Trophies", "tags": "Every trophy, with ticks and Steam numbers", "link": "/metal-gear/tools/trophies", "k": "mgs trophies achievements platinum checklist endless battle foxhound peace walker legend elite steam percent"}
       ]
     },
     {
