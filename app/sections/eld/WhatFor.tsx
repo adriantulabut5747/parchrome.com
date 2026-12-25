@@ -7,7 +7,8 @@ import LIST from './data/whatfor.json';
 
 const SOURCES = [
   ['The game’s own item texts', 'https://store.steampowered.com/app/1245620/ELDEN_RING/'], ['Elden Ring Wiki', 'https://eldenring.wiki.gg/'], ['RPG Site: Great Runes and Rune Arcs', 'https://www.rpgsite.net/feature/12451-elden-ring-great-runes-rune-arc-how-to-equip-a-great-rune-to-power-up'],
-  ['RPG Site: every remembrance and its rewards', 'https://www.rpgsite.net/feature/12459-elden-ring-remembrance-all-remembrances-what-boss-weapons-they-unlock-and-how-to-clone-them'], ['Game8: Scadutree Fragments', 'https://game8.co/games/Elden-Ring/archives/458513'],
+  ['RPG Site: every remembrance and its rewards', 'https://www.rpgsite.net/feature/12459-elden-ring-remembrance-all-remembrances-what-boss-weapons-they-unlock-and-how-to-clone-them'], ['Game8: Scadutree Fragments', 'https://game8.co/games/Elden-Ring/archives/458513'], ['Elden Ring Wiki: Baldachin’s Blessing', 'https://eldenring.wiki.gg/wiki/Baldachin%27s_Blessing'],
+  ['PowerPyx: Memory of Grace', 'https://www.powerpyx.com/elden-ring-memory-of-grace-location/'], ['Fextralife: Ritual Pot', 'https://eldenring.wiki.fextralife.com/Ritual+pot'],
 ] as const;
 type Raw = Omit<Item, 'img'> & { i?: number };
 const ITEMS: Item[] = (LIST as Raw[]).map(({ i, ...x }) => ({ ...x, img: i ? withBase(`/aaa/elden-ring/items/${i}.webp`) : undefined }));

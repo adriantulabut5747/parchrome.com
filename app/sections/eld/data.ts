@@ -2,7 +2,7 @@
 import type { Photo, Source, SpecVersion, Store } from '~/sections/aaa';
 
 export const ELD = 'elden-ring';
-export const CHECKED = '2026-12-24';
+export const CHECKED = '2026-12-25';
 export const FROM = { name: 'FromSoftware and Bandai Namco', href: 'https://en.bandainamcoent.eu/elden-ring/elden-ring' };
 
 export const FACTS = [
