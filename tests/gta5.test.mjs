@@ -5,6 +5,7 @@ import test from 'node:test';
 import { CHEATS, buttons, dial } from '../app/sections/gta-5/cheats.ts';
 import { GUIDES, HARD, card } from '../app/sections/gta-5/guides/list.ts';
 import { CREW, HEISTS, work } from '../app/sections/gta-5/heists.ts';
+import { SIDE_GOLD, STORY_GOLD } from '../app/sections/gta-5/missions.ts';
 import { CPUS, GPUS, LINES } from '../app/sections/gta-5/pc.ts';
 
 const at = p => new URL('../' + p, import.meta.url), text = p => fs.readFileSync(at(p), 'utf8'), json = p => JSON.parse(text(p));
@@ -52,4 +53,10 @@ test('can I run it: the cards Rockstar names stand on their own lines', () => {
 });
 test('no page of ours has a long dash or an em dash in its words', () => {
   for (const [f, t] of sources) for (const line of t.split('\n')) if (!/^\s*(\/\/|\/?\*|\{\/\*)/.test(line)) assert.doesNotMatch(line.replace(/\/\/.*$/, ''), /[–—]/, f);
+});
+test('missions: each once, with a goal, a real pin and a sane time', () => {
+  const all = [...STORY_GOLD, ...SIDE_GOLD];
+  assert.equal(new Set(all.map(m => m.id)).size, all.length); assert.equal(new Set(all.map(m => m.name)).size, all.length);
+  for (const m of all) { assert.ok(m.time || m.goals.length, m.name); if (m.time) assert.match(m.time, /^\d{1,2}:[0-5]\d$/, m.name); if (m.map) assert.ok(ids.has(m.map), m.map); }
+  assert.ok(all.length > 70);
 });

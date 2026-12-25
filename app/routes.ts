@@ -63,6 +63,7 @@ export default [
     route('gta-5/tools/save-files', 'routes/gta-5/tools/save-files.tsx', { id: 'gta-5-save-files' }),
     route('gta-5/tools/fix', 'routes/gta-5/tools/fix.tsx', { id: 'gta-5-fix' }),
     route('gta-5/tools/items', 'routes/gta-5/tools/items.tsx', { id: 'gta-5-items' }),
+    route('gta-5/tools/missions', 'routes/gta-5/tools/missions.tsx', { id: 'gta-5-missions' }),
     route('gta-5/guides', 'routes/gta-5/guides/index.tsx', { id: 'gta-5-guides' }),
     route('gta-5/guides/first-hours', 'routes/gta-5/guides/first-hours.tsx', { id: 'gta-5-g-first-hours' }),
     route('gta-5/guides/tips', 'routes/gta-5/guides/tips.tsx', { id: 'gta-5-g-tips' }),
@@ -88,6 +89,8 @@ export default [
     route('elden-ring/tools/quests', 'routes/eld/quests.tsx', { id: 'elden-ring-tools-quests' }),
     route('elden-ring/tools/puzzles', 'routes/eld/puzzles.tsx', { id: 'elden-ring-tools-puzzles' }),
     route('elden-ring/tools/endings', 'routes/eld/endings.tsx', { id: 'elden-ring-tools-endings' }),
+    route('elden-ring/tools/items', 'routes/eld/items.tsx', { id: 'elden-ring-tools-items' }),
+    route('elden-ring/tools/weapons', 'routes/eld/weapons.tsx', { id: 'elden-ring-tools-weapons' }),
   ]),
   layout('routes/hk/layout.tsx', [
     route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
