@@ -220,8 +220,8 @@ export function GameMap({ sheets, kinds, pins }: { sheets: readonly MapSheet[]; 
   }, [full]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => { const el = stage.current!; if (!full) return; try { el.showPopover(); } catch { /* it still covers the page */ } document.documentElement.classList.add('no-scroll'); return () => { document.documentElement.classList.remove('no-scroll'); }; }, [full]);
 
-  // what you look for is on another map: open that one
-  useEffect(() => { if (found.length && !here) setSheet(found[0].sheet ?? sheets[0].id); }, [asked]); // eslint-disable-line react-hooks/exhaustive-deps
+  // what you look for is on another map: open that one. An open place that doesn't fit the search closes
+  useEffect(() => { if (asked && picked && !found.some(p => p.id === picked)) choose(''); if (found.length && !here) setSheet(found[0].sheet ?? sheets[0].id); }, [asked]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const flip = (k: string) => { setQ(''); setOn(s => { const n = new Set(s); if (n.has(k)) n.delete(k); else { n.add(k); setList(k); } return n; }); };
   const counts = useMemo(() => Object.fromEntries(kinds.map(k => { const ids = pins.filter(p => p.kind === k.id).map(p => p.id); return [k.id, ids]; })), [kinds, pins]);
