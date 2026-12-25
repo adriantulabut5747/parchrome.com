@@ -429,3 +429,7 @@
 .eld-say > span::before { position: absolute; top: 50%; left: -7px; width: 10px; height: 10px; margin-top: -5px; border: solid var(--lb-edge); border-width: 0 0 2px 2px; background: var(--lb-box); content: ''; transform: rotate(45deg); clip-path: polygon(0 0, 0 100%, 100% 100%); }
 /* the save check's place for bad news takes no room while there is none, on phones too */
 .aa-save-top > [aria-live]:empty { display: none; }
+/* six stores: three and three, so no name breaks in the middle and none stands alone */
+@container aa (min-width: 640px) { .eld-page .aa-stores li { flex-basis: 30%; } }
+/* two keys pressed together stay on one line */
+.eld-page .aa-ctrl .aa-btn { flex: none; flex-wrap: nowrap; }
