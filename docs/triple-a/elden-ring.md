@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 02:51 UTC
+Last active: 2026-12-25 02:59 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -28,11 +28,15 @@ Last active: 2026-12-25 02:51 UTC
 - Tools, the save check: /elden-ring/tools/save-check (reads ER0000.sl2 on the device, ticks every list and the map; compared with the open package on 170 characters, 0 differences)
 - Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (91 things from the bag)
 
+- Guides: /elden-ring/guides/ and 28 guides (first hours, hidden mechanics, common mistakes, 11 hard bosses, farming, co-op, starting the expansion, missables, 100% and more)
+- The Lobby has the newest guides, Before you start, Where players stop and the challenges
+- Every link on the 47 pages checked by a script: all go to a page, a part or a pin that exists
+
 ## Doing now
-- Guides: 11 boss guides are written, 17 more to write (28 in all), then the hub
+- Testing every page on phone and PC sizes, and fixing what looks off
 
 ## Next
-- The rest of the Guides, then the Lobby extras (before you start, where players stop, challenges), then testing on phone and PC
+- The test site (after the hour is over), /rate on every page, the other games, README
 
 ## What I picked
 - Code in app/sections/eld/ and app/routes/eld/, class prefix `eld-`
