@@ -216,7 +216,7 @@ gun('xm16-2', 'walls', 412, 234, 'XM16E1, again', 'In the small store building i
 gun('gas-spray', 'lab', 268, 138, 'Cigarette Gas Spray', 'In the small office to the right.', 'A gun that puts one person to sleep and passes a body search.')
 gun('handkerchief', 'lab', 344, 206, 'Handkerchief', 'In the corner locker of the next room, by the blackboard.', 'Knocks people out without a sound.')
 gun('m63', 'sv-east', 416, 164, 'M63', 'In the store room at the back of the cabin.', 'Machine gun.')
-gun('mosin', 'sok-south', 234, 540, 'Mosin Nagant', 'Beat The End by draining his STAMINA. It lies where you came in.', 'Sniper rifle that shoots sleeping darts. The best weapon for a run with no kills.', lose=dict(title='Boss weapon', before='you leave the area'))
+gun('mosin', 'sok-south', 234, 540, 'Mosin-Nagant', 'Beat The End by draining his STAMINA. It lies where you came in.', 'Sniper rifle that shoots sleeping darts. The best weapon for a run with no kills.', lose=dict(title='Boss weapon', before='you leave the area'))
 gun('rpg', 'mside', 456, 262, 'RPG-7', 'In the hut near the two anti-air guns.', 'Rocket launcher. You need it for the Shagohod.')
 gun('scorpion', 'wlab-e', 500, 292, 'Scorpion', 'Downstairs in the locked store room at the north end. The door opens when you carry a body, or for Raikov.', 'Small machine gun.')
 gun('saa', 'torture', 210, 300, 'Fork and Single Action Army', 'You get both in and around your cell as the story goes on.', 'The Fork also feeds you: stab food with it.')
