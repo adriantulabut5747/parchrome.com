@@ -425,3 +425,5 @@
 .eld-say { display: flex; align-items: center; gap: 14px; max-width: 680px; margin-top: 6px; } .eld-say > img { flex: none; width: 46px; height: 46px; object-fit: contain; }
 .eld-say > span { position: relative; padding: 9px 15px 10px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-box); box-shadow: var(--lb-shadow); font-size: 14.5px; line-height: 1.5; color: #d6d8dd; text-wrap: pretty; }
 .eld-say > span::before { position: absolute; top: 50%; left: -7px; width: 10px; height: 10px; margin-top: -5px; border: solid var(--lb-edge); border-width: 0 0 2px 2px; background: var(--lb-box); content: ''; transform: rotate(45deg); clip-path: polygon(0 0, 0 100%, 100% 100%); }
+/* the save check's place for bad news takes no room while there is none, on phones too */
+.aa-save-top > [aria-live]:empty { display: none; }
