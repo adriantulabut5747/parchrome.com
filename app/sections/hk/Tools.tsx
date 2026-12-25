@@ -1,9 +1,7 @@
 // The tools hub and the tool pages.
-import { Hush, ModList, Paste, PuzzleCard, SaveCheck, Section, Stops, ToolIndex } from '~/sections/aaa';
-import { check, LINES } from './check';
+import { Hush, ModList, PuzzleCard, Section, Stops, ToolIndex } from '~/sections/aaa';
 import { HkPage } from './HkPage';
-import { readSave } from './save';
-import { CRESTS, CREST_SOURCES, JUDGE, JUDGE_SOURCES, MODS, MOD_SOURCES, SAVE_PLACES, SAVE_SOURCES, SEA_BOSSES, SEA_PUZZLES, SEA_SOURCES } from './tools';
+import { CRESTS, CREST_SOURCES, JUDGE, JUDGE_SOURCES, MODS, MOD_SOURCES, SEA_BOSSES, SEA_PUZZLES, SEA_SOURCES } from './tools';
 
 export const Tools = () => (
   <HkPage title="Tools" intro="Answers first, then how to get there. Free, with nothing to install." noButtons noSpoilers>
@@ -40,23 +38,6 @@ export const Mods = () => (
   <HkPage title="Mods" intro="Silksong mods for PC, what each one needs and where to get it." sources={MOD_SOURCES} noButtons noSpoilers>
     <Section id="mods" title="Before the first one" sub="All of them run on BepInEx 5, on Windows.">
       <ModList mods={MODS} rules={<><b>Back up your save first.</b> None of these pages says it works with Sea of Sorrow yet, so read the newest comments on a mod before you install it.</>} />
-    </Section>
-  </HkPage>
-);
-
-const read = async (file: File) => {
-  let save;
-  try { save = readSave(new Uint8Array(await file.arrayBuffer())); } catch { throw new Error('This is not a Hollow Knight save. Pick the file called user1.dat, user2.dat, user3.dat or user4.dat.'); }
-  return check(save);
-};
-const GROUPS = LINES.map(g => ({ id: g.id, name: g.name, sub: g.sub, items: g.lines.map(l => ({ id: l.id, name: l.name })) }));
-export const SaveCheckPage = () => (
-  <HkPage title="Save check" intro="Pick your Hollow Knight save and see what you still miss. On a console, tick it by hand." sources={SAVE_SOURCES} noButtons noSpoilers>
-    <Section id="check" title="What you have" sub="Abilities, spells, nail upgrades and all 40 charms. Hollow Knight only, not Silksong.">
-      <SaveCheck groups={GROUPS} read={read} accept=".dat" where={<>
-        <p>The number in the name is your save slot: user1.dat is the first one.</p>
-        {SAVE_PLACES.map(([name, path]) => <Paste key={name} tag={name} text={path} />)}
-      </>} />
     </Section>
   </HkPage>
 );

@@ -3,6 +3,7 @@
 import type { MapKind, MapPin, MapSheet, Source } from '~/sections/aaa';
 import type { Which } from './data';
 import hk from './map-hk.json';
+import ss from './map-ss.json';
 
 interface Row { id: string; kind: string; sheet?: string; x: number; y: number; name: string; area: string; how: string; gets?: string; needs?: string }
 const rows = (list: Row[]): MapPin[] => list.map(({ area, how, ...p }) => ({ ...p, how: `${area}. ${how}`, also: area }));
@@ -13,9 +14,12 @@ export const SHEETS: Record<Which, MapSheet[]> = {
     { id: 'hk', name: 'Hallownest', src: `${P}hallownest.webp`, small: `${P}hallownest-s.webp`, w: 4096, h: 2986, credit, sea: '#0d0e11' },
     { id: 'wp', name: 'White Palace', src: `${P}white-palace.webp`, small: `${P}white-palace-s.webp`, w: 2048, h: 1517, credit, sea: '#0d0e11' },
   ],
-  ss: [],
+  ss: [
+    { id: 'ss', name: 'Pharloom', src: `${P}pharloom.webp`, small: `${P}pharloom-s.webp`, w: 3072, h: 3959, credit, sea: '#0d0e11' },
+    { id: 'ss-sea', name: 'Sea of Sorrow', src: `${P}sea-of-sorrow.webp`, small: `${P}sea-of-sorrow-s.webp`, w: 3072, h: 2363, credit, sea: '#0d0e11' },
+  ],
 };
-export const PINS: Record<Which, MapPin[]> = { hk: rows(hk as Row[]), ss: [] };
+export const PINS: Record<Which, MapPin[]> = { hk: rows(hk as Row[]), ss: rows(ss as Row[]) };
 
 const BENCH = 'M3 9h18v3H3zM5 13h3v6H5zM16 13h3v6h-3zM4 5h16v2.5H4z', SHOP = 'M4 4h16l2 6a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2zM4 14h16v7h-6v-5h-4v5H4z';
 const MASK = 'M12 2c5 0 8 3 8 8 0 6-4 9-8 12-4-3-8-6-8-12 0-5 3-8 8-8zM7 9c0 3 1 5 4 5 0-3-1-5-4-5zM17 9c-3 0-4 2-4 5 3 0 4-2 4-5z', SKULL = 'M12 2a9 9 0 0 1 6 15.7V21H6v-3.3A9 9 0 0 1 12 2zM8 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM16 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4z';
@@ -40,10 +44,30 @@ export const KINDS: Record<Which, MapKind[]> = {
     { id: 'cornifer', name: 'Map maker', d: MAP, color: '#38786a', about: 'Cornifer sells you the map of each area.' },
     { id: 'shop', name: 'Shops and people', d: SHOP, color: '#c25a1f' },
   ],
-  ss: [],
+  ss: [
+    { id: 'bench', name: 'Benches', d: BENCH, color: '#5b6474', on: true, about: 'Rest here to heal, save, refill your tools and change your crest.' },
+    { id: 'stag', name: 'Bellways', d: 'M12 2a2 2 0 0 1 2 2c3 1 5 4 5 8v4l2 3H3l2-3v-4c0-4 2-7 5-8a2 2 0 0 1 2-2zM9 20h6a3 3 0 0 1-6 0z', color: '#9a6a1f', on: true, about: 'Fast travel on the Bell Beast.' },
+    { id: 'tube', name: 'Ventrica stations', d: 'M7 2h10v3h-1v14h1v3H7v-3h1V5H7zM10.5 7v10h3V7z', color: '#6d7a35', about: 'Fast travel inside the Citadel.' },
+    { id: 'boss', name: 'Bosses', d: SKULL, color: '#b3262b', on: true },
+    { id: 'ability', name: 'Abilities and silk skills', d: 'M13 2L4 14h6l-1 8 9-12h-6z', color: '#2d74c4', on: true, about: 'These open the paths you could not take before.' },
+    { id: 'crest', name: 'Crests', d: 'M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5zM12 7l-1.5 3.5L7 12l3.5 1.5L12 17l1.5-3.5L17 12l-3.5-1.5z', color: '#a2467f', about: 'Each one changes how you fight and heal.' },
+    { id: 'tool', name: 'Tools', d: 'M20 7a5 5 0 0 1-7 5.6L6.5 20 4 17.5l7.4-6.5A5 5 0 0 1 17 4l-3 3 3 3z', color: '#8a4fc0' },
+    { id: 'flea', name: 'Lost fleas', d: 'M12 4c5 0 8 3 8 7s-3 7-6 7v3h-2v-3h-1v3H9v-3c-3-1-5-4-5-7 0-4 3-7 8-7zM15 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z', color: '#c25a1f', about: 'All 30. Bring them home to the Flea Caravan.' },
+    { id: 'mask', name: 'Mask shards', d: MASK, color: '#7d8796', about: 'Four make one more mask of health. There are 20.' },
+    { id: 'spool', name: 'Spool fragments', d: SPOOL, color: '#2a8a96', about: 'Two make your silk spool longer. There are 18.' },
+    { id: 'locket', name: 'Memory Lockets', d: 'M12 21C6 17 3 13 3 9a4.5 4.5 0 0 1 9-1.5A4.5 4.5 0 0 1 21 9c0 4-3 8-9 12z', color: '#c4567a', about: 'Each one opens a tool slot on a crest.' },
+    { id: 'craft', name: 'Craftmetal', d: 'M7 6h10l4 11H3z', color: '#6f7f9c', about: 'New tools are made of it.' },
+    { id: 'oil', name: 'Pale Oil', d: 'M12 2c4 6 6 9 6 13a6 6 0 0 1-12 0c0-4 2-7 6-13z', color: '#5f8f8a', about: 'Pinmaster Plinney needs it for a stronger needle. There are 3.' },
+    { id: 'key', name: 'Keys', d: KEY, color: '#a8821a' },
+    { id: 'map', name: 'Maps', d: MAP, color: '#38786a', about: 'Shakra sells most of them. A few lie around or come from a machine.' },
+    { id: 'shop', name: 'Shops and people', d: SHOP, color: '#a3502a' },
+    { id: 'wish', name: 'Wishes', d: STAR, color: '#3f8f3a', about: 'Where you take each wish, and what you get for it.' },
+  ],
 };
 
 export const MAP_SOURCES: Source[] = [
   ['Hollow Knight Randomizer: rooms, doors and places (LGPL-2.1)', 'https://github.com/homothetyhk/RandomizerMod'], ['ItemChanger: where each item stands (LGPL-2.1)', 'https://github.com/homothetyhk/HollowKnight.ItemChanger'],
+  ['Silksong randomizer: rooms and doors, by Moriko (MIT)', 'https://github.com/BatatVideoGames/silksong-archipelago-randomizer'], ['Silksong randomizer logic, with the Sea of Sorrow rooms', 'https://github.com/zerounit-dev/silksong-rando-ap-logic'],
+  ['Silksong Completionist, by Br3zzly and Sai Kishore Komanduri (MIT)', 'https://github.com/br3zzly/silksong-completionist'],
   ['Team Cherry: Hollow Knight', 'https://www.teamcherry.com.au/hollow-knight'],
 ];

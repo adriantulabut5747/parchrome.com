@@ -9,10 +9,11 @@ export const HkPage = ({ checked = CHECKED, ...p }: Omit<PageProps, 'game' | 'ch
 /** Which of the two games is on screen. It stands in the address (?game=silksong), so a link opens the right one. */
 export function useWhich() {
   const [which, set] = useState<Which>('hk');
-  useEffect(() => { if (new URLSearchParams(location.search).get('game') === 'silksong') set('ss'); }, []); // after React has the built page
+  useEffect(() => { const s = new URLSearchParams(location.search); if (s.get('game') === 'silksong' || s.get('pin')?.startsWith('ss-')) set('ss'); }, []); // after React has the built page
   const pick = (w: Which) => {
     const u = new URL(location.href);
     if (w === 'ss') u.searchParams.set('game', 'silksong'); else u.searchParams.delete('game');
+    u.searchParams.delete('pin'); u.searchParams.delete('kind');
     history.replaceState(history.state, '', u);
     set(w);
   };
