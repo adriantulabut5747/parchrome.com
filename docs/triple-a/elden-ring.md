@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 07:59 UTC
+Last active: 2026-12-25 08:02 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -75,6 +75,7 @@ Last active: 2026-12-25 07:59 UTC
 - app/shell/phone-nav.css turns every svg inside `.is-back` by 90 degrees on phones. The photo viewer’s Previous photo arrow used that class, so it pointed down in all five games. It is `is-prev` now. The same rule still turns the back arrows of the seeds on the home page and of the ML skins; that code is on main, so I left it for g10.
 - The requirements table has no empty line on top on phones any more (all five games).
 - Two small looks in aaa.css, for all games: on a PC the top box of the save check has the count on the left and the note about the file on the right (it had an empty half), and the numbered mods of a ready pack are all the same height
+- For all games: a row of tabs that is swiped sideways now fades on both sides while there is more on both, and the map’s row of kinds on phones fades too (it had no hint that it goes on). Ghost, that was the one you named under your Map
 
 ## Not proven
 - The painter of The Sacred Tower: one source says it only shows after the Sealing Tree burns, no second one says so. Left out
