@@ -1,13 +1,13 @@
 // Food (Delta): all 48 with how much STAMINA each gives, where it is and which ones make you ill. Ticks are shared with the map.
 import { useState } from 'react';
-import { mapLink, matches, None, Search, Section, Seg, Tips, useTicks } from '~/sections/aaa';
-import { MgPage, src } from '../core';
+import { matches, None, Search, Section, Seg, Tips, useTicks } from '~/sections/aaa';
+import { MgPage, onMap, src } from '../core';
 import { FOODS, SORTS, type Food as F } from '../data/food';
 import { Cards, Done, Lines } from '../parts';
 
-const FILL = ['Bad for you', 'A little', 'Some', 'A lot', 'Nearly all'] as const;
+const FILL = ['Bad for you', 'A little', 'Some', 'A lot', 'Nearly all', 'All of it'] as const;
 const Fill = ({ n }: { n: F['fill'] }) => <span className={'mg-fill' + (n ? '' : ' is-bad')}><i aria-hidden="true">{[1, 2, 3, 4].map(k => <u key={k} className={k <= n ? 'is-on' : undefined} />)}</i><small>{FILL[n]}</small></span>;
-const pin = (k: string) => mapLink('metal-gear', 'd-food-' + k);
+const pin = (k: string) => onMap('d-food-' + k);
 
 export function Food() {
   const [q, setQ] = useState(''), [sort, setSort] = useState<string>(''), [by, setBy] = useState<'story' | 'best'>('story'), t = useTicks();

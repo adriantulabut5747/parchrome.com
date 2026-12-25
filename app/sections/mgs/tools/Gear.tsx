@@ -63,7 +63,7 @@ export function Gear() {
       <Section id="more" title="Next">
         <Cards items={[
           { name: 'Every key item', text: 'What opens the Raiden suit, the bandana and the rest.', href: HOME + '/tools/unlocks', link: 'Unlocks' },
-          { name: 'All 27 blueprints', text: 'Each one lets R&D build a new gun or tool.', href: HOME + '/map?kind=blueprint', link: 'Blueprints on the map' },
+          { name: 'All 27 blueprints', text: 'Each one lets R&D build a new gun or tool.', href: HOME + '/map?game=v&kind=blueprint', link: 'Blueprints on the map' },
         ]} />
       </Section>
     </MgPage>

@@ -8,8 +8,8 @@ const SHARED: Control[] = [
   ['Reload', 'square', 'R'], ['First person', 'R1', 'Middle_Mouse'], ['Aim', 'L2', 'Right_Mouse'], ['Stalk: walk without a sound', 'L1', 'Left_Shift'], ['Question a guard you hold', 'L3', 'Z'],
   ['Camo menu', 'up', '1'], ['Radio', 'down', '2'], ['Weapons', 'right', 'E'], ['Items', 'left', 'Q'], ['Survival Viewer', 'touchpad', 'Tab'],
 ];
-const NEW: Control[] = [['Use, pick up, climb', 'cross', 'F'], ['Crouch and lie down', 'circle', 'C'], ['Roll', 'triangle', 'Space'], ['Shoot and CQC', 'R2', 'Left_Mouse'], ...SHARED];
-const OLD: Control[] = [['Use, pick up, climb', 'triangle', 'F'], ['Crouch and lie down', 'cross', 'Space'], ['CQC', 'circle', 'C'], ['Shoot', 'R2', 'Left_Mouse'], ...SHARED];
+export const NEW: Control[] = [['Use, pick up, climb', 'cross', 'F'], ['Crouch and lie down', 'circle', 'C'], ['Roll', 'triangle', 'Space'], ['Shoot and CQC', 'R2', 'Left_Mouse'], ...SHARED];
+export const OLD: Control[] = [['Use, pick up, climb', 'triangle', 'F'], ['Crouch and lie down', 'cross', 'Space'], ['CQC', 'circle', 'C'], ['Shoot', 'R2', 'Left_Mouse'], ...SHARED];
 
 export function Styles() {
   const [style, set] = useState<'new' | 'old'>('new');

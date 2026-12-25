@@ -12,7 +12,7 @@ export const PICKS: Pick[] = [
   { board: 'jungle', area: 'Rassvet', camo: 'Squares', face: 'Splitter', why: 'Broken brick walls and bare floors. Squares is in your backpack.', get: 'd-camo-start', sure: true },
   { board: 'jungle', area: 'Chyornyj Prud', camo: 'Any, with the Crocodile Cap', face: 'Any', why: 'You swim most of it. The cap makes you look like one more crocodile.', get: 'd-gear-croc', sure: true },
   { board: 'bolshaya', area: 'Bolshaya Past South', camo: 'Choco Chip', face: 'Woodland', why: 'Dry soil between the fences. The camo lies by the tree stump in the northwest.', get: 'd-camo-choco', sure: true },
-  { board: 'bolshaya', area: 'Bolshaya Past Base', camo: 'Choco Chip', face: 'Woodland', why: 'Trenches and bare earth. Stay in the trench and the colour does the rest.' },
+  { board: 'bolshaya', area: 'Bolshaya Past Base', camo: 'Choco Chip', face: 'Woodland', why: 'Trenches and bare earth. Stay in the trench and the color does the rest.' },
   { board: 'bolshaya', area: 'The Pain', camo: 'Water', face: 'Brown', why: 'You dive between his attacks. Brown saves your air under water.', or: 'Any dark paint if you don’t own Brown yet.', get: 'd-camo-water', sure: true, boss: true },
   { board: 'graniny', area: 'Ponizovje South and West', camo: 'Water', face: 'Any', why: 'Swim under the Hover Soldiers with the Crocodile Cap on.', get: 'd-camo-water', sure: true },
   { board: 'graniny', area: 'Ponizovje Warehouse', camo: 'Splitter', face: 'Splitter', why: 'Concrete floors and brick.', or: 'Zombie face paint works too.', get: 'd-camo-splitter', sure: true },
@@ -25,7 +25,7 @@ export const PICKS: Pick[] = [
   { board: 'mountain', area: 'Mountain Base', camo: 'Choco Chip', face: 'Desert', why: 'Bare yellow rock. Lie flat and even the lookout misses you.', or: 'Desert Tiger, once you own it.', get: 'd-camo-choco', sure: true },
   { board: 'mountain', area: 'Mountainside', camo: 'Choco Chip', face: 'Desert', why: 'The same rock, plus a helicopter. Hug the cliff when it passes.', get: 'd-face-desert', sure: true },
   { board: 'mountain', area: 'Mountaintop', camo: 'Choco Chip', face: 'Desert', why: 'Move through the trenches, never over them.', get: 'd-camo-choco', sure: true },
-  { board: 'fortress', area: 'Underground Tunnel and The Fury', camo: 'Splitter', face: 'Black', why: 'Grey pillars and dark halls.', or: 'Black, if you like the dark better.', get: 'd-camo-splitter', sure: true, boss: true },
+  { board: 'fortress', area: 'Underground Tunnel and The Fury', camo: 'Splitter', face: 'Black', why: 'Gray pillars and dark halls.', or: 'Black, if you like the dark better.', get: 'd-camo-splitter', sure: true, boss: true },
   { board: 'fortress', area: 'Groznyj Grad, outside', camo: 'Splitter', face: 'Black', why: 'Concrete between buildings. Keep out of the searchlights.', get: 'd-camo-splitter' },
   { board: 'fortress', area: 'East Wing, first visit', camo: 'Scientist, then Officer', face: 'No Paint, then Mask', why: 'Go in as a scientist, take Raikov’s uniform, and put on his face with it.', get: 'd-camo-officer', sure: true },
   { board: 'fortress', area: 'East Wing, after the river', camo: 'Scientist, then Maintenance', face: 'No Paint', why: 'The Officer no longer works once you lost an eye. Maintenance is in the lockers upstairs.', get: 'd-camo-maintenance', sure: true },
@@ -39,7 +39,7 @@ export type Got = 'start' | 'found' | 'clear' | 'deluxe';
 export const GOT = [['', 'All'], ['start', 'From the start'], ['found', 'Found'], ['clear', 'After the story'], ['deluxe', 'Deluxe']] as const;
 export interface Skin { n: number; id: string; name: string; got: Got; does?: string; how: string; pin?: string }
 const old = 'A free download in the 2004 game, now a reward.', dlx = 'Digital Deluxe Edition or its add-on pack.';
-const S = (n: number, name: string, got: Got, how: string, does?: string, pin?: string): Skin => ({ n, id: pin ?? 'd-camo-' + name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, ''), name, got, how, does, pin });
+const S = (n: number, name: string, got: Got, how: string, does?: string, pin?: string): Skin => ({ n, id: (n === 9 ? '' : pin) || 'd-camo-' + name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, ''), name, got, how, does, pin });
 export const CAMOS: Skin[] = [
   S(1, 'Naked', 'start', 'Take your uniform off.', 'No cover at all, and STAMINA runs out faster.'),
   S(2, 'Olive Drab', 'start', 'You wear it at the start.', 'Weak nearly everywhere. Change out of it at once.'),
@@ -95,7 +95,7 @@ export const FACES: Skin[] = [
   F(6, 'Snow', 'found', 'Bolshaya Past Base, in the west trench.', 'Snow, white walls and flowers.', 'd-face-snow'),
   ...['Soviet Union', 'United Kingdom', 'France', 'Germany', 'Italy', 'Spain', 'Sweden', 'Japan', 'United States'].map((name, i) => F(7 + i, name, 'clear', flag, 'A flag, for looks.')),
   F(16, 'Kabuki', 'found', 'Tikhogornyj, at the bottom of the pool by the waterfall.', 'Leaves, rooms and flowers.', 'd-face-kabuki'),
-  F(17, 'Zombie', 'found', 'Rassvet, behind the building, on your second visit.', 'Rooms and grey walls.', 'd-face-zombie'),
+  F(17, 'Zombie', 'found', 'Rassvet, behind the building, on your second visit.', 'Rooms and gray walls.', 'd-face-zombie'),
   F(18, 'Oyama', 'found', 'Graniny Gorki Lab, in an air vent on the west side.', 'Bright rooms and flowers.', 'd-face-oyama'),
   F(19, 'Black', 'start', 'In your list from the start.', 'Night and darkness.'),
   F(20, 'Green', 'clear', 'One finished story, or “I like MGS4” at the start.', 'You can hang on without losing grip.'),
