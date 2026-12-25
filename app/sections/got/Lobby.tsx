@@ -52,7 +52,7 @@ export function Lobby() {
       </Section>
       <Section id="get" title="Get the game" sub="The official stores only. Every one sells the Director’s Cut with Iki Island."><Stores stores={STORES} /></Section>
       <Section id="dare" title="Play it another way" sub="Already finished it? Pick a challenge for your next run, or let the button pick one."><Challenge dares={DARES} /></Section>
-      <Section id="photos" title="Photos" sub="Sony’s own pictures, captured on PS5. The last one is Iki Island."><Gallery pics={PHOTOS.filter(x => !x.src.includes(P.duel))} credit={SONY} /></Section>
+      <Section id="photos" title="Photos" sub="Sony’s own pictures, captured on PS5. The last one is Iki Island."><Gallery pics={PHOTOS.filter(x => !x.src.includes(P.duel) && !x.src.includes(P.ride))} credit={SONY} /></Section>
     </GotPage>
   );
 }
