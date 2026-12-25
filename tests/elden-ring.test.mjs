@@ -195,3 +195,21 @@ test('every cut of the map has its picture, and each boss guide has one', () => 
   assert.ok(boss.length === 11 && way.length > 4); for (const k of [...boss, ...way]) assert.ok(spots[k], k);
   for (const { at, g } of Object.values(spots)) for (const [x, y] of [...at, ...g]) assert.ok(x > 0 && x < 100 && y > 0 && y < 100);
 });
+test('no two parts of a page share their address', () => {
+  const dir = new URL('../app/sections/eld/', import.meta.url);
+  for (const f of [...readdirSync(dir), ...readdirSync(new URL('guides/', dir)).map(x => 'guides/' + x)].filter(x => x.endsWith('.tsx'))) {
+    const src = readFileSync(new URL(f, dir), 'utf8');
+    // "next" is the shared "Read next" at the end of each guide
+    const ids = [...src.matchAll(/<Sec id="([\w-]+)"|\{ id: '([\w-]+)', (?:icon|veil)/g)].map(m => m[1] ?? m[2]).concat(f.startsWith('guides/') ? ['next'] : []);
+    assert.deepEqual(ids.filter((x, i) => ids.indexOf(x) !== i), [], f);
+  }
+});
+test('the numbers Google shows for our pages are the real ones', () => {
+  const say = Object.fromEntries(readFileSync(new URL('../app/legacy/added.json', import.meta.url), 'utf8').split('\n').filter(l => l.includes('"key": "elden-ring/')).map(l => JSON.parse(l.replace(/,\s*$/, ''))).map(r => [r.key.slice(11), r.description])), en = n => n.toLocaleString('en-US');
+  const pins = json('pins.json').length + json('gearpins.json').length + json('books.json').pins.length + json('rare.json').length + json('gestures.json').filter(p => p[2]).length;
+  assert.ok(say.map.includes(en(pins) + ' places'), `${pins} pins`);
+  const guides = readdirSync(new URL('../app/routes/eld/guides/', import.meta.url)).filter(f => f !== 'index.tsx').length;
+  assert.ok(say['guides/index'].startsWith(guides + ' '), `${guides} guides`);
+  const c = say['tools/checklist']; for (const w of [json('bosses.json').areas.flatMap(a => a.list).length, json('quests.json').length, json('pins.json').filter(p => p.kind === 'grace').length]) assert.ok(c.includes(w + ' '), String(w));
+  for (const [k, d] of Object.entries(say)) assert.ok(d.length >= 60 && d.length <= 175, k);
+});

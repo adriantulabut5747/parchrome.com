@@ -35,7 +35,7 @@ export const Fastest100 = () => (
         <li>Close the game and copy your save. On a PC that is the <L at="tools/save-files">EldenRing folder</L>. On PS5 switch off the automatic upload of saves first, then upload it by hand.</li>
         <li>Touch the statue for Elden Lord. Then put the copy back.</li>
         <li>Touch Ranni’s blue sign for Age of the Stars. Put the copy back again.</li>
-        <li>Now go down to the <L at="tools/endings#flame">Three Fingers</L>, come back, and touch the statue for the last one.</li>
+        <li>Now go down to the <L at="tools/endings#undo">Three Fingers</L>, come back, and touch the statue for the last one.</li>
       </ol><Gives cups="lord stars flame all" /><p>No way to copy a save? Then it takes three journeys. <L at="guides/new-game-plus">New Game Plus</L> goes much faster, because you only need the main road.</p></> },
       { id: 'track', icon: 'checklist', title: 'Keep track', body: <p>The <L at="tools/checklist">100% page</L> has all 42 with your ticks, and the <L at="tools/save-check">save check</L> fills them in from your own file. A friend can drop you a legendary weapon or talisman you missed, but no spell and no spirit.</p> },
     ]}
