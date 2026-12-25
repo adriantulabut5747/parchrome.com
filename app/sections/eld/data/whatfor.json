@@ -260,8 +260,8 @@
   "use": "It shakes when Deathroot is near. It does nothing else.",
   "from": "Gurranq, for your first Deathroot.",
   "also": "gurranq",
-  "href": "/elden-ring/map?kind=boss",
-  "link": "Bosses on the map"
+  "href": "/elden-ring/map?kind=deathroot",
+  "link": "All 9 Deathroots on the map"
  },
  {
   "name": "Celestial Dew",
@@ -681,10 +681,10 @@
   "kind": "Makes you stronger",
   "keep": "keep",
   "use": "One lets you spend all your levels again. Give it to Rennala after you beat her.",
-  "from": "Tunnels, ruins and a few odd enemies. Each journey has only so many.",
-  "also": "respec rebirth rennala",
-  "href": "/elden-ring/tools/builds",
-  "link": "Builds to change to"
+  "from": "Bodies, the silver balls in Nokron and Nokstella, and enemies in disguise. 18 in the main game, 9 more in the expansion.",
+  "also": "respec rebirth rennala reset levels",
+  "href": "/elden-ring/map?kind=larval",
+  "link": "All of them on the map"
  },
  {
   "name": "Dragon Heart",
@@ -784,6 +784,28 @@
   "also": "upgrade weapon special",
   "href": "/elden-ring/tools/areas#stones",
   "link": "How high each one goes"
+ },
+ {
+  "name": "Ancient Dragon Smithing Stone",
+  "i": 2008,
+  "kind": "Makes you stronger",
+  "keep": "keep",
+  "use": "The last step for a normal weapon, from +24 to +25. Save each one for a weapon you love.",
+  "from": "Dragons, quests and hidden corners late in the game.",
+  "also": "upgrade weapon last level 25",
+  "href": "/elden-ring/map?kind=stones",
+  "link": "Where they are on the map"
+ },
+ {
+  "name": "Somber Ancient Dragon Smithing Stone",
+  "i": 2018,
+  "kind": "Makes you stronger",
+  "keep": "keep",
+  "use": "The last step for a special weapon, from +9 to +10.",
+  "from": "Dragons, quests and hidden corners late in the game.",
+  "also": "upgrade weapon special last level 10",
+  "href": "/elden-ring/map?kind=stones",
+  "link": "Where they are on the map"
  },
  {
   "name": "Grave Glovewort",
