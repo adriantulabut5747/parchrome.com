@@ -1,16 +1,16 @@
-import { At, BossGuide, L, TABLES } from './bits';
+import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Radahn = () => (
   <BossGuide slug="radahn" boss="b1252380800" level="Level 60 to 70, weapon +10" next={['hidden-places', 'maliketh', 'dlc-start']}
     intro="A battle more than a duel. Ride, call helpers, and call them again."
     lead={<p><b>In short:</b> stay on Torrent and touch every gold sign. Your helpers come back, and there is no limit. Hit his back legs while he looks at them, and ride away when he leaves the ground.</p>}
-    extra={[{ id: 'festival', title: 'Open the festival', body: <><p>The gate of <At pin="g76419">Redmane Castle</At> opens for the fight only when the festival is on. One of these is enough:</p><ul><li>Light any grace on the Altus Plateau.</li><li>Follow <L at="tools/quests#ranni">Ranni’s quest</L> until the festival starts.</li></ul><p>Then talk to the man at the top of the steps in the castle’s courtyard. Go through the church behind him, take the lift down, and touch the portal.</p></> }]}
-    ready={<ul>
-      <li><b>Three signs</b> stand right in front of you when you arrive, one more to the left and one to the right. Up to six helpers fight at once.</li>
-      <li><b>Look for friends.</b> <L at="tools/quests#blaidd">Blaidd</L> and <L at="tools/quests#alexander">Alexander</L> are here if you met them.</li>
-      <li><b>Bring a weapon that works from a horse.</b> A long reach and light attacks are enough.</li>
-      <li><b>Scarlet rot is very strong here.</b> One dose keeps eating his health while you ride.</li>
-    </ul>}
+    extra={[{ id: 'festival', icon: 'flag', title: 'Open the festival', body: <><p>The gate of <At pin="g76419">Redmane Castle</At> opens for the fight only when the festival is on. One of these is enough:</p><ul><li>Light any grace on the Altus Plateau.</li><li>Follow <L at="tools/quests#ranni">Ranni’s quest</L> until the festival starts.</li></ul><p>Then talk to the man at the top of the steps in the castle’s courtyard. Go through the church behind him, take the lift down, and touch the portal.</p></> }]}
+    ready={<Pts>
+      <P i={5}><b>Three signs</b> stand right in front of you when you arrive, one more to the left and one to the right. Up to six helpers fight at once.</P>
+      <P i={18871}><b>Look for friends.</b> <L at="tools/quests#blaidd">Blaidd</L> and <L at="tools/quests#alexander">Alexander</L> are here if you met them.</P>
+      <P i={10646}><b>Bring a weapon that works from a horse.</b> A long reach and light attacks are enough.</P>
+      <P i={612}><b>Scarlet rot is very strong here.</b> One dose keeps eating his health while you ride.</P>
+    </Pts>}
     first={[
       ['A purple glow far away: one huge arrow', 'Wait, then roll or jump at the last moment. The piles of swords in the sand stop it too, until they break.'],
       ['A rain of arrows', 'Ride straight on, out of it. Don’t stop to look.'],

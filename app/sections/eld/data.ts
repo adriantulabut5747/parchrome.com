@@ -1,5 +1,6 @@
 // The facts of the Elden Ring lobby. Each one was read in two places on CHECKED (the pages are in SOURCES).
 import type { Photo, Source, SpecVersion, Store } from '~/sections/aaa';
+import { at } from './pic';
 
 export const ELD = 'elden-ring';
 export const CHECKED = '2026-12-25';
@@ -8,8 +9,8 @@ export const PLATE = 'M8 3 4 5l1 6 2 1v9h10v-9l2-1 1-6-4-2c-.5 2-2 3-4 3S8.5 5 8
 export const FROM = { name: 'FromSoftware and Bandai Namco', href: 'https://en.bandainamcoent.eu/elden-ring/elden-ring' };
 
 export const FACTS = [
-  ['Made by', 'FromSoftware'], ['Published by', 'Bandai Namco'], ['Directed by', 'Hidetaka Miyazaki'], ['World written with', 'George R. R. Martin'],
-  ['Copies sold', 'More than 30 million'], ['Age rating', 'Mature 17+ (ESRB)'], ['The Game Awards 2022', 'Game of the Year'],
+  ['Made by', 'FromSoftware', at('forge')], ['Published by', 'Bandai Namco', at('flag')], ['Directed by', 'Hidetaka Miyazaki', at('hold')], ['World written with', 'George R. R. Martin', at('guides')],
+  ['Copies sold', 'More than 30 million', at(162)], ['Age rating', 'Mature 17+ (ESRB)', at('skull')], ['The Game Awards 2022', 'Game of the Year', at('erdtree')],
 ] as const;
 export const RELEASES = [
   { date: '2022-02-25', on: 'PS5, PS4, Xbox Series X|S, Xbox One and PC' },

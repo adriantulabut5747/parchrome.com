@@ -1,16 +1,16 @@
-import { At, BossGuide, L, TABLES } from './bits';
+import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Margit = () => (
-  <BossGuide slug="margit" boss="b10000850" level="Level 20 to 30, weapon +3" next={['godrick', 'levels', 'spirit-ashes']}
+  <BossGuide slug="margit" won={554} boss="b10000850" level="Level 20 to 30, weapon +3" next={['godrick', 'levels', 'spirit-ashes']}
     intro="He is meant to stop you. Go away, grow a little, and the same fight feels fair."
     lead={<><p><b>In short:</b> clear the Weeping Peninsula first and come back with a +3 weapon. In the fight, wait. His arm stays up on purpose, so roll when it comes down, not when it goes up.</p></>}
     ready={<>
-      <ul>
-        <li><b>Come at level 20 or more.</b> Below that he kills you in two or three hits. The <At pin="g76157">Weeping Peninsula</At> in the south is made for this gap: its bosses are easier and it has three Sacred Tears.</li>
-        <li><b>Get a weapon to +3.</b> The <At pin="g73201">Limgrave Tunnels</At>, a mine north of Agheel Lake, have your first ones. See <L at="tools/areas#stones">where the stones are</L>.</li>
-        <li><b>Buy Margit’s Shackle.</b> <At pin="n31000701">Patches</At> sells it for 5,000 runes once you spare him in Murkwater Cave. It pins Margit to the ground twice, only in the first half.</li>
-        <li><b>Bring the wolves.</b> The Lone Wolf Ashes pull his eyes off you. Rogier’s gold sign stands by the fog door on the right, and he does the same.</li>
-      </ul>
+      <Pts>
+        <P i={162}><b>Come at level 20 or more.</b> Below that he kills you in two or three hits. The <At pin="g76157">Weeping Peninsula</At> in the south is made for this gap: its bosses are easier and it has three Sacred Tears.</P>
+        <P i="stone"><b>Get a weapon to +3.</b> The <At pin="g73201">Limgrave Tunnels</At>, a mine north of Agheel Lake, have your first ones. See <L at="tools/areas#stones">where the stones are</L>.</P>
+        <P i={597}><b>Buy Margit’s Shackle.</b> <At pin="n31000701">Patches</At> sells it for 5,000 runes once you spare him in Murkwater Cave. It pins Margit to the ground twice, only in the first half.</P>
+        <P i={104}><b>Bring the wolves.</b> The Lone Wolf Ashes pull his eyes off you. Rogier’s gold sign stands by the fog door on the right, and he does the same.</P>
+      </Pts>
     </>}
     first={[
       ['A slow hit with the cane, then quick cuts with a light blade', 'Roll past the first, and don’t hit back until the blade is gone. One hit, then step away.'],

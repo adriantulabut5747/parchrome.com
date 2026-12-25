@@ -1,4 +1,4 @@
-import { At, BossGuide, L, TABLES } from './bits';
+import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 import { Missable } from '~/sections/aaa';
 
 export const Maliketh = () => (
@@ -7,11 +7,11 @@ export const Maliketh = () => (
     lead={<p><b>In short:</b> stay close and a little behind. Get one or two hits after each long attack. In the second half his blade eats your health for a few seconds, so drink to full straight away.</p>}
     ready={<>
       <Missable title="Finish the capital first"><p>When he dies, Leyndell turns to ash for good. Whole streets, their items and some quests are gone. See <L at="guides/missables#maliketh">what to pick up before</L>.</p></Missable>
-      <ul>
-        <li><b>The Blasphemous Claw</b> can turn his red blade waves back at him. <L at="tools/quests#bernahl">Bernahl</L> drops it when he invades you near the <At pin="g71310">Beside the Great Bridge</At> grace. Use it when the sword glows gold. It takes practice, so treat it as a bonus.</li>
-        <li><b>Call your spirit first.</b> There is a short moment at the start. Do it as you walk in.</li>
-        <li><b>Wear holy protection.</b> The black blade does holy damage.</li>
-      </ul>
+      <Pts>
+        <P i={94}><b>The Blasphemous Claw</b> can turn his red blade waves back at him. <L at="tools/quests#bernahl">Bernahl</L> drops it when he invades you near the <At pin="g71310">Beside the Great Bridge</At> grace. Use it when the sword glows gold. It takes practice, so treat it as a bonus.</P>
+        <P i="spirit"><b>Call your spirit first.</b> There is a short moment at the start. Do it as you walk in.</P>
+        <P i={18530}><b>Wear holy protection.</b> The black blade does holy damage.</P>
+      </Pts>
     </>}
     open={<p>First you fight the Beast Clergyman. Get off the small bridge at the start, because there is no room to roll there.</p>}
     first={[

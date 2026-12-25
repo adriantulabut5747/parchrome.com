@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Btn } from '~/sections/aaa';
-import { At, EldGuide, L } from './bits';
+import { At, EldGuide, L, P, Pts } from './bits';
 
 const LIST: readonly (readonly [string, ReactNode])[] = [
   ['Too little Vigor', <>Health is what keeps a mistake from being the end. Aim for 40 by the capital and 50 to 60 for the last fights. <L at="guides/levels">Where levels should go</L>.</>],
@@ -21,12 +21,12 @@ export const Mistakes = () => (
     intro="Nearly everyone makes the first four. Fix those and the game gets much kinder."
     lead={<p><b>In short:</b> more Vigor, fewer hits in a row, one weapon at a time, and walk away when a door is too hard.</p>}
     parts={[
-      { id: 'twelve', title: 'The twelve', body: <ol>{LIST.map(([b, t]) => <li key={b}><b>{b}.</b> {t}</li>)}</ol> },
-      { id: 'keys', title: 'Three button tricks people find late', body: <ul>
-        <li><b>Hold your weapon with both hands:</b> <Btn ps="triangle+R1" pc="E+Left_Mouse" />. It hits harder and counts as half as much Strength again.</li>
-        <li><b>Use the pouch:</b> <Btn ps="triangle+up" pc="E+Up" />. Four things you need fast, like your horse and your flask, without scrolling.</li>
-        <li><b>Answer from behind the shield:</b> block a hit, then press <Btn ps="R2" pc="Shift+Left_Mouse" /> at once. This guard counter breaks stance like nothing else early on.</li>
-      </ul> },
+      { id: 'twelve', icon: 'stake', title: 'The twelve', body: <ol>{LIST.map(([b, t]) => <li key={b}><b>{b}.</b> {t}</li>)}</ol> },
+      { id: 'keys', icon: 12051, title: 'Three button tricks people find late', body: <Pts>
+        <P i={10120}><b>Hold your weapon with both hands:</b> <Btn ps="triangle+R1" pc="E+Left_Mouse" />. It hits harder and counts as half as much Strength again.</P>
+        <P i={554}><b>Use the pouch:</b> <Btn ps="triangle+up" pc="E+Up" />. Four things you need fast, like your horse and your flask, without scrolling.</P>
+        <P i={12051}><b>Answer from behind the shield:</b> block a hit, then press <Btn ps="R2" pc="Shift+Left_Mouse" /> at once. This guard counter breaks stance like nothing else early on.</P>
+      </Pts> },
     ]}
     sources={[['PC Gamer: Elden Ring tips', 'https://pcgamer.com/elden-ring-tips-guide'], ['Windows Central: 10 things to know', 'https://www.windowscentral.com/10-things-every-elden-ring-player-should-know'], ['Superjump: ten ways you play it wrong', 'https://superjumpmagazine.com/10-ways-your-playing-elden-ring-wrong'], ['Den of Geek: tips', 'https://www.denofgeek.com/games/elden-ring-best-tips-tricks-starting-guide-new-players'], ['MeinMMO: 12 tips', 'https://mein-mmo.de/en/beginners-guide-to-elden-ring-easier-start-with-12-tips-and-tricks,792378'], ['Shacknews: controls', 'https://shacknews.com/article/128968/elden-ring-controls-and-pc-keybindings']]} />
 );

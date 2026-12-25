@@ -1,7 +1,7 @@
 // Tools: the 100% checklist. How far you are, all 42 achievements, and the whole list to tick by hand. Everything is kept on the device.
 import { useEffect, useMemo, useState } from 'react';
-import { Icon, Page, SaveCheck, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
-import { Tick } from './bits';
+import { Icon, Page, SaveCheck, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
+import { at, Sec, Tick } from './bits';
 import { CUPS } from './cups';
 import { CHECKED, ELD } from './data';
 import { BOARD, cupHow, cupHref, cupName, groups, questEnd } from './hundred';
@@ -70,19 +70,19 @@ export function Checklist() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="100% checklist" art="/aaa/elden-ring/photos/giant.webp" intro="Everything there is to beat, find and own. Tick what you have. It stays on this device, and it is the same list as on the map."
       sources={[...LIST_SOURCES, ['Game Checklists: all 42 achievements', 'https://game-checklists.com/elden-ring/all-achievements/'], ['SteamVault: how many players have each one', 'https://steamvault.dev/guides/game/1245620']]} noButtons>
-      <Section id="far" title="How far are you?" sub="Press one to open its list."><Board /></Section>
-      <Section id="cups" title="All 42 achievements" sub="From the one most players have to the rarest. One character can get them all in three journeys, or in one with a copy of the save before the last boss."><Cups /></Section>
-      <Section id="list" title="The whole list" sub="On a PC, the save check fills this in for you.">
+      <Sec id="far" ico="checklist" title="How far are you?" sub="Press one to open its list."><Board /></Sec>
+      <Sec id="cups" ico="erdtree" title="All 42 achievements" sub="From the one most players have to the rarest. One character can get them all in three journeys, or in one with a copy of the save before the last boss."><Cups /></Sec>
+      <Sec id="list" ico="save-check" title="The whole list" sub="On a PC, the save check fills this in for you.">
         <SaveCheck lazy groups={list} why={<>Playing on a PC? The <a className="aa-link" {...to('/elden-ring/tools/save-check')}>save check</a> reads your save and ticks all this in a second. On a console, tick it by hand: consoles don’t let anyone open the save.</>} />
-      </Section>
-      <Section id="tips" title="Good to know">
+      </Sec>
+      <Sec id="tips" ico="hidden-rules" title="Good to know" sub="How the game counts, and what it doesn’t.">
         <Tips tips={[
-          ['The game has no percent of its own', 'Elden Ring never shows how much you have done. The achievements are the only list inside the game, and the last one needs the other 41.'],
-          ['Three endings are three achievements', 'You need the stars, the flame and any one of the others. Copy your save before the last choice, or play on to the next journey.'],
-          ['Some things are gone after the capital burns', 'Beating Maliketh turns Leyndell to ash. Take the Bolt of Gransax and the talismans there first.'],
-          ['The expansion has no achievements', 'Shadow of the Erdtree added none, so nothing in the Land of Shadow counts for the 42.'],
+          ['The game has no percent of its own', 'Elden Ring never shows how much you have done. The achievements are the only list inside the game, and the last one needs the other 41.', at('checklist')],
+          ['Three endings are three achievements', 'You need the stars, the flame and any one of the others. Copy your save before the last choice, or play on to the next journey.', at('erdtree')],
+          ['Some things are gone after the capital burns', 'Beating Maliketh turns Leyndell to ash. Take the Bolt of Gransax and the talismans there first.', at(10609)],
+          ['The expansion has no achievements', 'Shadow of the Erdtree added none, so nothing in the Land of Shadow counts for the 42.', at('dlc-start')],
         ]} />
-      </Section>
+      </Sec>
     </Page>
   );
 }

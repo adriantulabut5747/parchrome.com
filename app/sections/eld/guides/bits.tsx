@@ -1,10 +1,11 @@
 // What every Elden Ring guide is built from: the page around it, a boss at a glance, and a table of moves.
 import type { ReactNode } from 'react';
+import { withBase } from '~/shell/paths';
 import { Guide, GuideCards, Hush, Icon, Section, to, useSpoilers, type GuidePart, type Source } from '~/sections/aaa';
 import { bestHits, BOSSES, KINDS, noWeak } from '../bossList';
-import { Hurts, mapPin, Row, Tick } from '../bits';
+import { at, Hurts, mapPin, Row, Tick } from '../bits';
 import { ELD } from '../data';
-import { card, find } from './list';
+import { card, find, SIGNS } from './list';
 
 export { L } from '../bits';
 /** The day the guides were last checked. */
@@ -17,11 +18,19 @@ export function At({ pin, children }: { pin: string; children: ReactNode }) {
   return <a className="eld-at" {...to(mapPin(pin))}>{s ? s.slice(0, cut) : children}<span>{s.slice(cut)}<Icon n="pin" /></span></a>;
 }
 
-interface Props { slug: string; intro: string; lead: ReactNode; parts: readonly GuidePart[]; sources: readonly Source[]; /** Two or three guides to read after this one. */ next: readonly string[]; buttons?: boolean; /** Nothing in it is hidden, so it needs no spoiler switch. */ calm?: boolean }
-export function EldGuide({ slug, next, buttons, calm, ...rest }: Props) {
-  const [, title, , pic] = find(slug);
+const Shot = ({ i, size }: { i: number | string; size: number }) => <img src={withBase(at(i))} alt="" width={size} height={size} loading="lazy" decoding="async" />;
+/** A list with a game picture before each line. Its lines are <P i={…}>: an item's number, or a name from nav/. */
+export const Pts = ({ children }: { children: ReactNode }) => <ul className="eld-pts">{children}</ul>;
+export const P = ({ i, children }: { i: number | string; children: ReactNode }) => <li><Shot i={i} size={42} /><div>{children}</div></li>;
+
+/** A part of a guide. Its picture is an item's number, or a name from nav/. */
+export type Part = Omit<GuidePart, 'icon'> & { icon: number | string };
+interface Props { slug: string; intro: string; lead: ReactNode; parts: readonly Part[]; sources: readonly Source[]; /** Two or three guides to read after this one. */ next: readonly string[]; buttons?: boolean; /** Nothing in it is hidden, so it needs no spoiler switch. */ calm?: boolean }
+export function EldGuide({ slug, next, buttons, calm, lead, parts, ...rest }: Props) {
+  const [, title, , pic] = find(slug), [banner, own] = SIGNS[slug];
   return (
-    <Guide game={ELD} checked={READ_ON} title={title} art={`/aaa/elden-ring/photos/${pic}.webp`} noButtons={!buttons} noSpoilers={calm} {...rest}
+    <Guide game={ELD} checked={READ_ON} title={title} icon={at(banner)} art={`/aaa/elden-ring/photos/${pic}.webp`} noButtons={!buttons} noSpoilers={calm} {...rest}
+      parts={parts.map(p => ({ ...p, icon: at(p.icon) }))} lead={<div className="eld-lead"><Shot i={own} size={66} /><div>{lead}</div></div>}
       after={<Section id="next" title="Read next" all={['All guides', '/elden-ring/guides/']}><GuideCards guides={next.map(s => card(find(s)))} /></Section>} />
   );
 }
@@ -55,19 +64,19 @@ export const Moves = ({ list }: { list: readonly Move[] }) => (
 interface Fight extends Pick<Props, 'slug' | 'intro' | 'lead' | 'sources' | 'next'> {
   boss: string; level: string; /** What to do and bring first. */ ready: ReactNode;
   first: readonly Move[]; /** Over the first table. */ open?: ReactNode; /** At what health the second half starts, and its moves. */ second?: readonly [when: ReactNode, moves: readonly Move[]];
-  hit: ReactNode; stuck: ReactNode; prize: ReactNode; extra?: readonly GuidePart[];
+  hit: ReactNode; stuck: ReactNode; prize: ReactNode; extra?: readonly Part[]; /** What you win: an item's number. */ won?: number;
 }
 /** Every boss guide has the same six parts, so you know where to look the second time. */
-export const BossGuide = ({ boss, level, ready, open, first, second, hit, stuck, prize, extra = [], ...rest }: Fight) => (
+export const BossGuide = ({ boss, level, ready, open, first, second, hit, stuck, prize, won, extra = [], ...rest }: Fight) => (
   <EldGuide {...rest} calm={!BOSSES.find(x => x.id === boss)!.veil} parts={[
-    { id: 'glance', title: 'At a glance', body: <Foe id={boss} level={level} /> },
+    { id: 'glance', icon: 'skull', title: 'At a glance', body: <Foe id={boss} level={level} /> },
     ...extra,
-    { id: 'ready', title: 'Before you go in', body: ready },
-    { id: 'first', title: second ? 'The first half' : 'The moves', body: <>{open}<Moves list={first} /></> },
-    ...(second ? [{ id: 'second', title: 'The second half', body: <><p>{second[0]}</p><Moves list={second[1]} /></> }] : []),
-    { id: 'hit', title: 'When to hit back', body: hit },
-    { id: 'stuck', title: 'Still stuck', body: stuck },
-    { id: 'prize', title: 'After you win', body: prize },
+    { id: 'ready', icon: 'tools', title: 'Before you go in', body: ready },
+    { id: 'first', icon: 12051, title: second ? 'The first half' : 'The moves', body: <>{open}<Moves list={first} /></> },
+    ...(second ? [{ id: 'second', icon: 'missables', title: 'The second half', body: <><p>{second[0]}</p><Moves list={second[1]} /></> }] : []),
+    { id: 'hit', icon: 'weapon', title: 'When to hit back', body: hit },
+    { id: 'stuck', icon: 'grace', title: 'Still stuck', body: stuck },
+    { id: 'prize', icon: won ?? SIGNS[rest.slug][0], title: 'After you win', body: prize },
   ]} />
 );
 export { Hush };

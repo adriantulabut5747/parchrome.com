@@ -1,21 +1,21 @@
-import { At, BossGuide, L, TABLES } from './bits';
+import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Placidusax = () => (
   <BossGuide slug="placidusax" boss="b13000830" level="Level 120 or more, weapon +20 to +25" next={['hidden-places', 'maliketh', 'fastest-100']}
     intro="An old dragon in the middle of a storm. The hard part is finding the door."
     lead={<p><b>In short:</b> in Farum Azula, drop down the floating rocks under the great bridge and lie down where one place is empty. In the fight, hit the heads and look up when he turns into a cloud.</p>}
-    extra={[{ id: 'way', title: 'The way there', body: <><ol>
+    extra={[{ id: 'way', icon: 'areas', title: 'The way there', body: <><ol>
       <li>Start at the <At pin="g71310">Beside the Great Bridge</At> grace in Crumbling Farum Azula.</li>
       <li>Take the lift down, then go down the stairs and through the temple with the beastmen.</li>
       <li>Outside, walk to the edge of the cliff in the southwest. A ledge is half hidden below you. Drop onto it.</li>
       <li>Follow the floating rocks down until you reach the big flat stone with bodies lying on it.</li>
       <li>One place among them is empty. Stand there, and the game asks you to lie down.</li>
     </ol></> }]}
-    ready={<ul>
-      <li><b>Hit the heads.</b> They take about twice as much damage as the rest of him.</li>
-      <li><b>Dress for fire and lightning.</b> Those are the two things he throws.</li>
-      <li><b>A Mimic Tear</b> is the best spirit here.</li>
-    </ul>}
+    ready={<Pts>
+      <P i={3230}><b>Hit the heads.</b> They take about twice as much damage as the rest of him.</P>
+      <P i={18520}><b>Dress for fire and lightning.</b> Those are the two things he throws.</P>
+      <P i={117}><b>A Mimic Tear</b> is the best spirit here.</P>
+    </Pts>}
     first={[
       ['A claw lifts slowly', 'A long wind-up is your sign. Step out, let it land, then hit the head.'],
       ['Red lightning marks the ground', 'Leave the marks. The strike comes a moment later.'],

@@ -1,17 +1,17 @@
-import { At, BossGuide, L, TABLES } from './bits';
+import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Malenia = () => (
   <BossGuide slug="malenia" boss="b15000800" level="Level 120 to 150, weapon +23 or better" next={['hidden-places', 'status-effects', 'levels']}
     intro="Nobody has to fight her. More than a third of all Steam players did it anyway."
     lead={<p><b>In short:</b> she heals with every hit she lands, even on a shield. So don’t get hit, and don’t stand back either. She staggers easily. Learn one attack, the Waterfowl Dance, and the rest is a normal fight.</p>}
-    extra={[{ id: 'way', title: 'The way to her', body: <p>She waits at the very bottom of the Haligtree, a hidden area. You need two halves of a medallion and a small puzzle in the snow. It is all in <L at="guides/hidden-places#haligtree">hidden places</L>.</p> }]}
-    ready={<ul>
-      <li><b>Bleed and frost work.</b> Poison, scarlet rot and holy damage do little or nothing.</li>
-      <li><b>Leave the weak shield.</b> A hit on your shield still heals her. Only a very strong one makes it small.</li>
-      <li><b>Two Freezing Pots</b> stop her Dance in the air. More about that below.</li>
-      <li><b>Preserving Boluses</b> for the rot in the second half.</li>
-      <li><b>A Mimic Tear</b> copies your good weapon and keeps her busy. A weak spirit only feeds her.</li>
-    </ul>}
+    extra={[{ id: 'way', icon: 'areas', title: 'The way to her', body: <p>She waits at the very bottom of the Haligtree, a hidden area. You need two halves of a medallion and a small puzzle in the snow. It is all in <L at="guides/hidden-places#haligtree">hidden places</L>.</p> }]}
+    ready={<Pts>
+      <P i={68}><b>Bleed and frost work.</b> Poison, scarlet rot and holy damage do little or nothing.</P>
+      <P i={12000}><b>Leave the weak shield.</b> A hit on your shield still heals her. Only a very strong one makes it small.</P>
+      <P i="pot"><b>Two Freezing Pots</b> stop her Dance in the air. More about that below.</P>
+      <P i={47}><b>Preserving Boluses</b> for the rot in the second half.</P>
+      <P i={117}><b>A Mimic Tear</b> copies your good weapon and keeps her busy. A weak spirit only feeds her.</P>
+    </Pts>}
     first={[
       ['She jumps and hangs in the air for a moment: the Waterfowl Dance', 'Turn and run. That gets you out of the first two flurries. Roll toward her and under her in the third. Roll away from the last. Then she is open.'],
       ['The same jump, and you hold a Freezing Pot', 'Throw it at her in the air. It breaks the Dance. After it has worked about twice she needs two pots.'],

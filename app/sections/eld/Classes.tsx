@@ -1,7 +1,7 @@
 // Tools: the twelve starting classes, what each has, who it is for, and which one a build should start from.
 import { useState } from 'react';
-import { Page, Section, Seg, Tips } from '~/sections/aaa';
-import { Pic } from './bits';
+import { Page, Seg, Tips } from '~/sections/aaa';
+import { at, Pic, Sec } from './bits';
 import { BUILDS, CLASSES, EIGHT, levelFor, type Class } from './buildList';
 import { CHECKED, ELD } from './data';
 import { GEAR } from './gear';
@@ -56,14 +56,14 @@ function List() {
 export function Classes() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Starting classes" art="/aaa/elden-ring/photos/jars.webp" intro="Your class is only where you start. Any class can become anything. Pick the one that is closest to what you want." sources={SOURCES} noButtons noSpoilers>
-      <Section id="list" title="Which one to pick" sub="Choose what you want to play. The classes line up by how soon each one has all the stats of that build."><List /></Section>
-      <Section id="tips" title="Before you choose" sub="Three things nobody tells you at the first screen.">
+      <Sec id="list" ico="classes" title="Which one to pick" sub="Choose what you want to play. The classes line up by how soon each one has all the stats of that build."><List /></Sec>
+      <Sec id="tips" ico="hidden-rules" title="Before you choose" sub="Three things nobody tells you at the first screen.">
         <Tips tips={[
-          ['The level is not a bonus', 'A class that starts at level 9 has already spent those points for you. What counts is how few of them went where you don’t need them.'],
-          ['You can change your mind', 'Once Rennala is beaten in Raya Lucaria, she lets you place all your points again for one Larval Tear. You can’t go below what your class began with.'],
-          ['Take the Golden Seed or the keys', 'As your gift, pick the Golden Seed for one more flask, or the two Stonesword Keys if you want the first locked door open right away.'],
+          ['The level is not a bonus', 'A class that starts at level 9 has already spent those points for you. What counts is how few of them went where you don’t need them.', at('levels')],
+          ['You can change your mind', 'Once Rennala is beaten in Raya Lucaria, she lets you place all your points again for one Larval Tear. You can’t go below what your class began with.', at('larval')],
+          ['Take the Golden Seed or the keys', 'As your gift, pick the Golden Seed for one more flask, or the two Stonesword Keys if you want the first locked door open right away.', at('seed')],
         ]} />
-      </Section>
+      </Sec>
     </Page>
   );
 }

@@ -1,8 +1,8 @@
 // Tools: the areas in order with a level for each, early runes, Great Runes, upgrade stones, and the way into the expansion.
 import { useState } from 'react';
-import { Hush, Icon, Page, Section, Seg, Steps, Tips, to, useTicks } from '~/sections/aaa';
+import { Hush, Icon, Page, Seg, Steps, Tips, to, useTicks } from '~/sections/aaa';
 import { BELLS, GREAT, HAVE, inArea, LANDS, pinName, RUNES, SHADOW, STONES, WHET, type Area } from './areaList';
-import { mapPin, PinGo, Row, Tick } from './bits';
+import { at, mapPin, PinGo, Row, Sec, Tick } from './bits';
 import { CHECKED, ELD } from './data';
 import { somber, stonesFor } from './power';
 import { Stepper } from './Stepper';
@@ -104,19 +104,19 @@ function Stones() {
 export function Areas() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} noButtons title="Where to go next" art="/aaa/elden-ring/photos/stormveil.webp" intro="Every area in the order most players can handle it, with a level and a weapon to aim for. Plus early runes and upgrade stones." sources={SOURCES}>
-      <Section id="route" title="The areas in order" sub="If a place hurts too much, go one row up and come back stronger. In the Land of Shadow your blessing counts, not your level."><Route /></Section>
-      <Section id="runes" title="Runes while you’re still weak" sub="Four places that pay well for how little they ask.">
+      <Sec id="route" ico="areas" title="The areas in order" sub="If a place hurts too much, go one row up and come back stronger. In the Land of Shadow your blessing counts, not your level."><Route /></Sec>
+      <Sec id="runes" ico={162} title="Runes while you’re still weak" sub="Four places that pay well for how little they ask.">
         <ol className="eld-runes">{RUNES.map(r => <li key={r.n} className="aa-box eld-pad"><h3>{r.n}</h3><p className="eld-runes-get"><b>{r.get}</b><span>{r.when}</span></p><p>{r.how}</p><a className="aa-key is-small" {...to(mapPin(r.pin))}><Icon n="pin" />Show on the map</a></li>)}</ol>
         <p className="aa-note">A Gold-Pickled Fowl Foot adds 30% to the runes you get for a few minutes. The <a className="aa-link" {...to('/elden-ring/tools/items?q=gold scarab')}>Gold Scarab</a> adds 20% for as long as you wear it. Use both.</p>
-      </Section>
-      <Section id="stones" title="Upgrade stones" sub="Twelve of a kind is a lot to find. Get the bells, and the shop at Roundtable Hold sells them to you.">
+      </Sec>
+      <Sec id="stones" ico="stone" title="Upgrade stones" sub="Twelve of a kind is a lot to find. Get the bells, and the shop at Roundtable Hold sells them to you.">
         <Stones />
         <p className="aa-note">Somber weapons use Somber Smithing Stones, one for each level. The anvil in the Church of Elleh goes up to +3. Hewg at Roundtable Hold does the rest. The Ancient Dragon ones have <a className="aa-link" {...to('/elden-ring/map?kind=stones')}>their own pins on the map</a>.</p>
         <div className="eld-gap"><Bells /></div>
-      </Section>
-      <Section id="whetblades" title="Whetblades" sub="They change what a normal weapon grows with. Magic for a mage, Heavy for a strong arm, Blood for bleed."><Things list={WHET} /></Section>
-      <Section id="great" title="Great Runes" sub="Any two open the way into the capital. Each one needs its Divine Tower first, then a Rune Arc to switch it on until you die."><Things list={GREAT} /></Section>
-      <Section id="shadow" title="How to start the expansion" sub="You need Shadow of the Erdtree and two bosses. You don’t have to finish the game first.">
+      </Sec>
+      <Sec id="whetblades" ico="key" title="Whetblades" sub="They change what a normal weapon grows with. Magic for a mage, Heavy for a strong arm, Blood for bleed."><Things list={WHET} /></Sec>
+      <Sec id="great" ico="tower" title="Great Runes" sub="Any two open the way into the capital. Each one needs its Divine Tower first, then a Rune Arc to switch it on until you die."><Things list={GREAT} /></Sec>
+      <Sec id="shadow" ico="dlc-start" title="How to start the expansion" sub="You need Shadow of the Erdtree and two bosses. You don’t have to finish the game first.">
         <Steps steps={[
           ['Beat Starscourge Radahn', <>He waits in Redmane Castle in the south of Caelid. Level 60 to 70 is enough. <a className="aa-link" {...to(mapPin('b1252380800'))}>Show on the map</a></>],
           ['Get to Mohgwyn Palace', <>The quick way is <a className="aa-link" {...to('/elden-ring/tools/quests#varre')}>Varré’s quest</a>, which works long before you see the snow. The slow way is the portal in the west of the Consecrated Snowfield.</>],
@@ -124,15 +124,15 @@ export function Areas() {
           ['Touch the arm', 'It hangs out of the cocoon behind him. You wake up in Gravesite Plain, and you can go back whenever you like.'],
           ['Look for fragments first', 'Fifty Scadutree Fragments raise your blessing to 20. Each level makes you hit harder and take less damage, and it only counts in the Land of Shadow.'],
         ]} />
-      </Section>
-      <Section id="tips" title="Good to know">
+      </Sec>
+      <Sec id="tips" ico="hidden-rules" title="Good to know" sub="Four things that hold in every area.">
         <Tips tips={[
-          ['Levels are a guide', 'The game never tells you a level. These are what several players’ guides agree on, and a good weapon is worth ten levels.'],
-          ['You can leave any fight', 'If a boss stops you, ride somewhere else for an evening. Nothing gets harder while you’re away.'],
-          ['Weapon before level', 'A new weapon level often gives more than a whole evening of runes. Upgrade before you farm.'],
-          ['Spend before you fight', 'You drop every rune you carry when you die. Level up or buy stones before you walk through a fog door.'],
+          ['Levels are a guide', 'The game never tells you a level. These are what several players’ guides agree on, and a good weapon is worth ten levels.', at('levels')],
+          ['You can leave any fight', 'If a boss stops you, ride somewhere else for an evening. Nothing gets harder while you’re away.', at(3900)],
+          ['Weapon before level', 'A new weapon level often gives more than a whole evening of runes. Upgrade before you farm.', at('stone')],
+          ['Spend before you fight', 'You drop every rune you carry when you die. Level up or buy stones before you walk through a fog door.', at(162)],
         ]} />
-      </Section>
+      </Sec>
     </Page>
   );
 }
