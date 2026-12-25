@@ -20,11 +20,12 @@ type Sign = 'look' | 'when' | 'need' | 'get';
 export function PuzzleCard({ id, title, answer, landmark, needs, gets, when, steps, video, shot, pic, map, keys, lose, n, tick, big, signs }: Puzzle & { n?: number; tick?: boolean; big?: boolean; signs?: Partial<Record<Sign, string>> }) {
   const t = useTicks(), done = t.has(id), own = useShot()(shot), side = video || pic || own; // an empty slot takes no room
   const fact = (k: Sign, name: string, v: ReactNode) => (v ? <div>{signs?.[k] && <img src={withBase(signs[k])} alt="" loading="lazy" decoding="async" />}<dt>{name}</dt><dd>{v}</dd></div> : null);
+  const warn = lose && <Missable title={lose.title} before={lose.before}>{lose.text}</Missable>;
   return (
     <article className={'aa-box aa-puz' + (side ? ' has-pic' : '') + (big ? ' is-big' : '') + (signs ? ' has-signs' : '') + (tick && done ? ' is-done' : '')} id={id}>
       <div className="aa-puz-t">
         <header>{n != null && <i>{n}</i>}<h3>{title}</h3>{tick && <button type="button" className="aa-tick" aria-pressed={done} aria-label={`Done: ${title}`} onClick={() => t.toggle(id)}><Icon n="check" /></button>}</header>
-        {lose && <Missable title={lose.title} before={lose.before}>{lose.text}</Missable>}
+        {!big && warn}
         <div className="aa-puz-a">{answer}</div>
         {(landmark || needs || gets || when) && <dl>
           {fact('look', 'Look for', landmark)}{fact('when', 'When', when)}{fact('need', 'You need', needs)}{fact('get', 'You get', gets)}
@@ -32,7 +33,7 @@ export function PuzzleCard({ id, title, answer, landmark, needs, gets, when, ste
         {steps && !big && <Steps steps={steps} />}
         {(map || keys) && <div className="aa-puz-k">{map && <a className="aa-key is-small" {...to(map)}><Icon n="pin" />Show on the map</a>}{keys}</div>}
       </div>
-      {side && <div className="aa-puz-p">{pic}{shot && <Shot name={shot} alt={title} />}{video && <VideoAt {...video} wide={big} />}</div>}
+      {(side || (big && warn)) && <div className="aa-puz-p">{pic}{shot && <Shot name={shot} alt={title} />}{video && <VideoAt {...video} wide={big} />}{big && warn && <div className="aa-puz-w">{warn}</div>}</div>}
       {steps && big && <div className="aa-puz-s"><Steps steps={steps} /></div>}
     </article>
   );

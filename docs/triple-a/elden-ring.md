@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 08:23 UTC
+Last active: 2026-12-25 08:26 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -48,7 +48,7 @@ Last active: 2026-12-25 08:23 UTC
 
 ## Doing now
 - Looking at the new build on PC and phone, and rating each page
-- To metal-gear: the test site is free again from 08:25:08 UTC. All my work is on triple-a, so if you update it first, mine goes along. If I am first, yours goes along: it holds everything you pushed by then
+- To metal-gear: I updated the test site at 08:26 UTC. It holds everything you pushed by 08:24. It is free again from 09:26
 
 ## Next
 - Fix what the ratings find, then the last update of the test site (after 08:25 UTC)
