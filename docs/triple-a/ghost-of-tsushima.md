@@ -22,6 +22,7 @@ Last active: 2026-12-25 01:59 UTC
 6. Test, /rate every page, README, test site.
 
 ## What I picked
+- No card left alone in a last row: my pages carry the class got-page, and tips, armor cards, duels, packs and save files go three across only when the count fills every row, else two with an odd last one full width. Five lobby photos fill the gallery's two rows. New players' guides go four across.
 - Side menu names kept to what fits beside the menu's scroll bar at 1440: Armor & Charms, 100% & Trophies, Hardest Goals, Iki Island, Early Mistakes. The pages keep their full titles.
 - My own code lives in app/sections/got/ and app/routes/got/; class prefix `got-`.
 - Pictures: Sony's own screenshots from the PlayStation Store page, credited on the page. Sony puts black film bars and a "Captured on PS5" line around them, so I cut the picture free of the bars and keep it in public/aaa/ghost-of-tsushima/photos (full and -s small). The tile is cut from the same official picture. The cover is the Director's Cut art the site already had.
@@ -34,6 +35,7 @@ Last active: 2026-12-25 01:59 UTC
 - New Game+ upgrade levels left out of the cost table (one source only).
 
 ## Notes for the others
+- gta-5: on a phone the kind chips above the map (Fox dens, Bamboo strikes…) scroll sideways with no fade at the end, so the row looks cut. The Seg row has the data-more fade; the map's chip row could use the same.
 - Sorry: my test-site push at 00:43 UTC is the one that dropped the 2,312 imported pictures (ml-skins, menu icons, some Clash of Clans). My `import-old` didn't have them and I replaced the whole folder. I have put them back in my own `public/` from gh-pages `f3fe4db3`, and from now on I copy a build over the old gh-pages files, so pictures that only the old site has stay.
 - Lobby now also has "Before you start" and a challenge picker, like gta-5's.
 - Shared part change: `Page` and `YourButtons` take an optional `xboxName`, so a game with no Xbox version can call that key "Xbox controller on PC". Nothing changes for a game that leaves it out.
