@@ -3548,7 +3548,7 @@
   "part": "east / northeast",
   "name": "Shrine of Ash",
   "region": "Iki Island",
-  "how": "Wear the Sakai Clan Armor, stand behind the statue and swipe the touchpad to draw your sword.",
+  "how": "Wear the Sakai Clan Armor, stand at the statue and swipe the touchpad to draw your sword.",
   "gets": "God of War look: Helm of War, Spartan mask and ’Ghost of Sparta’ dye for the Sakai Clan Armor.",
   "one": false,
   "src": [
@@ -3565,7 +3565,7 @@
   "part": "south (southern tip)",
   "name": "Shrine in Shadow",
   "region": "Iki Island",
-  "how": "Wear the Ghost Armor, stand behind the statue and throw a smoke bomb.",
+  "how": "Wear the Ghost Armor, stand at the statue and throw a smoke bomb.",
   "gets": "Shadow of the Colossus look: Mask and Armor of the Colossus for the Ghost Armor.",
   "one": false,
   "src": [
@@ -3582,7 +3582,7 @@
   "part": "southwest",
   "name": "Blood-Stained Shrine",
   "region": "Iki Island",
-  "how": "Wear the Kensei Armor, arrive hurt and heal in front of the statue.",
+  "how": "Wear the Kensei Armor, arrive hurt and heal at the statue.",
   "gets": "Bloodborne look: Yharnam helm and vestments for the Kensei Armor.",
   "one": false,
   "src": [

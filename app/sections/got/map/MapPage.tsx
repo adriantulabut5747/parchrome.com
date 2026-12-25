@@ -28,7 +28,7 @@ const KINDS: MapKind[] = [
 ];
 
 const PINS_LIST: MapPin[] = (PINS as { id: string; kind: string; sheet: string; x: number; y: number; name: string; region: string; how: string; gets: string; one: boolean }[])
-  .map(p => ({ id: p.id, kind: p.kind, sheet: p.sheet, x: p.x, y: p.y, name: p.name, how: (p.region.includes('·') ? 'In ' + p.region.split('· ')[1] + '. ' : '') + p.how, gets: p.gets, also: p.region,
+  .map(p => ({ id: p.id, kind: p.kind, sheet: p.sheet, x: p.x, y: p.y, name: p.name, how: (p.region.includes('·') ? 'In ' + p.region.split('· ')[1] + '. ' : '') + p.how, gets: p.gets, also: p.region, shot: p.id,
     more: p.kind === 'mythic' ? ['Every step of this tale', HOME + '/tools/mythic-tales#' + p.id] as const : p.kind === 'shinto-shrine' ? ['The climb, step by step', HOME + '/tools/shrines'] as const : undefined }));
 
 const SOURCES = sources(SRC.map);
