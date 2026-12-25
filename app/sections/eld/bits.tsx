@@ -43,7 +43,7 @@ export const L = ({ at, children }: { at: string; children: ReactNode }) => <a {
 /** How much of a list is ticked: a number and a thin bar. */
 export function Done({ ids, what }: { ids: readonly string[]; what: string }) {
   const t = useTicks(), n = t.count(ids as string[]);
-  return <p className="eld-done"><b>{n.toLocaleString('en-US')} of {ids.length.toLocaleString('en-US')}</b> {what}<i aria-hidden="true"><u style={{ width: (n / ids.length) * 100 + '%' }} /></i></p>;
+  return <p className="eld-done"><b>{n.toLocaleString('en-US')} of {ids.length.toLocaleString('en-US')}</b> {what}<i aria-hidden="true"><u style={{ transform: `scaleX(${n / ids.length})` }} /></i></p>;
 }
 
 /** A search box's text and what is left of the list, kept together. */

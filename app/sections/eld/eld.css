@@ -18,7 +18,7 @@
 .eld-done { flex: 1 1 260px; display: flex; align-items: center; gap: 7px; max-width: 460px; font-size: 13.5px; color: var(--dim); white-space: nowrap; }
 .eld-done b { color: #f2f3f5; font-variant-numeric: tabular-nums; }
 .eld-done i { flex: 1; min-width: 60px; height: 8px; margin-left: 9px; border-radius: 4px; background: var(--lb-well); box-shadow: var(--lb-ring-well); overflow: hidden; }
-.eld-done u { display: block; height: 100%; border-radius: 4px; background: #3d8a5a; transition: width 0.3s var(--lb-ease); }
+.eld-done u { display: block; height: 100%; border-radius: 4px; background: #3d8a5a; transform-origin: 0 50%; transition: transform 0.3s var(--lb-ease); }
 
 /* ---------- bosses ---------- */
 .eld-bosses .aa-fold-in { padding: 0 8px 10px 6px; }
@@ -197,7 +197,7 @@
 .eld-more { display: flex; justify-content: center; margin-top: 16px; }
 .eld-rank { flex: none !important; display: grid; place-items: center; width: 40px; height: 68px; padding: 0 !important; font: 700 14px/1 'Sora', sans-serif; color: var(--dim); font-variant-numeric: tabular-nums; }
 .eld-power { display: flex; gap: 2px; height: 8px; margin-top: 8px; border-radius: 4px; background: var(--lb-well); box-shadow: var(--lb-ring-well); overflow: hidden; }
-.eld-power u { display: block; height: 100%; transition: width 0.3s var(--lb-ease); }
+.eld-power u { display: block; height: 100%; }
 .eld-hit { flex: none; min-width: 58px; text-align: right; font: 700 19px/1.1 'Sora', sans-serif; color: #f2f3f5; font-variant-numeric: tabular-nums; }
 .eld-hit small { font-weight: 500; font-size: 12px; }
 .eld-sheet > div + div { margin-top: 22px; }
@@ -232,7 +232,7 @@
 .eld-eight dt { font-size: 12.5px; line-height: 1.4; color: var(--dim); }
 .eld-eight dd { font: 700 15px/1.4 'Sora', sans-serif; color: #b9bcc4; font-variant-numeric: tabular-nums; }
 .eld-eight i { grid-column: 1 / -1; height: 5px; margin-top: 5px; border-radius: 3px; background: var(--lb-well); box-shadow: var(--lb-ring-well); overflow: hidden; }
-.eld-eight u { display: block; height: 100%; border-radius: 3px; background: #6d727d; transition: width 0.35s var(--lb-ease); }
+.eld-eight u { display: block; height: 100%; border-radius: 3px; background: #6d727d; transform-origin: 0 50%; transition: transform 0.35s var(--lb-ease); }
 .eld-eight .is-high dt { color: #d9dbe0; } .eld-eight .is-high dd { color: #fff; } .eld-eight .is-high u { background: var(--lb-ivory); }
 .eld-six { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .eld-six button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 6px 15px; border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); color: #d9dbe0; transition: background 0.15s, transform 0.12s var(--lb-ease); }
@@ -286,7 +286,12 @@
 .eld-stones thead th { font-weight: 600; font-size: 13px; color: var(--dim); }
 .eld-stones tbody tr { border-top: 1px solid var(--lb-edge); }
 .eld-stones tbody th { font-weight: 600; color: #f2f3f5; }
-.eld-stones td { color: var(--txt); }
+.eld-stones td { color: var(--dim); }
+.eld-stones td b { display: inline-block; min-width: 26px; font: 700 16px/1.3 'Sora', sans-serif; color: #fff; }
+.eld-stones td small { font-size: 13px; }
+.eld-stones tr.is-off th { font-weight: 500; color: var(--dim); }
+.eld-stones tfoot tr { border-top: 1px solid var(--lb-edge); }
+.eld-stones tfoot th { font-weight: 600; font-size: 13px; color: var(--dim); }
 .eld-no { color: var(--dim); }
 @container aa (max-width: 860px) { .eld-runes { grid-template-columns: minmax(0, 1fr); } }
 @container aa (max-width: 560px) { .eld-lv { min-width: 74px; font-size: 14px; } .eld-lv small { font-size: 11.5px; } .eld-stones { padding: 2px 16px; } }
@@ -305,7 +310,7 @@
 .eld-cup-miss { display: flex !important; gap: 7px; color: var(--lb-red-text) !important; }
 .eld-cup-miss .aa-i { flex: none; width: 15px; height: 15px; margin-top: 2px; }
 .eld-all { padding: 18px 20px; }
-:is(.eld-route, .eld-runes, .eld-stones, .eld-cups) + .aa-note { margin-top: 14px; }
+:is(.eld-route, .eld-runes, .eld-calc, .eld-cups) + .aa-note { margin-top: 14px; }
 
 /* Fix my game: what is wrong on the left, the steps on the right */
 .eld-fix { grid-template-columns: 250px minmax(0, 1fr); }
@@ -351,6 +356,7 @@
 .eld-mine-bless p { margin: 0; }
 .eld-mine-bless b { font: 800 24px/1.3 'Oxanium', sans-serif; font-variant-numeric: tabular-nums; color: #fff; }
 .eld-calc { margin: 16px 0; }
+.aa-sec > .eld-calc { margin: 0; }
 .eld-calc .eld-mine { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 10px; }
 .eld-calc .eld-num input { width: 48px; }
 .eld-calc.is-one { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 10px; }

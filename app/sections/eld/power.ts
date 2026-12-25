@@ -18,6 +18,12 @@ function height(stages: number[][], v: number) {
 }
 /** A somber weapon's level that asks for the same stones: +25 is +10. */
 export const somber = (up: number) => Math.floor((up + 0.5) / 2.5);
+/** How many of each stone, [1] to [9] and the Ancient Dragon's, take a normal weapon from one level to another: 2, 4, then 6 for the three levels of a stone, and a single one for +25. */
+export const stonesFor = (from: number, to: number) => Array.from({ length: 10 }, (_, i) => {
+  let n = 0;
+  for (let l = from + 1; l <= to; l++) if (l === 25 ? i === 9 : i === Math.ceil(l / 3) - 1) n += l === 25 ? 1 : 2 * ((l - 1) % 3 + 1);
+  return n;
+});
 /** Weapons you hold one of in each hand when you two-hand them: no Strength bonus. */
 const PAIRED = new Set(['Fist', 'Claw', 'Beast Claw', 'Hand-to-hand', 'Backhand Blade', 'Throwing Blade']), TWINS = new Set(['Starscourge Greatsword', 'Ornamental Straight Sword', 'Rellana’s Twin Blades']);
 const LONG = new Set(['Light Bow', 'Bow', 'Greatbow']); // always in both hands
