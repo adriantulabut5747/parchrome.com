@@ -57,10 +57,10 @@ test('the menu, the pages and the addresses fit together', () => {
   for (const x of added) { assert.ok(x.title.length <= 95, x.title); assert.ok(x.description.length >= 70 && x.description.length <= 200, x.path + ' ' + x.description.length); }
 });
 test('every painted icon a page asks for is there', async () => {
-  const { swatch } = await load('icons'), { CAMOS, FACES, PICKS } = await load('camo'), there = n => fs.existsSync(url(`public/aaa/metal-gear/icons/${n}.svg`));
+  const { placeIcon, swatch } = await load('icons'), { CAMOS, FACES, PICKS } = await load('camo'), there = n => fs.existsSync(url(`public/aaa/metal-gear/icons/${n}.svg`));
   for (const [kind, list] of [['c', CAMOS], ['f', FACES]]) for (const c of list) assert.ok(there(swatch(kind, c.name)), kind + ' ' + c.name);
   for (const p of PICKS) assert.ok(there(swatch('c', p.camo)) && there(swatch('f', p.face)), p.area);
-  for (const p of delta) { const m = p.name.match(/^(Camo|Face paint): (.+?)(?: and |$)/); if (m) assert.ok(there(swatch(m[1] === 'Camo' ? 'c' : 'f', m[2])), p.name); }
+  for (const p of all) if (['animal', 'food', 'camo', 'face', 'weapon', 'gear', 'key', 'blueprint', 'plant'].includes(p.kind)) assert.ok(there(placeIcon(p.id, p.name)), p.id);
   for (const [, n] of words.matchAll(/(?:\bico(?:=|: )|<Ico n=|\bat\()["']([a-z0-9-]+)["']/g)) assert.ok(there(n), n);
 });
 test('guides: at least fourteen, both games, each with its picture and its page', () => {

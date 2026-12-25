@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { GameMap, Missable, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
 import { HOME, MgPage, src, Tabs, useWhich, type Which } from './core';
 import { isTool } from './pages';
-import { swatch } from './data/icons';
+import { placeIcon } from './data/icons';
 import { at, Ico, Sec } from './signs';
 import VPINS from './data/map-v.json';
 import DPINS from './data/map-delta.json';
@@ -56,8 +56,8 @@ const KINDS: Record<Which, MapKind[]> = {
 type Raw = Omit<MapPin, 'more'> & { area?: string; more?: string[] };
 /** `area` is the board a pin is on, so a long list folds into one group for each. A link to a tool that isn't built yet stays off the card. */
 const BOARD = Object.fromEntries([...SHEETS.v, ...SHEETS.delta].map(b => [b.id, b.name]));
-/** A camouflage or a face paint shows its own swatch beside what you get. */
-const worn = (p: Raw) => { const m = p.name.match(/^(Camo|Face paint): (.+?)(?: and |$)/); return m ? <span className="mg-worn"><Ico n={swatch(m[1] === 'Camo' ? 'c' : 'f', m[2])} />{p.gets}</span> : p.gets; };
+/** A camouflage, an animal, a food or a weapon shows its own picture beside what you get. */
+const worn = (p: Raw) => { const n = placeIcon(p.id, p.name); return n && p.gets ? <span className="mg-worn"><Ico n={n} />{p.gets}</span> : p.gets; };
 const pins = (list: Raw[]): MapPin[] => list.map(({ area, more, also, ...p }) => ({ ...p, gets: worn(p as Raw), area: BOARD[p.sheet ?? ''], shot: p.id, also: [also, area].filter(Boolean).join(' '), more: more && isTool(more[1]) ? [more[0], more[1]] as const : undefined }));
 const PINS: Record<Which, MapPin[]> = { v: pins(VPINS as unknown as Raw[]), delta: pins(DPINS as unknown as Raw[]) };
 

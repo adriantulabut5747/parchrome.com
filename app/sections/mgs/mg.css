@@ -232,3 +232,7 @@
 .aa-read section > .mg-pts > li:first-child { border-top: 0; }
 @container aa (max-width: 460px) { .mg-short { align-items: flex-start; gap: 14px; } .mg-short > .mg-face { width: 52px; height: 52px; } .aa-read section > .mg-pts > li { gap: 13px; padding: 13px 14px 13px 12px; } }
 .mg-short > div > * + * { margin-top: 10px; }
+/* the save check: each thing's own picture between the tick and its name */
+.mg-pic { display: block; }
+.mg-pic .mg-ic { position: absolute; left: 0; top: 50%; width: 36px; height: 36px; margin-top: -18px; }
+.aa-list li > span:has(.mg-pic) { position: relative; min-height: 36px; padding-left: 48px; }
