@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { near, price, total, up } from '../app/sections/eld/level.ts';
-import { hits, letter, somber } from '../app/sections/eld/power.ts';
+import { hits, letter, somber, stonesFor } from '../app/sections/eld/power.ts';
 
 const json = f => JSON.parse(readFileSync(new URL('../app/sections/eld/data/' + f, import.meta.url), 'utf8'));
 const T = json('ar.json'), GEAR = json('gear.json'), W = Object.fromEntries(GEAR.weapon.map(w => [w.n, w]));
@@ -22,6 +22,10 @@ test('a stat you are short of costs 40 percent', () => {
   assert.equal(short.ok, false); assert.ok(Math.abs(short.total - T.w['Uchigatana'][0][3][0] * 0.6) < 0.01);
 });
 test('levels and letters', () => { assert.equal(somber(25), 10); assert.equal(somber(0), 0); assert.equal(somber(12), 5); assert.equal(letter(175), 'S'); assert.equal(letter(0), ''); });
+test('upgrade stones: twelve of each kind and one at the end, 97 in all', () => {
+  assert.deepEqual(stonesFor(0, 25), [12, 12, 12, 12, 12, 12, 12, 12, 0, 1]);
+  assert.deepEqual(stonesFor(0, 3).slice(0, 2), [12, 0]); assert.deepEqual(stonesFor(4, 8).slice(0, 4), [0, 10, 6, 0]); assert.equal(stonesFor(24, 25).at(-1), 1); assert.ok(stonesFor(9, 9).every(n => !n));
+});
 test('runes for each level match both wikis', () => {
   assert.deepEqual([1, 2, 10, 50, 100, 150, 200, 300].map(price), [673, 689, 829, 15102, 61591, 153680, 306369, 853547]);
   assert.deepEqual([10, 50, 100, 150, 200, 300, 713].map(l => total(1, l)), [6667, 262472, 1997878, 7112459, 18253715, 72956252, 1692566842]);
@@ -143,4 +147,11 @@ test('what you can carry matches both wikis', async () => {
 test('a file that is not a save is turned away', async () => {
   const { readSave } = await import('../app/sections/eld/save.ts');
   assert.throws(() => readSave(new ArrayBuffer(100))); assert.throws(() => readSave(new ArrayBuffer(0x1c00000)));
+});
+test('the bosses you must beat are in the list: eight, three in the expansion, and five who hold an early Great Rune', () => {
+  const src = readFileSync(new URL('../app/sections/eld/bossList.ts', import.meta.url), 'utf8'), { areas } = JSON.parse(readFileSync(new URL('../app/sections/eld/data/bosses.json', import.meta.url), 'utf8'));
+  const ids = name => src.match(new RegExp(`export const ${name} = new Set\\(\\[(.*?)\\]\\)`))[1].match(/b\d+/g), dlc = new Map(areas.flatMap(a => a.list.map(b => [b.id, !!a.dlc])));
+  const must = ids('MUST'), runes = ids('RUNES');
+  for (const id of [...must, ...runes]) assert.ok(dlc.has(id), id);
+  assert.deepEqual([must.filter(i => !dlc.get(i)).length, must.filter(i => dlc.get(i)).length, runes.length], [8, 3, 5]);
 });

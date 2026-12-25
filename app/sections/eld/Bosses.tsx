@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Fold, Hush, Icon, None, Page, Search, Section, Seg, Spoiler, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
 import { Done, Hurt, Hurts, Pic, PinGo, Row, Tick } from './bits';
 import { levelOf } from './areaList';
-import { AREAS, bestHits, BOSSES, KINDS, noWeak, REMS, type Boss } from './bossList';
+import { AREAS, bestHits, BOSSES, KINDS, MUST, noWeak, REMS, RUNES, type Boss } from './bossList';
 import { CHECKED, ELD } from './data';
 import { BEAT } from './guides/list';
 
@@ -13,8 +13,10 @@ const SOURCES = [
   ['Twinfinite: the expansion’s remembrances', 'https://twinfinite.net/guides/all-elden-ring-shadow-of-the-erdtree-remembrances-rewards/'],
   ['GamerTweak: level for each area', 'https://gamertweak.com/recommended-level-elden-ring'], ['Dot Esports: the best order', 'https://dotesports.com/general/news/best-progression-route-and-boss-order-in-elden-ring'],
   ['Prima Games: levels in the Land of Shadow', 'https://primagames.com/gaming/all-elden-ring-shadow-of-the-erdtree-recommended-level-guide-bosses-and-locations'], ['CharlieIntel: levels, with the expansion', 'https://charlieintel.com/games/elden-ring-progression-best-route-recommended-levels-311691'],
+  ['GamesRadar: the bosses you must beat', 'https://www.gamesradar.com/elden-ring-main-bosses-required'], ['Destructoid: the same list, in order', 'https://www.destructoid.com/all-elden-ring-mandatory-boss-fights-in-order/'],
+  ['Game8: the three the expansion needs', 'https://game8.co/games/Elden-Ring/archives/457029'], ['Sportskeeda: the same three', 'https://sportskeeda.com/esports/which-remembrance-bosses-mandatory-elden-ring-shadow-erdtree'],
 ] as const;
-const WHERE = [['', 'All'], ['base', 'Lands Between'], ['dlc', 'Land of Shadow'], ['rem', 'With a remembrance']] as const;
+const WHERE = [['', 'All'], ['base', 'Lands Between'], ['dlc', 'Land of Shadow'], ['rem', 'With a remembrance'], ['must', 'Must beat']] as const;
 const LEVEL = new Map(AREAS.map(a => [a.n, levelOf(a.n)] as const));
 const HAS_REM = new Set(REMS.map(r => r.id));
 /** What the search looks through: the name, the place, the area, the reward, and what it is weak to. */
@@ -36,6 +38,7 @@ function BossRow({ b, done, open, asked }: { b: Boss; done: boolean; open: boole
         <Row k="Resists" v={k.res?.join(', ')} />
         <Row k="No use" v={k.no?.join(', ')} />
         <Row k="You get" v={b.gets} />
+        <Row k="Story" v={MUST.has(b.id) ? 'You must beat this one to finish' : RUNES.has(b.id) && 'Holds a Great Rune. You need two of them to enter the capital'} />
       </dl>
       {BEAT[b.id] && <a className="aa-link" {...to('/elden-ring/guides/' + BEAT[b.id])}>The whole fight, move by move<Icon n="go" /></a>}
     </>
@@ -54,15 +57,16 @@ function BossRow({ b, done, open, asked }: { b: Boss; done: boolean; open: boole
 
 function List() {
   const t = useTicks(), [open] = useSpoilers(), [q, setQ] = useState(''), [at, setAt] = useState<(typeof WHERE)[number][0]>(''), [hide, setHide] = useState(false);
-  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean), asked = words.length > 0 || at === 'rem' || hide;
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean), asked = words.length > 0 || at === 'rem' || at === 'must' || hide;
   const areas = AREAS.filter(a => (at === 'base' ? !a.dlc : at === 'dlc' ? a.dlc : true))
-    .map(a => ({ ...a, all: a.list, list: a.list.filter(b => (at !== 'rem' || HAS_REM.has(b.id)) && (!hide || !t.has(b.id)) && words.every(w => TEXT.get(b.id)!.includes(w))) })).filter(a => a.list.length);
+    .map(a => ({ ...a, all: a.list, list: a.list.filter(b => (at !== 'rem' || HAS_REM.has(b.id)) && (at !== 'must' || MUST.has(b.id)) && (!hide || !t.has(b.id)) && words.every(w => TEXT.get(b.id)!.includes(w))) })).filter(a => a.list.length);
   const hits = areas.reduce((n, a) => n + a.list.length, 0), hid = !hits && words.length > 0 && BOSSES.some(b => words.every(w => TEXT.get(b.id)!.includes(w)));
   const clear = () => { if (!hid) setQ(''); setAt(''); setHide(false); };
   return (
     <div className="eld-bosses">
       <div className="aa-tools"><Search what="a boss, a place or a weakness" value={q} set={setQ} /><Seg label="Where" items={WHERE} value={at} pick={setAt} /></div>
       <div className="eld-bar"><Done ids={BOSSES.map(b => b.id)} what="bosses beaten" /><button type="button" className="aa-link" aria-pressed={hide} onClick={() => setHide(!hide)}>{hide ? 'Show beaten' : 'Hide beaten'}</button></div>
+      {at === 'must' && <p className="eld-must">Eight bosses stand between you and the ending, and three more in the expansion. Before the capital you also need two Great Runes, and you choose who to take them from: Godrick, Rennala, Radahn, Rykard or Mohg. The expansion opens after Radahn and Mohg. <a className="aa-link" {...to('/elden-ring/guides/great-runes')}>Every Great Rune<Icon n="go" /></a></p>}
       {areas.map((a, i) => (
         <Fold key={a.n + (asked ? '+' : '')} title={a.n} sub={LEVEL.get(a.n)} open={asked ? hits < 40 || i < 3 : i === 0} end={<span className="eld-n">{asked ? a.list.length : `${t.count(a.all.map(b => b.id))}/${a.all.length}`}</span>}>
           <ul className="aa-list">{a.list.map(b => <BossRow key={b.id} b={b} done={t.has(b.id)} open={open} asked={words} />)}</ul>

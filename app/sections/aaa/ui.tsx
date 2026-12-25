@@ -1,7 +1,7 @@
 // What every Triple A page is made of: the frame with its banner, sections, keys, tabs, search, steps, folds, sheets.
 // Styles: aaa.css (every class starts with aa-). The recipes are the site's own: raised boxes and keys, sunken wells.
 import './aaa.css';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { PageBanner } from '~/shell/PageBanner';
 import { normalizePage, stripBase, withBase } from '~/shell/paths';
 import { useBackClose } from '~/shell/useBackClose';
@@ -69,21 +69,28 @@ export const Paste = ({ text, tag }: { text: string; tag?: string }) => (
   <div className="aa-paste">{tag && <small className="aa-tag">{tag}</small>}<code>{text}</code><CopyKey text={text} small /></div>
 );
 
+/** A row that scrolls sideways fades on each side that holds more (the look: aaa.css, "a row that goes on"). */
+export function useEdges(ref: RefObject<HTMLElement | null>, count: number) {
+  useEffect(() => {
+    const row = ref.current!;
+    const look = () => { const x = row.scrollLeft; row.toggleAttribute('data-back', x > 4); row.toggleAttribute('data-more', row.scrollWidth - row.clientWidth - x > 4); };
+    const seen = new ResizeObserver(look);
+    for (const el of [row, ...row.children]) seen.observe(el); // the keys too: they grow when the font is in
+    row.addEventListener('scroll', look, { passive: true });
+    return () => { seen.disconnect(); row.removeEventListener('scroll', look); };
+  }, [count]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
 /** A row of keys with one pressed. On a phone it scrolls, and the pressed one comes to its middle. */
 export function Seg<T extends string>({ label, items, value, pick, className = '' }: { label: string; items: ReadonlyArray<readonly [T, ReactNode]>; value: T; pick: (v: T) => void; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const more = () => { const r = ref.current; r?.toggleAttribute('data-more', r.scrollWidth - r.clientWidth - r.scrollLeft > 4); };
+  useEdges(ref, items.length);
   useEffect(() => {
     const row = ref.current!, el = row.querySelector<HTMLElement>('[aria-pressed="true"]');
     if (el && row.scrollWidth > row.clientWidth) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: isCalm() ? 'auto' : 'smooth' });
   }, [value]);
-  useEffect(() => {
-    const seen = new ResizeObserver(more);
-    for (const el of [ref.current!, ...ref.current!.children]) seen.observe(el); // the keys too: they grow when the font is in
-    return () => seen.disconnect();
-  }, [items.length]);
   return (
-    <div className={('aa-seg ' + className).trim()} role="group" aria-label={label} ref={ref} onScroll={more}>
+    <div className={('aa-seg ' + className).trim()} role="group" aria-label={label} ref={ref}>
       {items.map(([k, text]) => <button key={k} type="button" aria-pressed={k === value} onClick={() => pick(k)}>{text}</button>)}
     </div>
   );

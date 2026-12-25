@@ -57,7 +57,10 @@ html, body { touch-action: pan-x pan-y; overscroll-behavior: contain; }
 .aa-key:disabled { opacity: 0.5; cursor: default; transform: none; box-shadow: none; }
 .aa-seg { position: relative; display: flex; gap: 2px; width: fit-content; max-width: 100%; min-height: 44px; padding: 4px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); overflow-x: auto; scrollbar-width: none; }
 .aa-seg::-webkit-scrollbar { display: none; }
-.aa-seg[data-more] { mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+/* a row that goes on fades on that side (useEdges in ui.tsx) */
+.aa-seg:is([data-back], [data-more]), .aa-kinds-l:is([data-back], [data-more]) { mask-image: linear-gradient(90deg, transparent, #000 var(--back, 0px), #000 calc(100% - var(--more, 0px)), transparent); }
+[data-back]:is(.aa-seg, .aa-kinds-l) { --back: 44px; }
+[data-more]:is(.aa-seg, .aa-kinds-l) { --more: 44px; }
 .aa-seg button { flex: none; min-height: 36px; padding: 0 14px; border-radius: 6px; color: #a9acb4; font: 600 13.5px/1 'Sora', sans-serif; white-space: nowrap; transition: color 0.15s, background-color 0.15s; }
 .aa-seg button:hover { color: #fff; }
 .aa-seg button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }

@@ -25,7 +25,7 @@ Please don't change a shared part for one game. If something is missing, add an 
 (title clear of the top bar by `--head-top`), then the bar with **Your buttons**, the **Spoiler switch** and **Last checked**, your content, and the sources.
 `noButtons` or `noSpoilers` leaves one out. A lobby passes `hero={<Hero .../>}` instead of title, intro and art. `art` can also be `<img className="pb-art" .../>`.
 
-`<Section id title sub all={['All guides', '/x']}>` is a titled part (it adds the full stop). Small pieces: `Key` (a button or link, `red` for the one main thing), `CopyKey`, `Paste` (a path with Copy), `Seg` (tabs),
+`<Section id title sub all={['All guides', '/x']}>` is a titled part (it adds the full stop). Small pieces: `Key` (a button or link, `red` for the one main thing), `CopyKey`, `Paste` (a path with Copy), `Seg` (tabs; a row too long for its box fades on each side that goes on, and `useEdges(ref, count)` does the same for a row of your own),
 `Search` with `matches(text, q)`, `Fold` (opens under its title), `Steps`, `Sheet` (a panel; Back closes it), `None` (nothing found), `Icon`, class `aa-box` (a raised box), `aa-tag`, `aa-list`, `aa-note`.
 
 ## The parts
