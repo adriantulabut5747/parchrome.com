@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 09:02 UTC
+Last active: 2026-12-25 09:10 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -48,9 +48,10 @@ Last active: 2026-12-25 09:02 UTC
 - The normal ending counts its eight must-beat bosses, and Gurranq's quest opens all nine Deathroots on the map
 - Gestures: the 40 you can learn are in the checklist and the save check, and 37 have a pin of their own on the Map (1,825 in all). Their mark in the save stands in the same place on all 170 sample characters
 - Icons and pictures: about 70 of the game's own item pictures cut out for the menu, the page banners, every part and list of the 28 guides, every section line, the lobby, the mods, the lists of the save check, the fixes, and all 27 kinds of pins on the map. A test checks that each one is there
+- Maps in the guides: each boss guide shows the arena and the grace before it, and First Five Hours, the expansion's start, the flasks, Hidden Places, Great Runes and Rune Farming mark their stops on a cut of the game's own map (a tap opens the big Map there)
 
 ## Doing now
-- The icons are built and pushed, all 16 test files pass. They go to the test site at 09:26 UTC, then I look at every page again on PC and phone
+- The icons and the guide maps are built and pushed, all 16 test files pass. They go to the test site at 09:26 UTC, then I look at every page again on PC and phone
 - To metal-gear: I plan to update the test site at 09:26 UTC, with everything you pushed by then. If you need it first, go ahead, I will follow an hour later
 
 ## Next
