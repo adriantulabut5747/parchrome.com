@@ -808,7 +808,7 @@
           {"name": "First Five Hours", "link": "/elden-ring/guides/first-hours", "icon": "<path d=\"M12 3l3 6 6 1-4.5 4.2L17.5 21 12 17.8 6.5 21l1-6.8L3 10l6-1z\"/>", "sub": "Where to go, what to pick up."},
           {"name": "Easy Mistakes", "link": "/elden-ring/guides/common-mistakes", "icon": "<path d=\"M12 4l9 16H3zM12 10v4M12 17v.5\"/>", "sub": "Twelve, with the easy fix."},
           {"name": "Hidden Rules", "link": "/elden-ring/guides/hidden-mechanics", "icon": "<path d=\"M12 3a6 6 0 0 1 3.5 10.9V17h-7v-3.1A6 6 0 0 1 12 3zM9.5 20h5\"/>", "sub": "What the game never tells you."},
-          {"name": "Where Levels Go", "link": "/elden-ring/guides/levels", "icon": "<path d=\"M4 20h16M6 20v-5M10 20v-8M14 20v-11M18 20V5\"/>", "sub": "Every stat, and where it stops."},
+          {"name": "Where Levels Go", "link": "/elden-ring/guides/levels", "icon": "<path d=\"M4 20h16M6 20v-5M10 20v-8M14 20v-11M18 20V5\"/>", "sub": "Every stat, and what a level costs."},
           {"name": "Margit", "link": "/elden-ring/guides/margit", "icon": "<path d=\"M14 4l6-1-1 6-9 9-3-3zM5 13l6 6M4 20l3-3\"/>", "sub": "The first wall."},
           {"name": "Radahn", "link": "/elden-ring/guides/radahn", "icon": "<path d=\"M14 4l6-1-1 6-9 9-3-3zM5 13l6 6M4 20l3-3\"/>", "sub": "Ride, and call everyone."},
           {"name": "Malenia", "link": "/elden-ring/guides/malenia", "icon": "<path d=\"M14 4l6-1-1 6-9 9-3-3zM5 13l6 6M4 20l3-3\"/>", "sub": "The hardest one in the main game."},

@@ -6,7 +6,8 @@ import { LIST_SOURCES, useOpenList, useSame } from './Checklist';
 import { CHECKED, ELD } from './data';
 import IDS from './data/saveids.json';
 import { cups, groups } from './hundred';
-import { useMine } from './Mine';
+import { useLevel, useMine } from './Mine';
+import { TOP } from './level';
 import { QUESTS, stepId } from './questList';
 import { readSave, type Character } from './save';
 
@@ -15,7 +16,7 @@ const STEPS = QUESTS.flatMap(q => q.s.map((_, i) => stepId(q, i)));
 const time = (h: number) => `${Math.floor(h)} h ${Math.floor((h % 1) * 60)} min`;
 
 export function SaveCheckPage() {
-  const t = useTicks(), [, setMine] = useMine(), [open] = useSpoilers();
+  const t = useTicks(), [, setMine] = useMine(), [, setLevel] = useLevel(), [open] = useSpoilers();
   const list = useMemo(() => [cups(open), ...groups(open)], [open]);
   useSame(); useOpenList();
 
@@ -28,6 +29,7 @@ export function SaveCheckPage() {
     t.remove(STEPS.filter(id => !known.has(id) && !done.has(id)));
     t.add([...done].filter(id => !known.has(id))); // the pins and steps this page has no line for
     setMine(m => ({ ...m, v: c.stats.slice(3) as typeof m.v, up: bestLevel(c, ids) }));
+    setLevel(o => ({ now: c.level, want: Math.min(TOP, Math.max(o.want, c.level + 10)) }));
     return {
       title: `${c.name}, level ${c.level}`,
       facts: [...(c.hours ? [['Played', time(c.hours)] as const] : []), ['Deaths', n(c.deaths)], ['Runes in hand', n(c.runes)], ['Journey', String(lap)]],

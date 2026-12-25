@@ -1,3 +1,4 @@
+import { Together } from '../Mine';
 import { EldGuide, L } from './bits';
 
 export const CoOp = () => (
@@ -28,6 +29,7 @@ export const CoOp = () => (
         <li>Is the game set to offline? See <L at="tools/fix">Fix my game</L>.</li>
         <li>Wake the small statue near the door. Then the guest can use the Small Golden Effigy and the sign goes to all of these pools at once.</li>
       </ul> },
+      { id: 'range', title: 'Who you can meet', body: <><p>Without a password, the game only shows you signs of players close to you in level and in weapon. Put yours in:</p><Together /><p>It counts the best weapon you ever had on this character, even if you sold it. With the same password all of this is off, so friends should always use one. The stronger one is made weaker. The weaker one gets no help.</p></> },
       { id: 'groups', title: 'Group passwords', body: <p>There is a second kind of password. With it you see the signs of your group first, and only then those of strangers. When someone in the group beats a big boss, all of you get a little more from every kill for a while.</p> },
       { id: 'seamless', title: 'Seamless Co-op, for PC', body: <><p>With this mod your friend stays. You explore, ride, die and win together, up to five of you, and nobody from outside can come in.</p><ol>
         <li>All of you install the same version. The steps are on our <L at="tools/mods#mods">mods page</L>.</li>
@@ -37,5 +39,5 @@ export const CoOp = () => (
       </ol><p>It keeps its own save file, so your normal one stays as it is. To take your character over, <L at="tools/save-files">copy the save</L> first.</p></> },
       { id: 'nice', title: 'Being a good guest', body: <ul><li>Bow, then follow. The host sets the pace.</li><li>Hit when the boss looks at the others, and run when it looks at you.</li><li>Helping is also the safest way to learn a boss: you lose nothing when you die.</li></ul> },
     ]}
-    sources={[['Bandai Namco: the multiplayer system', 'https://en.bandainamcoent.eu/elden-ring/news/elden-ring-introduction-the-multiplayer-system'], ['PC Gamer: co-op', 'https://www.pcgamer.com/is-elden-ring-co-op-multiplayer'], ['Game8: co-op', 'https://game8.co/games/Elden-Ring/archives/338621'], ['Windows Central: co-op', 'https://www.windowscentral.com/elden-ring-co-op'], ['TechRadar: summon friends', 'https://www.techradar.com/how-to/elden-ring-co-op-how-to-summon-friends'], ['Nexus Mods: Seamless Co-op', 'https://www.nexusmods.com/eldenring/mods/510'], ['Gameskinny: install Seamless Co-op', 'https://www.gameskinny.com/tips/how-to-install-the-seamless-co-op-mod-for-elden-ring/']]} />
+    sources={[['Bandai Namco: the multiplayer system', 'https://en.bandainamcoent.eu/elden-ring/news/elden-ring-introduction-the-multiplayer-system'], ['PC Gamer: co-op', 'https://www.pcgamer.com/is-elden-ring-co-op-multiplayer'], ['Game8: co-op', 'https://game8.co/games/Elden-Ring/archives/338621'], ['Windows Central: co-op', 'https://www.windowscentral.com/elden-ring-co-op'], ['TechRadar: summon friends', 'https://www.techradar.com/how-to/elden-ring-co-op-how-to-summon-friends'], ['Nexus Mods: Seamless Co-op', 'https://www.nexusmods.com/eldenring/mods/510'], ['Eldenpedia: who you can meet', 'https://eldenring.wiki.gg/wiki/Multiplayer'], ['Fextralife: level and weapon ranges', 'https://eldenring.wiki.fextralife.com/Summon+Range+Calculator'], ['Gameskinny: how matching works', 'https://www.gameskinny.com/tips/how-multiplayer-matchmaking-works-in-elden-ring/'], ['Gameskinny: install Seamless Co-op', 'https://www.gameskinny.com/tips/how-to-install-the-seamless-co-op-mod-for-elden-ring/']]} />
 );

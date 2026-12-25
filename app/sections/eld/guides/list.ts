@@ -7,7 +7,7 @@ export const START: readonly Entry[] = [
   ['first-hours', 'Your first five hours', 'Where to go first, and what to pick up on the way', 'erdtree'],
   ['common-mistakes', 'Twelve mistakes new players make', 'Each one with the easy fix', 'black-knight'],
   ['hidden-mechanics', 'What the game never tells you', 'Stance, sneak hits, rain, and other hidden rules', 'ant-cave'],
-  ['levels', 'Where your levels should go', 'Every stat, and where it stops paying off', 'rider'],
+  ['levels', 'Where your levels should go', 'Every stat, and the runes for the level you want', 'rider'],
 ];
 /** Where players stop, by the share of Steam players who got past it. */
 export const HARD: readonly Entry[] = [
@@ -30,7 +30,7 @@ export const MORE: readonly Entry[] = [
   ['spirit-ashes', 'Spirits that fight for you', 'How to call them, and the best eight', 'fire-spirit'],
   ['status-effects', 'Bleed, frost, rot and the rest', 'What each one does, and the cure', 'perfumer'],
   ['great-runes', 'Great Runes and Rune Arcs', 'What each rune gives, and where to light it', 'grace-menu'],
-  ['co-op', 'Play with a friend', 'With the game’s own signs, or the Seamless Co-op mod', 'troll'],
+  ['co-op', 'Play with a friend', 'The game’s own signs, who you can meet, and the co-op mod', 'troll'],
   ['hidden-places', 'Six hidden places', 'Whole areas you can miss, and the way in', 'crystal-cave'],
   ['missables', 'Everything you can miss', 'What to do before each point of no return', 'melina'],
   ['coming-back', 'Coming back to Elden Ring', 'The story so far, your buttons, and where to pick up', 'sun-leap'],
