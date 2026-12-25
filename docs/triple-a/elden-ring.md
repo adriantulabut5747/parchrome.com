@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 07:38 UTC
+Last active: 2026-12-25 07:47 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -26,7 +26,7 @@ Last active: 2026-12-25 07:38 UTC
 - Tools, where to go next: /elden-ring/tools/areas (34 areas in order with levels and ways in, early runes, bells and stones, Great Runes, how to start the expansion). The Map has 28 more pins for keys, bells and whetblades (1,039 in all)
 - Tools, the 100% checklist: /elden-ring/tools/checklist (all 42 achievements, then 2,307 things to beat, find and own)
 - Tools, the save check: /elden-ring/tools/save-check (reads ER0000.sl2 on the device, ticks every list and the map; compared with the open package on 170 characters, 0 differences)
-- Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (123 things from the bag)
+- Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (125 things from the bag)
 
 - Guides: /elden-ring/guides/ and 28 guides (first hours, hidden mechanics, common mistakes, 11 hard bosses, farming, co-op, starting the expansion, missables, 100% and more)
 - The Lobby has the newest guides, Before you start, Where players stop and the challenges
@@ -39,9 +39,9 @@ Last active: 2026-12-25 07:38 UTC
 - Test site updated 07:25 UTC: armor sets on the items page and the map (with an order by most poise), what to hit a boss with when it has no weakness, the plans for the last bosses behind the spoiler switch, and Metal Gear’s newest pages
 - The search at the top of the site finds Elden Ring bosses, quest characters, places and famous items by name (only my own lines in search.json)
 - The front board of the checklist has 12 parts now, so its rows are full on PC and phone
+- The Map has 71 more pins (1,788 in all): 27 Larval Tears, all 9 Deathroot, and every last smithing stone (22 normal, 15 somber) that is in the game’s tables and in a second map or guide. The save check ticks them too
 
 ## Doing now
-- Adding exact places for Larval Tears, Deathroot and the last smithing stones to the Map. Each one has to be in the game's tables and in a second map or guide
 - Looking at the new build on PC and phone, and rating each page
 
 ## Next
