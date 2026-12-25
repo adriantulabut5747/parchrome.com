@@ -21,7 +21,7 @@ const IKI: Row[] = [
   ['lighthouse', 'Lighthouses', 'No trophy'], ['pillar-of-honor', 'Pillar of Honor', 'No trophy'],
 ];
 
-const GROUPS = [['', 'All 77'], ['base', 'Platinum'], ['iki', 'Iki'], ['ngp', 'New Game+'], ['legends', 'Legends']] as const;
+const GROUPS = [['', 'All 77'], ['base', 'Main game'], ['iki', 'Iki'], ['ngp', 'New Game+'], ['legends', 'Legends']] as const;
 type Group = typeof GROUPS[number][0];
 
 function Counts({ rows, iki }: { rows: readonly Row[]; iki: boolean }) {
