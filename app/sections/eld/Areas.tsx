@@ -17,14 +17,14 @@ const SOURCES = [
 const Words = ({ t }: { t: string }) => <>{t.split(/(\{\{.*?\}\})/).map((x, i) => (x.startsWith('{{') ? <Hush key={i}>{x.slice(2, -2)}</Hush> : x))}</>;
 const HAD = new Map([...LANDS, ...SHADOW].map(a => [a, inArea(a)]));
 
-function AreaRow({ a, n }: { a: Area; n: number }) {
+function AreaRow({ a, n, tag }: { a: Area; n: number; tag: boolean }) {
   const t = useTicks(), have = HAD.get(a)!, all = have.flatMap(h => h.ids), got = t.count(all), boss = pinName(a.boss);
   return (
     <li className={got === all.length ? 'is-done' : ''} id={'area-' + a.id}>
       <span className="eld-rank">{got === all.length ? <Icon n="check" /> : n}</span>
       <details>
         <summary>
-          <span className="eld-it"><b>{a.n}{a.story && <span className="aa-tag">Story</span>}</b><small>{a.line}</small></span>
+          <span className="eld-it"><b>{a.n}{tag && a.story && <span className="aa-tag">Story</span>}</b><small>{a.line}</small></span>
           <span className="eld-hit eld-lv">{a.lv ? 'Level ' + a.lv : 'Blessing ' + a.bless}{a.up && <small>weapon {a.up}</small>}</span>
           <Icon n="chev" className="aa-chev" />
         </summary>
@@ -47,7 +47,7 @@ function Route() {
   return (
     <>
       <div className="aa-tools"><Seg label="Which land" items={[['base', 'Lands Between'], ['dlc', 'Land of Shadow']]} value={land} pick={setLand} /><Seg label="How much" items={[['all', 'Everything'], ['story', 'Only the story']]} value={what} pick={setWhat} /></div>
-      <ol className="aa-box aa-list eld-its eld-why eld-route">{list.map((a, i) => <AreaRow key={a.id} a={a} n={i + 1} />)}</ol>
+      <ol className="aa-box aa-list eld-its eld-why eld-route">{list.map((a, i) => <AreaRow key={a.id} a={a} n={i + 1} tag={what === 'all'} />)}</ol>
       <p className="aa-note">The counts come from your ticks on the map. Spots with two items count as one.</p>
     </>
   );

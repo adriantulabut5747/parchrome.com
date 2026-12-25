@@ -235,7 +235,7 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 .aa-view small { font-size: 13px; color: var(--dim, #a3a5ab); }
 .aa-view a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .aa-view-go { position: absolute; top: 50%; right: 18px; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -24px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-raise); box-shadow: var(--lb-btn); color: #f2f3f5; cursor: pointer; }
-.aa-view-go.is-back { right: auto; left: 18px; transform: scaleX(-1); }
+.aa-view-go.is-prev { right: auto; left: 18px; transform: scaleX(-1); }
 .aa-view-go:hover { background: var(--lb-raise-hover); }
 @keyframes aa-in { from { opacity: 0; transform: translateY(6px); } }
 
@@ -572,7 +572,9 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
   .aa-gal[data-n$='2'] li:last-child, .aa-gal[data-n$='4'] li:last-child, .aa-gal[data-n$='6'] li:last-child, .aa-gal[data-n$='8'] li:last-child, .aa-gal[data-n$='0'] li:last-child { grid-column: 1 / -1; }
   .aa-specs table, .aa-specs tbody, .aa-specs tr, .aa-specs td, .aa-specs tbody th { display: block; width: auto; }
   .aa-specs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .aa-specs > table:first-child { margin-top: 0; }
   .aa-specs tbody tr { padding: 12px 0; }
+  .aa-specs tbody tr:first-child { border-top: 0; }
   .aa-specs tbody th { padding: 0 0 5px; font-weight: 600; color: #f2f3f5; }
   .aa-specs td { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 3px 0; font-size: 14px; }
   .aa-specs td::before { content: attr(data-l); font-weight: 400; color: var(--dim); }
@@ -619,7 +621,7 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
   .aa-view figcaption { padding: 0 20px; }
   .aa-view img { border-radius: 0; max-height: calc(100dvh - 240px); }
   .aa-view-go { top: auto; bottom: 26px; right: calc(50% - 58px); margin: 0; }
-  .aa-view-go.is-back { left: calc(50% - 58px); }
+  .aa-view-go.is-prev { left: calc(50% - 58px); }
   /* a pin opens over the foot of the map */
   .aa-pin { inset: auto 8px 8px; width: auto; max-height: 64%; animation-name: aa-up; }
   .aa-sheet, .aa-sheet.is-wide { inset: auto 0 0; width: 100vw; max-width: none; max-height: 86dvh; margin: 0; border-radius: 14px 14px 0 0; border-width: 2px 0 0; animation-name: aa-up !important; }
