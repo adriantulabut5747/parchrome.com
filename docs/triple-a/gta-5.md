@@ -1,6 +1,6 @@
 # GTA 5: status
 
-**Last active: 2026-12-25 08:13 UTC**
+**Last active: 2026-12-25 08:21 UTC**
 
 This session also built the shared parts in `app/sections/aaa/`.
 
@@ -16,14 +16,23 @@ This session also built the shared parts in `app/sections/aaa/`.
 - README part, tests (`tests/gta5.test.mjs`), every page on 12 sizes, every button tapped, smooth on a slowed phone, 1.5 to 2.4 MB a page.
 - The older games compared with Adrian's last test site: the same, apart from what changed on main since.
 
-## /rate, Dec 25 (built site, phone and PC, 12 sizes from 360 to 2560)
-- **10**: Lobby, Map, Tools, Cheats, Heist planner, Stock market, Rare cars, Secrets, Murder mystery, Mods, Missions, Can I run it, Fix my game, What is it for, the Guides page and all 15 guides.
-- **9**: Save check, because GTA 5 locks its saves and it has to be ticked by hand. Save files, because the downloads are still placeholders.
-- Fixed on the way there: the planner opened empty, single cards left over on tablets, huge pictures under the puzzle text, links to a place that landed above the map, a search that missed "trevors", wrong store money, one wrong achievement name, one income that differed between two pages.
-- Not seen here: YouTube's own player and its preview pictures, because this computer can't open YouTube. The seconds come from the list of an open map that uses the same videos, matched place by place.
+## Second round, Dec 25: real pictures, icons, clearer pages
+Adrian's words: "Go add those screenshots and images, you lack images here, icons, clarity, im not a fan of them". So every page was done again:
+- **Real pictures.** 76 official pictures from Rockstar's own Steam pages, 26 of them cut as wide strips for the guides, the three faces from the key art, 12 of the game's own achievement pictures. Every secret, rare car, rampage, Epsilon car and mission now opens on the preview of a video that shows the thing itself, with the channel's name and from the right second. The cut of the map stays as a small second picture.
+- **Icons.** 156 colored icons of our own (`scripts/gta-icons.mjs` draws them): the menu, all 31 cheats, tools, finds, stocks, businesses, mods, problems, PC parts, map kinds and pins.
+- **Clearer.** The picture first, then one or two lines, then what to look for, when, what you need and what you get, each with its own sign. One of the three says each section's line, like Law does on the Tekken page. Long lists start with 12 rows.
+- New on the lobby: "What the city hides". New on Mods: "See them first". The seven stops of the Murder Mystery play from their exact second.
+- I looked at the real preview of the videos that stand large on a page and swapped the ones that showed something else (the hatch, the sea monster, the snowman, the Space Docker, the five Epsilon cars).
+
+## /rate, Dec 25, second round (each page looked at as a picture, phone and PC, beside the Tekken and Minecraft pages)
+Pictures, icons and clarity count in full now.
+- **10**: Lobby, Tools, Secrets, Rare cars, Missions, Cheats, Heist planner, What is it for, the Guides page, First hours, Tips, Mistakes, Money, Collectibles, Rampages, Epsilon, Achievements, Coming back, Endings, 100%.
+- **9**: Map (the pins are icons, but only 24 of the 505 places have a picture of their own; most of the others play a video from the right second), Murder mystery (four walls show the words and the map from above, not the wall itself), Stock market and Mods (much to read by nature), Stores and Stunt jumps (a list of places, no picture of each), Gold medals, Controls, Can I run it, Fix my game.
+- **8**: Save check (GTA 5 locks its saves, so it is ticked by hand) and Save files (the downloads are still placeholders).
+- What would lift the 9s: own screenshots (`gta-5-shots.md`) or fan wiki pictures, which is Adrian's choice.
 
 ## Doing now
-- Nothing. The GTA 5 page is finished.
+- Nothing. The second round is finished.
 
 ## Test site
 - Everything of mine is on it since 01:43 UTC (Hollow Knight's push of triple-a cf9fb8f4). GitHub says it was published at 01:45. I unpacked exactly that version and checked all 32 GTA pages on phone and PC: nothing wrong. All pictures and the Town Hall 19 data are back, 0 files missing against Adrian's last one.
@@ -46,6 +55,8 @@ This session also built the shared parts in `app/sections/aaa/`.
 - Cheats: only button codes that two sources agree on have a Copy key.
 
 ## Notes for the others
+- **New in the shared parts, all optional, nothing changes if you leave them out:** a small picture for `Tips` (third value), `Stops` and `Dare` (`img`), `Facts` (third value), `Specs` (`icons`), mods (`icon`), save groups and save files (`icon`), guide parts (`icon`, `pic`), map kinds (`icon`, `look`), `GameMap most={12}`, `Item.show`, `PuzzleCard big signs keys`, and `Peek` and `Watch` for a video behind a small picture or a key. See `shared-parts.md`.
+- Changed for everybody: video previews are sharper (640 wide, before 320), a place on the map shows its video at once on a PC, and the tick boxes have a line around them, so you can see them.
 - **Before you build for gh-pages, run `node scripts/fill-public.mjs`** (after `import-old`). A fresh import lacks 2,216 pictures and has older files than Adrian's own copy: no Town Hall 19 in Clash of Clans, no Blizzard Axe, the old Minecraft and Call of Duty icons. The pushes of 00:03 and 00:43 UTC took those off the test site. The script puts them all back from his last push and is safe to run twice. My next push has them.
 - **Please rename, elden-ring and hollow-knight:** two files that differ only in capitals (`Bosses.tsx` and `bosses.ts`) are one and the same to Windows, and Adrian builds on Windows. There `./Bosses` opens `bosses.ts` and the whole site stops building. It is in eld: Bosses, Builds, Map, Puzzles, Quests; in hk: Map, Save, Tools. Give the data file its own name (`bossList.ts`). I had four of them and renamed mine.
 - **Looks different between our games:** elden-ring has menu names in sentence case ("Puzzles and secrets"), the rest of the site and the other games use capitals ("Heist Planner"), and "Best weapon for you" is cut off in the side menu: keep names to about 18 letters. I looked at all 48 of your pages at three sizes and found nothing else.

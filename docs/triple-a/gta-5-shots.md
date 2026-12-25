@@ -62,3 +62,10 @@ Put a picture in `app/sections/aaa/shots/gta-5/` with the file name below (`.web
 | `car-tank` | Rhino tank and P-996 Lazer. Inside Fort Zancudo. Jump the fence in the west with a fast car, or land there with a parachute. The jets stand by the hangars. |
 | `car-buzzard` | Buzzard attack helicopter. On the roof of the N.O.O.S.E. building. Walk in, the doors open, and use the ladder at the back. |
 | `car-docker` | Space Docker. In the garage of Omega, once you bring him all 50 spaceship parts. |
+
+## Why these have no still picture of their own (Dec 25)
+Each of these cards now shows the preview of a video of the thing itself, or, for three walls, the office and the mine, the words, the map from above and a key that plays the exact second. A still picture was not found in:
+- Rockstar's own Steam pages, both versions, every picture: they show the story, cars and the city, never a secret spot.
+- rockstargames.com: the pages open, but their pictures lie on an address this computer may not open.
+- The Steam achievements: 12 of them are used on the pages, none shows a spot.
+Fan wikis have pictures of most of them, but they are not official, so they wait for Adrian's yes.
