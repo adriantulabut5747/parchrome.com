@@ -18,6 +18,6 @@ export const Sec = ({ by, ico, say, ...rest }: SecProps) => (
 );
 /** Short tips, each with the name of its icon. */
 export const Tips = ({ tips }: { tips: readonly (readonly [title: string, text: ReactNode, icon?: string])[] }) => <Rows tips={tips.map(([a, b, n]) => [a, b, n && at(n)] as const)} />;
-const SIGNS = { look: at('pin'), when: at('clock'), need: at('key'), get: at('gift') };
+export const SIGNS = { look: at('pin'), when: at('clock'), need: at('key'), get: at('gift') };
 /** A secret or a boss: the picture first and large, and a sign for each fact. */
-export const Find = (p: ComponentProps<typeof PuzzleCard>) => <PuzzleCard big signs={SIGNS} {...p} />;
+export const Find = (p: ComponentProps<typeof PuzzleCard>) => <PuzzleCard big {...p} signs={p.signs ?? SIGNS} />;

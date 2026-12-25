@@ -56,6 +56,13 @@ test('the menu, the pages and the addresses fit together', () => {
   for (const g of nav.groups) for (const p of g.pages) { assert.ok(!p.soon && p.link, p.name); assert.ok(p.name.length <= 18, p.name); assert.ok(paths.has(p.link.replace(/\/$/, '')), p.link); }
   for (const x of added) { assert.ok(x.title.length <= 95, x.title); assert.ok(x.description.length >= 70 && x.description.length <= 200, x.path + ' ' + x.description.length); }
 });
+test('every painted icon a page asks for is there', async () => {
+  const { placeIcon, swatch } = await load('icons'), { CAMOS, FACES, PICKS } = await load('camo'), there = n => fs.existsSync(url(`public/aaa/metal-gear/icons/${n}.svg`));
+  for (const [kind, list] of [['c', CAMOS], ['f', FACES]]) for (const c of list) assert.ok(there(swatch(kind, c.name)), kind + ' ' + c.name);
+  for (const p of PICKS) assert.ok(there(swatch('c', p.camo)) && there(swatch('f', p.face)), p.area);
+  for (const p of all) if (['animal', 'food', 'camo', 'face', 'weapon', 'gear', 'key', 'blueprint', 'plant'].includes(p.kind)) assert.ok(there(placeIcon(p.id, p.name)), p.id);
+  for (const [, n] of words.matchAll(/(?:\bico(?:=|: )|<Ico n=|\bat\()["']([a-z0-9-]+)["']/g)) assert.ok(there(n), n);
+});
 test('guides: at least fourteen, both games, each with its picture and its page', () => {
   const list = [...read(D + 'guides/list.ts').matchAll(/^  g\('([a-z0-9-]+)', '[^']+', '[^']+', '([vd]\d+)'(?:, '(v|delta)')?\)/gm)];
   assert.ok(list.length >= 14); assert.ok(list.filter(g => g[3] === 'v').length >= 5 && list.filter(g => g[3] === 'delta').length >= 5);

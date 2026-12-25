@@ -2,16 +2,19 @@
 import { useState } from 'react';
 import { Missable, Seg, Spoiler, to, useTicks } from '~/sections/aaa';
 import { HOME, MgPage, onMap, src } from '../core';
+import { swatch } from '../data/icons';
 import { BOSSES, VIDEO, type Boss } from '../data/bosses';
 import { Done } from '../parts';
-import { Find, Sec, Tips } from '../signs';
+import { at, Find, Sec, SIGNS, Tips } from '../signs';
 
 const next = (b: Boss) => BOSSES[BOSSES.indexOf(b) + 1]?.at ?? 5976;
+/** The camouflage's own shirt beside what you get. */
+const prize = (b: Boss) => { const m = b.gets?.match(/^(.+?) camouflage/); return m ? { ...SIGNS, get: at(swatch('c', m[1])) } : SIGNS; };
 export function Bosses() {
   const [way, setWay] = useState<'soft' | 'hard'>('soft'), t = useTicks(), ids = BOSSES.map(b => b.pin ?? 'd-boss-' + b.id);
   const card = (b: Boss) => {
     const w = b[way], n = BOSSES.indexOf(b) + 1;
-    return <Find key={b.id} id={b.pin ?? 'd-boss-' + b.id} shot={b.pin ?? 'd-boss-' + b.id} n={n} tick title={b.name} answer={w.answer} landmark={b.look} when={`You reach ${b.where}`} needs={way === 'soft' ? b.needs : undefined}
+    return <Find key={b.id} signs={way === 'soft' || b.id === 'sorrow' ? prize(b) : undefined} id={b.pin ?? 'd-boss-' + b.id} shot={b.pin ?? 'd-boss-' + b.id} n={n} tick title={b.name} answer={w.answer} landmark={b.look} when={`You reach ${b.where}`} needs={way === 'soft' ? b.needs : undefined}
       gets={way === 'soft' ? b.gets ?? 'Nothing to pick up' : b.id === 'sorrow' ? b.gets : 'No camouflage'} steps={w.steps} map={b.pin && onMap(b.pin)} lose={way === 'soft' ? b.lose : undefined}
       video={{ ...VIDEO, at: b.at, end: next(b), title: b.name + ' without killing' }} />;
   };
