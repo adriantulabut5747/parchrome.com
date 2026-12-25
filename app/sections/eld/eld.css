@@ -338,3 +338,6 @@
   .eld-status td:nth-child(3)::before { content: 'Slows it: '; color: var(--dim); }
   .eld-status td:nth-child(4)::before { content: 'Cure: '; color: var(--dim); }
 }
+
+/* The lobby: four tips, two by two */
+@container aa (min-width: 560px) { .eld-four > .aa-tips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
