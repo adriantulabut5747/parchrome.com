@@ -277,3 +277,16 @@
 .eld-cup-miss .aa-i { flex: none; width: 15px; height: 15px; margin-top: 2px; }
 .eld-all { padding: 18px 20px; }
 :is(.eld-route, .eld-runes, .eld-stones, .eld-cups) + .aa-note { margin-top: 14px; }
+
+/* Fix my game: what is wrong on the left, the steps on the right */
+.eld-fix { grid-template-columns: 250px minmax(0, 1fr); }
+.eld-fix .aa-item-l { grid-template-columns: minmax(0, 1fr); }
+.eld-fix .aa-steps { margin-top: 16px; }
+.eld-pad .aa-paste { margin-top: 8px; }
+.eld-more { margin-top: 18px; }
+.eld-more > p { max-width: 74ch; font-size: 14.5px; line-height: 1.6; color: var(--dim); }
+.eld-set { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 22px; padding: 4px 16px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.eld-set > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; font-size: 14px; }
+.eld-set dt { color: var(--dim); }
+.eld-set dd { margin: 0; font-weight: 600; color: #f2f3f5; }
+@container aa (max-width: 760px) { .eld-fix { grid-template-columns: minmax(0, 1fr); } .eld-fix .aa-item-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -97,6 +97,10 @@ export default [
     route('elden-ring/tools/areas', 'routes/eld/areas.tsx', { id: 'elden-ring-tools-areas' }),
     route('elden-ring/tools/checklist', 'routes/eld/checklist.tsx', { id: 'elden-ring-tools-checklist' }),
     route('elden-ring/tools/save-check', 'routes/eld/save-check.tsx', { id: 'elden-ring-tools-save-check' }),
+    route('elden-ring/tools/what-for', 'routes/eld/what-for.tsx', { id: 'elden-ring-tools-what-for' }),
+    route('elden-ring/tools/mods', 'routes/eld/mods.tsx', { id: 'elden-ring-tools-mods' }),
+    route('elden-ring/tools/save-files', 'routes/eld/save-files.tsx', { id: 'elden-ring-tools-save-files' }),
+    route('elden-ring/tools/fix', 'routes/eld/fix.tsx', { id: 'elden-ring-tools-fix' }),
   ]),
   layout('routes/hk/layout.tsx', [
     route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
