@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 07:47 UTC
+Last active: 2026-12-25 07:51 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -40,6 +40,7 @@ Last active: 2026-12-25 07:47 UTC
 - The search at the top of the site finds Elden Ring bosses, quest characters, places and famous items by name (only my own lines in search.json)
 - The front board of the checklist has 12 parts now, so its rows are full on PC and phone
 - The Map has 71 more pins (1,788 in all): 27 Larval Tears, all 9 Deathroot, and every last smithing stone (22 normal, 15 somber) that is in the game’s tables and in a second map or guide. The save check ticks them too
+- Every one of the 1,788 pins now says what you get there: what a weapon, armor set, talisman or spell is and does, what a cookbook teaches, what a Crystal Tear is for, and what each puzzle part opens
 
 ## Doing now
 - Looking at the new build on PC and phone, and rating each page
