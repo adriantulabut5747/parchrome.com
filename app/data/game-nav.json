@@ -950,6 +950,13 @@
       }
     ]
   },
+  "hollow-knight": {
+    "name": "Hollow Knight",
+    "home": "/hollow-knight/",
+    "groups": [
+      { "name": "Lobby", "link": "/hollow-knight/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] }
+    ]
+  },
   "ghost-of-tsushima": {
     "name": "Ghost of Tsushima",
     "short": "Ghost",

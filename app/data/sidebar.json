@@ -107,6 +107,10 @@
    "icon": "/icons/hogwarts.jpg",
    "card": { "name": "Hogwarts Legacy", "cover": "/icons/covers/hogwarts-legacy.webp", "soon": true }},
 
+ {"name": "# Hollow Knight",
+   "icon": "/aaa/hollow-knight/icon.svg", "link": "/hollow-knight/",
+   "card": { "name": "Hollow Knight" }},
+
  {"name": "# Life is Strange",
    "icon": "/icons/lis.jpg",
    "card": { "name": "Life is Strange", "cover": "/icons/covers/life-is-strange.webp", "soon": true }},
