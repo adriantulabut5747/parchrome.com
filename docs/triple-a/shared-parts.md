@@ -37,7 +37,7 @@ Please don't change a shared part for one game. If something is missing, add an 
 | **Stores** | `<Stores stores={[{ name: 'Steam', href, note: 'PC' }]} />` |
 | **Gallery** | `<Gallery pics={[{ src, small, alt }]} credit={{ name, href }} />`. Nine or five pictures fill the rows. |
 | **GameMap** | `<GameMap sheets kinds pins />`. A sheet is a picture (`src` up to 4096 wide, `small` about 1024). A kind has a filled icon path `d` and a `color`; `on: true` shows it at first. A pin has `x`, `y` from 0 to 1, `kind`, `name`, `how`, `gets`, `needs`, and optionally `video`, `shot`, `lose`, `more`. Link to one with `mapLink('gta-5', 'pin-id')`, or `?kind=id`. A second look of the same map (streets beside satellite) is a sheet with `as: 'first sheet id'`: it keeps the pins and the place you were at. |
-| **PuzzleCard** | `<PuzzleCard id title answer landmark when needs gets steps video shot map lose n tick />`. The answer comes first. |
+| **PuzzleCard** | `<PuzzleCard id title answer landmark when needs gets steps video shot pic map lose n tick />`. The answer comes first. `pic` takes any other picture of the spot, like a cut of your map. |
 | **VideoAt** | `<VideoAt id="YouTube id" at={125} by="Channel" title="What it shows" />` |
 | **YourButtons** | In the bar already. In text: `<Btn ps="L1+R1" pc="Q" />` (the Xbox names follow by themselves), `<Controls rows={[['Sprint', 'cross', 'Shift']]} />` for a table. `usePad()` gives `'ps' \| 'xbox' \| 'pc'`. |
 | **Spoiler** | The switch is in the bar. `<Spoiler what="How it ends">...</Spoiler>` for a block, `<Hush>name</Hush>` inside a sentence. |

@@ -31,6 +31,8 @@ export const KINDS: MapKind[] = [
     about: '9 weapons and 8 talismans. Each set gives you an achievement.' },
   { id: 'wall', name: 'Fake walls', color: '#5b5048', d: 'M3 5h8v4H3zM13 5h8v4h-8zM3 10.5h4v4H3zM9 10.5h6v4H9zM17 10.5h4v4h-4zM3 16h8v4H3zM13 16h8v4h-8z',
     about: 'Hit or roll into these walls and they fade away.' },
+  { id: 'puzzle', name: 'Puzzles', color: '#9a5a8c', d: 'M10 4a2 2 0 1 1 4 0v2h4v4h2a2 2 0 1 1 0 4h-2v6h-5v-2a1.8 1.8 0 1 0-3.6 0v2H4v-5h2a2 2 0 1 0 0-4H4V6h6z',
+    about: 'Every ghost turtle, fire, seal and painting, each with its painter, and what copies a Remembrance.' },
   { id: 'merchant', name: 'Merchants', color: '#2f8a6b', d: 'M9 3h6l-1.5 3.5C18 8.5 20 12 20 15.5 20 19 17 21 12 21s-8-2-8-5.5C4 12 6 8.5 10.5 6.5z',
     about: 'Who sells what, and where they sit.' },
   { id: 'people', name: 'Quest characters', color: '#6a7280', d: 'M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21c0-5 3.5-8 8-8s8 3 8 8z',

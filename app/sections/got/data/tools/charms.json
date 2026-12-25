@@ -1,0 +1,81 @@
+{
+ "data": {
+  "note": "Shinto shrine charms are listed per shrine in ’shrines’. Highlights below.",
+  "list": [
+   {
+    "name": "Charm of Inari",
+    "effect": "More supplies, predator hides, bamboo and yew wood from gathering.",
+    "where": "Arrow Peak Shrine (Izuhara)"
+   },
+   {
+    "name": "Charm of Mizu-no-Kami",
+    "effect": "Parries, perfect parries and perfect dodges are easier.",
+    "where": "Spring Falls Shrine (Izuhara)"
+   },
+   {
+    "name": "Charm of Izanami",
+    "effect": "Iron Will revives you at 50% health.",
+    "where": "Marsh Rock Shrine (Toyotama)"
+   },
+   {
+    "name": "Charm of Izanagi",
+    "effect": "40% chance to get an arrow back on a headshot.",
+    "where": "Winding Mountain Shrine"
+   },
+   {
+    "name": "Charm of Hoori-no-Mikoto",
+    "effect": "Assassinations from tall grass keep you hidden.",
+    "where": "Turtle Rock Shrine"
+   },
+   {
+    "name": "Charm of Amaterasu",
+    "effect": "Kills restore a moderate amount of health.",
+    "where": "Golden Summit Shrine"
+   },
+   {
+    "name": "Charm of Inari’s Might",
+    "effect": "Large health and melee damage boost.",
+    "where": "Inari Shrines (fox dens) once all charm slots are unlocked"
+   },
+   {
+    "name": "Charm of Silence",
+    "effect": "Enemies detect you ~15% slower and Resolve gains rise a lot.",
+    "where": "Inari Shrines after all slots are unlocked"
+   },
+   {
+    "name": "Charm of Unseen Respite",
+    "effect": "Smoke bombs heal 25%.",
+    "where": "Lady Masako’s tale ’A Mother’s Peace’"
+   },
+   {
+    "name": "Charm of Toxic Demise / Uneven Standing / Incineration",
+    "effect": "Wind chimes poison takers / sticky bombs knock down longer / black powder bombs set fire.",
+    "where": "Legend rank rewards"
+   },
+   {
+    "name": "Yuriko’s Keepsake",
+    "effect": "15% chance arrows poison.",
+    "where": "Finish Yuriko’s Tales of Tsushima"
+   },
+   {
+    "name": "Charm of Reflexive Sight (Iki)",
+    "effect": "If an enemy is about to spot you, your aim focuses onto them so you can react first.",
+    "where": "Nakajima Shrine (Iki)"
+   },
+   {
+    "name": "NG+ charms (Baku the Voiceless)",
+    "effect": "Ghostly Fury (15 flowers), Heavenly Rebuke (Heavenly Strike can call lightning, 25), Blazing Flame (stronger Way of the Flame, 25), Canine Recruitment (tame guard dogs, 25).",
+    "where": "New Game+, Ghost Flowers"
+   }
+  ],
+  "not_found": "’Charm of Ikiryo’ did not turn up in any charm list. It is probably not a real in-game charm; don’t publish it without proof."
+ },
+ "sources": [
+  "https://Gamespot.com/articles/ghost-of-tsushima-shinto-shrine-guide-all-16-locat/1100-6479856/",
+  "https://Www.Gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-shinto-shrine-guide/1100-6495385/",
+  "https://gamerant.com/ghost-of-tsushima-best-builds/",
+  "https://pushsquare.com/guides/ghost-of-tsushima-best-charms-and-where-to-find-them",
+  "https://www.gamepressure.com/ghost-of-tsushima/nakajima-shrine/zfee4a",
+  "https://www.gamesradar.com/ghost-of-tsushima-charms-best"
+ ]
+}

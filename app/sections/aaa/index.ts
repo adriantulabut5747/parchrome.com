@@ -5,6 +5,7 @@ export * from './Checked';
 export * from './Facts';
 export * from './Gallery';
 export * from './GameMap';
+export * from './GameTabs';
 export * from './Guide';
 export * from './Lobby';
 export * from './Missable';
