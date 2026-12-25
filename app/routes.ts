@@ -54,6 +54,8 @@ export default [
     route('gta-5/tools/rare-cars', 'routes/gta-5/tools/rare-cars.tsx', { id: 'gta-5-rare-cars' }),
     route('gta-5/tools/secrets', 'routes/gta-5/tools/secrets.tsx', { id: 'gta-5-secrets' }),
     route('gta-5/tools/murder-mystery', 'routes/gta-5/tools/murder-mystery.tsx', { id: 'gta-5-murder-mystery' }),
+    route('gta-5/tools/mods', 'routes/gta-5/tools/mods.tsx', { id: 'gta-5-mods' }),
+    route('gta-5/tools/save-check', 'routes/gta-5/tools/save-check.tsx', { id: 'gta-5-save-check' }),
   ]),
   layout('routes/eld/layout.tsx', [
     route('elden-ring', 'routes/eld/lobby.tsx', { id: 'elden-ring-lobby' }),

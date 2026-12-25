@@ -31,6 +31,8 @@ export const KINDS: Kind[] = [
   { id: 'egg', name: 'Secrets', color: '#5b6372', d: 'M12 2c4 0 7 6 7 11a7 7 0 0 1-14 0C5 8 8 2 12 2Z', about: 'The strange things people talk about, and how to see them yourself.' },
   { id: 'stranger', name: 'Strangers and Freaks', color: '#3f6b2e', d: 'M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9ZM3 21a9 8 0 0 1 18 0Z',
     about: 'The side missions with a question mark or a letter on the map. 20 of them count for 100%, all for Franklin. The names of the two random events are here too, because you need them for the heists.' },
+  { id: 'event', name: 'Random events', color: '#b07a12', d: 'M12 2 22 21H2ZM11 9v6h2V9ZM11 17v2h2v-2Z',
+    about: 'Things that happen when you pass by: a red or blue dot on the small map. 14 of them count for 100%. If nothing happens, drive away and come back later.' },
   { id: 'rampage', name: 'Rampages', color: '#e0561f', d: 'M12 2c5 0 8.5 3.4 8.5 8 0 2.7-1.2 4.8-3.5 6.2V20H7v-3.8C4.7 14.8 3.5 12.7 3.5 10 3.5 5.4 7 2 12 2ZM8.5 8.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM15.5 8.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z',
     about: 'Five killing sprees for Trevor, one after the other. All five give the achievement Red Mist. They are not needed for 100%.', gets: 'All five give you the achievement Red Mist.' },
   { id: 'store', name: 'Stores to rob', color: '#a8322f', d: 'M4 4h16l2 6h-2v10H4V10H2ZM7 12v5h5v-5ZM14 12v8h4v-8Z',
