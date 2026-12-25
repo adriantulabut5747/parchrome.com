@@ -562,7 +562,10 @@
       "name": "GTA 5", "game": "gta-5", "icon": "/aaa/gta-5/icon.webp",
       "pages": [
         {"name": "GTA 5 Lobby", "tags": "Map · Cheats · Heists · Mods", "link": "/gta-5/", "k": "gta gta5 gtav grand theft auto rockstar"},
-        {"name": "GTA 5 Map", "tags": "Spaceship parts · Letter scraps · Stunt jumps", "link": "/gta-5/map", "k": "collectibles locations peyote mosaics"}
+        {"name": "GTA 5 Map", "tags": "Spaceship parts · Letter scraps · Stunt jumps", "link": "/gta-5/map", "k": "collectibles locations peyote mosaics"},
+        {"name": "GTA 5 Tools", "tags": "Every tool", "link": "/gta-5/tools/", "k": "gta5"},
+        {"name": "GTA 5 Cheats", "tags": "Every code for your console, PC or phone", "link": "/gta-5/tools/cheats", "k": "gta5 cheats"},
+        {"name": "GTA 5 Heist Planner", "tags": "Every plan and crew, with what you take home", "link": "/gta-5/tools/heists", "k": "gta5 heist planner"}
       ]
     },
     {
