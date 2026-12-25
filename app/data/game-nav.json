@@ -788,7 +788,9 @@
       { "name": "Map", "link": "/elden-ring/map", "icon": "<path d=\"M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z\"/><path d=\"M9 5v12M15 7v12\"/>", "pages": [] },
       { "name": "Tools", "link": "/elden-ring/tools/", "icon": "<path d=\"M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z\"/>", "pages": [
           {"name": "Bosses", "link": "/elden-ring/tools/bosses", "icon": "<path d=\"M5 9.5C5 5.5 8 3 12 3s7 2.5 7 6.5c0 2.5-1 4-2.5 5V18h-9v-3.5C6 13.5 5 12 5 9.5zM9 21h6M9.5 10v.5M14.5 10v.5M12 13v1.5\"/>", "sub": "What hurts each one, and how to win."},
-          {"name": "Quests", "link": "/elden-ring/tools/quests", "icon": "<path d=\"M7 3h11v15a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2h11v2a2 2 0 0 0 2 2M7 3v13M10 8h5M10 12h5\"/>", "sub": "All 49, with what you can miss."}
+          {"name": "Quests", "link": "/elden-ring/tools/quests", "icon": "<path d=\"M7 3h11v15a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2h11v2a2 2 0 0 0 2 2M7 3v13M10 8h5M10 12h5\"/>", "sub": "All 49, with what you can miss."},
+          {"name": "Puzzles and secrets", "link": "/elden-ring/tools/puzzles", "icon": "<path d=\"M10 4a2 2 0 1 1 4 0v2h4v4h2a2 2 0 1 1 0 4h-2v6h-5v-2a1.8 1.8 0 1 0-3.6 0v2H4v-5h2a2 2 0 1 0 0-4H4V6h6z\"/>", "sub": "Towers, fires, paintings, fake walls."},
+          {"name": "Endings", "link": "/elden-ring/tools/endings", "icon": "<path d=\"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z\"/>", "sub": "All six, and how to undo the flame."}
       ] }
     ]
   },
@@ -989,6 +991,7 @@
     "home": "/hollow-knight/",
     "groups": [
       { "name": "Lobby", "link": "/hollow-knight/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] },
+      { "name": "Map", "link": "/hollow-knight/map", "icon": "<path d=\"M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z\"/><path d=\"M9 5v12M15 7v12\"/>", "pages": [] },
       { "name": "Tools", "link": "/hollow-knight/tools/", "icon": "<path d=\"M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z\"/>", "pages": [
         {"name": "Sea of Sorrow", "link": "/hollow-knight/tools/sea-of-sorrow", "icon": "<path d=\"M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0\"/>", "sub": "How to start it, the bells, the crest and five bosses."},
         {"name": "Last Judge", "link": "/hollow-knight/tools/last-judge", "icon": "<path d=\"M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8\"/>", "sub": "The boss that stops most players, step by step."},

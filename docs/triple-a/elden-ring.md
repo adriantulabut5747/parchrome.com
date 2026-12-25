@@ -1,6 +1,6 @@
 # Elden Ring: status
 
-Last active: 2026-12-25 00:34 UTC
+Last active: 2026-12-25 00:48 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -15,9 +15,12 @@ Last active: 2026-12-25 00:34 UTC
 - Test site updated 00:04 UTC
 - Tools, all bosses: /elden-ring/tools/bosses (207 bosses, 25 remembrances and what they trade for)
 - Tools, all quests: /elden-ring/tools/quests (49 quests, 302 steps, and a check before each big moment that closes some)
+- The Map has 84 more pins: every ghost turtle, fire, seal, painting, painter, mausoleum and forge (1,011 in all)
+- Tools, all puzzles: /elden-ring/tools/puzzles (22 puzzles with a numbered cut of the map, 10 paintings, 10 places that copy a Remembrance, 58 fake walls)
+- Tools, the endings: /elden-ring/tools/endings (six endings behind the spoiler switch, and how to undo the Frenzied Flame)
 
 ## Doing now
-- Tools: the endings and the puzzles (towers, flames, paintings, hero's graves, forges and every fake wall), then classes, builds, items, areas, checklist, save check, save files, mods, fixes
+- Tools: classes and builds, then items, areas, checklist, save check, save files, mods, fixes
 
 ## Next
 - The rest of Tools, then Guides
@@ -33,4 +36,5 @@ Last active: 2026-12-25 00:34 UTC
 - My map is one picture per tab (Lands Between, underground, Land of Shadow), cut to the land, 4096 px wide
 
 ## Not proven
+- The painter of The Sacred Tower: one source says it only shows after the Sealing Tree burns, no second one says so. Left out
 - 209 bosses: two lists and the game's own flags both give 207 bosses with a boss bar (165 and 42 in the DLC). Using 207 until a source shows the other two

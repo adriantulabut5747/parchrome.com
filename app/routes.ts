@@ -86,9 +86,12 @@ export default [
     route('elden-ring/tools', 'routes/eld/tools.tsx', { id: 'elden-ring-tools' }),
     route('elden-ring/tools/bosses', 'routes/eld/bosses.tsx', { id: 'elden-ring-tools-bosses' }),
     route('elden-ring/tools/quests', 'routes/eld/quests.tsx', { id: 'elden-ring-tools-quests' }),
+    route('elden-ring/tools/puzzles', 'routes/eld/puzzles.tsx', { id: 'elden-ring-tools-puzzles' }),
+    route('elden-ring/tools/endings', 'routes/eld/endings.tsx', { id: 'elden-ring-tools-endings' }),
   ]),
   layout('routes/hk/layout.tsx', [
     route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
+    route('hollow-knight/map', 'routes/hk/map.tsx', { id: 'hk-map' }),
     route('hollow-knight/tools', 'routes/hk/tools.tsx', { id: 'hk-tools' }),
     route('hollow-knight/tools/sea-of-sorrow', 'routes/hk/sea-of-sorrow.tsx', { id: 'hk-sea-of-sorrow' }),
     route('hollow-knight/tools/last-judge', 'routes/hk/last-judge.tsx', { id: 'hk-last-judge' }),

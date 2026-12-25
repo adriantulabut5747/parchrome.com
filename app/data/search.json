@@ -607,13 +607,16 @@
         {"name": "Elden Ring Map", "tags": "Graces · Golden Seeds · Bosses · Fake walls", "link": "/elden-ring/map", "k": "locations scadutree fragments sacred tears map pieces interactive"},
         {"name": "Elden Ring Tools", "tags": "Bosses · Quests · Builds", "link": "/elden-ring/tools/", "k": "all tools list"},
         {"name": "Elden Ring Bosses", "tags": "Weakness · Remembrances · How to win", "link": "/elden-ring/tools/bosses", "k": "boss weakness resist bleed margit malenia radahn remembrance messmer rellana guide"},
-        {"name": "Elden Ring Quests", "tags": "Ranni · Millicent · Leda", "link": "/elden-ring/tools/quests", "k": "quest npc questline missable ranni blaidd millicent fia volcano manor"}
+        {"name": "Elden Ring Quests", "tags": "Ranni · Millicent · Leda", "link": "/elden-ring/tools/quests", "k": "quest npc questline missable ranni blaidd millicent fia volcano manor"},
+        {"name": "Elden Ring Puzzles and secrets", "tags": "Towers · Paintings · Fake walls", "link": "/elden-ring/tools/puzzles", "k": "puzzle rise tower turtle painting illusory wall imbued sword key mausoleum siofra nokron sellia ordina"},
+        {"name": "Elden Ring Endings", "tags": "Ranni · Goldmask · Frenzied Flame", "link": "/elden-ring/tools/endings", "k": "ending endings age of the stars order duskborn fracture frenzied flame miquella needle"}
       ]
     },
     {
       "name": "Hollow Knight", "game": "hollow-knight", "icon": "/aaa/hollow-knight/icon.svg",
       "pages": [
         {"name": "Hollow Knight Lobby", "tags": "Hollow Knight · Silksong · Sea of Sorrow", "link": "/hollow-knight/", "k": "hollow knight silksong hornet team cherry hallownest pharloom sea of sorrow"},
+        {"name": "Hollow Knight Map", "tags": "Benches, grubs, charms, mask shards and bosses", "link": "/hollow-knight/map", "k": "hollow knight map hallownest interactive grub locations mask shards pale ore charms benches stag stations"},
         {"name": "Sea of Sorrow", "tags": "How to start it, the bells, the crest and five bosses", "link": "/hollow-knight/tools/sea-of-sorrow", "k": "silksong hollow knight sea of sorrow"},
         {"name": "Silksong Last Judge", "tags": "The boss that stops most players, step by step", "link": "/hollow-knight/tools/last-judge", "k": "silksong hollow knight last judge"},
         {"name": "Silksong Crests", "tags": "Where each one is and what opens it", "link": "/hollow-knight/tools/crests", "k": "silksong hollow knight crests"},
