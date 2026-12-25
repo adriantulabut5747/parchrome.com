@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { near, price, total, up } from '../app/sections/eld/level.ts';
 import { hits, letter, somber, stonesFor } from '../app/sections/eld/power.ts';
 
@@ -78,7 +79,7 @@ test('every class adds up, and every build can use what it is told to carry', as
 // The lists import each other the way Vite reads them, so they are bundled first.
 const bundle = async file => {
   const { rolldown } = await import('rolldown');
-  const b = await rolldown({ input: new URL('../app/sections/eld/' + file, import.meta.url).pathname, logLevel: 'silent' }), { output } = await b.generate({ format: 'esm' });
+  const b = await rolldown({ input: fileURLToPath(new URL('../app/sections/eld/' + file, import.meta.url)), logLevel: 'silent' }), { output } = await b.generate({ format: 'esm' });
   return import('data:text/javascript;base64,' + Buffer.from(output[0].code).toString('base64'));
 };
 const IDS = json('saveids.json'), KNOWN = new Set([...Object.keys(IDS.f), ...Object.values(IDS.i).flat(), ...Object.keys(IDS.s)]);

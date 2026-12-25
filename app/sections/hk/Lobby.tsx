@@ -5,7 +5,7 @@ import { Dares } from './Extra';
 import { cards } from './Guides';
 import { STOPS } from './guide-texts';
 import { GameSwitch, HkPage, useWhich } from './HkPage';
-import { SEA_PUZZLES } from './tools';
+import { SEA_PUZZLES } from './toolData';
 
 export function Lobby() {
   const tabs = useWhich(), [which] = tabs, d = LOBBY[which], sea = which === 'ss';
