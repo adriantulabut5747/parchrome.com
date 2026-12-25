@@ -1,6 +1,6 @@
 // The map page: one map for each game, on our own drawing of its rooms.
 import { GameMap, Section, Tips } from '~/sections/aaa';
-import { GameSwitch, HkPage, useWhich } from './HkPage';
+import { HkPage, useWhich } from './HkPage';
 import { KINDS, MAP_SOURCES, PINS, SHEETS } from './map';
 
 const INTRO = {
@@ -8,10 +8,9 @@ const INTRO = {
   ss: 'Every bench, flea, tool, mask shard, boss and wish. Tick what you have, and it stays ticked on this device.',
 };
 export function HkMap() {
-  const [which, pick] = useWhich();
+  const tabs = useWhich(), [which] = tabs;
   return (
-    <HkPage title={which === 'ss' ? 'Silksong map' : 'Hollow Knight map'} intro={INTRO[which]} sources={MAP_SOURCES} noButtons noSpoilers>
-      <GameSwitch which={which} pick={pick} />
+    <HkPage tabs={tabs} title={which === 'ss' ? 'Silksong map' : 'Hollow Knight map'} intro={INTRO[which]} sources={MAP_SOURCES} noButtons noSpoilers>
       <Section id="map" title="All places" sub={which === 'ss' ? 'Our own plan of the rooms, not the map from the game. A box is a room and a line is a door. Bosses and Act 3 places are on it too.' : 'Our own plan of the rooms, not the map from the game. A box is a room and a line is a door.'}>
         <GameMap key={which} sheets={SHEETS[which]} kinds={KINDS[which]} pins={PINS[which]} />
       </Section>

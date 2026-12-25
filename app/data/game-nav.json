@@ -995,9 +995,40 @@
       { "name": "Tools", "link": "/hollow-knight/tools/", "icon": "<path d=\"M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z\"/>", "pages": [
         {"name": "Sea of Sorrow", "link": "/hollow-knight/tools/sea-of-sorrow", "icon": "<path d=\"M3 8c3-3 6 3 9 0s6 3 9 0M3 13c3-3 6 3 9 0s6 3 9 0M3 18c3-3 6 3 9 0s6 3 9 0\"/>", "sub": "How to start it, the bells, the crest and five bosses."},
         {"name": "Last Judge", "link": "/hollow-knight/tools/last-judge", "icon": "<path d=\"M12 3v18M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM8 21h8\"/>", "sub": "The boss that stops most players, step by step."},
+        {"name": "Bosses", "link": "/hollow-knight/tools/bosses", "icon": "<path d=\"M12 3.5a7.5 7.5 0 0 1 5 13V20H7v-3.5a7.5 7.5 0 0 1 5-13z\"/><path d=\"M9.2 11h.01M14.8 11h.01M10.5 20v-2.5M13.5 20v-2.5\"/>", "sub": "Where they are, how to win and what you get."},
+        {"name": "Charms and Builds", "link": "/hollow-knight/tools/builds", "icon": "<path d=\"M12 3.5l7.5 4.3v8.4L12 20.5l-7.5-4.3V7.8z\"/><path d=\"M12 8.5l3 1.8v3.4l-3 1.8-3-1.8v-3.4z\"/>", "sub": "All 40 charms, every tool, and sets that fit."},
         {"name": "Crests", "link": "/hollow-knight/tools/crests", "icon": "<path d=\"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM12 8v7M9 11h6\"/>", "sub": "Where each one is and what opens it."},
-        {"name": "Mods", "link": "/hollow-knight/tools/mods", "icon": "<path d=\"M9 4h6v4h5v6h-4v6H8v-6H4V8h5z\"/>", "sub": "Silksong mods, what they need and how to install them."},
-        {"name": "Save Check", "link": "/hollow-knight/tools/save-check", "icon": "<path d=\"M5 4h11l3 3v13H5zM8 4v5h7V4M8.5 15l2.5 2.500 4.500-5\"/>", "sub": "What you still miss for 112% or 107%, from your own save."}
+        {"name": "Abilities", "link": "/hollow-knight/tools/abilities", "icon": "<path d=\"M13 3 5 13.500h6L10 21l8.500-10.500h-6z\"/>", "sub": "How to get every power, and your buttons."},
+        {"name": "Songs and Bells", "link": "/hollow-knight/tools/songs", "icon": "<path d=\"M9 17.5V6l10-2v11.5\"/><path d=\"M6.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM16.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z\"/>", "sub": "The three melodies, the pillars and all bells."},
+        {"name": "Wishes", "link": "/hollow-knight/tools/wishes", "icon": "<path d=\"M6 3.500h12v17l-6-3.500-6 3.500z\"/><path d=\"M9 8.500h6M9 12h4\"/>", "sub": "Who gives them, when, and what you get."},
+        {"name": "Reelbugs", "link": "/hollow-knight/tools/reelbugs", "icon": "<path d=\"M4 12c3-4.5 7-6 11-4.5L20 5v14l-5-2.5C11 18 7 16.5 4 12zM9.5 11h.01\"/>", "sub": "All 60 catches and where to cast."},
+        {"name": "Path of Pain", "link": "/hollow-knight/tools/path-of-pain", "icon": "<path d=\"M12 3v18M12 7l-4-2.500M12 7l4-2.500M12 12l-5-2.500M12 12l5-2.500M12 17l-4-2.500M12 17l4-2.500\"/>", "sub": "The hidden way in, and every room."},
+        {"name": "Pantheons", "link": "/hollow-knight/tools/pantheons", "icon": "<path d=\"M4 9.5 12 4l8 5.5zM6 9.5V18M10 9.5V18M14 9.5V18M18 9.5V18M4 20h16\"/>", "sub": "All five rows of bosses, in order."},
+        {"name": "Endings", "link": "/hollow-knight/tools/endings", "icon": "<path d=\"M5 20V5M5 5h12l-2.500 4 2.500 4H5\"/>", "sub": "How to get each one. Hidden until you tap."},
+        {"name": "Steel Soul and Speedruns", "link": "/hollow-knight/tools/steel-soul", "icon": "<path d=\"M12 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 10.5V14l2.5 1.5M9.500 3.500h5M12 3.500V7\"/>", "sub": "One life or against the clock, with a plan."},
+        {"name": "What Is It For", "link": "/hollow-knight/tools/items", "icon": "<path d=\"M5 8.5 12 5l7 3.5v7L12 19l-7-3.5z\"/><path d=\"M5 8.500 12 12l7-3.500M12 12v7\"/>", "sub": "Tap an item: keep it, use it or sell it."},
+        {"name": "Save Check", "link": "/hollow-knight/tools/save-check", "icon": "<path d=\"M5 4h11l3 3v13H5zM8 4v5h7V4M8.5 15l2.5 2.500 4.500-5\"/>", "sub": "What you still miss for 112% or 107%, from your own save."},
+        {"name": "Mods", "link": "/hollow-knight/tools/mods", "icon": "<path d=\"M9 4h6v4h5v6h-4v6H8v-6H4V8h5z\"/>", "sub": "For both games, with ready packs."},
+        {"name": "Fix My Game", "link": "/hollow-knight/tools/fix", "icon": "<path d=\"M12 3.5 5 6.5v5c0 4.3 3 7.5 7 9 4-1.5 7-4.7 7-9v-5z\"/><path d=\"M12 8.500v4.500M12 15.500h.01\"/>", "sub": "Controller, black screens, stutter and lost saves."},
+        {"name": "Save Files", "link": "/hollow-knight/tools/save-files", "icon": "<path d=\"M12 4v10M8 10.500l4 4 4-4\"/><path d=\"M5 16v4h14v-4\"/>", "sub": "Where your saves are, and how to swap them."}
+      ] },
+      { "name": "Guides", "link": "/hollow-knight/guides/", "icon": "<path d=\"M5 4.5h9.500L19 9v10.5H5z\"/><path d=\"M14 4.5V9h5M8.500 13h7M8.500 16h5\"/>", "pages": [
+        {"name": "Before You Start", "link": "/hollow-knight/guides/before-you-start", "icon": "<path d=\"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 11v5M12 8h.01\"/>", "sub": "Which game first, how long it takes, what to know."},
+        {"name": "First Hours: Hollow Knight", "link": "/hollow-knight/guides/first-hours", "icon": "<path d=\"M6 20V4M6 5h11l-3 4 3 4H6\"/>", "sub": "From King’s Pass to your first real power."},
+        {"name": "First Hours: Silksong", "link": "/hollow-knight/guides/first-hours-silksong", "icon": "<path d=\"M6 20V4M6 5h11l-3 4 3 4H6\"/>", "sub": "Moss Grotto to Bellhart, without the pain."},
+        {"name": "Common Mistakes", "link": "/hollow-knight/guides/common-mistakes", "icon": "<path d=\"M12 4 3.5 19h17zM12 10v4.5M12 16.8h.01\"/>", "sub": "Ten habits that make both games harder."},
+        {"name": "Where Players Stop", "link": "/hollow-knight/guides/where-players-stop", "icon": "<path d=\"M8 3.5h8l4.500 4.500v8L16 20.500H8L3.500 16V8zM8 12h8\"/>", "sub": "The numbers from Steam, and how to get past each one."},
+        {"name": "Route: Hollow Knight", "link": "/hollow-knight/guides/hollow-knight-route", "icon": "<path d=\"M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-4h7\"/>", "sub": "The whole game in one order that works."},
+        {"name": "Route: Silksong", "link": "/hollow-knight/guides/silksong-route", "icon": "<path d=\"M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-4h7\"/>", "sub": "All three acts, one step at a time."},
+        {"name": "How to Get to Act 3", "link": "/hollow-knight/guides/act-3", "icon": "<path d=\"M7 5v14M12 5v14M17 5v14M4 5h16M4 19h16\"/>", "sub": "What Silk and Soul really asks for."},
+        {"name": "112% in Hollow Knight", "link": "/hollow-knight/guides/112-percent", "icon": "<path d=\"M6 18 18 6M8 9.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM16 17.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z\"/>", "sub": "What counts, what doesn’t, and what to do last."},
+        {"name": "107% in Silksong", "link": "/hollow-knight/guides/107-percent", "icon": "<path d=\"M6 18 18 6M8 9.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM16 17.500a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3z\"/>", "sub": "What counts, and what Sea of Sorrow adds."},
+        {"name": "Geo and Rosaries", "link": "/hollow-knight/guides/money", "icon": "<path d=\"M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8l3 4-3 4-3-4z\"/>", "sub": "Get rich, and keep it when you die."},
+        {"name": "Easy Upgrades", "link": "/hollow-knight/guides/easy-upgrades", "icon": "<path d=\"M12 19V6M6.500 11.500 12 6l5.500 5.500\"/>", "sub": "More health and a stronger hit before the hard part."},
+        {"name": "Grubs and Fleas", "link": "/hollow-knight/guides/grubs-and-fleas", "icon": "<path d=\"M12 5c3.500 0 6 3 6 7s-2.500 7-6 7-6-3-6-7 2.500-7 6-7zM10 11h.01M14 11h.01\"/>", "sub": "The fastest way to find the last ones."},
+        {"name": "What You Can Lose", "link": "/hollow-knight/guides/missables", "icon": "<path d=\"M7 4h10M7 20h10M8 4c0 5 8 6 8 16M16 4c0 5-8 6-8 16\"/>", "sub": "A short list, so you can play without fear."},
+        {"name": "Start Sea of Sorrow", "link": "/hollow-knight/guides/sea-of-sorrow", "icon": "<path d=\"M4 15h16l-2.500 5h-11zM12 15V4l6 8h-6\"/>", "sub": "When to go, what to bring, what to do first."},
+        {"name": "Coming Back", "link": "/hollow-knight/guides/coming-back", "icon": "<path d=\"M5 12a7 7 0 1 1 2.500 5.400M5 12V7M5 12h5\"/>", "sub": "What happened, what your buttons do, where to go."}
       ] }
     ]
   },
