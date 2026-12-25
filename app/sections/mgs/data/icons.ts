@@ -50,3 +50,6 @@ const TROPHY: Names = {
   'v-army': 'staff', 'v-reinforcement': 'staff', 'v-architect': 'house', 'v-conservation': 'bear', 'v-collector': 'key', 'v-hero': 'medal', 'v-extraction': 'balloon', 'v-interrogation': 'mic', 'v-rescue': 'prisoner', 'v-platoon': 'staff', 'v-battalion': 'staff', 'v-enhancement': 'wrench', 'v-prosperity': 'cash', 'v-reminiscence': 'photo', 'v-deterrence': 'c4', 'v-disarmament': 'hand',
 };
 export const trophyIcon = (id: string) => TROPHY[id] ?? 'achievements';
+
+/** Snake Eater Delta: a camouflage (c) or a face paint (f) as a small shirt or face in its own pattern. Two in a row show the first. */
+export const swatch = (kind: 'c' | 'f', name: string) => name.startsWith('Any') ? (name.includes('Crocodile') ? 'croc' : kind === 'c' ? 'camo' : 'paint') : `${kind}-${name.split(', then')[0].toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')}`;
