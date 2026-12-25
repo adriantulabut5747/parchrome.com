@@ -49,3 +49,12 @@ test('the map boards and icons exist', () => {
   for (const f of ['photos/duel', 'photos/duel-s', 'photos/lilies', 'photos/bridge', 'photos/coast', 'photos/ride', 'photos/temple', 'photos/iki', 'photos/iki-s']) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/${f}.webp`)), f);
   for (const f of ['icon', 'cover', 'tile']) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/${f}.webp`)), f);
 });
+
+test('every source has its own written title', () => {
+  const src = JSON.parse(fs.readFileSync('app/sections/got/data/sources.json', 'utf8'));
+  const titles = JSON.parse(fs.readFileSync('app/sections/got/data/source-titles.json', 'utf8'));
+  for (const u of new Set(Object.values(src).flat())) {
+    assert.ok(titles[u], 'no title for ' + u);
+    assert.ok(/^[^:]+: \S/.test(titles[u]) && !/\b\d{6,}\b|\.com\b|\bghost tsushima\b/i.test(titles[u]), 'rough title: ' + titles[u]);
+  }
+});
