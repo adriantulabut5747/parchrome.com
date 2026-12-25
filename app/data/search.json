@@ -519,7 +519,12 @@
         {"name": "Unlocks", "tags": "Raiden, Stealth Camo, the bandana, Mission 46", "link": "/metal-gear/tools/unlocks", "k": "mgsv raiden suit cyborg ninja stealth camo infinity bandana mission 46 truth key items quiet come back sneaking suit"},
         {"name": "Gear & Buddies", "tags": "Build this first, take this buddy", "link": "/metal-gear/tools/gear", "k": "mgsv best weapons develop first buddy d-dog quiet d-horse d-walker mother base fast gmp money wormhole fulton"},
         {"name": "Easter Eggs", "tags": "The secrets most people walk past", "link": "/metal-gear/tools/easter-eggs", "k": "mgs easter eggs secrets the end early old age time paradox guy savage secret theater snake vs monkey bomberman birthday water pistol paz kojima"},
-        {"name": "Trophies", "tags": "Every trophy, with ticks and Steam numbers", "link": "/metal-gear/tools/trophies", "k": "mgs trophies achievements platinum checklist endless battle foxhound peace walker legend elite steam percent"}
+        {"name": "What Is It For", "tags": "Tap an item and see what it does", "link": "/metal-gear/tools/items", "k": "mgs items what is it for plants materials blueprints key items sensors sonar motion detector fake death pill revival haoma wormwood digitalis gmp"},
+        {"name": "Trophies", "tags": "Every trophy, with ticks and Steam numbers", "link": "/metal-gear/tools/trophies", "k": "mgs trophies achievements platinum checklist endless battle foxhound peace walker legend elite steam percent"},
+        {"name": "Save Check", "tags": "See what you still miss for 100%", "link": "/metal-gear/tools/save-check", "k": "mgs save check missing 100 percent completion collector tick checklist"},
+        {"name": "Save Files", "tags": "Where your save is, and how to swap it", "link": "/metal-gear/tools/save-files", "k": "mgs save files folder location backup 287700 311340 savegames localappdata download"},
+        {"name": "Mods", "tags": "The best ones, and three ready packs", "link": "/metal-gear/tools/mods", "k": "mgs mods nexus snakebite infinite heaven ihhook zeta s++ yawm mgsdeltafix tranq kojima ultrawide free roam pack"},
+        {"name": "Fix My Game", "tags": "Crashes, stutter, weak PCs and Steam Deck", "link": "/metal-gear/tools/fix", "k": "mgs fix crash stutter low fps black screen steam deck settings ultrawide performance series x ps5"}
       ]
     },
     {
