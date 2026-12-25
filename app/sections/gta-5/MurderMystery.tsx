@@ -1,7 +1,7 @@
 // The Murder Mystery, solved step by step.
-import { Fold, mapLink, Missable, Spoiler, VideoAt, type Puzzle } from '~/sections/aaa';
+import { Fold, mapLink, Missable, Spoiler, VideoAt, Watch, type Puzzle } from '~/sections/aaa';
 import { Find, Ico, Sec } from './bits';
-import { CLIPS } from './clips';
+import { CLIPS, STOPS } from './clips';
 import { GTA } from './data';
 import { GtaPage } from './GtaPage';
 import { Spot } from './Spot';
@@ -17,11 +17,11 @@ const CLUES: Puzzle[] = [
   { id: 'mystery-4', title: 'The observatory', answer: wall('David Richards knows.'), landmark: 'Galileo Observatory. Down the stairs to the lower level, on the south wall.' },
 ];
 const END: Puzzle[] = [
-  { id: 'mystery-5', video: CLIPS.murder, title: 'The body in the sea', answer: 'Dive to the bow of the sunken ship. A body lies beside it, with its feet in concrete.', landmark: 'The wreck of a tug boat west of Fort Zancudo.', needs: 'Scuba gear or a submarine.', when: 'After the four walls' },
+  { id: 'mystery-5', video: STOPS['mystery-5'], title: 'The body in the sea', answer: 'Dive to the bow of the sunken ship. A body lies beside it, with its feet in concrete.', landmark: 'The wreck of a tug boat west of Fort Zancudo.', needs: 'Scuba gear or a submarine.', when: 'After the four walls' },
   { id: 'mystery-6', title: 'The letter in the office', answer: 'Walk into Solomon Richards’ office at night and read the letter on the desk. It names a mine.', landmark: 'Richards Majestic, the corner building. Take the stairs outside.', needs: 'The story mission Meltdown', when: '21:00 to 6:00' },
   { id: 'mystery-7', title: 'The mine', answer: 'Blow up the boarded door and follow the rails to the end. The man in the striped suit is the answer.', landmark: 'Great Chaparral, on the dirt road between the hills.', needs: 'An explosive, and a gun with a flashlight. It is pitch dark.', gets: 'Two black and white film filters for the whole game', when: 'After the letter' },
 ];
-const card = (e: Puzzle, n: number) => <Find key={e.id} {...e} n={n} tick shot={e.id} pic={<Spot id={e.id} name={e.title} />} map={mapLink(GTA, e.id)} />;
+const card = (e: Puzzle, n: number) => <Find key={e.id} keys={e.id !== 'mystery-5' && <Watch clip={STOPS[e.id]}>Watch the spot</Watch>} {...e} n={n} tick shot={e.id} pic={<Spot id={e.id} name={e.title} />} map={mapLink(GTA, e.id)} />;
 
 export function MurderMystery() {
   return (

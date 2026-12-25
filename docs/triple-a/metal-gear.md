@@ -1,6 +1,6 @@
 # metal-gear status
 
-Last active: 2026-12-25 08:06 UTC
+Last active: 2026-12-25 08:15 UTC
 
 ## Done
 - Lobby for both games: banner, facts, PC needs, stores, photos, series order, where players stop, tips, tool and guide cards
@@ -17,7 +17,7 @@ Last active: 2026-12-25 08:06 UTC
 - **9**: Save Check, because it is ticked by hand. Save Files, because the ready saves are still placeholders
 - Fixed on the way there: links in sentences with no underline, saves and mod facts left alone in a last row, items with no picture (11 small signs now), long map lists that never folded, a pin's video that opened out of sight on phones and took two taps, a link to one pin that could open the other game, two story spoilers on the map
 - Not seen here: YouTube's own player and its preview pictures, because this computer can't open them. The seconds were read from the chapters each channel wrote under its own video
-- **The other games:** the same pages built from main and from here, compared pixel by pixel on phone and PC. Still going, no change found so far
+- **The other games:** 326 of their pages, built from main and from here and compared pixel by pixel on phone and PC (the top of each page). 638 of 652 pictures are the same. The other 14 only had a picture still loading, or the seed map's random seed. Nothing moved
 
 ## Doing now
 - Test site update, then the final report
