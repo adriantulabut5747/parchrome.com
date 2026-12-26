@@ -1,7 +1,7 @@
 // Tools: six builds, each at three points of the game: the stats, what to carry, why, and where to pick it up.
 import { useEffect, useState } from 'react';
-import { Icon, Key, Page, Section, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
-import { Pic, PinGo, Row, Tick } from './bits';
+import { Icon, Key, Page, Seg, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
+import { at, Pic, PinGo, Row, Sec, Tick } from './bits';
 import { BUILDS, CAPS, CLASSES, levelFor, type Build, type Pick } from './buildList';
 import { byName, Eight } from './Classes';
 import { CHECKED, ELD } from './data';
@@ -73,18 +73,18 @@ function List() {
 export function Builds() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Best builds" art="/aaa/elden-ring/photos/nights-cavalry.webp" intro="Six ways to play, each one early, in the middle and late. What to raise, what to carry, and where it lies." sources={SOURCES} noButtons>
-      <Section id="list" title="Pick how you want to fight"><List /></Section>
-      <Section id="stats" title="What each stat does" sub="Every stat has a point where one more level gives you much less. Stop there and raise something else.">
+      <Sec id="list" ico="builds" title="Pick how you want to fight" sub="Six ways to play, each with what to level and what to hold."><List /></Sec>
+      <Sec id="stats" ico="checklist" title="What each stat does" sub="Every stat has a point where one more level gives you much less. Stop there and raise something else.">
         <div className="aa-box eld-caps"><dl>{CAPS.map(([n, what, cap]) => <div key={n}><dt>{n}<small>{what}</small></dt><dd>{cap}</dd></div>)}</dl></div>
-      </Section>
-      <Section id="tips" title="For every build" sub="These matter more than the weapon you pick.">
+      </Sec>
+      <Sec id="tips" ico="hidden-rules" title="For every build" sub="These matter more than the weapon you pick.">
         <Tips tips={[
-          ['Vigor first', 'Have 25 at Margit, 40 by the capital and 60 at the end. Nothing else you can buy with runes helps as much.'],
-          ['One weapon, all your stones', 'A weapon a few levels higher beats a better one you never upgraded. Pick one and stay with it until the next one is ready to catch up.'],
-          ['Change it all for one tear', 'Rennala lets you place your points again. Try a build for an evening, and go back if you don’t like it.'],
-          ['Under 70% weight', 'Look at the weight on your equip screen. Above 70% you roll slowly, and no armor is worth that.'],
+          ['Vigor first', 'Have 25 at Margit, 40 by the capital and 60 at the end. Nothing else you can buy with runes helps as much.', at(18000)],
+          ['One weapon, all your stones', 'A weapon a few levels higher beats a better one you never upgraded. Pick one and stay with it until the next one is ready to catch up.', at('stone')],
+          ['Change it all for one tear', 'Rennala lets you place your points again. Try a build for an evening, and go back if you don’t like it.', at('larval')],
+          ['Under 70% weight', 'Look at the weight on your equip screen. At 70% or more you roll slowly, and no armor is worth that.', at('classes')],
         ]} />
-      </Section>
+      </Sec>
     </Page>
   );
 }

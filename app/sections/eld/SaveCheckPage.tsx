@@ -1,6 +1,7 @@
 // Tools: the save check. A PC player picks ER0000.sl2, it is read on their own device, and every list, the map and the quests are ticked from it.
 import { useMemo } from 'react';
-import { Fold, Page, Paste, SaveCheck, Section, to, useSpoilers, useTicks, type SaveRead } from '~/sections/aaa';
+import { Fold, Page, Paste, SaveCheck, to, useSpoilers, useTicks, type SaveRead } from '~/sections/aaa';
+import { Sec } from './bits';
 import { bestLevel, doneIn, journey, UNREAD, type SaveIds } from './check';
 import { LIST_SOURCES, useOpenList, useSame } from './Checklist';
 import { CHECKED, ELD } from './data';
@@ -50,20 +51,20 @@ export function SaveCheckPage() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Save check" art="/aaa/elden-ring/photos/feast-hall.webp" intro="Pick your save and see what you still miss: bosses, graces, quests, items and achievements. Free, all of it, and your save never leaves this device."
       sources={[...LIST_SOURCES, ['The save’s layout: er-save-parser, an open package', 'https://www.npmjs.com/package/@zebbedaja/er-save-parser'], ['TechRadar: where the save is', 'https://www.techradar.com/how-to/where-to-find-your-elden-ring-save-file-location-on-pc']]} noButtons>
-      <Section id="check" title="What you miss" sub="A pin opens the place on the map.">
+      <Sec id="check" ico="save-check" title="What you miss" sub="A pin opens the place on the map.">
         <SaveCheck lazy groups={list} read={read} accept=".sl2,.co2,.bak" where={<>
           <p>The file is called ER0000.sl2. With Seamless Co-op it is ER0000.co2, in the same folder.</p>
           <Paste tag="Windows" text="%APPDATA%\EldenRing" />
           <p>Press the Windows key and R together, paste that, and open the folder with the long number.</p>
         </>} />
-      </Section>
-      <Section id="ask" title="Good to know">
+      </Sec>
+      <Sec id="ask" ico="hidden-rules" title="Good to know" sub="What it reads, and how far you can trust it.">
         <Fold title="What does it read?" sub="Everything the lists above show.">Every boss, grace, quest step, map piece, Golden Seed, cookbook, key and gesture, straight from the game’s own notes in the save. For weapons, talismans, spells and ashes it looks through your bags, your chest and the list of all you ever picked up, so something you sold still counts.</Fold>
         <Fold title="It misses something I have" sub="Leave the game first.">The game saves when you quit to the menu. If you copied the file while playing, it can be a few minutes old. Pick the right character too: one file holds up to ten. If a line is still wrong, tick it yourself.</Fold>
         <Fold title="I play on a console" sub="No console lets you open the save.">Tick the list by hand, here or on the <a className="aa-link" {...to('/elden-ring/map')}>map</a>. It is one list, and it stays on this device.</Fold>
         <Fold title="What is the long number?" sub="Your Steam ID.">Each save belongs to one Steam account, and the folder is named after it. That is why a save from someone else won’t load until its number is changed. For this page it doesn’t matter.</Fold>
         <Fold title="How we tested it" sub="And what we could not test.">We read 170 characters from 17 saves that players share in the open and compared 245,140 marks with the open package named below. All were the same. Those saves are from before the expansion, so the Land of Shadow part follows the game’s own tables but has not met a real save yet.</Fold>
-      </Section>
+      </Sec>
     </Page>
   );
 }

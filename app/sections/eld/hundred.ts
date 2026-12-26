@@ -7,6 +7,7 @@ import MOVES from './data/gestures.json';
 import RAW from './data/pins.json';
 import { cover, GEAR, type Gear, type Kind } from './gear';
 import { mustIds, QUESTS } from './questList';
+import { at } from './pic';
 
 interface Pin { id: string; kind: string; name: string; how: string; gets?: string }
 interface Book { id: string; n: string; w: string; g?: string; to?: string }
@@ -42,36 +43,36 @@ export const cupHow = (x: Cup, open: boolean) => (open || !HIDDEN.has(x.id) ? x.
 export const cupHref = (x: Cup, open: boolean) => (open || !HIDDEN.has(x.id) ? x.href : '/elden-ring/tools/endings');
 
 export const groups = (open: boolean): SaveGroup[] => [
-  { id: 'bosses', name: 'Bosses', sub: 'Every fight with a health bar at the bottom.', items: pins('boss') },
-  { id: 'quests', name: 'Quests', sub: 'Every character’s story, from start to end.', items: QUESTS.map(q => ({ id: questEnd(q), name: q.n, how: q.w, href: quest(q.id) })) },
-  { id: 'graces', name: 'Sites of Grace', items: pins('grace') },
-  { id: 'maps', name: 'Map pieces', items: pins('map') },
-  { id: 'seeds', name: 'Golden Seeds', sub: '43 places give 44. The last one is a gift you can pick when you make your character.', items: pins('seed') },
-  { id: 'tears', name: 'Sacred Tears', items: pins('tear') },
-  { id: 'stones', name: 'Memory Stones', items: pins('stone') },
-  { id: 'pouches', name: 'Talisman Pouches', items: POUCHES },
-  { id: 'runes', name: 'Great Runes', sub: 'Done once the rune is lit up in its tower.', items: pins('rune') },
-  { id: 'fragments', name: 'Scadutree Fragments', sub: '46 places give all 50.', items: pins('frag') },
-  { id: 'revered', name: 'Revered Spirit Ashes', sub: '23 places give all 25.', items: pins('ash') },
-  { id: 'paintings', name: 'Paintings', sub: 'Done once you have found the painter.', items: PAINTINGS },
-  { id: 'talismans', name: 'Talismans', items: gear('talisman', open) },
-  { id: 'cookbooks', name: 'Cookbooks', items: books('ob-', open) },
-  { id: 'keys', name: 'Keys, bells and whetblades', items: pins('key') },
-  { id: 'crystals', name: 'Crystal Tears', items: books('oc-', open) },
-  { id: 'scrolls', name: 'Scrolls and prayerbooks', sub: 'Each one lets a teacher sell more spells.', items: books('os-', open) },
-  { id: 'gestures', name: 'Gestures', sub: 'The 12 you start with are not in this list.', items: GESTURES },
-  { id: 'arms', name: 'Legendary weapons', items: some(LEGENDS.arms, open) },
-  { id: 'charms', name: 'Legendary talismans', items: some(LEGENDS.charms, open) },
-  { id: 'ashes', name: 'Legendary Spirit Ashes', items: some(LEGENDS.ashes, open) },
-  { id: 'magic', name: 'Legendary spells', items: some(LEGENDS.magic, open) },
-  { id: 'weapons', name: 'Weapons and shields', items: gear('weapon', open) },
-  { id: 'armor', name: 'Armor sets', sub: 'Done once you have every piece.', items: gear('armor', open) },
-  { id: 'wars', name: 'Ashes of War', items: gear('ash', open) },
-  { id: 'spirits', name: 'Spirit Ashes', items: gear('spirit', open) },
-  { id: 'spells', name: 'Spells', items: gear('spell', open) },
+  { id: 'bosses', name: 'Bosses', icon: at('skull'), sub: 'Every fight with a health bar at the bottom.', items: pins('boss') },
+  { id: 'quests', name: 'Quests', icon: at('quests'), sub: 'Every character’s story, from start to end.', items: QUESTS.map(q => ({ id: questEnd(q), name: q.n, how: q.w, href: quest(q.id) })) },
+  { id: 'graces', name: 'Sites of Grace', icon: at('grace'), items: pins('grace') },
+  { id: 'maps', name: 'Map pieces', icon: at('map'), items: pins('map') },
+  { id: 'seeds', name: 'Golden Seeds', icon: at('seed'), sub: '43 places give 44. The last one is a gift you can pick when you make your character.', items: pins('seed') },
+  { id: 'tears', name: 'Sacred Tears', icon: at('tear'), items: pins('tear') },
+  { id: 'stones', name: 'Memory Stones', icon: at('memory'), items: pins('stone') },
+  { id: 'pouches', name: 'Talisman Pouches', icon: at(554), items: POUCHES },
+  { id: 'runes', name: 'Great Runes', icon: at('tower'), sub: 'Done once the rune is lit up in its tower.', items: pins('rune') },
+  { id: 'fragments', name: 'Scadutree Fragments', icon: at('fragment'), sub: '46 places give all 50.', items: pins('frag') },
+  { id: 'revered', name: 'Revered Spirit Ashes', icon: at('revered'), sub: '23 places give all 25.', items: pins('ash') },
+  { id: 'paintings', name: 'Paintings', icon: at(3066), sub: 'Done once you have found the painter.', items: PAINTINGS },
+  { id: 'talismans', name: 'Talismans', icon: at('talisman'), items: gear('talisman', open) },
+  { id: 'cookbooks', name: 'Cookbooks', icon: at('book'), items: books('ob-', open) },
+  { id: 'keys', name: 'Keys, bells and whetblades', icon: at('key'), items: pins('key') },
+  { id: 'crystals', name: 'Crystal Tears', icon: at('crystal'), items: books('oc-', open) },
+  { id: 'scrolls', name: 'Scrolls and prayerbooks', icon: at(315), sub: 'Each one lets a teacher sell more spells.', items: books('os-', open) },
+  { id: 'gestures', name: 'Gestures', icon: at('gesture'), sub: 'The 12 you start with are not in this list.', items: GESTURES },
+  { id: 'arms', name: 'Legendary weapons', icon: at(10609), items: some(LEGENDS.arms, open) },
+  { id: 'charms', name: 'Legendary talismans', icon: at('legend'), items: some(LEGENDS.charms, open) },
+  { id: 'ashes', name: 'Legendary Spirit Ashes', icon: at('spirit-ashes'), items: some(LEGENDS.ashes, open) },
+  { id: 'magic', name: 'Legendary spells', icon: at(6012), items: some(LEGENDS.magic, open) },
+  { id: 'weapons', name: 'Weapons and shields', icon: at('weapon'), items: gear('weapon', open) },
+  { id: 'armor', name: 'Armor sets', icon: at('classes'), sub: 'Done once you have every piece.', items: gear('armor', open) },
+  { id: 'wars', name: 'Ashes of War', icon: at('war-ash'), items: gear('ash', open) },
+  { id: 'spirits', name: 'Spirit Ashes', icon: at('spirit'), items: gear('spirit', open) },
+  { id: 'spells', name: 'Spells', icon: at(6000), items: gear('spell', open) },
 ];
 export const cups = (open: boolean): SaveGroup => ({
-  id: 'cups', name: 'Achievements', items: CUPS.map(x => ({ id: x.id, name: cupName(x, open), how: cupHow(x, open) + (x.miss && (open || !HIDDEN.has(x.id)) ? ' ' + x.miss : ''), href: cupHref(x, open) })),
+  id: 'cups', name: 'Achievements', icon: at('erdtree'), items: CUPS.map(x => ({ id: x.id, name: cupName(x, open), how: cupHow(x, open) + (x.miss && (open || !HIDDEN.has(x.id)) ? ' ' + x.miss : ''), href: cupHref(x, open) })),
 });
 /** What the board counts first: these are the ones people ask about. */
 export const BOARD = ['graces', 'maps', 'bosses', 'quests', 'weapons', 'armor', 'talismans', 'cookbooks', 'spells', 'wars', 'spirits'] as const;

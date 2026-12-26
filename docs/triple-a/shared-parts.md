@@ -66,6 +66,7 @@ Every one takes an address like `/aaa/your-game/icons/x.svg`. Leave it out and t
 | Stops, Challenge | `img` on each row |
 | Specs | `icons={{ Memory: '/aaa/…/ram.svg' }}` by the name of the row |
 | ModList, SaveCheck groups, SaveFiles | `icon` on each one |
+| Page | `icon`, the banner's icon on a page that has no row in your menu |
 | Guide | `icon` and `pic` on each part; the icon also stands in "On this page" |
 | ItemFor | `show` = a video or a large picture over the answer |
 | GameMap | `icon` and `look` (a video) on a kind, `most={12}` for a short list with "Show all" |

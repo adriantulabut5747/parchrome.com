@@ -123,9 +123,10 @@ export function GameMap({ sheets, kinds, pins, most }: { sheets: readonly MapShe
   };
 
   // ---- pictures: the small one first, the large one on the first zoom ----
-  const load = (src: string, big: boolean) => {
+  const load = (src: string, big: boolean, last?: boolean) => {
     const i = new Image(), at = sheet.id;
     const ready = () => { if (live.current.sheet.id === at && (big || !img.current.big)) { img.current = { now: i, big }; dirty(); } };
+    if (!last) i.onerror = () => setTimeout(() => load(src, big, true), 1500); // lost on the way: ask once more
     i.onload = ready; i.src = withBase(src); if (i.complete && i.naturalWidth) ready();
   };
   const loading = useRef(''), spot = useRef('');
@@ -141,7 +142,9 @@ export function GameMap({ sheets, kinds, pins, most }: { sheets: readonly MapShe
       if (!w || !h) return;
       const f0 = old.w ? Math.min(old.w / sheet.w, old.h / sheet.h) : 0, mid = old.w && was.z ? { x: (old.w / 2 - was.x) / was.z, y: (old.h / 2 - was.y) / was.z } : null;
       size.current = { w, h }; c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-      const z = mid ? (was.z / f0) * fit() : 0;
+      // a `fill` sheet that filled the old box fills the new one too (a phone that is turned, full screen)
+      const full = mid && sheet.fill && was.z >= Math.max(old.w / sheet.w, old.h / sheet.h) * 0.999 ? cover() : 0;
+      const z = mid ? Math.max((was.z / f0) * fit(), full) : 0;
       place(mid ? { z, x: w / 2 - mid.x * z, y: h / 2 - mid.y * z } : start());
     };
     fitBox();

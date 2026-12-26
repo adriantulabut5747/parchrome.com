@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { askAgain } from '../app/sections/eld/again.ts';
 import { near, price, total, up } from '../app/sections/eld/level.ts';
 import { hits, letter, somber, stonesFor } from '../app/sections/eld/power.ts';
 
@@ -172,4 +173,64 @@ test('the bosses you must beat are in the list: eight, three in the expansion, a
 test('every page brings its own style sheet, also when it is the first one you open', () => {
   const dir = new URL('../app/sections/eld/', import.meta.url), pages = readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.tsx')).map(f => [f, readFileSync(new URL(f, dir), 'utf8')]).filter(([, s]) => s.includes('className="eld-page"'));
   assert.ok(pages.length > 15); for (const [f, s] of pages) assert.match(s, /import '\.{1,2}\/eld\.css'|from '\.{1,2}\/bits'/, f);
+});
+test('every small picture a page asks for is there', () => {
+  const dir = new URL('../app/sections/eld/', import.meta.url), have = p => new Set(readdirSync(new URL('../public/aaa/elden-ring/' + p, import.meta.url)).map(f => f.replace('.webp', '')));
+  const code = readdirSync(dir, { recursive: true }).filter(f => /\.tsx?$/.test(f)).map(f => [f, readFileSync(new URL(f, dir), 'utf8')]), used = new Set();
+  const take = (s, re) => { for (const m of s.matchAll(re)) used.add(m[1] ?? m[2]); };
+  for (const [f, s] of code) {
+    take(s, /\bat\((?:'([\w-]+)'|(\d+))\)/g); take(s, /<P i=(?:"([\w-]+)"|\{(\d+)\})/g); take(s, /\bico=(?:"([\w-]+)"|\{(\d+)\})/g);
+    if (f.includes('guides')) take(s, /icon: (?:'([\w-]+)'|(\d+))/g);
+    if (f.endsWith('list.ts')) for (const m of s.matchAll(/: \['([\w-]+)', (?:'([\w-]+)'|(\d+))\]/g)) used.add(m[1]).add(m[2] ?? m[3]);
+  }
+  take(readFileSync(new URL('../app/data/game-nav.json', import.meta.url), 'utf8'), /elden-ring\/nav\/([\w-]+)\.webp/g);
+  const deep = o => { if (Array.isArray(o)) o.forEach(deep); else if (o && typeof o === 'object') { if (o.i) used.add(String(o.i)); Object.values(o).forEach(deep); } };
+  for (const f of ['whatfor', 'bosses', 'quests', 'books', 'gear']) deep(json(f + '.json'));
+  const nav = have('nav/'), items = have('items/'); assert.ok(used.size > 150, String(used.size));
+  assert.deepEqual([...used].filter(u => !(/^\d+$/.test(u) ? items : nav).has(u)), []);
+  assert.deepEqual([...nav].filter(n => !used.has(n)), []);
+  for (const m of code.flatMap(([, s]) => [...s.matchAll(/hard\('([\w-]+)'\)/g)])) readFileSync(new URL(`../public/aaa/gta-5/icons/${m[1]}.svg`, import.meta.url));
+});
+test('every cut of the map has its picture, and each boss guide has one', () => {
+  const spots = json('spots.json'), have = new Set(readdirSync(new URL('../public/aaa/elden-ring/spots/', import.meta.url)).map(f => f.replace('.webp', ''))), dir = new URL('../app/sections/eld/guides/', import.meta.url);
+  assert.deepEqual(Object.keys(spots).filter(k => !have.has(k)), []);
+  const text = readdirSync(dir).map(f => readFileSync(new URL(f, dir), 'utf8')).join('\n'), boss = [...text.matchAll(/ boss="(b\d+)"/g)].map(m => m[1]), way = [...text.matchAll(/<Way n="([\w-]+)"/g)].map(m => m[1]);
+  assert.ok(boss.length === 11 && way.length > 4); for (const k of [...boss, ...way]) assert.ok(spots[k], k);
+  for (const { at, g } of Object.values(spots)) for (const [x, y] of [...at, ...g]) assert.ok(x > 0 && x < 100 && y > 0 && y < 100);
+});
+test('no two parts of a page share their address', () => {
+  const dir = new URL('../app/sections/eld/', import.meta.url);
+  for (const f of [...readdirSync(dir), ...readdirSync(new URL('guides/', dir)).map(x => 'guides/' + x)].filter(x => x.endsWith('.tsx'))) {
+    const src = readFileSync(new URL(f, dir), 'utf8');
+    // "next" is the shared "Read next" at the end of each guide
+    const ids = [...src.matchAll(/<Sec id="([\w-]+)"|\{ id: '([\w-]+)', (?:icon|veil)/g)].map(m => m[1] ?? m[2]).concat(f.startsWith('guides/') ? ['next'] : []);
+    assert.deepEqual(ids.filter((x, i) => ids.indexOf(x) !== i), [], f);
+  }
+});
+test('the numbers Google shows for our pages are the real ones', () => {
+  const say = Object.fromEntries(readFileSync(new URL('../app/legacy/added.json', import.meta.url), 'utf8').split('\n').filter(l => l.includes('"key": "elden-ring/')).map(l => JSON.parse(l.replace(/,\s*$/, ''))).map(r => [r.key.slice(11), r.description])), en = n => n.toLocaleString('en-US');
+  const pins = json('pins.json').length + json('gearpins.json').length + json('books.json').pins.length + json('rare.json').length + json('gestures.json').filter(p => p[2]).length;
+  assert.ok(say.map.includes(en(pins) + ' places'), `${pins} pins`);
+  const guides = readdirSync(new URL('../app/routes/eld/guides/', import.meta.url)).filter(f => f !== 'index.tsx').length;
+  assert.ok(say['guides/index'].startsWith(guides + ' '), `${guides} guides`);
+  const c = say['tools/checklist']; for (const w of [json('bosses.json').areas.flatMap(a => a.list).length, json('quests.json').length, json('pins.json').filter(p => p.kind === 'grace').length]) assert.ok(c.includes(w + ' '), String(w));
+  for (const [k, d] of Object.entries(say)) assert.ok(d.length >= 60 && d.length <= 175, k);
+});
+
+test('the menu lists every tool and every guide', () => {
+  const nav = JSON.parse(readFileSync(new URL('../app/data/game-nav.json', import.meta.url), 'utf8'))['elden-ring'].groups;
+  const listed = new Set(nav.flatMap(g => [g.link, ...g.pages.map(p => p.link)]));
+  const routes = readFileSync(new URL('../app/routes.ts', import.meta.url), 'utf8');
+  const ours = [...routes.matchAll(/route\('(elden-ring\/(?:tools|guides)\/[\w-]+)'/g)].map(m => '/' + m[1]);
+  assert.equal(ours.length, 44);
+  for (const at of ours) assert.ok(listed.has(at), at + ' is not in the menu');
+});
+
+test('a picture that got lost is asked for once more, and only once', () => {
+  const home = 'https://x.test', now = f => f(); let asked = 0;
+  const pic = (src, naturalWidth) => ({ dataset: {}, complete: true, naturalWidth, get src() { return src; }, set src(_) { asked++; } });
+  const lost = pic(home + '/a.webp', 0);
+  assert.ok(askAgain(lost, home, now)); assert.ok(!askAgain(lost, home, now)); assert.equal(asked, 1);
+  assert.ok(!askAgain(pic('https://other.test/a.webp', 0), home, now)); assert.equal(asked, 1); // not ours
+  askAgain(pic(home + '/b.webp', 90), home, now); assert.equal(asked, 1); // came in after all
 });

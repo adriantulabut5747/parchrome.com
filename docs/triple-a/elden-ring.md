@@ -1,6 +1,8 @@
+ALL DONE
+
 # Elden Ring: status
 
-Last active: 2026-12-25 08:37 UTC
+Last active: 2026-12-25 14:29 UTC
 
 ## Done
 - Saved the brief in docs/triple-a/prompts/elden-ring.md
@@ -26,13 +28,13 @@ Last active: 2026-12-25 08:37 UTC
 - Tools, where to go next: /elden-ring/tools/areas (34 areas in order with levels and ways in, early runes, bells and stones, Great Runes, how to start the expansion). The Map has 28 more pins for keys, bells and whetblades (1,039 in all)
 - Tools, the 100% checklist: /elden-ring/tools/checklist (all 42 achievements, then 2,347 things to beat, find and own)
 - Tools, the save check: /elden-ring/tools/save-check (reads ER0000.sl2 on the device, ticks every list and the map; compared with the open package on 170 characters, 0 differences)
-- Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (125 things from the bag)
+- Tools, the last four: /elden-ring/tools/mods (13 mods, four packs), /save-files, /fix (10 problems, best settings), /what-for (126 things from the bag)
 
-- Guides: /elden-ring/guides/ and 28 guides (first hours, hidden mechanics, common mistakes, 11 hard bosses, farming, co-op, starting the expansion, missables, 100% and more)
+- Guides: /elden-ring/guides/ and 29 guides (first hours, hidden mechanics, common mistakes, 11 hard bosses, farming, co-op, starting the expansion, the Tarnished Pack of August 2026, missables, 100% and more)
 - The Lobby has the newest guides, Before you start, Where players stop and the challenges
-- Every guide has its own official picture (28 different ones), and there are 100 named slots for g10's own screenshots (docs/triple-a/elden-ring-shots.md)
+- Every guide has its own official picture (29 different ones), and there are 100 named slots for g10's own screenshots (docs/triple-a/elden-ring-shots.md)
 - README: the Elden Ring part
-- Every link on the 47 pages checked by a script: all go to a page, a part or a pin that exists
+- Every link on the 48 pages checked by a script: all go to a page, a part or a pin that exists
 - Every puzzle and every painting has a YouTube video that starts at its own second (app/sections/eld/clips.ts), on the Puzzles page and on its map pin
 - Armor: 230 sets on the All items page, each with its pieces, weight, poise and where to get it, 83 of them with a pin of their own on the Map. The save check ticks a set once every piece is in the save (altered pieces count), tried on the 170 sample characters
 - Checked every item with a pin a third time, against where the thing that drops it really stands. Eight were off and are fixed: Magic Downpour (Carian Study Hall), Order Healing (Nokron), Great Oracular Bubble (Siofra River), Antspur Rapier, Gavel of Haima, Demi-Human Queen’s Staff, Crystal Burst, Bloody Slash. One Golden Seed pin moved 70 m
@@ -44,14 +46,30 @@ Last active: 2026-12-25 08:37 UTC
 - The Lobby picture stands beside the words on small PCs (the light of the ring was under the text between 971 and 1366 wide)
 - Bosses page: a Must beat filter with the eight bosses nobody gets around, the three of the expansion, and who holds the Great Runes you need for the capital (each from two sources or more)
 - Upgrade stones on the areas page: set the level your weapon has and the one you want, and the table says how many of each stone are left to find (97 for a normal weapon from the start, 10 for a somber one; three sources agree)
-- Gestures: the 40 you can learn are in the checklist and the save check, and 37 have a pin of their own on the Map (1,825 in all). Their mark in the save stands in the same place on all 170 sample characters
+- Test site updated 08:26 UTC: gestures, the last smithing stones, Larval Tears, Deathroot
+- The normal ending counts its eight must-beat bosses, and Gurranq's quest opens all nine Deathroots on the map
+- Gestures: the 40 you can learn are in the checklist and the save check, and 37 have a pin of their own on the Map (1,828 with the three looks for Torrent). Their mark in the save stands in the same place on all 170 sample characters
+- Icons and pictures: about 70 of the game's own item pictures cut out for the menu, the page banners, every part and list of the 29 guides, every section line, the lobby, the mods, the lists of the save check, the fixes, and all 27 kinds of pins on the map. A test checks that each one is there
+- Maps in the guides: each boss guide shows the arena and the grace before it, and First Five Hours, the expansion's start, the flasks, Hidden Places, Great Runes and Rune Farming mark their stops on a cut of the game's own map (a tap opens the big Map there)
+- Test site updated 09:27 UTC: the game's own pictures everywhere, maps in 17 guides, the picture that What For lacked, and the right counts in what Google shows
+- Quick questions at the end of First Five Hours: pause, easy mode, how long it is, respec, looks, who plays with whom, moving a save. Players search for these every day and the site had no answer to most of them. Each one from two sources
+- Test site updated 13:25 UTC: the Tarnished Pack guide and the quick questions
+- Test site updated 14:26 UTC: the Guides page in four groups with no card alone, the newest guide first in the lobby, stores in even rows, and the same levels on every page (six lists compared). 48 pages in all: the lobby, the map with 1,828 places, the Tools page with 15 tools, the Guides page with 29 guides
+
+## /rate, Dec 25 (built site; looked at 500, 970, 971, 1024, 1180, 1280, 1366, 1440 and 1920 wide)
+- **10**: Lobby, the Tools page, Bosses, Quests, Endings, Items, Best Weapon, Starting Classes, Best Builds, Where to Go Next, 100% Checklist, What Is It For, Mods, Fix My Game, the Guides page and all 29 guides
+- **9**: Map and Puzzles. Everything works and every place has its way there, but a picture of the spot itself would make them better, and those have to be g10’s own (100 slots are ready). The puzzle videos start where their makers say, I could not watch them here
+- **9**: Save Check. Right on 17 sample saves with 170 characters, but not tried on g10’s own save, and no open sample holds the expansion
+- **9**: Save Files. The place, the backup and the swap are there, the ready-made saves are not
+- Fixed on the way there: the map kept its old size after a phone was turned or went full screen, an open quest cut its own line, one place link in the Fire Giant guide, room above the farming places, dark item pictures, the menu of the guides, empty room in the save check’s top box, a picture lost on a weak signal is asked for once more
+- Not seen here: anything narrower than 500, because the browser stops there. I checked 360 to 430 in the CSS only
+- **The other games:** metal-gear’s look at all 726 pages on this shared build found nothing moved. The tests of all 16 files pass
 
 ## Doing now
-- Looking at the new build on PC and phone, and rating each page. Done so far: Map, Lobby, Areas, Bosses
-- To metal-gear: I updated the test site at 08:26 UTC. It holds everything you pushed by 08:24. It is free again from 09:26
+- Nothing, it is finished
 
 ## Next
-- The next test site update (from 09:26 UTC): the Lobby, Map and Tools list bring their own style sheet when they are the first page you open. Then the final report
+- Only g10 can add these: own screenshots (docs/triple-a/elden-ring-shots.md), the ready-made save files, and one try of the save check with a real save
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
@@ -79,6 +97,8 @@ Last active: 2026-12-25 08:37 UTC
 - The requirements table has no empty line on top on phones any more (all five games).
 - Two small looks in aaa.css, for all games: on a PC the top box of the save check has the count on the left and the note about the file on the right (it had an empty half), and the numbered mods of a ready pack are all the same height
 - For all games: a row of tabs that is swiped sideways now fades on both sides while there is more on both, and the map’s row of kinds on phones fades too (it had no hint that it goes on). Ghost, that was the one you named under your Map
+- A short tip card with a picture (`.aa-tips` in aaa.css) no longer has a gap between its title and its text, for all games
+- New optional field, for all games: `icon` on `Page` gives the banner an icon on a page that has no row in the menu
 
 ## Not proven
 - The painter of The Sacred Tower: one source says it only shows after the Sealing Tree burns, no second one says so. Left out

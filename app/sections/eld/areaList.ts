@@ -1,4 +1,4 @@
-// The areas in the order most players can handle them. Levels were read in three lists (see SOURCES in Areas.tsx) and the
+// The areas in the order most players can handle them. Levels were read in five lists (see SOURCES in Areas.tsx) and the
 // boss, the grace and the counts come from the map's own pins. Words between {{ and }} give something away.
 import RAW from './data/pins.json';
 
@@ -21,15 +21,15 @@ export const LANDS: Area[] = [
     way: 'Go out the back of Stormveil Castle, or take the path around it.', do: 'Pick up the academy key behind the sleeping dragon. Later, come back for Caria Manor in the northwest. It opens Ranni’s quest, the biggest one in the game.', boss: 'b1035500800' },
   { id: 'academy', n: 'Academy of Raya Lucaria', lv: '50 to 60', up: '+4 to +6', story: 1, g: 'g71402', on: ['Academy of Raya Lucaria'], line: 'The school of sorcery, and the usual second Great Rune.',
     way: 'Open the sealed gate with the Academy Glintstone Key.', do: 'After the last fight here you can change all your stats, for one Larval Tear each time.', boss: 'b14000800' },
-  { id: 'siofra', n: 'Siofra River', lv: '50 to 60', up: '+8 to +12', g: 'g71222', on: ['Siofra River'], line: 'A night sky under the ground. Go down once just to see it.',
+  { id: 'siofra', n: 'Siofra River', lv: '50 to 60', up: '+6 to +8', g: 'g71222', on: ['Siofra River'], line: 'A night sky under the ground. Go down once just to see it.',
     way: 'Ride the lift down the well in the Mistwood, in the east of Limgrave.', do: 'Light the eight fires to meet a great stag. The rest of the river opens later, from Nokron.', boss: 'b12080800' },
-  { id: 'ainsel', n: 'Ainsel River', lv: '50 to 60', up: '+4 to +6', g: 'g71211', on: ['Ainsel River'], line: 'Ants, tight tunnels and a big frozen soldier.',
+  { id: 'ainsel', n: 'Ainsel River', lv: '50 to 60', up: '+6 to +8', g: 'g71211', on: ['Ainsel River'], line: 'Ants, tight tunnels and a big frozen soldier.',
     way: 'Ride the lift down the well in the east of Liurnia.', do: 'It is a short trip. The other half of this river belongs to Ranni’s quest.', boss: 'b12010800' },
   { id: 'caelid', n: 'Caelid', lv: '60 to 70', up: '+10 to +14', g: 'g76400', on: ['Caelid', 'Swamp of Aeonia'], line: 'Red, rotten and full of dogs. It opens Nokron and the expansion.',
     way: 'Follow the road east out of Limgrave, past Summonwater Village.', do: 'Come for Radahn. You fight him with a whole band of helpers, and beating him opens Nokron. You also need him for the expansion.', boss: 'b1252380800' },
   { id: 'altus', n: 'Altus Plateau', lv: '60 to 80', up: '+10 to +14', story: 1, g: 'g76303', on: ['Ruin-Strewn Precipice', 'Altus Plateau', 'Capital Outskirts'], line: 'Golden hills, and the walls of the capital.',
     way: 'Show both halves of the Dectus Medallion at the Grand Lift. Without them, climb the Ruin-Strewn Precipice at the north end of Liurnia and beat the dragon at the top.', do: 'More Golden Seeds grow here than anywhere else. Get two Great Runes before you ride up to the city gate.', boss: 'b1045520800' },
-  { id: 'nokron', n: 'Nokron, Eternal City', lv: '70 to 80', up: '+15 to +20', g: 'g71271', on: ['Nokron, Eternal City'], line: 'A lost city, a copy of you, and the blade Ranni wants.',
+  { id: 'nokron', n: 'Nokron, Eternal City', lv: '70 to 80', up: '+12 to +15', g: 'g71271', on: ['Nokron, Eternal City'], line: 'A lost city, a copy of you, and the blade Ranni wants.',
     way: 'Beat Radahn. A star falls in the south of the Mistwood, near Fort Haight, and you climb down the hole it makes.', do: 'The Mimic Tear copies whatever you carry as you walk in. Take your gear off first, and put it back on when the fight starts. Its ashes lie further on, and they are among the best helpers in the game.', boss: 'b12020850' },
   { id: 'deeproot', n: 'Deeproot Depths', lv: '70 to 90', up: '+15 to +20', g: 'g71231', on: ['Deeproot Depths'], line: 'The roots of the Erdtree, and Fia’s ending.',
     way: 'Beat the Valiant Gargoyles in Nokron and lie down in the coffin behind them. A hidden wall deep under Leyndell leads here too.', do: 'Come with Fia’s quest under way. It ends down here.', boss: 'b12030850' },
@@ -49,11 +49,11 @@ export const LANDS: Area[] = [
     way: 'Show both halves of the Haligtree Secret Medallion at the Grand Lift of Rold.', do: 'Solve the four figures in Ordina to open the Haligtree. The blood-red portal in the west goes to Mohgwyn Palace.' },
   { id: 'mohgwyn', n: 'Mohgwyn Palace', lv: '110 to 140', up: '+20 to +24', g: 'g71251', on: ['Mohgwyn Palace'], line: 'A palace of blood, and the door to the expansion.',
     way: 'Finish Varré’s quest for a medal that takes you there, or find the portal in the west of the Consecrated Snowfield.', do: 'The ledge by its first graces is the best place in the game for runes. Beat Mohg and the way to the Land of Shadow is right behind him.', boss: 'b12050800' },
-  { id: 'haligtree', n: 'Miquella’s Haligtree', lv: '120 to 150', up: '+20 to +25', g: 'g71506', on: ['Miquella’s Haligtree', 'Elphael, Brace of the Haligtree'], line: 'The hardest place in the base game. You can finish without it.',
+  { id: 'haligtree', n: 'Miquella’s Haligtree', lv: '120 to 150', up: '+24 to +25', g: 'g71506', on: ['Miquella’s Haligtree', 'Elphael, Brace of the Haligtree'], line: 'The hardest place in the base game. You can finish without it.',
     way: 'Solve the puzzle in Ordina and walk through the portal.', do: 'Malenia waits at the roots. She heals with every hit, so blocking doesn’t help.', boss: 'b15000800' },
-  { id: 'farum', n: 'Crumbling Farum Azula', lv: '120 to 150', up: '+25', story: 1, g: 'g71303', on: ['Crumbling Farum Azula'], line: 'Ruins in the sky, full of beastmen and dragons.',
+  { id: 'farum', n: 'Crumbling Farum Azula', lv: '120 to 150', up: '+24 to +25', story: 1, g: 'g71303', on: ['Crumbling Farum Azula'], line: 'Ruins in the sky, full of beastmen and dragons.',
     way: 'Beat the Fire Giant and talk to Melina at the great forge. {{She burns the Erdtree, and you wake up here.}}', do: 'Finish your business in Leyndell first. {{Beating Maliketh turns the city to ash.}} Lie down in the gap among the ruins to reach a hidden dragon.', boss: 'b13000800' },
-  { id: 'ashen', n: 'Leyndell, Ashen Capital', lv: '120 to 150', up: '+25', story: 1, g: 'g71123', on: ['Leyndell, Ashen Capital'], line: 'The end of the road.',
+  { id: 'ashen', n: 'Leyndell, Ashen Capital', lv: '120 to 150', up: '+24 to +25', story: 1, g: 'g71123', on: ['Leyndell, Ashen Capital'], line: 'The end of the road.',
     way: 'You come here on your own after the fight in Farum Azula.', do: 'Read the endings page before the last fight. What you did in the quests decides which ending you may choose.', boss: 'b11050800' },
 ];
 export const SHADOW: Area[] = [
@@ -65,10 +65,10 @@ export const SHADOW: Area[] = [
     way: 'Follow the road northeast across Gravesite Plain.', do: 'Rellana guards the way out. You can go around her: the poison swamp east of Pillar Path Cross has a sealed spring that throws you up into the next area.', boss: 'b2048440800' },
   { id: 'altus', n: 'Scadu Altus', bless: '8 to 10', story: 1, g: 'g76900', on: ['Scadu Altus'], line: 'The middle of the map, with the most fragments of all.',
     way: 'Go out the back of Castle Ensis.', do: 'Talk to everyone at the crosses first. Riding up to Shadow Keep changes things for some of them.' },
+  { id: 'keep', n: 'Shadow Keep', bless: '8 to 12', story: 1, g: 'g72102', on: ['Shadow Keep', 'Shadow Keep, Church District', 'Specimen Storehouse'], line: 'A huge castle in the middle, with a way out to almost everywhere.',
+    way: 'Ride north through the camp in Scadu Altus to the front door.', do: 'Pull the lever in the flooded church on the east side to drain it. That opens the way down to the Scadutree. {{Messmer waits at the top of the tower.}}', boss: 'b21010800' },
   { id: 'cerulean', n: 'Cerulean Coast and the Stone Coffin', bless: '11 to 12', g: 'g76832', on: ['Cerulean Coast', 'Stone Coffin Fissure', 'Charo’s Hidden Grave'], line: 'A blue shore, and a very deep hole at the end of it.',
     way: 'Go through the Dragon’s Pit, then south from the lake with the drakes, past the huge stone dragon.', do: 'Thiollier’s quest comes through here. Jump down the hole at the south tip of the coast. The coffins break your fall.', boss: 'b22000800' },
-  { id: 'keep', n: 'Shadow Keep', bless: '10 to 12', story: 1, g: 'g72102', on: ['Shadow Keep', 'Shadow Keep, Church District', 'Specimen Storehouse'], line: 'A huge castle in the middle, with a way out to almost everywhere.',
-    way: 'Ride north through the camp in Scadu Altus to the front door.', do: 'Pull the lever in the flooded church on the east side to drain it. That opens the way down to the Scadutree. {{Messmer waits at the top of the tower.}}', boss: 'b21010800' },
   { id: 'jagged', n: 'Jagged Peak', bless: '12 to 14', g: 'g76850', on: ['Foot of the Jagged Peak', 'Jagged Peak'], line: 'A mountain with one angry dragon at the top.',
     way: 'Go through the Dragon’s Pit in the south of Gravesite Plain and beat the dragon-man at the bottom.', do: 'Do Igon’s quest on the way up, and he helps you against the dragon at the top.', boss: 'b2054390800' },
   { id: 'rauh', n: 'Ancient Ruins of Rauh', bless: '13 to 16', story: 1, g: 'g76940', on: ['Ancient Ruins of Rauh', 'Rauh Base'], line: 'Green ruins high above everything, and the tree that blocks the end.',

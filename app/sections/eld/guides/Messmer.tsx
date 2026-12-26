@@ -1,15 +1,15 @@
-import { At, BossGuide, L, TABLES } from './bits';
+import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Messmer = () => (
   <BossGuide slug="messmer" boss="b21010800" level="Scadutree Blessing 8 to 10" next={['blessings', 'bayle', 'last-dlc-boss']}
     intro="He never lets you breathe, until you learn to walk toward him."
     lead={<p><b>In short:</b> roll into his spear, not away from it. Learn the leap he opens with, because it comes back all fight long and leaves him open. Bring holy damage and leave fire at home.</p>}
-    ready={<ul>
-      <li><b>Blessing 8 to 10.</b> In the expansion this counts more than your level. <L at="guides/blessings">Where the next fragments are</L>.</li>
-      <li><b>Protect yourself from fire.</b> The Flamedrake Talisman and Fireproof Dried Liver both help a lot, because almost every hit burns.</li>
-      <li><b>Hornsent can join you.</b> His sign lies inside the room. It shows if you stood with him in <L at="tools/quests#hornsent">his quest</L>, or if you left that fight alone.</li>
-      <li><b>What works:</b> holy damage, frost and bleed. Heavy jump attacks knock him over.</li>
-    </ul>}
+    ready={<Pts>
+      <P i="fragment"><b>Blessing 8 to 10.</b> In the expansion this counts more than your level. <L at="guides/blessings">Where the next fragments are</L>.</P>
+      <P i={18510}><b>Protect yourself from fire.</b> The Flamedrake Talisman and Fireproof Dried Liver both help a lot, because almost every hit burns.</P>
+      <P i={5}><b>Hornsent can join you.</b> His sign lies inside the room. It shows if you stood with him in <L at="tools/quests#hornsent">his quest</L>, or if you left that fight alone.</P>
+      <P i={605}><b>What works:</b> holy damage, frost and bleed. Heavy jump attacks knock him over.</P>
+    </Pts>}
     first={[
       ['He opens with a leap and a ball of fire', 'Roll the landing, wait a moment, then roll the blast. Now hit him.'],
       ['A string of cuts with a burning spear', 'Roll toward him each time. You end up beside him when it stops.'],

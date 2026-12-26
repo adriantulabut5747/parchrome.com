@@ -532,7 +532,7 @@ and 13 guides. Code in `routes/got/` and `sections/got/`, class prefix `got-`, s
 ## Elden Ring
 
 `/elden-ring/` with Shadow of the Erdtree, built on the shared Triple A parts (`sections/aaa/`): the lobby, the map, 15 tools
-and 28 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, status in `docs/triple-a/elden-ring.md`.
+and 29 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, status in `docs/triple-a/elden-ring.md`.
 
 - **The data** is in `sections/eld/data/`, worked out from the game's own tables and checked against guides: `pins.json` (graces, bosses,
   seeds, fake walls and more), `gear.json` (every weapon, armor set, talisman, Ash of War, spirit and spell, with where to find it), `gearpins.json`,
@@ -548,6 +548,8 @@ and 28 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, s
   `routes/eld/guides/`, and the usual entries in `routes.ts`, `added.json`, `search.json` and `game-nav.json`.
 - **Pictures** are FromSoftware and Bandai Namco's own, from PlayStation Blog and Xbox Wire (`public/aaa/elden-ring/photos/`, full size and
   `-s` for cards). The map and the icons are the game's.
+- **Icons**: `at(name)` in `pic.ts` gives a picture's address, a number for an item (`items/`), a word for a sign (`nav/`). `Sec` in `bits.tsx` is a
+  section with a picture beside its line; `SIGNS` in `guides/list.ts` holds each guide's banner icon and first picture.
 - Your own screenshots: drop `app/sections/aaa/shots/elden-ring/<name>.webp`; names in `docs/triple-a/elden-ring-shots.md`. Any pin's name works.
 - `node --test tests/elden-ring.test.mjs` checks the weapon sums, the classes, what a level costs, what you can carry, who you can meet online, that every thing has a place and a picture, and the save check.
 
@@ -584,7 +586,8 @@ shared Triple A parts (`sections/aaa/`). Code in `routes/mgs/` and `sections/mgs
 - **A new guide**: a file in `guides/`, its line in `guides/list.ts` (title, line and picture live only there), a route file in `routes/mgs/guides/`,
   and the usual entries in `routes.ts`, `added.json`, `search.json` and `game-nav.json`.
 - Pictures are Konami's own, credited on the page. The painted icons in `public/aaa/metal-gear/icons/` are ours: draw or change one in
-  `scripts/mgs-icons.mjs` and run it. `signs.tsx` shows them (`Ico`, `Face`, `Sec`, `Tips`), `looks.ts` gives each part of a guide its icon and
+  `scripts/mgs-icons.mjs` and run it. The 59 camos and 25 face paints are in
+  `scripts/mgs-swatches.mjs` (`c-…` and `f-…`), and `swatch()` in `data/icons.ts` finds one by its name. `signs.tsx` shows them (`Ico`, `Face`, `Sec`, `Tips`), `looks.ts` gives each part of a guide its icon and
   picture, `data/icons.ts` gives each item, trophy and build its icon.
 - Your own screenshots: drop `app/sections/aaa/shots/metal-gear/<name>.webp`; names in `docs/triple-a/metal-gear-shots.md`.
 - What guides disagree about is said on the page, or left out and listed under "Not proven" in the status file.

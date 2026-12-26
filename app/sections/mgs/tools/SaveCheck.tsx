@@ -6,21 +6,24 @@ import DELTA_PINS from '../data/map-delta.json';
 import V_PINS from '../data/map-v.json';
 import { KEYS } from '../data/unlocks';
 import { MORE_BLUEPRINTS } from '../data/items';
-import { at, Sec } from '../signs';
+import { placeIcon, swatch } from '../data/icons';
+import { at, Ico, Sec } from '../signs';
 
 interface Pin { id: string; kind: string; name: string; sheet: string; area?: string; how: string }
 const LAND: Record<string, string> = { afghanistan: 'Afghanistan', africa: 'Central Africa', 'mother-base': 'Mother Base' };
 const SIGN: Record<string, string> = { invoice: 'invoice', blueprint: 'blueprint', animal: 'bear', prisoner: 'prisoner', soldier: 'soldier', tape: 'tape', plant: 'plant', photo: 'photo', kerotan: 'frog', gako: 'duck', food: 'food', weapon: 'revolver', gear: 'bag', film: 'film' };
-const group = (pins: readonly Pin[], id: string, name: string, sub?: string): SaveGroup => ({ id, name, sub, icon: at(SIGN[id]), byHand: true, items: pins.filter(p => p.kind === id).map(p => ({ id: p.id, name: p.name, how: p.area ?? LAND[p.sheet], href: onMap(p.id) })) });
+/** The line under a name, with the thing's own picture when it has one. */
+const line = (n: string | undefined, how: string) => n ? <span className="mg-pic"><Ico n={n} />{how}</span> : how;
+const group = (pins: readonly Pin[], id: string, name: string, sub?: string): SaveGroup => ({ id, name, sub, icon: at(SIGN[id]), byHand: true, items: pins.filter(p => p.kind === id).map(p => ({ id: p.id, name: p.name, how: line(placeIcon(p.id, p.name), p.area ?? LAND[p.sheet]), href: onMap(p.id) })) });
 const v = (id: string, name: string, sub?: string) => group(V_PINS as Pin[], id, name, sub), d = (id: string, name: string, sub?: string) => group(DELTA_PINS as Pin[], id, name, sub);
-const skins = (id: string, name: string, list: readonly Skin[], sub: string): SaveGroup => ({ id, name, sub, icon: at(id === 'camos' ? 'camo' : 'paint'), byHand: true, items: list.map(s => ({ id: s.id, name: s.name, how: s.how, href: s.pin ? onMap(s.pin) : undefined })) });
+const skins = (id: string, name: string, list: readonly Skin[], sub: string): SaveGroup => ({ id, name, sub, icon: at(id === 'camos' ? 'camo' : 'paint'), byHand: true, items: list.map(s => ({ id: s.id, name: s.name, how: line(swatch(id === 'camos' ? 'c' : 'f', s.name), s.how), href: s.pin ? onMap(s.pin) : undefined })) });
 const blue = v('blueprint', 'Blueprints', 'On the map, and from dispatch missions');
 
 const GROUPS: Record<Which, SaveGroup[]> = {
   v: [
     v('invoice', 'Delivery invoices', 'Each one opens fast travel by cardboard box'),
-    { ...blue, items: [...blue.items, ...MORE_BLUEPRINTS.map(b => ({ id: b.id, name: b.name + ' blueprint', how: b.from }))] },
-    { id: 'keys', name: 'Key items', icon: at('key'), sub: 'Found or earned', byHand: true, items: KEYS.map(k => ({ id: k.id, name: k.name, how: k.hush ? 'From late in the story' : k.how, href: k.pin ? onMap(k.id) : undefined })) },
+    { ...blue, items: [...blue.items, ...MORE_BLUEPRINTS.map(b => ({ id: b.id, name: b.name + ' blueprint', how: line(placeIcon(b.id, b.name), b.from) }))] },
+    { id: 'keys', name: 'Key items', icon: at('key'), sub: 'Found or earned', byHand: true, items: KEYS.map(k => ({ id: k.id, name: k.name, how: line(placeIcon(k.id, k.name), k.hush ? 'From late in the story' : k.how), href: k.pin ? onMap(k.id) : undefined })) },
     v('animal', 'Animals', 'For the conservation platform'), v('prisoner', 'Prisoners', 'Good soldiers who wait for a lift'), v('soldier', 'Skilled soldiers', 'They open new gear'), v('tape', 'Music tapes'), v('plant', 'Rare plants'), v('photo', 'Memento photos', 'Side Ops 51 to 60'),
   ],
   delta: [

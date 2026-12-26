@@ -565,7 +565,7 @@ img.aa-index-i { width: 42px; height: 42px; margin-left: -2px; }
 .aa-sheet-in { position: relative; padding: 24px; }
 
 /* ---------- small painted pictures, where a game gives them ---------- */
-.aa-tips li.has-img { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 16px; } .aa-tips li.has-img > img { grid-row: 1 / 3; width: 46px; height: 46px; } .aa-tips li.has-img > * { min-width: 0; }
+.aa-tips li.has-img { display: grid; grid-template: auto 1fr / 46px minmax(0, 1fr); column-gap: 16px; } .aa-tips li.has-img > img { grid-row: 1 / 3; width: 46px; height: 46px; } .aa-tips li.has-img > * { min-width: 0; }
 .aa-stops > li > div:has(> img) { display: grid; grid-template-columns: 52px minmax(0, 1fr); column-gap: 14px; } .aa-stops > li > div > img { grid-row: 1 / 3; width: 52px; height: 52px; border-radius: 6px; } .aa-stops > li > div:has(> img) > b { align-self: end; }
 .aa-item-s { width: 100%; margin-bottom: 6px; } .aa-item-s .aa-vid figcaption b { display: none; }
 .aa-dare .has-img { display: grid; grid-template-columns: 54px minmax(0, 1fr); column-gap: 18px; } .aa-dare .has-img > img { grid-row: 1 / 3; width: 54px; height: 54px; }

@@ -77,6 +77,7 @@
 .eld-q { scroll-margin-top: calc(var(--head-top, 52px) + 16px); }
 .eld-q > summary { padding-left: 11px; }
 .eld-q small { display: -webkit-box !important; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.eld-q[open] > summary small { -webkit-line-clamp: none; }
 .eld-q-miss { flex: none; display: grid; color: var(--lb-red-text); }
 .eld-q-miss .aa-i { width: 19px; height: 19px; }
 .eld-n .aa-i { width: 20px; height: 20px; color: #6fbf8b; }
@@ -108,7 +109,13 @@
 .eld-spot { position: relative; display: block; overflow: hidden; border-radius: 8px; background: #26231d; box-shadow: 0 0 0 2px var(--lb-edge); }
 .eld-spot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
 .eld-spot img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.eld-spot > i { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 7px; background: #c23b3b; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 2px #0a0a0b; font: 700 14px/1 'Sora', sans-serif; color: #fff; }
+.eld-spot > i { position: absolute; display: grid; place-items: center; min-width: 26px; height: 26px; margin-top: -13px; padding: 0 6px; transform: translateX(-50%); border-radius: 7px; background: #c23b3b; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 0 0 2px #0a0a0b; font: 700 14px/1 'Sora', sans-serif; color: #fff; }
+/* Twice as wide as high: in the text of a guide, and on top of a boss at a glance */
+.eld-spot.is-wide img { aspect-ratio: 2 / 1; }
+.aa-read :is(section, section > div:not([class])) > .eld-spot + * { margin-top: 16px; }
+.aa-read h3 + .eld-spot { margin-top: 12px; }
+.aa-read section > div:not([class]) + div:not([class]) > h3:first-child { margin-top: 32px; }
+.eld-foe > .eld-spot { grid-column: 1 / -1; margin: 10px 0 10px 10px; }
 .eld-spot-p { position: absolute; width: 34px; height: 34px; margin: -33px 0 0 -17px; fill: #e7c978; stroke: #0a0a0b; stroke-width: 1.8; paint-order: stroke; }
 .eld-spot-p circle { fill: #0a0a0b; stroke: none; }
 .eld-spot-g { position: absolute; display: flex; align-items: center; gap: 6px; height: 22px; margin: -11px 0 0 -11px; }
@@ -317,6 +324,7 @@
 .eld-fix { grid-template-columns: 250px minmax(0, 1fr); }
 .eld-fix .aa-item-l { grid-template-columns: minmax(0, 1fr); }
 .eld-fix .aa-steps { margin-top: 16px; }
+.eld-fix h3 { display: flex; align-items: center; gap: 13px; margin-bottom: 4px; } .eld-fix h3 img { flex: none; width: 36px; height: 36px; }
 .eld-pad .aa-paste { margin-top: 8px; }
 .eld-fix > article { scroll-margin-top: calc(var(--topbar-height, 52px) + 24px); }
 .eld-page :is(p, dd, small, .aa-fold-in) > a:not([class]) { color: #f2f3f5; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); }
@@ -392,6 +400,8 @@
   .eld-page .aa-tips:not(:has(> li:nth-child(3n):last-child)) > li:nth-child(odd):last-child { grid-column: 1 / -1; }
   .eld-page .aa-cards:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+/* nine cards stay three by three on a tablet too */
+@container aa (min-width: 560px) { .eld-page .aa-cards:has(> li:nth-child(9):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* the Lobby on a smaller PC: the ring moves right and the words stay left of it, never over the light */
 @media (min-width: 971px) {
@@ -405,3 +415,21 @@
   }
   @container aa (max-width: 740px) { .eld-page .aa-hero-art img { object-position: 24% 50%; } }
 }
+
+/* Guides: the short answer with its picture, and lists with a game picture before each line */
+.eld-lead { display: flex; align-items: center; gap: 18px; } .eld-lead > img { flex: none; width: 66px; height: 66px; object-fit: contain; } .eld-lead > div { min-width: 0; } .eld-lead > div > * + * { margin-top: 10px; }
+.aa-read section > .eld-pts { display: grid; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.aa-read section > .eld-pts > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; margin: 0; padding: 14px 20px 14px 16px; border-top: 1px solid rgba(255, 255, 255, 0.07); } .aa-read section > .eld-pts > li:first-child { border-top: 0; }
+.eld-pts > li > img { width: 42px; height: 42px; object-fit: contain; } .eld-pts b { color: #f2f3f5; } .eld-pts > li > div { font-size: 15px; line-height: 1.6; } .eld-pts li a { padding-block: 14px; } /* the thumb gets more than the line */
+@container aa (max-width: 460px) { .eld-lead { align-items: flex-start; gap: 14px; } .eld-lead > img { width: 52px; height: 52px; } .aa-read section > .eld-pts > li { padding: 13px 14px 13px 12px; gap: 13px; } }
+
+/* A section's line with its game picture, like the other games' */
+.eld-say { display: flex; align-items: center; gap: 14px; max-width: 680px; margin-top: 6px; } .eld-say > img { flex: none; width: 46px; height: 46px; object-fit: contain; }
+.eld-say > span { position: relative; padding: 9px 15px 10px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-box); box-shadow: var(--lb-shadow); font-size: 14.5px; line-height: 1.5; color: #d6d8dd; text-wrap: pretty; }
+.eld-say > span::before { position: absolute; top: 50%; left: -7px; width: 10px; height: 10px; margin-top: -5px; border: solid var(--lb-edge); border-width: 0 0 2px 2px; background: var(--lb-box); content: ''; transform: rotate(45deg); clip-path: polygon(0 0, 0 100%, 100% 100%); }
+/* the save check's place for bad news takes no room while there is none, on phones too */
+.aa-save-top > [aria-live]:empty { display: none; }
+/* six stores: three and three, so no name breaks in the middle and none stands alone */
+@container aa (min-width: 640px) { .eld-page .aa-stores li { flex-basis: 30%; } }
+/* two keys pressed together stay on one line */
+.eld-ctrl .aa-btn { flex: none; flex-wrap: nowrap; }

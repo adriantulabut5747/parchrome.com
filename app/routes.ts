@@ -163,6 +163,7 @@ export default [
     route('elden-ring/guides/missables', 'routes/eld/guides/missables.tsx', { id: 'elden-ring-guides-missables' }),
     route('elden-ring/guides/coming-back', 'routes/eld/guides/coming-back.tsx', { id: 'elden-ring-guides-coming-back' }),
     route('elden-ring/guides/dlc-start', 'routes/eld/guides/dlc-start.tsx', { id: 'elden-ring-guides-dlc-start' }),
+    route('elden-ring/guides/tarnished-pack', 'routes/eld/guides/tarnished-pack.tsx', { id: 'elden-ring-guides-tarnished-pack' }),
     route('elden-ring/guides/new-game-plus', 'routes/eld/guides/new-game-plus.tsx', { id: 'elden-ring-guides-new-game-plus' }),
     route('elden-ring/guides/fastest-100', 'routes/eld/guides/fastest-100.tsx', { id: 'elden-ring-guides-fastest-100' }),
   ]),
