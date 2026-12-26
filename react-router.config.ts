@@ -15,6 +15,6 @@ export default {
   basename: process.env.BASE_PATH || '/',
   prerender: {
     paths: () => [...list('pages'), ...list('added')].map(p => p.path), // old pages + new React pages (app/legacy/allPages.ts)
-    concurrency: 8,
+    concurrency: 4, // pages share one thread and get 10 seconds each: at 8, a busy computer ran out of time and the build failed
   },
 } satisfies Config;

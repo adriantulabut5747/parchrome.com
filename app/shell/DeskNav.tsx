@@ -186,8 +186,9 @@ export function DeskNav() {
   );
 }
 
-export function Pic({ img, svg, className }: { img?: string; svg?: string; className: string }) {
-  if (img) return <img className={className} src={withBase(img)} alt="" decoding="async" loading="lazy"
+/** now: part of a menu just opened, so it goes before the pictures of the page behind it. */
+export function Pic({ img, svg, className, now }: { img?: string; svg?: string; className: string; now?: boolean }) {
+  if (img) return <img className={className} src={withBase(img)} alt="" decoding="async" loading={now ? 'eager' : 'lazy'} fetchPriority={now ? 'high' : 'auto'}
     style={SCALE[img] ? { transform: `scale(${SCALE[img]})` } : undefined} />;
   if (svg) return <LineIcon className={className + ' is-svg'} markup={svg} width={2} />;
   return <span className={className} aria-hidden="true" />;

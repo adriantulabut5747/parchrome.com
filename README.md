@@ -489,7 +489,9 @@ button switch and the pop-up sheets. `docs/triple-a/shared-parts.md` lists every
 - Pictures are the makers' own, with a credit, in `public/aaa/<game>/` (committed, unlike the rest of `public/`).
 - **The lobbies** are one component, `GameHome.tsx` with `home.css` (classes `tga-`); a section only hands it its games. Every word and number is in
   `sections/<game>/home.json`, the pictures, clip and map in `public/aaa/home/<key>/`. The tools come from `game-nav.json` by themselves, the guides
-  from the section's own list. On a PC the list of what a PC needs always ends at the bottom of the screen (`100vh` less the top bar).
+  from the section's own list. On a PC the list of what a PC needs always ends at the bottom of the screen (`100vh` less the top bar),
+  and above it stands a row with the trailer and the first seven photos: a pressed photo takes the clip's place, pressed again the clip is back.
+  A narrow page shows six or five of them, a low screen (710px and under) none. On a square or upright window the banner ends with its words.
 - **The gallery** (`HomeGallery.tsx`, sums in `slide.ts`) is one strip of pictures that only slide, grow and clear up. Each picture has three sizes:
   `1.webp` (1920 wide), `1-m.webp` (1120) and `1-s.webp` (360); `t1` and `t2` are the trailers, which play from YouTube.
 - `node --test tests/aaa-home.test.mjs` checks the sums, that rows of cards and the wall of achievements end full, and that every picture, tool and guide a lobby names is there.
@@ -597,11 +599,21 @@ shared Triple A parts (`sections/aaa/`). Code in `routes/mgs/` and `sections/mgs
 
 970px and under, all in `app/shell/PhoneNav.tsx` with `phone-nav.css`. The pages come from `app/data/game-nav.json`, as in the PC sidebar.
 
-- Top bar: the menu key, the logo, the profile key. `--topbar-height` is 52px and there is no second bar under it.
-- Floating bar: a game's groups, each opening a card with its pages, and the search. It hides while you scroll down.
-  Its room is `--bn-bar-h` (86px); anything fixed to the bottom adds `env(safe-area-inset-bottom)` to that itself.
-- Menu: the games on the left, the open game's pages on the right. Profile card: news, pins, help pages. There are no accounts yet, so it says so;
-  account settings go in this card.
+Adrian picked the parts on Dec 26 2026.
+
+- Top bar: menu, logo, search. `--topbar-height` is 52px and it always stays.
+- Breadcrumb bar under it (`--pn-second`, 44px): the page's trail on the left, then the page's own help key, the pin, What's new and the profile.
+  It is part of the page and scrolls away, so things that stick to the top of a page stick to `--topbar-height`. When it is tight
+  the game's name goes first, then the group. There are no accounts yet, so the profile says so; account settings go there.
+- Bottom bar: the game's four groups around the round More button, which the bar's top edge rises over (one 132px picture in the CSS;
+  the middle column always holds the circle). The plate and the red mark (`.pn-mark`) slide to the group you are in or have open. A group opens the sheet with
+  only its own pages (its overview page is the first of them); one without a list (Lobby, Map) goes to its page. More opens everything, the
+  articles first. It hides while you scroll down. Its room is `--bn-bar-h` (88px, the round
+  button included); anything fixed to the bottom adds `env(safe-area-inset-bottom)` to that itself.
+- Menu (`Games`): the PC side menu for a thumb, a panel of 346px at most with the page dimmed beside it. First every game with its icon and name;
+  a name opens the game, its arrow slides that game's pages (`.pn-panel`) over the names, and what stays in view of the list is the row of game
+  boxes. The icons never move. In a game it opens on that game's pages. Each group is a box that opens (`Fold`). A new game needs
+  `app/shell/strips/<its folder>.webp` (720 x 250, the subject on the right) for the top of its pages.
 - One thing is open at a time (`layer` in `ShellContext.tsx`) and Back closes it.
 - Keep it quick: a CSS rule that ends in a plain tag or `*` after `:has()` (`.box > :has(> .x)`, `.box:has(> .x) *`) makes the browser restyle the
   whole page each time a menu opens. Name a class instead.

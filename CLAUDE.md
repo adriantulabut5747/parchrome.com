@@ -2,9 +2,10 @@
 
 ## Leave room under the top bar
 
-There is always a fixed top bar above the page (86px tall on PC, 52px on
-phones). A page starts right at its bottom edge, so a header with a small top
-padding looks stuck to the bar. This has gone wrong on many pages.
+There is always a top bar above the page (86px tall on PC, 96px on phones: a
+fixed 52px bar and a 44px breadcrumb bar that scrolls away with the page). A
+page starts right at its bottom edge, so a header with a small top padding looks
+stuck to the bar. This has gone wrong on many pages.
 
 - Every page header uses `padding-top: var(--head-top)`: 88px on PC, 44px on
   phones, set once in `app/styles/shell.css`. Never write a number of your own

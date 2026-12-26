@@ -256,7 +256,7 @@ async function gestures() {
     }, { x, y0, y1, steps, sel, x1 });
   };
   // The phone menus: which one is open ('' for none), and Back.
-  const openMenu = page => page.evaluate(() => [...document.querySelectorAll('.pn-side.is-open, .pn-card.is-open')].map(e => e.getAttribute('aria-label')).join());
+  const openMenu = page => page.evaluate(() => [...document.querySelectorAll('.pn-side.is-open, .pn-sheet.is-open, .pn-card.is-open')].map(e => e.getAttribute('aria-label')).join());
   const back = async page => { await page.goBack({ waitUntil: 'commit' }).catch(() => {}); await page.waitForTimeout(400); };
 
   // Phone
@@ -265,24 +265,42 @@ async function gestures() {
     const { page } = await open(ctx, NEW + '/valorant/agents/');
     const historyLen0 = await page.evaluate(() => history.length);
 
-    // The menu opens on the game you are in, over a page that stays where it was; Back closes it.
+    // The menu is a panel beside a page that stays where it was. In a game it opens on that game's pages, with a row of game boxes
+    // at the left; "All games" brings the names back, an arrow or a box shows another game's pages. Back closes it.
     await page.evaluate(() => window.scrollTo(0, 30));
     await page.click('.pn-top button[aria-label="Menu"]');
+    await page.waitForTimeout(550);
+    check('phone: the menu leaves some of the page in view and locks it where it is', await page.evaluate(() => { const r = document.querySelector('.pn-side').getBoundingClientRect(); return r.left === 0 && innerWidth - r.right > 40 && document.documentElement.classList.contains('no-scroll') && scrollY === 30; }));
+    check('phone: it marks this game and the page you are on', await page.evaluate(() => document.querySelector('.pn-g.is-here').textContent === 'Valorant' && /Agents/.test(document.querySelector('.pn-panel .pn-r[aria-current]')?.textContent || '')));
+    check('phone: every game has its icon', await page.evaluate(() => [...document.querySelectorAll('.pn-g img')].length > 10 && [...document.querySelectorAll('.pn-g img')].every(i => i.naturalWidth)));
+    check('phone: only the boxes show beside the pages', await page.evaluate(() => document.elementFromPoint(33, 300).closest('.pn-list') && document.elementFromPoint(120, 300).closest('.pn-panel') && true));
+    const groupOpen = name => page.evaluate(n => { const g = [...document.querySelectorAll('.pn-gh')].find(x => x.querySelector('span:not(.pn-pic)').textContent === n), f = g.nextElementSibling; return g.getAttribute('aria-expanded') === 'true' && f.offsetHeight > 60 && !f.inert; }, name);
+    await page.click('.pn-gh:has-text("Tools")');
     await page.waitForTimeout(450);
-    check('phone: the menu opens on this game and locks the page where it is', await page.evaluate(() => document.querySelector('.pn-side h2').textContent === 'Valorant' && document.documentElement.classList.contains('no-scroll') && scrollY === 30));
-    check('phone: it marks the page you are on', await page.evaluate(() => /Agents/.test(document.querySelector('.pn-side .pn-r[aria-current]')?.textContent || '')));
-    await page.click('.pn-rail button[aria-label="Minecraft"]');
-    check('phone: another game shows its pages without leaving this one', await page.evaluate(() => document.querySelector('.pn-side h2').textContent === 'Minecraft' && location.pathname === '/valorant/agents/'));
+    check('phone: a group opens', await groupOpen('Tools'));
+    await page.click('.pn-gh:has-text("Tools")');
+    await page.waitForTimeout(450);
+    check('phone: and closes', await page.evaluate(() => [...document.querySelectorAll('.pn-gh')].filter(g => /Tools/.test(g.textContent)).every(g => g.nextElementSibling.offsetHeight === 0 && g.nextElementSibling.inert)));
+    await page.click('.pn-allg');
+    await page.waitForTimeout(450);
+    check('phone: All games brings the names back', await page.evaluate(() => /Minecraft/.test(document.elementFromPoint(100, document.querySelector('[aria-label="Show Minecraft pages"]').getBoundingClientRect().top + 26).textContent)));
+    await page.click('[aria-label="Show Minecraft pages"]');
+    await page.waitForTimeout(450);
+    const shows = name => page.evaluate(n => document.querySelector('.pn-cover h2').textContent === n && document.querySelectorAll('.pn-panel a.pn-r').length > 15 && location.pathname === '/valorant/agents/', name);
+    check('phone: an arrow shows that game without leaving this one', await shows('Minecraft'));
+    await page.click('.pn-g a[aria-label="Mobile Legends pages"] img');
+    await page.waitForTimeout(450);
+    check('phone: a box shows another one', await shows('Mobile Legends'));
     await back(page);
     check('phone: Back closes the menu and stays on the page', await openMenu(page) === '' && await page.evaluate(() => location.pathname === '/valorant/agents/' && scrollY === 30));
 
     // It follows the finger: a short pull springs back, a long one closes. Escape and a tap outside close too.
     await page.click('.pn-top button[aria-label="Menu"]');
     await page.waitForTimeout(450);
-    await touchDrag(page, 240, 400, 400, 20, '.pn-pan .pn-scroll', 180);
+    await touchDrag(page, 240, 400, 400, 20, '.pn-panel .pn-scroll', 180);
     await page.waitForTimeout(400);
     check('phone: a short pull leaves the menu open', await openMenu(page) === 'Menu');
-    await touchDrag(page, 300, 400, 404, 12, '.pn-pan .pn-scroll', 60);
+    await touchDrag(page, 300, 400, 404, 12, '.pn-panel .pn-scroll', 60);
     await page.waitForTimeout(500);
     check('phone: a long pull to the left closes it', await openMenu(page) === '');
     await page.click('.pn-top button[aria-label="Menu"]');
@@ -290,37 +308,61 @@ async function gestures() {
     await page.waitForTimeout(300);
     check('phone: Escape closes the menu and the focus is back on its button', await openMenu(page) === '' && await page.evaluate(() => document.activeElement.getAttribute('aria-label') === 'Menu'));
 
-    // The profile, and a group of the bottom bar: a tap outside, a pull and the X close them.
-    await page.click('.pn-top button[aria-label="Profile"]');
+    // The breadcrumb bar: where you are, and it leaves with the page while the top bar stays.
+    check('phone: the breadcrumb names the page', await page.evaluate(() => document.querySelector('.pn-trail [aria-current]').textContent === 'Agents'));
+    await page.evaluate(() => window.scrollTo(0, 200));
+    check('phone: the breadcrumb scrolls away, the top bar stays', await page.evaluate(() => document.querySelector('.pn-second').getBoundingClientRect().bottom < 0 && document.querySelector('.pn-top').getBoundingClientRect().top === 0));
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.click('.is-pin');
+    check('phone: the pin keeps this page', await page.evaluate(() => /agents/.test(localStorage.getItem('pc-nav-pins')) && document.querySelector('.is-pin').getAttribute('aria-pressed') === 'true'));
+    await page.click('.pn-tools button[aria-label^="What\'s new"]');
     await page.waitForTimeout(300);
-    check('phone: the profile opens', await openMenu(page) === 'Profile');
+    check("phone: What's new opens and its count is gone", await openMenu(page) === "What's new" && await page.evaluate(() => !document.querySelector('.pn-tools b')));
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(400);
+
+    // The profile and the More sheet: a tap outside, a pull and the X close them.
+    await page.click('.pn-tools button[aria-label="Profile"]');
+    await page.waitForTimeout(300);
+    check('phone: the profile opens and lists the pin', await openMenu(page) === 'Profile' && await page.evaluate(() => /Agents/.test(document.querySelector('.pn-pin')?.textContent || '')));
     await page.mouse.click(30, 700);
     await page.waitForTimeout(400);
     check('phone: a tap outside closes it', await openMenu(page) === '');
-    await page.click('.pn-dock button:has-text("Tools")');
-    await page.waitForTimeout(350);
-    check('phone: a group of the bottom bar lists its pages', await openMenu(page) === 'Tools' && await page.evaluate(() => document.querySelectorAll('.pn-list a.pn-r').length > 5));
-    await page.click('.pn-dock button[aria-expanded="false"]');
-    await page.waitForTimeout(350);
-    check('phone: another group takes its place', !['', 'Tools'].includes(await openMenu(page)));
-    const box = await (await page.$('.pn-list .pn-head')).boundingBox();
-    await touchDrag(page, 195, box.y + 10, box.y + 40, 20, '.pn-list .pn-head');
+    await page.click('.pn-more');
+    await page.waitForTimeout(450);
+    const parts = () => page.evaluate(() => [...document.querySelectorAll('.pn-sheet h3')].map(h => h.textContent).join());
+    check('phone: More has everything, the articles first', await openMenu(page) === 'More' && await parts() === 'Articles,Tracker,Database,Tools' && await page.evaluate(() => document.querySelector('.pn-sheet [aria-current]')?.textContent === 'Agents'));
+    const only = (name, count) => page.evaluate(([n, c]) => document.querySelector('.pn-sheet h2').textContent === n && document.querySelectorAll('.pn-sheet .pn-scroll a').length === c && !document.querySelector('.pn-sheet h3'), [name, count]);
+    await page.click('button.pn-key:has-text("Tools")');
+    await page.waitForTimeout(450);
+    check('phone: a group of the bottom bar shows only its own pages', await openMenu(page) === 'Tools' && await only('Tools', 9));
+    await page.click('.pn-more');
+    await page.waitForTimeout(450);
+    check('phone: More brings everything back', await openMenu(page) === 'More' && await parts() === 'Articles,Tracker,Database,Tools');
+    await page.click('.pn-more');
+    await page.waitForTimeout(450);
+    check('phone: and closes it', await openMenu(page) === '');
+    await page.click('button.pn-key:has-text("Database")');
+    await page.waitForTimeout(450);
+    check('phone: another group has its own', await openMenu(page) === 'Database' && await only('Database', 6));
+    const box = await (await page.$('.pn-sheet .pn-head')).boundingBox();
+    await touchDrag(page, 195, box.y + 10, box.y + 40, 20, '.pn-sheet .pn-head');
     await page.waitForTimeout(400);
-    check('phone: a short pull leaves the list open', await openMenu(page) !== '');
-    await touchDrag(page, 195, box.y + 10, box.y + 300, 12, '.pn-list .pn-head');
+    check('phone: a short pull leaves the sheet open', await openMenu(page) !== '');
+    await touchDrag(page, 195, box.y + 10, box.y + 400, 12, '.pn-sheet .pn-head');
     await page.waitForTimeout(500);
-    check('phone: a long pull down closes the list', await openMenu(page) === '');
-    check('phone: closing the menus leaves no extra history steps', await page.evaluate(n => history.length <= n + 4 && !history.state?.pcOverlay, historyLen0), 'history state clean');
+    check('phone: a long pull down closes the sheet', await openMenu(page) === '');
+    check('phone: closing the menus leaves no extra history steps', await page.evaluate(n => history.length <= n + 5 && !history.state?.pcOverlay, historyLen0), 'history state clean');
 
     // Search: Back closes it.
-    await page.click('.pn-ask');
+    await page.click('.pn-top button[aria-label="Search"]');
     await page.fill('#search-input', 'jett');
     const rows = await page.$$eval('#search-results .sr-row', r => r.length);
     check('phone: search finds results', rows > 0, rows + ' rows for "jett"');
     await back(page);
     const searchShut = () => page.evaluate(() => getComputedStyle(document.querySelector('#search-overlay')).display === 'none' && !document.body.classList.contains('search-modal-open'));
     check('phone: Back closes search', await searchShut());
-    await page.click('.pn-ask');
+    await page.click('.pn-top button[aria-label="Search"]');
     await page.click('.sp-x');
     await page.waitForTimeout(300);
     check('phone: the X closes search', await searchShut());
@@ -371,11 +413,15 @@ async function gestures() {
     const { page } = await open(ctx, NEW + '/coc/town-hall-18/layouts');
     await page.waitForTimeout(800);
     check('coc phone: layout grid filled in', await page.evaluate(() => document.querySelectorAll('.coc-main img').length > 10));
-    await page.click('.pn-dock button:has-text("Layouts")');
-    await page.waitForTimeout(350);
-    check('coc phone: Layouts lists the Town Halls and marks this one', await page.evaluate(() => document.querySelectorAll('.pn-list .pn-halls a').length > 10 && document.querySelector('.pn-list [aria-current]')?.textContent === 'TH18'));
+    const halls = kind => page.evaluate(k => { const l = [...document.querySelectorAll('.pn-sheet .pn-scroll a')]; return l.length > 10 && l.every(a => a.pathname.includes(k)); }, kind);
+    await page.click('.pn-key:has-text("Layouts")');
+    await page.waitForTimeout(450);
+    check('coc phone: Layouts shows only the layouts and marks this one', await openMenu(page) === 'Layouts' && await halls('/layouts') && await page.evaluate(() => document.querySelector('.pn-sheet [aria-current]')?.textContent === 'TH18'));
+    await page.click('.pn-key:has-text("Armies")');
+    await page.waitForTimeout(450);
+    check('coc phone: Armies shows only the armies', await openMenu(page) === 'Armies' && await halls('/army'));
     await back(page);
-    check('coc phone: Back closes the list', await openMenu(page) === '' && await page.evaluate(() => location.pathname === '/coc/town-hall-18/layouts'));
+    check('coc phone: Back closes the sheet', await openMenu(page) === '' && await page.evaluate(() => location.pathname === '/coc/town-hall-18/layouts'));
     await page.evaluate(() => window.scrollTo(0, 400));
     await page.waitForTimeout(200);
     await page.evaluate(() => window.scrollTo(0, 480));
