@@ -277,8 +277,8 @@ export function Potion() {
 
   return (
     <ToolPage title="Potion Generator" intro="Pick the effects, set their level and time, then copy the command.">
-      <Bench label="Potion maker" className="mb--pin pn" left={<>
-        <div className="mb-stage mk-show pn-stage" ref={stage} style={{ '--wall': `url(${u('/minecrafticons/blocks/nether_bricks.png')})` } as React.CSSProperties}>
+      <Bench label="Potion maker" className="mb--pin ptn" left={<>
+        <div className="mb-stage mk-show ptn-stage" ref={stage} style={{ '--wall': `url(${u('/minecrafticons/blocks/nether_bricks.png')})` } as React.CSSProperties}>
           <div className="mk-item">{type ? <Bottle type={type} hex={hex} /> : s.make === 'cloud' ? <Swirls hex={hex} /> : <img src={icon(picked[0]?.id ?? 'speed')} alt="" />}</div>
           <Tip stage={stage} lines={lines} />
         </div>
@@ -291,7 +291,7 @@ export function Potion() {
         </Command>
       </>}>
         <Group title="Make">
-          <div className="mb-tiles pn-make" style={{ '--cols': 3 } as React.CSSProperties}>
+          <div className="mb-tiles ptn-make" style={{ '--cols': 3 } as React.CSSProperties}>
             {MAKES.map(([id, name]) => {
               const t = typeOf(id);
               return <button key={id} type="button" className="mb-tile" data-make={id} aria-pressed={s.make === id} onClick={() => pickMake(id)}>{t ? <Bottle type={t} hex={hex} /> : id === 'cloud' ? <Swirls hex={hex} /> : <img src={icon('speed')} alt="" />}<span>{name}</span></button>;
@@ -300,27 +300,27 @@ export function Potion() {
           <p className="mb-hint">{s.ver === BEDROCK ? 'Bedrock has no command for your own potion, so this gives the effects.' : MAKES.find(m => m[0] === s.make)![2]}</p>
         </Group>
         <Group title="Effects" acts={picked.length > 1 && <button type="button" onClick={() => set({ fx: {}, order: [] })}>Remove all</button>}>
-          {picked.length > 0 && <ul className="pn-rows">
-            <li className="pn-cols" aria-hidden="true"><span>Level</span><span>Time</span></li>
+          {picked.length > 0 && <ul className="ptn-rows">
+            <li className="ptn-cols" aria-hidden="true"><span>Level</span><span>Time</span></li>
             {picked.map(e => {
               const f = s.fx[e.id];
               return (
                 <li key={e.id} data-fx={e.id}>
                   <img src={icon(e.id)} alt="" /><b>{e.name}</b>
                   <NumBox className="mb-num" min="1" max="255" aria-label={e.name + ' level, 1 to 255'} value={f.lvl} onCommit={v => setFx(e.id, { lvl: Math.min(255, Math.max(1, parseInt(v, 10) || 1)) })} />
-                  {e.inst ? <small>Once</small> : <span className="pn-time">
+                  {e.inst ? <small>Once</small> : <span className="ptn-time">
                     <NumBox className="mb-num" type="text" inputMode="text" aria-label={e.name + ' time, minutes and seconds'} value={f.inf ? '' : mmss(f.sec)} placeholder={f.inf ? 'Forever' : 'm:ss'}
                       onCommit={v => { const t = parseTime(v); if (t > 0) setFx(e.id, { sec: Math.min(1000000, Math.max(0.05, t)), inf: false }); }} />
                     <button type="button" aria-pressed={f.inf} aria-label="Forever" title="Forever" onClick={() => setFx(e.id, { inf: !f.inf })}><svg className="mb-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c-2-2.7-3.6-4-5.4-4a4 4 0 0 0 0 8c1.8 0 3.4-1.3 5.4-4s3.6-4 5.4-4a4 4 0 0 1 0 8c-1.8 0-3.4-1.3-5.4-4z" /></svg></button>
                   </span>}
-                  <button type="button" className="pn-x" aria-label={'Remove ' + e.name} title="Remove" onClick={() => toggle(e.id)}><svg className="mb-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+                  <button type="button" className="ptn-x" aria-label={'Remove ' + e.name} title="Remove" onClick={() => toggle(e.id)}><svg className="mb-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
                 </li>
               );
             })}
           </ul>}
           {type && picked.some(e => s.fx[e.id].lvl > 6) && <p className="mb-hint">The game has no numeral above VI, so its tooltip shows “potion.potency” instead.</p>}
           {BY_CAT.map(([c, label]) => (
-            <div key={c} className="pn-cat" role="group" aria-label={label + ' effects'}>
+            <div key={c} className="ptn-cat" role="group" aria-label={label + ' effects'}>
               <h3>{label}</h3>
               <div className="mb-tiles">
                 {shownIn(s.ver).filter(e => e.cat === c).map(e => <button key={e.id} type="button" className="mb-tile" data-add={e.id} aria-pressed={!!s.fx[e.id]} onClick={ev => toggle(e.id, ev.currentTarget)}><img src={icon(e.id)} alt="" loading="lazy" /><span>{e.name}</span></button>)}
@@ -348,18 +348,18 @@ export function Potion() {
           </Fold>
         </div>
       </Bench>
-      <Ready id="pn-brew" title="Brew it in survival" row cols={[2, 2, 1]} say="First put Nether Wart in a Water Bottle. That Awkward Potion is what nearly all of these start from, with Blaze Powder as the fuel. Pick one to open it above." list={BREWS.map(([name, id, from, item, does, sec, long, strong]) => {
+      <Ready id="ptn-brew" title="Brew it in survival" row cols={[2, 2, 1]} say="First put Nether Wart in a Water Bottle. That Awkward Potion is what nearly all of these start from, with Blaze Powder as the fuel. Pick one to open it above." list={BREWS.map(([name, id, from, item, does, sec, long, strong]) => {
         const e = FX.find(x => x.id === id)!;
         return {
-          name, say: <>{does}<span>{item}{from && ' in ' + from}</span><span className="pn-times">{sec > 0 && <i>{mmss(sec)}</i>}{long ? <i><img src={itemPic('redstone')} alt="With Redstone" />{mmss(long)}</i> : null}{strong && <i><img src={itemPic('glowstone_dust')} alt="With Glowstone Dust" />{'level ' + ROMAN[strong[0]]}{strong[1] ? ', ' + mmss(Math.floor(strong[1])) : ''}</i>}</span></>,
-          pic: <span className="pn-brew"><img src={itemPic(item.toLowerCase().replace(/ /g, '_').replace("'s", ''))} alt="" /><Bottle type={TYPES[0]} hex={name === 'Turtle Master' ? '8d82e6' : e.color} /></span>,
+          name, say: <>{does}<span>{item}{from && ' in ' + from}</span><span className="ptn-times">{sec > 0 && <i>{mmss(sec)}</i>}{long ? <i><img src={itemPic('redstone')} alt="With Redstone" />{mmss(long)}</i> : null}{strong && <i><img src={itemPic('glowstone_dust')} alt="With Glowstone Dust" />{'level ' + ROMAN[strong[0]]}{strong[1] ? ', ' + mmss(Math.floor(strong[1])) : ''}</i>}</span></>,
+          pic: <span className="ptn-brew"><img src={itemPic(item.toLowerCase().replace(/ /g, '_').replace("'s", ''))} alt="" /><Bottle type={TYPES[0]} hex={name === 'Turtle Master' ? '8d82e6' : e.color} /></span>,
           load: () => {
             const more: [string, number][] = name === 'Turtle Master' ? [['slowness', 4], ['resistance', 3]] : [[id, 1]];
             setS(x => ({ ...x, make: 'potion', ver: x.ver === BEDROCK ? 2 : Math.max(x.ver, e.v), color: '', order: more.map(m => m[0]), fx: Object.fromEntries(more.map(([k, lvl]) => [k, { lvl, sec: sec || 180, inf: false }])) }));
           },
         };
       })} />
-      <Notes id="pn-more" title="Change a potion" say="Put one of these in the stand after the potion is made." list={[
+      <Notes id="ptn-more" title="Change a potion" say="Put one of these in the stand after the potion is made." list={[
         [itemPic('redstone'), 'Redstone', 'Makes it last longer. It can’t be longer and stronger at once.'],
         [itemPic('glowstone_dust'), 'Glowstone Dust', 'Makes it level II, for a shorter time.'],
         [itemPic('gunpowder'), 'Gunpowder', 'Makes a splash potion to throw.'],
