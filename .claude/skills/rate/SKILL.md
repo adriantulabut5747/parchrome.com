@@ -279,6 +279,12 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
 - A label typed once for a number that means something else in the next game ("50 copies sold" for 50 missions): take the label from the same data as the number.
 - A new key laid over the switch beside it on phones only (the trailer key over the series switch): compare the boxes of every pair of controls at 360.
 - A `var()` name used for two things (a width and a picture): the second one is silently thrown away. Search the name before using it.
+- A round button that rises out of a bar, cut off by the sheet that opens behind it: the bar has to come over the sheet while it is open.
+- "Scroll to that part" in a sheet too short to scroll: the part stays in the middle. Put it first instead.
+- A phone menu stretched over an upright tablet: half the screen empty, one item alone in its row, a picture blown up past its pixels. Picture every menu at 768 and on a phone held sideways (844x390) too.
+- A panel placed by its own script from a button that has moved: it opens off the left edge. Open every help key after moving a bar.
+- A part sized by the window's height to fill a hole on his PC, which leaves the same hole where the page's width stops it from growing: measure the
+  empty room at 1024x768, 1180x820 and 1280x1024 with the sidebar open too.
 
 ## 4. Rate it
 

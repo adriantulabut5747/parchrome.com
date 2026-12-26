@@ -29,6 +29,7 @@ test('every picture, clip and icon of a lobby exists', () => {
     const files = ['cover', 'calm', 'cups', 'side', 'tex', 'em', ...(g.map ? ['map'] : []), ...g.clips.map((_, i) => 't' + (i + 1)).concat(g.photos.map((_, i) => String(i + 1))).flatMap(f => [f, f + '-m', f + '-s'])];
     for (const f of files) assert.ok(here(`${g.key}/${f}.webp`), `${g.key}/${f}.webp`);
     assert.ok(here(g.key + '/calm.mp4'));
+    assert.ok(g.clips.length + g.photos.length >= 8, g.key + ': eight pictures for the row in the banner');
     for (const c of g.clips) assert.match(c[2], /^[\w-]{11}$/);
     for (const [name, share, x, y, s] of g.cups) assert.ok(share > 0 && share <= 100 && x + s <= g.sheet[0] && y + s <= g.sheet[1], `${g.key}: ${name}`);
     assert.deepEqual(g.cups.map(c => c[1]), g.cups.map(c => c[1]).sort((a, b) => a - b), g.key + ': rarest first');

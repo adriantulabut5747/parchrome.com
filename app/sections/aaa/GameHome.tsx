@@ -7,7 +7,7 @@ import { startTransition, useEffect, useRef, useState, type CSSProperties, type 
 import { gameNav } from '~/shell/nav';
 import { withBase } from '~/shell/paths';
 import { day } from './Checked';
-import { HomeGallery, pic } from './HomeGallery';
+import { HomeGallery, pic, type Roll } from './HomeGallery';
 import type { GuideCard } from './Lobby';
 import SHOPS from './shops.json';
 import { fullRows, wall } from './slide';
@@ -26,6 +26,9 @@ export interface HomeGame {
   /** The size of cups.webp, and the achievements in it: name, share of players, place. */ sheet: number[]; cups: [string, number, number, number, number][]; /** Which of those pictures stands for a tool. */ icons: Record<string, Spot>;
 }
 
+/** Loads a picture and unpacks it, so it can be shown without a wait. */
+const unpack = (src: string) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
+
 /** One achievement picture out of the sheet, whatever size it is shown at. */
 function Cup({ g, at: [x, y, s] }: { g: HomeGame; at: Spot }) {
   const [w, h] = g.sheet, p = (v: number) => +(v * 100).toFixed(3) + '%';
@@ -40,11 +43,17 @@ const Rows = ({ name, n, min, gap, first = false, children }: { name: string; n:
 
 // ---------- the banner ----------
 
-/** The clip behind the banner. The next game's lies over the last one until it is fully in. */
-function Film({ g, go, state }: { g: HomeGame; go: boolean; state: (on: boolean) => void }) {
-  const [films, set] = useState([{ n: 0, g }]), top = films.at(-1)!;
-  if (top.g !== g) set([...films.slice(-1), { n: top.n + 1, g }]);
-  return <div className="tga-art">{films.map(f => <Clip key={f.n} g={f.g} fade={f.n > 0} go={go} state={f === top ? state : undefined} done={() => set(l => l.filter(x => x.n >= f.n))} />)}</div>;
+/** The clip behind the banner, or the photo picked in the row under it. The next one lies over the last until it is fully in. */
+function Film({ g, photo, go, state }: { g: HomeGame; photo: string; go: boolean; state: (on: boolean) => void }) {
+  const [films, set] = useState([{ n: 0, g, photo }]), top = films.at(-1)!;
+  if (top.g !== g || top.photo !== photo) set([...films.slice(-1), { n: top.n + 1, g, photo }]);
+  return (
+    <div className="tga-art">{films.map(f => {
+      const done = () => set(l => l.filter(x => x.n >= f.n));
+      return f.photo ? <img key={f.n} className="is-new" src={pic(f.g.key, f.photo)} alt="" decoding="sync" onAnimationEnd={done} />
+        : <Clip key={f.n} g={f.g} fade={f.n > 0} go={go} state={f === top ? state : undefined} done={done} />;
+    })}</div>
+  );
 }
 function Clip({ g, fade, go, state, done }: { g: HomeGame; fade: boolean; go: boolean; state?: (on: boolean) => void; done: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -76,8 +85,9 @@ function Needs({ g, end }: { g: HomeGame; end: ReactNode }) {
   );
 }
 
-function Banner({ g, games, pick, picked, roll }: { g: HomeGame; games: HomeGame[]; pick?: (key: string) => void; picked: string; roll: RefObject<(() => void) | null> }) {
-  const box = useRef<HTMLElement>(null), [seen, see] = useState(false), [stop, setStop] = useState(false), [runs, setRuns] = useState(false), go = seen && !stop;
+function Banner({ g, games, pick, picked, roll }: { g: HomeGame; games: HomeGame[]; pick?: (key: string) => void; picked: string; roll: Roll }) {
+  const box = useRef<HTMLElement>(null), [seen, see] = useState(false), [stop, setStop] = useState(false), [runs, setRuns] = useState(false);
+  const [asked, ask] = useState({ g, file: '' }), [shown, show] = useState(asked), photo = asked.g === g ? asked.file : '', big = shown.g === g ? shown.file : '', go = seen && !stop && !big;
   const first = useRef(g), turned = useRef(false); if (g !== first.current) turned.current = true; // the words slide in when the game changes, not as the page opens
   useEffect(() => {
     const calm = matchMedia('(prefers-reduced-motion: reduce)'), obey = () => setStop(calm.matches || !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData);
@@ -85,11 +95,18 @@ function Banner({ g, games, pick, picked, roll }: { g: HomeGame; games: HomeGame
     const eye = new IntersectionObserver(([e]) => see(e.isIntersecting), { threshold: 0.1 }); eye.observe(box.current!);
     return () => { eye.disconnect(); calm.removeEventListener('change', obey); };
   }, []);
+  // the key answers at once, the photo comes when it is unpacked
+  useEffect(() => {
+    let live = true;
+    void (asked.file ? unpack(pic(asked.g.key, asked.file)) : Promise.resolve()).then(() => live && show(asked));
+    return () => { live = false; };
+  }, [asked]);
+  const clips = Math.max(1, 8 - g.photos.length); // eight in the row: the trailer and seven photos, or both trailers where there are fewer photos
   const trailer = (c: string) => <button type="button" className={'aa-key tga-tr ' + c} onClick={() => roll.current?.()}><Icon n="play" /><span>Watch the trailer</span><small>{g.clips[0][1]}</small></button>;
-  const on = go && runs;
+  const on = go && runs && !photo;
   return (
     <header className="tga-ban" ref={box} data-turned={turned.current || undefined}>
-      <div className="tga-back" /><Film g={g} go={go} state={setRuns} />
+      <div className="tga-back" /><Film g={g} photo={big} go={go} state={setRuns} />
       <div className="tga-body">
         {games.length > 1 && <Seg className="tga-pickg" label="Which game" items={games.map(x => [x.key, x.tab ?? x.name] as const)} value={picked} pick={k => pick?.(k)} />}
         <div className="tga-say" key={g.key}>
@@ -102,8 +119,12 @@ function Banner({ g, games, pick, picked, roll }: { g: HomeGame; games: HomeGame
           {trailer('is-phone')}
         </div>
       </div>
+      <div className="tga-strip" role="group" aria-label="Trailer and photos" key={g.key}>
+        {g.clips.slice(0, clips).map(([name], i) => <button key={name} type="button" aria-label={'Watch the trailer: ' + name} title={name} onClick={() => roll.current?.(i)}><img src={pic(g.key, `t${i + 1}-s`)} alt="" width="360" height="203" loading="lazy" decoding="async" /><Icon n="play" /></button>)}
+        {g.photos.slice(0, 8 - clips).map((name, i) => { const file = String(i + 1), at = photo === file; return <button key={name} type="button" aria-pressed={at} aria-label={'Photo: ' + name} title={name} onPointerEnter={() => void unpack(pic(g.key, file))} onClick={() => ask({ g, file: at ? '' : file })}><img src={pic(g.key, file + '-s')} alt="" width="360" height="203" loading="lazy" decoding="async" /></button>; })}
+      </div>
       <Needs g={g} end={trailer('is-pc')} />
-      <button type="button" className="tga-stop" aria-label={on ? 'Pause the video' : 'Play the video'} title={on ? 'Pause the video' : 'Play the video'} onClick={() => { setStop(on); if (on) setRuns(false); }}><Icon n={on ? 'pause' : 'play'} /></button>
+      <button type="button" className="tga-stop" aria-label={on ? 'Pause the video' : 'Play the video'} title={on ? 'Pause the video' : 'Play the video'} onClick={() => { ask({ g, file: '' }); setStop(on); if (on) setRuns(false); }}><Icon n={on ? 'pause' : 'play'} /></button>
     </header>
   );
 }
@@ -120,7 +141,7 @@ const Cups = ({ g }: { g: HomeGame }) => (
   </section>
 );
 
-function Below({ g, home, guides, skip, roll }: { g: HomeGame; home: string; guides: readonly GuideCard[]; skip: readonly string[]; roll: RefObject<(() => void) | null> }) {
+function Below({ g, home, guides, skip, roll }: { g: HomeGame; home: string; guides: readonly GuideCard[]; skip: readonly string[]; roll: Roll }) {
   const tools = !g.map ? [] : (gameNav[home.slice(1)]?.groups ?? []).find(x => x.name === 'Tools')?.pages.filter(p => p.link && !p.soon && !skip.includes(p.link)) ?? [];
   const [hours, all] = g.hours, numbers = [...g.facts, [hours + ' hours', 'to finish the story'], [all + ' hours', 'to do everything'], [g.languages + ' languages', 'on Steam'], ['Controller', g.controller + ' support']];
   return (
@@ -150,13 +171,13 @@ export interface GameHomeProps {
   /** The day the facts were read, and where. */ checked: string; sources: (key: string) => readonly Source[];
 }
 export function GameHome({ games, at = games[0].key, pick, home, guides, skip, checked, sources }: GameHomeProps) {
-  const next = games.find(x => x.key === at) ?? games[0], [g, setG] = useState(next), [low, setLow] = useState(next), roll = useRef<(() => void) | null>(null), tapped = useRef(false);
+  const next = games.find(x => x.key === at) ?? games[0], [g, setG] = useState(next), [low, setLow] = useState(next), roll = useRef<Roll['current']>(null), tapped = useRef(false);
   // the switch answers at once; the banner turns when its two pictures are in, and the page below once the banner has turned
   useEffect(() => {
     if (next === low && next === g) return;
     if (!tapped.current) { setG(next); setLow(next); return; } // the game kept on this device, as the page opens
     let live = true, t = 0;
-    const load = ['calm', 'cover'].map(f => { const i = new Image(); i.src = pic(next.key, f); return i.decode().catch(() => {}); });
+    const load = ['calm', 'cover'].map(f => unpack(pic(next.key, f)));
     void Promise.race([Promise.all(load), new Promise(r => setTimeout(r, 600))]).then(() => { if (!live) return; setG(next); t = window.setTimeout(() => startTransition(() => setLow(next)), isCalm() ? 0 : 420); });
     return () => { live = false; clearTimeout(t); };
   }, [next]); // eslint-disable-line react-hooks/exhaustive-deps

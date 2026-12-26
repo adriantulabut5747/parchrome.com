@@ -8,12 +8,14 @@ import { around, look, stride } from './slide';
 import { Icon, isCalm } from './ui';
 
 export const pic = (key: string, file: string) => withBase(`/aaa/home/${key}/${file}.webp`);
+/** Filled in by the gallery: goes to a trailer, the first one if none is named, and plays it. */
+export type Roll = RefObject<((clip?: number) => void) | null>;
 /** The trailers are t1 and t2, the photos 1, 2, 3…; each has a middle size (-m, 1120 wide) and a small one (-s, 360). */
 const shotsOf = (g: HomeGame) => [...g.clips.map(([name, len, id], i) => ({ name, len, id, file: 't' + (i + 1) })), ...g.photos.map((name, i) => ({ name, len: '', id: '', file: String(i + 1) }))];
 /** Loaded and unpacked, or a quarter of a second at most: a picture is never awaited longer than that. */
 const ready = (img?: HTMLImageElement | null) => Promise.race([img ? img.decode().catch(() => {}) : undefined, new Promise(r => setTimeout(r, 250))]);
 
-export function HomeGallery({ g, roll }: { g: HomeGame; /** Filled in here: goes to the first trailer and plays it. */ roll: RefObject<(() => void) | null> }) {
+export function HomeGallery({ g, roll }: { g: HomeGame; roll: Roll }) {
   const shots = shotsOf(g), n = shots.length, clips = g.clips.length;
   const [on, setOn] = useState(0), [play, setPlay] = useState(-1), [view, setView] = useState(-1);
   const [near, setNear] = useState(() => new Set([0, 1, n - 1])); // whose big picture is on the page
@@ -45,7 +47,7 @@ export function HomeGallery({ g, roll }: { g: HomeGame; /** Filled in here: goes
 
   // the two on each side are fetched and unpacked before they are needed
   useEffect(() => { const t = setTimeout(() => want(...[-2, -1, 1, 2].map(d => (on + d + n) % n)), 500); return () => clearTimeout(t); }, [on]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { roll.current = () => { stage.current?.scrollIntoView({ block: 'center', behavior: isCalm() ? 'auto' : 'smooth' }); void go(0, true); }; });
+  useEffect(() => { roll.current = (clip = 0) => { stage.current?.scrollIntoView({ block: 'center', behavior: isCalm() ? 'auto' : 'smooth' }); void go(clip, true); }; });
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   const down = (e: Press) => {

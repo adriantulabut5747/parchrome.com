@@ -15,18 +15,18 @@
 .tga .tga-h > img { flex: none; width: auto; height: 50px; max-width: 46%; margin-block: -6px; object-fit: contain; }
 .tga .tga-cup { flex: none; display: block; width: 58px; height: 58px; border-radius: 9px; box-shadow: 0 0 0 3px #0d0e10, 0 0 0 4px var(--line); }
 
-/* ---------- the banner: a small cover with the shops and the facts at the top left, the clip at the right, the PC list at the foot ---------- */
+/* ---------- the banner: the cover with the shops and the facts at the left, the clip at the right, the PC list at the foot ---------- */
 .tga-ban { --w: clamp(180px, 12.3cqw, 280px); --tx: clamp(336px, 22cqw, 460px); --gap: clamp(20px, 1.5cqw, 32px); --words: calc(var(--side) + var(--w) + var(--gap) + var(--tx)); position: relative; overflow: clip; }
 .tga-back { position: absolute; inset: 0; background: var(--t); mask: linear-gradient(#000 50%, transparent 94%); }
 .tga-back::after { content: ''; position: absolute; inset: 0; background: var(--pat) 0 0 / cover; opacity: 0.34; mask: linear-gradient(90deg, rgba(0, 0, 0, 0.26) calc(var(--words) - 40px), #000 calc(var(--words) + 130px)); }
 .tga-art { position: absolute; overflow: hidden; pointer-events: none; }
-.tga .tga-art video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--x) 50%; }
+.tga .tga-art :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--x, 50%) 50%; }
 .tga .tga-art .is-new { animation: tga-film 0.7s ease both; }
 @keyframes tga-film { from { opacity: 0; } }
 @keyframes tga-in { from { opacity: 0; transform: translateY(12px); } }
 .tga-body { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-inline: var(--side); }
 .tga-say { position: relative; z-index: 2; display: grid; grid-template-columns: var(--w) var(--tx); column-gap: var(--gap); }
-.tga-ban[data-turned] .tga-say > * { animation: tga-in 0.5s var(--lb-ease) both; }
+.tga-ban[data-turned] :is(.tga-say > *, .tga-strip) { animation: tga-in 0.5s var(--lb-ease) both; }
 .tga-cover { align-self: start; aspect-ratio: 2 / 3; border-radius: 9px; overflow: hidden; background: #000; box-shadow: 0 0 0 4px #0c0c0e, 0 0 0 5px var(--a), 0 26px 46px -16px #000; }
 .tga-cover img { width: 100%; height: 100%; object-fit: cover; }
 .tga-tx { display: flex; flex-direction: column; justify-content: space-between; gap: 11px; min-width: 0; }
@@ -41,6 +41,13 @@
 .tga-fx dl div { display: grid; grid-template-columns: 6.7em minmax(0, 1fr); gap: 10px; padding: 0.17em 0; }
 .tga-fx dt { color: var(--soft); }
 .tga-fx dd { color: #eceded; }
+/* the trailer and the first photos, in one row above the PC list; on a PC only */
+.tga-strip { display: none; }
+.tga .tga-strip button { position: relative; min-width: 0; aspect-ratio: 16 / 9; border-radius: 7px; overflow: hidden; background: #0e0f11; box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.18s; }
+.tga-strip img { width: 100%; height: 100%; object-fit: cover; }
+.tga .tga-strip button:hover { box-shadow: 0 0 0 2px #7d818c; }
+.tga .tga-strip button[aria-pressed='true'] { box-shadow: 0 0 0 2px #0a0a0b, 0 0 0 4px var(--a); }
+.tga .tga-strip .aa-i { position: absolute; left: calc(50% - 13px); top: calc(50% - 13px); width: 26px; height: 26px; padding: 7px; border-radius: 50%; background: rgba(6, 7, 8, 0.82); fill: #fff; stroke: none; }
 .tga .aa-key.tga-tr { min-height: 38px; padding: 0 14px 0 12px; font-size: 12.5px !important; letter-spacing: 0; text-transform: none; }
 .tga .tga-tr .aa-i { width: 14px; height: 14px; fill: currentColor; stroke: none; }
 .tga .tga-tr small { font-size: 12.5px; font-weight: 600; color: #b6b9c2; }
@@ -66,24 +73,43 @@
 .tga-need.is-live li p { animation: tga-in 0.42s var(--lb-ease); }
 
 /* On a PC the banner is one screen tall and the PC list is its last row, so the list always ends at the bottom of the screen,
-   like the live strip of the Valorant and Minecraft lobbies. The page starts 48px under the top bar's lower edge. */
+   like the live strip of the Valorant and Minecraft lobbies. The page starts 48px under the top bar's lower edge.
+   The cover takes about a seventh of the page, less where the screen is low: --w then divides what is left between the page's
+   start, the switch of a series, the row of photos (--row) and the list with its heading and foot. */
 @media (min-width: 971px) {
-  .tga-ban { display: flex; flex-direction: column; min-height: calc(100vh - var(--topbar-height, 38px)); padding: 48px 0 30px; }
-  .tga-body { padding-block: var(--head-top) 16px; }
+  .tga-ban { --tabs: 0px; --row: 0px; --air: 11px; --c: 14.6cqw; --w: min(clamp(150px, var(--c), 400px), (100vh - var(--topbar-height, 38px) - 48px - var(--head-top) - 158px - var(--tabs) - var(--row) - var(--air)) / 1.5); --tx: clamp(326px, 24cqw, 520px); --gap: clamp(20px, 1.7cqw, 36px); display: flex; flex-direction: column; min-height: calc(100vh - var(--topbar-height, 38px)); padding: 48px 0 30px; }
+  .tga-ban:has(> .tga-body > .tga-pickg) { --tabs: 52px; }
+  .tga-body { flex: 1 0 auto; justify-content: center; padding-block: var(--head-top) 16px; }
+  .tga-tx { justify-content: flex-start; gap: clamp(8px, 1.7vh, 20px); }
+  .tga h1 { font-size: clamp(21px, 1.75cqw, 38px); }
+  .tga h1.is-long { font-size: clamp(18px, 1.45cqw, 31px); }
+  .tga-fx { gap: clamp(6px, 1vh, 12px); font-size: clamp(13px, 0.85cqw, 17.5px); }
   .tga-back { top: 48px; }
-  .tga-art { inset: 48px 0 70px calc(var(--words) - 11cqw); mask: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05) 5cqw, rgba(0, 0, 0, 0.2) 9cqw, rgba(0, 0, 0, 0.46) 13cqw, rgba(0, 0, 0, 0.76) 17cqw, rgba(0, 0, 0, 0.94) 21cqw, #000 24cqw), linear-gradient(#000 72%, rgba(0, 0, 0, 0.84) 80%, rgba(0, 0, 0, 0.46) 90%, rgba(0, 0, 0, 0.13) 96%, transparent); mask-composite: intersect; }
+  .tga-art { inset: 48px 0 70px calc(var(--words) - 11cqw); mask: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05) 5cqw, rgba(0, 0, 0, 0.2) 9cqw, rgba(0, 0, 0, 0.46) 13cqw, rgba(0, 0, 0, 0.76) 17cqw, rgba(0, 0, 0, 0.94) 21cqw, #000 24cqw), linear-gradient(#000 72%, rgba(0, 0, 0, 0.84) 80%, rgba(0, 0, 0, 0.46) 90%, rgba(0, 0, 0, 0.13) 96%, transparent); mask-composite: intersect; clip-path: inset(0 0 0 2px); /* or its left edge shows as a hairline when the page is zoomed */ }
   .tga .tga-pickg { order: 1; min-height: 38px; padding: 3px; }
   .tga .tga-pickg button { min-height: 32px; }
-  .tga-need { margin-top: auto; }
   .tga .tga-tr.is-phone { display: none; }
   .tga .tga-stop { top: 68px; }
 }
-@media (min-width: 971px) and (max-height: 710px) {
-  .tga-ban { --w: 164px; padding-bottom: 22px; }
-  .tga-body { gap: 10px; padding-bottom: 12px; }
-  .tga-fx dl div { padding: 0; }
-  .tga-tx { gap: 8px; }
+/* the row of photos, where the screen is tall enough for it; its first picture is the trailer, so the trailer's key goes */
+@media (min-width: 971px) and (min-height: 711px) {
+  .tga-ban { --n: 8; --row: calc((100cqw - 2 * var(--side) - (var(--n) - 1) * 10px) / var(--n) * 9 / 16); --air: 44px; }
+  .tga-strip { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px; margin: 0 var(--side) 24px; }
+  .tga .tga-tr.is-pc { display: none; }
+  @container aa (max-width: 1240px) { .tga-ban { --n: 6; } .tga-strip > :nth-child(n + 7) { display: none; } }
+  @container aa (max-width: 940px) { .tga-ban { --n: 5; } .tga-strip > :nth-child(n + 6) { display: none; } }
 }
+/* a low screen: the words stand closer together */
+@media (min-width: 971px) and (max-height: 800px) {
+  .tga-ban { padding-bottom: 22px; }
+  .tga-body { gap: 10px; padding-bottom: 12px; }
+  .tga-fx { gap: 5px; }
+  .tga-fx dl { padding-top: 4px; }
+  .tga-fx dl div { padding: 0; }
+  .tga-tx { gap: 7px; }
+}
+/* a square or upright window: a bigger cover, and the banner ends with its words instead of at the bottom of the screen */
+@media (min-width: 971px) and (max-aspect-ratio: 3/2) { .tga-ban { --c: 19cqw; min-height: 0; } }
 /* no room beside the words: the clip goes above them, and fades out under the cover */
 @media (max-width: 970px) {
   .tga-ban { --w: 150px; --tx: minmax(0, 1fr); padding-bottom: 14px; }
