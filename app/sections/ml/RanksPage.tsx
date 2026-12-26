@@ -106,7 +106,7 @@ export function RanksPage() {
       </section>
 
       <section className="mb-sec" aria-labelledby="rsH">
-        <Head id="rsH" title={`Who wins in ${MARKS[Math.max(4, tier)].name}.`} sub={(tier < 4 ? 'The game gives numbers from Epic up. ' : '') + 'The hero with the best win rate in each lane.'} action={<a className="mb-key" href={toolLink('hero-stats')}>All hero stats</a>} />
+        <Head id="rsH" title={`Best win rates in ${MARKS[Math.max(4, tier)].name}.`} sub={(tier < 4 ? 'The game gives numbers from Epic up. ' : '') + 'The hero with the best win rate in each lane.'} action={<a className="mb-key" href={toolLink('hero-stats')}>All hero stats</a>} />
         <ul className="rs-heroes">{heroes.map(([l, i]) => (
           <li key={l.k}><a className="mb-box" href={heroLink(i)}><img key={i} src={splash(i)} alt="" width="460" height="460" loading="lazy" decoding="async" /><span><b>{H[i].n}</b><small><LaneIco n={l.k} />{l.k}<i className="mb-num">{win(i, data).toFixed(1)}%</i></small></span></a></li>
         ))}</ul>

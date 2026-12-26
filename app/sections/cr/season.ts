@@ -21,32 +21,42 @@ export function season(now: number) {
 // Swap it, art/season.webp and BALANCE below by hand each season. Until then a new season shows its number and countdown only.
 export const SEASON: { n: number; name: string; events: { name: string; runs: [string, string][] }[] } = {
   n: 90, name: 'Fight the Holiday Spirit',
+  // Neighbours in this list get different colours, so put events that run together next to each other.
   events: [
     { name: 'C.H.A.O.S Draft', runs: [['2026-12-07', '2026-12-21']] },
-    { name: 'Legends of C.H.A.O.S', runs: [['2026-12-21', '2027-01-04']] },
     { name: 'Naughty or Nice', runs: [['2026-12-14', '2026-12-25']] },
     { name: 'Clashmas Lights', runs: [['2026-12-15', '2026-12-25']] },
     { name: 'Daily Puzzles', runs: [['2026-12-11', '2026-12-18'], ['2026-12-25', '2027-01-01']] },
+    { name: 'Legends of C.H.A.O.S', runs: [['2026-12-21', '2027-01-04']] },
     { name: 'Album Event', runs: [['2026-12-25', '2027-01-04']] },
   ],
 };
 // Supercell prints days, not hours. The events turn over with the season, at 08:00 UTC.
 const turn = (d: string) => Date.parse(d + 'T08:00:00Z');
+const printed = (t: number) => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
-/** The events that are on or still to come: ending soonest first, then starting soonest. Bars are in % of the season. */
-export function events(now: number) {
-  const s = season(now), start = s.end - s.days * DAY, x = (t: number) => ((t - start) / (s.end - start)) * 100;
-  const far = (t: number) => Math.round((day(t) - day(now)) / DAY), soon = (n: number) => (n < 1 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`);
-  if (s.n !== SEASON.n) return [];
-  return SEASON.events.flatMap(e => {
-    const runs = e.runs.map(r => r.map(turn)), next = runs.find(r => r[1] > now);
-    if (!next) return [];
-    const on = next[0] <= now, n = far(next[on ? 1 : 0]);
-    return [{ name: e.name, on, at: next[on ? 1 : 0], when: on ? (n > 1 ? `${n} days left` : 'Ends ' + soon(n)) : 'Starts ' + soon(n), bars: runs.map(([a, b]) => ({ left: x(a), width: x(b) - x(a), on: a <= now && b > now })) }];
-  }).sort((a, b) => +b.on - +a.on || a.at - b.at);
+/**
+ * SEASON as a calendar: weeks of seven days, and in each week the events as bars. A bar covers the days `from` up to, not with, `to`,
+ * and `lane` is its line under the dates. `now` is null until the page knows the time: then nothing is on, over or today.
+ */
+export function calendar(now: number | null) {
+  const runs = SEASON.events.flatMap((e, i) => e.runs.map(r => ({ name: e.name, hue: i % 3, a: turn(r[0]), b: turn(r[1]) }))).sort((x, y) => x.a - y.a);
+  const { end, days } = season(runs[0].a), start = end - days * DAY, nth = (t: number) => Math.round((t - start) / DAY);
+  const today = now == null ? -1 : Math.round((day(now) - (start - 8 * 36e5)) / DAY); // the day the visitor's own calendar shows
+  return Array.from({ length: days / 7 }, (_, w) => {
+    const first = w * 7, lanes: number[] = [];
+    return {
+      days: Array.from({ length: 7 }, (_, i) => ({ date: new Date(start + (first + i) * DAY).getUTCDate(), at: Math.sign(first + i - today) })),
+      bars: runs.flatMap(r => {
+        const from = Math.max(nth(r.a), first) - first, to = Math.min(nth(r.b), first + 7) - first;
+        if (from >= to) return [];
+        const free = lanes.findIndex(l => l <= from), lane = free < 0 ? lanes.length : free;
+        lanes[lane] = to;
+        return [{ name: r.name, hue: r.hue, from, to, lane, on: now != null && r.a <= now && r.b > now, over: now != null && r.b <= now, when: `${printed(r.a)} to ${printed(r.b)}` }];
+      }),
+    };
+  });
 }
-/** How far the season is, in %. */
-export const through = (now: number) => { const s = season(now); return 100 - ((s.end - now) / (s.days * DAY)) * 100; };
 
 // The newest balance update, from Supercell's own notes. Swap the four lines when a new one lands.
 export const BALANCE = {

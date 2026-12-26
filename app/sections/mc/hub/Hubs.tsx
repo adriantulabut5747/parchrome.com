@@ -30,7 +30,7 @@ const GROUPS: { name: string; tools: Tool[] }[] = [
     { href: '/minecraft/tools/coordinates', icon: '/minecrafticons/items/compass_00.png', name: 'Coordinates', desc: 'Overworld to Nether, plus slime chunks' },
     { href: '/minecraft/tools/circle', icon: '/minecrafticons/items/map.png', name: 'Pixel Circle', desc: 'Circles, spheres and domes, block by block' },
     { href: '/minecraft/tools/beacon', icon: '/minecrafticons/blocks/beacon.png', name: 'Beacon Colour', desc: 'The glass that comes closest to your colour' },
-    { href: '/minecraft/tools/anvil', icon: '/minecrafticons/items/enchanted_book.png', name: 'Anvil Optimizer', desc: 'The cheapest order to put your books on' },
+    { href: '/minecraft/tools/anvil', icon: '/minecrafticons/items/anvil.png', name: 'Anvil Optimizer', desc: 'The cheapest order to put your books on' },
     { href: '/minecraft/tools/repair', icon: '/minecrafticons/items/diamond_pickaxe.png', name: 'Repair Calculator', desc: 'Every way to repair your gear, by cost' },
   ] },
   { name: 'Skins and servers', tools: [

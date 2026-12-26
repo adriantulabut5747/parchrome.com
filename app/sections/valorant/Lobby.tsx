@@ -1,683 +1,305 @@
-// /valorant/: the Valorant lobby. Ported from valorant-lobby.js (v3, Nov 1 2026, Adrian: "upgrade it your way").
-// 1. Hero: the act from /valorant-weapons.json (daily feed). Live strip: the act's weeks + NA's top 3 (the Ranked
-//    leaderboard call).
-// 2. Player search: opens the player page /valorant/player/<name>-<tag>.
-// 3. Map pool (Worker type=queue): tall slices, the pointed one opens up (CSS).
-// 4. Agents: valorant-roster.json, newest first. The hero's agent select (one agent centred, < > to step) + the
-//    roster with a role filter.
-// 5. Ranked: a card per rank (keys = the ranks page's ?r=) + Top of the ladder (Worker type=leaderboard).
-// 6. Buy menu: valorant-weapons.json in the game's four columns. 7. Tools: the list from game-nav.json.
-// 8. Pro scene: events (vlr.orlandomm.net) + news (VLR's RSS via the Worker).
-// Real numbers only (Adrian): a source that fails says so, never a hand-typed stand-in.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import type { ImgHTMLAttributes, ReactNode } from 'react';
+// /valorant/: the lobby. The banner is the game's own agent select: all thirty faces, and the picked one stands in a place, alive (Stage.tsx).
+// Under it every page, the ranked queue and the leaderboard, a buy menu, an aim lab and the pro matches. What is live comes from live.ts.
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
+import articles from '~/data/articles.json';
+import { gameNav } from '~/shell/nav';
+import { agentBySlug, agents, pic } from './agents';
 import { u, vars } from './format';
-import gameNav from '~/data/game-nav.json';
-import { playerHref } from './Leaderboard';
-import { JettSays } from './Section';
-import './pool.css';
+import { LOOKS, placeOf } from './idle';
+import { cardArt, playerHref } from './Leaderboard';
+import { got, live, useArmory, useEvents, useLadder, useMatches, useNews, usePool, useResults, type Act, type Ev, type Gun, type Ladder, type Load, type Match } from './live';
+import { mapBySlug, mapPic, maps } from './maps';
+import { cutOf, Stage } from './Stage';
+import './lobby.css';
 
-const API = 'https://parchrome-valorant.adriantulabut5747.workers.dev/api/valorant';
-const api = (type: string, q?: Record<string, string>) => API + '?type=' + type + (q ? '&' + new URLSearchParams(q) : '');
-const getJSON = <T,>(url: string, ms = 6000): Promise<T> =>
-  fetch(url, { signal: AbortSignal.timeout(ms) }).then(r => (r.ok ? r.json() : Promise.reject(new Error(url + ' ' + r.status))));
-const shared = <T,>(url: string): Promise<T> => (window.pcJSON ? (window.pcJSON(u(url)) as Promise<T>) : getJSON<T>(u(url)));
-const rankIcon = (tier: number) => (tier >= 3 && tier <= 27 ? u(`/images/valorant/ranks/${tier}.webp`) : '');
-const day = (iso: string | number, o: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric', year: 'numeric' }) => {
-  const d = new Date(iso);
-  return isNaN(+d) ? '' : d.toLocaleDateString(undefined, o);
-};
 const en = (n: number) => n.toLocaleString('en-US');
-const pad = (n: number) => String(n).padStart(2, '0');
-
-/** A picture that takes itself away when it doesn't load (the old onerror="this.remove()"). */
-function Pic(props: ImgHTMLAttributes<HTMLImageElement>) {
-  const [gone, setGone] = useState(false);
-  return gone ? null : <img alt="" {...props} onError={() => setGone(true)} />;
+const rankPic = (tier: number) => u(`/images/valorant/ranks/${tier}.webp`);
+const date = (t: number | string, o: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' }) => { const d = new Date(t); return isNaN(+d) ? '' : d.toLocaleDateString('en-US', o); };
+const Arrow = () => <svg className="vb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+const Out = ({ href, children, className }: { href: string; children: ReactNode; className?: string }) => <a className={className} href={href} target="_blank" rel="noopener">{children}</a>;
+/** A picture from another site, which takes itself away when it doesn't load. */
+function Pic({ src, className, width, height }: { src?: string; className?: string; width: number; height: number }) {
+  const [lost, setLost] = useState('');
+  return src && /^https:\/\//.test(src) && lost !== src ? <img className={className} src={src} alt="" width={width} height={height} loading="lazy" decoding="async" onError={() => setLost(src)} /> : null;
 }
-/* the last pool the queue gave, so a failed check can still show real (dated) maps */
-const POOL_KEY = 'vl-pool';
-interface SavedPool { names: string[]; t: number }
-function savedPool(): SavedPool | null {
-  try {
-    const s = JSON.parse(localStorage.getItem(POOL_KEY) || 'null');
-    return s && Array.isArray(s.names) && s.names.length && s.names.every((n: unknown) => typeof n === 'string') && typeof s.t === 'number' ? s : null;
-  } catch {
-    return null;
-  }
+const Head = ({ id, title, sub, children }: { id: string; title: string; sub?: ReactNode; children?: ReactNode }) => (
+  <header className="vb-head"><div><h2 className="vb-h2" id={id}>{title}</h2>{sub && <p>{sub}</p>}</div>{children}</header>
+);
+const Key = ({ href, children }: { href: string; children: ReactNode }) => <a className="vb-key" href={u(href)}>{children}<Arrow /></a>;
+
+// ---------- banner ----------
+const CAST = [...agents].reverse(); // newest first
+/** Days while it is far away, hours and minutes on the last day. */
+const until = (ms: number) => (ms >= 1728e5 ? `${Math.floor(ms / 864e5)} days` : `${Math.floor(ms / 36e5)}h ${Math.floor(ms / 6e4) % 60}m`);
+/** The time, moving on every half minute; 0 in the built page. */
+function useClock() {
+  const [t, set] = useState(0);
+  useEffect(() => { set(Date.now()); const i = setInterval(() => set(Date.now()), 3e4); return () => clearInterval(i); }, []);
+  return t;
 }
-const Empty = ({ children }: { children: ReactNode }) => <p className="vl-empty">{children}</p>;
-const Out = ({ href, children, cls }: { href: string; children: ReactNode; cls?: string }) => <a className={cls} href={href} target="_blank" rel="noopener">{children}</a>;
 
-interface Act { name: string; ep?: string; start: string; end: string }
-interface Gun { id: string; name: string; shop: string; cost: number; icon?: string }
-interface Agent { slug: string; name: string; role: string; ac?: string; ac2?: string; released?: string; patch?: string; origin?: string; bio?: string; ab?: Array<[string, string]> }
-interface Player { rank: number; name?: string; tag?: string; tier: number; rr: number; wins?: number; card?: string }
-interface Tool { name: string; link: string; sub?: string; icon?: string; soon?: boolean }
-/* the nav's Tools group, as a list like /coc/'s and /minecraft/'s */
-const TOOLS = (gameNav.valorant.groups.find(g => g.name === 'Tools')?.pages as Tool[]).filter(p => p.link && !p.soon);
-interface Ev { id: string; name: string; status: string; dates?: string; prizepool?: string; country?: string; img?: string }
-interface News { title: string; date: string; link: string }
-interface Board { rows: Array<[number, string]>; count: Record<number, number>; rr: Record<number, number>; all: number }
-type Load<T> = T | null | 'fail'; // null = still loading
-
-const COLUMNS = [['Sidearms'], ['SMGs', 'Shotguns'], ['Assault Rifles', 'Rifles'], ['Sniper Rifles', 'Heavy Weapons']];
-const KEY_NAME: Record<string, string> = { C: 'Ability', Q: 'Ability', E: 'Signature', X: 'Ultimate' };
-const ROLES = ['Duelist', 'Initiator', 'Controller', 'Sentinel'];
-const STAIRS: Array<[string, string, number, string]> = [
-  ['iron', 'Iron', 3, '#a7aaa7'],
-  ['bronze', 'Bronze', 6, '#c19a6b'],
-  ['silver', 'Silver', 9, '#cfd5d5'],
-  ['gold', 'Gold', 12, '#eccf56'],
-  ['platinum', 'Platinum', 15, '#5fc0cf'],
-  ['diamond', 'Diamond', 18, '#c69ad6'],
-  ['ascendant', 'Ascendant', 21, '#6ae2af'],
-  ['immortal', 'Immortal', 24, '#e2577f'],
-  ['radiant', 'Radiant', 27, '#ffffaa'],
-];
-const TIERS: Array<[number, string]> = [[27, 'Radiant'], [26, 'Immortal 3'], [25, 'Immortal 2'], [24, 'Immortal 1']];
-const BIG = /^(VCT|Valorant (Masters|Champions))\b/; // Riot's own circuit, as VLR names it
-const EV = 'https://vlr.orlandomm.net/api/v1/events?page=1&region=all&status=';
-
-export function Lobby() {
-  const [act, setAct] = useState<Act | null>(null);
-  const [now, setNow] = useState(0);
-  const [patch, setPatch] = useState('');
-  const [guns, setGuns] = useState<Load<{ cols: string[][]; shops: Record<string, Gun[]> }>>(null);
-  const [shop, setShop] = useState('');
-  const [status, setStatus] = useState<{ msg: string; err: boolean }>({ msg: '', err: false });
-  const [pool, setPool] = useState<Load<string[]>>(null);
-  const [poolTry, setPoolTry] = useState(0);
-  const [poolBusy, setPoolBusy] = useState(false);
-  const [poolSaved, setPoolSaved] = useState<SavedPool | null>(null);
-  const [roster, setRoster] = useState<Load<Agent[]>>(null);
-  const [board, setBoard] = useState<Load<Board>>(null);
-  const [top3, setTop3] = useState<Player[]>([]);
-  const [role, setRole] = useState(''); // '' = all
-  const [events, setEvents] = useState<Load<Ev[]>>(null);
-  const [news, setNews] = useState<Load<News[]>>(null);
-  const nameRef = useRef<HTMLInputElement>(null);
-  const tagRef = useRef<HTMLInputElement>(null);
-
-  /* 3. map pool (the Maps pages ask the same queue); its own effect so Try again can ask again */
-  useEffect(() => {
-    let live = true;
-    setPoolBusy(true);
-    getJSON<{ data?: Array<{ mode_id: string; maps?: Array<{ enabled: boolean; map: { name: string } }> }> }>(api('queue', { region: 'na' }))
-      .then(j => {
-        const comp = (j.data || []).find(m => m.mode_id === 'competitive');
-        const names = (comp?.maps || []).filter(m => m.enabled).map(m => m.map.name).sort();
-        if (!names.length) throw new Error('no competitive queue');
-        if (!live) return;
-        setPool(names);
-        try { localStorage.setItem(POOL_KEY, JSON.stringify({ names, t: Date.now() })); } catch { /* private mode: no memory, still fine */ }
-      })
-      .catch(err => {
-        if (!live) return;
-        setPool('fail');
-        setPoolSaved(savedPool());
-        console.warn('Map pool unavailable:', err);
-      })
-      .finally(() => live && setPoolBusy(false));
-    return () => {
-      live = false;
-    };
-  }, [poolTry]);
-
-  useEffect(() => {
-    let live = true;
-    const fail = (what: string) => (err: unknown) => console.warn(what + ' unavailable:', err);
-
-    /* sections rise in as they scroll into view (Nov 1 2026, Adrian: "more alive"); no observer or reduced motion = shown as is */
-    let io: IntersectionObserver | null = null;
-    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      io = new IntersectionObserver(
-        es => es.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            io!.unobserve(e.target);
-          }
-        }),
-        { rootMargin: '0px 0px -60px 0px' },
-      );
-      document.querySelectorAll('.vl-sec').forEach(s => {
-        s.classList.add('vl-rise');
-        io!.observe(s);
-      });
-    }
-
-    /* 1. the act clock + 6. buy menu (one file) */
-    shared<{ acts?: Act[]; patch?: { branch?: string }; guns?: Gun[] }>('/valorant-weapons.json')
-      .then(d => {
-        if (!live) return;
-        const t = Date.now();
-        const a = (d.acts || []).find(x => Date.parse(x.start) <= t && t < Date.parse(x.end));
-        if (a) {
-          setAct(a);
-          setNow(t);
-        }
-        if (d.patch && d.patch.branch) setPatch('· Patch ' + d.patch.branch);
-        const list = d.guns || [];
-        if (!list.length) throw new Error('no guns');
-        // the game's buy screen: a shop the file adds later joins the last column
-        const shops: Record<string, Gun[]> = {};
-        list.forEach(g => (shops[g.shop] = shops[g.shop] || []).push(g));
-        const cols = COLUMNS.map(c => c.filter(s => shops[s]));
-        Object.keys(shops).filter(s => !COLUMNS.flat().includes(s)).forEach(s => cols[cols.length - 1].push(s));
-        setGuns({ cols, shops });
-        setShop(cols.flat()[0]);
-      })
-      .catch(err => {
-        if (!live) return;
-        setGuns('fail');
-        fail('Act / patch / guns')(err);
-      });
-
-    /* 4. agents (valorant-roster.json, release order) */
-    shared<Agent[]>('/valorant-roster.json')
-      .then(r => {
-        if (!r.length) throw new Error('empty roster');
-        if (!live) return;
-        setRoster(r.slice().reverse()); // the file is in release order: newest first
-      })
-      .catch(err => {
-        if (!live) return;
-        setRoster('fail');
-        fail('Agents')(err);
-      });
-
-    /* 5. Top of the ladder: thresholds[].start_index = the place a tier starts at (Radiant first), so the gap to the
-       next one is that tier's size; the last runs to the end of the board. Same maths as the ranks page. */
-    getJSON<{ thresholds?: Array<{ tier?: { id: number }; start_index: number; threshold: number }>; total: number; players?: Player[] }>(api('leaderboard', { region: 'na' }))
-      .then(j => {
-        if (!live) return;
-        const th = (j.thresholds || [])
-          .map(t => ({ id: Number(t.tier && t.tier.id), start: Number(t.start_index), rr: Number(t.threshold) }))
-          .filter(t => Number.isFinite(t.id) && Number.isFinite(t.start))
-          .sort((a, b) => a.start - b.start);
-        const base = th.length ? th[0].start : 1;
-        const count: Record<number, number> = {};
-        const rr: Record<number, number> = {};
-        th.forEach((t, i) => {
-          count[t.id] = Math.max(0, th[i + 1] ? th[i + 1].start - t.start : Number(j.total) - (t.start - base));
-          rr[t.id] = t.rr;
-        });
-        setTop3((j.players || []).filter(p => Number.isFinite(p.rank)).slice(0, 3));
-        const rows = TIERS.filter(([id]) => Number.isFinite(count[id]));
-        if (!rows.length) throw new Error('no tiers');
-        setBoard({ rows, count, rr, all: rows.reduce((n, [id]) => n + count[id], 0) || 1 });
-      })
-      .catch(err => {
-        if (!live) return;
-        setBoard('fail');
-        fail('Top of the ladder')(err);
-      });
-
-    /* 8. pro scene: events + news */
-    Promise.all([getJSON<{ data?: Ev[] }>(EV + 'ongoing', 5000), getJSON<{ data?: Ev[] }>(EV + 'upcoming', 5000)])
-      .then(([on, up]) => {
-        // Riot's circuit first, then what's running now: the feed alone fills the list with small cups
-        const evs = [...(on.data || []), ...(up.data || [])].sort((a, b) => +BIG.test(b.name) - +BIG.test(a.name)).slice(0, 5);
-        if (!evs.length) throw new Error('no events');
-        if (live) setEvents(evs);
-      })
-      .catch(err => {
-        if (!live) return;
-        setEvents('fail');
-        fail('Events')(err);
-      });
-    // news: VLR sends no CORS header, so the Worker fetches the feed
-    fetch(api('news'), { signal: AbortSignal.timeout(6000) })
-      .then(r => (r.ok ? r.text() : Promise.reject(new Error('news ' + r.status))))
-      .then(xml => {
-        const doc = new DOMParser().parseFromString(xml, 'text/xml');
-        const items = [...doc.querySelectorAll('item')].slice(0, 3);
-        if (!items.length) throw new Error('empty feed');
-        const txt = (el: Element, t: string) => el.querySelector(t)?.textContent?.trim() || '';
-        const list = items.map(it => {
-          const link = txt(it, 'link');
-          return { title: txt(it, 'title'), date: day(txt(it, 'pubDate')), link: /^https:\/\//.test(link) ? link : 'https://www.vlr.gg/news' };
-        });
-        if (live) setNews(list);
-      })
-      .catch(err => {
-        if (!live) return;
-        setNews('fail');
-        fail('News')(err);
-      });
-
-    return () => {
-      live = false;
-      io?.disconnect();
-    };
-  }, []);
-
-  // the live card's clock ticks once a second until the act ends
-  useEffect(() => {
-    if (!act) return;
-    const end = Date.parse(act.end);
-    const t = setInterval(() => {
-      const n = Date.now();
-      setNow(n);
-      if (n >= end) clearInterval(t);
-    }, 1000);
-    return () => clearInterval(t);
-  }, [act]);
-
-  function find(e: React.FormEvent) {
+function Find() {
+  const name = useRef<HTMLInputElement>(null), tag = useRef<HTMLInputElement>(null), [said, say] = useState('');
+  const go = (e: FormEvent) => {
     e.preventDefault();
-    const name = nameRef.current!.value.trim();
-    const tag = tagRef.current!.value.trim().replace(/^#/, '');
-    if (!/^[\p{L}\p{N} _.-]{3,16}$/u.test(name) || !/^[\p{L}\p{N}]{3,5}$/u.test(tag)) {
-      setStatus({ msg: 'A Riot ID is a name of 3-16 characters and a tag of 3-5 letters or numbers.', err: true });
-      return;
-    }
-    location.href = playerHref({ name, tag });
-  }
-
-  const actName = act ? (act.ep ? act.ep + ' ' : '') + act.name : '';
-  const list = Array.isArray(roster) ? roster : null;
-  const ladder = board && board !== 'fail' ? board : null;
-
+    // a whole ID pasted into the first box works too
+    const [n, t = tag.current!.value.trim().replace(/^#/, '')] = name.current!.value.trim().split('#').map(x => x.trim());
+    if (!/^[\p{L}\p{N} _.-]{3,16}$/u.test(n) || !/^[\p{L}\p{N}]{3,5}$/u.test(t)) return say('A Riot ID is a name of 3 to 16 characters and a tag of 3 to 5 letters or numbers.');
+    location.href = playerHref({ name: n, tag: t });
+  };
   return (
-    <>
-      <Hero roster={roster} patch={patch} actName={actName} status={status} nameRef={nameRef} tagRef={tagRef} find={find}>
-        <LiveStrip act={act} name={actName} now={now} top3={top3} wait={board === null} />
-      </Hero>
-      <Sec id="vlPoolTitle" title="Competitive map pool" more={['/valorant/maps/', 'Every map']} jett={pool !== 'fail' ? "These are the maps in ranked right now, checked live. Open one for its callouts and site guides. Learn them fast, I won't wait."
-        : poolSaved ? "Riot's not picking up, so this is the last pool I saw. Probably still right. Probably."
-        : "Riot's not picking up. Doesn't matter, every map's still open. Go learn them."}>
-        {pool === 'fail' && poolSaved && (
-          <p className="vl-pool-note" role="status">
-            <span>Live check failed. Showing the ranked pool as of <b>{day(poolSaved.t, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</b>.</span>
-            <button type="button" className="vl-pool-retry" onClick={() => setPoolTry(n => n + 1)} disabled={poolBusy}>{poolBusy ? 'Checking…' : 'Try again'}</button>
-          </p>
-        )}
-        <div className="vl-pool" id="vlPool" aria-busy={poolBusy}>
-          {pool === 'fail' && !poolSaved ? (
-            <div className="vl-pool-down" role="status">
-              <div className="vl-pool-ghost" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map(i => <i key={i} />)}</div>
-              <div className="vl-pool-msg">
-                <p className="vl-pool-tag">Offline</p>
-                <h3>The live map pool isn't answering</h3>
-                <p>Riot's queue didn't reply, so we can't say which maps are in ranked right now. Every map still has its callouts and site guides.</p>
-                <div className="vl-pool-acts">
-                  <button type="button" className="vl-key vl-key--red" onClick={() => setPoolTry(n => n + 1)} disabled={poolBusy}>{poolBusy ? 'Checking…' : 'Try again'}</button>
-                  <a className="vl-key" href={u('/valorant/maps/')}>Every map</a>
-                </div>
-              </div>
-            </div>
-          ) : (
-            (pool === 'fail' ? poolSaved?.names : pool)?.map((n, i) => {
-              const slug = n.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-              return (
-                <a key={n} className="vl-map" href={u('/valorant/maps/' + slug)} style={vars({ '--i': i })}>
-                  <img src={u(`/images/valorant/maps/${slug}-card.webp`)} alt="" width={720} height={405} loading={i ? 'lazy' : undefined} decoding="async" />
-                  <Pic className="vl-map-mini" src={u(`/images/valorant/maps/${slug}-minimap.webp`)} width={160} height={160} loading="lazy" decoding="async" />
-                  <span className="vl-map-n">{pad(i + 1)}</span>
-                  <span className="vl-map-txt"><b>{n}</b><span>Callouts and site guides</span></span>
-                </a>
-              );
-            })
-          )}
-        </div>
-      </Sec>
-      <Sec id="vlRosterTitle" title="Agents guides and lineups" more={['/valorant/agents/', 'Every agent']} jett="All agents, newest first. Pick a role to narrow it down. Open one for abilities and lore. Start with me, obviously.">
-        {roster === 'fail' ? (
-          <Empty>The agent list didn't load. <a href={u('/valorant/agents/')}>Every agent</a></Empty>
-        ) : (
-          <div className="va">
-            <div className="va-f" id="vlRoleTabs" role="group" aria-label="Role">
-              {['', ...ROLES].map(r => (
-                <button key={r} type="button" aria-pressed={r === role} data-role={r} onClick={() => setRole(r)}>
-                  {r && <img src={u(`/images/valorant/agents/role-${r.toLowerCase()}.webp`)} alt="" width={16} height={16} />}
-                  {r ? r + 's' : 'All'}<small>{list?.filter(a => !r || a.role === r).length}</small>
-                </button>
-              ))}
-            </div>
-            <div className="vl-roster" id="vlRoster" key={role} aria-busy={!list}>
-              {list?.filter(a => !role || a.role === role).map(a => (
-                <a key={a.slug} href={u('/valorant/agents/' + a.slug)} style={vars({ '--ac': a.ac ?? '#2a2c35' })}>
-                  <span><img src={u(`/images/valorant/agents/${a.slug}-icon.webp`)} alt="" width={160} height={160} loading="lazy" decoding="async" />{a === list[0] && <i>New</i>}<img className="vl-role" src={u(`/images/valorant/agents/role-${a.role.toLowerCase()}.webp`)} alt={a.role} width={16} height={16} loading="lazy" /></span>
-                  <b>{a.name}</b>
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-      </Sec>
-      <Sec id="vlRankedTitle" title="Ranked ladder" more={['/valorant/ranks', 'How ranks work']} jett="Tap a rank to see how RR works and who you can queue with. Radiant's the top step. Come find me there.">
-        <div className="vk">
-          <ol className="vk-ranks" id="vlStairs">
-            {STAIRS.map(([key, name, t, c]) => (
-              <li key={key}>
-                <a className="vl-box" href={u('/valorant/ranks?r=' + key)} style={vars({ '--rc': c })}>
-                  <img src={rankIcon(t)} alt="" width={128} height={128} loading="lazy" decoding="async" />
-                  <b>{name}</b>
-                  <small>{t === 27 ? 'Top 500' : '3 tiers'}</small>
-                </a>
-              </li>
-            ))}
-          </ol>
-          <div className="vl-box vk-board">
-            <header>
-              <h3>Top of the ladder</h3>
-              {ladder && <p><Live /> NA, <b id="vlBoardN">{en(ladder.all)}</b> players</p>}
-              <a className="vl-key" href={u('/valorant/leaderboard')}>Full leaderboard</a>
-            </header>
-            {board === 'fail' ? (
-              <Empty>The live leaderboard isn't answering right now.</Empty>
-            ) : (
-              <>
-                <div className="vk-split" id="vlSplit" aria-hidden="true">{ladder?.rows.map(([id]) => <i key={id} data-t={id} style={{ flexGrow: ladder.count[id] }} />)}</div>
-                <ol className="vk-tiers" id="vlLadder">
-                  {(ladder?.rows || TIERS).map(([id, name]) => (
-                    <li key={id}>
-                      <img src={rankIcon(id)} alt="" width={128} height={128} loading="lazy" decoding="async" />
-                      <span>
-                        <b>{name}</b>
-                        <small>{ladder ? `${en(ladder.count[id])} players` : '\u00a0'}{ladder && <em> · {((ladder.count[id] / ladder.all) * 100).toFixed(1)}%</em>}</small>
-                        <small>{ladder && Number.isFinite(ladder.rr[id]) ? `From ${ladder.rr[id]} RR` : '\u00a0'}</small>
-                      </span>
-                    </li>
-                  ))}
-                </ol>
-              </>
-            )}
-          </div>
-        </div>
-      </Sec>
-      <Sec id="vlGunsTitle" title="Buy menu" more={['/valorant/weapons', 'Compare guns']} jett="Every gun with its price. Open one for damage, kill times and every skin it has. Don't save all round for an Op and die first.">
-        {/* phones: the shops become tabs over one grid */}
-        <div className="vl-tabs vl-shop-tabs" id="vlShopTabs" role="tablist" aria-label="Shop">
-          {guns && guns !== 'fail' && guns.cols.flat().map(s => (
-            <button key={s} type="button" className="vl-tab" role="tab" aria-selected={s === shop} data-shop={s} onClick={() => setShop(s)}>{s}<i>{guns.shops[s].length}</i></button>
-          ))}
-        </div>
-        <div className="vl-buy" id="vlGuns">
-          {guns === 'fail' ? (
-            <Empty>The weapon list didn't load. <a href={u('/valorant/weapons')}>Weapons</a></Empty>
-          ) : (
-            guns?.cols.filter(c => c.length).map((c, i) => (
-              <div key={i} className="vl-col">
-                {c.map(s => (
-                  <div key={s} className={s === shop ? 'vl-shop is-on' : 'vl-shop'} data-shop={s} style={vars({ '--n': guns.shops[s].length })}>
-                    <h3 className="vl-label">{s}</h3>
-                    {guns.shops[s].map(g => (
-                      <a key={g.id} className="vl-gun" href={u('/valorant/weapons?w=' + encodeURIComponent(g.id))}>
-                        <span className="vl-gun-pic">{/^https:\/\//.test(g.icon || '') && <Pic src={g.icon} loading="lazy" decoding="async" />}</span>
-                        <b>{g.name}</b><span className="vl-cost">{g.cost ? en(Number(g.cost)) : 'Free'}</span>
-                      </a>
-                    ))}
-                  </div>
-                ))}
-              </div>
-            ))
-          )}
-        </div>
-      </Sec>
-      <Sec id="vlToolsTitle" title="Valorant tools" jett="Design your crosshair, convert your sens, or draw art for chat. A new crosshair won't fix your aim, though.">
-        <ol className="vl-tl" id="vlTools">
-          {TOOLS.map(p => (
-            <li key={p.link}>
-              <a className="vl-tl-row" href={u(p.link)}>
-                {p.icon && <img src={u(p.icon)} alt="" width={40} height={40} loading="lazy" decoding="async" />}
-                <b>{p.name}</b><span>{p.sub || ''}</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </Sec>
-      <Sec id="vlSceneTitle" title="Pro scene" last jett="The big events come first, then the newest stories from VLR.gg. Open one to catch up. One day they'll all be about me.">
-        <div className="vn">
-          <div className="vl-box ve">
-            <div className="ve-row ve-head" aria-hidden="true"><span>Event</span><span>Country</span><span>Dates</span><span>Prize pool</span><span>Status</span></div>
-            <ol id="vlEvents" aria-busy={!events}>
-              {events === 'fail' ? (
-                <Empty>The events list isn't answering right now. <Out href="https://www.vlr.gg/events">VLR.gg events</Out></Empty>
-              ) : (
-                events?.map((ev, i) => <EventRow key={i} ev={ev} />)
-              )}
-            </ol>
-            <Out cls="vl-key" href="https://www.vlr.gg/events">All events</Out>
-          </div>
-          <header className="vn-head"><h3>Latest news</h3><Out cls="vl-key" href="https://www.vlr.gg/news">More news</Out></header>
-          <div className="vn-news" id="vlNews" aria-busy={!news}>
-            {news === 'fail' ? (
-              <Empty>The news feed isn't answering right now. <Out href="https://www.vlr.gg/news">VLR.gg news</Out></Empty>
-            ) : (
-              news?.map((n, i) => <Out key={n.link + i} cls="vl-box" href={n.link}><b>{n.title}</b><small>VLR.gg{n.date && ' · ' + n.date}</small></Out>)
-            )}
-          </div>
-        </div>
-      </Sec>
-    </>
+    <form className="vb-find" role="search" noValidate onSubmit={go}>
+      <div>
+        <input ref={name} type="text" aria-label="Riot ID" placeholder="Riot ID" maxLength={22} autoComplete="off" autoCapitalize="none" spellCheck={false} onInput={() => say('')} />
+        <span aria-hidden="true">#</span>
+        <input ref={tag} type="text" aria-label="Tag" placeholder="Tag" maxLength={6} autoComplete="off" autoCapitalize="none" spellCheck={false} onInput={() => say('')} />
+        <button type="submit">Search</button>
+      </div>
+      <p role="status">{said}</p>
+    </form>
   );
 }
 
-/** A lobby band: the title with Jett's line, and its "see all" key. */
-function Sec({ id, title, jett, more, last, children }: { id: string; title: string; jett: string; more?: [string, string]; last?: boolean; children: ReactNode }) {
+/** One of the four live cards. Without `big` it is still asking. */
+const Card = ({ href, label, big, small, art, children }: { href: string; label: string; big?: ReactNode; small?: ReactNode; art?: ReactNode; children?: ReactNode }) => (
+  <a href={href} className={big ? '' : 'is-wait'}>{art && <span className="vb-card-art">{art}</span>}{children}<dt>{label}</dt><dd key={big ? 'in' : 'wait'}><b>{big || '\u00a0'}</b><small>{small || '\u00a0'}</small></dd></a>
+);
+function Strip({ act, ladder, pool, matches }: { act: Load<Act>; ladder: Load<Ladder>; pool: ReturnType<typeof usePool>; matches: Load<Match[]> }) {
+  const now = useClock(), a = got(act), one = got(ladder)?.top[0], p = got(pool), m = got(matches)?.[0], first = p && mapBySlug.get(p.names[0].toLowerCase());
+  const left = a && now ? Math.max(0, Date.parse(a.end) - now) : 0, to = m?.utc && now ? Date.parse(m.utc) - now : 0;
   return (
-    <section className={last ? 'vl-sec vl-sec--last' : 'vl-sec'} aria-labelledby={id}>
-      <header className="vl-sh">
-        <div>
-          <h2 className="ct-title" id={id}>{title}</h2>
-          <JettSays>{jett}</JettSays>
+    <dl className="vb-strip">
+      <Card href={u('/valorant/ranks')} label={a ? `${a.ep ?? ''} ${a.name}`.trim() : 'This act'} big={a ? until(left) : act && 'Ranks'} small={a ? 'Until ranks reset' : 'From Iron to Radiant'}><img className="vb-card-ico" src={rankPic(27)} alt="" width={128} height={128} /></Card>
+      <Card href={one?.name ? playerHref(one) : u('/valorant/leaderboard')} label={ladder === 'fail' ? 'Player rankings' : 'First in North America'} big={one ? <span className="vb-name">{one.name || 'Secret Agent'}</span> : ladder && 'Leaderboards'} small={one ? `${en(one.rr)} RR` : 'Top players by region'} art={<Pic src={cardArt(one?.card, 'wideart')} width={452} height={128} />} />
+      <Card href="#ranked" label="Ranked map pool" big={p ? `${p.names.length} maps` : pool && 'Maps'} small={p ? p.names.slice(0, 2).join(', ') + ' and more' : 'Callouts and site guides'} art={<img src={u(mapPic(`${first?.slug ?? 'ascent'}-card.webp`))} alt="" width={720} height={405} />} />
+      <Card href="#pro" label={m && live(m) ? 'Pro match on now' : matches && !m ? 'Pro scene' : 'Next pro match'} big={m ? (live(m) ? 'Live' : to > 0 ? until(to) : 'Starting') : matches && 'Pro teams'} small={m ? m.teams.map(t => t.name).join(' v ') : 'Rosters and results'}>{m && <span className="vb-card-vs">{m.teams.map(t => <Pic key={t.name} src={t.logo} width={64} height={64} />)}</span>}</Card>
+    </dl>
+  );
+}
+
+function Banner(live: Parameters<typeof Strip>[0]) {
+  const [slug, setSlug] = useState(CAST[0].slug), a = agentBySlug.get(slug)!, grid = useRef<HTMLDivElement>(null);
+  const kit = ['C', 'Q', 'E', 'X'].flatMap(k => a.abilities.find(x => x.key === k) ?? []);
+  const move = (e: KeyboardEvent) => {
+    const row = getComputedStyle(grid.current!).gridTemplateColumns.split(' ').length, by = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: row, ArrowUp: -row }[e.key];
+    if (!by) return;
+    e.preventDefault();
+    const i = (CAST.findIndex(x => x.slug === slug) + by + CAST.length) % CAST.length;
+    setSlug(CAST[i].slug); (grid.current!.children[i] as HTMLElement).focus();
+  };
+  return (
+    <section className="vb-top" aria-labelledby="vbT" style={vars({ '--light': LOOKS[slug]?.light ?? '#f3efec' })}>
+      <Stage slug={slug} />
+      <div className="vb-in">
+        <h1 className="vb-t" id="vbT">Clutch or <br /><em>get carried</em></h1>
+        <p className="vb-line">Pick an agent, or look up any player by Riot ID.</p>
+        <div className="vb-pick" ref={grid} role="radiogroup" aria-label="Agents, newest first" onKeyDown={move}>
+          {CAST.map(x => (
+            <button key={x.slug} type="button" role="radio" aria-checked={x.slug === slug} aria-label={x.name} title={x.name} tabIndex={x.slug === slug ? 0 : -1} style={vars({ '--place': LOOKS[x.slug]?.place ?? x.c1 })}
+              onClick={() => setSlug(x.slug)} onPointerEnter={() => { new Image().src = cutOf(x.slug); }}><img src={u(pic(x.slug + '-icon.webp'))} alt="" width={160} height={160} /></button>
+          ))}
         </div>
-        {more && <a className="vl-key" href={u(more[0])}>{more[1]}</a>}
-      </header>
-      {children}
+        <div className="vb-who" aria-live="polite">
+          <div key={slug}><b>{a.name}</b><a href={u('/valorant/agents/' + slug)}><img src={u(pic(`role-${a.role.toLowerCase()}.webp`))} alt="" width={16} height={16} /><span>{a.role}<i>, see all abilities</i></span><Arrow /></a></div>
+          <ul key={slug + 'k'}>{kit.map(x => <li key={x.key} title={x.name}><img src={u(pic(`${slug}-${x.key.toLowerCase()}.webp`))} alt={x.name} width={96} height={96} /><kbd aria-hidden="true">{x.key}</kbd></li>)}</ul>
+        </div>
+        <Find />
+      </div>
+      <Strip {...live} />
     </section>
   );
 }
 
-/* ---- 1 + 2 + 4: the hero ---- */
-// One agent centred over their own name art; < > (or the arrow keys, or a swipe) step through the roster newest
-// first, and the card on the right + the hero's light follow. No autoplay: it only moves when you ask.
-function Hero({ roster, patch, actName, status, nameRef, tagRef, find, children }: {
-  roster: Load<Agent[]>; patch: string; actName: string; status: { msg: string; err: boolean };
-  nameRef: React.RefObject<HTMLInputElement | null>; tagRef: React.RefObject<HTMLInputElement | null>; find: (e: React.FormEvent) => void; children: ReactNode;
-}) {
-  const [view, setView] = useState({ at: 0, dir: '', n: 0 }); // n counts the steps, so the figure enters again each time
-  const heroRef = useRef<HTMLElement>(null);
-  const figRef = useRef<HTMLDivElement>(null);
-  const linesRef = useRef<HTMLElement>(null);
-  const x0 = useRef<number | null>(null);
-  const list = Array.isArray(roster) ? roster : null;
-  const n = list?.length || 0;
-  const show = (i: number, dir: string) => setView(v => ({ at: (i + n) % n, dir, n: v.n + 1 }));
-  const art = (a: Agent, kind: string) => u(`/images/valorant/agents/${a.slug}${kind}.webp`);
-  const at = view.at;
-  const a = list?.[at];
-  const prev = list?.[(at - 1 + n) % n];
-  const next = list?.[(at + 1) % n];
+// ---------- every page ----------
+const GROUPS = gameNav.valorant.groups!.filter(g => g.pages.length);
+const HEADS: Record<string, string> = { Tracker: 'cypher', Database: 'sova', Tools: 'killjoy' }; // who stands on each heading
+/** An agent's face in the middle of a heading's end. */
+function Face({ slug }: { slug: string }) {
+  const { head: [x, y], place } = LOOKS[slug], cut = placeOf(slug);
+  return <span className="vb-pages-art" style={vars({ '--place': place, '--x': cut.x - x, '--y': cut.y - y, '--w': cut.w })}><img src={cutOf(slug)} alt="" width={cut.w} height={cut.h} loading="lazy" /></span>;
+}
+const thumb = (link = '') => articles.articles.find(a => link === `/articles/${a.game}/${a.id}`)?.image.replace(/(\/valorant\/maps\/[a-z-]+)\.webp$/, '$1-card.webp'); // a map has a small copy
+const Pages = () => (
+  <section className="vb-sec" aria-labelledby="vbP">
+    <Head id="vbP" title="All Valorant pages" />
+    <div className="vb-pages vb-box">
+      {GROUPS.map(g => (
+        <div key={g.name} className={'is-' + g.name.toLowerCase()}>
+          <h3>{HEADS[g.name] && <Face slug={HEADS[g.name]} />}<img src={u(g.img!)} alt="" width={36} height={36} />{g.name}<small>{g.pages.length} pages</small></h3>
+          <ul>{g.pages.map(p => { const shot = thumb(p.link), row = <>{shot ? <img className="vb-thumb" src={u(shot)} alt="" width={1600} height={900} loading="lazy" /> : p.icon && <img src={u(p.icon)} alt="" width={26} height={26} loading="lazy" />}<span><b>{p.name}</b>{p.sub && !shot && <small>{p.sub}</small>}</span></>; return <li key={p.name}>{p.soon ? <span>{row}</span> : <a href={u(p.link!)}>{row}</a>}</li>; })}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+);
 
-  // the contour lines sit behind the name art: hand its box to their mask. Layout size + the drawn centre, so the
-  // name's entrance zoom doesn't skew it.
-  const cutName = () => {
-    const t = figRef.current?.querySelector<HTMLElement>('.vh-bgtxt');
-    const lines = linesRef.current;
-    if (!t || !lines) return;
-    const f = lines.getBoundingClientRect();
-    const r = t.getBoundingClientRect();
-    const w = t.offsetWidth;
-    const h = t.offsetHeight;
-    lines.style.cssText = `--nm:${t.style.getPropertyValue('--m')};--nx:${r.left + r.width / 2 - f.left - w / 2}px;--ny:${r.top + r.height / 2 - f.top - h / 2}px;--nw:${w}px;--nh:${h}px`;
-  };
-  useLayoutEffect(() => {
-    if (!prev || !next) return;
-    [prev, next].forEach(x => (new Image().src = art(x, ''))); // warm the neighbours so the next press is instant
-    cutName();
-  }, [view, list]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (!list) return;
-    const ro = new ResizeObserver(cutName);
-    ro.observe(heroRef.current!);
-    return () => ro.disconnect();
-  }, [list]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const facts = a ? ([['Joined', day(a.released || '')], ['Patch', a.patch]] as Array<[string, string | undefined]>).filter(([, v]) => v) : [];
-  const slot = Object.fromEntries(a?.ab || []);
+// ---------- ranked ----------
+type Place = (typeof maps)[number];
+/** A map's picture: the small copy where that is enough. */
+const shot = (m: Place, sizes?: string) => ({ src: u(mapPic(m.slug + '-card.webp')), srcSet: sizes && `${u(mapPic(m.slug + '-card.webp'))} 720w, ${u(mapPic(m.slug + '.webp'))} 1600w`, sizes, alt: '', width: 720, height: 405, decoding: 'async' as const });
+const WIDE = '(max-width: 600px) 240px, 1200px';
+/** One map large, and all of them in a row under it. A picked one sweeps in over the last, once its picture is here. */
+function MapPool({ list }: { list: Place[] }) {
+  const [slug, setSlug] = useState(''), [under, setUnder] = useState(''), m = list.find(x => x.slug === slug) ?? list[0], old = list.find(x => x.slug === under);
   return (
-    <header
-      className={roster === 'fail' ? 'vh is-bare' : 'vh'}
-      id="vlHero"
-      aria-labelledby="vlTitle"
-      ref={heroRef}
-      style={a ? vars({ '--ac': a.ac || '#3d2c44', '--ac2': a.ac2 || '#15161a' }) : undefined}
-      onKeyDown={e => {
-        if (!list || (e.target as Element).closest('input') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-        e.preventDefault();
-        show(at + (e.key === 'ArrowRight' ? 1 : -1), e.key === 'ArrowRight' ? 'next' : 'prev');
-      }}
-    >
-      {/* the contour lines + motes behind everything */}
-      <div className="vh-fx" aria-hidden="true"><i ref={linesRef} /><i /></div>
-      {/* .vh-main: nothing on desktop (display: contents); phones: the stage + copy fill one screen */}
-      <div className="vh-main">
-        <div
-          className="vh-stage"
-          id="vlStage"
-          aria-roledescription="carousel"
-          aria-label="Agents, newest first"
-          // touch: swipe the stage sideways (a mouse drag is left alone)
-          onPointerDown={e => { if (list) x0.current = e.pointerType === 'mouse' ? null : e.clientX; }}
-          onPointerUp={e => {
-            if (x0.current === null) return;
-            const dx = e.clientX - x0.current;
-            x0.current = null;
-            if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1), dx < 0 ? 'next' : 'prev');
-          }}
-        >
-          <div className="vh-fig" id="vlFig" ref={figRef} data-dir={a ? view.dir : undefined}>
-            {a && (
-              <div key={view.n} className="vh-agent">
-                <span className="vh-bgtxt" style={vars({ '--m': `url('${art(a, '-bg')}')` })} />
-                <img className="vh-render" src={art(a, '')} alt="" width={1000} height={908} decoding="async" fetchPriority={at ? undefined : 'high'} />
-              </div>
+    <div className="vb-pool" aria-busy={!m}>
+      {m ? (
+        <a className="vb-map" href={u('/valorant/maps/' + m.slug)}>
+          {old && <img className="is-in" {...shot(old, WIDE)} />}
+          <img key={m.slug} {...shot(m, WIDE)} onLoad={e => e.currentTarget.classList.add('is-in')} onAnimationEnd={() => setUnder(m.slug)} />
+          {m.minimap && <div key={'plan' + m.slug} className="vb-mini"><img src={u(mapPic(m.slug + '-minimap.webp'))} alt="" width={1024} height={1024} loading="lazy" decoding="async" /></div>}
+          <span key={'in' + m.slug}><b>{m.name}</b><small>{m.place}</small><i>Callouts and site guides<Arrow /></i></span>
+        </a>
+      ) : <div className="vb-map" />}
+      <ul className="vb-maps">
+        {m ? list.map(x => <li key={x.slug}><button type="button" aria-pressed={x === m} onClick={() => setSlug(x.slug)}><img {...shot(x)} loading="lazy" /><b>{x.name}</b></button></li>) : Array.from({ length: 7 }, (_, i) => <li key={i} />)}
+      </ul>
+    </div>
+  );
+}
+function Ranked({ pool, retry }: { pool: ReturnType<typeof usePool>; retry: () => void }) {
+  const p = got(pool), list = p ? p.names.flatMap(n => mapBySlug.get(n.toLowerCase()) ?? []) : pool === 'fail' ? maps.filter(m => m.mode === maps[0].mode).slice(0, 7) : [];
+  return (
+    <section className="vb-sec" id="ranked" aria-labelledby="vbR">
+      <Head id="vbR" title="Ranked right now" sub={p?.old ? <>The ranked queue isn’t answering. This is the map pool from {date(p.t)}.</> : pool === 'fail' ? 'The ranked queue isn’t answering, so these are the newest maps, not today’s pool.' : 'The maps you can get in the ranked queue today.'}>
+        {(p?.old || pool === 'fail') && <button type="button" className="vb-key" onClick={retry}>Try again</button>}
+        <Key href="/valorant/maps/">All maps</Key>
+      </Head>
+      <MapPool list={list} />
+    </section>
+  );
+}
+
+// ---------- the leaderboard ----------
+function Best({ ladder }: { ladder: Load<Ladder> }) {
+  const l = got(ladder);
+  return (
+    <section className="vb-sec" aria-labelledby="vbL">
+      <Head id="vbL" title="Best of the act" sub="The first nine in North America, and players per rank."><Key href="/valorant/leaderboard">Full list</Key></Head>
+      {ladder === 'fail' ? <p className="vb-none vb-box">The leaderboard isn’t answering right now.</p> : (
+        <div className="vb-ladder">
+          <ol className="vb-podium">
+            {Array.from({ length: 3 }, (_, i) => { const x = l?.top[i], inner = x && <><Pic src={cardArt(x.card, 'largeart')} width={268} height={640} /><i>{x.rank}</i><span><b>{x.name || 'Secret Agent'}</b><small>{en(x.rr)} RR{!!x.wins && <span>, {en(x.wins)} wins</span>}</small></span></>; return <li key={i} className={x ? '' : 'is-wait'}>{x?.name ? <a href={playerHref(x)}>{inner}</a> : <div>{inner}</div>}</li>; })}
+          </ol>
+          <ol className="vb-rest" start={4}>
+            {Array.from({ length: 6 }, (_, i) => { const x = l?.top[i + 3], inner = x && <><i>{x.rank}</i><span><Pic src={cardArt(x.card, 'smallart')} width={128} height={128} /></span><b>{x.name || 'Secret Agent'}</b><small>{en(x.rr)} RR</small></>; return <li key={i}>{x?.name ? <a href={playerHref(x)}>{inner}</a> : <div>{inner}</div>}</li>; })}
+          </ol>
+          <ul className="vb-split" aria-label="Players in each of the top ranks">{l?.rows.map(t => <li key={t.id}><img src={rankPic(t.id)} alt="" width={128} height={128} loading="lazy" /><span><b>{en(t.count)}</b><small>{t.name}</small></span></li>)}</ul>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// ---------- buy menu ----------
+const COLUMNS = [['Sidearms'], ['SMGs', 'Shotguns'], ['Assault Rifles', 'Rifles'], ['Sniper Rifles', 'Heavy Weapons']];
+const HEALTH = 150; // 100, and heavy shields for 50: the weapons page counts the same way
+type Row = [gun: number, id: string, tier: number, colours: number, levels: number, name?: string | 0, chroma?: string]; // skins.json
+interface Skin { name: string; src: string }
+/** The dearest skins of every gun, the ones from store bundles first. */
+function useSkins() {
+  const [all, set] = useState<Record<string, Skin[]>>({});
+  useEffect(() => { import('~/data/valorant/skins.json').then(({ default: d }) => {
+    const sets = d.sets as unknown as { n: string; b: string | null; s: Row[] }[], by: Record<string, Skin[]> = {};
+    for (const store of [true, false]) for (const s of sets) if (!!s.b === store) for (const r of s.s) if (r[2] >= 3) (by[d.guns[r[0]]] ??= []).push({ name: s.n, src: `https://media.valorant-api.com/${r[6] ? `weaponskinchromas/${r[6]}/fullrender` : `weaponskins/${r[1]}/displayicon`}.png` });
+    set(by);
+  }, () => {}); }, []);
+  return all;
+}
+function Buy({ guns }: { guns: Load<Gun[]> }) {
+  const list = got(guns), [id, setId] = useState('vandal'), [n, setN] = useState(0), skins = useSkins(), shops = useRef<HTMLDivElement>(null);
+  const g = list?.find(x => x.id === id) ?? list?.[0], mine = (g && skins[g.name]) || [], skin = mine[n % Math.max(1, mine.length)], near = g?.ranges[0];
+  const cols = COLUMNS.map((c, i) => [...c, ...(i === 3 ? [...new Set(list?.map(x => x.shop))].filter(s => !COLUMNS.flat().includes(s)) : [])]); // a shop the game adds later joins the last column
+  const hit = (d: number) => (g!.pellets > 1 ? `${Math.round(d)} a pellet` : `${Math.ceil(HEALTH / d)} ${Math.ceil(HEALTH / d) === 1 ? 'shot' : 'shots'}`);
+  useEffect(() => { const s = shops.current, on = s?.querySelector<HTMLElement>('[aria-pressed="true"]'); if (s && on) s.scrollLeft = on.offsetLeft - 60; }, [list]); // on phones the guns are one row to swipe: it opens at the picked one
+  useEffect(() => { if (mine.length > 1) new Image().src = mine[(n + 1) % mine.length].src; }, [mine, n]);
+  return (
+    <section className="vb-sec" aria-labelledby="vbB">
+      <Head id="vbB" title="Buy menu" sub="Pick a gun to see how fast it kills, in its best skins."><Key href="/valorant/weapons">Compare guns</Key></Head>
+      {guns === 'fail' ? <p className="vb-none vb-box">The gun list didn’t load. The <a href={u('/valorant/weapons')}>weapons page</a> has them all.</p> : (
+        <div className="vb-buy vb-box">
+          <div className="vb-show" aria-live="polite">
+            {g && near && (
+              <>
+                <div className="vb-gun" key={skin?.src ?? g.id}><Pic src={skin?.src ?? g.icon} width={512} height={148} /></div>
+                <div className="vb-gun-n"><h3>{g.name}</h3><p>{skin?.name ?? 'Standard'}</p>{mine.length > 1 && <button type="button" className="vb-key" onClick={() => setN((n + 1) % mine.length)}>Next skin</button>}</div>
+                <dl>
+                  <div><dt>Price</dt><dd>{g.cost ? en(g.cost) : 'Free'}</dd></div>
+                  <div><dt>Head</dt><dd>{hit(near.head)}</dd></div>
+                  <div><dt>Body</dt><dd>{hit(near.body)}</dd></div>
+                  <div><dt>Magazine</dt><dd>{g.mag}</dd></div>
+                </dl>
+                <p className="vb-fine">{g.pellets > 1 ? `Damage of one of its ${g.pellets} pellets` : 'Shots to kill through heavy shields'}, up to {near.to} metres away. <a href={u('/valorant/weapons?w=' + encodeURIComponent(g.id))}>All {g.name} numbers</a></p>
+              </>
             )}
           </div>
-          <div className="vh-pager">
-            <button type="button" className="vh-step" id="vlPrev" aria-label={prev ? `Previous agent: ${prev.name}` : 'Previous agent'} title={prev?.name} onClick={() => list && show(at - 1, 'prev')}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-            </button>
-            <p className="vh-count" id="vlCount" aria-live="polite">{a && <><b>{pad(at + 1)}</b><i>/ {pad(n)}</i></>}</p>
-            <button type="button" className="vh-step" id="vlNext" aria-label={next ? `Next agent: ${next.name}` : 'Next agent'} title={next?.name} onClick={() => list && show(at + 1, 'next')}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-            </button>
+          <div className="vb-shops" ref={shops}>
+            {cols.map((c, i) => <div key={i}>{c.map(s => { const row = list?.filter(x => x.shop === s); return (!list || row!.length > 0) && <div key={s}><h4>{s}</h4><ul>{row?.map(x => <li key={x.id}><button type="button" aria-pressed={x === g} onClick={() => { setId(x.id); setN(0); }}><Pic src={x.icon} width={512} height={148} /><b>{x.name}</b><small>{x.cost ? en(x.cost) : 'Free'}</small></button></li>)}</ul></div>; })}</div>)}
           </div>
         </div>
-        <div className="vh-copy">
-          <p className="cb-kicker">Valorant <span id="vlKickAct">{actName && '· ' + actName}</span><span id="vlKickPatch">{patch}</span></p>
-          <h1 className="cb-title vh-title" id="vlTitle"><span className="vh-t-big">Clutch</span><span className="vh-or">or</span><em>get carried</em></h1>
-          <p className="vl-sub vh-sub">Type a Riot ID and its tag to see their rank, top agents and last 50 matches. Find out which one they are.</p>
-          <form className="lb-search vh-find" id="vlFind" role="search" noValidate onSubmit={find}>
-            <label className="vl-sr" htmlFor="vlName">Riot ID</label>
-            <input className="lb-search-input" id="vlName" ref={nameRef} type="text" placeholder="Riot ID" maxLength={16} autoComplete="off" autoCapitalize="none" spellCheck="false" />
-            <span className="vh-hash" aria-hidden="true">#</span>
-            <label className="vl-sr" htmlFor="vlTag">Tag</label>
-            <input className="lb-search-input vh-tag" id="vlTag" ref={tagRef} type="text" placeholder="Tag" maxLength={6} autoComplete="off" autoCapitalize="none" spellCheck="false" />
-            <button className="lb-search-btn" type="submit">Search</button>
-          </form>
-          <p className="vh-status" id="vlStatus" role="status" aria-live="polite" data-err={status.err ? '' : undefined}>{status.msg}</p>
-        </div>
+      )}
+    </section>
+  );
+}
+
+// ---------- aim ----------
+const Lab = lazy(() => import('./Aim'));
+function Aim() {
+  const box = useRef<HTMLDivElement>(null), [near, setNear] = useState(false);
+  useEffect(() => { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { setNear(true); o.disconnect(); } }, { root: matchMedia('(min-width: 971px)').matches ? box.current!.closest('.coc-main') : null, rootMargin: '900px 0px' }); o.observe(box.current!); return () => o.disconnect(); }, []);
+  return (
+    <section className="vb-sec" aria-labelledby="vbA">
+      <Head id="vbA" title="Aim lab" sub="Six tasks of one minute each, at your own sensitivity. After a round you see where your shots land."><Key href="/valorant/crosshair-gallery">All crosshairs</Key></Head>
+      <div className="vb-aim" ref={box}>{near && <Suspense fallback={null}><Lab /></Suspense>}</div>
+    </section>
+  );
+}
+
+// ---------- pro scene ----------
+const stage = (m: Match) => m.event.split(/[–-]/).pop()!.trim();
+const Teams = ({ m }: { m: Match }) => <span className="vb-vs">{m.teams.map((t, i) => <span key={i} className={t.won === false ? 'is-out' : ''}><span><Pic src={t.logo} width={64} height={64} /></span><b>{t.name}</b>{t.score != null && <em>{t.score}</em>}</span>)}</span>;
+const country = (c = '') => (c === 'un' ? 'Worldwide' : /^[a-z]{2}$/.test(c) ? new Intl.DisplayNames(['en'], { type: 'region' }).of(c.toUpperCase()) : ''); // VLR gives two letters; "un" is its worldwide flag
+const Part = ({ title, sub, href, more, state, what, children }: { title: string; sub: string; href: string; more: string; state: Load<unknown>; what: string; children: ReactNode }) => (
+  <div><header><h3>{title}<small>{sub}</small></h3><Out className="vb-key" href={href}>{more}<Arrow /></Out></header>{state === 'fail' ? <p className="vb-none">{what} aren’t answering right now.</p> : <ul aria-busy={!state}>{children}</ul>}</div>
+);
+const PARTS = ['Matches', 'Results', 'Events', 'News'];
+function Pro({ matches }: { matches: Load<Match[]> }) {
+  const results = useResults(), events = useEvents(), news = useNews(), [at, setAt] = useState(0);
+  const dates = (e: Ev) => String(e.dates || '').replace(/^([A-Za-z]{3} \d+) ((?:[A-Za-z]{3} )?\d+)$/, '$1 to $2');
+  return (
+    <section className="vb-sec" id="pro" aria-labelledby="vbS">
+      <Head id="vbS" title="Pro scene"><Key href="/valorant/teams">Pro teams</Key></Head>
+      <div className="vb-keys" role="group" aria-label="Pro scene">{PARTS.map((t, i) => <button key={t} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{t}</button>)}</div>
+      <div className="vb-pro vb-box" data-at={at}>
+        <Part title="Next matches" sub="In your own time" href="https://www.vlr.gg/matches" more="All" state={matches} what="The matches">
+          {got(matches)?.map(m => <li key={m.id}><Out href={'https://www.vlr.gg/' + m.id}><Teams m={m} /><span className="vb-when"><b className={live(m) ? 'is-live' : ''}>{live(m) ? 'Live now' : m.utc && new Date(m.utc).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</b><small>{m.tournament}, {stage(m)}</small></span></Out></li>)}
+        </Part>
+        <Part title="Results" sub="The latest matches" href="https://www.vlr.gg/matches/results" more="All" state={results} what="The results">
+          {got(results)?.map(m => <li key={m.id}><Out href={'https://www.vlr.gg/' + m.id}><Teams m={m} /><span className="vb-when"><b>{m.ago?.split(' ')[0]} ago</b><small>{m.tournament}, {stage(m)}</small></span></Out></li>)}
+        </Part>
+        <Part title="Events" sub="Riot’s own tour first" href="https://www.vlr.gg/events" more="All" state={events} what="The events">
+          {got(events)?.map(e => <li key={e.id}><Out className="vb-ev" href={/^\d+$/.test(e.id) ? 'https://www.vlr.gg/event/' + e.id : 'https://www.vlr.gg/events'}><span><Pic src={e.img} width={64} height={64} /></span><span><b>{e.name}</b><small>{[dates(e), country(e.country)].filter(Boolean).join(', ')}</small></span>{e.status === 'ongoing' && <em>On now</em>}</Out></li>)}
+        </Part>
+        <Part title="News" sub="From VLR.gg" href="https://www.vlr.gg/news" more="All" state={news} what="The headlines">
+          {got(news)?.map(x => <li key={x.link}><Out className="vb-news" href={x.link}><b>{x.title}</b><small>{date(x.on)}</small></Out></li>)}
+        </Part>
       </div>
-      {/* the agent on the stage: role, bio, facts, kit */}
-      <aside className="vh-card" id="vlCard" aria-live="polite" aria-label="Agent on the stage" hidden={!a}>
-        {a && (
-          <>
-            <p className="vl-label">{at ? null : <i className="vl-new">Newest</i>}<img src={u(`/images/valorant/agents/role-${a.role.toLowerCase()}.webp`)} alt="" width={14} height={14} />{a.role}<span>· Agent {n - at} of {n}</span></p>
-            <p className="vh-card-name">{a.name}</p>
-            {a.bio && <p className="vh-card-bio">{a.bio}</p>}
-            {facts.length > 0 && <dl className="vh-facts">{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-            {(a.ab || []).length > 0 && (
-              <ul className="vh-kit">
-                {['C', 'Q', 'E', 'X'].filter(k => slot[k]).map(k => (
-                  <li key={k}>
-                    <span className="vh-kit-ico"><img src={art(a, '-' + k.toLowerCase())} alt="" width={96} height={96} decoding="async" /></span>
-                    <span className="vh-kit-txt"><small><kbd>{k}</kbd>{KEY_NAME[k]}</small><b>{slot[k]}</b></span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <a className="vl-key vh-card-key" href={u('/valorant/agents/' + a.slug)}>Open {a.name}'s file</a>
-          </>
-        )}
-      </aside>
-      {/* LIVE STRIP (a card under the search below 1100px): the act's weeks + NA's top 3; each half hides on its own */}
-      {children}
-    </header>
+    </section>
   );
 }
 
-const Live = () => <span className="vq-live">Live</span>;
-
-// the strip under the hero: the act as a line of weeks with today on it, and NA's top 3; each half hides on its own.
-// wait = the board is still loading: empty halves hold the room so the page doesn't jump
-function LiveStrip({ act, name, now, top3, wait }: { act: Act | null; name: string; now: number; top3: Player[]; wait: boolean }) {
-  const start = act ? Date.parse(act.start) : 0;
-  const end = act ? Date.parse(act.end) : 0;
-  const left = Math.max(0, end - now);
-  const days = Math.floor(left / 864e5);
-  const done = act ? Math.min(100, ((now - start) / (end - start)) * 100) : 0;
-  const weeks = Math.round((end - start) / 6048e5);
-  const short = (t: number) => day(t, { month: 'short', day: 'numeric' });
+export function Lobby() {
+  const [again, setAgain] = useState(0), armory = useArmory(), pool = usePool(again), ladder = useLadder(), matches = useMatches();
+  const a = armory === 'fail' ? armory : armory && { act: armory.act ?? ('fail' as const), guns: armory.guns }, act = a === 'fail' ? a : a && a.act, guns = a === 'fail' ? a : a && a.guns; // between two acts there is none
   return (
-    <aside className="vh-live vq" id="vlLive" aria-label="Live now" aria-busy={wait} hidden={!wait && !act && !top3.length}>
-      {wait && !act && <div className="vq-act" />}
-      {act && (
-        <section className="vq-act" id="vlActBox">
-          <header>
-            <div><p>{name} · {weeks} weeks</p><h2>{days > 1 ? days + ' days' : `${Math.floor(left / 36e5)}h ${pad(Math.floor(left / 6e4) % 60)}m`} left in the act</h2></div>
-            <Live />
-          </header>
-          <div className="vq-line" style={vars({ '--w': weeks })}>
-            <span className={done < 40 ? 'is-early' : undefined} style={{ width: done.toFixed(1) + '%' }}><b>Today, {short(now)}</b></span>
-          </div>
-          <p className="vq-ends"><span>{short(start)}, act starts</span><span>{short(end)}, act ends</span></p>
-        </section>
-      )}
-      {wait && !top3.length && <div className="vq-top" />}
-      {top3.length > 0 && (
-        <section className="vq-top" id="vlTopBox">
-          <h3>Top of NA</h3>
-          <ol id="vlTop3">{top3.map(p => <TopOne key={p.rank} p={p} />)}</ol>
-          <a className="vl-key" href={u('/valorant/leaderboard')}>Full leaderboard</a>
-        </section>
-      )}
-    </aside>
-  );
-}
-
-// a top 3 player with their own player card (anonymized = Riot's "Secret Agent", no link)
-function TopOne({ p }: { p: Player }) {
-  const inner = (
-    <>
-      <i>{p.rank}</i>
-      <span className="vq-pic">{/^[0-9a-f-]{36}$/i.test(p.card || '') && <Pic src={`https://media.valorant-api.com/playercards/${p.card}/smallart.png`} width={128} height={128} />}</span>
-      <span><b>{p.name || 'Secret Agent'}</b><small>{en(Number(p.rr))} RR{Number.isFinite(p.wins) && ` · ${en(p.wins!)} wins`}</small></span>
-    </>
-  );
-  return <li>{p.name ? <a href={playerHref(p)}>{inner}</a> : <div>{inner}</div>}</li>;
-}
-
-// VLR gives a two-letter country; "un" is its worldwide flag
-const countryNames = new Intl.DisplayNames(['en'], { type: 'region' });
-const country = (c = '') => (c === 'un' ? 'Worldwide' : /^[a-z]{2}$/.test(c) ? countryNames.of(c.toUpperCase()) : '');
-
-function EventRow({ ev }: { ev: Ev }) {
-  const prize = parseInt(String(ev.prizepool).replace(/[^0-9]/g, ''), 10) || 0;
-  const on = ev.status === 'ongoing';
-  return (
-    <li>
-      <Out cls="ve-row" href={/^\d+$/.test(ev.id) ? 'https://www.vlr.gg/event/' + ev.id : 'https://www.vlr.gg/events'}>
-        <span className="ve-name"><span>{/^https:\/\//.test(ev.img || '') && <Pic src={ev.img} width={40} height={40} loading="lazy" />}</span><b>{ev.name}</b></span>
-        <span className="ve-where">{country(ev.country) || '–'}</span>
-        <span className="ve-when">{String(ev.dates || '').replace(/^([A-Za-z]{3} \d+) ((?:[A-Za-z]{3} )?\d+)$/, '$1 - $2') || '–'}</span>
-        <span className="ve-prize" data-tba={!prize || undefined}>{prize ? '$' + en(prize) : 'TBA'}</span>
-        <span className="ve-status"><em data-on={on || undefined}>{on ? 'Live now' : 'Upcoming'}</em></span>
-      </Out>
-    </li>
+    <div className="vb">
+      <Banner act={act} ladder={ladder} pool={pool} matches={matches} />
+      <Pages />
+      <Ranked pool={pool} retry={() => setAgain(again + 1)} />
+      <Best ladder={ladder} />
+      <Buy guns={guns} />
+      <Aim />
+      <Pro matches={matches} />
+    </div>
   );
 }

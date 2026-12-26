@@ -8,8 +8,8 @@ import war from './art/war.webp';
 import * as CR from './core';
 import { STYLES } from './core';
 import { find, flat } from './find';
-import { CopyKey, days, Rest, verdict } from './parts';
-import { BALANCE } from './season';
+import { Icon } from './icons';
+import { cardName, CopyKey, counted, Rest, verdict } from './parts';
 import { LikeKey, SharePanel, useLikes, useShare, type Likes } from './social';
 import './lobby.css';
 import './decks.css';
@@ -21,23 +21,10 @@ const FLAME = <svg width="0" height="0" style={{ position: 'absolute' }} aria-hi
 
 const SORTS: [string, string][] = [['games', 'Most played'], ['wr', 'Best win rate'], ['elixir', 'Cheapest']];
 
-// Lucide (ISC)
-const Icon = ({ d }: { d: keyof typeof PATHS }) => <svg viewBox="0 0 24 24" className="rd-i" aria-hidden="true">{PATHS[d]}</svg>;
-const PATHS = {
-  glass: <><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.500 4.500" /></>,
-  filter: <path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4" />,
-  down: <path d="m6 9 6 6 6-6" />,
-  copy: <><rect x="8" y="8" width="13" height="13" rx="2" /><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1" /></>,
-  pen: <><path d="M12 20h9" /><path d="M16.500 3.500a2.120 2.120 0 0 1 3 3L7 19l-4 1 1-4Z" /></>,
-  share: <><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="M8.590 13.510l6.830 3.980M15.410 6.510l-6.820 3.980" /></>,
-  close: <path d="M18 6 6 18M6 6l12 12" />,
-};
-
 type Row = CR.DeckRow & CR.DeckName & { ids: Set<number>; key: string; avg: number; margin: number; names: string[]; label: string };
 interface Data { file: CR.DecksFile; byId: Map<number, CR.Card>; decks: Row[]; pool: CR.Card[] }
 interface State { sort: string; style: string; q: string; with: number[]; without: number[] }
 
-const cardName = (byId: Map<number, CR.Card>, id: number, evo?: number) => (evo === 1 ? 'Evo ' : evo === 2 ? 'Hero ' : '') + (byId.get(id)?.name || 'Card');
 const pickOf = (q: URLSearchParams, k: string, list: [string, string][]) => (list.some(([v]) => v === q.get(k)) ? q.get(k)! : '');
 const idsOf = (q: URLSearchParams, k: string) => [...new Set((q.get(k) || '').split(',').map(Number).filter(Boolean))];
 const fromAddress = (): State => {
@@ -113,7 +100,6 @@ export function Decks() {
   const view = st ? [st.sort, st.style, st.q, st.with, st.without].join('|') : '';
   const picked = st ? [...st.with, ...st.without] : [];
   const byId = data?.byId;
-  const old = data && Date.parse(data.file.to || data.file.updated) < Date.parse(BALANCE.day);
   // on phones the keys stay under the top bar, so a pick far down the list goes back up to its start
   const styles = (className: string, phone = false) => (
     <div className={'ry-tabs ' + className} role="group" aria-label="Playstyle">
@@ -125,7 +111,7 @@ export function Decks() {
     <div className="ry rd ph">
       <div className="rd-in">
         <PageBanner title="Decks" art={<img className="pb-art" src={war} alt="" decoding="async" fetchPriority="high" />}>
-          What the top 1,000 players used{data ? ` on ${days(data.file)}${old ? `, before the ${BALANCE.date.replace(' ', '\u00a0')} balance changes` : ''}` : ' in ranked battles'}.
+          What the top 1,000 players used{data ? ', ' + counted(data.file) : ' in ranked battles'}.
         </PageBanner>
 
         <div className="rd-find" ref={bar}>

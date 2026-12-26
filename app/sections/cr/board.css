@@ -1,0 +1,64 @@
+/* The Leaderboard (Dec 26 2026): players on the Decks page's rows (decks.css), then the ratings and the clans. Loaded after it. */
+.yl .pb-art { object-position: 62% 60%; }
+.yl .rd-filters li button { padding-bottom: 5px; }
+.yl .rd-filters li small { display: block; font: 700 12.5px/1 var(--ox); text-align: center; color: #c3c8c4; }
+.ry .yl-chips .rd-chip--word { display: inline-flex; padding-left: 13px; }
+.yl .rd-chips.yl-chips { display: flex; }
+.yl .rd-tile { position: relative; }
+.yl .rd-tile img { left: 6%; top: 8%; width: 88%; height: 86%; object-fit: contain; object-position: 50% 100%; }
+.yl .rd-tile.is-card img { top: 7%; }
+.yl .rd-tile b { left: 0; top: auto; bottom: 0; min-width: 21px; padding: 0 5px; border-radius: 0 7px 0 0; font-size: 13px; line-height: 1; }
+.yl .rd-row:not(:first-child) .rd-tile b { background: rgba(9, 13, 10, 0.92); }
+.yl-none { display: grid; place-items: center; color: #7d877f; }
+.yl-none .rd-i { width: 26px; height: 26px; }
+.ry.yl .rd-tog { display: block; width: 100%; }
+.yl .rd-id :is(.rd-tog, bdi) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.yl .rd-id p { display: flex; align-items: center; }
+.yl .rd-id p > .rd-i { margin-bottom: 0; }
+.yl .rd-wr b { font-size: 19px; }
+.yl .rd-hand { pointer-events: auto; }
+.yl .rd-hand a { position: relative; z-index: 1; }
+.ry .yl-nodeck { font-size: 13px; color: #9aa39d; }
+.yl .rd-more .yl-act { flex-wrap: wrap; }
+.yl-form { display: inline-flex; gap: 3px; vertical-align: middle; }
+.yl-form i { width: 8px; height: 16px; border-radius: 3px; background: #7fd49a; }
+.yl-form i[data-r='L'] { height: 9px; align-self: end; background: var(--lb-red-text); }
+.yl-pages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-top: 18px; }
+.ry .yl-pg { min-width: 44px; height: 44px; padding: 0 8px; border: 2px solid transparent; border-radius: 7px; background: none; font: 700 14px/1 var(--ox); color: #b4b9c1; }
+.ry .yl-pg[aria-pressed='true'] { border-color: var(--lb-edge); background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+.yl-gap { color: #8d9690; }
+.yl-of { flex-basis: 100%; margin-top: 6px; font-size: 13px; text-align: center; color: #a2a7b0; }
+
+.yl-sec { margin-top: 56px; }
+.ry .yl-sec h2 { font: 900 clamp(20px, 3.4cqw, 28px)/1.15 var(--orb); letter-spacing: -0.5px; text-transform: uppercase; color: #f2f3f5; }
+.ry .yl-sec > p { margin: 8px 0 18px; color: #a2a7b0; }
+.yl-climb { padding: 60px 18px 40px 46px; }
+.yl-plot { position: relative; height: 230px; }
+.yl-y { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.yl-y i { position: absolute; right: 100%; margin: -9px 10px 0 0; font: 600 13px/18px var(--ox); color: #98a19b; }
+.ry .yl-plot ol { position: absolute; inset: 0; display: flex; gap: 2px; }
+.yl-plot li { flex: 1; min-width: 0; }
+.ry .yl-plot button { display: flex; align-items: flex-end; width: 100%; height: 100%; padding: 0; border: 0; background: none; }
+.yl-plot button i { width: 100%; border-radius: 3px 3px 0 0; background: #4d6a57; transition: background-color 0.15s ease; }
+.yl-plot button:is(:hover, :focus-visible) i { background: #7fae8d; }
+.yl-cut { position: absolute; top: calc(-46px + var(--row) * 22px); bottom: 0; border-left: 1px dashed rgba(233, 197, 120, 0.6); pointer-events: none; }
+.yl-cut b { position: absolute; left: 6px; top: 0; font: 700 13px/18px var(--ox); white-space: nowrap; color: #e9c578; }
+.yl-cut.is-end b { left: auto; right: 6px; }
+.yl-x { position: absolute; top: calc(100% + 10px); font: 600 13px/1 var(--ox); color: #98a19b; transform: translateX(-50%); }
+.yl-clans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ry .yl-clans button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 14px; width: 100%; padding: 13px 16px 15px; font-size: 13px; text-align: left; color: #a9b0ac; transition: background-color 0.15s ease; }
+.ry .yl-clans button:hover { background: var(--lb-box-hover); }
+.yl-clans b { overflow: hidden; font-size: 15px; white-space: nowrap; text-overflow: ellipsis; color: #fff; }
+.yl-clans strong { font: 800 22px/1 var(--ox); text-align: right; color: #fff; }
+.yl-dots { position: relative; grid-column: 1 / -1; height: 12px; margin-top: 10px; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.yl-dots u { position: absolute; top: 3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #e9c578; }
+@container rd (min-width: 620px) { .yl-clans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container rd (min-width: 940px) { .yl-clans { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .rd.yl .yl-sorts { flex: 1 1 100%; } .rd.yl .rd-top:has(.yl-sorts) { flex-wrap: wrap; } .rd.yl .yl-sorts button { flex: 1; padding: 0 6px; }
+  .rd.yl .rd-row.is-bare { grid-template-rows: auto auto auto auto 1fr; }
+  .rd.yl .yl-nodeck { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: 112px; padding: 10px; border-radius: 8px; background: var(--lb-well); text-align: center; }
+  .rd.yl .rd-id h3 { font-size: 14px; }
+  .rd.yl .rd-act { flex-direction: column; } .rd.yl .rd-act > * { flex: none; width: 100%; } .rd.yl .rd-act .rd-edit > span { display: none; }
+}
+@media (max-width: 760px) { .rd.ph.yl .rd-filters > p { margin-top: 10px; } } /* no playstyle row above it here */

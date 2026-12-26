@@ -63,8 +63,8 @@ export function EmblemsPage({ takers, taken }: { takers: Taker[]; taken: string 
           <div className="em-sets" role="group" aria-label={`${n}’s sets`} style={{ '--n': sets.length } as React.CSSProperties}>
             {sets.map(([s, wins, picks], k) => (
               <button key={k} type="button" aria-pressed={same(s, set) === 4} onClick={() => go(i, lane, s)}>
-                <b>{!k ? 'Most used' : wins === most ? 'Wins the most' : 'Also played'}</b><span>{s.map(id => <Icon key={id} id={id} s={id > 2e4 ? 36 : 27} named />)}</span>
-                <small><em><i className="mb-num">{wins.toFixed(1)}%</i> wins</em><em><i className="mb-num">{picks.toFixed(1)}%</i> use it</em></small>
+                <b>{!k ? 'Most used' : wins === most ? 'Best win rate' : 'Also played'}</b><span>{s.map(id => <Icon key={id} id={id} s={id > 2e4 ? 36 : 27} named />)}</span>
+                <small><em><i className="mb-num">{wins.toFixed(1)}%</i> win rate</em><em><i className="mb-num">{picks.toFixed(1)}%</i> use it</em></small>
               </button>
             ))}
           </div>

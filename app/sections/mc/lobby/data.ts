@@ -1,24 +1,21 @@
-// The lobby's fixed lists: the popular tools, the top 10 worlds, the banner's worlds and the three lists of packs.
+// The lobby's fixed lists: the things to craft, the top 10 worlds, the banner's worlds and the three lists of packs.
 
-/** Popular tools, two to a row as /coc/'s tools section (Dec 22 2026): [address, one short line]. The name and
- *  icon come from the tools hub (an icon here replaces the hub's); the hub's own lines run to two rows, these keep to one. */
-export const TOP_TOOLS: [string, string, string?][] = ([
-  ['seed-map', 'Every village and stronghold on any Java seed.'],
-  ['mob', 'Any mob with custom stats, gear and riders.'],
-  ['enchanted-item', 'Any enchantment up to level 255, in one /give.'],
-  ['skin-lookup', 'See any Java player’s skin in 3D, or get their head.'],
-  ['banner', 'Up to 16 patterns, with the loom steps.'],
-  ['firework', 'Pick the colours and shape, watch it launch.'],
-  ['potion', 'Potions and tipped arrows with any effect.'],
-  ['anvil', 'The cheapest order to put your books on.', '/minecrafticons/items/anvil.png'], // the hub's book is the Enchant Generator's too
-  ['armor', 'Leather armor in any colour, with the dye recipe.'],
-  ['coordinates', 'Overworld to Nether and back, plus slime chunks.'],
-] as [string, string, string?][]).map(([p, line, icon]) => ['/minecraft/tools/' + p, line, icon]);
+/** The crafting table: well-known things to make, five to a row. Their recipes come from data/mc/recipes.json. */
+export const MAKE = 'crafting_table shield bow anvil enchanting_table bookshelf brewing_stand beacon ender_chest hopper piston observer dispenser golden_apple cake spyglass lodestone conduit lantern campfire'.split(' ');
+
+/** Commands that give an animal show it (drawn with the Mob Generator); the others show their item. */
+export const ANIMALS: Record<string, string> = { 'Super Fast Horse': 'horse', 'Immortal Wolf': 'wolf' };
+
+/** What you get from each article, for its cover. The picture, without words on it, is art/<its id>.webp; one without shows its own. */
+export const COVERS: Record<string, string> = {
+  'first-hardcore-world': 'Six steps, from the first night to full iron',
+  '3x3-piston-door': 'Every block, turned in 3D, or load it ready-made',
+};
 
 /** The top 10, best first: who made each one and the site it is on are always shown (Adrian, Dec 23 2026). */
 export interface World { name: string; by: string; site: string; ver?: string; desc: string; img: string; href: string }
 export const WORLDS: World[] = [
-  { name: 'Parkour Spiral', by: 'Hielke', site: 'Hielke Maps', ver: '26.2', desc: 'The ultimate spiral parkour challenge', img: '/minecrafticons/worlds/parkour-spiral.webp', href: 'https://hielkemaps.com/maps/parkour-spiral' },
+  { name: 'Parkour Spiral', by: 'Hielke', site: 'Hielke Maps', ver: '26.2', desc: 'The ultimate spiral parkour challenge', img: 'parkour-spiral', href: 'https://hielkemaps.com/maps/parkour-spiral' },
   { name: 'Parcorp Village', by: 'Parcore', site: 'Parchrome', desc: '3000 Days Hardcore World by ACP', img: '/minecrafticons/hardcoreparcore-compresso.jpg', href: '/minecraft/java/hcpc' },
   { name: 'Hermitcraft', by: 'the Hermits', site: 'Hermitcraft', desc: 'A server full of massive creations', img: '/minecrafticons/worlds/hermitcraft.webp', href: 'https://hermitcraft.com/' },
   { name: 'One Block Skyblock', by: 'Crepi', site: 'CurseForge', ver: '26.3', desc: 'Start with one block (Tiny Takeover)', img: '/minecrafticons/worlds/oneblock-skyblock.webp', href: 'https://www.curseforge.com/minecraft/worlds/oneblock' },
@@ -45,31 +42,31 @@ export const PICKS: Pick[] = [
   { name: 'Beast Fortress', by: 'TheGimmicky', img: '/minecrafticons/worlds/beast-fortress.webp', href: 'https://www.planetminecraft.com/project/beast-fortress/' },
 ];
 
-/** The three lists of packs, six each: [name, who made it, site, picture, link]. */
+/** The three lists of packs, six each, the first one big: [name, who made it, site, its screenshot in art/, link]. */
 export type Pack = [name: string, by: string, site: string, img: string, href: string];
 export const PACKS: { name: string; all: string; list: Pack[] }[] = [
   { name: 'Resource packs', all: '/minecraft/java/resource-packs', list: [
-    ['Fresh Animations', 'FreshLX', 'CurseForge', 'https://media.forgecdn.net/avatars/thumbnails/1402/911/256/256/638909354589974674.png', 'https://www.curseforge.com/minecraft/texture-packs/fresh-animations'],
-    ['Vanilla Tweaks', '', 'Vanilla Tweaks', '/minecrafticons/vanillatweaks.jpg', 'https://vanillatweaks.net/picker/resource-packs/'],
-    ['Better Leaves', 'Motschen', 'Modrinth', 'https://cdn.modrinth.com/data/uvpymuxq/fe1a61998ae57dc6ad1a4bb028334c3c3925d22f_96.webp', 'https://modrinth.com/resourcepack/better-leaves'],
-    ['Fresh Moves', 'Ithan', 'CurseForge', 'https://media.forgecdn.net/avatars/thumbnails/985/357/256/256/638494820573552980.png', 'https://www.curseforge.com/minecraft/texture-packs/fresh-moves'],
-    ['ModernArch', 'Designio', 'Planet Minecraft', '/minecrafticons/compressed-modernarch.webp', 'https://www.planetminecraft.com/texture-pack/modernarch-realism-1-13-1-14-512x512/'],
-    ['Low on Fire', 'Haikis', 'CurseForge', 'https://media.forgecdn.net/avatars/thumbnails/494/548/64/64/637806308919001110.png', 'https://www.curseforge.com/minecraft/texture-packs/low-on-fire'],
+    ['Fresh Animations', 'FreshLX', 'CurseForge', 'fresh-animations', 'https://www.curseforge.com/minecraft/texture-packs/fresh-animations'],
+    ['Vanilla Tweaks', '', 'Vanilla Tweaks', 'vanilla-tweaks', 'https://vanillatweaks.net/picker/resource-packs/'],
+    ['Better Leaves', 'Motschen', 'Modrinth', 'better-leaves', 'https://modrinth.com/resourcepack/better-leaves'],
+    ['Fresh Moves', 'Ithan', 'CurseForge', 'fresh-moves', 'https://www.curseforge.com/minecraft/texture-packs/fresh-moves'],
+    ['ModernArch', 'Designio', 'Planet Minecraft', 'modernarch', 'https://www.planetminecraft.com/texture-pack/modernarch-realism-1-13-1-14-512x512/'],
+    ['Low on Fire', 'Haikis', 'CurseForge', 'low-on-fire', 'https://www.curseforge.com/minecraft/texture-packs/low-on-fire'],
   ] },
   { name: 'Shaders', all: '/minecraft/java/shaders', list: [
-    ['BSL Shaders', 'CaptTatsu', 'Modrinth', 'https://cdn.modrinth.com/data/Q1vvjJYV/2a611a3cb434fb52fb81fa5dace13c5d8b67e55d_96.webp', 'https://modrinth.com/shader/bsl-shaders'],
-    ['Complementary Reimagined', 'EminGT', 'Modrinth', 'https://cdn.modrinth.com/data/HVnmMxH1/79cb7c8123bbc54945305b2ebad6b8881efdf5f8_96.webp', 'https://modrinth.com/shader/complementary-reimagined'],
-    ['Photon Shaders', 'sixthsurge', 'Modrinth', 'https://cdn.modrinth.com/data/lLqFfGNs/39cb5f12e7dcc68d6cb666f225fcb2b801dd70fb_96.webp', 'https://modrinth.com/shader/photon-shader'],
-    ['Bliss Shaders', 'Xonk', 'Modrinth', 'https://cdn.modrinth.com/data/ZvMtQlho/90145c971ea24387775108fc86c89bed9bd2c8f1_96.webp', 'https://modrinth.com/shader/bliss-shader'],
-    ['Solas Shader', 'Septonious', 'Modrinth', 'https://cdn.modrinth.com/data/EpQFjzrQ/e3efc6ba7a63f9e1cf473a794d0224a6daf243c7_96.webp', 'https://modrinth.com/shader/solas-shader'],
-    ['Nostalgia Shaders', 'RRe36', 'Modrinth', 'https://cdn.modrinth.com/data/xEItlMn3/49ba53348dd4902ad2a3ae49cc643550ead201bc.png', 'https://modrinth.com/shader/nostalgia-shader'],
+    ['BSL Shaders', 'CaptTatsu', 'Modrinth', 'bsl', 'https://modrinth.com/shader/bsl-shaders'],
+    ['Complementary Reimagined', 'EminGT', 'Modrinth', 'complementary', 'https://modrinth.com/shader/complementary-reimagined'],
+    ['Photon Shaders', 'sixthsurge', 'Modrinth', 'photon', 'https://modrinth.com/shader/photon-shader'],
+    ['Bliss Shaders', 'Xonk', 'Modrinth', 'bliss', 'https://modrinth.com/shader/bliss-shader'],
+    ['Solas Shader', 'Septonious', 'Modrinth', 'solas', 'https://modrinth.com/shader/solas-shader'],
+    ['Nostalgia Shaders', 'RRe36', 'Modrinth', 'nostalgia', 'https://modrinth.com/shader/nostalgia-shader'],
   ] },
   { name: 'Modpacks', all: '/minecraft/java/mods', list: [
-    ['Better MC', 'LunaPixelStudios', 'CurseForge', 'https://media.forgecdn.net/avatars/thumbnails/1095/963/256/256/638641361377079410.png', 'https://www.curseforge.com/minecraft/modpacks/better-mc-forge-bmc4'],
-    ['Homestead: Cozy', 'Toekimi', 'CurseForge', 'https://media.forgecdn.net/avatars/thumbnails/1336/95/256/256/638868484880282584.png', 'https://www.curseforge.com/minecraft/modpacks/homestead-cozy'],
-    ['Create: Ultimate Selection 2', 'TheWizard', 'CurseForge', 'https://media.forgecdn.net/avatars/thumbnails/1394/588/256/256/638904163435529465.png', 'https://www.curseforge.com/minecraft/modpacks/create-ultimate-selection-2'],
-    ['Otherworld: DnD', 'SHXRKIE', 'CurseForge', 'https://media.forgecdn.net/avatars/thumbnails/1604/132/256/256/639036063530941198.png', 'https://www.curseforge.com/minecraft/modpacks/otherworld-dnd'],
-    ['Beyond Depth', 'Blueversal', 'CurseForge', 'https://media.forgecdn.net/avatars/1750/700/639114276202065882.webp', 'https://www.curseforge.com/minecraft/modpacks/beyond-depth'],
-    ['Dungeon Heroes', 'Daedelus_dev', 'CurseForge', 'https://media.forgecdn.net/avatars/thumbnails/939/312/256/256/638419035171069148.png', 'https://www.curseforge.com/minecraft/modpacks/dungeon-heroes'],
+    ['Better MC', 'LunaPixelStudios', 'CurseForge', 'better-mc', 'https://www.curseforge.com/minecraft/modpacks/better-mc-forge-bmc4'],
+    ['Homestead: Cozy', 'Toekimi', 'CurseForge', 'homestead', 'https://www.curseforge.com/minecraft/modpacks/homestead-cozy'],
+    ['Create: Ultimate Selection 2', 'TheWizard', 'CurseForge', 'create', 'https://www.curseforge.com/minecraft/modpacks/create-ultimate-selection-2'],
+    ['Otherworld: DnD', 'SHXRKIE', 'CurseForge', 'otherworld', 'https://www.curseforge.com/minecraft/modpacks/otherworld-dnd'],
+    ['Beyond Depth', 'Blueversal', 'CurseForge', 'beyond-depth', 'https://www.curseforge.com/minecraft/modpacks/beyond-depth'],
+    ['Dungeon Heroes', 'Daedelus_dev', 'CurseForge', 'dungeon-heroes', 'https://www.curseforge.com/minecraft/modpacks/dungeon-heroes'],
   ] },
 ];

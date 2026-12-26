@@ -27,11 +27,11 @@
 .lw-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 16px 16px 12px; box-shadow: var(--lb-shadow), 0 24px 50px -18px rgba(0, 0, 0, 0.9); }
 .lw-form .mb-tab { flex: 1; justify-content: center; padding-inline: 6px; }
 /* the number stands beside its bar */
-.lw-form .cx-slide { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; }
-.lw-form .cx-slide > span { display: contents; font-size: 14.5px; font-weight: 500; color: #d4d6da; }
-.lw-form .cx-num { grid-area: 1 / 2 / 3; justify-content: flex-end; min-width: 78px; height: 40px; font-size: 17px; }
-.lw-form .cx-num input { max-width: 84px; }
-.lw-form .cx-slide input[type='range'] { grid-area: 2 / 1; height: 34px; margin: 0; }
+:is(.lw-form, .qt-form) .cx-slide { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; }
+:is(.lw-form, .qt-form) .cx-slide > span { display: contents; font-size: 14.5px; font-weight: 500; color: #d4d6da; }
+:is(.lw-form, .qt-form) .cx-num { grid-area: 1 / 2 / 3; justify-content: flex-end; min-width: 78px; height: 40px; font-size: 17px; }
+:is(.lw-form, .qt-form) .cx-num input { max-width: 84px; }
+:is(.lw-form, .qt-form) .cx-slide input[type='range'] { grid-area: 2 / 1; height: 34px; margin: 0; }
 .lw-rec { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid #26282e; }
 .lw-rec > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; font: 400 13px/1.2 'Sora', sans-serif; color: #a2a7b0; }
 .lw-form .lw-rec .cx-num { min-width: 0; font-size: 15px; } .lw-rec .cx-num input { max-width: 66px; }
@@ -60,7 +60,7 @@
 
 @media (max-width: 970px) {
   .lw-top { padding-top: 0; }
-  .lw-form .cx-num { height: 44px; }
+  :is(.lw-form, .qt-form) .cx-num { height: 44px; }
 }
 @media (max-width: 760px) {
   .lw-room { left: -5.7cqw; width: 111.4cqw; aspect-ratio: 1114 / 1380; -webkit-mask: linear-gradient(#000 80%, transparent 98%); mask: linear-gradient(#000 80%, transparent 98%); }

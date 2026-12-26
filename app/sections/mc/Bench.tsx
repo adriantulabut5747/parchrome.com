@@ -11,7 +11,7 @@ export function Bench({ label, top, left, children, foot, className = '' }: { la
     <section className={('mb ' + className).trim()} aria-label={label}>
       <div className="mb-bench">
         {top && <div className="mb-top">{top}</div>}
-        <div className="mb-left">{left}</div>
+        {foot ? <div className="mb-side"><div className="mb-left">{left}</div></div> : <div className="mb-left">{left}</div>}
         <div className="mb-panel">{children}</div>
         {foot && <div className="mb-foot">{foot}</div>}
       </div>

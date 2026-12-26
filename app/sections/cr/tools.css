@@ -1,0 +1,128 @@
+/* Deck Check, Deck Roulette and Elixir Trainer (Dec 26 2026). Loaded after builder.css, whose deck box Deck Check uses. */
+.yt-top { margin-top: 14px; }
+.yt .pb-art:is(div) { overflow: hidden; }
+.yt-champs { background: radial-gradient(60% 90% at 66% 45%, #2f6b55, #101a15); }
+.yt-champs img { position: absolute; right: 9%; top: -8%; width: auto; height: 142%; }
+.yt-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; background: #0b110e; }
+.yt-row .ry-fig > img { left: -14%; top: 12%; width: 128%; height: 80%; }
+.yt-golem .ry-fig { width: 100%; height: 100%; background: radial-gradient(60% 90% at 68% 45%, #8d3ba3, #1d0f24) !important; }
+.yt-golem .ry-fig > img { left: 42%; top: 5%; width: 52%; height: 92%; }
+.yt-golem .ry-fig::after { left: 52%; right: 16%; }
+
+/* ---------- Deck Check ---------- */
+.yt-w { grid-template-areas: 'deck' 'res' 'pool'; }
+.yt-deck { grid-area: deck; } .yt-res { grid-area: res; } .yt-w > .yp { grid-area: pool; }
+.yt-paste { margin-top: 14px; background: var(--lb-well); }
+.ry .yt-paste input { font-size: 14.5px; }
+.ry .yt-bad { margin-top: 8px; font-size: 13px; color: #f2c36b; }
+.ry .yt-edit { width: 100%; margin-top: 8px; }
+.yt-res { align-self: start; overflow: hidden; }
+.yt-res > header { padding: 16px 18px 14px; }
+.ry .yt-res h2 { font: 700 21px/1.2 var(--ox); color: #fff; }
+.ry .yt-res header p { margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: #a9b0ac; }
+.yt-res header b { color: #fff; }
+.yt-res > ul > li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px 13px; min-height: 84px; padding: 12px 18px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.yt-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); color: #a9b0ac; }
+.is-ok > .yt-mark { background: #2c6e45; box-shadow: var(--lb-btn); color: #fff; }
+.is-bad > .yt-mark { background: var(--lb-red); box-shadow: var(--lb-btn-red); color: #fff; }
+.ry .yt-res h3 { font-size: 15px; font-weight: 700; line-height: 1.3; color: #fff; }
+.yt-res h3 span { margin-left: 8px; font-size: 12.5px; font-weight: 400; color: #a9b0ac; }
+.ry .yt-res li p { margin-top: 2px; font-size: 13px; line-height: 1.45; color: #a9b0ac; }
+.yt-res li p b { color: #f2c36b; }
+.yt-res li ul { display: flex; justify-content: flex-end; gap: 3px; }
+.yt-res li li { width: 44px; }
+.ry .yt-res li button { display: block; width: 100%; padding: 0; border: 0; border-radius: 7px; background: none; }
+.yt-res li button .ry-c { opacity: 0.6; }
+@media (hover: hover) { .yt-res li button:hover .ry-c { opacity: 1; transform: translateY(-3px); } }
+.yt-res li :focus-visible .ry-c { opacity: 1; }
+@container rd (min-width: 860px) { .yt-w { grid-template-areas: 'deck res' 'pool res'; grid-template-rows: auto 1fr; } .yt-res { position: sticky; top: 104px; } }
+@container rd (max-width: 560px) {
+  .yt-res > header { padding: 14px 14px 12px; }
+  .yt-res > ul > li { grid-template-columns: 30px minmax(0, 1fr); padding: 12px 14px; }
+  .yt-res li ul { grid-column: 2; justify-content: flex-start; gap: 5px; margin-left: -4px; }
+  .yt-res > ul > .is-ok { grid-template-columns: 30px minmax(0, 1fr) auto; min-height: 72px; } /* what you have fits beside the words */
+  .yt-res .is-ok ul { grid-column: 3; gap: 0; } .yt-res .is-ok li { width: 36px; } .yt-res .is-ok li:nth-child(n + 4) { display: none; }
+}
+
+/* ---------- Deck Roulette ---------- */
+.yt-wheel { padding: 16px; }
+.yt-styles { display: flex; }
+.ry .yt-styles button { flex: 1 1 auto; }
+.yt-reels { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 14px 0 !important; }
+.yt-reels li { position: relative; aspect-ratio: 3 / 4; border-radius: 9px; background: var(--lb-well); box-shadow: var(--lb-ring-well); overflow: hidden; transition: background-color 0.3s ease; }
+.yt-reels li.is-done { background: var(--lb-raise); }
+.yt-reels li::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 8, 6, 0.85), transparent 26% 74%, rgba(5, 8, 6, 0.85)); pointer-events: none; transition: opacity 0.3s ease; }
+.yt-reels li.is-done::after { opacity: 0; }
+.yt-reels li > div { transform: translateY(calc(var(--n) * -100% / (var(--n) + 1))); animation: yt-roll var(--ms) cubic-bezier(0.12, 0.7, 0.2, 1) backwards; }
+@keyframes yt-roll { from { transform: none; } }
+.ry .yt-reels .ry-c { width: 100%; padding: 5%; background: none; }
+.ry .yt-reels .ry-c::before { content: none; }
+.yt-reels li > b { position: absolute; inset: 0; display: grid; place-items: center; font: 900 30px/1 var(--orb); color: #3f4d43; }
+.yt-out { display: grid; grid-template-columns: 116px minmax(0, 1fr) auto; align-items: center; gap: 18px; }
+.yt-fig { height: 116px; border-radius: 9px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.yt-fig > img:only-child { display: block; width: 72%; height: 100%; margin: auto; object-fit: contain; }
+.yt-fig.ry-fig { animation: ry-in 0.4s var(--lb-ease) both; }
+.ry .yt-out h2 { font: 800 28px/1.15 var(--ox); color: #fff; }
+.ry .yt-out p { margin-top: 5px; font-size: 14px; color: #b4b9c1; }
+.yt-out p b { font: 700 15px/1 var(--ox); color: #fff; }
+.yt-keys { display: flex; gap: 8px; }
+.yt-keys .is-off { opacity: 0.4; pointer-events: none; }
+.ry .yt-keys .ry-key--red { min-width: 170px; height: 50px; font-size: 15px; }
+.ry .yt-keys .ry-key { height: 50px; }
+.yt-past { margin-top: 40px; }
+.ry :is(.yt-past, .yt-wall) h2 { font: 700 20px/1.2 var(--ox); color: #fff; }
+.yt-past ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 8px; margin-top: 12px !important; }
+.ry .yt-past button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; width: 100%; padding: 12px 13px; text-align: left; }
+.yt-past button b { font: 700 15px/1.2 var(--ox); color: #fff; } .yt-past button strong { font: 800 15px/1.2 var(--ox); }
+.yt-past .ry-hand { grid-column: 1 / -1; } .ry .yt-past .ry-c { background: none; }
+@media (hover: hover) { .ry .yt-past button:hover { background: var(--lb-box-hover); } }
+@container rd (max-width: 700px) {
+  .yt-out { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; } .yt-fig { height: 84px; }
+  .ry .yt-out h2 { font-size: 22px; } .ry .yt-out p { font-size: 13.5px; line-height: 1.45; }
+  .yt-keys { grid-column: 1 / -1; } .ry .yt-keys .ry-key { padding: 0 14px 2px; } .ry .yt-keys .ry-key--red { flex: 1; min-width: 0; }
+}
+@container rd (max-width: 519.9px) {
+  .yt-wheel { padding: 12px; }
+  .yt-reels { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0 !important; }
+}
+@container rd (max-width: 640px) { .yt-styles { flex-wrap: wrap; } .ry .yt-styles button { height: 44px; padding: 0 8px; font: 600 13px/1 var(--so); letter-spacing: 0; text-transform: none; } }
+
+/* ---------- Elixir Trainer ---------- */
+.yt-game { position: relative; display: grid; grid-template: 'card ask' auto 'card pad' auto / 200px minmax(0, 1fr); align-items: center; gap: 18px 30px; padding: 26px 30px 34px; overflow: hidden; }
+.yt-card { grid-area: card; padding: 14px 18px; border-radius: 10px; background: radial-gradient(80% 65% at 50% 45%, #5c2a69, #180c1c); box-shadow: var(--lb-ring-well); transition: background-color 0.2s ease; }
+.ry .yt-card .ry-c { background: none; } .ry .yt-card .ry-c::before { content: none; }
+.yt-card .is-in { animation: yt-in 0.3s var(--lb-ease) both; }
+@keyframes yt-in { from { opacity: 0; transform: translateX(34px) rotate(5deg); } }
+.is-right .yt-card { box-shadow: 0 0 0 2px #7fd49a; } .is-wrong .yt-card { box-shadow: 0 0 0 2px var(--lb-red-text); }
+.yt-ask { grid-area: ask; }
+.ry .yt-ask h2 { font: 800 32px/1.1 var(--ox); color: #fff; }
+.ry .yt-ask > p { min-height: 1.5em; margin-top: 6px; font-size: 15px; color: #b4b9c1; }
+.is-right .yt-ask > p { color: #7fd49a; } .is-wrong .yt-ask > p { color: #ff9d9d; }
+.yt-ask dl { display: flex; gap: 30px; margin-top: 14px !important; }
+.yt-ask dt { font-size: 13px; line-height: 1.3; color: #a9b0ac; }
+.yt-ask dd { font: 800 24px/1.2 var(--ox); color: #fff; } .yt-ask dd small { font: 400 13px/1 var(--so); color: #a9b0ac; }
+.yt-pad { grid-area: pad; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; }
+.ry .yt-pad .ry-key { height: 60px; padding: 0 0 2px; font-size: 24px; font-weight: 800; }
+.ry .yt-pad .ry-key[data-is='yes'] { background: #2c6e45; border-color: #0d2a18; }
+.ry .yt-pad .ry-key[data-is='no'] { background: var(--lb-red); border-color: var(--lb-red-edge); }
+.yt-again { grid-area: pad; justify-self: start; }
+.yt-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--lb-well); }
+.yt-bar u { display: block; height: 100%; background: linear-gradient(90deg, #8f1fa1, #d04fdc); transition: width 0.4s var(--lb-ease); }
+.yt-wall { margin-top: 40px; }
+.yt-wall header { display: flex; align-items: center; justify-content: space-between; min-height: 38px; }
+.ry .yt-wall > p { margin: 4px 0 14px; color: #a9b0ac; }
+.yt-wall ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; }
+.yt-wall li { position: relative; }
+.yt-wall .ry-c { filter: grayscale(1) brightness(0.45); }
+.yt-wall .is-on .ry-c { filter: none; animation: yb-pop 0.35s var(--lb-ease); }
+@keyframes yb-pop { from { opacity: 0; transform: scale(0.8); } }
+.yt-wall .yc-e { left: -2px; top: -2px; width: 22px; height: 22px; font-size: 12px; }
+@container rd (max-width: 700px) {
+  .yt-game { grid-template: 'card ask' auto 'pad pad' auto / 104px minmax(0, 1fr); gap: 14px; padding: 14px 14px 22px; }
+  .yt-card { padding: 8px 10px; }
+  .ry .yt-ask h2 { font-size: 22px; min-height: 1.1em; } .ry .yt-ask > p { min-height: 3em; font-size: 13.5px; }
+  .yt-ask dl { justify-content: space-between; gap: 6px; max-width: 260px; margin-top: 8px !important; } .yt-ask dd { font-size: 19px; } .yt-ask dt { font-size: 12px; white-space: nowrap; } .yt-ask dd small { display: none; } /* the bar under the keys says it */
+  .yt-pad { display: flex; flex-wrap: wrap; }
+  .ry .yt-pad .ry-key { flex: 1 0 calc(20% - 8px); height: 54px; font-size: 22px; } /* 1 to 5, then 6 to 9 */
+  .yt-wall ul { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+}

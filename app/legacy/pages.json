@@ -2157,22 +2157,10 @@
     "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;600;800&display=swap"
    },
    {
-    "href": "/codm-banner.css"
-   },
-   {
-    "href": "/codm-tools.css"
-   },
-   {
-    "href": "/coc-villager.css"
-   },
-   {
     "href": "/cr.css"
    },
    {
     "href": "/cr-decks.css"
-   },
-   {
-    "href": "/cr-cards.css"
    },
    {
     "inline": "clash-royale__cards.0.css"
@@ -2242,22 +2230,10 @@
     "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;600;800&display=swap"
    },
    {
-    "href": "/codm-banner.css"
-   },
-   {
-    "href": "/codm-tools.css"
-   },
-   {
-    "href": "/coc-villager.css"
-   },
-   {
     "href": "/cr.css"
    },
    {
     "href": "/cr-decks.css"
-   },
-   {
-    "href": "/cr-builder.css"
    },
    {
     "inline": "clash-royale__deck-builder.0.css"
@@ -2325,15 +2301,6 @@
    },
    {
     "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;600;800&display=swap"
-   },
-   {
-    "href": "/codm-banner.css"
-   },
-   {
-    "href": "/codm-tools.css"
-   },
-   {
-    "href": "/coc-villager.css"
    },
    {
     "href": "/cr.css"
@@ -2407,15 +2374,6 @@
    },
    {
     "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;600;800&display=swap"
-   },
-   {
-    "href": "/codm-banner.css"
-   },
-   {
-    "href": "/codm-tools.css"
-   },
-   {
-    "href": "/coc-villager.css"
    },
    {
     "href": "/cr.css"
@@ -2494,22 +2452,10 @@
     "href": "https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Sora:wght@400;600;800&display=swap"
    },
    {
-    "href": "/codm-banner.css"
-   },
-   {
-    "href": "/codm-tools.css"
-   },
-   {
-    "href": "/coc-villager.css"
-   },
-   {
     "href": "/cr.css"
    },
    {
     "href": "/cr-decks.css"
-   },
-   {
-    "href": "/cr-board.css"
    },
    {
     "inline": "clash-royale__leaderboard.0.css"
@@ -29230,9 +29176,6 @@
    },
    {
     "href": "/valorant.css"
-   },
-   {
-    "href": "/valorant-lobby.css"
    },
    {
     "href": "/coc-villager.css"

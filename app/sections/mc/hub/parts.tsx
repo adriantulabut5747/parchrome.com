@@ -1,24 +1,9 @@
-// Pieces the Minecraft lobby and the resource pages (java/) share: their JSON lists, Modrinth's search, the command
+// Pieces the Minecraft lobby and the resource pages (java/) share: Modrinth's search, the command
 // rows and the window that shows one command whole.
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useBackClose } from '~/shell/useBackClose';
-import { u } from '../core';
 import { CopyBtn } from '../parts';
-
-/** A JSON file: null while it loads, false when it failed. */
-export function useJson<T>(url: string | null): T | null | false {
-  const [d, setD] = useState<T | null | false>(null);
-  useEffect(() => {
-    if (!url) return;
-    let on = true;
-    fetch(url.startsWith('/') ? u(url) : url)
-      .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(v => on && setD(v as T), () => on && setD(false));
-    return () => { on = false; };
-  }, [url]);
-  return d;
-}
 
 export const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 /** A site's icon, from Google's favicon service. */

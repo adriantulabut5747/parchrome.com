@@ -4,6 +4,8 @@ build/
 test-results/
 # Rebuilt from parcore.com by `npm run import-old` (see scripts/import-old-site.mjs)
 .legacy/
+# one day of battles a file, when scripts/cr-meta.mjs runs on this computer
+data/cr/
 public/*
 # edited here, so kept
 !public/*.css

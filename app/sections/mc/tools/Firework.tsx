@@ -14,6 +14,7 @@ import { NumBox } from '../parts';
 import { reducedMotion, u } from '../core';
 import * as D from '../dyes';
 import { exNew, exOld, shape, SHAPES, type Explosion, type Shape } from '../firework';
+import { FIREWORKS } from './designs';
 import { COLORS, GiveTo, linesOf, NameFields, Tip } from './makers';
 
 const blank = (): Explosion => ({ shape: 'small_ball', colors: [D.byId('red').fw], fade: [], trail: false, twinkle: false });
@@ -179,20 +180,10 @@ function useSky(sky: React.RefObject<HTMLCanvasElement | null>, live: React.RefO
   return api;
 }
 
-const ex = (shape: string, colors: string, fade = '', trail = false, twinkle = false): Explosion => {
-  const dyes = (list: string) => list.split(' ').filter(Boolean).map(id => D.byId(id).fw);
-  return { shape, colors: dyes(colors), fade: dyes(fade), trail, twinkle };
-};
-const SHOW: [name: string, say: string, ex: Explosion[]][] = [
-  ['New Year', 'Gold that turns white', [ex('large_ball', 'yellow orange', 'white', true, true)]],
-  ['Creeper', 'Its face in lime green', [ex('creeper', 'lime green', 'black')]],
-  ['Blue star', 'Holds its shape', [ex('star', 'light_blue cyan', 'white', true)]],
-  ['Christmas', 'Green with red inside', [ex('large_ball', 'green lime', 'white'), ex('small_ball', 'red', 'yellow', false, true)]],
-  ['Willow', 'Long golden trails', [ex('burst', 'yellow', 'orange brown', true)]],
-  ['Cherry blossom', 'Soft pink and white', [ex('large_ball', 'pink white', 'magenta', false, true)]],
-  ['Rainbow', 'Three rings at once', [ex('large_ball', 'red orange'), ex('star', 'yellow lime', '', true), ex('small_ball', 'light_blue purple')]],
-  ['Grand finale', 'Everything together', [ex('large_ball', 'white', 'red', true, true), ex('burst', 'red magenta', 'orange', true), ex('star', 'yellow', 'white')]],
-];
+const dyes = (list = '') => list.split(' ').filter(Boolean).map(c => (c[0] === '#' ? D.parse(c)! : D.byId(c).fw));
+const SHOW = FIREWORKS.map(g => ({ ...g, list: g.list.map(([name, say, ...stars]) => ({
+  name, say, ex: stars.map(([shape, colors, fade, trail = false, twinkle = false]): Explosion => ({ shape, colors: dyes(colors), fade: dyes(fade), trail, twinkle })),
+})) }));
 /** A firework at its widest, standing still. */
 function Burst({ ex }: { ex: Explosion[] }) {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -370,9 +361,9 @@ export function Firework() {
           <NameFields name={name0} setName={setName} color={s.ncolor} setColor={ncolor => set({ ncolor })} lore={lore0} setLore={setLore} eg={['New Year Rocket', 'Light it at midnight']} />
         </Fold>
       </Bench>
-      <Ready id="fw-ready" title="Ready fireworks" say="Pick one to launch it and change its colours." cols={[4, 4, 2]} list={SHOW.map(([name, say, ex]) => ({
+      {SHOW.map(g => <Ready key={g.id} id={g.id} title={g.title} say={g.say} cols={[4, 4, 2]} list={g.list.map(({ name, say, ex }) => ({
         name, say, pic: <Burst ex={ex} />, load: () => set({ ex, at: 0 }),
-      }))} />
+      }))} />)}
     </ToolPage>
   );
 }

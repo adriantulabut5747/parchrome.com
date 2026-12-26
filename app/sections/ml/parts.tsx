@@ -3,9 +3,11 @@ import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type R
 import { flushSync } from 'react-dom';
 import { gameNav } from '~/shell/nav';
 import { withBase } from '~/shell/paths';
+import { calm, useSeen } from '~/shell/seen';
 import { useHydrated } from '~/shell/useHydrated';
 import { H, KINDS, rankName, RANKS, shortRank, slug, TAKEN, type By, type Rank } from './data';
 
+export { calm, useSeen };
 export interface Tool { name: string; link?: string; icon?: string; sub: string; soon?: boolean } // an article has no icon
 export interface Group { name: string; img: string; pages: Tool[] }
 /** The lobby lists what the menu lists, so the two can't drift apart. */
@@ -143,14 +145,7 @@ export function HeroFind({ label, hint, on }: { label: string; hint: string; on:
   );
 }
 
-/** True while the element is on screen, so a banner's loops stop when it is scrolled away. */
-export function useSeen<T extends Element>() {
-  const ref = useRef<T>(null), [seen, set] = useState(true);
-  useEffect(() => { const o = new IntersectionObserver(e => set(e[0].isIntersecting)); o.observe(ref.current!); return () => o.disconnect(); }, []);
-  return [ref, seen] as const;
-}
 /** Today, once React has taken over the built page; the day of the numbers until then. */
 export const useNow = () => (useHydrated() ? Date.now() : TAKEN);
 /** The date on the visitor's own calendar, as that day's midnight UTC, for counting days: UTC itself is a day behind in Asia every morning. */
 export const useToday = () => { const d = new Date(); return useHydrated() ? Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) : TAKEN; };
-export const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

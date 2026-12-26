@@ -51,7 +51,7 @@ export function Home() {
         <Games />
         <Trending />
       </div>
-      <Play id="meta" title="Mobile Legends meta" say="What the highest ranks pick, ban and win with, from the game's own numbers." link="/mobile-legends/tier-list" more="Tier list" load={() => import('./play/Meta')} />
+      <Play id="meta" title="Mobile Legends meta" say="See who rules Mythical Glory and up: the top picks, bans and win rates." link="/mobile-legends/tier-list" more="Tier list" load={() => import('./play/Meta')} />
       <div className="hh-smoke hh-smoke--low">
         <Embers n={20} seed={91} />
         <Day />

@@ -547,11 +547,6 @@ async function gestures() {
         body: `<html><head><script type="application/ld+json">${JSON.stringify(ev)}</script></head><body></body></html>` }));
     };
     // Clash Royale: a frozen clock, a fixed dice and no Firebase (gstatic can't be reached from here anyway).
-    const crSetup = async page => {
-      await page.clock.setFixedTime(new Date('2026-12-12T04:00:00Z'));
-      await page.addInitScript(() => { Math.random = () => 0.37; });
-      await page.route(/gstatic\.com|firebaseio|googleapis/, r => r.abort());
-    };
     const runs = {
       ranks: async (page, base) => {
         const out = {};
@@ -673,49 +668,6 @@ async function gestures() {
         out.afterLine = [await full(), await at()];
         await page.unroute(/parchrome-valorant\..*workers\.dev/);
         await page.unroute(/media\.valorant-api\.com\/playercards\//);
-        return out;
-      },
-      lobby: async (page, base) => {
-        // The lobby's live parts come from hosts this sandbox can't reach, so both sites get the same
-        // made-up answers, and the same frozen clock for the act countdown.
-        await page.clock.setFixedTime(new Date('2026-12-12T04:00:00Z'));
-        const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
-        const RSS = '<?xml version="1.0"?><rss><channel>' + [1, 2, 3, 4, 5].map(i => `<item><title>Story ${i}</title><link>https://www.vlr.gg/${400000 + i}/story-${i}</link><pubDate>Thu, 1${i} Dec 2026 0${i}:00:00 GMT</pubDate>${i % 2 ? `<enclosure url="https://owcdn.net/img/${i}.png"/>` : ''}</item>`).join('') + '</channel></rss>';
-        await page.route(/parchrome-valorant\..*workers\.dev/, route => {
-          const q = new URL(route.request().url()).searchParams;
-          const json = body => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
-          const t = q.get('type');
-          if (t === 'queue') return json({ data: [{ mode_id: 'competitive', maps: ['Ascent', 'Bind', 'Haven', 'Lotus', 'Sunset', 'Pearl', 'Split', 'Icebox'].map((name, i) => ({ enabled: i < 7, map: { name } })) }, { mode_id: 'unrated', maps: [] }] });
-          if (t === 'leaderboard') return json({ total: 1234, thresholds: [[27, 1, 600], [26, 51, 300], [25, 301, 150], [24, 701, 0]].map(([id, start_index, threshold]) => ({ tier: { id }, start_index, threshold })), players: [1, 2, 3, 4].map(r => ({ rank: r, name: r === 2 ? '' : 'P' + r, tag: r === 2 ? '' : 'TAG', card: r === 1 ? '9fb348bc-41a0-91ad-8a3e-818035c4e561' : '', tier: 27, rr: 1300 - r, wins: 400 - r })) });
-          if (t === 'news') return route.fulfill({ status: 200, contentType: 'application/rss+xml', body: RSS });
-          if (t === 'og') return json({ img: 'https://owcdn.net/img/og.png' });
-          return route.abort();
-        });
-        await page.route(/vlr\.orlandomm\.net/, route => {
-          const on = route.request().url().includes('ongoing');
-          route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ data: (on ? [1, 2] : [3, 4, 5, 6]).map(i => ({ id: String(2000 + i), name: 'Event ' + i, status: on ? 'ongoing' : 'upcoming', dates: 'Dec 1' + i + ' Dec 2' + i, prizepool: i % 2 ? '$' + i * 100000 : 'TBD', img: 'https://owcdn.net/img/e' + i + '.png' })) }) });
-        });
-        await page.route(/media\.valorant-api\.com|owcdn\.net/, route => route.fulfill({ status: 200, contentType: 'image/png', body: PNG }));
-        const full = () => fullSig(page);
-        const out = {};
-        await page.goto(base + '/valorant/', { waitUntil: 'load' });
-        await page.waitForTimeout(2000);
-        out.start = await full();
-        await page.click('#vlNext'); await page.waitForTimeout(300);
-        out.next = await full();
-        await page.click('#vlNext'); await page.click('#vlPrev'); await page.click('#vlPrev'); await page.waitForTimeout(300);
-        out.prevWrap = await full();
-        await page.focus('#vlNext'); await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300);
-        out.arrowKey = await full();
-        // the shop tabs only show on phones; this run is on a computer, so click them in code
-        const tap = sel => page.$eval(sel, el => el.click());
-        await tap('#vlShopTabs .vl-tab:nth-child(3)'); await page.waitForTimeout(150);
-        out.shop = await full();
-        await page.fill('#vlName', 'ab'); await page.click('#vlFind .lb-search-btn'); await page.waitForTimeout(150);
-        out.badId = await full();
-        await page.fill('#vlName', 'Some Player'); await page.fill('#vlTag', '#NA1');
-        await Promise.all([page.waitForURL(/player/, { timeout: 8000 }).catch(() => {}), page.click('#vlFind .lb-search-btn')]);
-        out.search = await page.evaluate(() => location.pathname + location.search);
         return out;
       },
       player: async (page, base) => {
@@ -911,125 +863,7 @@ async function gestures() {
         out.hover = await full();
         return out;
       },
-      // ---- Clash Royale ----
-      // a frozen clock (the Golden Knight's "2 weeks ago" lines) and no Firebase on either site. The lobby and Decks are redesigned, so they have no run here.
-      crCards: async (page, base) => {
-        await crSetup(page);
-        const full = () => fullSig(page);
-        const at = () => page.evaluate(() => location.search);
-        const tap = sel => page.$eval(sel, el => el.click());
-        const out = {};
-        await page.goto(base + '/clash-royale/cards', { waitUntil: 'load' });
-        await page.waitForTimeout(1500);
-        out.start = await full();
-        const first = await page.$eval('#crcGrid .crc-c', el => el.dataset.card);
-        await tap('#crcFBtn'); await page.waitForTimeout(150);
-        await tap('#crcRarity .crd-st:nth-child(3)'); await page.waitForTimeout(150);
-        out.rarity = [await full(), await at()];
-        await tap('#crcType .crd-st:nth-child(2)'); await page.waitForTimeout(150);
-        out.type = [await full(), await at()];
-        await tap('#crcSort .crd-st:nth-child(2)'); await page.waitForTimeout(150);
-        out.sort = [await full(), await at()];
-        await tap('[data-view="table"]'); await page.waitForTimeout(200);
-        out.table = [await full(), await at()];
-        await tap('[data-view="grid"]'); await page.waitForTimeout(200);
-        await tap('#crcReset'); await page.waitForTimeout(200);
-        out.reset = [await full(), await at()];
-        await page.$$eval('#crcGrid .crc-c', els => els[4].click()); await page.waitForTimeout(500);
-        out.panel = [await full(), await at()];
-        // the arrow keys first: the old page loses its focus on the first redraw, so after that its keys do nothing (fixed here)
-        await page.keyboard.press('ArrowRight'); await page.waitForTimeout(300);
-        out.arrow = [await full(), await at()];
-        await tap('#crcDlg [data-act="prev"]'); await page.waitForTimeout(300);
-        await tap('#crcDlg [data-act="next"]'); await page.waitForTimeout(300);
-        out.next = [await full(), await at()];
-        if (await page.$('#crcDlg [data-act="form"]:nth-child(2)')) { await tap('#crcDlg [data-act="form"]:nth-child(2)'); await page.waitForTimeout(200); }
-        out.form = await full();
-        await tap('#crcDlg [data-act="close"]'); await page.waitForTimeout(400);
-        out.closed = [await full(), await at()];
-        await page.goto(base + '/clash-royale/cards?card=' + first, { waitUntil: 'load' });
-        await page.waitForTimeout(1500);
-        out.deepLink = [await full(), await at()];
-        return out;
-      },
-      crBuilder: async (page, base) => {
-        await crSetup(page);
-        const full = () => fullSig(page);
-        const at = () => page.evaluate(() => location.search);
-        const tap = sel => page.$eval(sel, el => el.click());
-        const out = {};
-        await page.goto(base + '/clash-royale/deck-builder', { waitUntil: 'load' });
-        await page.waitForTimeout(1500);
-        out.start = await full();
-        for (let n = 1; n <= 8; n++) { await tap(`#crbGrid .crb-pc:nth-child(${n})`); await page.waitForTimeout(120); }
-        out.eight = [await full(), await at()];
-        await tap('#crbGrid .crb-pc:nth-child(9)'); await page.waitForTimeout(200);
-        out.ninth = await full();
-        await tap('#crbTowers .crb-tower:nth-child(2)'); await page.waitForTimeout(150);
-        out.tower = [await full(), await at()];
-        await page.click('#crbHand .crd-card'); await page.waitForTimeout(200);
-        out.pop = await full();
-        await page.keyboard.press('Escape'); await page.waitForTimeout(150);
-        out.popShut = await full();
-        await page.click('#crbHand .crd-card'); await page.waitForTimeout(200);
-        await tap('#crbPop [data-slot="out"]'); await page.waitForTimeout(200);
-        out.takenOut = [await full(), await at()];
-        await page.fill('#crbFind', 'hog'); await page.waitForTimeout(200);
-        out.find = await full();
-        await page.fill('#crbFind', '');
-        await tap('#crbType .crd-st:nth-child(2)'); await page.waitForTimeout(150);
-        out.type = await full();
-        await tap('.crb-row'); await page.waitForTimeout(300);
-        out.load = [await full(), await at()];
-        const deck = await at();
-        await tap('#crbClear'); await page.waitForTimeout(200);
-        out.clear = [await full(), await at()];
-        await page.goto(base + '/clash-royale/deck-builder' + deck, { waitUntil: 'load' });
-        await page.waitForTimeout(1500);
-        out.fromAddress = [await full(), await at()];
-        return out;
-      },
-      crBoard: async (page, base) => {
-        await crSetup(page);
-        const full = () => fullSig(page);
-        const at = () => page.evaluate(() => location.search);
-        const tap = sel => page.$eval(sel, el => el.click());
-        const out = {};
-        await page.goto(base + '/clash-royale/leaderboard', { waitUntil: 'load' });
-        await page.waitForTimeout(1500);
-        out.start = [await full(), await at()];
-        await page.fill('#clbQ', 'rise'); await page.waitForTimeout(400);
-        out.search = [await full(), await at()];
-        await page.fill('#clbQ', 'ujg'); await page.waitForTimeout(400);
-        out.tag = [await full(), await at()];
-        await page.fill('#clbQ', ''); await page.waitForTimeout(400);
-        await tap('#clbFBtn'); await page.waitForTimeout(150);
-        out.filters = await full();
-        await tap('#clbPick .crd-pc:nth-child(1)'); await page.waitForTimeout(150);
-        await tap('#clbPick .crd-pc:nth-child(9)'); await page.waitForTimeout(150);
-        out.pick = [await full(), await at()];
-        await tap('#clbReset'); await page.waitForTimeout(150);
-        out.reset = [await full(), await at()];
-        await tap('#clbList .clb-row:nth-child(3) .clb-hit'); await page.waitForTimeout(200);
-        out.drawer = [await full(), await at()];
-        await tap('#clbList .clb-row:nth-child(10) .clb-hit'); await page.waitForTimeout(200);
-        out.noClan = [await full(), await at()];
-        await tap('#clbList .clb-row:nth-child(10) .clb-hit'); await page.waitForTimeout(200);
-        out.shut = [await full(), await at()];
-        await tap('#clbList .clb-row:nth-child(1) .clb-clanl'); await page.waitForTimeout(300);
-        out.clan = [await full(), await at()];
-        await tap('#clbChips [data-drop="clan"]'); await page.waitForTimeout(200);
-        out.clanOff = [await full(), await at()];
-        if (await page.$('.clb-twins')) { await tap('.clb-twins'); await page.waitForTimeout(300); }
-        out.twins = [await full(), await at()];
-        await page.goto(base + '/clash-royale/leaderboard?player=v2lr8gp9c&q=zzz', { waitUntil: 'load' });
-        await page.waitForTimeout(1500);
-        out.deepLink = [await full(), await at()];
-        await page.goto(base + '/clash-royale/leaderboard?sort=climb&page=3&elo=3200-3260', { waitUntil: 'load' });
-        await page.waitForTimeout(1500);
-        out.badAddress = [await full(), await at()];
-        return out;
-      },
+      // Clash Royale is redesigned, so it has no run here: tests/cr-pages.mjs clicks through it.
       codmSeason: async (page, base) => {
         await codmSetup(page, 10);
         const out = {};

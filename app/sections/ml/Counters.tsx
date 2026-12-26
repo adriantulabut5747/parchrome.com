@@ -22,7 +22,7 @@ export function Counters() {
   return (
     <div className="mb ph">
       <Top title="Counter picks" art="Khufra" sub="Choose the enemy hero. You get the heroes that beat them and the ones to leave at home."
-        say={top ? <span key={foe}>Bring {H[top[0]].n}. That is {top[1].toFixed(1)} more wins in every 100 when {n} is on the other side.</span> : 'Nobody stands out against this one.'}>
+        say={top ? <span key={foe}>Bring {H[top[0]].n}. The win rate is {top[1].toFixed(1)} points higher when {n} is on the other side.</span> : 'Nobody stands out against this one.'}>
         <Chooser label="Enemy hero" hint="Enemy hero" value={foe} on={setFoe} />
       </Top>
       <section className="cp" aria-label={`Counters to ${n}`}>
@@ -33,7 +33,7 @@ export function Counters() {
             <div><h2>Pick one of these</h2><List list={good} up /></div>
             <div><h2>Leave these at home</h2><List list={bad} /></div>
           </div>
-          <p className="tl-note">The number is how many more or fewer of 100 matches the hero wins against {n} than it usually does. From Moonton’s last 30 days, all ranks. Tap a hero for its guide.</p>
+          <p className="tl-note">The number is how many points higher or lower the hero’s win rate is against {n} than it usually is. From Moonton’s last 30 days, all ranks. Tap a hero for its guide.</p>
         </div>
       </section>
     </div>

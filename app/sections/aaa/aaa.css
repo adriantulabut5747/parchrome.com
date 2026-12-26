@@ -234,6 +234,13 @@ details[open] > summary > .aa-chev { transform: rotate(180deg); }
 .aa-view::backdrop { background: none; }
 .aa-view figure { position: absolute; inset: 0; margin: auto; display: flex; flex-direction: column; justify-content: center; gap: 14px; width: fit-content; max-width: min(1500px, 100vw - 160px); padding: 56px 0 24px; pointer-events: none; }
 .aa-view img { max-width: 100%; max-height: calc(100dvh - 160px); object-fit: contain; border-radius: 8px; animation: aa-in 0.25s var(--lb-ease); }
+/* turning: the next photo comes in from its side over the last one, which goes the other way */
+.aa-view-p { display: grid; place-items: center; min-height: 0; }
+.aa-view-p > img { grid-area: 1 / 1; min-width: 0; }
+.aa-view .is-turned > img { animation: aa-turn 0.42s var(--lb-ease); }
+.aa-view .is-turned > .is-out { animation: aa-gone 0.42s var(--lb-ease) forwards; }
+@keyframes aa-turn { from { opacity: 0; transform: translateX(calc(var(--d) * 56px)); } }
+@keyframes aa-gone { to { opacity: 0; transform: translateX(calc(var(--d) * -56px)); } }
 .aa-view figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font: 500 14.5px/1.5 'Sora', sans-serif; color: #f2f3f5; pointer-events: auto; }
 .aa-view small { font-size: 13px; color: var(--dim, #a3a5ab); }
 .aa-view a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

@@ -18,7 +18,7 @@ A free, fan-made hub of base layouts, decks, live stats, tools and guides per ga
 
 ## Positioning
 
-Numbers come from the games' own data, refreshed daily (Clash Royale: the Path of Legends top 1,000, via scripts/cr-meta.mjs into cr-decks.json, cr-cards.json, cr-top.json). Each section has a guide character from its game who talks to the visitor.
+Numbers come from the games' own data, refreshed on a schedule (Clash Royale, every three hours: the Path of Legends top 1,000, via scripts/cr-meta.mjs into cr-decks.json, cr-cards.json, cr-top.json). Each section has a guide character from its game who talks to the visitor.
 
 ## Operating Context
 

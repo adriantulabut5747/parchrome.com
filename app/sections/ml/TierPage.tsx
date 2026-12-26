@@ -7,7 +7,7 @@ import { Top, useCard } from './tools';
 import { useBackUp } from './useBackUp';
 
 const DORI = ix('Dori');
-const WHAT: Record<Sort, string> = { win: 'who wins the most', pick: 'who gets picked the most', ban: 'who gets banned the most' };
+const WHAT: Record<Sort, string> = { win: 'who has the best win rate', pick: 'who gets picked the most', ban: 'who gets banned the most' };
 const mine = (sort: Sort, r: Rank) => tiers(sort, r).rows.find(x => x.list.includes(DORI))?.t;
 export function TierPage() {
   const [rank, setRank] = useState<Rank>(BEST), [sort, setSort] = useState<Sort>('pick'), [by, setBy] = useState<By>('lane'), [kind, setKind] = useState('All');

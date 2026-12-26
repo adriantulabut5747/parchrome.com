@@ -13,14 +13,14 @@ import './recipes.css';
 
 type Kind = 'c' | 'l' | 'f' | 'm' | 's';
 type Row = [kind: Kind, out: number, count: number, slots: number[], xp?: number, where?: string[]];
-interface Data { items: string[]; names: Record<string, string>; kinds: string; stacks: Record<string, string>; choices: { say: string; of: number[] }[]; recipes: Row[] }
+export interface Data { items: string[]; names: Record<string, string>; kinds: string; stacks: Record<string, string>; choices: { say: string; of: number[] }[]; recipes: Row[] }
 
 const KINDS = [['', 'Everything', 'compass_00'], ['g', 'Tools and gear', 'iron_pickaxe'], ['r', 'Redstone', 'redstone'], ['f', 'Food', 'bread'], ['b', 'Building blocks', 'bricks'], ['m', 'Everything else', 'lava_bucket']] as const;
 const ORDER = 'clfms';
 const TIME: Record<string, string> = { furnace: '10 seconds in a furnace', smoker: '5 in a smoker', blast_furnace: '5 in a blast furnace', campfire: '30 on a campfire' };
 
 /** The recipes by what they make, and what each item goes into. */
-function book(d: Data) {
+export function book(d: Data) {
   const id = new Map(d.items.map((x, i) => [x, i])), made = new Map<number, Row[]>(), uses = new Map<number, Set<number>>(), stack = new Map<string, number>();
   const of = (s: number) => (s < -1 ? d.choices[-2 - s].of : [s]);
   for (const r of [...d.recipes].sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]))) {

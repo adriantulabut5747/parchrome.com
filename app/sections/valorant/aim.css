@@ -1,0 +1,81 @@
+/* The lobby's aim lab (Aim.tsx). The room is one canvas; its texts lie in the same grid cell, so a tall result makes the room taller on a phone. */
+.lab-n { font-family: 'Oxanium', sans-serif; font-variant-numeric: tabular-nums; }
+.lab-view { position: relative; isolation: isolate; display: grid; height: clamp(430px, 48cqw, 640px); max-height: max(430px, calc(100svh - 150px)); overflow: clip; border-radius: 10px; background: #15181c; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), var(--lb-shadow); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.lab-view > * { grid-area: 1 / 1; }
+.lab-room { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; }
+.is-ready > .lab-room { opacity: 1; }
+.lab-view:is(.at-play, .at-count) .lab-room { touch-action: none; cursor: none; }
+.lab-view:fullscreen { height: 100%; max-height: none; border-radius: 0; box-shadow: none; }
+.lab-cross { place-self: center; pointer-events: none; will-change: transform; }
+.lab-cross canvas { display: block; }
+.lab-view:is(.at-pause, .at-over) .lab-cross { visibility: hidden; }
+
+/* the round: score, clock and accuracy on top, like the game's own bar */
+.lab-hud { place-self: start center; display: grid; grid-template-columns: 80px auto 80px; align-items: center; gap: 12px; margin-top: 18px; padding: 11px 6px 10px; border-radius: 8px; background: rgba(10, 11, 14, 0.72); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); pointer-events: none; }
+.lab-hud[hidden] { display: none; }
+.lab-hud p { display: flex; flex-direction: column; gap: 5px; } .lab-hud p:first-child { text-align: right; }
+.lab-hud small { font: 500 13px/1 'Sora', sans-serif; color: #c4c8cf; } .lab-hud b { font-weight: 700; font-size: 22px; line-height: 1; color: #fff; }
+.lab-hud .lab-time { min-width: 92px; align-items: center; } .lab-hud .lab-time b { font-size: 32px; }
+.lab-count { place-self: center; margin-top: -170px; font-size: 76px; font-weight: 700; line-height: 1; color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7); pointer-events: none; }
+.lab-side { position: absolute; z-index: 2; right: 18px; top: 18px; display: flex; gap: 10px; }
+.vb .lab-side button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 8px; background: rgba(10, 11, 14, 0.6); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); color: #d9dbe0; cursor: pointer; }
+.lab-side svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* before a round: the task's name on the room, as on the map above */
+.lab-start { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 0 36px 34px; background: linear-gradient(80deg, rgba(8, 9, 12, 0.86), rgba(8, 9, 12, 0.5) 26%, transparent 46%); animation: vb-up 0.5s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; }
+.lab-start > button { pointer-events: auto; }
+.lab-start h3, .lab-over h3 { margin: 0; font: 900 clamp(26px, 3.6cqw, 46px)/1.05 var(--orb); text-transform: uppercase; color: #fff; }
+.lab-start p { max-width: 330px; margin-top: 14px; font: 500 15.5px/1.55 'Sora', sans-serif; color: #d4d6da; text-wrap: pretty; }
+.vb .lab-start .hh-key { min-width: 168px; margin-top: 24px; }
+.vb .lab .hh-key:disabled { opacity: 0.6; cursor: default; }
+
+/* after it */
+.lab-over { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 24px 56px; padding: 36px clamp(28px, 5.5cqw, 72px); background: rgba(9, 10, 13, 0.93); animation: vb-in 0.3s; }
+.lab-over.is-small { grid-template-columns: auto; place-content: center; justify-items: center; gap: 0; text-align: center; background: rgba(9, 10, 13, 0.74); }
+.lab-over.is-small p { margin-top: 14px; font-size: 15.5px; }
+.lab-over strong { display: block; margin-top: 18px; font-size: clamp(54px, 7.4cqw, 92px); font-weight: 700; line-height: 0.95; color: #fff; }
+.lab-over h3 + strong { letter-spacing: -0.01em; } .lab-over:not(.is-small) h3 { font-size: 20px; }
+.lab-over .lab-best { margin-top: 10px; font: 500 15.5px/1.4 'Sora', sans-serif; color: #b9bdc5; }
+.lab-over dl { display: flex; flex-wrap: wrap; gap: 18px 40px; margin-top: 30px; }
+.lab-over dt { font: 500 14px/1 'Sora', sans-serif; color: #a2a7b0; } .lab-over dd { margin-top: 9px; font-size: 25px; font-weight: 700; line-height: 1; color: #f2f3f5; }
+.lab-keys { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; } .vb .lab-keys .hh-key { height: 50px; } .vb .lab-keys .is-red { min-width: 148px; }
+.lab-map { position: relative; margin: 0; } .lab-map + p { margin-top: 18px; font: 500 15.5px/1.55 'Sora', sans-serif; color: #e2e4e8; text-align: center; text-wrap: balance; }
+.lab-map svg { display: block; width: 100%; max-height: 300px; border-radius: 8px; background: #121418; box-shadow: var(--lb-ring-well); }
+.lab-map .is-axis { fill: none; stroke: rgba(255, 255, 255, 0.09); stroke-width: 0.02; } .lab-map .is-orb { fill: rgba(233, 48, 56, 0.24); stroke: #e8474d; stroke-width: 0.045; }
+.lab-map .is-hit { fill: var(--lb-ivory); fill-opacity: 0.85; } .lab-map .is-miss { fill: none; stroke: #ff7a7a; stroke-width: 0.045; }
+.lab-map figcaption { position: absolute; inset: auto 14px 12px; display: flex; justify-content: space-between; font: 500 13px/1 'Sora', sans-serif; color: #a2a7b0; }
+
+/* the six tasks */
+.vb .lab-tasks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.6cqw, 20px); margin-top: 24px; }
+.vb .lab-tasks button { display: block; width: 100%; padding: 0 0 4px; border: 0; background: none; text-align: center; cursor: pointer; } .vb .lab-tasks button:disabled { cursor: default; }
+.lab-tasks svg { display: block; width: 100%; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); transition: background-color 0.15s, box-shadow 0.15s; }
+.lab-tasks path { fill: none; stroke: #4a4e58; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .lab-tasks .is-ring { fill: none; stroke: #4a4e58; stroke-width: 1.6; stroke-dasharray: 4 5; }
+.lab-tasks .is-later { fill: #3a3d46; } .lab-tasks .is-up { fill: #b8464a; transition: fill 0.15s; }
+.lab-tasks b { display: block; margin-top: 13px; font: 600 15px/1.2 'Sora', sans-serif; color: #c0c4cc; } .lab-tasks small { display: block; margin-top: 5px; font: 400 13.5px/1.3 'Sora', sans-serif; color: #969ba5; } .lab-tasks em { display: block; min-height: 17px; margin-top: 6px; font-size: 14px; font-style: normal; font-weight: 600; line-height: 17px; color: var(--lb-ivory); }
+.lab-tasks [aria-pressed='true'] svg { background: var(--lb-raise); box-shadow: var(--lb-ring-btn); } .lab-tasks [aria-pressed='true'] .is-up { fill: #ee474d; } .lab-tasks [aria-pressed='true'] .is-later { fill: #575b67; } .lab-tasks [aria-pressed='true'] :is(path, .is-ring) { stroke: #737885; } .lab-tasks [aria-pressed='true'] b { color: #fff; }
+
+/* sensitivity and crosshair */
+.lab-set { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); margin-top: 24px; }
+.lab-set > div { padding: 26px 28px 28px; } .lab-set > div + div { border-left: 1px solid rgba(255, 255, 255, 0.07); }
+.lab-set :is(label, header b) { display: block; font: 600 16px/1.25 'Sora', sans-serif; color: #f2f3f5; }
+.vb .lab-sens input { display: block; width: 132px; margin-top: 16px; height: 46px; padding: 2px 14px 0; border: 0; border-radius: var(--lb-r); outline-offset: 2px; background: #22242a; box-shadow: inset 0 0 0 1px #43464e; font: 700 20px/1 'Oxanium', sans-serif; color: #fff; } .vb .lab-sens input[aria-invalid='true'] { box-shadow: inset 0 0 0 2px var(--lb-red-text); }
+.lab-sens p { margin-top: 16px; font: 400 14.5px/1.6 'Sora', sans-serif; color: #a2a7b0; } .lab-sens p a { display: inline; margin: 0; padding: 0; }
+.lab-xh header { display: flex; align-items: center; justify-content: space-between; gap: 16px; } .lab-xh header small { display: block; margin-top: 5px; font: 400 14px/1.3 'Sora', sans-serif; color: #969ba5; }
+.lab-xh [role='group'] { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; margin-top: 18px; }
+.vb .lab-xh [role='group'] button { display: grid; place-items: center; height: 46px; padding: 0; border: 0; border-radius: var(--lb-r); background: #373a40; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); cursor: pointer; } /* the wall's grey, so a black crosshair shows too */ .vb .lab-xh [role='group'] [aria-pressed='true'] { box-shadow: 0 0 0 2px var(--lb-ivory); }
+
+@media (hover: hover) {
+  .vb .lab-side button:hover { background: rgba(28, 30, 36, 0.9); color: #fff; }
+  .lab-tasks button:not(:disabled):hover svg { background: var(--lb-raise); } .lab-tasks button:not(:disabled):hover b { color: #fff; }
+  .vb .lab-xh [role='group'] button:hover { background: #454950; }
+}
+@media (pointer: coarse) { .vb .lab-set { grid-template-columns: minmax(0, 1fr); } .lab-set > .lab-sens { display: none; } .lab-set > .lab-xh { border: 0 !important; } } /* a finger has no mouse sensitivity */
+@container vb (max-width: 1040px) { .lab-set { grid-template-columns: minmax(0, 250px) minmax(0, 1fr); } .lab-set > div { padding: 22px 20px 24px; } .lab-over { gap: 20px 32px; } }
+@container vb (max-width: 720px) {
+  .lab-view { height: auto; min-height: 480px; max-height: none; }
+  .lab-start { padding: 0 20px 20px; background: linear-gradient(transparent 42%, rgba(8, 9, 12, 0.9) 82%); } .lab-start p { margin-top: 10px; font-size: 15px; } .vb .lab-start .hh-key { width: 100%; margin-top: 16px; }
+  .lab-hud { grid-template-columns: 82px auto 82px; gap: 12px; margin-top: 14px; } .lab-hud b { font-size: 20px; } .lab-hud .lab-time { min-width: 72px; } .lab-hud .lab-time b { font-size: 27px; }
+  .lab-over { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 26px 20px 24px; } .lab-over.is-small { gap: 0; } .lab-over dl { justify-content: space-between; gap: 14px; margin-top: 22px; } .lab-over dd { font-size: 22px; } .lab-keys { margin-top: 24px; } .vb .lab-keys .hh-key { flex: 1; } .lab-map svg { max-height: 230px; }
+  .vb .lab-tasks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; margin-top: 18px; } .lab-tasks b { margin-top: 10px; font-size: 13.5px; } .lab-tasks small { font-size: 12.5px; }
+  .lab-set { grid-template-columns: minmax(0, 1fr); } .lab-set > div { padding: 20px 16px; } .lab-set > div + div { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+}

@@ -16,12 +16,12 @@ const STRONG = new Set(ranked(win, BEST).filter(i => !few(i, BEST)).slice(0, 40)
 
 type Size = 'one' | 'team' | 'both'; type Mood = 'all' | 'strong' | 'rare';
 const COUNT: Record<Size, number> = { one: 1, team: 5, both: 10 };
-interface Card { hero: number; lane: Lane; build?: Row; spin: boolean }
-const any = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
+export interface Card { hero: number; lane: Lane; build?: Row; spin: boolean }
+export const any = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
 /** One of the builds people really play with that hero in that lane. Under 40% wins is a player in the wrong lane, not a build. */
 const buildOf = (hero: number, lane: Lane) => (BUILD[hero][lane] ?? []).filter(b => b[4] >= 40);
-const card = (hero: number, lane: Lane, spin = false): Card => ({ hero, lane, build: spin ? any(buildOf(hero, lane)) : buildOf(hero, lane)[0], spin });
-const laneName = (l: Lane) => LANES.find(x => x.k === l)!.name;
+export const card = (hero: number, lane: Lane, spin = false): Card => ({ hero, lane, build: spin ? any(buildOf(hero, lane)) : buildOf(hero, lane)[0], spin });
+export const laneName = (l: Lane) => LANES.find(x => x.k === l)!.name;
 
 const Icons = ({ row }: { row: Row }) => (
   <span className="hr-build">{[...row[0].map(x => ['i' + x, NAME.item[x]]), ['s' + row[3], NAME.spell[row[3]][0]], ['e' + row[1], emblem(row[1])!.n + ' emblem']].map(([f, n]) => <img key={f} src={art[`./art/b/${f}.webp`]} alt={n} title={n} width="40" height="40" />)}</span>
@@ -38,6 +38,18 @@ function Reel({ to, pool, ms, wide, done }: { to: number; pool: number[]; ms: nu
     return () => { on = false; run.cancel(); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return <span className={'hr-reel' + (wide ? ' is-wide' : '')} aria-hidden="true"><span ref={strip}>{list.map((i, k) => <Face key={k} i={i} />)}</span></span>;
+}
+
+/** One hero on the board, or the strip that rolls to them. */
+export const One = ({ c, pool, done }: { c: Card; pool: number[]; done: () => void }) => (c.spin ? <div className="hr-one"><Reel key={c.hero} to={c.hero} pool={pool} ms={2600} wide done={done} /></div> : (
+  <div className="hr-one"><a className="hr-pic" href={heroLink(c.hero)} aria-label={`${H[c.hero].n}, open the guide`}><img src={splash(c.hero)} alt="" width="460" height="460" /></a>
+    <p><b>{H[c.hero].n}</b><span><LaneIco n={c.lane} />{laneName(c.lane)}<i className="mb-num">{win(c.hero).toFixed(1)}% win rate</i></span>{c.build && <Icons row={c.build} />}</p></div>
+));
+/** The ten lamps: all lit, but while one hero rolls a single light runs along them, slower and slower. */
+export function useChase(on: boolean): number[] {
+  const [step, setStep] = useState(0);
+  useEffect(() => { if (!on) return setStep(0); const t = setTimeout(() => setStep(s => s + 1), 45 + step * 5); return () => clearTimeout(t); }, [on, step]);
+  return Array.from({ length: 10 }, (_, i) => (!on ? 1 : i === step % 10 ? 0.9 : i === (step + 9) % 10 ? 0.35 : -1));
 }
 
 const KEY = 'ml-roulette-out';
@@ -65,19 +77,17 @@ const Wheel = memo(function Wheel({ out, setOut }: { out: Set<number>; setOut: (
 });
 
 /** Dori on who came up. */
-function word(c: Card): string {
+export function word(c: Card): string {
   const n = H[c.hero].n, w = win(c.hero);
   return n === 'Dori' ? 'M-me? Are you sure?' : ban(c.hero) >= 30 ? `${n} gets banned a lot. H-hurry.` : RARE.has(c.hero) ? `Almost nobody plays ${n}. They will not know what to do.`
-    : w >= 52 ? `${n} wins ${w.toFixed(1)}% right now. That is a good one.` : w < 48 ? `${n} only wins ${w.toFixed(1)}% right now. You can d-do it anyway.` : `${n}. I think that suits you.`;
+    : w >= 52 ? `${n} has a ${w.toFixed(1)}% win rate right now. That is a good one.` : w < 48 ? `${n} only has a ${w.toFixed(1)}% win rate right now. You can d-do it anyway.` : `${n}. I think that suits you.`;
 }
 
 export function RoulettePage() {
   const [size, setSize] = useState<Size>('one'), [by, setBy] = useState<By>('lane'), [want, setWant] = useState('All'), [each, setEach] = useState<'each' | 'any'>('each');
   const [mood, setMood] = useState<Mood>('all'), [again, setAgain] = useState<'yes' | 'no'>('yes'), [used, setUsed] = useState<number[]>([]), [out, setOut] = useOut();
-  const [cards, setCards] = useState<Card[]>(() => { const i = ranked(win, BEST).find(x => !few(x, BEST) && x !== ix('Dori'))!; return [card(i, H[i].l[0])]; }), [step, setStep] = useState(0);
-  const spin = cards.some(c => c.spin), one = size === 'one';
-  // while one hero rolls a single light runs along the lamps, slower and slower
-  useEffect(() => { if (!spin || !one) return; const t = setTimeout(() => setStep(s => s + 1), 45 + step * 5); return () => clearTimeout(t); }, [spin, one, step]);
+  const [cards, setCards] = useState<Card[]>(() => { const i = ranked(win, BEST).find(x => !few(x, BEST) && x !== ix('Dori'))!; return [card(i, H[i].l[0])]; });
+  const spin = cards.some(c => c.spin), one = size === 'one', chase = useChase(spin && one);
 
   const fits = (i: number) => !out.has(H[i].id) && (mood === 'all' || (mood === 'strong' ? STRONG : RARE).has(i));
   const wheel = ALL.filter(i => fits(i) && (!one || plays(i, want)));
@@ -100,13 +110,12 @@ export function RoulettePage() {
   const roll = (at = places) => {
     if (spin) return;
     const next = draw(at, at.length === places.length ? [] : cards); if (!next) return;
-    setUsed(u => [...new Set([...at.map(k => next[k].hero), ...u])]); setStep(0);
+    setUsed(u => [...new Set([...at.map(k => next[k].hero), ...u])]);
     setCards(calm() ? next.map(c => ({ ...c, spin: false })) : next);
   };
   const land = (k: number) => setCards(cs => cs.map((c, j) => (j === k ? { ...c, spin: false } : c)));
   const change = (s: Size) => { if (spin || s === size) return; setSize(s); if (s === 'one') setCards(cs => cs.slice(0, 1)); else setCards([]); };
-  const lamps = Array.from({ length: 10 }, (_, i) => {
-    if (one) return !spin ? 1 : i === step % 10 ? 0.9 : i === (step + 9) % 10 ? 0.35 : -1;
+  const lamps = one ? chase : chase.map((_, i) => {
     const c = cards[size === 'team' ? i >> 1 : i]; return c && !c.spin ? 1 : -1;
   });
   const first = cards[0], h = first && H[first.hero], rolled = used.length > 0;
@@ -121,10 +130,7 @@ export function RoulettePage() {
   return (
     <div className="mb lw hr ph">
       <WarRoom title="Hero roulette" sub="Let it pick a hero, a team, or a whole 5 v 5." lamps={lamps} board={<>
-        {one ? (first.spin ? <div className="hr-one"><Reel key={first.hero} to={first.hero} pool={wheel} ms={2600} wide done={() => land(0)} /></div> : (
-          <div className="hr-one"><a className="hr-pic" href={heroLink(first.hero)} aria-label={`${h.n}, open the guide`}><img src={splash(first.hero)} alt="" width="460" height="460" /></a>
-            <p><b>{h.n}</b><span><LaneIco n={first.lane} />{laneName(first.lane)}<i className="mb-num">{win(first.hero).toFixed(1)}% wins</i></span>{first.build && <Icons row={first.build} />}</p></div>
-        )) : <ol className={'hr-many is-' + size}>{places.map(k => face(cards[k], k))}</ol>}
+        {one ? <One c={first} pool={wheel} done={() => land(0)} /> : <ol className={'hr-many is-' + size}>{places.map(k => face(cards[k], k))}</ol>}
         <p className="sr" aria-live="polite">{!rolled || spin ? '' : cards.map(c => `${H[c.hero].n}, ${laneName(c.lane)}`).join('. ')}</p>
       </>}>
         <form className="lw-form mb-box" aria-label="What to roll" onSubmit={e => { e.preventDefault(); roll(); }}>

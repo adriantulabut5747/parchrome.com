@@ -5,6 +5,8 @@ import test from 'node:test';
 import { advice, nextCredits } from '../app/sections/valorant/economyRules.ts';
 import { fromSearch, near, toSearch } from '../app/sections/valorant/lineup.ts';
 import { lineups, onlyMap } from '../scripts/lineup-stamps.mjs';
+import { LOOKS, net, placeOf, pose } from '../app/sections/valorant/idle.ts';
+import * as aim from '../app/sections/valorant/aimRules.ts';
 import { makeRound } from '../app/sections/valorant/quizRound.ts';
 
 const json = f => JSON.parse(fs.readFileSync(new URL('../app/data/valorant/' + f, import.meta.url), 'utf8'));
@@ -145,5 +147,48 @@ test('agent guides: every clip and smoke has a place on the map', async () => {
         }
       }
     }
+  }
+});
+
+test('lobby banner: every agent has a picture, a place and a motion that never folds the picture', () => {
+  for (const { slug } of json('agents.json').agents) {
+    const look = LOOKS[slug];
+    assert.ok(look, `${slug} has no line in idle.ts`);
+    assert.ok(fs.existsSync(new URL(`../app/sections/valorant/cuts/${slug}.webp`, import.meta.url)), `${slug} has no picture: run scripts/valorant-stage.py ${slug}`);
+    assert.ok(fs.existsSync(new URL(`../public/images/valorant/maps/${look.map}.webp`, import.meta.url)), `${slug} stands on a map without a picture`);
+    assert.ok((look.power ?? []).length <= 6, `${slug}: the shader takes six powers`);
+    const m = net(look, placeOf(slug)), out = new Float32Array(m.n * 2), t = m.tris;
+    for (let s = 0; s < 24; s += 0.8) {
+      pose(m, s, out);
+      const at = (i, k) => out[t[i + k] * 2], up = (i, k) => out[t[i + k] * 2 + 1];
+      // a triangle that turned over, or a number that broke, shows as a tear in the picture
+      for (let i = 0; i < t.length; i += 3) if (!((at(i, 1) - at(i, 0)) * (up(i, 2) - up(i, 0)) - (at(i, 2) - at(i, 0)) * (up(i, 1) - up(i, 0)) < 0)) assert.fail(`${slug} folds at ${s.toFixed(1)}s near ${m.at[t[i] * 2] | 0}, ${m.at[t[i] * 2 + 1] | 0}`);
+    }
+  }
+});
+
+test('aim lab: every task plays, orbs stay in the room, and a miss knows short from past', () => {
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const up = { gridshot: 3, spidershot: 1, microshot: 1, sixshot: 6, strafetrack: 1 };
+  for (const { id } of aim.TASKS) for (const touch of [false, true]) {
+    const r = aim.newRound(id, touch, rnd); let at = [0, 0];
+    while (r.t < aim.SECS) {
+      aim.step(r, 0.05, ...at);
+      if (up[id]) assert.equal(r.orbs.length, up[id], id);
+      for (const o of r.orbs) assert.ok(Math.abs(o.x) + o.r < 3.5 && Math.abs(o.y) + o.r < 1.6, `${id}: an orb at ${o.x}, ${o.y}`);
+      for (const [i, a] of r.orbs.entries()) for (const b of r.orbs.slice(i + 1)) assert.ok(Math.hypot(a.x - b.x, a.y - b.y) > a.r + b.r, `${id}: two orbs touch`);
+      if (!r.orbs[0]) continue;
+      at = aim.dirTo(r.orbs[0]); aim.fire(r, ...at);
+    }
+    const got = aim.read(r);
+    assert.equal(r.t, aim.SECS); assert.ok(got.points > 2000 && got.pct > (id === 'strafetrack' ? 90 : 99), `${id}: ${got.points} points, ${got.pct}%`);
+    const over = r.points; aim.fire(r, ...at); assert.equal(r.points, over, 'a shot after the end counts');
+  }
+  for (const way of [1, -1]) { // from the middle to an orb on the right, then on the left
+    const r = aim.newRound('spidershot', false, rnd); r.orbs = [{ ...r.orbs[0], x: 2 * way }];
+    const [yaw] = aim.dirTo(r.orbs[0]);
+    assert.equal(aim.fire(r, yaw * 0.7, 0), undefined); assert.equal(aim.fire(r, yaw * 1.3, 0), undefined);
+    assert.ok(r.shots[0].along < -1 && r.shots[1].along > 1, `${r.shots[0].along}, ${r.shots[1].along}`);
+    assert.equal(r.points, 0, 'points went under zero'); assert.ok(aim.fire(r, yaw, 0));
   }
 });

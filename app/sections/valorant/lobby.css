@@ -1,0 +1,325 @@
+/* The Valorant lobby (Lobby.tsx). Colours, keys, wells and boxes are shell.css's own tokens. */
+.vb {
+  --side: var(--coc-side, 20px); --orb: 'Orbitron Title', sans-serif;
+  position: relative; isolation: isolate; container: vb / inline-size; overflow: clip; flex: none; padding-bottom: 88px; background: #0a0a0b;
+  font-family: 'Sora', sans-serif; color: #c9ccd2; -webkit-font-smoothing: antialiased;
+}
+.vb *, .vb *::before, .vb *::after { box-sizing: border-box; }
+.vb :is(h1, h2, h3, h4, p, ul, ol, dl, dd) { margin: 0; padding: 0; }
+.vb :is(ul, ol) { list-style: none; }
+.vb a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.vb :is(button, input) { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+.vb img { display: block; }
+.vb small { font-size: inherit; }
+.vb :focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+
+.vb-sec { position: relative; margin-top: 80px; padding: 0 var(--side); scroll-margin-top: 90px; }
+.vb-head { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 26px; }
+.vb-head > div { flex: 1; min-width: 0; }
+.vb .vb-h2 { font: 900 var(--fs-title-orb)/1.1 var(--orb); letter-spacing: -0.5px; text-transform: uppercase; text-wrap: balance; color: #f2f3f5; }
+.vb-head p { max-width: 560px; margin-top: 10px; font: 400 15px/1.6 'Sora', sans-serif; color: #a2a7b0; text-wrap: pretty; }
+.vb-box { border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.vb-arrow { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--lb-ease); }
+.vb .vb-key, .vb .hh-key { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 42px; padding: 0 16px 2px; border: 2px solid var(--lb-edge); border-radius: var(--lb-r); background: var(--lb-raise); box-shadow: var(--lb-btn); font: 700 12.5px/1 'Sora', sans-serif; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; color: #e6e7ea; cursor: pointer; transition: background 0.15s, transform 0.15s; }
+.vb .vb-key:active { transform: translateY(1px); box-shadow: var(--lb-btn-down); }
+.vb .vb-none.vb-box { padding: 26px 24px; }
+.vb-none { font: 400 15px/1.6 'Sora', sans-serif; color: #a2a7b0; }
+.vb-fine a { display: inline-block; margin: -12px 0; padding: 12px 0; }
+.vb-none a, .vb-fine a { text-decoration: underline; text-underline-offset: 3px; color: #e6e7ea; }
+.vb .is-wait { pointer-events: none; }
+@keyframes vb-up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes vb-in { from { opacity: 0; } }
+
+/* ---------- banner: a black panel with the agent select on it, and a window at a slant onto the place the agent stands in ----------
+   --hh: what shows under the top bar. --s: the scene, which runs on behind the bar (--bar). --c: the width of the left block, --e: where the
+   slant starts at the top, so it runs past the foot of that block. --k: px one portrait pixel takes. --ax: the agent's middle. scene.ts reads
+   these from the two pictures, so changing them here moves the scene too. */
+.vb-top {
+  --lean: 0.34; --bar: 48px; --hh: clamp(620px, calc(100vh - 86px), 900px); --s: calc(var(--hh) + var(--bar)); --c: clamp(400px, 41cqw, 620px); --e: calc(var(--side) + var(--c) + var(--s) * 0.25);
+  --k: calc(var(--hh) / 1230); --ax: calc((var(--e) - var(--s) * 0.15 + 100cqw) / 2 + 12px);
+  position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; min-height: var(--s); padding: 0 var(--side);
+  background: linear-gradient(transparent calc(100% - 300px), #0a0a0b calc(100% - 90px)), linear-gradient(rgba(12, 12, 15, 0.74) 0 0), url('../home/art/wall.webp') 0 0 / cover;
+}
+.vb-top::after { content: ''; position: absolute; inset: auto 0 0; z-index: -1; height: 300px; background: linear-gradient(transparent, rgba(10, 10, 11, 0.66) 45%, #0a0a0b 84%); pointer-events: none; }
+.vb-art { position: absolute; z-index: -2; inset: 0 0 auto; height: var(--s); pointer-events: none; }
+.vb-art canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.vb-art.is-live canvas { opacity: 1; transition: opacity 0.4s; }
+.vb-art.is-live > :not(canvas) { visibility: hidden; transition: visibility 0s 0.4s; }
+.vb-ground { position: absolute; inset: 0 0 0 calc(var(--e) - var(--s) * var(--lean)); clip-path: polygon(calc(var(--s) * var(--lean)) 0, 100% 0, 100% 100%, 0 100%); background: #14161d; }
+.vb-ground img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(0.62) contrast(0.9); }
+.vb-ground::after { content: ''; position: absolute; inset: 0; background: var(--place); mix-blend-mode: color; }
+.vb-man { position: absolute; left: calc(var(--ax) + var(--k) * var(--x)); top: calc(var(--bar) + var(--k) * var(--y)); width: calc(var(--k) * var(--w)); max-width: none; height: auto; }
+
+.vb-in { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; width: var(--c); padding: calc(var(--bar) + var(--head-top)) 0 clamp(20px, 4vh, 44px); }
+.vb-in > * { animation: vb-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.vb-in > :nth-child(2) { animation-delay: 0.08s; }
+.vb-in > :nth-child(3) { animation-delay: 0.16s; }
+.vb-in > :nth-child(n + 4) { animation-delay: 0.26s; }
+.vb .vb-t { font: 900 clamp(42px, min(calc(var(--c) * 0.137), 8.4vh), 84px)/0.98 var(--orb); text-transform: uppercase; white-space: nowrap; color: #f3efec; }
+.vb-t em { font-style: normal; color: var(--lb-red-text); }
+.vb .vb-line { margin: 16px 0 18px; font: 400 16px/1.5 'Sora', sans-serif; color: #c3c6cd; text-wrap: balance; }
+
+/* the select: thirty faces, ten to a row */
+.vb-pick { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+.vb .vb-pick button { position: relative; aspect-ratio: 1; max-height: 7.2vh; padding: 0; overflow: hidden; border: 0; border-radius: 5px; background: linear-gradient(180deg, var(--place), #17181d); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.13); cursor: pointer; transition: box-shadow 0.15s, transform 0.25s var(--lb-ease); }
+.vb-pick img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; filter: saturate(0.8) brightness(0.78); transition: filter 0.2s, scale 0.35s var(--lb-ease); }
+.vb-pick [aria-checked='true'] { box-shadow: 0 0 0 2px #0a0a0b, 0 0 0 4px var(--light) !important; }
+.vb-pick [aria-checked='true'] img { filter: none; scale: 1.06; }
+
+/* who is picked: the name, the way to their page and what they carry */
+.vb-who { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 50px; margin: 18px 0; }
+.vb-who > * { animation: vb-in 0.35s; }
+.vb-who b { display: block; font: 900 22px/1.1 var(--orb); text-transform: uppercase; white-space: nowrap; color: #f3efec; }
+.vb-who a { position: relative; display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; font: 500 13.5px/1.3 'Sora', sans-serif; white-space: nowrap; color: #b9bcc3; }
+.vb-who a::after { content: ''; position: absolute; inset: -14px -8px -12px; } /* room for a thumb */
+.vb-who a i { font-style: normal; }
+.vb-who a img { width: 15px; height: 15px; opacity: 0.85; }
+.vb .vb-who ul { display: flex; gap: 8px; }
+.vb-who li { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 6px; background: rgba(13, 14, 17, 0.82); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13); }
+.vb-who li img { width: 28px; height: 28px; object-fit: contain; }
+.vb-who kbd { position: absolute; right: -4px; bottom: -4px; min-width: 18px; padding: 3px 4px; border-radius: 4px; background: #2a2c33; font: 700 11px/1 'Sora', sans-serif; text-align: center; color: #e6e7ea; }
+
+/* the search for a player, the page's one red key */
+.vb-find > div { display: flex; align-items: center; height: 58px; padding: 0 7px 0 20px; border-radius: var(--lb-r); background: #22242a; box-shadow: inset 0 0 0 1px #43464e; }
+.vb-find > div:focus-within { box-shadow: inset 0 0 0 1px #43464e, 0 0 0 2px rgba(232, 106, 106, 0.55); }
+.vb-find input { flex: 1; width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; font: 600 16px/1 'Sora', sans-serif; color: #fff; }
+.vb-find input::placeholder { color: #b9bcc3; opacity: 1; }
+.vb-find input + span { padding: 0 12px 0 16px; border-left: 1px solid rgba(255, 255, 255, 0.12); font: 600 16px/1 'Sora', sans-serif; color: #8b9099; }
+.vb-find span + input { flex: 0 0 74px; }
+.vb .vb-find button { height: 44px; padding: 0 20px 2px; border: 2px solid var(--lb-red-edge); border-radius: var(--lb-r); background: var(--lb-red); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -3px 0 rgba(0, 0, 0, 0.28); font: 700 13px/1 'Sora', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; cursor: pointer; transition: background 0.15s; }
+.vb-find p { min-height: 20px; padding-top: 6px; font: 500 13px/1.3 'Sora', sans-serif; color: var(--lb-red-text); }
+
+/* four live cards */
+.vb .vb-strip { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-bottom: 52px; }
+.vb-strip > a { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; justify-content: center; min-height: 118px; padding: 0 20px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background: #131418; box-shadow: 0 18px 30px -16px #000; transition: transform 0.28s var(--lb-ease), border-color 0.15s, box-shadow 0.28s; }
+.vb-card-art { position: absolute; inset: 0 0 0 auto; z-index: -1; width: 68%; }
+.vb-card-art img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85) brightness(0.86); transition: transform 0.4s var(--lb-ease), filter 0.25s; animation: vb-in 0.5s; }
+.vb-card-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #131418, rgba(19, 20, 24, 0.62) 45%, rgba(19, 20, 24, 0.12)); }
+.vb-card-ico { position: absolute; right: 16px; top: 50%; width: 78px; height: 78px; margin-top: -39px; transition: transform 0.4s var(--lb-ease); }
+.vb-card-vs { position: absolute; right: 14px; top: 50%; display: flex; gap: 6px; translate: 0 -50%; }
+.vb-card-vs img { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.8)); animation: vb-in 0.5s; } /* some logos are black */
+.vb-strip dt { font: 500 13px/1.2 'Sora', sans-serif; white-space: nowrap; color: #a4a9b2; text-shadow: 0 1px 6px #131418; }
+.vb-strip dd { min-width: 0; animation: vb-in 0.4s; }
+.vb-strip dd b { display: block; margin-top: 8px; overflow: hidden; font: 900 21px/1.1 var(--orb); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; color: #f3efec; text-shadow: 0 1px 8px #131418; }
+.vb-strip .vb-name { font: 700 18px/1.28 'Sora', sans-serif; text-transform: none; }
+.vb-strip dd small { margin-top: 7px; font: 600 13px/1.3 'Sora', sans-serif; color: #d4d6da; text-shadow: 0 1px 8px #131418; }
+.vb-strip > a:has(.vb-card-vs) dd { max-width: calc(100% - 100px); }
+
+/* ---------- every page: three columns that all end on the same row ---------- */
+.vb-pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: clip; }
+.vb-pages > div { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.vb-pages > .is-tracker { border-right: 1px solid rgba(255, 255, 255, 0.07); }
+.vb-pages > .is-database { grid-column: span 2; }
+.vb-pages > :is(.is-tools, .is-articles) { grid-column: 1 / -1; }
+.vb .vb-pages h3 { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 6px 12px; height: 96px; padding: 0 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font: 900 16px/1 var(--orb); text-transform: uppercase; color: #fff; }
+.vb-pages h3 > img { grid-row: 1 / 3; width: 36px; height: 36px; }
+.vb-pages h3 small { font: 500 12.5px/1 'Sora', sans-serif; text-transform: none; color: #a4a9b2; }
+.vb-pages-art { position: absolute; inset: 0 0 0 auto; z-index: -1; width: min(62%, 340px); background: linear-gradient(100deg, transparent 12%, var(--place)); }
+.vb-pages-art img { --k: 0.27px; position: absolute; left: calc(62% + var(--k) * var(--x)); top: calc(54% + var(--k) * var(--y)); width: calc(var(--k) * var(--w)); max-width: none; height: auto; transition: transform 0.5s var(--lb-ease); }
+.vb-pages .is-articles h3 { height: 74px; }
+.vb .vb-pages ul { display: grid; padding: 8px; }
+.vb .vb-pages .is-database ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vb .vb-pages :is(.is-tools, .is-articles) ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vb-pages li > * { display: flex; align-items: center; gap: 13px; height: 100%; min-height: 56px; padding: 7px 10px; border-radius: 6px; transition: background-color 0.15s; }
+.vb-pages li img { flex: none; width: 28px; height: 28px; transition: transform 0.3s var(--lb-ease); }
+.vb-pages li b { display: block; font: 600 14px/1.3 'Sora', sans-serif; color: #e0e2e6; }
+.vb-pages li small { display: block; margin-top: 2px; font: 400 12.5px/1.35 'Sora', sans-serif; color: #8f949d; }
+.vb-pages li .vb-thumb { width: 104px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 5px; }
+
+/* ---------- ranked ---------- */
+/* one map large, all of them in a row under it */
+.vb-map { position: relative; isolation: isolate; display: block; height: clamp(360px, 42cqw, 560px); overflow: clip; border-radius: 10px; background: #14161b; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), var(--lb-shadow); }
+.vb-map > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: scale 0.9s var(--lb-ease); }
+.vb-map > img.is-in { opacity: 1; }
+.vb-map > img.is-in:not(:first-child) { animation: vb-wipe 0.6s cubic-bezier(0.45, 0, 0.15, 1); }
+.vb-map > img.is-in:only-of-type { animation: vb-in 0.5s; }
+@keyframes vb-wipe { from { clip-path: polygon(-30% 0, 0 0, -30% 100%, -30% 100%); } to { clip-path: polygon(-30% 0, 130% 0, 100% 100%, -30% 100%); } }
+.vb-map::after { content: ''; position: absolute; inset: 0; background: linear-gradient(80deg, rgba(8, 9, 12, 0.82), transparent 52%); }
+/* its layout, framed like the minimap in the game: without the dark ground its grey gets lost in the art */
+.vb-mini { position: absolute; z-index: 1; right: 28px; top: 28px; width: clamp(150px, 20cqw, 260px); padding: 14px; border-radius: 8px; background: rgba(10, 11, 14, 0.66); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); animation: vb-in 0.5s 0.2s backwards; }
+.vb-mini img { width: 100%; height: auto; }
+.vb-map > span { position: absolute; z-index: 1; left: 36px; bottom: 34px; animation: vb-up 0.6s 0.12s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.vb-map b { display: block; font: 900 clamp(34px, 4.6cqw, 60px)/1 var(--orb); text-transform: uppercase; color: #fff; }
+.vb-map small { display: block; margin-top: 12px; font: 500 15.5px/1.4 'Sora', sans-serif; color: #d4d6da; }
+.vb-map i { display: flex; align-items: center; gap: 9px; margin-top: 22px; font: 600 15px/1.4 'Sora', sans-serif; font-style: normal; color: #fff; }
+.vb .vb-maps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(12px, 2cqw, 24px); margin-top: 24px; }
+.vb-maps li:empty { aspect-ratio: 16 / 13; border-radius: 6px; background: #14161b; }
+.vb .vb-maps button { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: center; cursor: pointer; }
+.vb-maps img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.13); filter: saturate(0.75) brightness(0.72); transition: filter 0.2s, box-shadow 0.15s, transform 0.28s var(--lb-ease); }
+.vb-maps b { display: block; margin-top: 12px; font: 600 14px/1.2 'Sora', sans-serif; color: #a4a9b2; transition: color 0.15s; }
+.vb-maps [aria-pressed='true'] img { filter: none; box-shadow: 0 0 0 3px #0a0a0b, 0 0 0 5px var(--lb-ivory); }
+.vb-maps [aria-pressed='true'] b { color: #fff; }
+
+/* the leaderboard: the first three as cards, the next six as a list, and how many made it that far */
+.vb-ladder { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px clamp(28px, 4cqw, 56px); }
+.vb-podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.vb-podium li { height: 384px; overflow: clip; border-radius: 10px; background: #14161b; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); transition: transform 0.28s var(--lb-ease), box-shadow 0.2s; }
+.vb-podium li > * { position: relative; display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 18px 16px; }
+.vb-podium img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 5%; animation: vb-in 0.5s; transition: transform 0.5s var(--lb-ease); }
+.vb-podium li > *::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(8, 9, 12, 0.92) 70%); }
+.vb-podium i { position: relative; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; background: rgba(10, 11, 14, 0.82); font: 800 17px/1 'Sora', sans-serif; color: #f2f3f5; }
+.vb-podium li:first-child i { color: #ffffaa; }
+.vb-podium li > * > span { position: relative; z-index: 1; min-width: 0; }
+.vb-podium b, .vb-when small, .vb-strip dd small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.vb-podium b { font: 700 15px/1.3 'Sora', sans-serif; overflow-wrap: anywhere; color: #fff; }
+.vb-podium small { display: block; margin-top: 6px; font: 500 13px/1.3 'Sora', sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; color: #c9ccd2; }
+.vb-rest { display: grid; }
+.vb-rest li + li { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.vb-rest li > * { display: grid; grid-template-columns: 22px 42px minmax(0, 1fr) auto; align-items: center; gap: 16px; height: 100%; min-height: 63px; padding: 0 12px; border-radius: 6px; transition: background-color 0.15s; }
+.vb-rest i { font: 700 15px/1 'Sora', sans-serif; font-style: normal; color: #9a9fa8; }
+.vb-rest span { width: 42px; height: 42px; overflow: hidden; border-radius: 6px; background: #202229; }
+.vb-rest img { width: 100%; height: 100%; }
+.vb-rest b { overflow: hidden; font: 600 15px/1.3 'Sora', sans-serif; text-overflow: ellipsis; white-space: nowrap; color: #f2f3f5; }
+.vb-rest small { font: 600 14.5px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #c9ccd2; }
+.vb .vb-split { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); min-height: 81px; padding-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.vb-split li { display: flex; align-items: center; gap: 16px; }
+.vb-split img { flex: none; width: 48px; height: 48px; }
+.vb-split b { display: block; font: 700 19px/1.2 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #f2f3f5; }
+.vb-split small { display: block; margin-top: 4px; font: 400 14px/1.3 'Sora', sans-serif; color: #9a9fa8; }
+
+/* ---------- buy menu ---------- */
+.vb-buy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); overflow: clip; }
+.vb-show { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 520px; padding: 22px; border-right: 1px solid rgba(255, 255, 255, 0.07); }
+.vb-show::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(20, 21, 24, 0.2), var(--lb-box) 92%), url('/images/valorant/maps/skirmish-card.webp') 50% 0 / auto 82% no-repeat; opacity: 0.72; }
+.vb-gun { flex: 1; display: grid; place-items: center; min-height: 190px; animation: vb-gun 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+.vb-gun img { width: 100%; max-width: 512px; height: auto; max-height: 230px; object-fit: contain; filter: drop-shadow(0 26px 22px rgba(0, 0, 0, 0.6)); animation: vb-hang 5.5s ease-in-out infinite; }
+@keyframes vb-gun { from { opacity: 0; transform: translateX(46px) rotate(3deg); } }
+@keyframes vb-hang { 0%, 100% { transform: translateY(5px) rotate(-1.2deg); } 50% { transform: translateY(-7px) rotate(0.8deg); } }
+.vb-gun-n { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; }
+.vb .vb-gun-n h3 { font: 900 30px/1.05 var(--orb); text-transform: uppercase; color: #fff; }
+.vb-gun-n p { grid-row: 2; overflow: hidden; font: 500 14.5px/1.4 'Sora', sans-serif; text-overflow: ellipsis; white-space: nowrap; color: #b4b9c1; }
+.vb-gun-n .vb-key { grid-area: 1 / 2 / 3 / 3; }
+.vb .vb-show dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.vb-show dt { font: 500 13px/1.2 'Sora', sans-serif; color: #9a9fa8; }
+.vb-show dd { margin-top: 6px !important; font: 700 18px/1.15 'Sora', sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; color: #fff; }
+.vb .vb-fine { min-height: 40px; margin-top: 16px; font: 400 13px/1.55 'Sora', sans-serif; color: #9a9fa8; }
+.vb-shops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 10px; padding: 18px 16px; }
+.vb-shops > div { display: flex; flex-direction: column; gap: 14px; }
+.vb-shops > div > div { flex: 1 1 auto; display: flex; flex-direction: column; } /* a column with fewer guns has taller ones, so all four end together */
+.vb-shops > div > div:has(li:nth-child(4)) { flex-grow: 4; }
+.vb .vb-shops h4 { margin-bottom: 8px; overflow: hidden; font: 600 13px/1.2 'Sora', sans-serif; text-overflow: ellipsis; white-space: nowrap; color: #9a9fa8; }
+.vb-shops ul { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 6px; }
+.vb .vb-shops button { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; width: 100%; height: 100%; min-height: 69px; padding: 8px 9px; border: 0; border-radius: var(--lb-r); background: var(--lb-well); box-shadow: var(--lb-ring-well); text-align: left; cursor: pointer; transition: background-color 0.15s; }
+.vb-shops button img { position: absolute; left: 10%; top: 8px; width: 80%; height: calc(100% - 39px); object-fit: contain; opacity: 0.8; transition: transform 0.3s var(--lb-ease), opacity 0.2s; }
+.vb-shops button b { font: 600 13px/1.1 'Sora', sans-serif; color: #d4d6da; }
+.vb-shops button small { font: 500 12.5px/1.1 'Sora', sans-serif; font-variant-numeric: tabular-nums; color: #9a9fa8; }
+.vb .vb-shops [aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-ring-btn); }
+.vb-shops [aria-pressed='true'] :is(b, small) { color: #fff; }
+.vb-shops [aria-pressed='true'] img { opacity: 1; }
+
+/* ---------- aim lab: aim.css has the rest ---------- */
+.vb-aim { min-height: 960px; } /* its room, before it is loaded */
+.vb .hh-key.is-red { height: 50px; border-color: var(--lb-red-edge); background: var(--lb-red); color: #fff; }
+
+.vb .vb-pro h3 { font: 900 17px/1.1 var(--orb); text-transform: uppercase; color: #f2f3f5; }
+.vb-pro h3 small { display: block; margin-top: 7px; font: 400 13.5px/1.3 'Sora', sans-serif; text-transform: none; color: #9a9fa8; }
+/* ---------- pro scene: four lists in one box, thin lines between them ---------- */
+.vb-keys { display: none; }
+.vb-pro { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vb-pro > div { min-width: 0; padding: 18px; }
+.vb-pro > :nth-child(even) { border-left: 1px solid rgba(255, 255, 255, 0.07); }
+.vb-pro > :nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.vb-pro header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.vb-pro ul[aria-busy='true'] { min-height: 340px; }
+.vb-pro li + li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.vb-pro li a { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 14px; min-height: 76px; margin: 0 -8px; padding: 9px 8px; border-radius: 6px; transition: background-color 0.15s; }
+.vb-vs { display: grid; gap: 6px; }
+.vb-vs > span { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.vb-vs > span > span { flex: none; display: grid; place-items: center; width: 26px; height: 26px; }
+.vb-vs img, .vb-ev img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.8)); }
+.vb-vs b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vb-vs b { font: 600 14.5px/1.2 'Sora', sans-serif; color: #f2f3f5; }
+.vb-vs em { margin-left: auto; font: 700 15px/1 'Sora', sans-serif; font-style: normal; font-variant-numeric: tabular-nums; color: #fff; }
+.vb-vs .is-out :is(b, em) { color: #8b9099; }
+.vb-when { min-width: 0; text-align: right; }
+.vb-when b { display: block; font: 600 13.5px/1.3 'Sora', sans-serif; color: #e0e2e6; }
+.vb-when b.is-live { color: var(--lb-red-text); }
+.vb-when small { margin-top: 4px; font: 400 12.5px/1.4 'Sora', sans-serif; color: #8f949d; }
+.vb .vb-pro .vb-ev { grid-template-columns: 40px minmax(0, 1fr) auto; min-height: 66px; }
+.vb-ev > span:first-child { width: 40px; height: 40px; }
+.vb-ev b, .vb-news b { display: block; font: 600 14.5px/1.4 'Sora', sans-serif; text-wrap: pretty; color: #f2f3f5; }
+.vb-ev small, .vb-news small { display: block; margin-top: 3px; font: 400 13px/1.4 'Sora', sans-serif; color: #8f949d; }
+.vb-ev em { font: 600 13px/1 'Sora', sans-serif; font-style: normal; white-space: nowrap; color: var(--lb-red-text); }
+.vb .vb-pro .vb-news { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0; min-height: 66px; }
+
+@media (hover: hover) {
+  .vb .vb-key:hover, .vb .hh-key:hover { background: var(--lb-raise-hover); }
+  .vb a:hover > .vb-arrow, .vb a:hover i > .vb-arrow { transform: translateX(3px); }
+  .vb-who a:hover { color: #fff; }
+  .vb-pick button:hover { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55); }
+  .vb-pick button:hover img { filter: none; scale: 1.08; }
+  .vb .vb-find button:hover, .vb .hh-key.is-red:hover { background: var(--lb-red-hover); }
+  .vb-strip > a:hover { transform: translateY(-4px); border-color: rgba(232, 220, 214, 0.5); box-shadow: 0 26px 34px -14px #000; }
+  .vb-strip > a:hover :is(.vb-card-art img, .vb-card-ico) { transform: scale(1.05); filter: none; }
+  .vb-pages li a:hover { background: var(--lb-raise); box-shadow: var(--lb-btn); }
+  .vb-pages li a:hover img:not(.vb-thumb) { transform: scale(1.12) rotate(-4deg); }
+  .vb-pages > div:hover .vb-pages-art img { transform: translateX(-8px) scale(1.04); }
+  .vb-podium li:not(.is-wait):hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(232, 220, 214, 0.5), 0 22px 30px -16px #000; }
+  .vb-podium li:hover img { transform: scale(1.05); }
+  .vb-rest a:hover, .vb-pro li a:hover { background: rgba(255, 255, 255, 0.05); }
+  .vb-map:hover > img { scale: 1.03; }
+  .vb-maps button:hover img { filter: none; transform: translateY(-3px); } .vb-maps button:hover b { color: #fff; }
+  .vb-shops button:hover { background: #1a1b21; }
+  .vb-shops button:hover img { opacity: 1; transform: translateX(-3px) scale(1.05); }
+}
+
+/* ---------- narrower page columns ---------- */
+@media (min-width: 971px) and (max-height: 820px) {
+  .vb .vb-strip { padding-bottom: 30px; } .vb-strip > a { min-height: 92px; } .vb-card-ico { width: 62px; height: 62px; margin-top: -31px; }
+  .vb .vb-line { margin: 12px 0 14px; } .vb-who { margin: 12px 0; } .vb-find > div { height: 52px; } .vb .vb-find button { height: 40px; } .vb-in { padding-bottom: 8px; }
+}
+@container vb (max-width: 1180px) { .vb-strip > a { padding: 0 16px; } .vb-card-vs img { width: 36px; height: 36px; } .vb-strip > a:has(.vb-card-vs) dd { max-width: calc(100% - 78px); } .vb-strip dd b { font-size: 18px; } .vb-card-ico { width: 60px; height: 60px; margin-top: -30px; right: 10px; } }
+@container vb (max-width: 1040px) {
+  .vb-buy { grid-template-columns: minmax(0, 1fr); } .vb-show { min-height: 460px; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+  .vb-ladder { grid-template-columns: minmax(0, 1fr); } .vb-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; } .vb-rest li:nth-child(2) { border-top: 0; }
+}
+/* ---------- phone and upright tablet: the scene on top, everything else under it ---------- */
+@container vb (max-width: 880px) {
+  .vb-top { --bar: 32px; --s: min(122cqw, 660px); --c: 100%; --e: -60px; --k: calc(var(--s) / 1010); --ax: 53cqw; min-height: 0; background: none; }
+  .vb-top::after { inset: 0; height: auto; background: linear-gradient(transparent calc(var(--s) * 0.42), rgba(10, 10, 11, 0.78) calc(var(--s) * 0.7), #0a0a0b calc(var(--s) * 0.95) calc(var(--s) + 40px), transparent); }
+  .vb-in { padding: calc(var(--s) * 0.6) 0 26px; }
+  .vb .vb-t { font-size: clamp(38px, 11.6cqw, 72px); }
+  .vb .vb-line { margin: 12px 0 16px; font-size: 15px; }
+  .vb-pick { gap: 6px; } .vb .vb-pick button { max-height: none; }
+  .vb-find { order: 1; } .vb-pick { order: 2; } .vb-who { order: 3; margin: 18px 0 0; } /* the search has to show on the first screen */
+  .vb .vb-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-bottom: 0; }
+  .vb-strip > a { justify-content: flex-start; min-height: 108px; padding: 15px 14px; } .vb-strip dd b { font-size: 17px; } .vb-strip .vb-name { font-size: 16px; }
+  .vb-card-ico { top: 12px; right: 12px; width: 44px; height: 44px; margin: 0; }
+  .vb-card-vs { top: 36px; right: 12px; gap: 4px; translate: none; } .vb-card-vs img { width: 25px; height: 25px; } .vb-strip > a:has(.vb-card-vs) dd { max-width: 100%; }
+  .vb-sec { margin-top: 64px; }
+}
+@container vb (min-width: 560px) and (max-width: 880px) { .vb-top { --s: max(74cqw, min(660px, 64svh)); } .vb-in { padding-top: calc(var(--s) * 0.54); } }
+@container vb (max-width: 720px) {
+  .vb-head { flex-wrap: wrap; } .vb-head > div { flex: 1 0 100%; }
+  .vb-pages { grid-template-columns: minmax(0, 1fr); }
+  .vb .vb-pages > div { grid-column: auto; border-right: 0; }
+  .vb .vb-pages h3 { height: 82px; }
+  .vb .vb-pages :is(.is-tracker, .is-database, .is-tools) ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vb-pages > :not(.is-articles) li > * { flex-direction: column; justify-content: center; gap: 8px; min-height: 78px; padding: 8px 4px; text-align: center; } .vb-pages li small { display: none; } .vb-pages li b { font-size: 13px; }
+  .vb .vb-pages .is-articles ul { grid-template-columns: minmax(0, 1fr); }
+  /* the maps are one row to swipe */
+  .vb-map { height: 270px; } .vb-mini { right: 14px; top: 14px; width: 112px; padding: 8px; } .vb-map::after { background: linear-gradient(transparent 20%, rgba(8, 9, 12, 0.86)); } .vb-map > span { left: 20px; bottom: 20px; } .vb-map small { margin-top: 8px; } .vb-map i { margin-top: 12px; }
+  .vb .vb-maps { display: flex; gap: 14px; margin: 14px calc(var(--side) * -1) 0; padding: 6px var(--side); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } .vb-maps li { flex: 0 0 104px; }
+  /* the first as wide as the page, with room for every name */
+  .vb-ladder { gap: 28px; } .vb-podium { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .vb-podium li { height: 236px; } .vb-podium li:first-child { grid-column: 1 / -1; height: 200px; }
+  .vb-podium li:first-child img { left: auto; width: 62%; mask: linear-gradient(90deg, transparent, #000 60%); } .vb-podium li:first-child b { font-size: 19px; }
+  .vb-rest { grid-template-columns: minmax(0, 1fr); } .vb-rest li:nth-child(2) { border-top: 1px solid rgba(255, 255, 255, 0.08); } .vb-rest li > * { padding: 0 2px; }
+  .vb .vb-split { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; padding-top: 28px; } .vb-split img { width: 42px; height: 42px; }
+  .vb-show { min-height: 430px; padding: 16px; } .vb .vb-gun-n h3 { font-size: 24px; } .vb-show dd { font-size: 16px; }
+  /* the guns are one row to swipe, two high, so the picked one stays in view above them */
+  .vb-shops { position: relative; display: flex; gap: 16px; padding: 14px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .vb-shops > div { flex: none; flex-direction: row; gap: 16px; } .vb-shops > div > div { flex: none !important; }
+  .vb-shops ul { grid-template-rows: repeat(2, 72px); grid-auto-flow: column; grid-auto-columns: 118px; grid-auto-rows: auto; }
+  /* one list at a time */
+  .vb-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; margin-bottom: 10px; padding: 5px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+  .vb .vb-keys button { height: 44px; padding: 0; border: 0; border-radius: var(--lb-r); background: none; font: 600 13.5px/1 'Sora', sans-serif; color: #9a9fa8; }
+  .vb .vb-keys [aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
+  .vb-pro { grid-template-columns: minmax(0, 1fr); }
+  .vb .vb-pro > div { display: none; padding: 14px; border: 0; }
+  .vb-pro[data-at='0'] > :nth-child(1), .vb-pro[data-at='1'] > :nth-child(2), .vb-pro[data-at='2'] > :nth-child(3), .vb-pro[data-at='3'] > :nth-child(4) { display: block !important; }
+}
+@container vb (max-width: 480px) { .vb-pick { grid-template-columns: repeat(6, minmax(0, 1fr)); } .vb .vb-pick button { aspect-ratio: auto; height: 46px; } .vb-who a i { display: none; } .vb-find > div { padding-left: 16px; } .vb-find span + input { flex-basis: 52px; } .vb .vb-find button { padding: 0 14px 2px; } }
+/* only a PC has a second bar over the art */
+@media (max-width: 970px) { .vb-top { --bar: 0px; } }
+@media (pointer: coarse) { .vb .vb-key { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .vb *, .vb *::before, .vb *::after { animation: none !important; transition: none !important; } }

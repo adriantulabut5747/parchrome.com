@@ -82,7 +82,7 @@ export const HeroCard = ({ i, rank }: { i: number; rank: Rank }) => (
   <article className="hc" aria-label={H[i].n}>
     <div className="hc-pic"><img key={i} src={splash(i)} alt="" width="460" height="460" /><h2>{H[i].n}</h2><p>{H[i].r.join(', ')}<Lanes i={i} /></p></div>
     <dl className="hc-n">
-      <div><dt>Wins</dt><dd className="mb-num">{win(i, rank).toFixed(1)}%</dd><dd>{few(i, rank) ? 'Few games' : `Usually ${usual(i, rank).toFixed(1)}%`}</dd></div>
+      <div><dt>Win rate</dt><dd className="mb-num">{win(i, rank).toFixed(1)}%</dd><dd>{few(i, rank) ? 'Few games' : `Usually ${usual(i, rank).toFixed(1)}%`}</dd></div>
       <div><dt>Picked</dt><dd className="mb-num">{pick(i, rank).toFixed(2)}%</dd></div>
       <div><dt>Banned</dt><dd className="mb-num">{ban(i, rank).toFixed(1)}%</dd></div>
     </dl>

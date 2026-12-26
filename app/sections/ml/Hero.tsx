@@ -42,8 +42,8 @@ function Build({ i, g }: { i: number; g: HeroGuide }) {
       <div className="bd-pick" role="group" aria-label={`${n} builds`}>
         {list.map((x, j) => (
           <button key={j} type="button" aria-pressed={j === k} onClick={() => setK(j)}>
-            <b>{!j ? 'Most used' : x.wins === most ? 'Wins the most' : 'Also played'}</b><span>{x.items.map(y => <Pic key={y.n} src={y.pic} s={34} />)}</span><span className="hx-with">{[x.spell, x.emblem, ...x.talents].map(y => <Pic key={y.pic} src={y.pic} s={22} />)}</span>
-            <small><i className="mb-num">{x.wins.toFixed(1)}%</i> wins</small><small><i className="mb-num">{x.picks.toFixed(1)}%</i> use it</small>
+            <b>{!j ? 'Most used' : x.wins === most ? 'Best win rate' : 'Also played'}</b><span>{x.items.map(y => <Pic key={y.n} src={y.pic} s={34} />)}</span><span className="hx-with">{[x.spell, x.emblem, ...x.talents].map(y => <Pic key={y.pic} src={y.pic} s={22} />)}</span>
+            <small><i className="mb-num">{x.wins.toFixed(1)}%</i> win rate</small><small><i className="mb-num">{x.picks.toFixed(1)}%</i> use it</small>
           </button>
         ))}
       </div>
@@ -126,7 +126,7 @@ export function Hero({ i, g }: { i: number; g: HeroGuide }) {
       <Top title={n} art={n} sub={g.line}>
         <p className="hx-tags"><span>{r.join(', ')}</span><Lanes i={i} /></p>
         <dl className="hx-n">
-          <div><dt>Wins</dt><dd className="mb-num">{win(i).toFixed(1)}%</dd></div><div><dt>Picked</dt><dd className="mb-num">{pick(i).toFixed(2)}%</dd></div><div><dt>Banned</dt><dd className="mb-num">{ban(i).toFixed(1)}%</dd></div>
+          <div><dt>Win rate</dt><dd className="mb-num">{win(i).toFixed(1)}%</dd></div><div><dt>Picked</dt><dd className="mb-num">{pick(i).toFixed(2)}%</dd></div><div><dt>Banned</dt><dd className="mb-num">{ban(i).toFixed(1)}%</dd></div>
           <div className="hx-of">In Glory and Immortal{few(i, BEST) ? ', from few games' : ''}</div>
         </dl>
         <nav className="mb-tabs hx-jump" aria-label="On this page">{JUMP.map(([k, t]) => has(k) && <a key={k} className="mb-tab" href={'#' + k}>{t}</a>)}</nav>
@@ -152,7 +152,7 @@ export function Hero({ i, g }: { i: number; g: HeroGuide }) {
         ))}</div>
       </Sec>
 
-      <Sec id="matchups" title="Matchups." sub={`The number is how many more or fewer of 100 matches ${n} wins with that hero in it.`} action={<a className="mb-key" href={toolLink('counter-picks', i)}>All counters</a>}>
+      <Sec id="matchups" title="Matchups." sub={`The number is how many points higher or lower ${n}’s win rate is with that hero in the match.`} action={<a className="mb-key" href={toolLink('counter-picks', i)}>All counters</a>}>
         <div className="hx-three"><Side title="Pick it against" tip={strong} list={g.good} up /><Side title="Avoid it against" tip={weak} list={g.bad} /><Side title="Best teammates" tip={assist} list={g.mates} up /></div>
       </Sec>
 

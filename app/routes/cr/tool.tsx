@@ -5,7 +5,10 @@ import { requestPath } from '~/legacy/requestPath';
 import { normalizePage } from '~/shell/paths';
 import { Builder } from '~/sections/cr/Builder';
 import { Cards } from '~/sections/cr/Cards';
+import { DeckCheck } from '~/sections/cr/DeckCheck';
+import { DeckRoulette } from '~/sections/cr/DeckRoulette';
 import { Decks } from '~/sections/cr/Decks';
+import { ElixirTrainer } from '~/sections/cr/ElixirTrainer';
 import { Leaderboard } from '~/sections/cr/Leaderboard';
 import { Lobby } from '~/sections/cr/Lobby';
 import type { Route } from './+types/tool';
@@ -17,6 +20,9 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   [CR + '/cards']: Cards,
   [CR + '/deck-builder']: Builder,
   [CR + '/leaderboard']: Leaderboard,
+  [CR + '/deck-check']: DeckCheck,
+  [CR + '/deck-roulette']: DeckRoulette,
+  [CR + '/elixir-trainer']: ElixirTrainer,
 };
 
 export async function loader({ request }: Route.LoaderArgs) {

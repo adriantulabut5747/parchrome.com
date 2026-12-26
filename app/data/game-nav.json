@@ -801,6 +801,24 @@
             "sub": "Build a deck, copy it to the game"
           },
           {
+            "name": "Deck Check",
+            "link": "/clash-royale/deck-check",
+            "icon": "/images/clash-royale/nav/deck-check.webp",
+            "sub": "See what your deck is missing"
+          },
+          {
+            "name": "Deck Roulette",
+            "link": "/clash-royale/deck-roulette",
+            "icon": "/images/clash-royale/nav/deck-roulette.webp",
+            "sub": "Spin for a real deck to play"
+          },
+          {
+            "name": "Elixir Trainer",
+            "link": "/clash-royale/elixir-trainer",
+            "icon": "/images/clash-royale/nav/elixir-trainer.webp",
+            "sub": "Learn what every card costs"
+          },
+          {
             "name": "Upgrade Calculator",
             "link": "",
             "icon": "/images/clash-royale/nav/upgrade.webp",
@@ -926,7 +944,7 @@
             "name": "Tier List",
             "link": "/mobile-legends/tier-list",
             "icon": "/icons/ml/tier.svg",
-            "sub": "All 134 heroes in tiers by wins, picks or bans."
+            "sub": "All 134 heroes in tiers by win rate, picks or bans."
           },
           {
             "name": "Counter Picks",

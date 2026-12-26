@@ -145,3 +145,11 @@ test('every tool has its own banner picture and an icon', () => {
   const tools = [...new Set([...readFileSync(new URL('../app/data/game-nav.json', import.meta.url), 'utf8').matchAll(/\/minecraft\/tools\/([a-z-]+)/g)].map(m => m[1]))];
   assert.deepEqual(tools.filter(t => !existsSync(new URL(`../app/sections/mc/scenes/${t}.webp`, import.meta.url))), []);
 });
+
+test('lobby: every pack, animal and cover has its picture', () => {
+  const src = readFileSync(new URL('../app/sections/mc/lobby/data.ts', import.meta.url), 'utf8');
+  const packs = [...src.matchAll(/^    \['[^']+', '[^']*', '[^']+', '([^']+)'/gm)].map(m => m[1]);
+  assert.equal(packs.length, 18);
+  const gone = [...packs, 'parkour-spiral', 'horse', 'wolf', 'first-hardcore-world', '3x3-piston-door'].filter(n => !existsSync(new URL(`../app/sections/mc/lobby/art/${n}.webp`, import.meta.url)));
+  assert.deepEqual(gone, []);
+});

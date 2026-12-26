@@ -1,58 +1,41 @@
-// /clash-royale/leaderboard (Nov 14 2026): the Path of Legends top 1,000 with the deck each one last took into ranked.
-// Data = /cr-top.json (scripts/cr-meta.mjs, daily: rank, rating, clan, latest ranked deck, record, form, climb, seen) +
-// /cr-cards.json (names, art, rarity) + /cr-decks.json (a player's exact deck in the meta list; optional).
-// Older cr-top.json files (the lobby's top 10, Oct 30 2026) lack form / climb / level / clanTag: every one of them is optional.
+// /clash-royale/leaderboard, "Clean tiles" (Dec 26 2026, Adrian's pick): the best Path of Legends players, each with the deck they last took
+// into ranked, on the same rows as the Decks page.
+// Data = /cr-top.json (scripts/cr-meta.mjs: rank, rating, clan, latest ranked deck, record, form, climb, seen) +
+// /cr-cards.json + /cr-decks.json (a player's exact deck in the meta list; optional).
+// Older cr-top.json files (a top 10, Oct 30 2026) lack form / climb / level / clanTag: every one of them is optional.
 // The address holds the view: ?q= (name, clan, #tag), ?sort=climb|record (rank = none), ?with=<id>,<id> (last deck has every
 // card), ?clan=<tag without #> (or the clan's name when it has no tag), ?deck=<key> (players on that exact deck),
-// ?elo=<lo>-<hi> (a bar of the climb), ?page=, ?player=<tag without #> (an open drawer).
-// Sections: 1. The ladder (finder console, 50 rows a page, a drawer per row), 2. The climb (rating histogram + cut lines),
-// 3. Clans at the top (count, best, average, a dot per member). Sections 2 + 3 need 100+ players.
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+// ?elo=<lo>-<hi> (a bar of the ratings), ?page=, ?player=<tag without #> (an open player).
+// The ratings and the clans need 100+ players, so a top 10 file shows neither.
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { PageBanner } from '~/shell/PageBanner';
 import * as CR from './core';
-import { CardImg, CopyKey, updated, useSaid } from './parts';
+import { Fig } from './figures';
+import { Icon } from './icons';
+import { cardName, CopyKey, How, Tabs, tone, updated, useSaid } from './parts';
+import './lobby.css';
+import './decks.css';
+import './board.css';
+import './phone.css';
 
 const PER = 50;
 const RECORD_MIN = 5; // Best record ranks players with 5+ decided ranked games in their log
 const SORTS: [string, string][] = [['rank', 'Rank'], ['climb', 'Climbing'], ['record', 'Best record']];
-
-const PEN = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>;
-const PREV = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>;
-const NEXT = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>;
-const DOWN = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
-const TAG = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16" /></svg>;
-const TWINS = <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0" /><circle cx="17" cy="9" r="2.6" /><path d="M15.5 14.2A4.6 4.6 0 0 1 21 18.5" /></svg>;
-const CROWN = <svg viewBox="0 0 13 10" aria-hidden="true"><path d="M0 2l3 3 3.5-5L10 5l3-3-1 8H1z" /></svg>;
-
-// the day the leaderboard was read + how long ago (the lobby's when(), same calendar rules): " on Nov 14 (today)"
-function whenDay(iso: string) {
-  const t = new Date(iso);
-  const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  const monday = (d: Date) => new Date(day(d).setDate(d.getDate() - ((d.getDay() + 6) % 7)));
-  const now = new Date();
-  const days = Math.round((+day(now) - +day(t)) / 864e5);
-  const weeks = Math.round((+monday(now) - +monday(t)) / 6048e5);
-  const ago = days < 1 ? 'today' : days < 2 ? 'yesterday' : weeks < 1 ? 'this week' : weeks < 2 ? 'last week' : `${weeks} weeks ago`;
-  return ` on ${t.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} (${ago})`;
-}
 // search: lower case, accents off, "#" and spaces ignored for tags
-const fold = (s?: string) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
-const upDown = (n: number) => (n > 0 ? 'is-up' : n < 0 ? 'is-down' : '');
+const fold = (s?: string) => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const signed = (n: number) => (n > 0 ? '+' : n < 0 ? '\u2212' : '\u00b1') + Math.abs(n);
+const upDown = (n: number) => (n > 0 ? 'is-up' : n < 0 ? 'is-down' : undefined);
 
 interface RawPlayer {
   rank: number; tag: string; name: string; elo?: number; clan?: string; clanTag?: string; deck?: CR.Deck | null; tower?: number;
   games?: number; wins?: number; form?: string; climb?: number; span?: number; seen?: string; level?: number;
 }
-interface Player extends RawPlayer { t: string; find: string; deck: CR.Deck | null; key?: string; ids?: Set<number>; dname?: string; avg?: number; wr: number | null }
+interface Player extends RawPlayer { t: string; find: string; deck: CR.Deck | null; key?: string; ids?: Set<number>; dname?: string; wincon?: number; avg?: number; wr: number | null }
 interface TopFile { updated?: string; players?: RawPlayer[] }
 interface State { q: string; sort: string; with: number[]; clan: string; deck: string; elo: [number, number] | null; page: number }
-interface Data {
-  players: Player[]; byId: Map<number, CR.Card>; meta: Map<string, CR.DeckRow>; twins: Map<string, number>; updated?: string;
-  sorts: [string, string][]; picks: [number, number][]; noform: boolean;
-}
+interface Data { players: Player[]; byId: Map<number, CR.Card>; meta: Map<string, CR.DeckRow>; twins: Map<string, number>; updated?: string; sorts: [string, string][]; picks: [number, number][] }
 
 const ck = (p: RawPlayer) => (p.clanTag ? p.clanTag.replace('#', '') : p.clan || ''); // a clan's key in the address
-const cardName = (byId: Map<number, CR.Card>, id: number, e?: number) => (e === 1 ? 'Evo ' : e === 2 ? 'Hero ' : '') + (byId.get(id)?.name || id);
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
@@ -65,6 +48,7 @@ export function Leaderboard() {
   const [filters, setFilters] = useState(false);
   const scrollTo = useRef(false);
   const deepTag = useRef('');
+  const bar = useRef<HTMLDivElement>(null);
   const typing = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
@@ -83,7 +67,9 @@ export function Leaderboard() {
             p.deck = CR.order(p.deck, byId);
             p.key = CR.key(p.deck);
             p.ids = new Set(p.deck.map(c => c[0]));
-            p.dname = CR.name(p.deck, byId).name;
+            const n = CR.name(p.deck, byId);
+            p.dname = n.name;
+            p.wincon = n.wincon;
             p.avg = CR.avgElixir(p.deck, byId);
             twins.set(p.key, (twins.get(p.key) || 0) + 1);
           } else p.deck = null;
@@ -125,7 +111,7 @@ export function Leaderboard() {
         }
         setOpen(opened);
         setSt(s);
-        setData({ players, byId, meta, twins, updated: top.updated, sorts, picks, noform: !players.some(p => p.form) });
+        setData({ players, byId, meta, twins, updated: top.updated, sorts, picks });
       })
       .catch(e => { console.error(e); if (on) setFailed(true); });
     return () => { on = false; clearTimeout(typing.current); };
@@ -170,14 +156,14 @@ export function Leaderboard() {
   }, [st, open, page]);
   useEffect(() => {
     if (!st) return;
-    if (scrollTo.current) document.getElementById('clbT')?.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
+    if (scrollTo.current) bar.current?.scrollIntoView({ block: 'start', behavior: reduced() ? 'auto' : 'smooth' });
     scrollTo.current = false;
   }, [st]);
   useEffect(() => {
     if (!data || !deepTag.current) return;
     const t = deepTag.current;
     deepTag.current = '';
-    requestAnimationFrame(() => document.querySelector(`.clb-row[data-tag="${CSS.escape(t)}"]`)?.scrollIntoView({ block: 'center' }));
+    requestAnimationFrame(() => document.querySelector(`.yl [data-tag="${CSS.escape(t)}"]`)?.scrollIntoView({ block: 'center' }));
   }, [data]);
 
   const change = (f: Partial<State> | ((s: State) => Partial<State>), scroll = false) => {
@@ -192,142 +178,81 @@ export function Leaderboard() {
   };
 
   const byId = data?.byId;
-  const chips: React.ReactNode[] = [];
-  if (data && st) {
-    st.with.forEach(id => chips.push(
-      <button key={'w' + id} type="button" className="crd-chip" data-drop={'with:' + id} title={`Take ${byId!.get(id)?.name || ''} off`} onClick={() => change(s => ({ with: s.with.filter(x => x !== id) }))}>
-        <CardImg id={id} w={136} h={200} lazy={false} async={false} />{byId!.get(id)?.name || id}<span aria-hidden="true">×</span>
-      </button>));
-    if (st.clan) {
-      const c = data.players.find(p => ck(p) === st.clan);
-      chips.push(<button key="clan" type="button" className="crd-chip clb-chip" data-drop="clan" title="Show every clan" onClick={() => change({ clan: '' })}>Clan: {c?.clan || st.clan}<span aria-hidden="true">×</span></button>);
-    }
-    if (st.deck) {
-      const c = data.players.find(p => p.key === st.deck);
-      chips.push(<button key="deck" type="button" className="crd-chip clb-chip" data-drop="deck" title="Show every deck" onClick={() => change({ deck: '' })}>Same deck: {c?.dname || 'one deck'}<span aria-hidden="true">×</span></button>);
-    }
-    if (st.elo) chips.push(<button key="elo" type="button" className="crd-chip clb-chip" data-drop="elo" title="Show every rating" onClick={() => change({ elo: null })}>Rating {CR.num(st.elo[0])}–{CR.num(st.elo[1])}<span aria-hidden="true">×</span></button>);
-  }
-  const narrowed = !!st && !!(st.q || chips.length || st.sort !== 'rank');
-  const fn = st ? st.with.length + +(st.sort !== 'rank') : 0;
+  const chip = (key: string, text: ReactNode, drop: Partial<State>, pic?: number) => (
+    <button key={key} type="button" className={pic ? undefined : 'rd-chip--word'} onClick={() => change(drop)}>{pic && <img src={CR.img(pic)} alt="" width="136" height="200" />}{text}<Icon d="close" /></button>
+  );
+  const chips = !data || !st ? [] : [
+    ...st.with.map(id => chip('w' + id, cardName(byId!, id), { with: st.with.filter(x => x !== id) }, id)),
+    st.clan && chip('clan', data.players.find(p => ck(p) === st.clan)?.clan || st.clan, { clan: '' }),
+    st.deck && chip('deck', 'Same deck: ' + (data.players.find(p => p.key === st.deck)?.dname || 'one deck'), { deck: '' }),
+    st.elo && chip('elo', `Rating ${CR.num(st.elo[0])} to ${CR.num(st.elo[1])}`, { elo: null }),
+  ].filter(Boolean);
   const slice = shown.slice((page - 1) * PER, page * PER);
   const ready = !!(data && st);
   const goPage = (n: number) => { scrollTo.current = true; setSt(s => (s ? { ...s, page: n } : s)); };
-  const face = (f: string) => CR.u('/images/clash-royale/knight/' + f + '.webp');
+  const reset = () => { clearTimeout(typing.current); setQText(''); change({ q: '', sort: 'rank', with: [], clan: '', deck: '', elo: null }); };
 
   return (
-    <>
-      <header className="cb" aria-labelledby="cbTitle">
-        <div className="cb-copy">
-          <p className="cb-kicker"><span>Clash Royale</span><span>Path of Legends</span><span id="cbWhen">{data?.updated ? updated(data.updated) : 'Updated daily'}</span></p>
-          <h1 className="cb-title" id="cbTitle">Leaderboard</h1>
-          <p className="cb-text">The Path of Legends top <b id="cbCount">{data ? CR.num(N) : '1,000'}</b> this season, each with the deck they played last. Find a player, see who at the top runs your card, and copy a deck straight into your game.</p>
+    <div className="ry rd ph yl">
+      <div className="rd-in">
+        <PageBanner title="Leaderboard" art="/images/clash-royale/lobby/throne.webp">
+          The best {data ? CR.num(N) : ''} ranked players in the world, and the deck each one played last{data?.updated ? ', ' + updated({ updated: data.updated }) : ''}.
+        </PageBanner>
+
+        <div className="rd-find" ref={bar}>
+          <label className="ry-field">
+            <Icon d="glass" />
+            <input type="search" aria-label="Find a player, a clan or a tag" placeholder="Find a player or a clan" autoComplete="off" spellCheck="false" enterKeyHint="search" value={qText} onChange={e => ready && onType(e.target.value)} />
+          </label>
+          <button type="button" className="ry-key rd-fkey" aria-label="Filter by card" aria-expanded={filters} aria-controls="ylFilters" onClick={() => ready && setFilters(!filters)}>
+            <Icon d="filter" /><span>Cards</span>{!!st?.with.length && <b>{st.with.length}</b>}
+          </button>
         </div>
-      </header>
-      {/* THE LADDER: data = /cr-top.json + /cr-cards.json + /cr-decks.json (optional). The finder = the Decks / Cards console:
-          search ?q= (name, clan, tag) + a Filters key (Sort ?sort=climb|record, Cards ?with=<id>,<id>). A clan ?clan= and
-          "same deck" ?deck= come from the rows / the clans below and show as chips in the foot. 50 a page (?page=); a row opens
-          its drawer (?player=<tag>). */}
-      <section className={'ct-sec' + (data?.noform ? ' clb-noform' : '')} aria-labelledby="clbT">
-        <header className="ct-head">
-          <h2 className="ct-title" id="clbT">The ladder</h2>
-          <div className="cv-say">
-            <img className="cv-face cr-knight" src={face('face')} alt="" width="44" height="44" loading="lazy" decoding="async" />
-            <p><b>Goldie</b>Every player at the top and the deck they last took into a ranked game<span className="cr-when" data-when="">{data?.updated ? whenDay(data.updated) : ''}</span>. Tap one for the whole hand. I'd be number one if they let me stretch between games.</p>
-          </div>
-        </header>
-        <div className="crd-find clb-find" id="clbBar">
-          <div className="crd-find-top">
-            <label className="lb-search crd-search" htmlFor="clbQ">
-              <span className="crd-sr">Search players, clans or tags</span>{' '}
-              <input id="clbQ" className="lb-search-input" type="search" placeholder="Search players, clans or #tags" autoComplete="off" spellCheck="false" enterKeyHint="search" value={qText} onChange={e => ready && onType(e.target.value)} />{' '}
-              <span className="lb-search-btn" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" strokeWidth="2.2" /><line x1="15.3" y1="15.3" x2="20.5" y2="20.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
-              </span>
-            </label>{' '}
-            <button type="button" className="cr-key crd-fbtn" id="clbFBtn" aria-expanded={filters} aria-controls="clbFilters" onClick={() => ready && setFilters(f => !f)}>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4" /></svg>
-              <span className="crd-fbtn-t">Filters</span>
-              <span className="clb-fn" id="clbFN">{fn ? fn : ''}</span>
-            </button>
-          </div>
-          <div className="crd-filters" id="clbFilters" hidden={!filters}>
-            <div className="crd-find-row" id="clbSortRow" hidden={!!data && data.sorts.length < 2}>
-              <span className="crd-find-l">Sort</span>{' '}
-              <div className="crd-styles" id="clbSort" role="group" aria-label="Sort players">
-                {data && st && data.sorts.length > 1 && data.sorts.map(([k, t]) => (
-                  <button key={k} type="button" className="crd-st" data-sort={k} aria-pressed={k === st.sort} onClick={() => change({ sort: k })}>{t}</button>
-                ))}
-              </div>
-            </div>
-            <div className="crd-find-row crd-find-row--pick">
-              <span className="crd-find-l">Plays</span>{' '}
-              <div>
-                <p className="crd-pick-note">Pick cards to see only the players whose last deck has every one. Most played at the top first.</p>
-                <div className="crd-pick-grid clb-pick" id="clbPick" role="group" aria-label="Cards">
-                  {data && st && data.picks.map(([id, n]) => {
-                    const nm = byId!.get(id)?.name || id;
-                    return (
-                      <button key={id} type="button" className="crd-pc" data-pick={id} data-s={st.with.includes(id) ? 'with' : ''} title={`${nm}: in ${CR.num(n)} of ${CR.num(N)} players' last deck`} aria-label={`${nm}, ${CR.num(n)} players`}
-                        onClick={() => change(s => ({ with: s.with.includes(id) ? s.with.filter(x => x !== id) : [...s.with, id] }))}>
-                        <CardImg id={id} w={136} h={200} /><span className="clb-pc-n">{CR.num(n)}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="crd-find-foot" id="clbFoot" hidden={!narrowed}>
-            <span className="crd-chips" id="clbChips">{chips}</span>{' '}
-            <span className="crd-count" id="clbCount" role="status" aria-live="polite">{ready ? `${CR.num(shown.length)} of ${CR.num(N)} players` : ''}</span>{' '}
-            <button type="button" className="crd-reset" id="clbReset" onClick={() => { if (!ready) return; clearTimeout(typing.current); setQText(''); change({ q: '', sort: 'rank', with: [], clan: '', deck: '', elo: null }); }}>Reset</button>
-          </div>
+        {filters && ready && (
+          <section className="rd-filters ry-box" id="ylFilters" aria-label="Filter by card">
+            <p>Tap cards to see who plays them. The number is how many players have it in their last deck.</p>
+            <ul>
+              {data.picks.map(([id, n]) => {
+                const on = st!.with.includes(id), nm = cardName(byId!, id);
+                return (
+                  <li key={id}>
+                    <button type="button" className={on ? 'is-with' : undefined} title={nm} aria-label={`${nm}, ${CR.num(n)} players`} aria-pressed={on} onClick={() => change({ with: on ? st!.with.filter(x => x !== id) : [...st!.with, id] })}>
+                      <span className="ry-c"><img src={CR.img(id)} alt="" width="136" height="200" loading="lazy" decoding="async" /></span><small>{CR.num(n)}</small>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            <button type="button" className="ry-key rd-done" onClick={() => setFilters(false)}>{shown.length ? `Show ${CR.num(shown.length)} player${shown.length > 1 ? 's' : ''}` : 'Nobody plays that'}</button>
+          </section>
+        )}
+        {chips.length > 0 && <div className="rd-chips yl-chips">{chips}<button type="button" className="rd-reset" onClick={reset}>Reset</button></div>}
+
+        <div className="rd-top">
+          <h2 role="status" aria-live="polite">{!ready ? 'Players' : shown.length === N ? `Top ${CR.num(N)}` : `${CR.num(shown.length)} of ${CR.num(N)} players`}</h2>
+          {data && data.sorts.length > 1 && <Tabs className="yl-sorts" label="Sort players" items={data.sorts} value={st!.sort} on={sort => change({ sort })} />}
         </div>
-        <div className="crd-empty" id="clbEmpty" hidden={!ready || shown.length > 0}>
-          <div className="cv-say">
-            <img className="cv-face cr-knight" src={face('face-shock')} alt="" width="44" height="44" loading="lazy" decoding="async" />
-            <p><b>Goldie</b>Oh no! Nobody at the top matches all of that. Take a filter off, or hit Reset to see the whole ladder again.</p>
-          </div>
-        </div>
-        <div className="clb-head" aria-hidden="true" hidden={ready && !shown.length}>
-          <span>#</span><span>Player</span><span className="clb-h-form">Form</span><span className="clb-h-elo">Rating</span><span className="clb-h-deck">Last deck</span>
-        </div>
-        <ol className="clb-list" id="clbList" aria-label="Players" hidden={ready && !shown.length} data-sort={ready ? st!.sort : undefined}>
-          {failed && <li className="clb-fail">The leaderboard didn't load. Refresh the page to try again.</li>}
-          {data && slice.map(p => (
-            <Row key={p.t} p={p} data={data} open={open.has(p.t)} onToggle={() => toggle(p.t)}
-              onClan={c => change({ clan: c }, true)} onTwins={k => change({ deck: k }, true)} />
-          ))}
-        </ol>
-        <nav className="clb-pager" id="clbPager" aria-label="Ladder pages" hidden={pages < 2}>
-          {ready && pages > 1 && <Pager at={page} pages={pages} total={shown.length} go={goPage} />}
-        </nav>
-      </section>
-      {/* THE CLIMB: how many players sit at each rating (bars of 10 or 20 rating), with the line where the top 10 / 100 /
-          1,000 start. Tap a bar = those players in the ladder. Hidden under 100 players. */}
-      <Climb data={data} onBar={(lo, hi) => change({ elo: [lo, hi] }, true)} />
-      {/* CLANS AT THE TOP: the clans with the most players in the top 1,000. Each box = its count, best rank + average rating,
-          and a dot for every member along #1 → #last. Tap = its players in the ladder (?clan=). Hidden under 100 players. */}
-      <Clans data={data} onClan={c => change({ clan: c }, true)} count={data ? CR.num(N) : '1,000'} />
-      <section className="ct-sec ct-sec--last" aria-labelledby="clhT">
-        <header className="ct-head">
-          <h2 className="ct-title" id="clhT">How it's counted</h2>
-          <div className="cv-say">
-            <img className="cv-face cr-knight" src={face('face-mew')} alt="" width="44" height="44" loading="lazy" decoding="async" />
-            <p><b>Goldie</b>Straight from the game's own leaderboard and battle logs, read fresh every morning. Nothing made up, just like this jawline.</p>
-          </div>
-        </header>
-        <ol className="ct-steps">
-          <li>Every morning we read the global Path of Legends leaderboard for the current season. Rank, rating and clan are as they stood at that moment.</li>
-          <li>The deck is the one each player took into their newest ranked 1v1 game among their last 30 battles. No ranked game in those 30 means no deck to show.</li>
-          <li>Form is their newest 10 ranked games that had a winner, newest on the left: up for a win, down for a loss. Draws are left out.</li>
-          <li>Climb is their rating now minus their rating just before the oldest ranked game in those 30 battles.</li>
-          <li>"In our data" is that exact deck, evolution and hero slots included, on the Decks page: every ranked game the top 1,000 played over the last 7 days. A deck needs 50 games to be listed.</li>
-          <li>Clans count each player under the clan the leaderboard showed for them.</li>
-        </ol>
-      </section>
-    </>
+
+        {failed ? <p className="ry-fail">The leaderboard did not load. Refresh the page to try again.</p>
+          : ready && !shown.length ? <div className="ry-fail rd-none"><b>Nobody matches that</b><p>Take a filter off, or start over.</p><button type="button" className="ry-key" onClick={reset}>Show every player</button></div>
+          : (
+            <ol className="rd-list ry-box">
+              {data ? slice.map(p => <Row key={p.t} p={p} data={data} open={open.has(p.t)} onToggle={() => toggle(p.t)} onClan={c => change({ clan: c }, true)} onTwins={k => change({ deck: k }, true)} />)
+                : Array.from({ length: 10 }, (_, i) => <li key={i} className="rd-row" aria-hidden="true"><span className="rd-tile" /><div className="rd-id"><h3>{'\u00a0'}</h3><p>{'\u00a0'}</p></div><ul className="rd-hand ry-hand">{Array.from({ length: 8 }, (_, k) => <li key={k}><span className="ry-c" /></li>)}</ul></li>)}
+            </ol>
+          )}
+        {ready && pages > 1 && <nav className="yl-pages" aria-label="Pages"><Pager at={page} pages={pages} total={shown.length} go={goPage} /></nav>}
+
+        <Climb data={data} onBar={(lo, hi) => change({ elo: [lo, hi] }, true)} />
+        <Clans data={data} onClan={c => change({ clan: c }, true)} />
+
+        <How line="Straight from the game's own leaderboard and battle logs.">
+          <li>Rank, rating and clan are what the global Path of Legends leaderboard showed{data?.updated ? ', ' + updated({ updated: data.updated }) : ' that day'}.</li>
+          <li>The deck is the one from the player's newest ranked game among their last 30 battles. No ranked game in those 30 means no deck to show.</li>
+          <li>A win rate under a deck is from the Decks page, evolutions and heroes included. A deck needs 50 games to be there.</li>
+        </How>
+      </div>
+    </div>
   );
 }
 
@@ -337,112 +262,62 @@ function Pager({ at, pages, total, go }: { at: number; pages: number; total: num
   const lo = (at - 1) * PER + 1;
   return (
     <>
-      <button type="button" className="clb-pg clb-pg--arrow" data-page={at - 1} disabled={at === 1} aria-label="Previous page" onClick={() => go(at - 1)}>{PREV}</button>
+      <button type="button" className="ry-key ry-key--sq" disabled={at === 1} aria-label="Previous page" onClick={() => go(at - 1)}><Icon d="prev" /></button>
       {nums.map((n, i) => [
-        i && n - nums[i - 1] > 1 ? <span key={'g' + n} className="clb-pg-gap" aria-hidden="true">…</span> : null,
-        <button key={n} type="button" className="clb-pg" data-page={n} aria-pressed={n === at} aria-label={'Page ' + n} onClick={() => go(n)}>{n}</button>,
+        i && n - nums[i - 1] > 1 ? <span key={'g' + n} className="yl-gap" aria-hidden="true">…</span> : null,
+        <button key={n} type="button" className="yl-pg" aria-pressed={n === at} aria-label={'Page ' + n} onClick={() => go(n)}>{n}</button>,
       ])}
-      <button type="button" className="clb-pg clb-pg--arrow" data-page={at + 1} disabled={at === pages} aria-label="Next page" onClick={() => go(at + 1)}>{NEXT}</button>
-      <span className="clb-pg-of">{CR.num(lo)}–{CR.num(Math.min(at * PER, total))} of {CR.num(total)}</span>
+      <button type="button" className="ry-key ry-key--sq" disabled={at === pages} aria-label="Next page" onClick={() => go(at + 1)}><Icon d="next" /></button>
+      <span className="yl-of">{CR.num(lo)}–{CR.num(Math.min(at * PER, total))} of {CR.num(total)}</span>
     </>
   );
 }
 
-/** One row: rank, name + clan, form, rating + climb, the deck as 8 thumbnails; the drawer under it. */
+/** One player on a Decks row: rank on their win condition, name and clan, rating, the deck. Tap it for the rest. */
 function Row({ p, data, open, onToggle, onClan, onTwins }: { p: Player; data: Data; open: boolean; onToggle: () => void; onClan: (k: string) => void; onTwins: (k: string) => void }) {
-  const { byId } = data;
-  const N = data.players.length;
-  const wins = p.form ? [...p.form].filter(r => r === 'W').length : 0;
+  const { byId } = data, [said, say] = useSaid();
+  const won = p.form ? [...p.form].filter(r => r === 'W').length : 0;
+  const m = p.key ? data.meta.get(p.key) : undefined, same = p.key ? (data.twins.get(p.key) || 1) - 1 : 0;
+  const tower = p.tower != null ? byId.get(p.tower)?.name : undefined, seen = p.seen ? new Date(p.seen) : undefined;
+  const copyTag = () => navigator.clipboard?.writeText(p.tag).then(() => say('Copied'), () => say('Copy failed'));
+  const fact = (k: string, v: ReactNode, cls?: string) => <div key={k}><dt>{k}</dt><dd className={cls}>{v}</dd></div>;
   return (
-    <li className={'clb-row' + (open ? ' is-open' : '')} data-tag={p.t}>
-      <div className="clb-line">
-        <button type="button" className="clb-hit" aria-expanded={open} aria-controls={'clbD-' + p.t} onClick={onToggle}><span className="crd-sr">{p.name}, rank {p.rank}</span></button>
-        <span className={'clb-rank' + (p.rank <= 3 ? ' is-top' : '')}>{p.rank <= 3 ? CROWN : null}<b>{CR.num(p.rank)}</b></span>
-        <span className="clb-who">
-          <b className="clb-name">{p.name}</b>
-          {p.clan
-            ? <button type="button" className="clb-clanl" data-clan={ck(p)} title={`Every ${p.clan} player in the top ${CR.num(N)}`} onClick={() => onClan(ck(p))}>{p.clan}</button>
-            : <small className="clb-noclan">No clan</small>}
-        </span>
-        {p.form
-          ? <span className="clb-form" title={`Newest first: ${wins} won, ${p.form.length - wins} lost of their last ${p.form.length} ranked games`} aria-label={`Last ${p.form.length} ranked games: ${wins} won, ${p.form.length - wins} lost`}>
-              {[...p.form].map((r, i) => <i key={i} className={r === 'W' ? 'is-w' : 'is-l'} />)}
-            </span>
-          : <span className="clb-form clb-nil" aria-hidden="true" />}
-        <span className="clb-elo">
-          <b>{p.elo ? CR.num(p.elo) : '–'}</b>
-          {p.climb != null && <small className={'clb-climb' + (p.climb > 0 ? ' is-up' : p.climb < 0 ? ' is-down' : '')} title={`Rating change over their last ${p.span || ''} ranked games`}>{signed(p.climb)}</small>}
-        </span>
-        {p.deck
-          ? <span className="clb-strip" aria-label={p.dname}>{p.deck.map(([id, e], i) => <img key={i} {...CR.src(id, e)} alt="" title={cardName(byId, id, e)} width="136" height="200" loading="lazy" decoding="async" />)}</span>
-          : <span className="clb-strip clb-strip--none">No ranked game in their last 30 battles</span>}
-        <span className="clb-chev" aria-hidden="true">{DOWN}</span>
+    <li className={'rd-row' + (open ? ' is-open' : '') + (p.deck ? '' : ' is-bare')} data-tag={p.t}>
+      {p.deck ? <Fig id={p.wincon} className="rd-tile"><b>{CR.num(p.rank)}</b></Fig> : <span className="rd-tile yl-none"><Icon d="user" /><b>{CR.num(p.rank)}</b></span>}
+      <div className="rd-id">
+        <h3><button type="button" className="rd-tog" aria-expanded={open} onClick={onToggle}>{p.name}</button></h3>
+        <p><bdi>{p.clan || 'No clan'}</bdi><Icon d="down" /></p>
       </div>
-      {open && <Drawer p={p} data={data} onTwins={onTwins} />}
+      <p className="rd-wr"><b>{p.elo ? CR.num(p.elo) : 'None'}</b>{p.climb != null ? <span className={upDown(p.climb)}>{signed(p.climb)}</span> : 'rating'}</p>
+      {p.deck ? <CopyKey className="ry-key rd-copy" deck={p.deck} tower={p.tower} copyKey={p.t} label={`Copy ${p.name}'s deck`}><Icon d="copy" /><span>Copy</span></CopyKey> : <span className="rd-copy" />}
+      {p.deck ? <ul className="rd-hand ry-hand" aria-label={p.dname}>{p.deck.map(([id, e]) => <li key={id}><a className="ry-c" href={CR.u('/clash-royale/decks?with=' + id)} title={cardName(byId, id, e)} aria-label={cardName(byId, id, e) + ', show every deck with it'}><img src={CR.img(id, e)} alt="" width="136" height="200" loading="lazy" decoding="async" /></a></li>)}</ul>
+        : <p className="rd-hand yl-nodeck">No ranked game in their last 30 battles</p>}
+      {open && (
+        <div className="rd-more"><div>
+          <dl>
+            {p.deck && fact('Deck', p.dname)}
+            {p.deck && fact('Average elixir', p.avg!.toFixed(1))}
+            {m && fact('This deck’s win rate', `${m.winRate.toFixed(1)}% in ${CR.num(m.games)} games`, tone(m.winRate))}
+            {tower && fact('Tower troop', tower)}
+            {!!p.games && fact('Last ranked games', `${p.wins} won, ${p.games - (p.wins || 0)} lost`)}
+            {p.form && fact('Newest first', <span className="yl-form" role="img" aria-label={`${won} won, ${p.form.length - won} lost`}>{[...p.form].map((r, i) => <i key={i} data-r={r} />)}</span>)}
+            {seen && fact('Last ranked game', seen.toLocaleDateString('en-US', { month: 'long', day: 'numeric' }))}
+            {!!p.level && fact('King level', p.level)}
+          </dl>
+          <div className="rd-act yl-act">
+            {p.deck && <CopyKey className="ry-key ry-key--red rd-copy2" deck={p.deck} tower={p.tower}>Copy deck</CopyKey>}
+            {p.clan && <button type="button" className="ry-key" onClick={() => onClan(ck(p))}>Clanmates</button>}
+            {same > 0 && <button type="button" className="ry-key" onClick={() => onTwins(p.key!)}>Same deck, {CR.num(same)} more</button>}
+            <button type="button" className="ry-key" title={p.tag} onClick={copyTag}>{said ?? 'Copy tag'}</button>
+            {p.deck && <a className="ry-key rd-edit" href={CR.builderLink(p.deck, p.tower)} title="Edit in the Deck Builder" aria-label="Edit in the Deck Builder"><Icon d="pen" /><span>Edit in the Deck Builder</span></a>}
+          </div>
+        </div></div>
+      )}
     </li>
   );
 }
 
-/** The drawer: the whole hand (each card = every deck with it), what the deck is, how it does in our data, the player's log. */
-function Drawer({ p, data, onTwins }: { p: Player; data: Data; onTwins: (k: string) => void }) {
-  const { byId } = data;
-  const N = data.players.length;
-  const [said, say] = useSaid();
-  const facts: React.ReactNode[] = [];
-  if (p.games) facts.push(<div key="rec"><dt>Ranked record</dt><dd><b>{p.wins}–{p.games - (p.wins || 0)}</b><small>{p.wr!.toFixed(0)}% of their last {p.games} decided</small></dd></div>);
-  if (p.climb != null) facts.push(<div key="climb"><dt>Climb</dt><dd><b className={upDown(p.climb)}>{signed(p.climb)}</b><small>over {p.span} ranked game{p.span === 1 ? '' : 's'}</small></dd></div>);
-  if (p.seen) {
-    const d = new Date(p.seen);
-    facts.push(<div key="seen"><dt>Last ranked game</dt><dd><b>{d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</b><small>{d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}, your time</small></dd></div>);
-  }
-  if (p.level) facts.push(<div key="lvl"><dt>King level</dt><dd><b>{p.level}</b></dd></div>);
-  const head = <div className="clb-d-who"><span className="clb-d-tag">{p.tag}</span>{p.clan ? <span>{p.clan}</span> : null}</div>;
-  const copyTag = async () => {
-    let ok = false;
-    try { await navigator.clipboard.writeText(p.tag); ok = true; } catch { /* no clipboard */ }
-    say(ok ? 'Tag copied' : 'Copy failed');
-  };
-  const tagKey = <button type="button" className="cr-key clb-tagkey" data-tagcopy={p.tag} title={'Copy ' + p.tag} onClick={copyTag}>{said ?? <>{TAG}<span>Copy tag</span></>}</button>;
-  const dl = facts.length ? <dl className="clb-facts">{facts}</dl> : null;
-  const id = 'clbD-' + p.t;
-  if (!p.deck)
-    return <div className="clb-drawer" id={id}>{head}<p className="clb-d-none">{p.name} played no ranked 1v1 game in their last 30 battles, so there's no deck to show yet.</p>{dl}<div className="clb-d-keys">{tagKey}</div></div>;
-  const m = data.meta.get(p.key!);
-  const tw = (data.twins.get(p.key!) || 1) - 1;
-  const tower = p.tower != null ? byId.get(p.tower)?.name : undefined;
-  return (
-    <div className="clb-drawer" id={id}>
-      {head}
-      <div className="clb-d-body">
-        <ol className="clb-hand" aria-label={p.name + "'s deck"}>
-          {p.deck.map(([cid, e], i) => (
-            <li key={i} style={vars({ '--i': i })}>
-              <a className="crd-card" href={CR.u('/clash-royale/decks?with=' + cid)} title={cardName(byId, cid, e) + ': every deck with it'}>
-                <CardImg id={cid} evo={e} alt={cardName(byId, cid, e)} w={136} h={200} /><span className="crd-cost">{byId.get(cid)?.elixir ?? '?'}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-        <div className="clb-d-side">
-          <h3 className="clb-d-name">{p.dname}</h3>
-          <p className="clb-d-var">{[...CR.specials(p.deck, byId), p.avg!.toFixed(1) + ' elixir', tower].filter(Boolean).join(' · ')}</p>
-          {m
-            ? <p className="clb-d-meta"><b className={m.winRate >= 50 ? 'is-up' : 'is-down'}>{m.winRate.toFixed(1)}%</b> win rate over {CR.num(m.games)} games on the Decks list. <a href={CR.u('/clash-royale/decks?q=' + encodeURIComponent(p.dname!))}>See it on Decks</a></p>
-            : <p className="clb-d-meta clb-d-meta--off">This exact deck isn't on the Decks list: it had fewer than 50 games across the top this week.</p>}
-          {tw ? <button type="button" className="clb-twins" data-deck={p.key} onClick={() => onTwins(p.key!)}>{TWINS}<span><b>{CR.num(tw)} other{tw === 1 ? '' : 's'}</b> in the top {CR.num(N)} played this exact deck</span></button> : null}
-          {dl}
-        </div>
-        <div className="clb-d-keys">
-          <CopyKey deck={p.deck} tower={p.tower} className="cr-key cr-key--red clb-copy" copyKey={p.t}>Copy deck</CopyKey>
-          <a className="cr-key clb-pen" href={CR.builderLink(p.deck, p.tower)} aria-label={`Edit ${p.name}'s deck in the Deck Builder`} title="Edit in the Deck Builder">{PEN}</a>
-          {tagKey}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** 2. The climb: players per rating band (10 or 20 wide), the top 10 / 100 / 1,000 lines over it. */
+/** Players per rating (bars 10 or 20 wide) with the lines the top 10, 100 and 1,000 start at. A bar shows its players. */
 function Climb({ data, onBar }: { data: Data | null; onBar: (lo: number, hi: number) => void }) {
   const chart = useMemo(() => {
     if (!data || data.players.length < 100) return null;
@@ -478,47 +353,27 @@ function Climb({ data, onBar }: { data: Data | null; onBar: (lo: number, hi: num
     for (let v = Math.ceil(lo / every) * every; v <= lo + span; v += every) xt.push(v);
     return { n, bins, ticks, cuts, at, x, y, xt };
   }, [data]);
-  const face = CR.u('/images/clash-royale/knight/face-laugh.webp');
+  if (!chart) return null;
   return (
-    <section className="ct-sec" aria-labelledby="clmT" id="clmSec" hidden={!chart}>
-      <header className="ct-head">
-        <h2 className="ct-title" id="clmT">The climb</h2>
-        <div className="cv-say">
-          <img className="cv-face cr-knight" src={face} alt="" width="44" height="44" loading="lazy" decoding="async" />
-          <p><b>Goldie</b>How many players sit at each rating. The lines mark where the top 10, 100 and 1,000 start. Tap a bar to see who's on it.</p>
+    <section className="yl-sec" aria-labelledby="ylClimb">
+      <h2 id="ylClimb">How high they are</h2>
+      <p>Players at each rating. The lines are where the top 10, 100 and 1,000 start. Tap a bar to see who is on it.</p>
+      <div className="yl-climb ry-box">
+        <div className="yl-plot">
+          {chart.ticks.map(v => <span key={v} className="yl-y" style={{ bottom: chart.y(v) }}><i>{v}</i></span>)}
+          <ol>{chart.bins.map(b => (
+            <li key={b.lo}><button type="button" disabled={!b.n} aria-label={`${CR.num(b.lo)} to ${CR.num(b.hi)} rating, ${b.n} players`} title={`${CR.num(b.lo)} to ${CR.num(b.hi)}: ${b.n} player${b.n === 1 ? '' : 's'}`} onClick={() => onBar(b.lo, b.hi)}><i style={{ height: chart.y(b.n) }} /></button></li>
+          ))}</ol>
+          {chart.cuts.map((c, i) => <span key={c.r} className={'yl-cut' + (chart.at(c) < 0.1 ? ' is-start' : chart.at(c) > 0.9 ? ' is-end' : '')} style={vars({ left: (chart.at(c) * 100).toFixed(2) + '%', '--row': i % 2 })} aria-hidden="true"><b>{c.r === 1 ? 'Number 1' : 'Top ' + CR.num(c.r)}</b></span>)}
+          {chart.xt.map(v => <span key={v} className="yl-x" style={{ left: chart.x(v) }} aria-hidden="true">{CR.num(v)}</span>)}
         </div>
-      </header>
-      <div className="clm" id="clmChart">
-        {chart && <>
-          <div className="clm-y" aria-hidden="true"><span className="clm-unit">Players</span>{chart.ticks.map(v => <span key={v} style={{ bottom: chart.y(v) }}>{v}</span>)}</div>
-          <div className="clm-area">
-            <div className="clm-grid" aria-hidden="true">{chart.ticks.map(v => <i key={v} style={{ bottom: chart.y(v) }} />)}</div>
-            <ol className="clm-bars" style={vars({ '--n': chart.n })}>
-              {chart.bins.map(b => (
-                <li key={b.lo}>
-                  <button type="button" className="clm-bar" data-lo={b.lo} data-hi={b.hi} disabled={!b.n} style={vars({ '--h': chart.y(b.n) })}
-                    title={`${CR.num(b.lo)}–${CR.num(b.hi)} rating: ${b.n} player${b.n === 1 ? '' : 's'}${b.n ? ` (#${CR.num(b.best)}${b.worst !== b.best ? `–${CR.num(b.worst)}` : ''})` : ''}`}
-                    aria-label={`${CR.num(b.lo)} to ${CR.num(b.hi)} rating, ${b.n} players`} onClick={() => onBar(b.lo, b.hi)}><i /></button>
-                </li>
-              ))}
-            </ol>
-            <div className="clm-cuts" aria-hidden="true">
-              {chart.cuts.map((c, i) => (
-                <span key={c.r} className={'clm-cut' + (chart.at(c) < 0.1 ? ' is-start' : chart.at(c) > 0.9 ? ' is-end' : '') + (c.r === 1 ? ' is-one' : '')} style={vars({ left: (chart.at(c) * 100).toFixed(3) + '%', '--row': i % 2 })}>
-                  <b>{c.r === 1 ? 'No. 1' : 'Top ' + CR.num(c.r)}</b><small>{CR.num(c.elo)}</small>
-                </span>
-              ))}
-            </div>
-            <div className="clm-x" aria-hidden="true">{chart.xt.map(v => <span key={v} style={{ left: chart.x(v) }}>{CR.num(v)}</span>)}</div>
-          </div>
-        </>}
       </div>
     </section>
   );
 }
 
-/** 3. Clans at the top: most players first (then best rank), a dot per member along #1 → #N. */
-function Clans({ data, onClan, count }: { data: Data | null; onClan: (k: string) => void; count: string }) {
+/** The clans with the most players here, a dot for each one from number 1 on the left to the last on the right. */
+function Clans({ data, onClan }: { data: Data | null; onClan: (k: string) => void }) {
   const clans = useMemo(() => {
     if (!data || data.players.length < 100) return null;
     const { players } = data;
@@ -533,23 +388,18 @@ function Clans({ data, onClan, count }: { data: Data | null; onClan: (k: string)
     const top = [...map.values()].filter(c => c.ranks.length >= 2).sort((a, b) => b.ranks.length - a.ranks.length || a.ranks[0] - b.ranks[0]).slice(0, 9);
     return top.length >= 3 ? { top, last: players[players.length - 1].rank } : null;
   }, [data]);
-  const pos = (r: number) => (((r - 1) / Math.max(1, (clans?.last || 1) - 1)) * 100).toFixed(2) + '%';
+  if (!clans) return null;
   return (
-    <section className="ct-sec" aria-labelledby="clcT" id="clcSec" hidden={!clans}>
-      <header className="ct-head">
-        <h2 className="ct-title" id="clcT">Clans at the top</h2>
-        <div className="cv-say">
-          <img className="cv-face cr-knight" src={CR.u('/images/clash-royale/knight/face-mew.webp')} alt="" width="44" height="44" loading="lazy" decoding="async" />
-          <p><b>Goldie</b>The clans with the most players in the top <span data-count="">{count}</span>. Each dot is one member, further left means higher up. Tap a clan to see its players.</p>
-        </div>
-      </header>
-      <ol className="clc" id="clcGrid">
-        {clans?.top.map((c, i) => (
+    <section className="yl-sec" aria-labelledby="ylClans">
+      <h2 id="ylClans">Clans with the most players</h2>
+      <p>Each dot is a member, the best on the left. Tap a clan to see its players.</p>
+      <ol className="yl-clans">
+        {clans.top.map(c => (
           <li key={c.k}>
-            <button type="button" className="clc-box" data-clan={c.k} title={`Every ${c.name} player in the ladder`} onClick={() => onClan(c.k)}>
-              <span className="clc-n"><b>{c.ranks.length}</b><small>players</small></span>
-              <span className="clc-id"><small>#{i + 1} clan</small><b>{c.name}</b><span>Best #{CR.num(c.ranks[0])}{c.n ? ` · Avg ${CR.num(Math.round(c.elo / c.n))}` : ''}</span></span>
-              <span className="clc-spread" aria-hidden="true"><span className="clc-track">{c.ranks.map((r, j) => <i key={j} style={{ left: pos(r) }} />)}</span><span className="clc-ends"><small>#1</small><small>#{CR.num(clans.last)}</small></span></span>
+            <button type="button" className="ry-box" onClick={() => onClan(c.k)}>
+              <b>{c.name}</b><strong>{c.ranks.length}</strong>
+              <span>Best is number {CR.num(c.ranks[0])}</span><span>players</span>
+              <i className="yl-dots" aria-hidden="true">{c.ranks.map((r, j) => <u key={j} style={{ left: (((r - 1) / Math.max(1, clans.last - 1)) * 100).toFixed(2) + '%' }} />)}</i>
             </button>
           </li>
         ))}

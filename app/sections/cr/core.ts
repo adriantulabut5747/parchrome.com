@@ -18,14 +18,20 @@ export interface DecksFile { updated: string; from?: string; to?: string; days?:
 export const u = (p: string) => withBase(p);
 export const num = (n: number) => Number(n).toLocaleString('en-US');
 
-/** A data file from the site, parsed once per visit and shared by every page that reads it. Rejects on failure. */
-export function json<T>(path: string): Promise<T> {
-  const url = u(path);
-  const get = window.pcJSON ? window.pcJSON(url) : fetch(url).then(r => (r.ok ? r.json() : Promise.reject(r.status)));
-  return (get as Promise<T | null>).then(d => (d == null ? Promise.reject(new Error('no ' + path)) : d));
+// .github/workflows/cr-meta.yml counts the newest battles every three hours and puts the files on this branch, so no new build is needed
+const LIVE = 'https://raw.githubusercontent.com/adriantulabut5747/parchrome.com/cr-meta';
+/** One of the three number files: the live one, or the copy the site was built with when that is newer or the only one. Rejects when there is neither. */
+export async function json<T>(path: string): Promise<T> {
+  const url = u(path), at = (d: unknown) => (d as { updated?: string } | null)?.updated ?? '';
+  const [live, built] = await Promise.all([
+    fetch(LIVE + path, { signal: AbortSignal.timeout(4000) }).then(r => (r.ok ? r.json() : null)).catch(() => null),
+    (window.pcJSON ? window.pcJSON(url) : fetch(url).then(r => (r.ok ? r.json() : null))).catch(() => null),
+  ]);
+  const d = at(live) > at(built) ? live : built;
+  return d == null ? Promise.reject(new Error('no ' + path)) : (d as T);
 }
 
-// site/cr-cards.json (scripts/cr-meta.mjs): every card + tower troop, keyed by id
+// cr-cards.json (scripts/cr-meta.mjs): every card + tower troop, keyed by id
 let cardsP: Promise<CardsFile> | null = null;
 let known: Map<number, Card> | undefined;
 export const cards = () =>

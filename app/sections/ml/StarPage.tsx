@@ -12,12 +12,12 @@ import './stars.css';
 
 type Ask = 'goal' | 'next';
 const brief = (name: string) => name.replace('Mythical ', '');
-const full = (star: number) => { const r = rankAt(star); return `${r.name}, ${plural(r.stars, 'star')}`; };
+export const full = (star: number) => { const r = rankAt(star); return `${r.name}, ${plural(r.stars, 'star')}`; };
 const signed = (n: number) => (n < 0 ? '−' : '+') + num(Math.abs(n));
 const long = (days: number) => (days < 61 ? plural(days, 'day') : days < 730 ? `about ${plural(Math.round(days / 30.4), 'month')}` : `about ${Math.round(days / 365)} years`);
 
 /** A rank on the board: its badge, its name under it. */
-const Medal = ({ star, end }: { star: number; end?: boolean }) => { const r = rankAt(star); return (
+export const Medal = ({ star, end }: { star: number; end?: boolean }) => { const r = rankAt(star); return (
   <span className={'st-medal' + (end ? ' is-end' : '')}><img src={badgeOf(r.name)} alt="" width="96" height="96" /><b>{brief(r.name).replace('Grandmaster', 'GM')}</b><i>{plural(r.stars, 'star')}</i></span>
 ); };
 
@@ -68,20 +68,26 @@ const Ladder = memo(function Ladder({ ask, from, goal, rate, saved, more, day, a
 });
 
 const MOST = TOP + 399;
+/** The rank to aim for once you stand on `star`: the same one, or the next one up when you have passed it. */
+export const aimFrom = (star: number, goal: number) => (star >= goal ? STEPS.find(s => s.at > star)?.at ?? MOST : goal);
+/** What the board says about the way from one rank to another: the number, what it counts and one line. */
+export function starText(from: number, to: number, rate: number, saved = 0): [string, string, string] {
+  const n = matchesTo(from, to, rate, saved), luck = n ? luckTo(from, to, rate, saved) : [0, 0], most = (x: number) => (x >= LONG ? `more than ${num(LONG)}` : num(x));
+  return n === null ? ['Never', `at a ${rate}% win rate`, 'You lose as many stars as you win.']
+    : n === 0 ? ['0', 'matches to go', 'You are already there.']
+    : [num(n), n === 1 ? 'match' : 'matches', luck[0] === luck[1] ? `${plural(to - from, 'star')} without a loss.` : `Most players need ${num(luck[0])} to ${most(luck[1])}.`];
+}
 export function StarPage() {
   const [q] = useSearchParams(), on = useHydrated(), given = on && /^\d{1,3}$/.test(q.get('stars') ?? '') ? Math.min(MOST - 1, +q.get('stars')!) : null; // the rank tracker sends your own
   const [ask, setAsk] = useState<Ask>('goal'), [typed, setFrom] = useState<number>(), [goal, setGoal] = useState(MYTHIC), [rate, setRate] = useState(54), [saved, setSaved] = useState(0), [more, setMore] = useState(100), [day, setDay] = useState(5);
   const [near, setNear] = useState(-1), [mine, setMine] = useState(false), from = typed ?? given ?? 64;
   const own = (set: (n: number) => void) => (n: number) => { set(n); setMine(true); };
-  // a goal you have passed moves up to the next rank
-  const stand = own(n => { setFrom(n); if (n >= goal) setGoal(STEPS.find(s => s.at > n)?.at ?? MOST); });
-  const to = given != null && typed === undefined && goal <= given ? STEPS.find(s => s.at > given)?.at ?? MOST : goal;
-  const n = matchesTo(from, to, rate, saved), after = starsAfter(from, more, rate, saved), up = after[1] - from, luck = n && ask === 'goal' ? luckTo(from, to, rate, saved) : [0, 0];
-  const most = (x: number) => (x >= LONG ? `more than ${num(LONG)}` : num(x)), days = Math.ceil((ask === 'goal' ? n ?? 0 : more) / day);
+  const stand = own(n => { setFrom(n); setGoal(aimFrom(n, goal)); });
+  const to = given != null && typed === undefined ? aimFrom(given, goal) : goal;
+  const n = matchesTo(from, to, rate, saved), after = starsAfter(from, more, rate, saved), up = after[1] - from;
+  const days = Math.ceil((ask === 'goal' ? n ?? 0 : more) / day);
   const [big, name, line] = ask === 'next' ? [signed(up), Math.abs(up) === 1 ? 'star' : 'stars', `After ${games(more)}.` + (after[0] === after[2] ? '' : ` Could be ${signed(after[0] - from)} to ${signed(after[2] - from)}.`)]
-    : n === null ? ['Never', `at ${rate}% wins`, 'You lose as many stars as you win.']
-    : n === 0 ? ['0', 'matches to go', 'You are already there.']
-    : [num(n), n === 1 ? 'match' : 'matches', luck[0] === luck[1] ? `${plural(to - from, 'star')} without a loss.` : `Most players need ${num(luck[0])} to ${most(luck[1])}.`];
+    : starText(from, to, rate, saved);
   const say = !mine && given == null ? 'These numbers are only an example. Set your own rank first.'
     : ask === 'next' ? (up < 0 ? 'Every one of those takes you l-lower. Light one more lamp.' : up === 0 ? 'All that, and you stand where you are now?' : `At ${games(day)} a day that is ${long(days)}.`)
     : n === null ? 'Every loss takes back what a win gives. Light one more lamp.'

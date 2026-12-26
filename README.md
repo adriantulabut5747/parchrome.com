@@ -201,13 +201,28 @@ crosshair maker and gallery, chat art maker and gallery. The tester checks
 them against today's site like every other page, and for every page it also
 compares the whole page body element by element (the look check only sees the
 first screen). For the rebuilt pages it also clicks and types through each
-control on both sites and compares the results (`--runs=lobby,player,...` runs
+control on both sites and compares the results (`--runs=player,leaderboard,...` runs
 some of them; `PARITY_DUMP=1` saves what each site showed).
 
 All nine Valorant tools were redesigned on Dec 22 2026: crosshair maker and gallery, lineup builder, chat art
 maker and gallery, instalock roulette, sensitivity, economy and quiz. They share one bench (`Bench.tsx`,
 `crosshairs.css`, `tools.css`), no longer match today's site, and the tester's clicks on them are gone. The walls
 behind the crosshairs (`sections/valorant/walls/`) are cropped from in-game screenshots.
+
+The lobby was rebuilt on Dec 26 2026 (`Lobby.tsx`, `lobby.css`) and no longer matches today's site. Its banner is the game's
+agent select: the picked agent stands in a real map and moves. One WebGL canvas (`scene.ts`, placed by `Stage.tsx`) bends a
+still picture of each agent, so there are no videos; without WebGL the still picture stays. `idle.ts` says for each agent
+where the head is, what hangs loose, what glows and which map lies behind. A new agent: run
+`python scripts/valorant-stage.py <name>`, which cuts the picture from Riot's portrait, then give them a line in `idle.ts`
+(the test asks for it). `live.ts` reads what is live: the ranked maps and the leaderboard from our Worker, the matches from
+vlr.orlandomm.net. The Worker answers only `localhost:4173`, `localhost:5173` and the real sites, so on any other port those
+parts say they aren't answering.
+
+The lobby's aim lab (`Aim.tsx`, `aim.css`) is a small Aimlabs: six tasks of one minute, named after the ones there. `aimRules.ts`
+holds what each task puts up, the points (our own, Aimlabs doesn't publish its formula) and what a round says about someone's
+aim; it needs no browser, so the test plays it. `aimRoom.ts` draws the room in one WebGL shader, `aimRun.ts` has the mouse, the
+clock and the sounds. The view turns 0.07 degrees per mouse count at sensitivity 1 and is 103 degrees wide, as in Valorant. On a
+touch screen you tap the orbs. Best scores, sensitivity and crosshair are kept in the browser (`vl-aim`).
 
 The agent pages were redone on Dec 24 2026 (`AgentPage.tsx`, `AgentGuide.tsx`, `agent.css`) and no longer match today's
 site. An agent with a guide in `sections/valorant/guides/` shows how to play, the lineups, the abilities, the round and good
@@ -225,7 +240,8 @@ it is down the page says so. Ready-made lineups are moments in creators' own You
 played embedded and credited: `node scripts/valorant-lineups.mjs` rebuilds
 `lineups.json` from its list of video ids (it leaves out videos that are gone or can't be
 embedded). The builder's lineups are the visitor's own, kept on their device.
-`node --test tests/valorant.test.mjs` checks the economy, quiz and lineup rules.
+`node --test tests/valorant.test.mjs` checks the economy, quiz, lineup and aim lab
+rules, and that no agent in the lobby's banner ever folds.
 The menu icons (`public/icons/valorant-nav/*.svg`) are in the uncommitted `public/`:
 keep a copy in parcore.com's `site/icons/valorant-nav/`, or a fresh `import-old`
 won't have them.
@@ -255,20 +271,23 @@ import copy `sections/codm/art/logo.png` over it (the same for Minecraft's App S
 icon: `sections/mc/logo.png` over `public/icons/minecraft.png`). The pages' tester runs are named
 `codm...` (`--runs=codmGunStats,...`).
 
-Rebuilt: all of Clash Royale (5 pages). The lobby and Decks are redesigned (Dec 23
-2026, so they have no parity run; `sections/cr/lobby.css` holds the pieces they
-share). Decks is a ranking, one row a deck, that opens for the big cards, likes and
-share. Cards (filters, grid and table, the win rate chart, the card panel with its
-deep link), the Deck Builder and the Leaderboard (search, filters, a drawer per player, pages, clans and the climb
-once the file has 100+ players). Data comes from `cr-cards.json`,
-`cr-decks.json` and `cr-top.json`, as today. Their tester runs are named
-`cr...` (`--runs=crCards,crBuilder,crBoard`).
+Rebuilt: all of Clash Royale (8 pages), redesigned in December 2026 (picks of Dec 23 and 26), so none has a parity
+run: `node tests/cr-pages.mjs [address]` clicks through them in a browser, `tests/cr.test.mjs` checks the sums. In
+`sections/cr/`: `lobby.css` holds the pieces they share, `decks.css` the rows and the search bar, `cards.css` the tiles and
+the card picker (`Pool.tsx`), `builder.css` the deck box, `tools.css` the three tools. Data comes from `cr-cards.json`,
+`cr-decks.json` and `cr-top.json`; the ratings and clans on the Leaderboard show from 100 players up. `scripts/cr-meta.mjs` counts them from the
+top 1,000's battle logs: `.github/workflows/cr-meta.yml` runs it every three hours once it is on `main` and the secret `CR_API_KEY` is set, and
+puts them on the branch `cr-meta`, which every page reads first (`json` in `core.ts`). The copies in `public/` only fill in for it. By hand: the
+season, its events and the balance changes (`season.ts`), and which cards do what in Deck Check (`check.ts`: a new card
+goes in its lists).
 
 Rebuilt: all of Minecraft (35 pages). None has a tester run any more: every page is
-redesigned. The lobby (Dec 24 2026: a one-screen banner with the title, a slideshow of worlds and the
-live strip with Mojang's news at its foot, ten popular tools, three lists of six
-packs, popular commands, the top 10 worlds and the articles you can read; every world and pack names who made it and
-the site it is on),
+redesigned. The lobby (a one-screen banner with the title, a slideshow of worlds and the
+live strip with Mojang's news at its foot; under it, picked by Adrian on Dec 26 2026, on the site's
+own dark ground: the 24 tools as an inventory, a crafting table to try, three pack posters, five commands as loot, a ranking of
+worlds and the covers of the articles you can read; every world and pack names who made it and the site it is on. Its
+fixed lists are in `lobby/data.ts` and its own pictures in `lobby/art/`: a pack's screenshot at 16:9, and for a new article a
+cover without words named after it, plus a line in `COVERS`),
 the tools index and 24 tools (anvil, repair, circle, coordinates, beacon,
 armor, potion, colour codes, tellraw, book, sign, MOTD, enchanted item,
 fireworks, banner, skin editor, skin lookup, seed map, mob generator, and new on Dec 24:
@@ -368,7 +387,8 @@ character pages: `node scripts/genshin-artifact-picks.mjs`.
 
 The lobby `/mobile-legends/` (`routes/ml/`, `sections/ml/`): the banner and tools list (`Lobby.tsx`), the
 tier list, bans and hero numbers (`Meta.tsx`), the roulette and the two calculators (`Calcs.tsx`, their
-maths in `calc.ts`) and the dates (`Events.tsx`). The five Meta pages have their own addresses, listed in
+maths in `calc.ts`) and What's new (`Events.tsx`: the patch, official videos, news, M8's dates and the leagues, from
+`app/data/ml-feed.json`; the credit to Rone Arena under it is a condition of using their data). The five Meta pages have their own addresses, listed in
 `routes/ml/rebuilt.ts` and drawn by `routes/ml/tool.tsx`: Hero Stats, Tier List, Counter Picks, Draft
 Helper and M8 Worlds. The tier list is one table everywhere (`Tiers.tsx`, `tiers.css`): the lobby, its own page and the home page, by picks first.
 The tier list makers have the same look: Clash of Clans and Genshin share `sections/tierboard.css` and `sections/tierColours.ts`, this game's is
@@ -397,6 +417,7 @@ screen for a page, so there it lies over everything as a popover. Marks and colo
 game's own picture, see `scripts/ml-map/README.md`. Map and Timers (`LiveMap.tsx`, `map.css`) runs one match clock over the same map: every camp, turret,
 Turtle and Lord comes and goes at the times in `things.ts`, which need a check with every big patch. The Win Rate Calculator (`WinRatePage.tsx`), the Star Calculator (`StarPage.tsx`), the Hero Roulette (`RoulettePage.tsx`) and the Rank Tracker
 stand in one war room (`WarRoom.tsx`, `warroom.css`) with ten lamps: your next ten matches, the heroes that landed, or your last ten rank changes.
+The lobby's Quick tools (`QuickTools.tsx`) are the first three in that same room, with fewer settings, and use the pages' own boards and sums.
 `room.ts` mixes their light live and `scripts/ml-room/README.md` says how the room is made. Both calculators list every answer
 under the room, from the sums in `calc.ts`; the list follows once a slider rests, so a drag stays smooth. The Tier List Maker (`MakerPage.tsx`, `maker.ts`, `makerPicture.ts`) keeps
 lists in `localStorage` (`ml-tier-lists`) and puts the whole list in the link; colours go by number, so only ever add at the end of `COLOURS`, and each must be readable as text on the dark board (tested). The
@@ -407,6 +428,9 @@ they are committed.
 - `node scripts/ml-stats.mjs` fetches fresh hero numbers from Moonton into
   `app/data/mobile-legends.json`. The page shows the dates they cover. Moonton counts Mythical Glory and
   Immortal as one group.
+- `node scripts/ml-feed.mjs` fetches what's new: the latest patch and the four leagues (Rone Arena), the game's version (App Store), the official YouTube
+  channel and Moonton's news. A part that fails keeps what it had. `.github/workflows/ml-feed.yml` runs it every three hours once it is on `main` and puts the
+  file on the branch `ml-feed`, which the live page reads. A new team's logo needs a run here and a new build.
 - `node scripts/ml-meta.mjs` fetches the rest: `pairs` (counters and teammates, Moonton), `builds` (Rone
   Arena API, which asks for the credit line on the page and no commercial use), `heroes` (skills, their pictures
   and combos, Moonton) and `m8` (Liquipedia, CC BY-SA, credited on the page). With no argument it does all of them. During the M8 run
@@ -463,6 +487,12 @@ button switch and the pop-up sheets. `docs/triple-a/shared-parts.md` lists every
   per game (`pc-aaa-<game>-found`) and are the same list on the map, in the guides and in the save check.
 - Every page has a "Last checked" date and its sources at the bottom. Change the date when you check a page again.
 - Pictures are the makers' own, with a credit, in `public/aaa/<game>/` (committed, unlike the rest of `public/`).
+- **The lobbies** are one component, `GameHome.tsx` with `home.css` (classes `tga-`); a section only hands it its games. Every word and number is in
+  `sections/<game>/home.json`, the pictures, clip and map in `public/aaa/home/<key>/`. The tools come from `game-nav.json` by themselves, the guides
+  from the section's own list. On a PC the list of what a PC needs always ends at the bottom of the screen (`100vh` less the top bar).
+- **The gallery** (`HomeGallery.tsx`, sums in `slide.ts`) is one strip of pictures that only slide, grow and clear up. Each picture has three sizes:
+  `1.webp` (1920 wide), `1-m.webp` (1120) and `1-s.webp` (360); `t1` and `t2` are the trailers, which play from YouTube.
+- `node --test tests/aaa-home.test.mjs` checks the sums, that rows of cards and the wall of achievements end full, and that every picture, tool and guide a lobby names is there.
 
 ## Grand Theft Auto V
 

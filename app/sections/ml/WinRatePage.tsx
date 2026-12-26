@@ -51,6 +51,15 @@ const Every = memo(function Every({ ask, m, won, goal, pace, more, day }: { ask:
   );
 });
 
+/** What the board says about reaching `goal`%: the number, what it counts and one line. */
+export function winText(m: number, won: number, goal: number, pace: number): [string, string, string] {
+  const n = winsNeeded(m, (won / m) * 100, goal, pace);
+  return n === null ? ['Never', `at ${pace}% from now on`, `You have to win more than ${goal}% of your matches.`]
+    : n === 0 ? ['0', 'matches to go', `Your win rate is already ${goal}% or more.`]
+    : pace === 100 ? [num(n), n === 1 ? 'win' : 'wins in a row', `That makes ${num(won + n)} wins in ${num(m + n)} matches.`]
+    : [num(n), n === 1 ? 'match' : 'matches', `Win ${num(Math.ceil((goal / 100) * (m + n) - won - 1e-9))} of them and you are at ${goal}%.`];
+}
+
 export function WinRatePage() {
   const [ask, setAsk] = useState<Ask>('goal'), [m, setM] = useState(400), [now, setNow] = useState(48), [goal, setGoal] = useState(55), [more, setMore] = useState(50), [pace, setPace] = useState(100), [day, setDay] = useState(5);
   const [near, setNear] = useState(-1), [mine, setMine] = useState(false);
@@ -60,10 +69,7 @@ export function WinRatePage() {
   const n = winsNeeded(m, real, goal, pace), row = pace === 100, after = rateAfter(m, won, more, pace), up = after - real;
   const days = Math.ceil((ask === 'goal' ? n ?? 0 : more) / day), wait = days > 365 ? 'more than a year' : plural(days, 'day');
   const [big, name, line] = ask === 'next' ? [after.toFixed(1) + '%', `after ${num(more)} more ${more === 1 ? 'match' : 'matches'}`, `${num(Math.round((after * (m + more)) / 100))} wins in ${num(m + more)} matches, ${Math.abs(up) < 0.05 ? 'the same as now' : `${up > 0 ? 'up' : 'down'} ${Math.abs(up).toFixed(1)}%`}.`]
-    : n === null ? ['Never', `at ${pace}% from now on`, `You have to win more than ${goal}% of your matches.`]
-    : n === 0 ? ['0', 'matches to go', `You already win ${goal}% or more.`]
-    : row ? [num(n), n === 1 ? 'win' : 'wins in a row', `That makes ${num(won + n)} wins in ${num(m + n)} matches.`]
-    : [num(n), n === 1 ? 'match' : 'matches', `Win ${num(Math.ceil((goal / 100) * (m + n) - won - 1e-9))} of them and you are at ${goal}%.`];
+    : winText(m, won, goal, pace);
   const say = !mine ? 'These numbers are only an example. Yours are on your profile in the game.'
     : ask === 'next' ? (Math.abs(up) < 0.05 ? 'All that, and you stand where you are now?' : up < 0 ? 'Every one of those takes you l-lower. Light one more lamp.' : `At ${games(day)} a day you are there in ${wait}.`)
     : n === null ? 'Like this you n-never get there. Light one more lamp.'

@@ -50,7 +50,7 @@ export function DraftHelper() {
   };
   const Best = (
     <ol className="dr-best">{best.map(({ i, why: w }) => (
-      <li key={i}><button type="button" onClick={() => put(i, { side: 'ally', k: slot }) /* always your team, whatever place is open */}><Face i={i} s={52} /><span><b>{H[i].n}</b><small>Wins {win(i, DRAFT_RANK).toFixed(1)}%{w.slice(0, 2).map(x => <i key={x.h} className={x.v < 0 ? 'is-bad' : ''}>{why(x)}</i>)}</small></span></button></li>
+      <li key={i}><button type="button" onClick={() => put(i, { side: 'ally', k: slot }) /* always your team, whatever place is open */}><Face i={i} s={52} /><span><b>{H[i].n}</b><small>Win rate {win(i, DRAFT_RANK).toFixed(1)}%{w.slice(0, 2).map(x => <i key={x.h} className={x.v < 0 ? 'is-bad' : ''}>{why(x)}</i>)}</small></span></button></li>
     ))}</ol>
   );
   return (
@@ -71,7 +71,7 @@ export function DraftHelper() {
       </section>
       {hot.length > 0 && (
         <section className="dr-hot" aria-labelledby="drH"><h2 id="drH">Matchups to watch</h2>
-          <ul>{hot.map(({ a, e, v }) => { const [x, y] = v > 0 ? [a, e] : [e, a]; return <li key={a + '-' + e}><Face i={x} s={48} /><p><b>{H[x].n}</b> beats {H[y].n}<small>{v > 0 ? 'Good for you' : 'Watch out'}, {Math.abs(v).toFixed(1)} more wins in 100</small></p><Face i={y} s={48} /></li>; })}</ul>
+          <ul>{hot.map(({ a, e, v }) => { const [x, y] = v > 0 ? [a, e] : [e, a]; return <li key={a + '-' + e}><Face i={x} s={48} /><p><b>{H[x].n}</b> beats {H[y].n}<small>{v > 0 ? 'Good for you' : 'Watch out'}, win rate up {Math.abs(v).toFixed(1)}</small></p><Face i={y} s={48} /></li>; })}</ul>
         </section>
       )}
       <p className="tl-note tl-note--page">Picks are sorted by their Mythic win rate plus what they gain against the enemies and next to the allies you added. A pair without a number is about even. All numbers from Moonton.</p>

@@ -1,8 +1,8 @@
 /* The lobby's own styles over mc-lobby.css (public/, imported from the old site, not committed).
    Dec 21 2026 rebuild (Adrian: "header too big, contents too detailed"; CoC and Genshin are the bar):
    the banner Adrian picked on the canvas (C1, swapped: the title on the left, a window onto four worlds on the right, the
-   Nether photo dimmed behind, the live strip and Mojang's news at its foot), the tools as /coc/'s index, the packs as
-   three rows, the worlds list. Hero rules start at .ml-hero.mlh so they outrank mc-lobby.css whichever loads last. */
+   Nether photo dimmed behind, the live strip and Mojang's news at its foot). Everything under it is his picks of Dec 26
+   2026 (.mln). Hero rules start at .ml-hero.mlh so they outrank mc-lobby.css whichever loads last. */
 
 /* ---------- banner: the title left, the world window right ---------- */
 /* clip, not hidden: a hidden box can still be scrolled (focus, scrollIntoView), which slid the
@@ -21,6 +21,13 @@
 /* darker and greyer than before (Adrian: "darkish, less colour"); the particles keep the only colour */
 .ml-hero.mlh .ml-art-img { filter: brightness(0.5) saturate(0.45); }
 .ml-hero.mlh .ml-fx { opacity: 0.75; }
+/* off the screen, nothing moves: the banner's title alone kept the whole page redrawing (Dec 26 2026, "lagy") */
+.mlpage .is-still *, .mlpage .is-still ::after { animation-play-state: paused !important; }
+/* the title's sheen and glow are redrawn each time they change, so they change in small steps, not on every frame */
+@media (min-width: 971px) {
+  .ml-hero.mlh .ml-title-line { animation-timing-function: steps(24); }
+  .ml-hero.mlh .ml-title em { animation-timing-function: steps(16); }
+}
 /* legibility sits on the left, under the title; the right keeps a light veil, the world window has its own edge */
 .ml-hero.mlh::after {
   background:
@@ -128,144 +135,204 @@ html body .mlx-head h2 { margin: 0; font: 600 14px/1.2 'Sora', sans-serif; lette
 .mls-notes:hover span { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 3px; }
 .mls-notes:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: -2px; }
 .mls-notes svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-#ch-tools.ml-band .mch-frame > .mch-sec:first-of-type { margin-top: 28px; }
 
-/* ---------- tools: /coc/'s index (app/sections/coc/ToolsSection.tsx, design C): names set big, two to a row ---------- */
-.mlt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; margin: 0; padding: 0; list-style: none; }
-.mlt-row {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 18px;
-  grid-template-rows: auto auto;
-  align-items: center;
-  align-content: center; /* a row stretched by a two-line name beside it keeps its name and line together */
-  column-gap: 18px;
-  row-gap: 3px;
-  height: 100%;
-  box-sizing: border-box;
-  padding: 15px 14px 15px 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  text-decoration: none;
-  transition: background-color 0.25s ease;
+/* ---------- under the banner: bands from edge to edge, on the site's own ground (Lobby.tsx says which are darker) ---------- */
+.mln > div { display: grid; gap: 84px; padding: 76px 0; }
+.mln section { min-width: 0; box-sizing: border-box; width: 100%; }
+
+.ml-box { border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.mln a { color: inherit; text-decoration: none; }
+.mln :is(a, button):focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
+html body .mln h3 { margin: 0; letter-spacing: 0; text-transform: none; color: #fff; }
+.mln p { margin: 0; }
+.mln-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; margin-bottom: 22px; }
+.mlf { display: block; font: 400 13px/1.45 'Sora', sans-serif; color: #b9bdc6; overflow-wrap: anywhere; }
+
+/* ---------- tools: an inventory, the scene of the one you point at above it ---------- */
+.mlt { overflow: hidden; }
+.mlt-see { position: relative; isolation: isolate; height: clamp(360px, 36cqw, 500px); overflow: hidden; background: #0b0c0e; }
+.mlt-see::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(8, 9, 11, 0.86), rgba(8, 9, 11, 0.32) 46%, transparent 72%), linear-gradient(0deg, var(--lb-box), transparent 30%); }
+.mlt-scene { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: mlt-drift 26s ease-in-out infinite alternate; }
+.mlt-scene + .mlt-scene { animation: mlt-in 0.45s ease both, mlt-drift 26s ease-in-out infinite alternate; }
+@keyframes mlt-in { from { opacity: 0; } }
+@keyframes mlt-drift { to { transform: scale(1.07); } }
+.mlt-t { position: absolute; left: 32px; bottom: 28px; max-width: min(460px, calc(100% - 64px)); animation: mlt-rise 0.4s var(--lb-ease); }
+@keyframes mlt-rise { from { opacity: 0; transform: translateY(10px); } }
+.mlt-t > img { display: block; width: 64px; height: 64px; margin-bottom: 16px; object-fit: contain; object-position: 0 50%; image-rendering: pixelated; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6)); }
+html body .mln .mlt-t h3 { font: 900 clamp(26px, 3.4cqw, 40px)/1.05 'Orbitron Title', sans-serif; text-transform: uppercase; }
+.mlt-t p { margin: 10px 0 20px; font: 400 16px/1.5 'Sora', sans-serif; color: #e2e4e8; }
+.mln .ml-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mln .ml-btn--red { color: #fff; }
+.mlt-slots { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 14px; list-style: none; }
+.mlt-slots a { display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); }
+.mlt-slots img { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; transition: transform 0.2s var(--lb-ease); }
+.mlt-slots a.is-on { background: var(--lb-raise); box-shadow: 0 0 0 2px var(--lb-line); }
+.mlt-slots a.is-on img { transform: scale(1.12); }
+
+/* ---------- the crafting table ---------- */
+.mlk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 28px; min-height: 515px; padding: 28px; box-sizing: border-box; background: #2a1c12 50% 60% / cover no-repeat; box-shadow: var(--lb-shadow), inset 0 0 0 999px rgba(12, 9, 8, 0.42); }
+.mlk-none { grid-column: 1 / -1; font: 400 15px/1.5 'Sora', sans-serif; text-align: center; color: #e2e4e8; }
+.mlk-make { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.mlk-grid { display: grid; grid-template-columns: repeat(3, 78px); gap: 5px; }
+.mlk-grid span, .mlk-out { display: grid; place-items: center; height: 78px; border-radius: 6px; background: rgba(13, 14, 17, 0.88); box-shadow: var(--lb-ring-well); }
+.mlk-grid img { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; }
+.mlk-out { position: relative; width: 110px; height: 110px; }
+.mlk-out img { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; }
+.mlk-out i { position: absolute; right: 10px; bottom: 8px; font: 800 22px/1 'Sora', sans-serif; color: #fff; text-shadow: 2px 2px 0 #222; }
+.mlk-make > svg { flex: none; width: 34px; height: 34px; fill: none; stroke: #e6e8ec; stroke-width: 2.6; }
+/* the pieces wait until the table is on screen, then drop in one by one and the item comes out */
+.mlk:not(.is-seen) .mlk-make img { opacity: 0; }
+.mlk.is-seen .mlk-make img { animation: mlk-drop 0.34s var(--lb-ease) backwards; animation-delay: calc(var(--i, 11) * 70ms); }
+@keyframes mlk-drop { from { opacity: 0; transform: translateY(-26px) scale(1.25); } }
+.mlk-pick { display: grid; gap: 16px; padding: 20px; }
+html body .mln .mlk-pick h3 { font: 900 24px/1.15 'Orbitron Title', sans-serif; text-transform: uppercase; }
+.mlk-pick p { margin-top: 6px; font: 400 14px/1.5 'Sora', sans-serif; color: #b9bdc6; }
+.mlk-pick [role='status'] p { min-height: 2lh; } /* the longest list of pieces takes two lines: the slots under it stay put */
+.mlk-pick ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
+.mlk-pick button { display: grid; place-items: center; width: 100%; aspect-ratio: 1.12; padding: 0; border: 0; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); cursor: pointer; }
+.mlk-pick button img { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; transition: transform 0.2s var(--lb-ease); }
+.mlk-pick button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-ring-btn); }
+
+/* ---------- packs: one poster for each kind, five more under it. Every row is as tall in all three (subgrid) ---------- */
+.mlp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 14px; }
+.mlp > section { display: grid; grid-row: span 6; grid-template-rows: subgrid; min-width: 0; padding-bottom: 8px; overflow: hidden; }
+.mlp h3 { grid-area: 1 / 1; z-index: 1; align-self: start; }
+.mlp h3 a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 16px 22px; background: linear-gradient(180deg, rgba(8, 9, 11, 0.86), rgba(8, 9, 11, 0.5) 55%, transparent); font: 900 17px/1.2 'Orbitron Title', sans-serif; text-transform: uppercase; color: #fff; }
+.mlp h3 span { display: inline-flex; align-items: center; gap: 6px; flex: none; font: 600 13px/1 'Sora', sans-serif; text-transform: none; color: #e2e4e8; }
+.mlp h3 svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s var(--lb-ease); }
+.mlp-top { grid-area: 1 / 1; position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+.mlp-top::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--lb-box), rgba(8, 9, 11, 0.6) 26%, transparent 56%); }
+.mlp-top > span { position: absolute; z-index: 1; inset: auto 16px 12px; }
+.mlp b { display: block; font: 600 14.5px/1.35 'Sora', sans-serif; color: #fff; }
+.mlp .mlp-top b { font: 900 20px/1.15 'Orbitron Title', sans-serif; text-transform: uppercase; margin-bottom: 4px; }
+.mlp img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--lb-ease); }
+.mlp ol { display: contents; list-style: none; }
+.mlp li { display: grid; margin: 0 8px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.mlp li a { display: grid; grid-template-columns: clamp(84px, 7.6cqw, 112px) minmax(0, 1fr); align-items: center; gap: 12px; padding: 9px 6px; border-radius: 6px; transition: background-color 0.15s ease; }
+.mlp li img { height: auto; aspect-ratio: 5 / 3; border-radius: 6px; }
+.mln .mlp a:focus-visible { outline-offset: -3px; }
+
+/* ---------- commands: loot ---------- */
+.mlc { display: grid; grid-template-columns: 1.45fr repeat(4, minmax(0, 1fr)); gap: 0 12px; margin: 0; padding: 0; list-style: none; }
+.mlc > li { --k: #57d6cf; display: grid; grid-row: span 4; grid-template-rows: subgrid; min-width: 0; padding: 14px; box-sizing: border-box; background: radial-gradient(85% 46% at 50% 30%, color-mix(in srgb, var(--k) 44%, transparent), transparent), var(--lb-box); }
+.mlc > li:nth-child(2) { --k: #8d6be0; }
+.mlc > li:nth-child(3) { --k: #e2b657; }
+.mlc > li:nth-child(4) { --k: #c65bd6; }
+.mlc > li:nth-child(5) { --k: #9fb3c8; }
+/* about as tall as it will be, before the commands are in */
+.mlc[aria-busy='true'] { min-height: 500px; }
+.mlc-none { padding: 40px 20px; font: 400 15px/1.5 'Sora', sans-serif; text-align: center; color: #e2e4e8; }
+.mlc-art { display: grid; place-items: center; min-height: 216px; animation: mlc-float 4.6s ease-in-out infinite; animation-delay: calc(var(--i) * -0.9s); }
+@keyframes mlc-float { 50% { transform: translateY(-9px); } }
+.mlc-art > span { position: relative; width: 112px; height: 112px; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.55)); }
+.mlc-art img { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
+.mlc-art img.is-animal { width: auto; height: 160px; max-width: 100%; image-rendering: auto; filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.55)); }
+.mlc > li:first-child .mlc-art > span { width: 192px; height: 192px; }
+/* the enchanted shine, sliding over the item's own shape (as the Enchant Generator's, tools/makers.css, but moved whole
+   instead of redrawn: that costs nothing) */
+.mlc-art > span i { position: absolute; inset: 0; overflow: hidden; -webkit-mask: var(--pic) center / 100% 100% no-repeat; mask: var(--pic) center / 100% 100% no-repeat; mix-blend-mode: screen; }
+.mlc-art > span i::after { content: ''; position: absolute; inset: 0 0 0 -159px; background: repeating-linear-gradient(115deg, rgba(150, 70, 255, 0) 0 22px, rgba(170, 90, 255, 0.42) 34px 44px, rgba(150, 70, 255, 0) 56px 72px); background-size: 159px 100%; animation: mlc-shine 5s linear infinite; }
+@keyframes mlc-shine { to { transform: translateX(159px); } }
+html body .mlc .mlc-name { align-self: start; padding: 0; border: 0; background: none; font: 900 16px/1.2 'Orbitron Title', sans-serif; text-transform: uppercase; text-align: left; color: #fff; cursor: pointer; }
+html body .mlc > li:first-child .mlc-name { font-size: 24px; }
+.mlc-name:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.mlc p { margin: 8px 0 14px; font: 400 13.5px/1.5 'Sora', sans-serif; color: #c4c8d0; }
+.mlc > li:first-child p { font-size: 15px; }
+.mlc em { display: block; margin-top: 6px; font-style: normal; color: var(--lb-ivory); }
+html body .mlc .mch-copy { width: 100%; height: 42px; padding: 0 12px; font: 700 12.5px/1 'Sora', sans-serif; letter-spacing: 0.07em; text-transform: uppercase; }
+html body .mlc .mch-copy span { display: inline; } /* the old sheets hide a copy key's words on phones */
+html body .mlc .mch-copy.is-done { border-color: #12301e; background: #2f6b46; box-shadow: var(--lb-btn); color: #fff; }
+
+/* ---------- worlds: the first huge, the next two big, the rest in one row ---------- */
+.mlw { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 14px 12px; margin: 0; padding: 0; list-style: none; }
+.mlw li:nth-child(1) { grid-area: 1 / 1 / 3 / 5; }
+.mlw li:nth-child(2), .mlw li:nth-child(3) { grid-column: 5 / 8; }
+.mlw a { position: relative; display: block; height: 100%; }
+.mlw-pic { position: relative; display: block; height: 104px; overflow: hidden; border: 2px solid var(--lb-edge); border-radius: 9px; background: #0b0c0e; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09); }
+.mlw-pic::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(135deg, rgba(8, 9, 11, 0.72), transparent 42%); }
+.mlw img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--lb-ease); }
+.mlw i { position: absolute; z-index: 1; left: 10px; top: 9px; font: 900 20px/1 'Orbitron Title', sans-serif; font-style: normal; color: #fff; text-shadow: 0 2px 8px #000; }
+.mlw img[src*='gotham'] { filter: brightness(1.8); } /* a night picture, too dark to see this small */
+.mlw-t { display: block; padding-top: 10px; }
+.mlw b { display: block; margin-bottom: 2px; font: 600 14px/1.35 'Sora', sans-serif; color: #fff; }
+.mlw li:nth-child(-n + 3) .mlw-pic { height: 224px; box-shadow: var(--lb-shadow), 0 0 0 1px rgba(255, 255, 255, 0.09); }
+.mlw li:nth-child(1) .mlw-pic { height: 462px; }
+.mlw li:nth-child(1) img { object-position: 50% 20%; }
+.mlw li:nth-child(-n + 3) .mlw-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 9, 11, 0.95), rgba(8, 9, 11, 0.55) 34%, transparent 66%); }
+.mlw li:nth-child(-n + 3) .mlw-t { position: absolute; z-index: 1; inset: auto 18px 16px; padding: 0; }
+.mlw li:nth-child(-n + 3) b { margin-bottom: 5px; font: 900 19px/1.1 'Orbitron Title', sans-serif; text-transform: uppercase; }
+.mlw li:nth-child(-n + 3) i { left: 18px; top: 16px; font-size: 36px; }
+.mlw li:nth-child(1) b { font-size: clamp(24px, 3cqw, 34px); }
+.mlw li:nth-child(1) i { font-size: 64px; }
+.mlw-desc { display: block; margin-bottom: 3px; font: 400 14px/1.45 'Sora', sans-serif; color: #e2e4e8; }
+
+/* ---------- articles: covers ---------- */
+.mla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.mla a { position: relative; display: block; height: clamp(330px, 36cqw, 440px); overflow: hidden; }
+.mla a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 9, 11, 0.96), rgba(8, 9, 11, 0.72) 28%, transparent 60%); }
+.mla img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; transition: transform 0.7s var(--lb-ease); }
+.mla span { position: absolute; z-index: 1; inset: auto 24px 22px; }
+.mla b { display: block; margin-bottom: 8px; font: 900 clamp(20px, 2.3cqw, 26px)/1.12 'Orbitron Title', sans-serif; text-transform: uppercase; text-wrap: balance; color: #fff; }
+.mla small { display: block; text-wrap: balance; font: 400 14.5px/1.45 'Sora', sans-serif; color: #d4d6da; }
+
+/* a picture comes closer under the pointer, wherever it is a link */
+@media (hover: hover) {
+  .mlt-slots a:hover img, .mlk-pick button:hover img { transform: scale(1.16); }
+  .mlp-top:hover img, .mlw a:hover img, .mla a:hover img { transform: scale(1.05); }
+  .mlp h3 a:hover svg { transform: translateX(3px); }
+  .mlp li a:hover { background: var(--lb-box-hover); }
 }
-.mlt li:nth-last-child(-n + 2) .mlt-row { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
-.mlt-row img { grid-row: 1 / 3; width: 40px; height: 40px; object-fit: contain; image-rendering: pixelated; transition: transform 0.35s var(--lb-ease); }
-.mlt-row b { font: 900 22px/1.15 'Orbitron Title', sans-serif; letter-spacing: -0.3px; text-transform: uppercase; text-wrap: balance; color: #d4d6da; transition: color 0.2s ease, transform 0.4s var(--lb-ease); }
-.mlt-row > span { grid-column: 2; font: 400 13px/1.45 'Sora', sans-serif; text-wrap: pretty; color: #a3a5ab; transition: color 0.2s ease, transform 0.4s var(--lb-ease); }
-.mlt-row svg { grid-column: 3; grid-row: 1 / 3; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: #4b4f56; transition: color 0.2s ease, transform 0.3s var(--lb-ease); }
-.mlt-row:is(:hover, :focus-visible) { background: linear-gradient(90deg, rgba(194, 59, 59, 0.1), rgba(194, 59, 59, 0) 80%); }
-.mlt-row:is(:hover, :focus-visible) img { transform: scale(1.12) rotate(-4deg); }
-.mlt-row:is(:hover, :focus-visible) b { color: #fff; transform: translateX(6px); }
-.mlt-row:is(:hover, :focus-visible) > span { color: #c9ccd2; transform: translateX(6px); }
-.mlt-row:is(:hover, :focus-visible) svg { color: var(--lb-red-text); transform: translateX(3px); }
-.mlt-row:active b { transform: translateX(4px); }
-.mlt-row:focus-visible { outline: 2px solid #f2f3f5; outline-offset: -2px; }
 
-/* ---------- who made it and the site it is on: under every world and pack ---------- */
-.mlf { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-width: 0; font: 400 12.5px/1.45 'Sora', sans-serif; color: #a3a5ab; }
-.mlf > span { min-width: 0; overflow-wrap: anywhere; }
-.mlf-site { display: inline-flex; align-items: center; gap: 6px; }
-.mlf-site img[hidden] { display: none; }
-.mlf-site img { flex: none; width: 14px; height: 14px; border-radius: 3px; object-fit: contain; }
-
-/* ---------- worlds: the list on the right, the one pointed at large on the left ---------- */
-.mlw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 16px; }
-.mlw a { color: inherit; text-decoration: none; }
-.mlw-view, .mlw-list { border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
-.mlw-view { display: flex; flex-direction: column; overflow: clip; }
-.mlw-pic { position: relative; flex: 1 1 auto; min-height: 280px; overflow: hidden; background: #0b0c0e; }
-.mlw-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s ease; }
-.mlw-pic img.is-on { opacity: 1; }
-.mlw-cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 20px; padding: 18px 20px 20px; border-top: 2px solid var(--lb-edge); }
-.mlw-cap > * { grid-column: 1; }
-.mlw-cap > b { font: 700 20px/1.25 'Sora', sans-serif; color: #fff; }
-.mlw-desc { font: 400 14px/1.5 'Sora', sans-serif; color: #c9ccd2; }
-.mlw-cap > .mlw-play { grid-column: 2; grid-row: 1 / span 3; }
-.mlw-play svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.mlw-view:hover .mlw-play { background: var(--lb-red-hover); }
-.mlw a:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 2px; }
-
-.mlw-list { margin: 0; padding: 6px; list-style: none; }
-.mlw-list a { display: grid; grid-template-columns: 20px 72px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 56px; padding: 6px 10px 6px 8px; box-sizing: border-box; border-radius: 6px; transition: background-color 0.15s ease; }
-.mlw-list a.is-on { background: var(--lb-raise); box-shadow: var(--lb-btn); }
-.mlw-list a:focus-visible { outline-offset: -2px; }
-.mlw-list i { font: 600 13px/1 'Sora', sans-serif; font-style: normal; text-align: center; font-variant-numeric: tabular-nums; color: #a3a5ab; }
-.mlw-list a > img { display: block; width: 72px; height: 42px; border-radius: 4px; background: #0b0c0e; object-fit: cover; }
-.mlw-list b { display: block; font: 600 14px/1.35 'Sora', sans-serif; color: #f2f3f5; }
-
-/* ---------- articles: the ones you can read, side by side ---------- */
-.mla { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; min-height: 220px; }
-.mla a { color: inherit; text-decoration: none; }
-.mla-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid var(--lb-edge); border-radius: 10px; background: #0b0c0e; box-shadow: var(--lb-shadow); }
-.mla-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s var(--lb-ease); }
-.mla a:hover img { transform: scale(1.025); }
-.mla b { display: block; margin-top: 14px; font: 600 16px/1.4 'Sora', sans-serif; text-wrap: balance; color: #f2f3f5; }
-.mla a:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: 4px; border-radius: 10px; }
-
-/* ---------- commands: the rows of the Commands page (java/java.css) ---------- */
-html body .mr.mlc { margin: 0; }
-html body .mlc .mr-cmds { margin-top: 0; }
-
-/* ---------- packs: three short lists side by side ---------- */
-.mlp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.mlp a { color: inherit; text-decoration: none; }
-.mlp > section { min-width: 0; padding: 6px; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
-html body .mlp h3 { margin: 0; font: 700 16px/1.3 'Sora', sans-serif; letter-spacing: 0; text-transform: none; color: #fff; }
-.mlp h3 a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 10px 0 12px; border-radius: 6px; }
-.mlp h3 span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: #a3a5ab; transition: color 0.15s ease; }
-.mlp h3 a:hover span { color: #fff; }
-.mlp h3 svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.mlp ol { margin: 0; padding: 0; list-style: none; }
-.mlp li { border-top: 1px solid rgba(255, 255, 255, 0.06); }
-.mlp li a { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 14px; min-height: 82px; padding: 11px 12px; box-sizing: border-box; border-radius: 6px; transition: background-color 0.15s ease; }
-.mlp li a:hover { background: #1f2127; }
-.mlp a:focus-visible { outline: 2px solid var(--lb-red-text); outline-offset: -2px; }
-.mlp-pic { width: 48px; height: 48px; overflow: hidden; border-radius: 7px; background: #0b0c0e url('/minecrafticons/items/grass_block.png') 50% 50% / 24px 24px no-repeat; }
-.mlp-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.mlp-pic img[hidden] { display: none; }
-.mlp .mlf { flex-direction: column; align-items: flex-start; gap: 1px; } /* one under the other, so every row is as tall */
-.mlp b { display: block; font: 600 14px/1.4 'Sora', sans-serif; color: #f2f3f5; }
-
-/* the "All ..." links, quiet like "All Java news" (Adrian, Dec 22 2026: "sublier"): grey text, no key. Here only: the
+/* the "All ..." links, quiet like "All Java news" (Adrian, Dec 22 2026: "sublier"): text, no key. Here only: the
    shared rules (11layout.css, article-cards.css) serve every other page. */
-.mlpage .art-all, .mlpage .mch-sec-act .art-all { gap: 6px; height: 32px; padding: 0 6px; border: 0; border-radius: 6px; background: none; box-shadow: none; font: 500 13px/1 'Sora', sans-serif; color: #a3a5ab; text-decoration: none; }
+.mlpage .art-all { gap: 6px; height: 32px; padding: 0 6px; border: 0; border-radius: 6px; background: none; box-shadow: none; font: 600 14px/1 'Sora', sans-serif; color: #c9ccd2; text-decoration: none; }
 .mlpage .art-all:hover { background: none; color: #fff; }
 .mlpage .art-all:active { transform: none; box-shadow: none; }
-.mlpage .art-all svg { width: 13px; height: 13px; }
-
-/* ---------- chapter rhythm (Adrian, Dec 22 2026: "fix all those spacings") ----------
-   One rule for every gap instead of each band's own: 40px each side between sections on the same ground (80 apart),
-   64px each side of an edge where the ground changes (the commands' grid, the articles' ground) so the edge sits
-   halfway. The hero -> tools gap stays #ch-tools' own. .mch.mlpage outranks mc-home.css and mc-lobby.css. */
-.mch.mlpage { --ml-gap: 40px; --ml-edge: 64px; }
-.mch.mlpage .mch-ch { padding: var(--ml-gap) 0; }
-.mch.mlpage .mch-ch .mch-frame > .mch-sec:first-of-type { margin-top: 0; }
-.mch.mlpage :is(.ml-strip, .mch-ch--play), .mch.mlpage :is(.ml-strip, .mch-ch--play) + .mch-ch { padding-top: var(--ml-edge); }
-.mch.mlpage :is(.ml-strip, .mch-ch--play), .mch.mlpage .mch-ch:has(+ :is(.ml-strip, .mch-ch--play)) { padding-bottom: var(--ml-edge); }
-.mch.mlpage #ch-tools { padding-top: 8px; }
-.mch.mlpage #ch-packs { padding-bottom: var(--ml-gap); } /* the packs and the commands share one ground */
-.mch.mlpage #ch-build { padding-top: var(--ml-gap); }
-html body .mch.mlpage .mch-sec-sub { font-size: 13.5px; color: #a3a5ab; }
-/* "All ..." links sit on the subtitle's centre line */
-.mch.mlpage .mch-sec-act .art-all { margin-bottom: -6px; }
+.mlpage .art-all svg { width: 14px; height: 14px; }
 
 /* ---------- narrower ---------- */
 /* by the page's own width, not the window's: the two sidebars leave a 1024px window only ~720px */
 .mlpage { container: mlpage / inline-size; }
+@container mlpage (min-width: 1400px) {
+  .mlt-slots img { width: 64px; height: 64px; }
+  .mlk-grid { grid-template-columns: repeat(3, 92px); }
+  .mlk-grid span { height: 92px; }
+  .mlk-grid img { width: 64px; height: 64px; }
+  .mlk-out { width: 136px; height: 136px; }
+  .mlk-out img { width: 96px; height: 96px; }
+  .mlk { min-height: 541px; }
+  .mlk-pick button { aspect-ratio: 1.5; }
+  .mlw-pic { height: 128px; }
+}
 @container mlpage (max-width: 1100px) {
-  .mlt { column-gap: 24px; }
-  .mlt-row { grid-template-columns: 32px minmax(0, 1fr) 18px; column-gap: 14px; padding: 13px 10px 13px 8px; }
-  .mlt-row img { width: 32px; height: 32px; }
-  .mlt-row b { font-size: 17px; }
-  .mlt-row > span { font-size: 12.5px; }
   .ml-hero.mlh .ml-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 28px; }
   .mlx { grid-column: 2; }
 }
-/* a tablet, or a small window beside the sidebars: the lists go under each other, two rows across */
+/* a tablet, or a small window beside the sidebars */
 @container mlpage (max-width: 960px) {
-  .mlp, .mlw { grid-template-columns: minmax(0, 1fr); }
-  .mlp ol, .mlw-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 8px; }
-  .mlw-pic { flex: none; min-height: 0; aspect-ratio: 16 / 9; }
-  .mlw-list .mlf { flex-direction: column; align-items: flex-start; gap: 1px; }
+  .mlt-slots { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .mlk { grid-template-columns: minmax(0, 1fr); min-height: 620px; padding: 26px 20px 20px; } /* as tall as it will be, before the recipes are in */
+  .mlk-pick ul { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .mlk-pick button { aspect-ratio: auto; height: 56px; }
+  .mlk-pick button img { width: 32px; height: 32px; }
+  .mlp { grid-template-columns: minmax(0, 1fr); gap: 14px 0; }
+  .mlp > section { grid-row: auto; grid-template-rows: none; }
+  .mlp-top { aspect-ratio: 16 / 8; }
+  /* the other five side by side, each name under its picture: two columns left a hole beside the fifth */
+  .mlp ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 4px 8px 0; }
+  .mlp li { margin: 0; border: 0; }
+  .mlp li a { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 8px; }
+  .mlp li b { font-size: 13.5px; overflow-wrap: anywhere; }
+  .mlc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  .mlc > li:first-child { grid-column: 1 / -1; }
+  .mlc[aria-busy='true'] { min-height: 1160px; }
+  .mlc > li { margin-bottom: 12px; }
+  .mlw { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .mlw li:nth-child(1) { grid-area: auto / 1 / auto / -1; }
+  .mlw li:nth-child(1) .mlw-pic { height: 380px; }
+  .mlw li:nth-child(2), .mlw li:nth-child(3) { grid-column: span 6; }
+  .mlw li:nth-child(n + 4) { grid-column: span 4; }
+  .mlw li:nth-child(n + 7) { grid-column: span 3; }
 }
 /* narrow: the world window goes under the title */
 @container mlpage (max-width: 819px) {
@@ -274,21 +341,68 @@ html body .mch.mlpage .mch-sec-sub { font-size: 13.5px; color: #a3a5ab; }
   .mch .mls-news { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mch .mls-news > :nth-child(3) { display: none; }
 }
+/* phone width */
+@container mlpage (max-width: 559px) {
+  .mlt-see { height: 320px; }
+  .mlt-t { left: 16px; bottom: 14px; max-width: calc(100% - 32px); }
+  .mlt-t > img { width: 48px; height: 48px; margin-bottom: 12px; }
+  .mlt-t p { margin: 7px 0 14px; font-size: 14.5px; }
+  .mlt-slots { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; padding: 10px; }
+  .mlt-slots img { width: 32px; height: 32px; }
+  .mlk { gap: 20px; min-height: 647px; padding: 18px 10px 10px; }
+  .mlk-make { gap: 10px; min-height: 206px; }
+  .mlk-grid { grid-template-columns: repeat(3, 64px); }
+  .mlk-grid span { height: 64px; }
+  .mlk-out { width: 84px; height: 84px; }
+  .mlk-out img { width: 48px; height: 48px; }
+  .mlk-make > svg { width: 22px; height: 22px; }
+  .mlk-pick { padding: 16px 14px; }
+  html body .mln .mlk-pick h3 { font-size: 20px; }
+  .mlk-pick ul { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mlk-pick button { height: 52px; }
+  .mlp-top { aspect-ratio: 16 / 10; }
+  .mlp ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .mlp li { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+  .mlp li a { grid-template-columns: 92px minmax(0, 1fr); align-content: center; gap: 12px; padding: 8px 4px; }
+  .mlp li b { font-size: 14.5px; }
+  .mlc { gap: 0 8px; }
+  .mlc[aria-busy='true'] { min-height: 1090px; }
+  .mlc > li { margin-bottom: 8px; padding: 11px; }
+  .mlc-art { min-height: 130px; }
+  .mlc-art > span { width: 80px; height: 80px; }
+  .mlc-art img.is-animal { height: 112px; }
+  .mlc > li:first-child .mlc-art { min-height: 176px; }
+  .mlc > li:first-child .mlc-art > span { width: 144px; height: 144px; }
+  html body .mlc .mlc-name { font-size: 14px; }
+  html body .mlc > li:first-child .mlc-name { font-size: 20px; }
+  .mlc p { font-size: 13px; }
+  .mlw { gap: 14px 10px; }
+  .mlw li:nth-child(-n + 3) .mlw-pic { height: 190px; }
+  .mlw li:nth-child(1) .mlw-pic { height: 300px; }
+  .mlw li:nth-child(n + 4) { grid-column: span 6; }
+  .mlw li:nth-child(10) { grid-column: 1 / -1; }
+  .mlw li:nth-child(10) .mlw-pic { height: 150px; }
+  .mlw li:nth-child(-n + 3) .mlw-t { inset: auto 12px 12px; }
+  .mlw li:nth-child(2) .mlw-desc, .mlw li:nth-child(3) .mlw-desc { display: none; }
+  .mlw li:nth-child(2) b, .mlw li:nth-child(3) b { font-size: 15px; }
+  .mlw li:nth-child(-n + 3) i { left: 12px; top: 12px; font-size: 28px; }
+  .mlw li:nth-child(1) i { font-size: 48px; }
+  .mla a { height: 270px; }
+  .mla span { inset: auto 16px 16px; }
+}
 
 /* ---------- phones (the site's 970px switch) ---------- */
 @media (max-width: 970px) {
-  .mch.mlpage { --ml-gap: 28px; --ml-edge: 44px; }
-  .mch.mlpage .mch-sec-act .art-all { margin-bottom: 0; }
-  /* the "All ..." link under the subtitle joins the head: its 44px target's dead space no longer pads it away, and
-     its text lines up with the title (too long to share the title's line at 360px: "Popular commands.") */
-  .mch.mlpage .mch-sec-act { flex-basis: 100%; margin: -10px 0 -12px -6px; }
+  .mln > div { gap: 56px; padding: 52px 0; }
+  .mln-head { margin-bottom: 16px; }
+  .mlpage .art-all { height: 44px; margin: -12px -6px; } /* a finger's target that takes no room from the title */
   .ml-hero.mlh { --ml-art-h: min(75vw, 600px); } /* = the phone picture's 4:3, so it shows whole */
   .ml-hero.mlh .ml-hero-grid { display: block; padding-top: calc(var(--ml-art-h) - 64px); padding-bottom: 0; }
   .ml-hero .ml-desc { display: block; max-width: none; margin-bottom: 18px; font-size: 14px; }
   .ml-hero.mlh .ml-copy { align-items: stretch; text-align: left; }
   .ml-hero.mlh .ml-title { font-size: clamp(42px, 13vw, 68px); }
   .ml-hero .ml-cta .ml-btn { flex: 1 1 0; min-height: 44px; padding: 0 12px; font-size: 12.5px; }
-  html body .mlc .mr-cmd { min-height: 44px; }
+  html body .mlc .mch-copy { height: 44px; }
   .mlx { margin-top: 28px; gap: 10px; }
   .mlx-cap { padding: 44px 12px 12px; gap: 10px; }
   .mlx-get { height: 36px; padding: 0 12px; }
@@ -306,14 +420,7 @@ html body .mch.mlpage .mch-sec-sub { font-size: 13.5px; color: #a3a5ab; }
   .mch .mls-news .vt-log-row, .mch .mls-news .vt-feed-skel { height: 112px; }
   .mch .mls-news > :nth-child(3) { display: none; }
   .mls-notes { width: 44px; height: 44px; padding: 0; justify-content: center; }
-  .mlpage .art-all, .mlpage .mch-sec-act .art-all { height: 44px; }
   .mls-notes span { display: none; }
-  #ch-tools.ml-band .mch-frame > .mch-sec:first-of-type { margin-top: 36px; }
-
-  .mlt-row:is(:hover, :focus-visible) b, .mlt-row:is(:hover, :focus-visible) img, .mlt-row:is(:hover, :focus-visible) > span { transform: none; }
-
-  .mlw-cap { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 14px; }
-  .mlw-cap > .mlw-play { grid-column: 1; grid-row: auto; margin-top: 8px; min-height: 44px; }
 }
 
 @media (max-width: 400px) {
@@ -324,22 +431,6 @@ html body .mch.mlpage .mch-sec-sub { font-size: 13.5px; color: #a3a5ab; }
   .mlx { animation: none; }
   .mlx-txt, .mlx-dots i::after { animation: none; }
   .mlx-dots .is-on i::after { transform: none; }
-  .mlt-row, .mlt-row b, .mlt-row img, .mlt-row > span, .mlw-pic img, .mla-pic img, .mlx-pic img, .mlx-more img, .ml-hero .ml-cta svg { transition: none; }
-}
-
-/* one row across: a 971px window beside both sidebars, and phones */
-@container mlpage (max-width: 699px) {
-  .mlp ol, .mlw-list { grid-template-columns: minmax(0, 1fr); }
-}
-@container mlpage (min-width: 560px) and (max-width: 699px) {
-  .mlw-list .mlf { flex-direction: row; gap: 2px 12px; }
-}
-/* phone width: one tool to a row, or the names break mid-word */
-@container mlpage (max-width: 559px) {
-  .mlt { grid-template-columns: minmax(0, 1fr); }
-  /* no pointing on a phone: the first world is the large one, the other nine are the list */
-  .mlw-list li:first-child { display: none; }
-  .mlt li:nth-last-child(2) .mlt-row { border-bottom: 0; }
-  .mlt-row b { font-size: 16px; }
-  .mlt-row svg { color: #6f747c; }
+  .mlx-pic img, .mlx-more img, .ml-hero .ml-cta svg, .mln img, .mln svg { transition: none; }
+  .mlt-scene.mlt-scene, .mlt-t, .mlk.is-seen .mlk-make img, .mlc-art, .mlc-art > span i::after { animation: none; }
 }

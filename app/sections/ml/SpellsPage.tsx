@@ -232,7 +232,7 @@ export function Spells({ takers, taken }: { takers: Taker[]; taken: string }) {
           <aside className="bs-who">
             {who && <><img key={who[0]} src={splash(who[0])} alt="" width="460" height="460" />
               <div className="bs-name"><a href={heroLink(who[0])}>{H[who[0]].n}<Arrow /></a><p>{mine.length > 1 ? mine.map(t => <button key={t[1]} type="button" aria-pressed={t === lane} onClick={() => put({ hero: slug(hero), lane: t[1] })}><LaneIco n={t[1]} />{t[1]}</button>) : <><LaneIco n={who[1]} />{who[1]}</>}</p>
-                <ul>{who[2].map(([k, wins], n) => <li key={k}><button type="button" aria-pressed={k === at} onClick={() => put(lane ? { hero: slug(hero), lane: who[1], spell: SPELLS[k].k } : { spell: SPELLS[k].k })}><Ico s={SPELLS[k]} size={36} /><span><b>{SPELLS[k].n}</b><small>{n ? 'Also used' : 'Used most'}, <i className="mb-num">{wins.toFixed(1)}%</i> wins</small></span></button></li>)}</ul></div></>}
+                <ul>{who[2].map(([k, wins], n) => <li key={k}><button type="button" aria-pressed={k === at} onClick={() => put(lane ? { hero: slug(hero), lane: who[1], spell: SPELLS[k].k } : { spell: SPELLS[k].k })}><Ico s={SPELLS[k]} size={36} /><span><b>{SPELLS[k].n}</b><small>{n ? 'Also used' : 'Used most'}, <i className="mb-num">{wins.toFixed(1)}%</i> win rate</small></span></button></li>)}</ul></div></>}
           </aside>
         </div>
         <footer className="bs-users">

@@ -13,9 +13,10 @@
 .hb li:first-child .hb-n { font-size: 52px; }
 .hb-t { position: absolute; left: 12px; right: 8px; bottom: 12px; display: flex; flex-direction: column; gap: 4px; }
 .hb-t b { overflow: hidden; font: 800 14px/1.15 'Sora', sans-serif; text-overflow: ellipsis; color: #fff; }
-.hb-t small { font: 400 11.500px/1.2 'Sora', sans-serif; color: #a2a7b0; }
+.hb-t small { font: 400 11.500px/1.2 'Sora', sans-serif; letter-spacing: -0.03em; white-space: nowrap; color: #a2a7b0; }
 .hb li:first-child .hb-t b { font: 900 26px/1 var(--orb); text-transform: uppercase; }
 .hb li:first-child .hb-t small { font-size: 13px; }
+@container mb (min-width: 761px) and (max-width: 1110px) { .hb li:not(:first-child) .hb-t small { white-space: normal; } } /* the number goes under its label */
 .hb-c:hover img { filter: none; transform: scale(1.04); }
 .hb-c:hover .mb-pic i { clip-path: inset(0 0 0 100%); }
 
@@ -33,7 +34,6 @@
 
 /* ---------- hero numbers ---------- */
 .nm { padding: 8px 8px 12px; }
-.nm-bar { padding-bottom: 8px; }
 .nm table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .nm th:first-child { width: 34%; }
 .nm thead th { height: 42px; text-align: left; font: 600 12px/1 'Sora', sans-serif; color: #8b9099; }
@@ -56,7 +56,6 @@
 .nm td u { display: block; height: 5px; border-radius: 3px; background: #0d0e11; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.6); }
 .nm td u i { display: block; height: 100%; border-radius: 3px; background: #6f747d; transition: width 0.3s var(--lb-ease); }
 .nm td.is-by u i { background: var(--lb-red-hover); }
-.nm-more { display: flex; margin: 14px auto 2px; }
 
 @container mb (max-width: 1240px) { .ht-bar { gap: 10px; } .is-role .mb-tab { gap: 4px; padding-inline: 4px; } }
 @container mb (max-width: 760px) {

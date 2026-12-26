@@ -132,6 +132,8 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
   `overflow: hidden`. Open every dialog at 360 and scroll it to the end.
 - A tool that opens empty and shows nothing until something is typed: open it on an example, and say that it is one.
 - Reduced motion obeyed on load but not by a launch that comes later (after a change, on a timer).
+- A reduced-motion rule that gives `*` a tiny `transition-duration`: every property becomes a transition, and boxes keep an old size after the
+  window changes. Use `transition: none`. And a width test that measures before the page has redrawn: wait two frames after each resize.
 - A big monitor (1920, 2560x1440): a small item lost on a wall that grew with the window.
 - Fun: nothing that makes a player want to stay, explore or come back.
 - Uniqueness and creativity: looks like any other guide site; nothing that feels made for this game.
@@ -247,6 +249,36 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
   (`useBackUp` in `app/sections/ml/useBackUp.ts`), after the new list is drawn, not before.
 - A list where one row opens and the open one above it closes: the page shortens over the tap and the picked row lands off the screen. Tap the last row.
 - A panel with its own width from 701 up while tablets get the bottom sheet up to 970: a gap down one side at 768.
+- A tab row that scrolls with no hint, so its last tab is hidden at 1180 and 1280: overflow checks skip a box that may scroll. Compare its
+  `scrollWidth` with its `clientWidth`.
+- Icons drawn with the same tag as something a phone rule hides (`.key i { display: none }` for the count also hid every `<i class="ic">`): a script finds nothing, look at the picture.
+- A label that is true for one game and wrong for the next in a shared layout ("What you get" above a heist crew): read each label with every game’s text.
+- A shared banner whose title runs over a face in one game only: look at the title on every game’s picture, and move the picture for that game.
+- Item art saved on its own black square, which shows inside a lighter box, and a map crop that cuts its place names in half.
+- A picture on its way out (a crossfade) that still takes the click: the viewer opened on the old one and said "-1 of 8". Make the leaving one `inert`.
+- Small pictures with both `aspect-ratio` and a `min-height`: on a phone they grow wider than their column and lie over each other. Give them a height only.
+- A background video cut from random fast trailer shots (jet ski, street, plane in five seconds): it reads as mess. Long quiet shots, soft crossfades, no meters or
+  makers' marks in the corners, first and last frame the same. And other series' covers in one game's own banner: switch only inside its series.
+- Words over a moving picture checked on one frame: seek through the whole clip and measure the contrast behind the text at each width (it was 1.3 at 1024 and fine at 1440).
+  Tie the shade to the width of the text, not to a % of the screen.
+- An old layer removed on `animationend`: under load two end in one frame, and the late one empties the box. Check that the layer is still in the page first.
+- A text block's empty grid space lying over a switch beside it: it looks fine and can't be clicked. Click every control with a real mouse at PC width.
+- Pictures beside text in a flex row (`min-width: 0` on the text): the text slides under the picture. Let the picture shrink, not the text, and measure both in every state.
+- PC requirements typed once and never checked again: Steam's own numbers change (Snake Eater went from 100 to 118 GB). Read them from Steam again.
+- Tiny drawn decoration (chip legs, memory teeth, screen dots) kept after a part was made small: it reads as a glitch. One plain icon each.
+- Bare text on black with hairlines, a bar and dates scattered under it: "unprofessional and weird". Put it in one raised box with the game's own art.
+- A gallery that fades one picture into the next, or swaps the file as it lands: keep every picture one element on a strip and move only `transform` and `opacity`.
+  Give it 1080p files in the size it is shown at, and `will-change` from the start: made at the first click, the layers cost that first move a few frames.
+- The last card of a grid spanning two columns on a phone with one: it makes a hidden second column and every other card is gone. Count the cards you see.
+- A cleaner for black film bars run on dark photos: it cut real picture away. Look at each one before and after.
+- A wide first card that got the small picture made for the narrow ones (3.4 times too soft at 2560): compare drawn width with `naturalWidth` at every size.
+- A row that scrolls sideways where he wants to see all of it (77 achievements behind an arrow): a grid from top to bottom, last row full.
+- A faint picture behind words with hard lines or a repeating pattern (a street map, dots): he wants soft, natural shapes with no edges, like Elden Ring’s.
+- Art sized by the box's height, which slides under the words between 768 and 1280: give it its own half of the box, and measure the contrast there.
+- A wide picture whose person stands in the middle: in a flat band the head is cut off, and at the left they stand under the words. Look at the band at 2560 too, and pick a picture with its subject on the right.
+- A label typed once for a number that means something else in the next game ("50 copies sold" for 50 missions): take the label from the same data as the number.
+- A new key laid over the switch beside it on phones only (the trailer key over the series switch): compare the boxes of every pair of controls at 360.
+- A `var()` name used for two things (a width and a picture): the second one is silently thrown away. Search the name before using it.
 
 ## 4. Rate it
 

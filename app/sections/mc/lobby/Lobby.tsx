@@ -1,39 +1,54 @@
 // /minecraft: the lobby. The banner is the design Adrian picked (Dec 21 2026): the title on the left, a window onto worlds
-// on the right, the newest version and Mojang's news at its foot. Then the popular tools (as /coc/'s), three short lists
-// of packs, popular commands, the top 10 worlds and the articles. Dec 24 2026: no small labels over titles, nothing
-// hidden behind arrows, and every world and pack says who made it and which site it is on.
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { favicon, useCmdModal, useJson, type Cmd } from '../hub/parts';
+// on the right, the newest version and Mojang's news at its foot. Everything under it is what he picked on a board
+// (Dec 26 2026, "doesnt feel alive"): the tools as an inventory, a crafting table to try, three pack posters, commands as loot, a ranking of worlds and two article covers. No small labels over titles,
+// nothing hidden behind arrows, and every world and pack says who made it and which site it is on.
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import articles from '~/data/articles.json';
+import { itemPic, reducedMotion, u } from '../core';
+import { scene } from '../Hero';
+import { useCmdModal, type Cmd } from '../hub/parts';
 import { List, NewsModal, useNews } from '../hub/News';
 import { longAgo, useVersions, type Ver, type Vers } from '../hub/versions';
 import { TOOLS } from '../hub/Hubs';
-import { CmdRows } from '../java/Commands';
-import { Pic, to, useList } from '../java/parts';
+import { isLong } from '../java/find';
+import { to, useList } from '../java/parts';
+import { CopyBtn } from '../parts';
+import { book, type Data as RecipeData } from '../tools/Recipes';
 import { startHeroFx } from './heroFx';
-import { PACKS, PICKS, SLIDES, TOP_TOOLS, WORLDS } from './data';
+import { ANIMALS, COVERS, MAKE, PACKS, PICKS, SLIDES, WORLDS } from './data';
 import './lobby.css';
 
 const ARROW = <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 // the tools hub also lists Commands (a Java page); the count is the /minecraft/tools/ pages, as the nav has them
 const LIVE_TOOLS = TOOLS.filter(t => t.href.startsWith('/minecraft/tools/'));
 
-/** A section's title, its one line and the link to the whole page. */
-function Head({ id, title, last, sub, all, children }: { id: string; title: string; last: string; sub: string; all?: string; children?: ReactNode }) {
-  return (
-    <header className="mch-sec-head">
-      <div className="mch-sec-text">
-        <h2 className="mch-sec-title" id={id}>{title}{' '}<em>{last}.</em></h2>
-        <p className="mch-sec-sub">{sub}</p>
-      </div>
-      {all && <div className="mch-sec-act"><a className="art-all" href={all}>{children}{ARROW}</a></div>}
-    </header>
-  );
-}
+// here and not in public/, which git leaves out
+const ART = import.meta.glob<string>('./art/*.webp', { eager: true, query: '?no-inline', import: 'default' });
+/** One of the lobby's own pictures (lobby/art): the pack screenshots, the first world, the two animals, the articles' covers. */
+const art = (name: string) => ART[`./art/${name}.webp`];
+
+/** A section's title and the link to the whole page. */
+const Head = ({ id, title, all, children }: { id: string; title: string; all?: string; children?: ReactNode }) => (
+  <header className="mln-head">
+    <h2 className="mch-sec-title" id={id}>{title}</h2>
+    {all && <a className="art-all" href={u(all)}>{children}{ARROW}</a>}
+  </header>
+);
 
 /** Who made it, and the site it is on. */
-const From = ({ by, site, href }: { by: string; site: string; href: string }) => (
-  <small className="mlf">{by && <span>by {by}</span>}<span className="mlf-site"><img src={href.startsWith('http') ? favicon(new URL(href).hostname) : '/icons/parchrome-logo.svg'} alt="" loading="lazy" onError={e => { e.currentTarget.hidden = true; }} />{site}</span></small>
-);
+const From = ({ by, site }: { by: string; site: string }) => <small className="mlf">{by ? `by ${by} on ${site}` : 'On ' + site}</small>;
+
+/** [ref, is it this near the screen]. What is heavy loads then. With `follow` it starts true and turns false when it has
+    left the screen, so what moves can stop (.is-still). */
+function useNear<T extends Element>(margin: string, follow = false) {
+  const ref = useRef<T>(null), [near, set] = useState(follow);
+  useEffect(() => {
+    const o = new IntersectionObserver(e => { const on = e.at(-1)!.isIntersecting; if (on || follow) set(on); if (on && !follow) o.disconnect(); }, { rootMargin: margin });
+    o.observe(ref.current!);
+    return () => o.disconnect();
+  }, [margin, follow]);
+  return [ref, near] as const;
+}
 
 // ═════════════════════════ banner ═════════════════════════
 
@@ -82,13 +97,13 @@ function WorldPick() {
 
 // the strip comes in as children: it is the banner's last row, at the foot of the screen (as /valorant's live strip)
 function Hero({ children }: { children: ReactNode }) {
-  const hero = useRef<HTMLElement>(null);
+  const [hero, live] = useNear<HTMLElement>('0px', true);
   useEffect(() => {
     const fx = startHeroFx(hero.current) as { stop: () => void } | null;
     return () => fx?.stop();
-  }, []);
+  }, [hero]);
   return (
-    <header className="ml-hero mlh" id="mlHero" ref={hero}>
+    <header className={'ml-hero mlh' + (live ? '' : ' is-still')} id="mlHero" ref={hero}>
       <div className="ml-art" aria-hidden="true">
         <picture>
           <source media="(max-width: 970px)" srcSet="/images/minecraft/lobby/nether-phone.webp" />
@@ -143,160 +158,192 @@ function Strip({ v, news, onNotes }: { v: Vers; news: News; onNotes: () => void 
   );
 }
 
-// ═════════════════════════ popular tools ═════════════════════════
+const pace = (v: Record<string, string>) => v as CSSProperties;
 
-// /coc/'s tools section (Adrian, Dec 22 2026: "the same as clash of clans tools, simple but elegant"): the names set
-// big, two to a row, a hairline between rows; the hub gives each its name and item, TOP_TOOLS the line
-const TOP = TOP_TOOLS.map(([href, line, icon]) => {
-  const t = LIVE_TOOLS.find(x => x.href === href)!;
-  return t && { ...t, line, icon: icon || t.icon };
-}).filter(Boolean);
+// ═════════════════════════ tools ═════════════════════════
 
+const slug = (href: string) => href.split('/').at(-1)!;
+const START = LIVE_TOOLS.findIndex(t => t.href.endsWith('/seed-map'));
+
+// The 24 tools as an inventory. Pointing at one (or moving to it with Tab) fills the screen above with its scene and a
+// click opens it; a finger can't point, so its first tap shows the tool and the next one opens it.
 function ToolsBand() {
+  const [on, setOn] = useState(START);
+  const [pics, setPics] = useState([START]); // the scene on top, and the one it fades in over
+  const finger = useRef(false), [ref, live] = useNear<HTMLElement>('0px', true);
+  const t = LIVE_TOOLS[on];
+  useEffect(() => {
+    let here = true;
+    const img = new Image();
+    img.src = scene(slug(LIVE_TOOLS[on].href));
+    img.decode().catch(() => {}).then(() => here && setPics(p => (p.at(-1) === on ? p : [p.at(-1)!, on])));
+    return () => { here = false; };
+  }, [on]);
   return (
-    <div className="mch-ch ml-band" id="ch-tools">
-      <div className="mch-frame">
-        <section className="mch-sec" id="tools" aria-labelledby="toolsT">
-          <Head id="toolsT" title="Popular" last="tools" sub="Free, with nothing to install." all="/minecraft/tools/">All {LIVE_TOOLS.length} tools</Head>
-          <ol className="mlt">
-            {TOP.map(t => (
-              <li key={t.href}>
-                <a className="mlt-row" href={t.href}>
-                  <img src={t.icon} alt="" width="40" height="40" loading="lazy" decoding="async" />
-                  <b>{t.name}</b>
-                  <span>{t.line}</span>
-                  {ARROW}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </section>
+    <section className={'mch-frame' + (live ? '' : ' is-still')} id="tools" aria-labelledby="toolsT" ref={ref}>
+      <Head id="toolsT" title={LIVE_TOOLS.length + ' free tools.'} />
+      <div className="mlt ml-box">
+        <div className="mlt-see">
+          {pics.map(i => <img key={i} className="mlt-scene" src={scene(slug(LIVE_TOOLS[i].href))} alt="" width="1600" height="560" loading="lazy" decoding="async" />)}
+          <div className="mlt-t" key={on}>
+            <img src={u(t.icon)} alt="" width="64" height="64" />
+            <h3>{t.name}</h3>
+            <p>{t.desc}</p>
+            <a className="ml-btn ml-btn--red" href={u(t.href)} aria-label={'Open ' + t.name}>Open tool{ARROW}</a>
+          </div>
+        </div>
+        <ul className="mlt-slots" onPointerDown={e => { finger.current = e.pointerType !== 'mouse'; }}>
+          {LIVE_TOOLS.map((x, i) => (
+            <li key={x.href}>
+              {/* on the way down (capture): the site's own link handler listens there too, after React */}
+              <a
+                href={u(x.href)} aria-label={x.name} className={i === on ? 'is-on' : ''}
+                onPointerEnter={e => { if (e.pointerType === 'mouse') setOn(i); }}
+                onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setOn(i); }}
+                onClickCapture={e => { if (finger.current && i !== on) { e.preventDefault(); setOn(i); } }}
+              ><img src={u(x.icon)} alt="" loading="lazy" decoding="async" /></a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }
 
-// ═════════════════════════ top 10 worlds ═════════════════════════
+// ═════════════════════════ the crafting table ═════════════════════════
 
-// every row opens its world; on a PC, pointing at one (or moving to it with Tab) shows it large beside the list
-function WorldsBand() {
-  const [on, setOn] = useState(0);
-  const w = WORLDS[on];
+/** Tap an item and its recipe drops into the grid, piece by piece. The recipes load once this is near the screen. */
+function CraftBand() {
+  const [ref, near] = useNear<HTMLElement>('700px'), [table, seen] = useNear<HTMLDivElement>('-25% 0px');
   return (
-    <div className="mch-ch ml-band" id="ch-worlds">
-      <div className="mch-frame">
-        <section className="mch-sec" id="worlds" aria-labelledby="worldsT">
-          <Head id="worldsT" title="Top 10" last="worlds" sub="Parkour maps, whole cities and one-block starts." all="/minecraft/java/worlds">All worlds</Head>
-          <div className="mlw">
-            <a className="mlw-view" {...to(w.href)}>
-              <span className="mlw-pic">
-                {WORLDS.map((x, i) => <img key={x.img} src={x.img} alt="" loading={i ? 'lazy' : undefined} decoding="async" className={i === on ? 'is-on' : ''} />)}
-              </span>
-              <span className="mlw-cap">
-                <b>{w.name}</b>
-                <span className="mlw-desc">{w.desc}{w.ver && `. For Java ${w.ver}`}</span>
-                <From {...w} />
-                <span className="ml-btn ml-btn--red mlw-play">{w.href.startsWith('http') ? 'Get world' : 'Open'}{ARROW}</span>
-              </span>
-            </a>
-            <ol className="mlw-list">
-              {WORLDS.map((x, i) => (
-                <li key={x.name}>
-                  <a
-                    className={i === on ? 'is-on' : ''} {...to(x.href)}
-                    onPointerEnter={e => { if (e.pointerType === 'mouse') setOn(i); }}
-                    onFocus={e => { if (e.currentTarget.matches(':focus-visible')) setOn(i); }}
-                  >
-                    <i>{i + 1}</i>
-                    <img src={x.img} alt="" loading="lazy" decoding="async" />
-                    <span><b>{x.name}</b><From {...x} /></span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+    <section className="mch-frame" id="crafting" aria-labelledby="craftT" ref={ref}>
+      <Head id="craftT" title="How to make it." all="/minecraft/tools/recipes">All recipes</Head>
+      <div className={'mlk ml-box' + (seen ? ' is-seen' : '')} ref={table} style={{ backgroundImage: near ? `url(${scene('recipes')})` : undefined }}>
+        {near && <Craft />}
       </div>
-    </div>
+    </section>
   );
 }
 
-// ═════════════════════════ articles ═════════════════════════
-
-interface Article { id: string; game: string; title: string; image: string; date?: string; status: string; link?: string }
-
-// the ones you can read, newest first: an article that isn't written yet is not listed
-function ArticlesBand() {
-  const data = useJson<{ articles?: Article[] }>('/articles.json');
-  const list = data ? (data.articles || []).filter(a => a.game === 'minecraft' && a.status === 'live').sort((a, b) => (b.date || '').localeCompare(a.date || '')) : [];
-  if (data !== null && !list.length) return null;
+function Craft() {
+  const d = useList<RecipeData>('recipes'), b = useMemo(() => d && book(d), [d]);
+  const [item, setItem] = useState('enchanting_table');
+  const r = b ? b.made.get(b.id.get(item)!)![0] : null;
+  // any planks, any egg: the slot goes through them, as in the game
+  const [tick, setTick] = useState(0), turns = !!r?.[3].some(s => s < -1);
+  useEffect(() => {
+    if (!turns || reducedMotion()) return;
+    const t = setInterval(() => setTick(x => x + 1), 1300);
+    return () => clearInterval(t);
+  }, [turns]);
+  if (d === false) return <p className="mlk-none" role="status">The recipes did not load. Refresh the page to try again.</p>;
+  if (!d || !b || !r) return null;
+  const name = b.name(b.id.get(item)!), need = new Map<string, number>();
+  for (const s of r[3]) if (s !== -1) need.set(b.say(s), (need.get(b.say(s)) ?? 0) + 1);
+  const pic = (s: number) => { const of = b.of(s); return itemPic(d.items[of[tick % of.length]]); };
   return (
-    <div className="mch-ch mch-ch--play ml-strip" id="ch-play">
-      <div className="mch-frame">
-        <section className="mch-sec" id="mc-articles" aria-labelledby="asTitle">
-          <Head id="asTitle" title="Popular" last="articles" sub="Step by step, with pictures." all="/articles/">All articles</Head>
-          <div className="mla">
-            {list.map(a => (
-              <a key={a.id} href={a.link || `/articles/${a.game}/${a.id}`}>
-                <span className="mla-pic"><img src={a.image} alt="" loading="lazy" decoding="async" /></span>
-                <b>{a.title}</b>
-              </a>
-            ))}
-          </div>
-        </section>
+    <>
+      <div className="mlk-make" key={item} aria-hidden="true">
+        <div className="mlk-grid">{Array.from({ length: 9 }, (_, i) => { const s = r[3][i] ?? -1; return <span key={i} style={pace({ '--i': i + '' })}>{s !== -1 && <img src={pic(s)} alt="" />}</span>; })}</div>
+        {ARROW}
+        <span className="mlk-out"><img src={itemPic(item)} alt="" />{r[2] > 1 && <i>{r[2]}</i>}</span>
       </div>
-    </div>
+      <div className="mlk-pick ml-box">
+        <div role="status"><h3>{name}</h3><p>{[...need].map(([n, k]) => n + (k > 1 ? ' ×' + k : '')).join(', ')}{r[0] === 'l' && '. Any order works'}</p></div>
+        <ul>{MAKE.map(x => { const n = b.name(b.id.get(x)!); return <li key={x}><button type="button" aria-label={n} title={n} aria-pressed={x === item} onClick={() => setItem(x)}><img src={itemPic(x)} alt="" /></button></li>; })}</ul>
+        <p>The full page has {b.made.size.toLocaleString('en-US')} items.</p>
+      </div>
+    </>
   );
 }
 
 // ═════════════════════════ packs, shaders, modpacks ═════════════════════════
 
-function PacksBand() {
-  return (
-    <div className="mch-ch ml-band" id="ch-packs">
-      <div className="mch-frame">
-        <section className="mch-sec" id="packs" aria-labelledby="mc-mods-t">
-          <Head id="mc-mods-t" title="Popular" last="packs" sub="Each one opens on its own site." />
-          <div className="mlp">
-            {PACKS.map(({ name, all, list }) => (
-              <section key={name} aria-label={name}>
-                <h3><a href={all}>{name}<span>See all{ARROW}</span></a></h3>
-                <ol>
-                  {list.map(([title, by, site, img, href]) => (
-                    <li key={title}><a {...to(href)}><span className="mlp-pic"><Pic src={img} /></span><span><b>{title}</b><From by={by} site={site} href={href} /></span></a></li>
-                  ))}
-                </ol>
-              </section>
+/** One poster for each kind: its first pick big, the other five under it. */
+const PacksBand = () => (
+  <section className="mch-frame" id="packs" aria-labelledby="mc-mods-t">
+    <Head id="mc-mods-t" title="Packs and shaders." />
+    <div className="mlp">
+      {PACKS.map(({ name, all, list: [[title, by, site, img, href], ...rest] }) => (
+        <section key={name} className="ml-box" aria-label={name}>
+          <h3><a href={u(all)}>{name}<span>See all{ARROW}</span></a></h3>
+          <a className="mlp-top" {...to(href)}><img src={art(img)} alt="" width="800" height="450" loading="lazy" decoding="async" /><span><b>{title}</b><From by={by} site={site} /></span></a>
+          <ol>
+            {rest.map(([title, by, site, img, href]) => (
+              <li key={title}><a {...to(href)}><img src={art(img)} alt="" width="400" height="225" loading="lazy" decoding="async" /><span><b>{title}</b><From by={by} site={site} /></span></a></li>
             ))}
-          </div>
+          </ol>
         </section>
-      </div>
+      ))}
     </div>
-  );
-}
+  </section>
+);
 
-// ═════════════════════════ popular commands ═════════════════════════
+// ═════════════════════════ commands ═════════════════════════
 
+/** Five commands as loot: what you get floats in its own light. The name opens the whole command and its versions. */
 function CommandsBand() {
   const data = useList<{ commands: (Cmd & { home?: number })[] }>('commands');
-  const { show, modal } = useCmdModal();
+  const { show, modal } = useCmdModal(), [ref, live] = useNear<HTMLElement>('0px', true);
   const list = data ? data.commands.filter(c => c.home).sort((a, b) => a.home! - b.home!) : [];
   return (
-    <div className="mch-ch mch-ch--play ml-strip" id="ch-build" role="region" aria-label="Commands">
-      <div className="mch-frame">
-        <section className="mch-sec ml-cmds" id="mc-commands" aria-labelledby="mc-commands-t">
-          <Head id="mc-commands-t" title="Popular" last="commands" sub="Paste one into chat or a command block." all="/minecraft/java/commands">All commands</Head>
-          <div className="mr mlc">
-            {data === false ? <p className="mr-none">The commands did not load. Refresh the page to try again.</p>
-              : data ? <CmdRows cmds={list} show={show} />
-                : <div className="mr-cmds" aria-busy="true">{Array.from({ length: 5 }, (_, i) => <div key={i} className="mr-row" />)}</div>}
-          </div>
-        </section>
-      </div>
+    <section className={'mch-frame' + (live ? '' : ' is-still')} id="mc-commands" aria-labelledby="mc-commands-t" ref={ref}>
+      <Head id="mc-commands-t" title="Commands to copy." all="/minecraft/java/commands">All commands</Head>
+      {data === false ? <p className="mlc-none ml-box">The commands did not load. Refresh the page to try again.</p> : (
+        <ul className="mlc" aria-busy={!data}>
+          {data ? list.map((c, i) => (
+            <li key={c.name} className="ml-box" style={pace({ '--i': i + '' })}>
+              <span className="mlc-art">
+                {ANIMALS[c.name] ? <img className="is-animal" src={art(ANIMALS[c.name])} alt="" loading="lazy" decoding="async" />
+                  : <span style={pace({ '--pic': `url("${u(c.icon)}")` })}><img src={u(c.icon)} alt="" loading="lazy" decoding="async" /><i /></span>}
+              </span>
+              <button type="button" className="mlc-name" aria-label={'See the whole command: ' + c.name} onClick={() => show(c)}>{c.name}</button>
+              <p>{c.note}{isLong(c.cmd) && <em>Needs a command block</em>}</p>
+              <CopyBtn className={'ml-btn' + (i ? '' : ' ml-btn--red')} icon={null} text={c.cmd} aria-label={'Copy the command: ' + c.name} />
+            </li>
+          )) : Array.from({ length: 5 }, (_, i) => <li key={i} className="ml-box" />)}
+        </ul>
+      )}
       {modal}
-    </div>
+    </section>
   );
 }
+
+// ═════════════════════════ top 10 worlds ═════════════════════════
+
+/** The ranking: number one huge, two and three big, the rest in one row. */
+const WorldsBand = () => (
+  <section className="mch-frame" id="worlds" aria-labelledby="worldsT">
+    <Head id="worldsT" title="Top 10 worlds." all="/minecraft/java/worlds">All worlds</Head>
+    <ol className="mlw">
+      {WORLDS.map((w, i) => (
+        <li key={w.name}><a {...to(w.href)}>
+          <span className="mlw-pic"><img src={art(w.img) ?? u(w.img)} alt="" loading="lazy" decoding="async" /><i>{i + 1}</i></span>
+          <span className="mlw-t"><b>{w.name}</b>{i < 3 && <span className="mlw-desc">{w.desc}</span>}<From {...w} /></span>
+        </a></li>
+      ))}
+    </ol>
+  </section>
+);
+
+// ═════════════════════════ articles ═════════════════════════
+
+// the ones you can read, newest first: an article that isn't written yet is not listed. The cover says what it is called
+// up to the first comma or colon ("Your First Hardcore World"), then what you get
+const READ = articles.articles.filter(a => a.game === 'minecraft' && a.status === 'live').sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+const ArticlesBand = () => (
+  <section className="mch-frame" id="mc-articles" aria-labelledby="asTitle">
+    <Head id="asTitle" title="Guides." all="/articles/">All articles</Head>
+    <div className="mla">
+      {READ.map(a => (
+        <a key={a.id} className="ml-box" href={u(`/articles/${a.game}/${a.id}`)}>
+          <img src={art(a.id) ?? u(a.image)} alt="" loading="lazy" decoding="async" />
+          <span><b>{a.title.split(/[,:]/)[0]}</b><small>{COVERS[a.id] ?? a.read + ' min read'}</small></span>
+        </a>
+      ))}
+    </div>
+  </section>
+);
 
 // ═════════════════════════ the page ═════════════════════════
 
@@ -313,11 +360,14 @@ export function Lobby() {
         <Hero>
           <Strip v={v} news={news} onNotes={() => setNotes(true)} />
         </Hero>
-        <ToolsBand />
-        <PacksBand />
-        <CommandsBand />
-        <WorldsBand />
-        <ArticlesBand />
+        {/* the ground is the site's own, with mc-lobby.css's darker one under #ch-tools and #ch-worlds. A cave of lava and
+            sparks was here for a day (Adrian: "too colorful", and it lagged): nothing behind the page moves */}
+        <div className="mln">
+          <div id="ch-tools"><ToolsBand /><CraftBand /></div>
+          <div><PacksBand /><CommandsBand /></div>
+          <div id="ch-worlds"><WorldsBand /></div>
+          <div><ArticlesBand /></div>
+        </div>
       </div>
       {mounted && <NewsModal open={notes} onClose={closeNotes} list={news} />}
     </div>

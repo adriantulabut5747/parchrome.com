@@ -23,7 +23,7 @@ Please don't change a shared part for one game. If something is missing, add an 
 
 `<Page game="gta-5" checked="2026-12-24" title="Cheats" intro="One line." art="/aaa/gta-5/x.webp" sources={[['Name', 'https://...']]}>` draws the site's banner
 (title clear of the top bar by `--head-top`), then the bar with **Your buttons**, the **Spoiler switch** and **Last checked**, your content, and the sources.
-`noButtons` or `noSpoilers` leaves one out. A lobby passes `hero={<Hero .../>}` instead of title, intro and art. `art` can also be `<img className="pb-art" .../>`.
+`noButtons` or `noSpoilers` leaves one out. A lobby is not a `<Page>`: it is `<GameHome>`, see below. `art` can also be `<img className="pb-art" .../>`.
 
 `<Section id title sub all={['All guides', '/x']}>` is a titled part (it adds the full stop). Small pieces: `Key` (a button or link, `red` for the one main thing), `CopyKey`, `Paste` (a path with Copy), `Seg` (tabs; a row too long for its box fades on each side that goes on, and `useEdges(ref, count)` does the same for a row of your own),
 `Search` with `matches(text, q)`, `Fold` (opens under its title), `Steps`, `Sheet` (a panel; Back closes it), `None` (nothing found), `Icon`, class `aa-box` (a raised box), `aa-tag`, `aa-list`, `aa-note`.
@@ -47,7 +47,8 @@ Please don't change a shared part for one game. If something is missing, add an 
 | **SaveCheck** | `<SaveCheck groups={[{ id, name, items: [{ id, name, how, href }] }]} read={async file => ({ title, facts, done: [ids] })} accept=".sl2" where={...} />`. No `read` = by hand only, with `why`. The ids are the map pins' ids, so a tick on the map is a tick here. Optional: `lazy` for very long lists, and `who` / `at` in what `read` returns when one file holds several characters. |
 | **SaveFiles** | `<SaveFiles files places={[{ name, path, sure: false }]} steps />`. `sure: false` shows "To be confirmed". |
 | **Shot** | Adrian's own screenshots: `app/sections/aaa/shots/<game>/<name>.webp`. `shot="name"` on a pin or puzzle shows it once the file is there, and nothing until then. List yours in `docs/triple-a/<game>-shots.md`. |
-| **Hero, ToolIndex, GuideCards** | The lobby: the big banner (with or without a window of pictures), your tools from `game-nav.json`, cards for guides. |
+| **GameHome** | The whole lobby (`~/sections/aaa/GameHome`, not in the one import): `<GameHome games={HOME} home="/gta-5" guides={() => cards} checked sources={() => SOURCES} />`. `HOME` is your `home.json`; the type `HomeGame` says what every field means. With two games or more, `at` and `pick` drive the switch in the banner. Copy `sections/gta-5/Lobby.tsx`. Its pictures go in `public/aaa/home/<key>/`. |
+| **Hero, ToolIndex, GuideCards** | The lobby before Dec 26, 2026: the big banner, your tools from `game-nav.json`, cards for guides. No page uses `Hero` now. |
 | **Guide** | A guide page: `<Guide {...page} lead={...} parts={[{ id, title, body }]} />` |
 | **Tips** | Before you start: `<Tips tips={[['Title', 'Text']]} />` |
 | **Stops** | Where players stop: `<Stops stops={[{ name, pct: 20.8, what, href }]} />` with Steam's percentages. |

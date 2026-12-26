@@ -1,0 +1,23 @@
+# Keeps "What's new" on the Mobile Legends lobby fresh between builds: runs scripts/ml-feed.mjs every three hours and puts the answer
+# on a branch of its own (ml-feed, always one commit), where the page reads it. It runs only from the main branch.
+name: Mobile Legends news
+on:
+  schedule: [{ cron: '17 */3 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ml-feed
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "scripts\napp/data\napp/sections/ml/art/t", persist-credentials: false }
+      - run: node scripts/ml-feed.mjs
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir "$RUNNER_TEMP/out" && cp app/data/ml-feed.json "$RUNNER_TEMP/out/" && cd "$RUNNER_TEMP/out"
+          git init -q -b ml-feed && git add ml-feed.json
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Mobile Legends news"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ml-feed

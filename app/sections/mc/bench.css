@@ -9,6 +9,7 @@ html body .mb { container: mb / inline-size; scroll-margin-top: calc(var(--topba
 .mb-bench { display: flex; flex-direction: column; border: 2px solid var(--lb-edge); border-radius: 10px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
 .mb-bench > * { min-width: 0; }
 .mb-left { display: flex; flex-direction: column; }
+.mb-side { display: contents; }
 .mb-panel { display: flex; flex-direction: column; gap: 28px; padding: 24px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .mb-top, .mb-foot { padding: 24px; }
 .mb-foot { border-top: 1px solid rgba(255, 255, 255, 0.07); }
@@ -210,6 +211,7 @@ html body .mb-list h3 { display: flex; align-items: center; gap: 12px; margin: 0
   .mb-bench { display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 44cqw, 460px); }
   .mb-panel { border-top: 0; border-left: 1px solid rgba(255, 255, 255, 0.07); }
   .mb-top, .mb-foot { grid-column: 1 / -1; }
+  .mb-side { display: block; } /* a sticky grid item stops at the end of the whole grid, not of its row: this holds it above the strip under it */
   .mb-top ~ .mb-panel { border-top: 1px solid rgba(255, 255, 255, 0.07); }
   .mb-stage { border-radius: 8px 0 0 0; }
   /* as tall as the controls, but no taller than what the first screen has left under the banner: Copy shows without

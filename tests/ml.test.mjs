@@ -414,3 +414,18 @@ test('strategy planner: the picture and the ground agree, and the ready plans ca
     for (const q of w.length ? S.smooth(w) : [S.at(p, k, i)]) assert.ok(!wall(q), `${at} walks through a wall at ${q.map(Math.round)}`);
   } for (const x of s.say) assert.ok(x.length <= S.MAX.say && !/[\u2013\u2014]/.test(x), x); }); }
 });
+
+test('what is new: the feed has every part, known heroes and readable lines', () => {
+  const f = json('ml-feed'), day = /^\d{4}-\d\d-\d\d$/, heroes = new Set(json('mobile-legends').heroes.map(h => h.id));
+  assert.match(f.patch.v, /^\d+\.\d+\.\d+/); assert.match(f.patch.on, day); assert.ok(f.patch.post > 0 && f.patch.list.length);
+  for (const c of f.patch.list) {
+    assert.ok(['new', 'buff', 'nerf', 'adjust'].includes(c.k) && c.n && (!c.id || heroes.has(c.id)), c.n);
+    for (const l of c.ch) assert.ok([2, 4].includes(l.length) && l.every(x => typeof x === 'string') && (l[3] ?? l[1]), `${c.n}: ${l}`);
+  }
+  assert.equal(new Set(f.patch.list.map(c => c.n)).size, f.patch.list.length); // the page picks by name
+  assert.match(f.game.on, day); assert.ok(f.game.v && f.game.notes.length);
+  assert.equal(f.videos.length, 5); for (const v of f.videos) assert.ok(/^[\w-]{11}$/.test(v.id) && v.t && day.test(v.on), v.t);
+  assert.ok(f.news.length); for (const n of f.news) assert.ok(n.id > 0 && n.t && day.test(n.on), n.t);
+  assert.deepEqual(f.leagues.map(l => l.k), ['PH', 'ID', 'MY', 'KH']);
+  for (const l of f.leagues) for (const [code] of l.rows) assert.ok(fs.existsSync(new URL(`../app/sections/ml/art/t/${l.k}-${code}.webp`, import.meta.url)), `${l.k} ${code} has no logo`);
+});

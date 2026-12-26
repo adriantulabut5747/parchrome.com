@@ -14,8 +14,8 @@ export function HeroStats() {
   const top = ranked(COLS[col][1], rank), list = top.filter(i => plays(i, kind) && H[i].n.toLowerCase().includes(q.trim().toLowerCase()));
   return (
     <div className="mb ph">
-      <Top title="Hero stats" art="Granger" sub={<PerRank rank={rank} text={r => `How often all ${H.length} heroes win, get picked and get banned. ${DAYS}${thin(r) ? ', so few matches yet' : ''}.`} />}
-        say={<PerRank rank={rank} text={r => `${H[best(r)].n} leads the popular picks. I win ${win(DORI, r).toFixed(1)}%. W-\u2060we are getting there.`} />}>
+      <Top title="Hero stats" art="Granger" sub={<PerRank rank={rank} text={r => `The win, pick and ban rate of all ${H.length} heroes. ${DAYS}${thin(r) ? ', so few matches yet' : ''}.`} />}
+        say={<PerRank rank={rank} text={r => `${H[best(r)].n} leads the popular picks. My win rate is ${win(DORI, r).toFixed(1)}%. W-\u2060we are getting there.`} />}>
         <RankTabs value={rank} on={setRank} />
       </Top>
       <section className="tl" ref={up} aria-label="Every hero">

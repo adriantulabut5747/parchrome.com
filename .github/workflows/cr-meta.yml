@@ -1,0 +1,30 @@
+# Keeps the Clash Royale numbers fresh between builds: runs scripts/cr-meta.mjs every three hours and puts its files on a branch of their own
+# (cr-meta, always one commit), where every Clash Royale page reads them. It runs only from the main branch, and it needs the secret CR_API_KEY:
+# a key from developer.clashroyale.com that allows the IP 45.79.218.79 (RoyaleAPI's proxy). Without it nothing changes.
+name: Clash Royale numbers
+on:
+  schedule: [{ cron: '41 */3 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: cr-meta
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: scripts, persist-credentials: false }
+      # the days counted so far live on the branch too
+      - run: |
+          if git ls-remote --exit-code --heads "https://github.com/$GITHUB_REPOSITORY.git" cr-meta; then git clone -q --depth 1 -b cr-meta "https://github.com/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/out"
+          elif [ $? = 2 ]; then mkdir "$RUNNER_TEMP/out"; else exit 1; fi
+          rm -rf "$RUNNER_TEMP/out/.git"
+      - env: { CR_API_KEY: '${{ secrets.CR_API_KEY }}' }
+        run: node scripts/cr-meta.mjs "$RUNNER_TEMP/out" "$RUNNER_TEMP/out/days"
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          cd "$RUNNER_TEMP/out" && [ -f cr-decks.json ] || exit 0
+          git init -q -b cr-meta && git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Clash Royale numbers"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" cr-meta

@@ -228,7 +228,7 @@ export function Planner() {
             <ul className="pl-foes">{LANES.map((l, j) => { const h = plan.hero[j + 5]; return <li key={l.k}><button type="button" aria-label={`Enemy ${l.name}: ${h === null ? 'choose a hero' : `${H[h].n}, change`}`} onClick={() => choose(j + 5)}>{h === null ? <span className="pl-lane"><LaneIco n={l.k} /></span> : <Face i={h} s={52} />}<span>{h === null ? l.k : H[h].n}</span></button></li>; })}</ul>
             {picks && plan.hero.every(h => h === null) && <button type="button" className="mb-key pl-draft" onClick={() => put({ ...plan, hero: [...picks.ally, ...picks.enemy] })}>Use my last draft</button>}
             {hot.length > 0 && <><h3 className="pl-h pl-h--s">Matchups to watch</h3>
-              <ul className="pl-hot">{hot.map(({ a, e, v }) => { const [x, y] = v > 0 ? [a, e] : [e, a]; return <li key={a + '-' + e}><Face i={x} s={36} /><p><b>{H[x].n}</b> beats {H[y].n}<small className={v < 0 ? 'is-bad' : ''}>{v > 0 ? 'Good for you' : 'Keep them apart'}, {Math.abs(v).toFixed(1)} more wins in 100</small></p></li>; })}</ul></>}
+              <ul className="pl-hot">{hot.map(({ a, e, v }) => { const [x, y] = v > 0 ? [a, e] : [e, a]; return <li key={a + '-' + e}><Face i={x} s={36} /><p><b>{H[x].n}</b> beats {H[y].n}<small className={v < 0 ? 'is-bad' : ''}>{v > 0 ? 'Good for you' : 'Keep them apart'}, win rate up {Math.abs(v).toFixed(1)}</small></p></li>; })}</ul></>}
           </aside>
         </>}
       </section>

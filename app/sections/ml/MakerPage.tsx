@@ -92,8 +92,8 @@ const TierRow = memo(({ r, k, on, held, dim, size, names, tap, grab, choose, edi
 function verdict(l: List) {
   const known = (i: number) => !few(i, BEST), all = l.rows.flatMap(r => r.h); if (all.length < 5 || l.rows.length < 2) return null;
   const top = l.rows[0].h.filter(known).sort((a, b) => win(a) - win(b))[0], low = l.rows.slice(-2).flatMap(r => r.h).filter(known).sort((a, b) => win(b) - win(a))[0], where = (i: number) => label(l.rows.find(r => r.h.includes(i))!, l.rows.findIndex(r => r.h.includes(i)));
-  if (top !== undefined && win(top) < 49) return `${H[top].n} is up in ${where(top)} and wins ${win(top).toFixed(1)}% right now. That is b-\u2060brave.`;
-  if (low !== undefined && low !== top && win(low) > 52) return `${H[low].n} is down in ${where(low)} but wins ${win(low).toFixed(1)}% right now. Are you sure?`;
+  if (top !== undefined && win(top) < 49) return `${H[top].n} is up in ${where(top)} with a ${win(top).toFixed(1)}% win rate right now. That is b-\u2060brave.`;
+  if (low !== undefined && low !== top && win(low) > 52) return `${H[low].n} is down in ${where(low)} but has a ${win(low).toFixed(1)}% win rate right now. Are you sure?`;
   return top !== undefined ? 'I checked your top row against the win rates. It holds up, r-\u2060really.' : null;
 }
 

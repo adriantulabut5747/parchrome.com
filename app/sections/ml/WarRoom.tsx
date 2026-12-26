@@ -19,7 +19,7 @@ export const soon = (matches: number) => glow(1 - Math.log10(matches / 10) / 2.5
 export const burning = (wins: number, near = -1) => Array.from({ length: 10 }, (_, i) => Math.max(0, Math.min(1, wins - i), i === near ? 0.16 : 0));
 
 /** A still picture of the room, and over it the same room with lamps that go on and out. */
-function Light({ lamps }: { lamps: number[] }) {
+function Light({ lamps, later }: { lamps: number[]; later?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null), room = useRef<Room>(undefined), state = useRef(lamps);
   state.current = lamps;
   const [phone, setPhone] = useState<boolean>();
@@ -27,23 +27,25 @@ function Light({ lamps }: { lamps: number[] }) {
   useEffect(() => {
     if (phone === undefined) return;
     let gone = false; const k = phone ? 'phone' : 'pc';
-    import('./room').then(m => { if (gone) return; room.current = m.startRoom(canvas.current!, { flat: pic(`flat-${k}`), moon: pic(`moon-${k}`), lamps: pic(`lamps-${k}`) }, [...CROP[k]]); room.current.light(state.current); }).catch(() => {}); // the still picture stays
-    return () => { gone = true; room.current?.stop(); room.current = undefined; };
-  }, [phone]);
+    const go = () => import('./room').then(m => { if (gone) return; room.current = m.startRoom(canvas.current!, { flat: pic(`flat-${k}`), moon: pic(`moon-${k}`), lamps: pic(`lamps-${k}`) }, [...CROP[k]]); room.current.light(state.current); }).catch(() => {}); // the still picture stays
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); go(); } });
+    if (later) near.observe(canvas.current!); else go();
+    return () => { gone = true; near.disconnect(); room.current?.stop(); room.current = undefined; };
+  }, [phone, later]);
   useEffect(() => { room.current?.light(state.current); }, [lamps.join()]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="lw-room" aria-hidden="true">
-      <picture><source media={PHONE} srcSet={pic('room-phone')} width="1114" height="1380" /><img src={pic('room-pc')} alt="" width="2200" height="1380" fetchPriority="high" /></picture>
+      <picture><source media={PHONE} srcSet={pic('room-phone')} width="1114" height="1380" /><img src={pic('room-pc')} alt="" width="2200" height="1380" {...(later ? { loading: 'lazy' } : { fetchPriority: 'high' })} /></picture>
       <canvas ref={canvas} key={String(phone)} />
     </div>
   );
 }
 
-/** The top of a page: its title on the wall, `board` on the board under the lamps, and the controls beside it. */
-export const WarRoom = ({ title, sub, lamps, board, children }: { title: string; sub: string; lamps: number[]; board: ReactNode; children: ReactNode }) => (
-  <section className="lw-top" aria-labelledby="lwT">
-    <header className="lw-head"><h1 className="tp-t" id="lwT">{title}</h1><p className="tp-sub">{sub}</p></header>
-    <div className="lw-stage"><Light lamps={lamps} />{board}</div>
+/** The top of a page: its title on the wall, `board` on the board under the lamps, and the controls beside it. With an `id` it is a section further down a page: a smaller title, and nothing loads until it is near. */
+export const WarRoom = ({ id, title, sub, lamps, board, children }: { id?: string; title: string; sub: string; lamps: number[]; board: ReactNode; children: ReactNode }) => (
+  <section className={'lw-top' + (id ? ' is-in' : '')} id={id} aria-labelledby="lwT">
+    <header className="lw-head">{id ? <h2 className="mb-h2" id="lwT">{title}</h2> : <h1 className="tp-t" id="lwT">{title}</h1>}<p className="tp-sub">{sub}</p></header>
+    <div className="lw-stage"><Light lamps={lamps} later={!!id} />{board}</div>
     <div className="lw-side">{children}</div>
   </section>
 );
@@ -57,7 +59,7 @@ export function Lamps({ wins, on, near }: { wins: number; on: (n: number) => voi
   const dragged = useRef(false);
   const at = (e: React.PointerEvent | React.MouseEvent) => { const r = e.currentTarget.getBoundingClientRect(); return Math.min(10, Math.max(1, Math.ceil(((e.clientX - r.left) / r.width) * 10))); };
   return (
-    <div className="lw-lamps" aria-hidden="true" title={`You win ${+(wins * 10).toFixed(2)}% from now on`}
+    <div className="lw-lamps" aria-hidden="true" title={`A ${+(wins * 10).toFixed(2)}% win rate from now on`}
       onPointerDown={() => { dragged.current = false; }}
       onPointerMove={e => {
         if (e.pointerType === 'mouse' && !e.buttons) return near(at(e) - 1);

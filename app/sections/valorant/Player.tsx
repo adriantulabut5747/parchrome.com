@@ -437,7 +437,7 @@ function PlayerPage() {
                     const inner = (
                       <>
                         <span className="vp-mate-ags">{Object.values(e.ag).slice(0, 3).map((a, j) => <AgIcon key={j} a={a} size={28} />)}</span>
-                        <span className="vp-mate-txt"><b><Name name={e.name} tag={e.tag} /></b><small>{e.n} game{e.n > 1 ? 's' : ''} together · {pct(e.w, e.n)} won</small></span>
+                        <span className="vp-mate-txt"><b><Name name={e.name} tag={e.tag} /></b><small>{e.n} game{e.n > 1 ? 's' : ''} · {pct(e.w, e.n)} win rate</small></span>
                       </>
                     );
                     return okName(e.name) && okTag(e.tag) ? <a key={i} className="vp-mate" href={playerHref(e)}>{inner}</a> : <div key={i} className="vp-mate">{inner}</div>;
@@ -571,7 +571,7 @@ function RankBox({ m }: { m: Model }) {
       <div className="vp-rank-side">
         <Tile label="Peak rank" value={r.peak >= 3 ? <><RankImg id={r.peak} size={28} /> {tierName(r.peak)}</> : '-'} sub={r.peak >= 3 ? actName(r.peakSeason) : ''} />
         <Tile label="Last game" value={Number.isFinite(r.change) ? <span data-sign={sign(r.change)}>{plus(r.change)} RR</span> : '-'} sub="Ranked" />
-        {cur?.games ? <Tile label="This act" value={`${num(cur.wins)}W ${num(cur.games - cur.wins)}L`} sub={pct(cur.wins, cur.games) + ' won'} /> : null}
+        {cur?.games ? <Tile label="This act" value={`${num(cur.wins)}W ${num(cur.games - cur.wins)}L`} sub={pct(cur.wins, cur.games) + ' win rate'} /> : null}
         {Number.isFinite(r.lb) && r.lb > 0 && <Tile label="Leaderboard" value={<a href={u(`/valorant/leaderboard?region=${m.region}&rank=${r.lb}`)}>#{num(r.lb)}</a>} sub={`${m.region.toUpperCase()} ranked`} />}
         {cur?.best?.length ? <div className="vp-tile vp-tile--wide"><small>Best wins this act</small><span className="vp-best">{cur.best.slice(0, 9).map((t, i) => <RankImg key={i} id={t} size={26} />)}</span></div> : null}
       </div>
@@ -697,7 +697,7 @@ function Numbers({ G }: { G: Game[] }) {
   const plusMinus = rounds ? (sum(R, g => g.dmg) - sum(R, g => g.dmgIn)) / rounds : NaN;
   return (
     <>
-      <Tile label="Win %" value={pct(wins, played)} sub={`${wins}W ${played - wins}L`} />
+      <Tile label="Win rate" value={pct(wins, played)} sub={`${wins}W ${played - wins}L`} />
       <Tile label="K/D" value={ratio(sum(G, g => g.k), sum(G, g => g.d))} sub={`${num(sum(G, g => g.k))} kills`} />
       <Tile label="KDA" value={ratio(sum(G, g => g.k + g.a), sum(G, g => g.d))} sub={`${num(sum(G, g => g.a))} assists`} />
       <Tile label="ACS" value={num(rounds ? sum(R, g => g.acs) / rounds : NaN)} sub="Combat score a round" />
@@ -757,7 +757,7 @@ function Main({ m }: { m: Model }) {
         </div>
         <dl className="va-facts">
           <div><dt>Record</dt><dd>{e.w}W {e.n - e.w}L</dd></div>
-          <div><dt>Win %</dt><dd>{pct(e.w, e.n)}</dd></div>
+          <div><dt>Win rate</dt><dd>{pct(e.w, e.n)}</dd></div>
           <div><dt>K/D</dt><dd>{ratio(e.k, e.d)}</dd></div>
           <div><dt>KDA</dt><dd>{ratio(e.k + e.a, e.d)}</dd></div>
           <div><dt>ACS</dt><dd>{num(e.r ? e.acs / e.r : NaN)}</dd></div>
@@ -963,7 +963,7 @@ function AgentsTab({ m, d }: { m: Model; d: Set<string> }) {
                   <span className="vp-card-n">{e.n} game{e.n > 1 ? 's' : ''}</span>
                 </span>
                 <span className="va-plate">
-                  <span className="va-head"><span className="va-name"><b>{a.name}</b><small>{a.role || 'Agent'}</small></span><span className="va-date"><b>{pct(e.w, e.n)}</b>won</span></span>
+                  <span className="va-head"><span className="va-name"><b>{a.name}</b><small>{a.role || 'Agent'}</small></span><span className="va-date"><b>{pct(e.w, e.n)}</b>win rate</span></span>
                   <span className="vp-card-stats"><span><b>{ratio(e.k, e.d)}</b><small>K/D</small></span><span><b>{num(e.r ? e.acs / e.r : NaN)}</b><small>ACS</small></span><span><b>{pct(e.hs, e.sh)}</b><small>HS</small></span></span>
                 </span>
               </>
@@ -976,7 +976,7 @@ function AgentsTab({ m, d }: { m: Model; d: Set<string> }) {
       <Sec id="vpAgentTblTitle" title="Every number" hidden={d.has('vpAgentRows')}>
         <div className="gs-table-wrap">
           <table className="gs-table vp-atable">
-            <thead><tr><th scope="col">Agent</th><th scope="col">Games</th><th scope="col">W-L</th><th scope="col">Win %</th><th scope="col">K/D</th><th scope="col">KDA</th><th scope="col">ACS</th><th scope="col">ADR</th><th scope="col">HS %</th></tr></thead>
+            <thead><tr><th scope="col">Agent</th><th scope="col">Games</th><th scope="col">W-L</th><th scope="col">Win rate</th><th scope="col">K/D</th><th scope="col">KDA</th><th scope="col">ACS</th><th scope="col">ADR</th><th scope="col">HS %</th></tr></thead>
             <tbody id="vpAgentRows">
               {list.map((e, i) => (
                 <tr key={i}>
@@ -1092,7 +1092,7 @@ function Acts({ list }: { list: Act[] }) {
         <li key={i} className={i === 0 ? 'is-now' : undefined}>
           <span className="vp-act-ico">{hasRank(a.end) ? <RankImg id={a.end} size={52} /> : <i>?</i>}</span>
           <span className="vp-act-txt"><small>{actName(a.act)}{i === 0 ? ' · latest' : ''}</small><b>{tierName(a.end)}</b>{a.lb ? <em>#{num(a.lb)} on the leaderboard</em> : null}</span>
-          <span className="vp-act-rec"><b>{num(a.wins)}W {num(a.games - a.wins)}L</b><small>{pct(a.wins, a.games)} won</small><span className="vp-zbar"><i style={{ width: (a.games / most) * 100 + '%' }} /></span></span>
+          <span className="vp-act-rec"><b>{num(a.wins)}W {num(a.games - a.wins)}L</b><small>{pct(a.wins, a.games)} win rate</small><span className="vp-zbar"><i style={{ width: (a.games / most) * 100 + '%' }} /></span></span>
           <span className="vp-best">{(a.best || []).slice(0, 9).map((t, j) => <RankImg key={j} id={t} size={24} />)}</span>
         </li>
       ))}
