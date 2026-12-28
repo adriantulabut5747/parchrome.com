@@ -1088,7 +1088,7 @@
       ] },
       { "name": "Archive", "link": "/hollow-knight/archive/", "icon": "<path d=\"M4 8.500h16V20H4zM3 4.500h18v4H3zM9.500 12h5\"/>", "pages": [
         {"name": "Map", "link": "/hollow-knight/map", "icon": "<path d=\"M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z\"/><path d=\"M9 5v12M15 7v12\"/>", "sub": "Every charm, grub, flea and bench."},
-        {"name": "Bosses", "link": "/hollow-knight/tools/bosses", "icon": "<path d=\"M12 3.5a7.5 7.5 0 0 1 5 13V20H7v-3.5a7.5 7.5 0 0 1 5-13z\"/><path d=\"M9.2 11h.01M14.8 11h.01M10.5 20v-2.5M13.5 20v-2.5\"/>", "sub": "Where they are, how to win, and the Last Judge."},
+        {"name": "Bosses", "link": "/hollow-knight/tools/bosses", "icon": "<path d=\"M12 3.5a7.5 7.5 0 0 1 5 13V20H7v-3.5a7.5 7.5 0 0 1 5-13z\"/><path d=\"M9.2 11h.01M14.8 11h.01M10.5 20v-2.5M13.5 20v-2.5\"/>", "sub": "All 105, with how to win, drops and videos."},
         {"name": "Charms and Builds", "link": "/hollow-knight/tools/builds", "icon": "<path d=\"M12 3.5l7.5 4.3v8.4L12 20.5l-7.5-4.3V7.8z\"/><path d=\"M12 8.5l3 1.8v3.4l-3 1.8-3-1.8v-3.4z\"/>", "sub": "All 40 charms, every tool, and sets that fit."},
         {"name": "Abilities", "link": "/hollow-knight/tools/abilities", "icon": "<path d=\"M13 3 5 13.500h6L10 21l8.500-10.500h-6z\"/>", "sub": "How to get every power, and your buttons."},
         {"name": "Songs and Bells", "link": "/hollow-knight/tools/songs", "only": "silksong", "icon": "<path d=\"M9 17.5V6l10-2v11.5\"/><path d=\"M6.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM16.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z\"/>", "sub": "The three melodies, the pillars and all bells."},

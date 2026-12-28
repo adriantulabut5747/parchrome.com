@@ -1,16 +1,15 @@
-// The Archive's pages and the smaller tools. Words in more.ts and fights.ts; places from the map; the charm screen is Builds.tsx.
+// The Archive's pages and the smaller tools. Words in more.ts; places from the map; the charm screen is Builds.tsx, the boss guide Bosses.tsx, the songs Songs.tsx.
 import { useEffect, useState } from 'react';
-import { Challenge, Controls, Icon, Key, mapLink, matches, Missable, None, Parts, PuzzleCard, SaveFiles, Search, Section, Seg, Steps, Tips, to, useSpoilers, useTicks, type MapPin } from '~/sections/aaa';
+import { Challenge, Controls, Icon, Key, mapLink, matches, Missable, None, Parts, SaveFiles, Search, Section, Seg, Steps, Tips, to, useSpoilers, useTicks, type MapPin } from '~/sections/aaa';
 import { withBase } from '~/shell/paths';
 import { HK, type Which } from './data';
-import { FIGHT, MAIN } from './fights';
 import { INSIDE, LOSE } from './guide-texts';
 import home from './home.json';
 import { Art, HkPage, useWhich } from './HkPage';
 import { act, late, MAP_SOURCES, PINS } from './mapData';
-import { CODE, CONTROLS, DARES, DOES, ENDINGS, ENDING_SOURCES, FIXES, FIX_SOURCES, ITEMS, ITEM_SOURCES, PLAN, RUN_SOURCES, SONGS, SONG_SOURCES, TIMES, WISH_KIND } from './more';
+import { CODE, CONTROLS, DARES, DOES, ENDINGS, ENDING_SOURCES, FIXES, FIX_SOURCES, ITEMS, ITEM_SOURCES, PLAN, RUN_SOURCES, TIMES, WISH_KIND } from './more';
 import { REELBUGS } from './reelbugs';
-import { JUDGE, JUDGE_SOURCES, REEF_BELLS, SAVE_PLACES, SAVE_SOURCES } from './toolData';
+import { SAVE_PLACES, SAVE_SOURCES } from './toolData';
 import { Wall, type Thing } from './Wall';
 
 const T = '/hollow-knight/tools/';
@@ -21,25 +20,6 @@ const slug = (n: string) => n.toLowerCase().replace(/’/g, '').replace(/[^a-z0-
 function cup(which: Which, name: string) {
   const g = home[which === 'hk' ? 0 : 1], [w, h] = g.sheet, [, share, x, y, s] = g.cups.find(c => c[0] === name) as [string, number, number, number, number], pc = (v: number) => +(v * 100).toFixed(3) + '%';
   return { share, pic: <i className="hk-cup" aria-hidden="true" style={{ backgroundImage: `url(${withBase(`/aaa/home/${which}/cups.webp`)})`, backgroundPosition: `${pc(x / (w - s))} ${pc(y / (h - s))}`, backgroundSize: `${pc(w / s)} ${pc(h / s)}` }} /> };
-}
-
-const DREAM = new Set('boss-elder-hu boss-xero boss-gorb boss-marmu boss-no-eyes boss-galien boss-markoth'.split(' ')), AGAIN = new Set('boss-failed-champion boss-soul-tyrant boss-lost-kin boss-white-defender boss-grey-prince-zote'.split(' '));
-const ACTS = ['Act 1', 'Act 2', 'Act 3', 'Sea of Sorrow'];
-const boss = (p: MapPin, group: string, x: Partial<Thing> = {}): Thing => ({ id: p.id, name: p.name, group, tags: MAIN.has(p.id) ? ['Story'] : [], text: FIGHT[p.id], where: p.how, needs: p.needs, gets: p.gets, also: p.also, ...x });
-const BOSSES: Record<Which, Thing[]> = {
-  hk: of('hk', 'boss').map(p => boss(p, DREAM.has(p.id) ? 'Warrior Dreams' : AGAIN.has(p.id) ? 'In a dream' : 'Bosses')),
-  ss: of('ss', 'boss').map(p => boss(p, act(p), { hush: late(p), href: p.id === 'ss-boss-last-judge' ? ['The whole fight', T + 'bosses#last-judge'] : undefined })).sort((a, b) => ACTS.indexOf(a.group) - ACTS.indexOf(b.group)),
-};
-export function Bosses() {
-  const tabs = useWhich(), [which] = tabs, hk = which === 'hk';
-  return (
-    <HkPage tabs={tabs} title="Bosses" intro={hk ? 'All 32. Tap one to see how to win, where it is and what you get.' : 'All 46. Tap one to see how to win, where it is and what you get.'} sources={hk ? MAP_SOURCES : [...MAP_SOURCES, ...JUDGE_SOURCES]} noButtons noSpoilers={hk}>
-      <Section id="bosses" title="Pick your fight" sub={hk ? 'Story means it stands in the way to the end of the game. The others are up to you.' : 'Story means it stands in the way to the end of the game. Later ones stay hidden until you show them.'}>
-        <Wall key={which} things={BOSSES[which]} what="bosses" done="Beaten" round />
-      </Section>
-      {!hk && <Section id="last-judge" title="The Last Judge, step by step" sub="The boss at the gate of the Citadel. Four in ten players on Steam stopped here.">{JUDGE.map((p, i) => <PuzzleCard key={p.id} {...p} shot={p.id} n={i + 1} />)}</Section>}
-    </HkPage>
-  );
 }
 
 const POWERS: Record<Which, readonly (readonly [name: string, sub: string, ids: readonly string[]])[]> = {
@@ -87,18 +67,6 @@ export function Endings() {
     </HkPage>
   );
 }
-
-const [GATE, VAULT, CORE, HALL, THREE] = SONGS;
-export const Songs = () => (
-  <HkPage only="ss" title="Songs and bells" intro="The three parts of the Citadel’s song, the pillar puzzle and every bell, answer first." sources={SONG_SOURCES} noButtons noSpoilers>
-    <Section id="songs" title="The song of the Citadel" sub="First the gate, then the three parts in any order, then the lift. Most people take them like this.">
-      <div className="hk-songs">{[GATE, VAULT, CORE, HALL, THREE].map((p, i) => <PuzzleCard key={p.id} {...p} n={i + 1} tick pic={<span className="hk-glyph">{(p === THREE ? [VAULT, CORE, HALL] : p === GATE ? [] : [p]).map(x => <Art key={x.id} id={x.id} />)}{p === GATE && [1, 2, 3, 4, 5].map(k => <Art key={k} id="item-ss-silver-bell" />)}</span>} />)}</div>
-    </Section>
-    <Section id="reef" title="The bells of the reef" sub="From Sea of Sorrow. Read the riddle first, then hit each bell this often. They show you the way to Scourer’s Fort.">
-      <ol className="hk-bells" aria-label="How often to hit each bell">{REEF_BELLS.map(([name, n, note]) => <li key={name} className="aa-box"><Art id="item-ss-silver-bell" /><b>{n}×</b><strong>{name}</strong>{note && <span>{note}</span>}</li>)}</ol>
-    </Section>
-  </HkPage>
-);
 
 const ARROW = { up: 'M12 19V5M6 11l6-6 6 6', down: 'M12 5v14M6 13l6 6 6-6', left: 'M19 12H5M11 6l-6 6 6 6', right: 'M5 12h14M13 6l6 6-6 6' } as const;
 export function Runs() {

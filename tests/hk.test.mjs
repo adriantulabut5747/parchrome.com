@@ -24,10 +24,20 @@ test('40 charms, and every set fits 11 notches', async () => {
   const tools = new Set(ss.filter(p => p.kind === 'tool').map(p => p.name));
   for (const [name, , , list] of TOOL_BUILDS) for (const t of list) assert.ok(tools.has(t), `${name}: ${t}`);
 });
-test('60 reelbugs, and tips only for bosses that exist', async () => {
-  const { REELBUGS } = await import('../app/sections/hk/reelbugs.ts'), { FIGHT, MAIN } = await import('../app/sections/hk/fights.ts');
+test('60 reelbugs', async () => {
+  const { REELBUGS } = await import('../app/sections/hk/reelbugs.ts');
   assert.equal(new Set(Object.values(REELBUGS).flat().map(x => x[0])).size, 60);
-  for (const id of [...Object.keys(FIGHT), ...MAIN]) assert.ok(pins.has(id), id);
+});
+test('every boss has its guide, its pictures and a video', async () => {
+  const [{ FREE, MAIN }, { HK_GUIDES }, { SS_GUIDES }, { VIDEOS }] = await Promise.all(['guides', 'guides-hk', 'guides-ss', 'videos'].map(f => import(`../app/sections/hk/${f}.ts`)));
+  const guides = { ...HK_GUIDES, ...SS_GUIDES }, ids = [...[...hk, ...ss].filter(p => p.kind === 'boss').map(p => p.id), ...FREE.map(f => f.id)].sort();
+  assert.deepEqual(Object.keys(guides).sort(), ids); assert.equal(new Set(MAIN).size, MAIN.length);
+  for (const id of [...MAIN, ...Object.keys(VIDEOS)]) assert.ok(ids.includes(id), id);
+  for (const id of ids) {
+    const g = guides[id]; assert.ok(g.plan.length > 40 && g.moves.length && g.moves.every(m => m.length === 3 && m.every(Boolean)), id); assert.equal(new Set(g.moves.map(m => m[0])).size, g.moves.length, id);
+    for (const d of ['boss', 'art']) assert.ok(fs.existsSync(url(`public/aaa/hollow-knight/${d}/${id}.webp`)), d + '/' + id);
+    if (id !== 'grimmkin') assert.ok(VIDEOS[id]?.length && VIDEOS[id].every(v => /^[\w-]{11}$/.test(v[0]) && v[1] && v[2] > 0), 'video: ' + id);
+  }
 });
 test('every page has its address, its menu line, its search line and its route', () => {
   const menu = nav.groups.flatMap(g => [g.link, ...g.pages.map(p => p.link)]), search = read('app/data/search.json'), routes = read('app/routes.ts');
@@ -58,4 +68,16 @@ test('a banner for every page, and the game’s own picture for everything on a 
   for (const id of Object.keys(WISH_KIND)) assert.ok(pins.has('ss-wish-' + id), id);
   for (const p of paths) if (p !== '/hollow-knight/') assert.ok(pic('banners/' + p.replace(/\/$/, '').split('/').pop()), p);
   for (const p of ['hero-hk', 'hero-ss', 'hero-hk-phone', 'hero-ss-phone']) assert.ok(pic(p), p);
+});
+test('a line that leaves a piece of a music pillar goes on in the piece below', async () => {
+  const { PILLARS } = await import('../app/sections/hk/pillars.ts'), at = (p, end, v) => p.stems.filter(s => s[end] === v).map(s => s[0]).sort((a, b) => a - b);
+  assert.equal(PILLARS.length, 4);
+  for (const [name, list] of PILLARS) {
+    assert.equal(list.length, 4, name); assert.deepEqual(at(list[0], 1, 0), [], name + ': nothing comes from above the first'); assert.deepEqual(at(list[3], 2, 68), [], name + ': nothing leaves the last');
+    for (let i = 0; i < 3; i++) { const out = at(list[i], 2, 68), into = at(list[i + 1], 1, 0); assert.ok(out.length && out.length === into.length && out.every((x, k) => Math.abs(x - into[k]) < 1), `${name}, piece ${i + 1}: ${out} / ${into}`); }
+  }
+});
+test('the songs page opens places that are on the map', async () => {
+  const { BELLS, SONGS } = await import('../app/sections/hk/more.ts');
+  for (const id of [...BELLS.map(b => b[1]), ...SONGS.flatMap(s => (s.pin ? [s.pin[0]] : []))]) assert.ok(pins.has(id), id);
 });

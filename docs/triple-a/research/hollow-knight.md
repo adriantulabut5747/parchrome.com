@@ -34,9 +34,9 @@ Read through web search results on Dec 24 2026; the pages themselves were blocke
 
 ## Read on Dec 25
 - (2) Metacritic: Hollow Knight PC 87 and Switch 90. Silksong PS5 92, PC 90 from 49 reviews; the 91 to 93 seen for PC are older snapshots.
-- (2) The Grand Gate opens after the five Bellshrines of lower Pharloom are rung, in any order. The Marrow, Deep Docks, Bellhart and Shellwood are named; the fifth is not yet.
+- (2) The Grand Gate opens after the five Bellshrines of lower Pharloom are rung, in any order. The five: The Marrow, Deep Docks, Greymoor, Shellwood, Bellhart (xboxplay.games, guides4gamers.com, Gaming Infection's video).
 - DISAGREE: whether the Last Judge comes out of the gate or is met on the Blasted Steps before it.
-- Cogwork Core: the four pillars. Guides only show pictures and don't agree in words, so there is no answer on the page yet.
+- (2) Cogwork Core: the four pillars, read off thegameslayer.com's pictures of the solved room; two pieces held against ConCon's video. Two videos start with the same pieces, so the start is probably the same for everyone. Not seen: the end of the left line in the last piece of the far right pillar.
 - (1) Plasmidia gives the Deep Pearl; Plasmalax needs the Researcher's Key; Gamorga first, for Abersham's wish.
 - (2) Abersham: Groll Plume, to Gurly at the Salty Shell for a Pale Rosary Necklace.
 - 112%: guides disagree on whether shards or whole masks count. Silksong 100%: tools 51 or 52. 107% with the expansion: one checklist, 132 items.
@@ -52,8 +52,16 @@ Read through web search results on Dec 24 2026; the pages themselves were blocke
 - (2) Steel Soul code in Silksong: Extras, then up, down, up, down, left, right, left, right. pcgamer.com, game8.co.
 - (2) Relic prices 200, 450, 800, 1,200. hollowknight.wiki, fextralife.com.
 - Charm costs: my list, compared with pindrop.gg and indiegameculture.com.
-- Boss tips: the common part of two or more guides per boss. For the seven Warrior Dreams and the five dream versions they are general advice, without numbers.
+- Boss guides (Dec 28): health and attacks from hollowknight.wiki and Albert's two calculators, tips held against written guides (Fextralife, Player Assist, XboxPlay, Final Boss, Grind n Strat, Games Horizon, Vandal) and the videos' own descriptions. In our own words. YouTube gives no transcripts to a script.
+- (1) Health of Pinstress, Abersham, Plasmalax, Dreadclaw and Blueblood: the Pharloom Calculator's game data only.
 - DISAGREE: rosaries per hour at every farm (1,500 to 16,500), so no page gives a number.
 - (1) Silksong save folders on Mac and Linux: the MIT tracker only. The page says "to be confirmed".
 - (1) Black screen at Hollow Knight's endings after the February 2026 update: one Steam thread. The page says players saw it.
 - Hollow Knight mods: names, versions and needs from hk-modding/modlinks on GitHub, read as text.
+
+## Songs and Bells, Dec 28
+- (2) Vaultkeeper's Melody: past Trobbio, lift on the right, down into the Underworks, Sacred Cylinder on an altar, back to Cardinius. xboxplay.games, intoindiegames.com, allthings.how, Gamerpillar's chapters. DISAGREE: whether he wants a Psalm Cylinder first (xboxplay, intoindiegames yes; silksongmap.pages.dev no), and whether Trobbio must be beaten (silksongmap.pages.dev no).
+- (2) Forum: eleven waves, a Choir Clapper halfway, two at the end. xboxplay.games, silksongmap.pages.dev, allthings.how. The exact order of enemies differs from guide to guide, so the page doesn't give it.
+- (2) Help in the Forum: Shakra (all maps bought, Trail's End done), else Garmond and Zaza (gamerblurb.com: after the duel). Break the web above the Forum and the Clawmaidens stop: silksongmap.pages.dev, OreoPancakes' video.
+- (1) The words of the reef's riddle: Postmode's video text; three other videos use the same order and counts.
+- Can't be read by our tools: hollowknight.wiki, game8.co, nintendolife.com, insider-gaming.com, sportskeeda.com.

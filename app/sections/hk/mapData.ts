@@ -1,5 +1,6 @@
-// The map's sheets, kinds and pins. The rooms, doors and places come from open randomizer data (see MAP_SOURCES), and
-// the picture is our own drawing of how those rooms join up.
+// The map's sheets, kinds and pins. The pictures are the games' own maps, the ones on the pause screen, put together by scripts/hk-map.py,
+// which also places the pins and prints the names. The game has no map of the White Palace, so that one is our own plan.
+// The ways to walk come from open randomizer data (see MAP_SOURCES).
 import type { MapKind, MapPin, MapSheet, Source } from '~/sections/aaa';
 import type { Which } from './data';
 import { pinArt } from './more';
@@ -8,18 +9,22 @@ import ss from './map-ss.json';
 
 interface Row { id: string; kind: string; sheet?: string; x: number; y: number; name: string; area: string; how: string; gets?: string; needs?: string }
 const art = (id: string) => `/aaa/hollow-knight/art/${id}.webp`;
-const rows = (list: Row[]): MapPin[] => list.map(({ area, how, ...p }) => ({ ...p, shot: p.id, pic: pinArt(p) && art(pinArt(p)!), gets: /^The (charm|tool) /.test(p.gets ?? '') && p.gets!.includes(p.name) ? undefined : p.gets, // its name says it already
+const rows = (list: Row[]): MapPin[] => list.map(({ area, how, ...p }) => ({ ...p, shot: p.id, more: p.kind === 'boss' ? ['How to beat it', `/hollow-knight/tools/bosses?game=${p.id.startsWith('ss-') ? 'silksong' : 'hollow-knight'}#${p.id}`] : undefined, pic: pinArt(p) && art(pinArt(p)!), gets: /^The (charm|tool) /.test(p.gets ?? '') && p.gets!.includes(p.name) ? undefined : p.gets, // its name says it already
    how: `${area}. ${how}`, also: area }));
-const P = '/aaa/hollow-knight/map/', credit = 'Our own drawing of how the rooms join. Rooms and doors from open randomizer data.';
+const P = '/aaa/hollow-knight/map/', credit = 'The game’s own map. Art by Team Cherry, read from the game’s files by Albert’s calculators (betorzdev).';
+type Names = NonNullable<MapSheet['names']>;
+const HK: Names = [['Forgotten Crossroads', 0.473, 0.314], ['Royal Waterways', 0.605, 0.669], ['Howling Cliffs', 0.263, 0.165], ['Kingdom’s Edge', 0.857, 0.624], ['Greenpath', 0.197, 0.318], ['Fog Canyon', 0.3, 0.428], ['Fungal Wastes', 0.394, 0.538], ['Queen’s Gardens', 0.135, 0.468], ['Deepnest', 0.222, 0.691], ['Dirtmouth', 0.397, 0.215], ['Resting Grounds', 0.734, 0.334], ['Crystal Peak', 0.664, 0.195], ['Ancient Basin', 0.59, 0.86], ['City of Tears', 0.643, 0.538], ['Ancestral Mound', 0.435, 0.303, 1], ['Isma’s Grove', 0.736, 0.68, 1], ['Junk Pit', 0.469, 0.687, 1], ['Joni’s Repose', 0.286, 0.173, 1], ['Cast-Off Shell', 0.973, 0.599, 1], ['Lake of Unn', 0.084, 0.27, 1], ['Stone Sanctuary', 0.325, 0.369, 1], ['Teacher’s Archives', 0.325, 0.435, 1], ['Overgrown Mound', 0.219, 0.435, 1], ['Queen’s Station', 0.321, 0.508, 1], ['Mantis Village', 0.404, 0.589, 1], ['Distant Village', 0.029, 0.697, 1], ['Failed Tramway', 0.197, 0.616, 1], ['King’s Pass', 0.342, 0.219, 1], ['Blue Lake', 0.639, 0.357, 1], ['Spirits’ Glade', 0.795, 0.277, 1], ['Crystallised Mound', 0.718, 0.294, 1], ['Hallownest’s Crown', 0.716, 0.052, 1], ['Palace Grounds', 0.654, 0.782, 1], ['The Abyss', 0.586, 0.893, 1], ['Soul Sanctum', 0.612, 0.488, 1], ['Watcher’s Spire', 0.658, 0.512, 1], ['King’s Station', 0.748, 0.604, 1], ['Tower of Love', 0.797, 0.566, 1], ['Pleasure House', 0.717, 0.495, 1], ['The Hive', 0.832, 0.718, 1]];
+const SS: Names = [['The Abyss', 0.503, 0.930], ['Hunter’s March', 0.581, 0.666], ['Putrified Ducts', 0.833, 0.236], ['Memorium', 0.586, 0.198], ['Bellhart', 0.437, 0.650], ['Blasted Steps', 0.156, 0.497], ['The Marrow', 0.343, 0.705], ['Bone Bottom', 0.194, 0.687], ['Verdania', 0.889, 0.541], ['Cogwork Core', 0.508, 0.224], ['Sands of Karak', 0.153, 0.397], ['The Cradle', 0.514, 0.096], ['Wormways', 0.13, 0.665], ['Deep Docks', 0.56, 0.812], ['Sinner’s Road', 0.677, 0.495], ['Greymoor', 0.645, 0.557], ['High Halls', 0.447, 0.183], ['Whispering Vaults', 0.627, 0.281], ['Mount Fay', 0.145, 0.217], ['Pharloom Bay', 0.922, 0.365], ['Shellwood', 0.329, 0.577], ['The Slab', 0.265, 0.267], ['Choral Chambers', 0.444, 0.3], ['Grand Gate', 0.323, 0.453], ['Bilewater', 0.762, 0.379], ['Underworks', 0.525, 0.412], ['Whiteward', 0.483, 0.364], ['Weavenest Atla', 0.256, 0.792], ['Far Fields', 0.735, 0.715], ['Wisp Thicket', 0.495, 0.494]];
+const SEA: Names = [['Pharloom Bay', 0.299, 0.088], ['Gamorga', 0.739, 0.044], ['Drowned Depths', 0.344, 0.349], ['Scourer’s Fort', 0.815, 0.35], ['Saltbreak Manor', 0.155, 0.633], ['The Dauntilus', 0.434, 0.649], ['Sharpshoal Reef', 0.779, 0.669], ['Clambite Cove', 0.183, 0.805], ['The Salty Shell', 0.405, 0.832], ['Twin Isles', 0.614, 0.828], ['The Pillars', 0.839, 0.813]];
 
 export const SHEETS: Record<Which, MapSheet[]> = {
   hk: [
-    { id: 'hk', name: 'Hallownest', src: `${P}hallownest.webp`, small: `${P}hallownest-s.webp`, w: 4096, h: 2986, credit, sea: '#0d0e11' },
-    { id: 'wp', name: 'White Palace', src: `${P}white-palace.webp`, small: `${P}white-palace-s.webp`, w: 2048, h: 1517, credit, sea: '#0d0e11' },
+    { id: 'hk', name: 'Hallownest', src: `${P}hallownest.webp`, small: `${P}hallownest-s.webp`, w: 4096, h: 2715, credit, sea: '#000', names: HK },
+    { id: 'wp', name: 'White Palace', src: `${P}white-palace.webp`, small: `${P}white-palace-s.webp`, w: 2048, h: 1517, credit: 'Our own plan: the game has no map of the White Palace. Rooms and doors from open randomizer data.', sea: '#0d0e11' },
   ],
   ss: [
-    { id: 'ss', name: 'Pharloom', src: `${P}pharloom.webp`, small: `${P}pharloom-s.webp`, w: 3072, h: 3959, credit, sea: '#0d0e11' },
-    { id: 'ss-sea', name: 'Sea of Sorrow', src: `${P}sea-of-sorrow.webp`, small: `${P}sea-of-sorrow-s.webp`, w: 3072, h: 2363, credit, sea: '#0d0e11' },
+    { id: 'ss', name: 'Pharloom', src: `${P}pharloom.webp`, small: `${P}pharloom-s.webp`, w: 4096, h: 2940, credit, sea: '#000', names: SS },
+    { id: 'ss-sea', name: 'Sea of Sorrow', src: `${P}sea-of-sorrow.webp`, small: `${P}sea-of-sorrow-s.webp`, w: 2924, h: 2986, credit, sea: '#000', names: SEA },
   ],
 };
 export const PINS: Record<Which, MapPin[]> = { hk: rows(hk as Row[]), ss: rows(ss as Row[]) };
@@ -74,6 +79,7 @@ export const KINDS: Record<Which, MapKind[]> = {
 };
 
 export const MAP_SOURCES: Source[] = [
+  ['Hallownest Calculator: the map out of the game’s files, by Albert (MIT)', 'https://github.com/betorzdev/hallownest-calculator'], ['Pharloom Calculator: the same for Silksong, by Albert (MIT)', 'https://github.com/betorzdev/pharloom-calculator'],
   ['Hollow Knight Randomizer: rooms, doors and places (LGPL-2.1)', 'https://github.com/homothetyhk/RandomizerMod'], ['ItemChanger: where each item stands (LGPL-2.1)', 'https://github.com/homothetyhk/HollowKnight.ItemChanger'],
   ['Silksong randomizer: rooms and doors, by Moriko (MIT)', 'https://github.com/BatatVideoGames/silksong-archipelago-randomizer'], ['Silksong randomizer logic, with the Sea of Sorrow rooms', 'https://github.com/zerounit-dev/silksong-rando-ap-logic'],
   ['Silksong Completionist, by Br3zzly and Sai Kishore Komanduri (MIT)', 'https://github.com/br3zzly/silksong-completionist'],

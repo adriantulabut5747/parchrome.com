@@ -294,6 +294,7 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
 - Two rules of equal weight in two style files of one section, where one page leaves a file out of its imports: the build then puts that file last for all of them. Import all of the section's sheets in the same order on every page, then compare pictures of the build with the dev server pixel by pixel. Reading `cssText` back from the build loses rules, don't use it.
 - A key sequence that leaves its last button alone on the next line on phones: count commands taller than one line, in the longest list.
 - A freeze that only shows on the first page of a fresh browser: graphics starting up. Run the page three times, and an approved page cold the same way, before blaming it.
+- Long steps beside a small video: the video ends and the rest of its column is a hole. Run the steps under both columns, and look at the whole card on PC.
 - A button that hides part of a list on phones only ("All 7 videos"): he wants everything shown. Search for it at 390, it is not on PC.
 - One kind's picture on every pin of a map (Hornet on all 32 bosses): each pin shows its own. And a square canvas that stretches a tall picture: fit it, don't fill.
 - A larger original with the same name that shows another thing (three melodies became one cylinder): lay old and new side by side before swapping pictures in bulk.
@@ -312,6 +313,8 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
 - A box sized with `cqw`/`cqh` inside a `container-type: size` whose own height comes from a `min-height` in `cqw`: it measured 0 and the map was gone at 1600 and 1920 only.
   Give the height to the grid row instead, and look again after the last small fix, not before it.
 - Map pins that answer the mouse and not the Enter key (the click is found by its place on the screen, and a key press has none).
+- Ticks read outside the page's own box (`useTicks()` beside `<Page>`, not inside it): they are saved under another name, so the list and the guide disagree. Tick in one place and read the count in the other.
+- A whole group of cards that all say "Hidden": one box with their number and one key to show them.
 
 ## 4. Rate it
 

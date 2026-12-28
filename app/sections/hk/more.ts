@@ -1,5 +1,5 @@
 // Words of the smaller Hollow Knight tools: endings, songs, hard modes, items, fixes.
-import type { Control, Dare, Item, Puzzle, Source, Step } from '~/sections/aaa';
+import type { Clip, Control, Dare, Item, Puzzle, Source, Step } from '~/sections/aaa';
 import type { Which } from './data';
 
 type Ending = { name: string; /** The achievement whose picture it borrows. */ cup?: string; how: string; needs?: string; lose?: string };
@@ -24,19 +24,43 @@ export const ENDING_SOURCES: Source[] = [
   ['Hollow Knight Wiki: endings', 'https://hollowknight.wiki/w/Endings_(Hollow_Knight)'], ['Hollow Knight Wiki: Silksong endings', 'https://hollowknight.wiki/w/Endings_(Silksong)'], ['Steam: Silksong achievements', 'https://steamcommunity.com/stats/1030300/achievements/'], ['PC Gamer: Twisted Bud', 'https://www.pcgamer.com/games/action/silksong-twisted-bud-infestation-operation'],
 ];
 
-export const SONGS: Puzzle[] = [
-  { id: 'song-gate', title: 'The five old bells', answer: 'Ring the bellshrines of lower Pharloom, in any order, then play the Needolin at the Grand Gate.', landmark: 'Each shrine stands on your way through its area', gets: 'The way into the Citadel, past the Last Judge' },
-  { id: 'song-vault', title: 'The Vaultkeeper’s Melody', answer: 'Take the Sacred Cylinder from the dead pontiff in the Whispering Vaults, bring it to Vaultkeeper Cardinius and ask to hear it.', when: 'First. It is the easiest of the three', gets: 'One of the three parts' },
-  { id: 'song-core', title: 'The Architect’s Melody', answer: 'At the top of the Cogwork Core, turn the pieces of four pillars until the lines of the notes run from top to bottom without a break.', landmark: 'The room at the top left, above the spikes', needs: 'Clawline, and the Cogwork Dancers beaten',
-    steps: [['Start at the left pillar', 'Hit a piece to turn it.'], ['Top piece first', 'Turn it until its lines only go down, not up.'], ['Then the ones below', 'Each piece must take over every line that comes from above it.'], ['Bottom piece last', 'Its lines have to end there. A right pillar sinks by itself.'], ['All four down?', 'Stand on the plate in the middle and play the Needolin.']], gets: 'One of the three parts' },
-  { id: 'song-hall', title: 'The Conductor’s Melody', answer: 'Fight your way through the Forum in the High Halls, then play the Needolin for Conductor Ballador.', landmark: 'High Halls, past a long row of fights', when: 'Last. It is the hardest of the three', needs: 'Clawline', gets: 'One of the three parts' },
-  { id: 'song-three', title: 'The Threefold Melody', answer: 'With all three parts, play before the statues at the heart of the Citadel.', gets: 'The lift up to the Cradle and the last boss of Act 2' },
+/** The five shrines: name, its pin on the map, the way there. */
+export const BELLS = [
+  ['The Marrow', 'ss-bench-marrow-shrine', 'Beat the Bell Beast and leave its cave on the right.'],
+  ['Deep Docks', 'ss-bench-docks-shrine', 'Beat Lace and leave her room on the right.'],
+  ['Greymoor', 'ss-bench-greymoor-shrine', 'On the right side, at the top of the house with the birds on its roof. Beat them, then bounce up the balloons.'],
+  ['Shellwood', 'ss-bench-shellwood-shrine', 'On the left side. Climb the tall shaft and go right at its top.'],
+  ['Bellhart', 'ss-bench-widow', 'Beat Widow. The bell is in the same room.'],
+] as const;
+/** `pin` = the key that opens the map: its pin and its words. `more` = a second video, and the words on its key. */
+export type Song = Puzzle & { pin?: readonly [id: string, label: string]; more?: readonly [label: string, clip: Clip] };
+export const SONGS: Song[] = [
+  { id: 'song-gate', title: 'The five old bells', answer: 'Ring the bell in five shrines, in any order. Then talk to the bugs at the Grand Gate and play the Needolin.', gets: 'The way into the Citadel, past the Last Judge',
+    video: { id: 'aTFJamCkQ6U', by: 'Gaming Infection', title: 'All five bells, one after the other' } },
+  { id: 'song-vault', title: 'The Vaultkeeper’s Melody', answer: 'Fetch the Sacred Cylinder from under the Whispering Vaults, bring it to Vaultkeeper Cardinius and play along on the Needolin.', when: 'First. It is the easiest of the three', gets: 'One of the three parts',
+    steps: [['Meet Cardinius', 'He sits by the gramophone in the upper Vaults, right under a bench. Take the Psalm Cylinder at the top right of his room too. Guides disagree on whether he wants that one first.'], ['Beat Trobbio', 'He holds a show on the stage in the lower Vaults. The way on is behind him.'], ['Take the lift on the right', 'Ride it down, call it back up without you, and drop into the hole it leaves.'], ['Find the altar', 'The tunnel leads down into the Underworks and to a door you open with a switch. The Sacred Cylinder lies behind it.'], ['Go back up', 'Give it to Cardinius, let it play and answer with the Needolin.']],
+    video: { id: 'mJG2auXkNKg', by: 'a22orn3y', title: 'The way to the Vaultkeeper’s Melody' }, pin: ['ss-boss-trobbio', 'Trobbio on the map'] },
+  { id: 'song-core', title: 'The Architect’s Melody', answer: 'At the top of the Cogwork Core, turn the pieces of four pillars until the lines of the notes run on from piece to piece.', landmark: 'The room at the top left, above the spikes', needs: 'Clawline, and the Cogwork Dancers beaten', gets: 'One of the three parts',
+    steps: [['Hit the wheel beside a piece', 'Each hit turns that piece to its next side.'], ['Work from top to bottom', 'Each piece must take over every line that comes down from the one above.'], ['Wait for it to sink', 'A finished pillar goes down by itself and its wheels are gone.'], ['All four down?', 'Stand on the plate in the middle and play the Needolin.']],
+    video: { id: '2XmbUMWfWho', by: 'ConCon', title: 'All four pillars solved' }, pin: ['ss-bench-core', 'Closest bench'], more: ['The climb to the room', { id: 'MUIVy8Pt98U', by: 'Gamerpillar', title: 'The climb to the pillars', end: 233 }] },
+  { id: 'song-hall', title: 'The Conductor’s Melody', answer: 'Win eleven waves of enemies in the Forum of the High Halls, then play the Needolin for Conductor Ballador.', landmark: 'Go down and left inside the High Halls', when: 'Last. It is the hardest of the three', needs: 'Clawline', gets: 'One of the three parts',
+    steps: [['Bring a friend', 'Shakra joins the fight if you bought all her maps and finished the wish Trail’s End. If not, Garmond and Zaza can come, once you won the friendly duel with them.'], ['Get rid of the ghosts', 'The Clawmaidens steal your silk. Break the web in the ceiling of the room above the Forum and they stop coming. The double jump helps to get up there.'], ['Flyers first', 'Keep everyone on one side of the room. If you are cornered, climb the wall and glide over them.'], ['A Choir Clapper, halfway', 'It comes alone. Wait for its charge, then hit back.'], ['Two of them at the end', 'Save your tools for this wave, and never stand between the two.']],
+    video: { id: 'J3zOVMgBDeg', by: 'itzTizzle', title: 'How to get through the Forum' }, pin: ['ss-bench-halls-ventrica', 'Closest bench'], more: ['The fight with Shakra', { id: 'CFrVmKMrTps', by: 'Mr. Creasy', title: 'The Forum with Shakra at your side' }] },
+  { id: 'song-three', title: 'The Threefold Melody', answer: 'With all three parts, play the Needolin before the three statues at the great lift.', landmark: 'The heart of the Cogwork Core, by the room of the Cogwork Dancers', gets: 'The lift up to the Cradle and the last boss of Act 2', pin: ['ss-bench-core', 'Closest bench'] },
 ];
+/** The words of the riddle, how often to hit, and where the bell is. */
+export const REEF_BELLS = [
+  ['Two strikes above the landward isle', 2, 'The bell on the far left, up a mast, near where you arrive.'],
+  ['Three peals beside the highest shell', 3, 'The highest bell, straight above the cove where you take the wish.'],
+  ['One sharp within the spikecrust nest', 1, 'Inside the ball of spikes, between the first two. Bounce on the nets to get there.'],
+  ['Last call at edge where salt beats shore', 1, 'By the water, on the far right.'],
+] as const;
+export const REEF_CLIP: Clip = { id: 'S3eNGFP3k4U', by: 'Perfect Score', title: 'All four bells of the reef' };
 export const SONG_SOURCES: Source[] = [
-  ['Hollow Knight Wiki: Threefold Melody', 'https://hollowknight.wiki/w/Vaultkeeper%27s_Melody'], ['Nintendo Life: route', 'https://www.nintendolife.com/guides/hollow-knight-silksong-progression-guide-recommended-route'], ['Game8: Cogwork Core puzzle', 'https://game8.co/games/Hollow-Knight-Silksong/archives/550059'], ['Silksong Map: Cogwork Core puzzle', 'https://silksongmap.org/cogwork-core-puzzle/'],
-  ['Insider Gaming: the old bells', 'https://insider-gaming.com/hollow-knight-silksong-old-bell/'], ['Game8: bells of Sharpshoal Reef', 'https://game8.co/games/Hollow-Knight-Silksong/archives/649346'], ['Nintendo Life: bells of Sharpshoal Reef', 'https://www.nintendolife.com/guides/hollow-knight-silksong-sea-of-sorrow-chime-puzzle-solution'],
+  ['The Game Slayer: the solved pillars', 'https://thegameslayer.com/guides/cogwork-core-musical-puzzle-solution-in-silksong/'], ['Silksong Map guides: the Vaultkeeper’s Melody', 'https://silksongmap.pages.dev/guides/quests/vaultkeepers-melody'], ['XboxPlay: the Vaultkeeper’s Melody', 'https://xboxplay.games/silksong/how-to-learn-the-vaultkeeper-aposs-melody-in-silksong-67054'], ['Into Indie Games: Whispering Vaults and High Halls', 'https://intoindiegames.com/walkthroughs/hollow-knight-silksong-walkthrough-whispering-vaults-and-high-hall/'], ['AllThings.how: the cylinders', 'https://allthings.how/silksong-psalm-cylinders-where-to-find-all-six-and-what-they-do/'],
+  ['XboxPlay: the Forum', 'https://xboxplay.games/silksong/how-to-beat-high-halls-gauntlet-in-silksong-67241'], ['ScalaCube: High Halls', 'https://scalacube.com/blog/hollow-knight/hollow-knight-silksong-high-halls-full-guide'], ['Silksong Map guides: the Conductor’s Melody', 'https://silksongmap.pages.dev/guides/tutorial/high-halls-conductors-melody'], ['GamerBlurb: Garmond and Zaza', 'https://gamerblurb.com/articles/hollow-knight-silksong-garmond-and-zaza-fight-guide'],
+  ['XboxPlay: the Grand Gate', 'https://xboxplay.games/hollow-knight-silksong/how-to-open-the-grand-gate-in-hollow-knight-silksong-67106'], ['Guides4Gamers: main tasks', 'https://guides4gamers.com/hollow-knight-silksong/pois/main-tasks/'], ['Game8: bells of Sharpshoal Reef', 'https://game8.co/games/Hollow-Knight-Silksong/archives/649346'], ['Postmode: the riddle of the reef', 'https://www.youtube.com/watch?v=d0gv4j4jbqA'],
 ];
-
 export const RUN_SOURCES: Source[] = [
   ['Hollow Knight Wiki: Steel Soul', 'https://hollowknight.wiki/w/Steel_Soul_Mode'], ['PC Gamer: Steel Soul in Silksong', 'https://www.pcgamer.com/games/action/silksong-steel-soul-mode-unlock'], ['Game8: Steel Soul in Silksong', 'https://game8.co/games/Hollow-Knight-Silksong/archives/546597'], ['Hollow Knight Wiki: achievements', 'https://hollowknight.wiki/w/Achievements_%28Hollow_Knight%29'], ['Steam: Silksong achievements', 'https://steamcommunity.com/stats/1030300/achievements/'], ['PC Gamer: the 30 hour achievement', 'https://www.pcgamer.com/games/action/silksong-achievement-suggests-itll-take-at-least-10-hours-longer-to-100-percent-complete-compared-to-hollow-knight-even-for-the-fastest-players/'],
 ];

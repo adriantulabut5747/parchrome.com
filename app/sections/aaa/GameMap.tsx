@@ -11,7 +11,7 @@ import { useTicks } from './store';
 import { Fold, forgetScroll, Icon, isCalm, Key, matches, None, Search, Seg, to, useEdges } from './ui';
 import { Peek, VideoAt, type Clip } from './VideoAt';
 
-export interface MapSheet { id: string; name: string; /** The picture, up to 4096 wide. */ src: string; /** The same at about 1024 wide: shown at once, and on its own until somebody zooms in. */ small?: string; /** Size of `src` in pixels. */ w: number; h: number; credit: string; href?: string; /** The colour around the picture. */ sea?: string; /** Opens filling the box, as near to this point as the edges allow, and not as the whole picture with bars around it. For pictures that are small on a phone. */ fill?: { x: number; y: number }; /** The id of the sheet this is another look of (streets for satellite): it shows the same pins. */ as?: string }
+export interface MapSheet { id: string; name: string; /** The picture, up to 4096 wide. */ src: string; /** The same at about 1024 wide: shown at once, and on its own until somebody zooms in. */ small?: string; /** Size of `src` in pixels. */ w: number; h: number; credit: string; href?: string; /** The colour around the picture. */ sea?: string; /** Opens filling the box, as near to this point as the edges allow, and not as the whole picture with bars around it. For pictures that are small on a phone. */ fill?: { x: number; y: number }; /** Names written over the picture. The fourth value marks a small place: its name comes when you zoom in. */ names?: readonly (readonly [name: string, x: number, y: number, small?: number])[]; /** The id of the sheet this is another look of (streets for satellite): it shows the same pins. */ as?: string }
 export interface MapKind { id: string; name: string; /** A filled path in a 24 by 24 box. */ d: string; /** The pin's colour; the icon on it is white. */ color: string; /** Switched on when the page opens. */ on?: boolean; /** One line under the list: what they are for. */ about?: string; /** The address of a small colored picture of it, used in place of the white icon in the list and on the pins. */ icon?: string; /** A video that shows what one looks like: its preview stands over the list. */ look?: Clip }
 export interface MapPin {
   id: string; kind: string; /** Its sheet; the first one when left out. */ sheet?: string; /** 0 to 1 from the left and from the top of the picture. */ x: number; y: number;
@@ -63,7 +63,7 @@ export function GameMap({ sheets, kinds, pins, most }: { sheets: readonly MapShe
   const live = useRef({ shown, picked, has: t.has, kindOf, sheet });
   live.current = { shown, picked, has: t.has, kindOf, sheet };
   const radius = () => clamp(5 + (view.current.z / fit() - 1) * 2.4, 5, 13);
-  const redraw = useRef(() => {});
+  const redraw = useRef(() => {}), family = useRef('');
   const paint = useCallback(() => {
     frame.current = 0;
     const c = canvas.current, g = c?.getContext('2d'), { w, h } = size.current;
@@ -72,7 +72,17 @@ export function GameMap({ sheets, kinds, pins, most }: { sheets: readonly MapShe
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.fillStyle = sheet.sea ?? '#0d0e11'; g.fillRect(0, 0, w, h);
     if (pic) { g.imageSmoothingQuality = 'high'; g.drawImage(pic, v.x, v.y, sheet.w * v.z, sheet.h * v.z); }
-    const r = radius();
+    const near = v.z / fit();
+    const r = radius(), names = () => {
+      if (!sheet.names) return;
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(0,0,0,.82)'; g.lineWidth = 4;
+      for (const [name, x, y, small] of sheet.names) {
+        if (small ? near < 2.4 : w < 560 && near < 1.5) continue; // no room for them yet
+        g.font = `600 ${small ? 12 : clamp(10 + near * 2, 12, 17)}px ${family.current ||= getComputedStyle(c).fontFamily}`; g.fillStyle = small ? '#d3d6dd' : '#fff';
+        const X = v.x + x * sheet.w * v.z, Y = v.y + y * sheet.h * v.z; g.strokeText(name, X, Y); g.fillText(name, X, Y);
+      }
+    };
+    if (r >= 8.5) names(); // over the pins while those are only dots, under them once they show a picture
     const draw = (p: MapPin, big: boolean) => {
       const x = v.x + p.x * sheet.w * v.z, y = v.y + p.y * sheet.h * v.z, R = (big ? Math.max(r + 5, 15) : r) * (kindOf[p.kind].icon && r >= 8.5 ? 1.2 : 1);
       if (x < -30 || y < -30 || x > w + 30 || y > h + 30) return;
@@ -87,6 +97,7 @@ export function GameMap({ sheets, kinds, pins, most }: { sheets: readonly MapShe
       g.globalAlpha = 1;
     };
     for (const p of shown) if (p.id !== picked) draw(p, false);
+    if (r < 8.5) names();
     const top = shown.find(p => p.id === picked); if (top) draw(top, true);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- reads live.current
   const dirty = useCallback(() => { frame.current ||= requestAnimationFrame(paint); }, [paint]);

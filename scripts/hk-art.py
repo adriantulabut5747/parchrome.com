@@ -1,5 +1,5 @@
 """Hollow Knight's and Silksong's own pictures, made small for the pages: public/aaa/hollow-knight/art/<id>.webp.
-python -I scripts/hk-art.py <folder with the collected pictures>
+python -I scripts/hk-art.py <folder with the collected pictures> [folder with the two calculators (scripts/hk-map.py) = only the bosses]
 A boss, charm, ability, tool or crest is named after its pin on the map. The art is Team Cherry's; the folders it was collected
 from: Szymekk8461/hallownest-tracker-v1, iamwyza/HollowKnightRandomizerTracker (MIT), br3zzly/silksong-completionist (MIT), silksongwiki.com."""
 import json, re, sys
@@ -40,11 +40,27 @@ def make(src, name, size, square=False):
 
 pins = {g: json.loads((ROOT / f'app/sections/hk/map-{g}.json').read_text(encoding='utf8')) for g in ('hk', 'ss')}
 bosses = {'hk': index(SZ / 'bosses'), 'ss': index(PH / 'bosses')}
-ODD = {'boss-hornet-1': 'hornetprotector', 'boss-hornet-2': 'hornetsentinel', 'boss-watcher-knights': 'watcherknight', 'boss-grey-prince-zote': 'greyprincezotecircle', 'ss-boss-lace-2': 'lace2'}
+ODD = {'boss-hornet-1': 'hornetprotector', 'boss-hornet-2': 'hornetsentinel', 'boss-watcher-knights': 'watcherknight', 'boss-grey-prince-zote': 'greyprincezotecircle', 'ss-boss-lace-2': 'lace2', 'boss-soul-warrior-2': 'soulwarrior', 'boss-radiance': 'radiance', 'boss-nightmare-king': 'nightmareking', 'boss-zote': 'zotecircle', 'boss-oblobbles': 'oblobble', 'ss-boss-moss-mother-2': 'mossmother', 'ss-boss-moss-mother-3': 'mossmother', 'ss-boss-skull-tyrant-2': 'skulltyrant', 'ss-boss-savage-beastfly-2': 'savagebeastfly2'}
 OUT.mkdir(parents=True, exist_ok=True)
 for g, d in bosses.items():
     for p in pins[g]:
         if p['kind'] == 'boss': save(d.get(ODD.get(p['id'], key(p['name']))) or (SZ / 'hunters-journal/Pale_Lurker.png' if p['id'] == 'boss-pale-lurker' else RAW / 'sscomp/src/assets/journal/Craggler.png'), p['id'], 150)
+
+# bosses with no place on the map: most of them fight only in Godhome
+for id, f in {'oro-mato': 'Brothers_Oro_&_Mato_Icon', 'sheo': 'Paintmaster_Sheo_Icon', 'sly': 'Great_Nailsage_Sly_Icon', 'winged-nosk': 'Winged_Nosk_Icon', 'sisters-of-battle': 'Sisters_of_Battle_Icon', 'pure-vessel': 'Pure_Vessel_Icon', 'absolute-radiance': 'Absolute_Radiance_Icon'}.items(): save(SZ / f'bosses/{f}.png', id, 150)
+save(RAW / 'sscomp/src/assets/journal/Huge_Flea.png', 'ss-boss-huge-flea', 150)
+save(RAW / 'try/zheyuanzhou__Hollow-Knight-Resources/Bestiary Sprites/bestiary__0002_grimmkin_tall_portrait.png', 'grimmkin', 150)
+
+# the whole figure from the game's own journal, for the top of each boss guide: public/aaa/hollow-knight/boss/<id>.webp
+if len(sys.argv) > 2:
+    CALC, FIG = Path(sys.argv[2]), OUT.parent / 'boss'; FIG.mkdir(exist_ok=True)
+    HE, SE = CALC / 'betorzdev_hallownest-calculator/assets/enemies', CALC / 'betorzdev_pharloom-calculator/assets/journal/art'
+    HF = {'hornet-1': 'hornet-protector', 'hornet-2': 'hornet-sentinel', 'collector': 'the-collector', 'radiance': 'the-radiance', 'zote': 'zote-the-mighty', 'soul-warrior-2': 'soul-warrior', 'grimmkin': 'grimmkin-nightmare', 'nightmare-king': 'nkg'}
+    SF = dict(x.split(':') for x in 'moss-mother:mossbone_mother moss-mother-2:mossbone_mother moss-mother-3:mossbone_mother bell-beast:bone_beast lace:lace lace-2:lace fourth-chorus:song_golem savage-beastfly:bone_flyer_giant savage-beastfly-2:bone_flyer_giant sister-splinter:splinter_queen skull-tyrant:skull_king skull-tyrant-2:skull_king moorwing:vampire_gnat widow:spinner_boss great-conchflies:coral_conch_driller_giant raging-conchfly:coral_conch_driller_giant last-judge:last_judge phantom:phantom cogwork-dancers:clockwork_dancer trobbio:trobbio trobbio-2:tormented_trobbio forebrothers:dock_guard_thrower unravelled:conductor_boss lugoli:roachkeeper_chef father-flame:wisp_pyre_effigy groal:swamp_shaman craggler:roof_crab voltvyrm:zap_core_enemy first-sinner:first_weaver broodmother:slab_fly_broodmother second-sentinel:song_knight silk:silk_boss bell-eater:giant_centipede lost-garmond:garmond crawfather:crawfather zango:blue_assistant watcher:coral_warrior_grey palestag:cloverstag_white clover-dancers:clover_dancer gurr:bone_hunter_trapper pinstress:pinstress_boss seth:seth nyleth:flower_queen karmelita:hunter_queen khann:coral_king abersham:gull_boss plasmalax:blueblood_whale dreadclaw:pirate_boss_kelp blueblood:pirate_boss plasmidia:blueblood_angel shakra:shakra garmond-and-zaza:garmond_zaza summoned-saviour:abyss_mass lost-lace:lost_lace huge-flea:giant_flea'.split())
+    for id in [p['id'] for p in pins['hk'] if p['kind'] == 'boss'] + 'oro-mato sheo sly winged-nosk sisters-of-battle pure-vessel absolute-radiance grimmkin'.split():
+        n = id.removeprefix('boss-'); save(HE / f'{HF.get(n, n)}.png', '../boss/' + id, 440)
+    for n, f in SF.items(): save(SE / f'name_{f}.webp', '../boss/ss-boss-' + n, 440)
+    jobs.shutdown(); print(len(list(FIG.glob('*.webp'))), 'figures; missing:', missing); sys.exit()
 
 # which numbered file is which charm, 1 to 40: matched against the named, smaller pictures of the first folder
 CHARM = '1 0 27 2 18 8 22 24 25 20 19 7 17 13 14 31 30 16 4 3 5 21 9 10 11 33 26 32 29 34 6 15 12 23 28 - 37 38 39 40_4'.split()

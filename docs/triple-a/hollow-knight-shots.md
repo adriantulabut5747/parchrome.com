@@ -8,11 +8,6 @@ Put a picture in `app/sections/aaa/shots/hollow-knight/` with the file name belo
 |---|---|
 | `sea-start` | The wall by Fleatopia, before you break it. |
 | `seafarer-crest` | The hidden way up at the top of Scourer’s Fort. |
-| `judge-reach` | The gate and the bench closest to it. |
-| `judge-one` | The slam, at the moment you can heal. |
-| `judge-two` | The spin with the fire. |
-| `judge-end` | Where to stand for the last blast. |
-| `judge-bring` | The Magma Bell in your tools. |
 | `song-gate` | The Grand Gate with the Needolin playing. |
 | `song-vault` | Vaultkeeper Cardinius. |
 | `song-core` | All four pillars solved. This is the one that helps most: guides disagree on the turns, so the page has none. |
