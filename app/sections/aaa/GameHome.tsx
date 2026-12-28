@@ -1,29 +1,29 @@
 // The lobby of every Triple A game, each in its own colours: the banner with the cover, the shops, the facts and a quiet
-// clip of the game, what a PC needs at the foot of the first screen, then the story, the gallery, the tools, the guides and
-// the achievements. Its words and numbers are in each section's home.json, its pictures in public/aaa/home/<key>/.
+// clip of the game, what a PC needs at the foot of the first screen, then the story, all pages as posters, the gallery
+// and the achievements. Its words and numbers are in each section's home.json, its pictures in public/aaa/home/<key>/.
 import './aaa.css';
 import './home.css';
 import { startTransition, useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react';
-import { gameNav } from '~/shell/nav';
+import { gameNav, type NavPage } from '~/shell/nav';
 import { withBase } from '~/shell/paths';
 import { day } from './Checked';
 import { HomeGallery, pic, type Roll } from './HomeGallery';
-import type { GuideCard } from './Lobby';
 import SHOPS from './shops.json';
-import { fullRows, wall } from './slide';
+import { inRow } from './slide';
 import { Game } from './store';
 import { Icon, isCalm, Mark, Seg, Sources, to, type Source } from './ui';
 
 type Pair = [value: string, what: string];
 type Spot = [x: number, y: number, size: number];
 export interface HomeGame {
-  /** Its folder of pictures. */ key: string; name: string; /** Its short name on the switch of a series. */ tab?: string;
+  /** Its folder of pictures. */ key: string; name: string; /** Its short name, on the switch of a series and over its pages. */ tab?: string;
   genre: string; year: string; modes: string; by: string; about: [string, string][]; stores: [shop: string, name: string, what: string, href: string][];
   story: string[]; facts: Pair[]; hours: number[]; languages: number; controller: string;
   /** Lowest and recommended. */ specs: Record<string, string[]>; build?: string; dx?: number;
   /** The part of the clip to keep, in %: on a PC, on a phone. */ look: number[]; /** Its colour, and the tone of the ground. */ accent: string; tint: string;
   /** Name, length, YouTube's id. */ clips: string[][]; photos: string[]; /** The map's line, and how far down its picture to look. */ map?: [string, number]; /** How far down side.webp to look where it is wide and low (phones, tablets), in %; 4 if left out. */ side?: number;
-  /** The size of cups.webp, and the achievements in it: name, share of players, place. */ sheet: number[]; cups: [string, number, number, number, number][]; /** Which of those pictures stands for a tool. */ icons: Record<string, Spot>;
+  /** The size of cups.webp, and the achievements in it: name, share of players, place. */ sheet: number[]; cups: [string, number, number, number, number][];
+  /** The posters of its pages, p/<page>.webp by the last word of the address: how far across to look in %. A page that isn't here gets one of the photos. */ art?: Record<string, number>;
 }
 
 /** Loads a picture and unpacks it, so it can be shown without a wait. */
@@ -36,24 +36,14 @@ function Cup({ g, at: [x, y, s] }: { g: HomeGame; at: Spot }) {
 }
 const Head = ({ g, children }: { g: HomeGame; children: string }) => <header className="tga-h"><h2>{children}</h2><i /><img src={pic(g.key, 'em')} alt="" loading="lazy" /></header>;
 const List = ({ rows }: { rows: string[][] }) => <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
-/** A grid whose last row is always full; `first` = the first card takes the empty places, otherwise the last one. */
-const Rows = ({ name, n, min, gap, first = false, children }: { name: string; n: number; min: number; gap: number; first?: boolean; children: ReactNode }) => (
-  <div className="tga-row"><style dangerouslySetInnerHTML={{ __html: fullRows('.' + name, n, min, gap, first) }} /><div className={`tga-grid ${name}${first ? ' is-first' : ''}`}>{children}</div></div>
-);
 
 // ---------- the banner ----------
 
-/** The clip behind the banner, or the photo picked in the row under it. The next one lies over the last until it is fully in. */
-function Film({ g, photo, go, state }: { g: HomeGame; photo: string; go: boolean; state: (on: boolean) => void }) {
-  const [films, set] = useState([{ n: 0, g, photo }]), top = films.at(-1)!;
-  if (top.g !== g || top.photo !== photo) set([...films.slice(-1), { n: top.n + 1, g, photo }]);
-  return (
-    <div className="tga-art">{films.map(f => {
-      const done = () => set(l => l.filter(x => x.n >= f.n));
-      return f.photo ? <img key={f.n} className="is-new" src={pic(f.g.key, f.photo)} alt="" decoding="sync" onAnimationEnd={done} />
-        : <Clip key={f.n} g={f.g} fade={f.n > 0} go={go} state={f === top ? state : undefined} done={done} />;
-    })}</div>
-  );
+/** The clip behind the banner. The next game's lies over the last one until it is fully in. */
+function Film({ g, go, state }: { g: HomeGame; go: boolean; state: (on: boolean) => void }) {
+  const [films, set] = useState([{ n: 0, g }]), top = films.at(-1)!;
+  if (top.g !== g) set([...films.slice(-1), { n: top.n + 1, g }]);
+  return <div className="tga-art">{films.map(f => <Clip key={f.n} g={f.g} fade={f.n > 0} go={go} state={f === top ? state : undefined} done={() => set(l => l.filter(x => x.n >= f.n))} />)}</div>;
 }
 function Clip({ g, fade, go, state, done }: { g: HomeGame; fade: boolean; go: boolean; state?: (on: boolean) => void; done: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
@@ -79,15 +69,15 @@ function Needs({ g, end }: { g: HomeGame; end: ReactNode }) {
   const [at, set] = useState<'0' | '1'>('0'), [touched, touch] = useState(false);
   return (
     <section className={'tga-need' + (touched ? ' is-live' : '')} aria-label="What your PC needs">
-      <header><h2>What your PC needs</h2><Seg label="Which list" items={[['0', 'Minimum'], ['1', 'Recommended']] as const} value={at} pick={v => { touch(true); set(v); }} />{end}</header>
-      <ul aria-live="polite">{Object.entries(PART).map(([k, d]) => { const [a, b] = part(g, k, +at); return <li key={k}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg><div><span>{k}</span><p key={a + b}><b>{a}</b><small>{b}</small></p></div></li>; })}</ul>
+      <div><h2>What your PC needs</h2><Seg label="Which list" items={[['0', 'Minimum'], ['1', 'Recommended']] as const} value={at} pick={v => { touch(true); set(v); }} /></div>
+      <ul aria-live="polite">{Object.entries(PART).map(([k, d]) => { const [a, b] = part(g, k, +at); return <li key={k}><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{k}</span><p key={a + b}><b>{a}</b><small>{b}</small></p></li>; })}</ul>
+      {end}
     </section>
   );
 }
 
 function Banner({ g, games, pick, picked, roll }: { g: HomeGame; games: HomeGame[]; pick?: (key: string) => void; picked: string; roll: Roll }) {
-  const box = useRef<HTMLElement>(null), [seen, see] = useState(false), [stop, setStop] = useState(false), [runs, setRuns] = useState(false);
-  const [asked, ask] = useState({ g, file: '' }), [shown, show] = useState(asked), photo = asked.g === g ? asked.file : '', big = shown.g === g ? shown.file : '', go = seen && !stop && !big;
+  const box = useRef<HTMLElement>(null), [seen, see] = useState(false), [stop, setStop] = useState(false), [runs, setRuns] = useState(false), go = seen && !stop, on = go && runs;
   const first = useRef(g), turned = useRef(false); if (g !== first.current) turned.current = true; // the words slide in when the game changes, not as the page opens
   useEffect(() => {
     const calm = matchMedia('(prefers-reduced-motion: reduce)'), obey = () => setStop(calm.matches || !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData);
@@ -95,18 +85,10 @@ function Banner({ g, games, pick, picked, roll }: { g: HomeGame; games: HomeGame
     const eye = new IntersectionObserver(([e]) => see(e.isIntersecting), { threshold: 0.1 }); eye.observe(box.current!);
     return () => { eye.disconnect(); calm.removeEventListener('change', obey); };
   }, []);
-  // the key answers at once, the photo comes when it is unpacked
-  useEffect(() => {
-    let live = true;
-    void (asked.file ? unpack(pic(asked.g.key, asked.file)) : Promise.resolve()).then(() => live && show(asked));
-    return () => { live = false; };
-  }, [asked]);
-  const clips = Math.max(1, 8 - g.photos.length); // eight in the row: the trailer and seven photos, or both trailers where there are fewer photos
   const trailer = (c: string) => <button type="button" className={'aa-key tga-tr ' + c} onClick={() => roll.current?.()}><Icon n="play" /><span>Watch the trailer</span><small>{g.clips[0][1]}</small></button>;
-  const on = go && runs && !photo;
   return (
     <header className="tga-ban" ref={box} data-turned={turned.current || undefined}>
-      <div className="tga-back" /><Film g={g} photo={big} go={go} state={setRuns} />
+      <div className="tga-back" /><Film g={g} go={go} state={setRuns} />
       <div className="tga-body">
         {games.length > 1 && <Seg className="tga-pickg" label="Which game" items={games.map(x => [x.key, x.tab ?? x.name] as const)} value={picked} pick={k => pick?.(k)} />}
         <div className="tga-say" key={g.key}>
@@ -119,30 +101,52 @@ function Banner({ g, games, pick, picked, roll }: { g: HomeGame; games: HomeGame
           {trailer('is-phone')}
         </div>
       </div>
-      <div className="tga-strip" role="group" aria-label="Trailer and photos" key={g.key}>
-        {g.clips.slice(0, clips).map(([name], i) => <button key={name} type="button" aria-label={'Watch the trailer: ' + name} title={name} onClick={() => roll.current?.(i)}><img src={pic(g.key, `t${i + 1}-s`)} alt="" width="360" height="203" loading="lazy" decoding="async" /><Icon n="play" /></button>)}
-        {g.photos.slice(0, 8 - clips).map((name, i) => { const file = String(i + 1), at = photo === file; return <button key={name} type="button" aria-pressed={at} aria-label={'Photo: ' + name} title={name} onPointerEnter={() => void unpack(pic(g.key, file))} onClick={() => ask({ g, file: at ? '' : file })}><img src={pic(g.key, file + '-s')} alt="" width="360" height="203" loading="lazy" decoding="async" /></button>; })}
-      </div>
       <Needs g={g} end={trailer('is-pc')} />
-      <button type="button" className="tga-stop" aria-label={on ? 'Pause the video' : 'Play the video'} title={on ? 'Pause the video' : 'Play the video'} onClick={() => { ask({ g, file: '' }); setStop(on); if (on) setRuns(false); }}><Icon n={on ? 'pause' : 'play'} /></button>
+      <button type="button" className="tga-stop" aria-label={on ? 'Pause the video' : 'Play the video'} title={on ? 'Pause the video' : 'Play the video'} onClick={() => { setStop(on); if (on) setRuns(false); }}><Icon n={on ? 'pause' : 'play'} /></button>
     </header>
   );
 }
 
 // ---------- under it ----------
 
-/** Every achievement at once, rarest first. */
-const Cups = ({ g }: { g: HomeGame }) => (
-  <section className="tga-sec tga-in" aria-label="Achievements">
-    <Head g={g}>Achievements, rarest first</Head>
-    <div className="tga-row"><style dangerouslySetInnerHTML={{ __html: wall('.tga-cups', g.cups.length, 118, 10) }} />
-      <ul className="tga-cups">{g.cups.map(([name, share, x, y, s]) => <li key={name}><Cup g={g} at={[x, y, s]} /><div><b>{share}%</b><span>{name}</span></div></li>)}</ul>
-    </div>
-  </section>
-);
+/** Every page of the game: the map and the tools on top, the archive as posters, the resources as low tiles. */
+function Pages({ g, base, groups }: { g: HomeGame; base: string; groups: { name: string; pages: NavPage[] }[] }) {
+  const of = (name: string) => groups.find(x => x.name === name)?.pages ?? [], tools = of('Tools'), res = of('Resources'), all = [...tools, ...of('Archive')];
+  // how many share its row on a wide page, a narrower one, a tablet and a phone: home.css picks one
+  const row = (i: number, n: number, ...most: number[]) => Object.fromEntries(most.map((m, k) => ['--k' + k, inRow(i, n, m)])) as CSSProperties;
+  const poster = (t: NavPage, i: number, list: NavPage[]) => { const id = t.link!.split('/').pop()!, x = g.art?.[id]; return <a key={t.link} className="tga-po" style={row(i, list.length, list.length > 14 ? 8 : 7, 4, list === tools ? 4 : 3, 2)} {...to(t.link!)}><img src={pic(g.key, x === undefined ? (all.indexOf(t) % g.photos.length) + 1 + '-m' : 'p/' + id)} alt="" loading="lazy" decoding="async" style={{ objectPosition: `${x ?? 50}% 50%` }} /><span><b>{t.name}</b>{t.sub}</span></a>; };
+  return (
+    <section className="tga-sec tga-in" aria-label="All pages">
+      <Head g={g}>{`All ${g.tab ?? g.name} pages`}</Head>
+      <div className="tga-all">
+        <div className={'tga-first' + (g.map ? '' : ' is-low')}>{g.map && <a className="tga-po is-map" {...to(base + '/map')}><img src={pic(g.key, 'map')} alt="" loading="lazy" decoding="async" style={{ objectPosition: `50% ${g.map[1]}%` }} /><span><span><b>Map</b>{g.map[0]}</span><i className="aa-key"><Icon n="map" />Open</i></span></a>}{tools.map(poster)}</div>
+        <div className="tga-rest">{of('Archive').map(poster)}</div>
+        <div className="tga-res">{res.map((t, i) => <a key={t.link} style={row(i, res.length, 7, 3, 2, 1)} {...to(t.link!)}><Mark svg={t.icon} /><span><b>{t.name}</b>{t.sub}</span></a>)}</div>
+      </div>
+    </section>
+  );
+}
 
-function Below({ g, home, guides, skip, roll }: { g: HomeGame; home: string; guides: readonly GuideCard[]; skip: readonly string[]; roll: Roll }) {
-  const tools = !g.map ? [] : (gameNav[home.slice(1)]?.groups ?? []).find(x => x.name === 'Tools')?.pages.filter(p => p.link && !p.soon && !skip.includes(p.link)) ?? [];
+const TIERS = [[0, 5, 'Under 5%', 26], [5, 10, '5 to 10%', 19], [10, 20, '10 to 20%', 13], [20, 40, '20 to 40%', 8], [40, 101, '40% and up', 4]] as const;
+/** Every achievement at once, by how many players have it. The picked one is named on top. */
+function Cups({ g }: { g: HomeGame }) {
+  const [at, set] = useState(0), [name, share, x, y, s] = g.cups[at];
+  return (
+    <section className="tga-sec tga-in" aria-label="Achievements">
+      <Head g={g}>{`${g.cups.length} achievements`}</Head>
+      <div className="tga-cups">
+        <header><Cup g={g} at={[x, y, s]} /><div><b>{name}</b>Players on Steam who have it</div><strong>{share}%</strong></header>
+        {TIERS.map(([from, end, label, deep]) => { const list = g.cups.map((c, i) => [c, i] as const).filter(([c]) => c[1] >= from && c[1] < end); return list.length > 0 && <div key={label} className="tga-tier" style={{ '--deep': deep + '%' } as CSSProperties}><h3>{label}<small>{list.length} of them</small></h3>
+          <ul>{list.map(([c, i]) => <li key={c[0]}><button type="button" aria-pressed={i === at} aria-label={`${c[0]}, ${c[1]}% of players`} onClick={() => set(i)} onFocus={() => set(i)} onPointerEnter={e => e.pointerType === 'mouse' && set(i)}><Cup g={g} at={[c[2], c[3], c[4]]} />{c[1]}%</button></li>)}</ul></div>; })}
+      </div>
+    </section>
+  );
+}
+
+const GROUPS = ['Resources', 'Tools', 'Archive'];
+function Below({ g, home, skip, roll }: { g: HomeGame; home: string; skip: readonly string[]; roll: Roll }) {
+  const own = gameNav[`${home.slice(1)}/${g.key}`], base = own ? `${home}/${g.key}` : home; // a series where each game has a menu of its own
+  const groups = !g.map && !own ? [] : ((own ?? gameNav[home.slice(1)])?.groups ?? []).filter(x => GROUPS.includes(x.name)).map(x => ({ name: x.name, pages: x.pages.filter(p => p.link && !p.soon && p.link !== base + '/map' && !skip.includes(p.link)) }));
   const [hours, all] = g.hours, numbers = [...g.facts, [hours + ' hours', 'to finish the story'], [all + ' hours', 'to do everything'], [g.languages + ' languages', 'on Steam'], ['Controller', g.controller + ' support']];
   return (
     <>
@@ -150,16 +154,8 @@ function Below({ g, home, guides, skip, roll }: { g: HomeGame; home: string; gui
         <Head g={g}>About the game</Head>
         <div className="tga-about"><img src={pic(g.key, 'side')} alt="" loading="lazy" decoding="async" style={{ '--sy': (g.side ?? 4) + '%' } as CSSProperties} /><div><div>{g.story.map(p => <p key={p}>{p}</p>)}</div><dl>{numbers.map(([v, k]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div></div>
       </section>
-      <section className="tga-sec" aria-label="Gallery"><div className="tga-in"><Head g={g}>Gallery</Head></div><HomeGallery g={g} roll={roll} /></section>
-      {tools.length > 0 && <section className="tga-sec tga-in" aria-label="Tools">
-        <Head g={g}>Tools</Head>
-        <a className="tga-map" {...to(home + '/map')}><img src={pic(g.key, 'map')} alt="" loading="lazy" decoding="async" style={{ objectPosition: `50% ${g.map![1]}%` }} /><span><b>Map</b>{g.map![0]}</span><i className="aa-key"><Icon n="map" />Open</i></a>
-        <Rows name="tga-tools" n={tools.length} min={236} gap={12}>{tools.map(t => <a key={t.link} {...to(t.link!)}>{g.icons[t.name] ? <Cup g={g} at={g.icons[t.name]} /> : <Mark svg={t.icon} className="tga-cup" />}<span><b>{t.name}</b>{t.sub}</span></a>)}</Rows>
-      </section>}
-      {guides.length > 0 && <section className="tga-sec tga-in" aria-label="Guides">
-        <Head g={g}>Guides</Head>
-        <Rows name="tga-guides" n={guides.length} min={250} gap={14} first>{guides.map((x, i) => <a key={x.href} {...to(x.href)}><img src={withBase(i ? x.img : x.img.replace('-s.webp', '.webp'))} alt="" loading="lazy" decoding="async" /><span><b>{x.title}</b>{x.sub}</span></a>)}</Rows>
-      </section>}
+      {groups.length > 0 && <Pages g={g} base={base} groups={groups} />}
+      <section className="tga-sec tga-in" aria-label="Gallery"><Head g={g}>Gallery</Head><HomeGallery g={g} roll={roll} /></section>
       <Cups g={g} />
     </>
   );
@@ -167,10 +163,10 @@ function Below({ g, home, guides, skip, roll }: { g: HomeGame; home: string; gui
 
 export interface GameHomeProps {
   /** The games of this section, the picked one, and what the switch does. */ games: HomeGame[]; at?: string; pick?: (key: string) => void;
-  /** The section's address: "/gta-5". */ home: string; guides: (key: string) => readonly GuideCard[]; /** Tools of the other game only. */ skip?: (key: string) => readonly string[];
+  /** The section's address: "/gta-5". */ home: string; /** Pages of the other game only. */ skip?: (key: string) => readonly string[];
   /** The day the facts were read, and where. */ checked: string; sources: (key: string) => readonly Source[];
 }
-export function GameHome({ games, at = games[0].key, pick, home, guides, skip, checked, sources }: GameHomeProps) {
+export function GameHome({ games, at = games[0].key, pick, home, skip, checked, sources }: GameHomeProps) {
   const next = games.find(x => x.key === at) ?? games[0], [g, setG] = useState(next), [low, setLow] = useState(next), roll = useRef<Roll['current']>(null), tapped = useRef(false);
   // the switch answers at once; the banner turns when its two pictures are in, and the page below once the banner has turned
   useEffect(() => {
@@ -188,7 +184,7 @@ export function GameHome({ games, at = games[0].key, pick, home, guides, skip, c
         <div className="aa is-lobby tga" style={dress(g)}>
           <Banner g={g} games={games} picked={next.key} pick={k => { tapped.current = true; pick?.(k); }} roll={roll} />
           <div key={low.key} style={dress(low)} className="tga-low">
-            <Below g={low} home={home} guides={guides(low.key)} skip={skip?.(low.key) ?? []} roll={roll} />
+            <Below g={low} home={home} skip={skip?.(low.key) ?? []} roll={roll} />
             <p className="tga-src">Pictures and trailers: {low.by}, from Steam and the makers’ own pages. Achievement numbers and PC needs: Steam, <time dateTime={checked}>{day(checked)}</time>. Hours: averages from HowLongToBeat and game sites, rounded.</p>
           </div>
           <Sources list={sources(low.key)} />

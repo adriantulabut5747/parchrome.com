@@ -86,7 +86,7 @@ const rare = (RARE as unknown as [id: string, kind: string, sheet: string, x: nu
 // The gestures. The two that came with a pre-order have no place, and O Mother is learned at the pin of its own puzzle.
 export type Move = [id: string, kind: string, sheet: string | null, x: number, y: number, name: string, how: string, good?: string | null, more?: [string, string] | null];
 const moves = (MOVES as unknown as Move[]).filter(m => m[2]).map(([id, kind, sheet, x, y, name, how, good, more]): MapPin => ({ id, kind, sheet: sheet!, x, y, name, how: how + '.', gets: 'The gesture ' + name + (good ? (/[!?]$/.test(name) ? ' ' : '. ') + good : ''), more: more ?? undefined }));
-const beat = (p: MapPin): MapPin => (p.kind === 'legend' ? { ...p, more: item(p.name) } : BEAT[p.id] ? { ...p, more: ['The whole fight, move by move', '/elden-ring/guides/' + BEAT[p.id]] } : p);
+const beat = (p: MapPin): MapPin => (p.kind === 'legend' ? { ...p, more: item(p.name) } : BEAT[p.id] ? { ...p, more: ['The whole fight, move by move', '/elden-ring/tools/bosses#' + BEAT[p.id]] } : p);
 const ALL = [...(RAW as MapPin[]).map(p => beat(typeof p.gets === 'string' && p.gets.includes('¦') ? { ...p, gets: hush(p.gets) } : p)), ...gear, ...books, ...rare, ...moves];
 
 // The part of the game a pin is in: what its own row says, or the part of the grace its words name, or else of the nearest

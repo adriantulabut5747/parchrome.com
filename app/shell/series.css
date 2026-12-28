@@ -1,0 +1,19 @@
+/* A menu that holds several games (series.ts): every icon wears the colour of the one that is on, on PC and on phones.
+   --gc: that colour, for line icons. --gf: the filter that brings a painted icon to it. */
+html body .in-series :is(.sp-pic, .sp-kpic, .pn-pic:not(.is-game)) { filter: var(--gf); }
+html body .in-series :is(.sp-pic, .sp-kpic, .pn-pic).is-svg { color: var(--gc); }
+
+@media (min-width: 971px) {
+  /* the panel's head: the game's own art in place of the small icon, so the name is not the only thing that changes */
+  html body .in-series .sp-id { position: relative; overflow: hidden; isolation: isolate; font-size: 16px; text-shadow: 0 1px 6px var(--sb-base); }
+  html body .sp-id > img:not(.sp-id-pic) { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; mask-image: linear-gradient(90deg, transparent 38%, #000 80%); animation: sp-art 0.4s var(--lb-ease); }
+  @keyframes sp-art { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { html body .sp-id > img { animation: none; } }
+  html body .sp-id small { display: block; margin-top: 4px; font: 500 11.5px/1.2 'Sora', sans-serif; color: #b3b7bf; }
+}
+@media (max-width: 970px) {
+  html body .pn-cover small { font-size: 13px; font-weight: 500; line-height: 1.3; color: #dfe1e6; }
+  /* the bottom bar's icons are grey until picked; here they keep their colour, since it says which game this is */
+  html body .in-series .pn-key > img { filter: var(--gf); opacity: 0.8; }
+  html body .in-series .pn-key.is-on > img { opacity: 1; }
+}

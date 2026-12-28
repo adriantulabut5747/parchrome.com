@@ -100,5 +100,5 @@ type GuideProps = Omit<PageProps, 'game' | 'checked' | 'xboxName' | 'children' |
 /** A Ghost of Tsushima guide. `sources` are places in data/sources.json's guides list. */
 export const GotGuide = ({ checked = CHECKED, sources: n, className = '', ...p }: GuideProps) => <Guide game={GOT} checked={checked} xboxName={XBOX} className={('got-page ' + className).trim()} sources={sources(n.map(i => SRC.guides[i]))} {...p} />;
 
-/** A link inside this game: <Go href="guides/lethal">, with the site's base path on the test site. */
+/** A link inside this game: <Go href="tools/stances">, with the site's base path on the test site. */
 export const Go = ({ href, children }: { href: string; children: ReactNode }) => <a {...to(href.startsWith('/') || href.startsWith('http') ? href : `${HOME}/${href}`)}>{children}</a>;

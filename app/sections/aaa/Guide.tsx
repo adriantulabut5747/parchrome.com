@@ -2,7 +2,7 @@
 // get the page's type, and any shared part (PuzzleCard, Missable, VideoAt, Btn) fits between them.
 import type { ReactNode } from 'react';
 import { withBase } from '~/shell/paths';
-import { Page, type PageProps } from './ui';
+import { Fold, Page, type PageProps } from './ui';
 
 export interface GuidePart { id: string; title: string; body: ReactNode; /** A painted icon beside the title: its address. */ icon?: string; /** A wide official picture under the title. */ pic?: string }
 const sign = (icon?: string) => icon && <img src={withBase(icon)} alt="" width="48" height="48" decoding="async" />;
@@ -17,4 +17,20 @@ export const Guide = ({ parts, lead, after, ...page }: Omit<PageProps, 'children
     </div>
     {after}
   </Page>
+);
+
+const Body = ({ p }: { p: GuidePart }) => <section>{p.pic && <img className="aa-part-p" src={withBase(p.pic)} alt="" loading="lazy" decoding="async" />}{p.body}</section>;
+/** A guide inside another page: its short answer, then its parts, each closed until you open it. */
+export const Parts = ({ parts, lead }: { parts: readonly GuidePart[]; lead?: ReactNode }) => (
+  <div className="aa-read is-in">
+    {lead && <div className="aa-lead">{lead}</div>}
+    {parts.map(p => <Fold key={p.id} id={p.id} title={p.icon ? <span className="aa-fold-i">{sign(p.icon)}{p.title}</span> : p.title}><Body p={p} /></Fold>)}
+  </div>
+);
+/** The same, all of it open under small titles: for a guide that is itself inside one closed part. */
+export const Told = ({ parts, lead }: { parts: readonly GuidePart[]; lead?: ReactNode }) => (
+  <div className="aa-read is-in">
+    {lead && <div className="aa-lead">{lead}</div>}
+    {parts.map(p => <div key={p.id} className="aa-told"><h3>{sign(p.icon)}{p.title}</h3><Body p={p} /></div>)}
+  </div>
 );

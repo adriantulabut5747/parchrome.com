@@ -1,10 +1,10 @@
 // Easiest S rank route (V): add up your score, then the simplest path for each of the 50 missions, with ticks.
 import { useState } from 'react';
-import { Icon, Missable, None, Search, Seg, matches, useTicks } from '~/sections/aaa';
+import { Icon, Missable, None, Search, Seg, matches, useTicks, Section } from '~/sections/aaa';
 import { MgPage, src } from '../core';
 import { MISSIONS, RUNS, SCORE, type Run } from '../data/missions';
 import { Done, Lines } from '../parts';
-import { Ico, Sec, Tips } from '../signs';
+import { Ico, Tips } from '../signs';
 
 const RANKED = MISSIONS.filter(m => m.run !== 'none'), id = (n: number) => 's-' + n, GOAL = 130000;
 export const SCORE_ICO: Record<string, string> = { traces: 'ghost', perfect: 'no-alert', kills: 'hand', alerts: 'guard', retries: 'again' };
@@ -30,23 +30,23 @@ export function SRank() {
   const rows = MISSIONS.filter(m => (!run || m.run === run) && (!land || m.land === land) && matches([m.n, m.name, m.needs].join(' '), q));
   return (
     <MgPage only="v" title="S rank routes" art="v7" at="50% 35%" intro="Every S rank needs 130,000 points, and speed gives most of them. Here is the simplest way through each mission, and the gear that stops you at an A." sources={SRANK_SOURCES}>
-      <Sec id="score" title="Add it up" by="Miller" say="The same bonuses count in every mission that has a rank. Tick what you can manage.">
+      <Section id="score" title="Add it up" sub="The same bonuses count in every mission that has a rank. Tick what you can manage.">
         <Score />
         <p className="aa-note mg-gap">The time bonus is the big one, but the game never shows its table. Not using Reflex Mode adds a little more: sources say 5,000 or 10,000. Each alert takes points away.</p>
-      </Sec>
-      <Sec id="cap" title="Gear that stops you at an A">
+      </Section>
+      <Section id="cap" title="Gear that stops you at an A">
         <Missable title="Leave these at home" before="you start an S rank run">Using one once is enough. The text of each item says so in red.</Missable>
         <ul className="mg-chips mg-gap">{([['Stealth Camouflage', 'stealth'], ['Infinity Bandana', 'bandana'], ['Parasite Suit', 'suit'], ['Chicken Hat', 'cap'], ['Fire support', 'fire'], ['Helicopter attack support', 'heli'], ['D-Walker’s Fulton Ballista', 'crossbow']] as const).map(([x, n]) => <li key={x}><Ico n={n} />{x}</li>)}</ul>
         <p className="aa-note mg-gap">One guide also names the Raiden and Cyborg Ninja suits. The door gun of your own helicopter is fine.</p>
-      </Sec>
-      <Sec id="missions" title="Every mission" ico="stopwatch" say="Don’t hunt S ranks on your first run. Later you own better gear and can skip every scene.">
+      </Section>
+      <Section id="missions" title="Every mission" sub="Don’t hunt S ranks on your first run. Later you own better gear and can skip every scene.">
         <div className="aa-tools"><Search what="a mission or gear" value={q} set={setQ} /><Seg label="Kind of run" items={[['', 'All'], ['quiet', 'Unseen'], ['fast', 'Fast'], ['loud', 'Fight']] as const} value={run} pick={setRun} /></div>
         <div className="mg-bar"><Seg label="Where" items={[['', 'Everywhere'], ['afg', 'Afghanistan'], ['afr', 'Africa']] as const} value={land} pick={setLand} /></div>
         <Done n={RANKED.filter(m => t.has(id(m.n))).length} of={RANKED.length} what="S ranks" />
         {rows.length ? <div className="mg-two"><Lines list="s-rank" items={rows.map(m => ({ id: id(m.n), name: (m.n ? m.n + '. ' : '') + m.name, ico: RUN_ICO[m.run], tag: RUNS[m.run], fixed: m.run === 'none', text: <>{m.how}{m.needs && <span className="mg-how"> Take: {m.needs}.</span>}</> }))} /></div>
           : <None clear={() => { setQ(''); setRun(''); setLand(''); }}>No mission fits that.</None>}
-      </Sec>
-      <Sec id="rules" title="What makes it easy">
+      </Section>
+      <Section id="rules" title="What makes it easy">
         <Tips tips={[
           ['Skip every scene', 'The clock keeps running while you watch.', 'film'],
           ['Break the radars first', 'Destroy the anti-air radars in free roam. Then your helicopter lands inside the base.', 'dish'],
@@ -55,7 +55,7 @@ export function SRank() {
           ['Turn Reflex Mode off', 'It is in the options. You keep the bonus and stop leaning on it.', 'clock'],
           ['Guards learn', 'Many headshots bring helmets, many nights bring night vision. Send your Combat Unit out to destroy their supplies.', 'soldier'],
         ]} />
-      </Sec>
+      </Section>
     </MgPage>
   );
 }

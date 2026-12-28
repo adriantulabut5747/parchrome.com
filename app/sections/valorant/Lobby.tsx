@@ -112,7 +112,7 @@ function Banner(live: Parameters<typeof Strip>[0]) {
 
 // ---------- every page ----------
 const GROUPS = gameNav.valorant.groups!.filter(g => g.pages.length);
-const HEADS: Record<string, string> = { Tracker: 'cypher', Database: 'sova', Tools: 'killjoy' }; // who stands on each heading
+const HEADS: Record<string, string> = { Tracker: 'cypher', Archive: 'sova', Tools: 'killjoy' }; // who stands on each heading
 /** An agent's face in the middle of a heading's end. */
 function Face({ slug }: { slug: string }) {
   const { head: [x, y], place } = LOOKS[slug], cut = placeOf(slug);

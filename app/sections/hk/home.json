@@ -85,19 +85,8 @@
       ["Falsehood", 71.1, 478, 2, 64],
       ["Charmed", 76.6, 2, 2, 64]
     ],
-    "icons": {
-      "Bosses": [478, 2, 64],
-      "Charms and Builds": [2, 2, 64],
-      "Abilities": [206, 70, 64],
-      "Path of Pain": [886, 138, 64],
-      "Pantheons": [342, 138, 64],
-      "Endings": [682, 138, 64],
-      "Steel Soul": [70, 206, 64],
-      "What Is It For": [206, 2, 64],
-      "Save Check": [954, 138, 64],
-      "Mods": [342, 206, 64],
-      "Fix My Game": [2, 138, 64],
-      "Save Files": [954, 70, 64]
+    "art": {
+      "save-check": 48, "bosses": 32, "builds": 50, "abilities": 36, "endings": 62, "steel-soul": 42, "items": 52
     },
     "tab": "Hollow Knight",
     "build": "21H1 or newer",
@@ -179,23 +168,9 @@
       ["Bound", 87, 266, 2, 128],
       ["Equipped", 89.5, 2, 2, 128]
     ],
-    "icons": {
-      "Sea of Sorrow": [134, 662, 128],
-      "Bosses": [2, 398, 128],
-      "Last Judge": [926, 266, 128],
-      "Crests": [530, 2, 128],
-      "Charms and Builds": [134, 2, 128],
-      "Songs and Bells": [926, 530, 128],
-      "Wishes": [530, 530, 128],
-      "Abilities": [266, 2, 128],
-      "Reelbugs": [926, 134, 128],
-      "Endings": [662, 662, 128],
-      "Steel Soul": [266, 794, 128],
-      "What Is It For": [2, 134, 128],
-      "Save Check": [926, 662, 128],
-      "Mods": [794, 662, 128],
-      "Fix My Game": [794, 134, 128],
-      "Save Files": [266, 134, 128]
+    "art": {
+      "save-check": 62, "bosses": 36, "builds": 20, "abilities": 52, "songs": 50, "wishes": 47, "reelbugs": 50, "endings": 56,
+      "steel-soul": 52, "items": 62
     },
     "tab": "Silksong",
     "build": "21H1 or newer",

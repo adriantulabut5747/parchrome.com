@@ -1,7 +1,8 @@
 // The save check: the checklist of both games, ticked from the visitor's own save on their own device, or by hand.
-import { mapLink, Paste, SaveCheck, Section, type SaveGroup } from '~/sections/aaa';
+import { mapLink, Parts, Paste, SaveCheck, Section, type SaveGroup } from '~/sections/aaa';
 import { check, GROUPS } from './check';
 import { HK, type Which } from './data';
+import { INSIDE } from './guide-texts';
 import { HkPage, useWhich } from './HkPage';
 import { PINS } from './mapData';
 import { REELBUGS } from './reelbugs';
@@ -39,15 +40,16 @@ const groups = (which: Which): SaveGroup[] => GROUPS[which].map(g => ({
 const LIST: Record<Which, SaveGroup[]> = { hk: groups('hk'), ss: groups('ss') };
 
 export function SaveCheckPage() {
-  const tabs = useWhich(), [which] = tabs;
+  const tabs = useWhich(), [which] = tabs, sum = INSIDE[which === 'hk' ? '112-percent' : '107-percent'];
   return (
-    <HkPage tabs={tabs} title="Save check" intro="Pick your save and see what you still miss for 112% or 107%. On a console, tick it by hand." sources={SAVE_SOURCES} noButtons noSpoilers>
+    <HkPage tabs={tabs} title="Save check" intro="Pick your save and see what you still miss for 112% or 107%. On a console, tick it by hand." sources={[...SAVE_SOURCES, ...sum.sources]} noButtons noSpoilers>
       <Section id="check" title="What you have" sub={which === 'hk' ? 'Everything that counts for 112%, then all 46 grubs and the pale ore. The ticks are the same as on the map.' : 'Everything that counts for 100%, then the 7% of Sea of Sorrow, the fleas, bosses, lockets, keys and 60 reelbugs. The ticks are the same as on the map.'}>
         <SaveCheck key={which} groups={LIST[which]} read={reader(which)} accept=".dat" where={<>
           <p>The number in the name is your save slot: user1.dat is the first one.</p>
           {SAVE_PLACES[which].map(([name, path]) => <Paste key={name} tag={name} text={path} />)}
         </>} />
       </Section>
+      <Section id="percent" title={which === 'hk' ? 'What makes 112%' : 'What makes 107%'} sub={which === 'hk' ? '100% is the game as it came out. The other 12% come from the free expansions.' : 'The game gives you 100%. Sea of Sorrow adds 7%, and no achievement needs them.'}><Parts key={which} parts={sum.parts} /></Section>
     </HkPage>
   );
 }

@@ -164,8 +164,25 @@ export interface PageProps {
   /** The middle key's name where the game is not on Xbox: "Xbox controller on PC". */ xboxName?: string;
   /** For a game's own styles. */ className?: string; children: ReactNode;
 }
+/** An address that names a closed part (#farm) opens it and what it sits in. The old guide addresses on Netlify bring the name
+ *  as ?go=farm, because a redirect there can't hold a hash. */
+function useOpenPart() {
+  useEffect(() => {
+    const u = new URL(location.href), go = u.searchParams.get('go');
+    if (go) { u.searchParams.delete('go'); u.hash = go; history.replaceState(history.state, '', u); }
+    const open = (late?: unknown) => {
+      const id = decodeURIComponent(location.hash.slice(1)), el = document.getElementById(id); let shut = false;
+      if (id && !el && late !== true) t = window.setTimeout(open, 250, true); // the other game of the page comes a moment later
+      for (let d = el?.closest('details'); d; d = d.parentElement?.closest('details')) if (!d.open) shut = d.open = true;
+      if (el && (shut || go || late === true)) el.scrollIntoView({ block: 'start' });
+    };
+    let t = 0; open(); addEventListener('hashchange', open);
+    return () => { clearTimeout(t); removeEventListener('hashchange', open); };
+  }, []);
+}
 /** Every Triple A page: the banner, the bar with your buttons, spoilers and the date, the page, its sources. */
 export function Page({ game, checked, sources = [], title, icon, intro, art, top, hero, noButtons, noSpoilers, xboxName, className = '', children }: PageProps) {
+  useOpenPart();
   return (
     <Game.Provider value={game}>
       <div className="coc-content">

@@ -9,6 +9,7 @@ data/cr/
 public/*
 # edited here, so kept
 !public/*.css
+!public/_redirects
 tests/tmp/
 __pycache__/
 

@@ -27,7 +27,7 @@ export const HK_MODS: Mod[] = [
 export const HK_PACKS: ModPack[] = [
   { id: 'friends', name: 'Play with friends', line: 'See each other, share the travel points and play tag when you are bored.', mods: ['hkmp', 'hkmp-tag', 'benchwarp', 'qol'], clashes: 'Everyone needs the same mods and the same version. Leave boss mods out while you play together.' },
   { id: 'random', name: 'Random run', line: 'The whole game again, with everything somewhere else.', mods: ['benchwarp', 'qol', 'rando', 'randomap'], clashes: 'Don’t add Pale Court or other mods that put new items into the world. Start a new save for it.' },
-  { id: 'relaxed', name: 'Relaxed', line: 'For the story and the world, with less walking and less pain.', mods: ['compass', 'benchwarp', 'qol', 'easy', 'notches', 'saves'], clashes: 'Nothing we know of. Leave Randomizer 4 out if you want your things where the maps show them.' },
+  { id: 'relaxed', name: 'Relaxed', line: 'For the story and the world, with less walking and less pain.', mods: ['compass', 'benchwarp', 'qol', 'easy', 'notches', 'saves'], clashes: 'We know of nothing that breaks this pack. Leave Randomizer 4 out if you want your things where the maps show them.' },
   { id: 'bosses', name: 'New bosses', line: 'You beat everything? Not this.', mods: ['palecourt', 'mantisgods', 'quirrel', 'hpbar'], clashes: 'Mantis Gods changes the Mantis Lords for good while it is on. Turn it off if you still have to beat them.' },
 ];
 export const HK_MOD_SOURCES: Source[] = [['The official mod list', 'https://github.com/hk-modding/modlinks'], ['Lumafly', 'https://github.com/TheMulhima/Lumafly'], ['Hollow Knight Modding API', 'https://github.com/hk-modding/api']];

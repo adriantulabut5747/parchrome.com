@@ -1,7 +1,7 @@
 import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Bayle = () => (
-  <BossGuide slug="bayle" boss="b2054390800" level="Scadutree Blessing 14 or more" next={['messmer', 'blessings', 'last-dlc-boss']}
+  <BossGuide slug="bayle" boss="b2054390800" level="Scadutree Blessing 14 or more"
     intro="Bring the right sword and the loudest helper in the game."
     lead={<p><b>In short:</b> get the Dragon-Hunter’s Great Katana on the way up, call Igon, and hit the head. When fire and lightning grow on his back, stay close.</p>}
     extra={[{ id: 'way', icon: 'areas', title: 'The way up', body: <ol>

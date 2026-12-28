@@ -8,13 +8,19 @@ const list = (file: string): { path: string }[] => JSON.parse(fs.readFileSync(`a
 // (good for search engines and a fast first paint), then React takes over
 // in the browser. No server runs. Addresses not in the list get the app
 // shell and show the not-found page.
+/** Assassin's Creed: each game's own pages.json, and its Resources, Tools and Archive once they hold a page (sections/ac/pages.ts). */
+const ac = () => ['black-flag', 'shadows', 'mirage', 'valhalla', 'odyssey'].flatMap(g => {
+  const pages: { slug: string; group: string }[] = JSON.parse(fs.readFileSync(`app/sections/ac/${g}/pages.json`, 'utf8'));
+  return [...new Set(pages.map(p => p.group.toLowerCase() + '/')), ...pages.map(p => p.slug)].map(p => ({ path: `/assassins-creed/${g}/${p}` }));
+});
+
 export default {
   appDirectory: 'app',
   ssr: false,
   // GitHub Pages serves the repo under /parchrome.com/; set BASE_PATH for that build.
   basename: process.env.BASE_PATH || '/',
   prerender: {
-    paths: () => [...list('pages'), ...list('added')].map(p => p.path), // old pages + new React pages (app/legacy/allPages.ts)
+    paths: () => [...list('pages'), ...list('added'), ...ac()].map(p => p.path), // old pages + new React pages (app/legacy/allPages.ts)
     concurrency: 4, // pages share one thread and get 10 seconds each: at 8, a busy computer ran out of time and the build failed
   },
 } satisfies Config;

@@ -1,6 +1,6 @@
 [
   {
-    "key": "gta",
+    "key": "gta", "tab": "GTA V",
     "name": "Grand Theft Auto V",
     "genre": "Action, Adventure",
     "year": "2013",
@@ -99,20 +99,10 @@
       ["Off the Plane", 74.3, 138, 138, 64],
       ["Welcome to Los Santos", 81.9, 2, 2, 64]
     ],
-    "icons": {
-      "Heist Planner": [682, 2, 64],
-      "Rare Cars": [2, 138, 64],
-      "Secrets": [138, 70, 64],
-      "Cheats": [138, 206, 64],
-      "Missions": [70, 70, 64],
-      "Murder Mystery": [206, 70, 64],
-      "Stock Market": [818, 70, 64],
-      "Mods": [954, 206, 64],
-      "Can I Run It": [886, 206, 64],
-      "Fix My Game": [818, 206, 64],
-      "Save Check": [342, 206, 64],
-      "Save Files": [70, 274, 64],
-      "What Is It For": [2, 206, 64]
+    "art": {
+      "heists": 52, "stocks": 30, "save-check": 50, "cheats": 38, "rare-cars": 42, "secrets": 42, "murder-mystery": 68, "missions": 36,
+      "items": 18, "endings": 62, "collectibles": 84, "stunt-jumps": 58, "rampages": 62, "stores": 62, "gold-medals": 46, "achievements": 30,
+      "epsilon": 30
     },
     "map": ["Every collectible, car and secret, on the real map.", 50]
   }

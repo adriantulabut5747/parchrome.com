@@ -32,7 +32,7 @@ test('60 reelbugs, and tips only for bosses that exist', async () => {
 test('every page has its address, its menu line, its search line and its route', () => {
   const menu = nav.groups.flatMap(g => [g.link, ...g.pages.map(p => p.link)]), search = read('app/data/search.json'), routes = read('app/routes.ts');
   assert.deepEqual(new Set(menu), paths);
-  for (const p of paths) { assert.ok(p.endsWith('/tools/') || search.includes(`"link": "${p}"`), 'search: ' + p); assert.ok(routes.includes(`route('${p.replace(/^\/|\/$/g, '')}'`), 'route: ' + p); }
+  for (const p of paths) { assert.ok(search.includes(`"link": "${p}"`), 'search: ' + p); assert.ok(routes.includes(`route('${p.replace(/^\/|\/$/g, '')}'`), 'route: ' + p); }
   for (const x of added) assert.ok(x.title && x.description && x.description.length > 40 && !/undefined/.test(x.title + x.description), x.path);
   assert.equal(new Set(added.map(x => x.title)).size, added.length);
 });
@@ -44,10 +44,18 @@ test('every link goes somewhere', () => {
     for (const m of s.matchAll(/at="((?:tools|guides)\/[a-z0-9-]+)/g)) assert.ok(paths.has('/hollow-knight/' + m[1]), `${f}: ${m[1]}`);
   }
 });
-test('18 guides, each with its pictures, and a banner for every page', () => {
-  const ids = [...one('guide-texts.tsx').matchAll(/\n {2}\{ id: '([^']+)'/g)].map(m => m[1]), pic = p => fs.existsSync(url('public/aaa/hollow-knight/' + p + '.webp'));
-  assert.equal(ids.length, 18);
-  for (const id of ids) { assert.ok(paths.has('/hollow-knight/guides/' + id), id); assert.ok(pic('cards/' + id), id); }
+test('a banner for every page, and the game’s own picture for everything on a wall', async () => {
+  const pic = p => fs.existsSync(url('public/aaa/hollow-knight/' + p + '.webp'));
+  const { CHARMS, TOOLS } = await import('../app/sections/hk/charms.ts'), { ITEMS, WISH_KIND, DOES, pinArt } = await import('../app/sections/hk/more.ts'), { REELBUGS } = await import('../app/sections/hk/reelbugs.ts');
+  const slug = s => s.toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-'), art = id => assert.ok(pic('art/' + id), 'picture: ' + id);
+  for (const p of [...hk, ...ss]) { const id = pinArt(p); if (id) art(id); else assert.ok(!['boss', 'ability', 'tool', 'charm', 'crest', 'key'].includes(p.kind) || p.id.startsWith('white-'), p.id); }
+  CHARMS.forEach((_, i) => art('charm-' + (i + 1)));
+  for (const g of ['hk', 'ss']) for (const x of ITEMS[g]) { art(`item-${g === 'ss' ? 'ss-' : ''}${slug(x.name)}`); assert.ok(x.kind, x.name); }
+  for (const [name] of Object.values(REELBUGS).flat()) art('ss-reelbug-' + slug(name));
+  for (const k of Object.values(WISH_KIND)) art('quest-' + k);
+  assert.deepEqual(new Set(Object.keys(TOOLS)), new Set(ss.filter(p => p.kind === 'tool').map(p => p.id.slice(8))));
+  for (const p of [...hk, ...ss]) if (p.kind === 'ability') assert.ok(p.gets || DOES[p.id], 'what it does: ' + p.id);
+  for (const id of Object.keys(WISH_KIND)) assert.ok(pins.has('ss-wish-' + id), id);
   for (const p of paths) if (p !== '/hollow-knight/') assert.ok(pic('banners/' + p.replace(/\/$/, '').split('/').pop()), p);
   for (const p of ['hero-hk', 'hero-ss', 'hero-hk-phone', 'hero-ss-phone']) assert.ok(pic(p), p);
 });

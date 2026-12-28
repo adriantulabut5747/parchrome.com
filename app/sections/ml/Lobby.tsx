@@ -86,7 +86,7 @@ const stars = (r: Rank): { name: string; i: number; line: string }[] => { const 
   { name: 'Hero Roulette', i: banned, line: `Let it pick, unless it picks ${H[banned].n}.` },
 ]; };
 const thumb = (link = '') => articles.articles.find(a => link === `/articles/${a.game}/${a.id}`)?.image;
-const HEADS: Record<string, string> = { Meta: 'Gusion', Database: 'Lunox', Tools: 'Dori' }; // the hero on each group's heading
+const HEADS: Record<string, string> = { Meta: 'Gusion', Archive: 'Lunox', Tools: 'Dori' }; // the hero on each group's heading
 // Dori and her three favourites are the phone's (phone.css); on a PC they only repeated the cards above and the list below.
 const Tools = ({ rank }: { rank: Rank }) => (
   <section className="mb-sec" id="tools" aria-labelledby="dpT">

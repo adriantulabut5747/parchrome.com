@@ -4,12 +4,6 @@
 /* Painted icons, faces, and the line under a title that somebody says */
 .mg-ic { width: 40px; height: 40px; }
 .mg-face { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: #1b1c17; box-shadow: 0 0 0 2px var(--lb-edge), 0 0 0 3px rgba(255, 255, 255, .1), 0 4px 10px rgba(0, 0, 0, .5); }
-.mg-say { display: flex; align-items: center; gap: 14px; max-width: 680px; margin-top: 6px; }
-.mg-say > img { flex: none; width: 50px; height: 50px; }
-.mg-say > .mg-ic { width: 46px; height: 46px; }
-.mg-say > span { position: relative; padding: 9px 15px 10px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-box); box-shadow: var(--lb-shadow); font-size: 14.5px; line-height: 1.5; color: #d6d8dd; text-wrap: pretty; }
-.mg-say > span::before { position: absolute; top: 50%; left: -7px; width: 10px; height: 10px; margin-top: -5px; border: solid var(--lb-edge); border-width: 0 0 2px 2px; background: var(--lb-box); content: ''; transform: rotate(45deg); clip-path: polygon(0 0, 0 100%, 100% 100%); }
-.mg-say b { margin-right: 8px; font: 800 12px/1 'Sora', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--lb-red-text); }
 
 /* The map: a note under the board, and what the board can't show */
 .mg-mapnote { max-width: 72ch; margin-top: 14px; }

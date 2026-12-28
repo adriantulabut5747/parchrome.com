@@ -1,20 +1,25 @@
-// The Tekken lobby. Tekken 8 and Tekken 7 are different games, so a switch in the banner changes the whole page
+// Tekken's Discover page. Tekken 8 and Tekken 7 are different games, so a switch in the banner changes the whole page
 // and their numbers never mix. Law runs it: he has the line under every title.
+// all four, in this order, on every Tekken page: the build keeps the first order it meets
 import './lobby.css';
+import './fighter.css';
+import './pages.css';
 import './phone.css';
-import { useEffect, useState, type CSSProperties } from 'react';
-import { flushSync } from 'react-dom';
+import { useState, type CSSProperties } from 'react';
 import { withBase } from '~/shell/paths';
-import { by, ICONS, LINEUP, NEWEST, pageOf, TOOLS, type Game, type Tool } from './data';
+import { by, by7, iconFor, LINEUP, NEWEST, pageOf, TOOLS, type Game } from './data';
 import { Fighters } from './Fighters';
 import { Highlights } from './Highlights';
+import { GAME } from './kept';
+import { Face, useGame } from './Page';
 import { pic, Section } from './parts';
-import { ComboMaker, Ranks } from './Tools';
 
+/** The fighters at the top of this week's ranked numbers, read at build time (routes/tekken/lobby.tsx). */
+export interface Hot { games: number; day: string; win: [id: string, pct: number][]; pick: [id: string, pct: number][] }
 const MAIN = by.kazuya, NUDGE: Record<string, number> = { king: -7, law: 5, heihachi: -4 }; // moves a face to the middle of its panel, in % of the picture
 
-function Banner({ game, setGame }: { game: Game; setGame: (g: Game) => void }) {
-  const old = game === '7';
+function Banner({ game }: { game: Game }) {
+  const old = game === '7', f = old ? by7.kazuya : MAIN;
   return (
     <header className={'lu' + (old ? ' is-old' : '')}>
       <div className="lu-row" aria-hidden="true">
@@ -22,14 +27,14 @@ function Banner({ game, setGame }: { game: Game; setGame: (g: Game) => void }) {
       </div>
       <div className="lu-in">
         <div>
-          <div className="lu-game" role="group" aria-label="Which Tekken">{(['8', '7'] as const).map(g => <button key={g} type="button" aria-pressed={g === game} onClick={() => setGame(g)}>Tekken <b>{g}</b></button>)}</div>
+          <div className="lu-game" role="group" aria-label="Which Tekken">{(['8', '7'] as const).map(g => <button key={g} type="button" aria-pressed={g === game} onClick={() => GAME.set(g)}>Tekken <b>{g}</b></button>)}</div>
           <h1>{old ? <>The last game. <em>Still played.</em></> : <>Choose your <em>fighter.</em></>}</h1>
         </div>
         <div>
-          {old ? <p>Watch the best of it while its fighters and moves are added.</p> : <p><b>{MAIN.name}</b>{MAIN.style}, {MAIN.n} moves</p>}
+          <p><b>{f.name}</b>{f.style}, {f.n} moves</p>
           <div className="lu-keys">
-            {!old && <a className="tk-key is-red" href={pageOf(MAIN.id)}>See moves</a>}
-            <a className={'tk-key' + (old ? ' is-red' : '')} href="#highlights">Highlights</a>
+            <a className="tk-key is-red" href={pageOf(f.id, game)}>See moves</a>
+            <a className="tk-key" href="#fighters">All fighters</a>
           </div>
         </div>
       </div>
@@ -37,19 +42,14 @@ function Banner({ game, setGame }: { game: Game; setGame: (g: Game) => void }) {
   );
 }
 
-const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
-const here = (link: string) => link.slice(link.indexOf('#')); // the built tools all sit on this page for now
-function Pages({ game }: { game: Game }) {
-  const works = (t: Tool) => !t.soon && (game === '8' || t.both), live = TOOLS.filter(works), rest = TOOLS.filter(t => !works(t)), n = COUNT[live.length] ?? live.length;
+const Tools = ({ game }: { game: Game }) => {
+  const list = TOOLS.filter(t => t.link !== '/tekken/fighters/' && (!t.only || t.only === game));
   return (
-    <Section id="tools" title="Every tool" say={game === '7' ? `${n} of them work for both games. The rest come later.` : `${n} of them work today, right on this page. The rest are being built.`}>
-      <ul className={'pg is-' + game}>
-        {live.map(t => <li key={t.name}><a href={here(t.link!)}><img src={withBase(t.icon)} alt="" width="40" height="40" loading="lazy" /><small>{t.group}</small><b>{t.name}</b><span>{t.sub}</span></a></li>)}
-      </ul>
-      <p className="pg-soon"><b>Coming soon</b>{rest.map(t => <span key={t.name}><img src={withBase(t.icon)} alt="" width="18" height="18" loading="lazy" />{t.name}</span>)}</p>
+    <Section id="tools" title="Every tool" say={`All ${list.length} of them work for Tekken ${game}. New to it? Start with the punish finder.`}>
+      <ul className={'pg is-' + game}>{list.map(t => <li key={t.name}><a href={withBase(t.link)}><img src={withBase(iconFor(game, t.icon))} alt="" width="40" height="40" loading="lazy" /><b>{t.name.replace('derb', 'der\u00adb')}</b><span>{t.sub}</span></a></li>)}</ul>
     </Section>
   );
-}
+};
 
 const Changed = () => (
   <Section id="changed" title="What changed" say="Coming back from Tekken 8? These two will catch you out first.">
@@ -59,39 +59,30 @@ const Changed = () => (
     </div>
   </Section>
 );
+const Ranked = ({ hot }: { hot: Hot }) => {
+  const list = (title: string, rows: Hot['win']) => <article className="tk-box"><h3>{title}</h3><ol>{rows.map(([id, pct], i) => <li key={id}><a href={withBase(`/tekken/matchup?me=${id}`)}><i>{i + 1}</i><Face game="8" id={id} size={44} /><b>{by[id].name}</b><strong>{pct.toFixed(1)}%</strong></a></li>)}</ol></article>;
+  return (
+    <Section id="ranked" title="In ranked this week" say={`I counted ${hot.games.toLocaleString('en-US')} games up to ${hot.day}. Tap one to see who they beat.`}>
+      <div className="hot">{list('Highest win rate', hot.win)}{list('Most picked', hot.pick)}</div>
+      <p className="hot-go"><a className="tk-key" href={withBase('/tekken/win-rates')}>Win rates of all {Object.keys(by).length}</a><a className="tk-key" href={withBase('/tekken/leaderboards')}>The best players</a></p>
+    </Section>
+  );
+};
 const Newest = () => (
   <Section id="new" title="New this year" say="Three joined in 2026. Yujiro Hanma is next, in early 2027.">
-    <div className="nw">{NEWEST.map(([id, since]) => <article key={id} style={{ '--ac': by[id].ac } as CSSProperties}><img src={pic('cut', id)} alt="" width="512" height="512" loading="lazy" /><div><h3>{by[id].name}</h3><p>{since}</p></div></article>)}</div>
-  </Section>
-);
-const Icons = () => (
-  <Section id="icons" title="Move icons" say="The game puts these next to moves. Here is what each one means.">
-    <ul className="ic">{ICONS.map(([k, name, line]) => <li key={k}><img src={pic('icon', k)} alt="" width="46" height="46" loading="lazy" /><p><b>{name}</b>{line}</p></li>)}</ul>
+    <div className="nw">{NEWEST.map(([id, since]) => <a key={id} href={pageOf(id)} style={{ '--ac': by[id].ac } as CSSProperties}><img src={pic('cut', id)} alt="" width="512" height="512" loading="lazy" /><div><h3>{by[id].name}</h3><p>{since}</p></div></a>)}</div>
   </Section>
 );
 
-const ONLY8 = ['#fighters', '#new', '#icons', '#ranks'];
-export function Lobby() {
-  const [game, setGame] = useState<Game>('8'), [q, setQ] = useState('');
-  // The menu links to sections that only Tekken 8 has: from the Tekken 7 side they bring the page back first.
-  // Instant, because the router scrolls to the same place a moment later and would cut a smooth one short.
-  useEffect(() => {
-    const go = () => { if (ONLY8.includes(location.hash)) { flushSync(() => setGame('8')); document.querySelector(location.hash)?.scrollIntoView({ behavior: 'instant' }); } };
-    addEventListener('hashchange', go); return () => removeEventListener('hashchange', go);
-  }, []);
-  const change = (g: Game) => {
-    if (g === '7' && location.hash) history.replaceState(history.state, '', location.pathname + location.search); // so the same menu link works again
-    setGame(g);
-  };
+export function Lobby({ hot }: { hot: Hot }) {
+  const game = useGame(), [q, setQ] = useState('');
   return (
     <div className="tk ph">
-      <Banner game={game} setGame={change} />
+      <Banner game={game} />
       <Highlights key={game} game={game} />
-      <Pages game={game} />
-      {game === '7' && <Changed />}
-      {game === '8' && <Fighters q={q} setQ={setQ} />}
-      <ComboMaker />
-      {game === '8' && <><Newest /><Icons /><Ranks /></>}
+      <Fighters key={'f' + game} game={game} q={q} setQ={setQ} />
+      <Tools game={game} />
+      {game === '8' ? <><Ranked hot={hot} /><Newest /></> : <Changed />}
     </div>
   );
 }

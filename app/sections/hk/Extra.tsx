@@ -1,151 +1,177 @@
-// The pages of the smaller tools. Words in more.ts, charms.ts and fights.ts; places from the map.
+// The Archive's pages and the smaller tools. Words in more.ts and fights.ts; places from the map; the charm screen is Builds.tsx.
 import { useEffect, useState } from 'react';
-import { Challenge, Controls, ItemFor, Missable, PuzzleCard, SaveFiles, Section, Seg, Spoiler, Steps, Tips, type MapPin } from '~/sections/aaa';
-import { Cards, type Card } from './Cards';
-import { CHARM_BUILDS, CHARMS, TOOL_BUILDS } from './charms';
-import type { Which } from './data';
+import { Challenge, Controls, Icon, Key, mapLink, matches, Missable, None, Parts, PuzzleCard, SaveFiles, Search, Section, Seg, Steps, Tips, to, useSpoilers, useTicks, type MapPin } from '~/sections/aaa';
+import { withBase } from '~/shell/paths';
+import { HK, type Which } from './data';
 import { FIGHT, MAIN } from './fights';
-import { HkPage, useWhich } from './HkPage';
+import { INSIDE, LOSE } from './guide-texts';
+import home from './home.json';
+import { Art, HkPage, useWhich } from './HkPage';
 import { act, late, MAP_SOURCES, PINS } from './mapData';
-import { CONTROLS, DARES, ENDINGS, ENDING_SOURCES, FIXES, FIX_SOURCES, ITEMS, ITEM_SOURCES, PAIN, PAIN_SOURCES, PAIN_TIPS, PANTHEONS, PANTHEON_SOURCES, RUN_SOURCES, SONGS, SONG_SOURCES } from './more';
+import { CODE, CONTROLS, DARES, DOES, ENDINGS, ENDING_SOURCES, FIXES, FIX_SOURCES, ITEMS, ITEM_SOURCES, PLAN, RUN_SOURCES, SONGS, SONG_SOURCES, TIMES, WISH_KIND } from './more';
 import { REELBUGS } from './reelbugs';
-import { SAVE_PLACES, SAVE_SOURCES, SEA_PUZZLES } from './toolData';
+import { JUDGE, JUDGE_SOURCES, REEF_BELLS, SAVE_PLACES, SAVE_SOURCES } from './toolData';
+import { Wall, type Thing } from './Wall';
 
 const T = '/hollow-knight/tools/';
 const of = (w: Which, kind: string) => PINS[w].filter(p => p.kind === kind);
-const card = (p: MapPin, x: Partial<Card>): Card => ({ id: p.id, name: p.name, tag: p.also ?? '', where: p.how, needs: p.needs, gets: p.gets, also: p.also, ...x });
+const slug = (n: string) => n.toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-');
+
+/** An achievement's own picture and the share of Steam players who have it. */
+function cup(which: Which, name: string) {
+  const g = home[which === 'hk' ? 0 : 1], [w, h] = g.sheet, [, share, x, y, s] = g.cups.find(c => c[0] === name) as [string, number, number, number, number], pc = (v: number) => +(v * 100).toFixed(3) + '%';
+  return { share, pic: <i className="hk-cup" aria-hidden="true" style={{ backgroundImage: `url(${withBase(`/aaa/home/${which}/cups.webp`)})`, backgroundPosition: `${pc(x / (w - s))} ${pc(y / (h - s))}`, backgroundSize: `${pc(w / s)} ${pc(h / s)}` }} /> };
+}
 
 const DREAM = new Set('boss-elder-hu boss-xero boss-gorb boss-marmu boss-no-eyes boss-galien boss-markoth'.split(' ')), AGAIN = new Set('boss-failed-champion boss-soul-tyrant boss-lost-kin boss-white-defender boss-grey-prince-zote'.split(' '));
-const BOSSES: Record<Which, Card[]> = {
-  hk: of('hk', 'boss').map(p => card(p, { tag: DREAM.has(p.id) ? 'Warrior Dreams' : AGAIN.has(p.id) ? 'In a dream' : 'Bosses', note: MAIN.has(p.id) ? 'Story' : undefined, text: FIGHT[p.id] })),
-  ss: of('ss', 'boss').map(p => { const a = act(p); return card(p, { tag: a, hush: late(p), note: MAIN.has(p.id) ? 'Story' : undefined, text: FIGHT[p.id], href: p.id === 'ss-boss-last-judge' ? ['The whole fight', T + 'last-judge'] : undefined }); }),
+const ACTS = ['Act 1', 'Act 2', 'Act 3', 'Sea of Sorrow'];
+const boss = (p: MapPin, group: string, x: Partial<Thing> = {}): Thing => ({ id: p.id, name: p.name, group, tags: MAIN.has(p.id) ? ['Story'] : [], text: FIGHT[p.id], where: p.how, needs: p.needs, gets: p.gets, also: p.also, ...x });
+const BOSSES: Record<Which, Thing[]> = {
+  hk: of('hk', 'boss').map(p => boss(p, DREAM.has(p.id) ? 'Warrior Dreams' : AGAIN.has(p.id) ? 'In a dream' : 'Bosses')),
+  ss: of('ss', 'boss').map(p => boss(p, act(p), { hush: late(p), href: p.id === 'ss-boss-last-judge' ? ['The whole fight', T + 'bosses#last-judge'] : undefined })).sort((a, b) => ACTS.indexOf(a.group) - ACTS.indexOf(b.group)),
 };
 export function Bosses() {
-  const tabs = useWhich(), [which] = tabs;
+  const tabs = useWhich(), [which] = tabs, hk = which === 'hk';
   return (
-    <HkPage tabs={tabs} title="Bosses" intro="Where each one is, what you need, what you get and how to win." sources={MAP_SOURCES} noButtons>
-      <Section id="bosses" title={which === 'hk' ? 'All bosses on the map' : 'All 46 on the map'} sub={which === 'hk' ? 'Story means you have to beat it to finish the game, or it stands in the usual way. Tick the ones you beat.' : 'The names of later ones stay hidden until you turn spoilers on. Tick the ones you beat.'}>
-        <Cards key={which} cards={BOSSES[which]} what="bosses" done="Beaten" />
+    <HkPage tabs={tabs} title="Bosses" intro={hk ? 'All 32. Tap one to see how to win, where it is and what you get.' : 'All 46. Tap one to see how to win, where it is and what you get.'} sources={hk ? MAP_SOURCES : [...MAP_SOURCES, ...JUDGE_SOURCES]} noButtons noSpoilers={hk}>
+      <Section id="bosses" title="Pick your fight" sub={hk ? 'Story means it stands in the way to the end of the game. The others are up to you.' : 'Story means it stands in the way to the end of the game. Later ones stay hidden until you show them.'}>
+        <Wall key={which} things={BOSSES[which]} what="bosses" done="Beaten" round />
       </Section>
+      {!hk && <Section id="last-judge" title="The Last Judge, step by step" sub="The boss at the gate of the Citadel. Four in ten players on Steam stopped here.">{JUDGE.map((p, i) => <PuzzleCard key={p.id} {...p} shot={p.id} n={i + 1} />)}</Section>}
     </HkPage>
   );
 }
 
-const SPELLS = new Set('spirit soul dive dark wraiths shriek'.split(' ')), ARTS = new Set('cyclone dash-slash great-slash'.split(' ')), SILK = new Set('silkspear thread-storm cross-stitch sharpdart rune-rage pale-nails'.split(' ').map(x => 'ss-' + x));
-const ABILITIES: Record<Which, Card[]> = {
-  hk: of('hk', 'ability').map(p => card(p, { tag: SPELLS.has(p.id) ? 'Spells' : ARTS.has(p.id) ? 'Nail arts' : 'Abilities' })),
-  ss: of('ss', 'ability').map(p => card(p, { tag: SILK.has(p.id) ? 'Silk skills' : 'Abilities', hush: late(p) })),
+const POWERS: Record<Which, readonly (readonly [name: string, sub: string, ids: readonly string[]])[]> = {
+  hk: [['Abilities', 'They open the ways you could not take before. This is the order most people find them in.', 'dash claw heart wings isma shade dream-nail'.split(' ')], ['Spells', 'Three spells, and a stronger one of each.', 'spirit soul dive dark wraiths shriek'.split(' ')], ['Nail arts', 'Hold the attack button, then let go. Each nailmaster teaches you one.', 'cyclone dash-slash great-slash'.split(' ')]],
+  ss: [['Abilities', 'They open the ways you could not take before. This is the order most people find them in.', 'dash drift cling needolin strike clawline fay soar sylphsong everbloom'.split(' ').map(x => 'ss-' + x)], ['Silk skills', 'Strong attacks that cost silk. You carry one at a time.', 'silkspear thread-storm cross-stitch sharpdart rune-rage pale-nails'.split(' ').map(x => 'ss-' + x)]],
 };
+const UPGRADE = new Set(['soul', 'dark', 'shriek', 'shade']);
+function Powers({ which }: { which: Which }) {
+  const t = useTicks(), [all] = useSpoilers(), [shown, show] = useState<readonly string[]>([]);
+  return POWERS[which].map(([name, sub, ids]) => (
+    <Section key={name} id={slug(name)} title={name} sub={sub}><ul className="hk-powers">{ids.map(id => {
+      const p = PINS[which].find(x => x.id === id)!, shut = late(p) && !all && !shown.includes(id), has = t.has(id);
+      return shut ? <li key={id} className="aa-box is-shut"><span className="hk-face"><b>?</b></span><div><h3>Only in Act 3</h3><p>Its name gives away part of the story.</p><Key small icon="eye" onClick={() => show(s => [...s, id])}>Show it</Key></div></li>
+        : <li key={id} id={id} className={'aa-box' + (has ? ' is-done' : '')}><span className="hk-face"><Art id={id} /></span><div>
+          <header><h3>{p.name}</h3>{UPGRADE.has(id) && <span className="aa-tag">Stronger</span>}<button type="button" className="aa-tick" aria-pressed={has} aria-label={`Have it: ${p.name}`} onClick={() => t.toggle(id)}><Icon n="check" /></button></header>
+          <p>{p.gets ?? DOES[id]}</p>
+          <p className="hk-way">{p.how}{p.needs && <> <b>You need:</b> {p.needs}</>}</p>
+          <a className="aa-link" {...to(mapLink(HK, id))}><Icon n="pin" />On the map</a>
+        </div></li>;
+    })}</ul></Section>
+  ));
+}
 export function Abilities() {
   const tabs = useWhich(), [which] = tabs;
   return (
-    <HkPage tabs={tabs} title="Abilities" intro="Every power, in the order most people find it, and how to get there." sources={MAP_SOURCES}>
-      <Section id="abilities" title="All abilities" sub="The way starts at the closest bench. Tick the ones you have."><Cards key={which} cards={ABILITIES[which]} what="abilities" done="Have it" /></Section>
+    <HkPage tabs={tabs} title="Abilities" intro="Every power, what it does and how to get there from the closest bench." sources={MAP_SOURCES} noSpoilers={which === 'hk'}>
+      <Powers key={which} which={which} />
       <Section id="buttons" title="Your buttons" sub="As the game sets them. You can change all of them in its options."><div className="aa-box hk-pad"><Controls key={which} rows={CONTROLS[which]} /></div></Section>
     </HkPage>
   );
 }
 
-const CHARM_CARDS: Card[] = CHARMS.map(([n, does, kind], i) => {
-  const id = i === 35 ? 'white-king' : `charm-${i + 1}`, p = PINS.hk.find(x => x.id === id)!;
-  return card(p, { id: `charm-${i + 1}`, pin: id, name: i === 35 ? 'Kingsoul' : p.name, tag: kind, note: `${n} ${n === 1 ? 'notch' : 'notches'}`, text: does, gets: undefined, where: i === 35 ? 'Two halves: one from the White Lady in Queen’s Gardens, one at the end of the White Palace.' : p.how, href: i === 35 ? ['The other half', '/hollow-knight/map?pin=white-queen'] : undefined });
-});
-const TOOL_CARDS: Card[] = of('ss', 'tool').map(p => card(p, { tag: act(p), hush: late(p), gets: undefined, text: String(p.gets ?? '').startsWith('The tool ') ? undefined : p.gets }));
-const cost = (list: readonly number[]) => list.reduce((s, n) => s + CHARMS[n - 1][0], 0);
-export function Builds() {
+/** One ending: shut, only its blurred picture; open, how to get it. */
+function Ending({ which, n, e }: { which: Which; n: number; e: (typeof ENDINGS)[Which][number] }) {
+  const [all] = useSpoilers(), [one, show] = useState(false), c = cup(which, e.cup ?? e.name);
+  return all || one ? <li className="aa-box hk-end">{c.pic}<div><h3>{e.name}</h3>{!e.cup && <small>Seen by {c.share}% on Steam</small>}<p>{e.how}</p>{e.needs && <p><b>You need:</b> {e.needs}.</p>}{e.lose && <Missable title="Watch out">{e.lose}</Missable>}</div></li>
+    : <li><button type="button" className="aa-box hk-end is-shut" onClick={() => show(true)}>{c.pic}<span><b>Ending {n}</b><small>Tap to see its name and how to get it</small></span><Icon n="eye" /></button></li>;
+}
+export function Endings() {
   const tabs = useWhich(), [which] = tabs, hk = which === 'hk';
   return (
-    <HkPage tabs={tabs} title={hk ? 'Charms and builds' : 'Tools and builds'} intro={hk ? 'What all 40 do, what they cost to wear, where they are, and sets that work together.' : 'Every tool and where it is, and sets that fit a crest.'} sources={[...MAP_SOURCES, ...BUILD_SOURCES[which]]} noButtons noSpoilers={hk}>
-      <Section id="builds" title="Sets that work" sub={hk ? 'You start with 3 notches and end with 11. Swap a charm you don’t have yet for one you do.' : 'A crest decides how many tools of each color fit. Leave out what has no slot yet.'}>
-        <ul className="hk-row">{hk ? CHARM_BUILDS.map(([name, say, list]) => <li key={name} className="aa-box"><h3>{name}</h3><small>{cost(list)} notches</small><p>{say}</p><ul>{list.map(n => <li key={n}>{CHARM_CARDS[n - 1].name}</li>)}</ul></li>)
-          : TOOL_BUILDS.map(([name, crest, say, list]) => <li key={name} className="aa-box"><h3>{name}</h3><small>{crest}</small><p>{say}</p><ul>{list.map(n => <li key={n}>{n}</li>)}</ul></li>)}</ul>
-      </Section>
-      <Section id="all" title={hk ? 'All 40 charms' : 'All tools'} sub="Tick the ones you have. It is the same tick as on the map and in Save Check."><Cards key={which} cards={hk ? CHARM_CARDS : TOOL_CARDS} what={hk ? 'charms' : 'tools'} done="Have it" /></Section>
-    </HkPage>
-  );
-}
-const BUILD_SOURCES = {
-  hk: [['Pindrop: charm costs', 'https://pindrop.gg/hollow-knight/charms'], ['Indie Game Culture: charms', 'https://indiegameculture.com/guides/hollow-knight-charms-guide'], ['Game Rant: charm sets', 'https://gamerant.com/hollow-knight-best-charm-combo-builds/']],
-  ss: [['The Escapist: best crests', 'https://www.escapistmagazine.com/best-crests-hollow-knight-silksong/'], ['Game8: crests', 'https://game8.co/games/Hollow-Knight-Silksong/archives/549953'], ['PCGamesN: tools', 'https://www.pcgamesn.com/hollow-knight-silksong/tools']],
-} as const;
-
-export function Endings() {
-  const tabs = useWhich(), [which] = tabs;
-  return (
-    <HkPage tabs={tabs} title="Endings" intro="Every ending and how to see it. All of it is a spoiler, so tap to open." sources={ENDING_SOURCES} noButtons>
-      <Section id="order" title="Do them in this order"><Tips tips={which === 'hk' ? [['The plain one first', 'One ending is gone for good once you carry a certain charm. Finish the game once before you look for it.'], ['One fight, three endings', 'You can go back in and choose again. The game puts you at the bench before the last fight.'], ['The big one last', 'One ending needs the hardest challenge in the game. You see everything else without it.']] : [['Two are only in Act 2', 'Look at the third card before you start the last part of the story.'], ['The game goes on', 'After the first endings you load your save and stand before the last fight again.'], ['Act 3 is worth it', 'It has new bosses, a new ability and the real ending.']]} /></Section>
-      <Section id="all" title={which === 'hk' ? 'All six' : 'All five'} sub="Tap one to see its name and how to get it."><ul className="hk-row" key={which}>{ENDINGS[which].map((e, i) => <li key={e.name} className="aa-box"><h3>Ending {i + 1}</h3><Spoiler what="How to get it"><h3>{e.name}</h3><p>{e.how}</p>{e.needs && <p><b>You need:</b> {e.needs}.</p>}{e.lose && <div className="hk-gap"><Missable title="Watch out">{e.lose}</Missable></div>}</Spoiler></li>)}</ul></Section>
+    <HkPage tabs={tabs} title="Endings" intro="Every ending, how to see it, and the few things you can lose on the way. All of it stays shut until you tap." sources={ENDING_SOURCES} noButtons>
+      <Section id="all" title={hk ? 'All six' : 'All five'} sub={hk ? 'Do the first one first: it is gone for good once you carry a certain charm. After the last fight you can go back in and choose again.' : 'Look at the third one before you start the last part of the story. After the first endings your save goes on, just before the last fight.'}><ul className="hk-ends" key={which}>{ENDINGS[which].map((e, i) => <Ending key={e.name} which={which} n={i + 1} e={e} />)}</ul></Section>
+      <Section id="lose" title="What you can lose" sub="Very little is ever gone. This is all of it. Charms, tools, crests, masks, grubs and fleas wait for you."><div className="hk-lose">{LOSE[which].map(([title, text, before]) => <Missable key={title} title={title} before={before}>{text}</Missable>)}</div></Section>
     </HkPage>
   );
 }
 
+const [GATE, VAULT, CORE, HALL, THREE] = SONGS;
 export const Songs = () => (
   <HkPage only="ss" title="Songs and bells" intro="The three parts of the Citadel’s song, the pillar puzzle and every bell, answer first." sources={SONG_SOURCES} noButtons noSpoilers>
-    <Section id="songs" title="The song of the Citadel" sub="Most people do them in this order.">{SONGS.map((p, i) => <PuzzleCard key={p.id} {...p} shot={p.id} n={i + 1} tick />)}</Section>
-    <Section id="reef" title="The bells of the reef" sub="From Sea of Sorrow."><PuzzleCard {...SEA_PUZZLES[1]} shot={SEA_PUZZLES[1].id} tick /></Section>
-  </HkPage>
-);
-
-export const Pain = () => (
-  <HkPage only="hk" title="Path of Pain" intro="Four rooms of saws and thorns behind a wall in the White Palace. This is room by room." sources={PAIN_SOURCES} noButtons noSpoilers>
-    <Section id="before" title="Before you go in" sub="It gives you nothing you need. Do it because it is there."><Tips tips={PAIN_TIPS} /></Section>
-    <Section id="rooms" title="Room by room">{PAIN.map(p => <PuzzleCard key={p.id} {...p} shot={p.id} tick />)}</Section>
-  </HkPage>
-);
-
-export const Pantheons = () => (
-  <HkPage only="hk" title="Pantheons" intro="Godhome’s five rows of bosses, in order, and what each one opens." sources={PANTHEON_SOURCES} noButtons>
-    <Section id="in" title="How to get in"><PuzzleCard id="godhome" title="Open Godhome" answer="Take a Simple Key to the coffin in the Junk Pit, west of the Royal Waterways. Take the Godtuner, then use the Dream Nail on the Godseeker who comes out." needs="A Simple Key and the Dream Nail" map="/hollow-knight/map?pin=godtuner" gets="1% for the Godtuner, and 1% for each of the first four pantheons" /></Section>
-    <Section id="four" title="The first four" sub="Ten bosses each, with benches on the way. You only meet bosses you have beaten before.">
-      <ul className="hk-row">{PANTHEONS.map(([name, say, list]) => <li key={name} className="aa-box"><h3>{name}</h3><small>{say}</small><ol>{list.map(b => <li key={b}>{b}</li>)}</ol></li>)}</ul>
+    <Section id="songs" title="The song of the Citadel" sub="First the gate, then the three parts in any order, then the lift. Most people take them like this.">
+      <div className="hk-songs">{[GATE, VAULT, CORE, HALL, THREE].map((p, i) => <PuzzleCard key={p.id} {...p} n={i + 1} tick pic={<span className="hk-glyph">{(p === THREE ? [VAULT, CORE, HALL] : p === GATE ? [] : [p]).map(x => <Art key={x.id} id={x.id} />)}{p === GATE && [1, 2, 3, 4, 5].map(k => <Art key={k} id="item-ss-silver-bell" />)}</span>} />)}</div>
     </Section>
-    <Section id="five" title="Pantheon of Hallownest" sub="All of the above in one go. It counts for an ending, not for the 112%.">
-      <Spoiler what="What changes and who waits at the end"><p>You need Void Heart and the first four pantheons. Hornet’s second fight comes right after Sly, and Galien comes after Broken Vessel. The Mantis Lords come back as the Sisters of Battle and Nosk has wings. The last fight is Absolute Radiance.</p></Spoiler>
-      <div className="hk-gap"><Tips tips={[['Practice in the Hall of Gods', 'Fight one boss at a time, as often as you like.'], ['Bindings help you too', 'Win the first four pantheons with bindings and blue masks wait for you at the resting places of the fifth.'], ['Set your charms for the hard ones', 'You can change them at every bench on the way.']]} /></div>
+    <Section id="reef" title="The bells of the reef" sub="From Sea of Sorrow. Read the riddle first, then hit each bell this often. They show you the way to Scourer’s Fort.">
+      <ol className="hk-bells" aria-label="How often to hit each bell">{REEF_BELLS.map(([name, n, note]) => <li key={name} className="aa-box"><Art id="item-ss-silver-bell" /><b>{n}×</b><strong>{name}</strong>{note && <span>{note}</span>}</li>)}</ol>
     </Section>
   </HkPage>
 );
 
+const ARROW = { up: 'M12 19V5M6 11l6-6 6 6', down: 'M12 5v14M6 13l6 6 6-6', left: 'M19 12H5M11 6l-6 6 6 6', right: 'M5 12h14M13 6l6 6-6 6' } as const;
 export function Runs() {
   const tabs = useWhich(), [which] = tabs, hk = which === 'hk';
   return (
-    <HkPage tabs={tabs} title="Steel Soul and speedruns" intro="One life, or against the clock: the rules, what you get and a plan." sources={RUN_SOURCES} noButtons noSpoilers>
-      <Section id="steel" title="Steel Soul">
-        <PuzzleCard id="steel-soul" title="One life" answer="When you die, the save is gone. No shade, no second try." when={hk ? 'After you finish the game once' : 'After you finish the game once, or right away with a code'} gets={hk ? 'Two achievements: one for finishing, one for 100%' : 'Two achievements: one for finishing, one for 100%. Shell Satchel, a tool that only exists in this mode, lies in Wormways'}
-          steps={hk ? undefined : ['Open Extras in the main menu.', 'Press up, down, up, down, left, right, left, right.', 'The screen flashes white. Start a new game and choose Steel Soul.']} />
-        <div className="hk-gap"><Tips tips={hk ? [['Take the safe order', 'Mask shards, nail upgrades and charms first, bosses after that.'], ['Leave what you don’t need', 'You can finish without the Colosseum and without dreams of bosses.'], ['Dreams don’t kill', 'If you lose inside a dream you just wake up. Warrior Dreams and the fights in Godhome are safe.'], ['Spikes and acid cost one mask', 'Heal before every jump over them.']] : [['Learn the traps first', 'Some benches bite. Look at our map before you sit down.'], ['Get tools early', 'Fractured Mask saves you once between two rests.'], ['Masks before the Citadel', 'Pick up the easy shards of Act 1 before you climb.'], ['Two doors', 'You can enter the Citadel past the Last Judge or past Phantom. Take the one you know better.']]} /></div>
+    <HkPage tabs={tabs} title="Steel Soul and speedruns" intro="One life, or against the clock: how to start, what you get and a plan." sources={RUN_SOURCES} noButtons noSpoilers>
+      <Section id="steel" title="One life" sub={hk ? 'When you die, the save is gone. The mode opens after you finish the game once.' : 'When you die, the save is gone. The mode opens after you finish the game once, or right away with a code.'}>
+        {!hk && <div className="aa-box hk-code"><h3>The code</h3><p>Open Extras in the main menu and press these. The screen flashes white. Then start a new game and choose Steel Soul.</p><ol aria-label={CODE.join(', ')}>{CODE.map((k, i) => <li key={i} title={k}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ARROW[k]} /></svg></li>)}</ol></div>}
+        <Tips tips={hk ? [['Take the safe order', 'Mask shards, nail upgrades and charms first, bosses after that.'], ['Leave what you don’t need', 'You can finish without the Colosseum and without dreams of bosses.'], ['Dreams don’t kill', 'If you lose inside a dream you just wake up. Warrior Dreams and the fights in Godhome are safe.'], ['Spikes and acid cost one mask', 'Heal before every jump over them.']] : [['Learn the traps first', 'Some benches bite. Look at our map before you sit down.'], ['Get tools early', 'Fractured Mask saves you once between two rests.'], ['Masks before the Citadel', 'Pick up the easy shards of Act 1 before you climb.'], ['Two doors', 'You can enter the Citadel past the Last Judge or past Phantom. Take the one you know better.']]} />
       </Section>
-      <Section id="fast" title="Against the clock" sub="Time only runs while you play. Quit to the menu when you need a break."><ul className="hk-row">{(hk ? [['Under 10 hours', 'Finish the game with any ending.'], ['Under 5 hours', 'The same. If you make it, you get the first one too.'], ['100% in 20 hours', 'All of the 100%. You don’t need the last 12%.']] : [['Under 5 hours', 'Finish the game with any ending. Grand Mother Silk is enough.'], ['100% in 30 hours', 'All of the 100%. Sea of Sorrow is not needed.']]).map(([a, b]) => <li key={a} className="aa-box"><h3>{a}</h3><p>{b}</p></li>)}</ul></Section>
-      <Section id="plan" title="A simple plan"><div className="aa-box hk-pad"><Steps key={which} steps={hk ? [['Straight to the False Knight', 'Then Greenpath for the Mothwing Cloak.'], ['Mantis Claw', 'Through the Fungal Wastes. Skip the Mantis Lords for now.'], ['City of Tears', 'Soul Master gives you Desolate Dive.'], ['Crystal Heart and the Dream Nail', 'They are close to each other.'], ['Three Dreamers', 'Herrah in Deepnest, Lurien in the City, Monomon behind Isma’s Tear.'], ['The Black Egg Temple', 'One fight and you are done.']] : [['Bell Beast', 'Now you can travel by bellway.'], ['Swift Step, Drifter’s Cloak, Cling Grip', 'Deep Docks, Far Fields, Shellwood.'], ['Widow', 'She guards the Needolin. Ring every bellshrine you pass.'], ['The Citadel', 'Past the Last Judge, then Clawline in the Underworks.'], ['Three melodies', 'Vaultkeeper, Architect, Conductor.'], ['The Cradle', 'Lace, then Grand Mother Silk.']]} /></div></Section>
+      <Section id="fast" title="What you can earn" sub="The clock only runs while you play. Quit to the menu when you need a break."><ul className="hk-times">{TIMES[which].map(([name, title, text]) => { const c = cup(which, name); return <li key={name} className="aa-box">{c.pic}<div><h3>{title}</h3><p>{text}</p><small>{c.share}% of Steam players</small></div></li>; })}</ul></Section>
+      <Section id="plan" title="A simple plan" sub="The shortest way most first runs take."><ol className="aa-box hk-plan" key={which}>{PLAN[which].map(([pics, title, text]) => <li key={title}><span>{pics.map(x => <Art key={x} id={x} />)}</span><div><b>{title}</b><p>{text}</p></div></li>)}</ol></Section>
     </HkPage>
   );
 }
 
-const PLACES = [['Bone Bottom', /Bone Bottom wish/], ['Bellhart', /Bellhart/], ['Songclave', /Songclave/], ['Pharloom Bay', /Pharloom Bay|Scratch|Peep/]] as const;
-const WISHES: Card[] = of('ss', 'wish').map(p => { const by = `${p.how} ${p.gets ?? ''}`; return card(p, { tag: p.sheet === 'ss-sea' ? 'Pharloom Bay' : PLACES.find(([, x]) => x.test(by))?.[0] ?? 'From people', hush: late(p) }); });
+const PLACES = [['Bone Bottom', /Bone Bottom wish/], ['Bellhart', /Bellhart/], ['Songclave', /Songclave/], ['Pharloom Bay', /Pharloom Bay|Scratch|Peep/]] as const, BOARD = /^Take it from (?:the [\w ]+ wishwall|the couriers in Bellhart)\.\s*/;
+const WISHES = of('ss', 'wish').map(p => {
+  const by = `${p.how} ${p.gets ?? ''}`, place = p.sheet === 'ss-sea' ? 'Pharloom Bay' : PLACES.find(([, x]) => x.test(by))?.[0] ?? 'From people', area = `${p.also}. `, how = String(p.how).slice(area.length), rest = how.replace(BOARD, ''); // the heading says which board already
+  const needs = String(p.needs ?? '').replace(/^Act \d(?:, | and )?/, '').replace(/\.$/, '');
+  return { p, place, act: act(p), text: (rest === how ? p.also + '. ' : '') + rest, needs, kind: WISH_KIND[p.id.slice(8)] ?? 'wayfarer' };
+});
+function WishBoard() {
+  const t = useTicks(), [all] = useSpoilers(), [shown, show] = useState<readonly string[]>([]), [q, setQ] = useState(''), [place, setPlace] = useState(''), [left, setLeft] = useState(false), places = [...PLACES.map(x => x[0]), 'From people'];
+  const shut = (p: MapPin) => late(p) && !all && !shown.includes(p.id), n = WISHES.filter(w => t.has(w.p.id)).length;
+  const list = WISHES.filter(w => (!place || w.place === place) && (!left || !t.has(w.p.id)) && matches(shut(w.p) ? w.act : [w.p.name, w.text, w.p.gets, w.place, w.act].join(' '), q));
+  return (
+    <div className="hk-wishes">
+      <div className="aa-tools"><Search what={`${WISHES.length} wishes`} value={q} set={setQ} /><Seg label="Which board" items={[['', 'All'], ...places.map(x => [x, x] as const)]} value={place} pick={setPlace} /><Key pressed={left} onClick={() => setLeft(!left)}>{left ? 'Show all' : 'Only what is left'}<b className="hk-n">{n}/{WISHES.length}</b></Key></div>
+      {list.length ? places.map(g => { const mine = list.filter(w => w.place === g && !shut(w.p)), hidden = list.filter(w => w.place === g && shut(w.p)); return mine.length + hidden.length > 0 && <section key={g} className="hk-board"><h3>{g}</h3><ul className="aa-box">{mine.map(({ p, text, needs, act: a, kind }) => { const has = t.has(p.id); return (
+        <li key={p.id} id={p.id} className={has ? 'is-done' : ''}><Art id={'quest-' + kind} /><div><h4>{p.name}{a !== 'Act 1' && a !== 'Sea of Sorrow' && <span className="aa-tag">{a}</span>}</h4><p><i>{kind.replace('-', ' ')}.</i> {text} {needs && <>You need {needs}.</>}</p>{p.gets && <p className="hk-get">You get: {p.gets}</p>}</div>
+          <a className="hk-pin" {...to(mapLink(HK, p.id))} aria-label={`${p.name} on the map`} title="On the map"><Icon n="pin" /></a><button type="button" className="aa-tick" aria-pressed={has} aria-label={`Done: ${p.name}`} onClick={() => t.toggle(p.id)}><Icon n="check" /></button></li>
+      ); })}{hidden.length > 0 && <li className="is-shut"><Icon n="hide" /><div><h4>{hidden.length} more in Act 3</h4><p>Their names give away part of the story.</p></div><Key small icon="eye" onClick={() => show(s => [...s, ...hidden.map(w => w.p.id)])}>Show</Key></li>}</ul></section>; }) : <None clear={() => { setQ(''); setPlace(''); setLeft(false); }}>{left && !q && !place ? 'Nothing left. You finished them all.' : 'Nothing fits that.'}</None>}
+    </div>
+  );
+}
 export const Wishes = () => (
-  <HkPage only="ss" title="Wishes" intro="All the wishes, who gives them, when they show up and what you get." sources={MAP_SOURCES} noButtons>
-    <Section id="soon" title="Do these in time"><Missable title="Some wishes move or end in Act 3">In Act 3, Pebb’s and Mort’s goods are at Grindle’s. The fight with Garmond and Zaza is only in Act 2. And before you start Silk and Soul, look at the ending that needs the curse.</Missable></Section>
-    <Section id="all" title="All wishes" sub="Names from Act 3 stay hidden until you turn spoilers on. Tick the ones you finished."><Cards cards={WISHES} what="wishes" /></Section>
+  <HkPage only="ss" title="Wishes" intro="Every wish, by the board it hangs on, and what you get for it." sources={[...MAP_SOURCES, ...INSIDE['act-3'].sources]} noButtons>
+    <Section id="all" title="The wish boards" sub="The sign says what kind of wish it is, as in the game: a hunt, something to gather, something to give."><WishBoard /></Section>
+    <Section id="act-3" title="How to get to Act 3" sub="The wish Silk and Soul opens the last third of the game."><Parts lead={INSIDE['act-3'].lead} parts={INSIDE['act-3'].parts} /></Section>
   </HkPage>
 );
 
-const slug = (n: string) => n.toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-');
-const BUGS: Card[] = ([['line', 'Linecaster'], ['lava', 'Lava Lure'], ['life', 'Lifeblood Lure']] as const).flatMap(([k, tag]) => REELBUGS[k].map(([name, where]) => ({ id: 'ss-reelbug-' + slug(name), name, tag, where: where + '.' })));
+const LURES = [['line', 'With the Linecaster', 'ss-tool-linecaster'], ['lava', 'With the Lava Lure', 'item-ss-lava-and-lifeblood-lure'], ['life', 'With the Lifeblood Lure', 'item-ss-lava-and-lifeblood-lure']] as const;
+const BUG_IDS = LURES.flatMap(([k]) => REELBUGS[k].map(([name]) => 'ss-reelbug-' + slug(name)));
+const MARKS = [[12, 'A Memory Locket'], [22, 'The Lava Lure, for eight more in lava'], [36, 'The Bedchamber Key. The Lifeblood Lure lies upstairs, for the last five'], [60, 'Reeler’s Memento']] as const;
+function CatchBook() {
+  const t = useTicks(), n = t.count(BUG_IDS);
+  return (
+    <>
+      <Section id="how" title="Your catch" sub="Talk to Saltservant Scratch in Saltbreak Manor to get the Linecaster. Bring back every new kind.">
+        <ol className="aa-box hk-marks">{MARKS.map(([at, what], i) => { const from = i ? MARKS[i - 1][0] : 0, part = Math.min(1, Math.max(0, (n - from) / (at - from))); return <li key={at} className={n >= at ? 'is-in' : ''}><i><u style={{ transform: `scaleX(${part})` }} /></i><b>{Math.min(n, at)} of {at}</b><p>{what}</p></li>; })}</ol>
+      </Section>
+      {LURES.map(([k, title]) => <Section key={k} id={k} title={title} sub={k === 'line' ? 'Tap a reelbug when you have caught it. Save Check can do it for you from your save.' : k === 'lava' ? 'They live in lava. Fit the lure at a bench.' : 'Fit the lure at a bench.'}>
+        <ul className="hk-bugs">{REELBUGS[k].map(([name, where]) => { const id = 'ss-reelbug-' + slug(name), has = t.has(id); return <li key={id}><button type="button" className="aa-box" aria-pressed={has} aria-label={`Caught: ${name}. ${where}`} onClick={() => t.toggle(id)}><Art id={id} /><span><b>{name}</b><small>{where}</small></span><i><Icon n="check" /></i></button></li>; })}</ul>
+      </Section>)}
+    </>
+  );
+}
 export const Reelbugs = () => (
   <HkPage only="ss" title="Reelbugs" intro="All 60 catches of Sea of Sorrow and where to cast your line." sources={[['Silksong Completionist (MIT)', 'https://github.com/br3zzly/silksong-completionist'], ['Open randomizer data (MIT)', 'https://github.com/BatatVideoGames/silksong-archipelago-randomizer']]} noButtons noSpoilers>
-    <Section id="how" title="Four steps" sub="Bring every new kind to Saltservant Scratch in Saltbreak Manor.">
-      <ul className="hk-row">{[['Start', 'Talk to Scratch. You get the Linecaster, and 47 kinds are open to you. The first 12 earn a Memory Locket.'], ['22 kinds', 'You get the Lava Lure. Eight more live in lava.'], ['36 kinds', 'You get the Bedchamber Key. Upstairs lies the Lifeblood Lure, for the last five.'], ['All 60', 'You get Reeler’s Memento.']].map(([a, b]) => <li key={a} className="aa-box"><h3>{a}</h3><p>{b}</p></li>)}</ul>
-    </Section>
-    <Section id="all" title="All 60" sub="Tick what you caught. Save Check can do it for you from your save."><Cards cards={BUGS} what="reelbugs" done="Caught" plain /></Section>
+    <CatchBook />
   </HkPage>
 );
 
+const WHAT = { keep: 'Keep it', sell: 'Safe to sell', use: 'Use it' };
+const THINGS = (w: Which): Thing[] => ITEMS[w].map(x => ({ id: slug(x.name), art: `item-${w === 'ss' ? 'ss-' : ''}${slug(x.name)}`, name: x.name, group: x.kind!, tags: x.keep && [WHAT[x.keep]], text: x.use, where: x.from, also: x.also, href: x.href ? [x.link ?? 'Read more', x.href] : undefined }));
+const ALL = { hk: THINGS('hk'), ss: THINGS('ss') };
 export function Items() {
   const tabs = useWhich(), [which] = tabs;
   return (
-    <HkPage tabs={tabs} title="What is it for" intro="Tap an item and see who wants it, what it does and whether you can sell it." sources={ITEM_SOURCES} noButtons noSpoilers>
-      <Section id="items" title="Items"><ItemFor key={which} items={ITEMS[which]} /></Section>
+    <HkPage tabs={tabs} title="What is it for" intro="Tap an item and see what it does, and whether you keep it, use it or sell it." sources={ITEM_SOURCES} noButtons noSpoilers>
+      <Section id="items" title="Your bag" sub={which === 'hk' ? 'Relics are the only things you can sell without a second thought.' : 'Nothing here is worth selling. Most of it is waiting for one person.'}><Wall key={which} things={ALL[which]} what="items" noMap /></Section>
     </HkPage>
   );
 }

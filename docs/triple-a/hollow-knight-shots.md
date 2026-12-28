@@ -7,7 +7,6 @@ Put a picture in `app/sections/aaa/shots/hollow-knight/` with the file name belo
 | File name | What it must show |
 |---|---|
 | `sea-start` | The wall by Fleatopia, before you break it. |
-| `sharpshoal-bells` | All four bells of the reef, or the riddle. |
 | `seafarer-crest` | The hidden way up at the top of Scourer’s Fort. |
 | `judge-reach` | The gate and the bench closest to it. |
 | `judge-one` | The slam, at the moment you can heal. |

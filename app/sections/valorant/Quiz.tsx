@@ -67,8 +67,8 @@ export function Quiz() {
       <Banner agent="cypher" color="#2f5078" title="Valo Quiz">Ten questions on agents, maps and guns. New ones every round.</Banner>
 
       <div className="xm xq">
-        <div className="xm-bench" ref={card}>
-          <div className="xq-top">
+        <div className="xm-bench">
+          <div className="xq-top" ref={card}>
             <p><b>{over ? 'Your score' : `Question ${at + 1}`}</b>{!over && ` of ${ROUND}`}</p>
             <div className="xq-bar" aria-hidden="true">
               {Array.from({ length: ROUND }, (_, i) => <i key={i} data-s={round && picks[i] ? (picks[i] === round[i].answer ? 'ok' : 'no') : i === at ? 'now' : undefined} />)}
@@ -107,8 +107,9 @@ export function Quiz() {
               </div>
               <ol>
                 {round.map((x, i) => (
-                  <li key={i} data-s={picks[i] === x.answer ? 'ok' : 'no'}>
-                    <b>{x.ask}</b><span>{x.after}{picks[i] !== x.answer && ` You said ${picks[i]}.`}</span>
+                  <li key={i} data-kind={x.kind} data-s={picks[i] === x.answer ? 'ok' : 'no'}>
+                    <img src={x.kind === 'agent' || x.kind === 'text' ? face.get(x.who!) : x.pic!.startsWith('/') ? u(x.pic!) : x.pic} alt="" loading="lazy" decoding="async" />
+                    <p><b>{x.ask}</b>{x.after}{picks[i] !== x.answer && <em>You said {picks[i]}.</em>}</p>
                   </li>
                 ))}
               </ol>

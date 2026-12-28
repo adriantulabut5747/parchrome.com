@@ -285,6 +285,33 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
 - A panel placed by its own script from a button that has moved: it opens off the left edge. Open every help key after moving a bar.
 - A part sized by the window's height to fill a hole on his PC, which leaves the same hole where the page's width stops it from growing: measure the
   empty room at 1024x768, 1180x820 and 1280x1024 with the sidebar open too.
+- Fighter or character art whose head is not in the middle of its file: in a half-width card the face slides out. Give each its own offset (`lean` in `app/sections/tekken/data.ts`).
+- A banner picture cropped to a narrow PC page (971 to 1180) that cuts the face: set `object-position` on the face, not the middle. And card pictures with a fixed height, which cut
+  heads at 2560: give them an `aspect-ratio`.
+- Text and a `<b>` side by side in a `justify-content: space-between` row: they spread apart. Wrap them in one span. The same for a number and its word ("36 / damage").
+- "Weak to" over a number above 50%: call it "Worst against". And one label repeated on every row ("Anywhere" three times): say what sets the rows apart.
+- An address with pages under it that has no closing slash: fine on the dev server, a redirect or 404 on the built site.
+- Two rules of equal weight in two style files of one section, where one page leaves a file out of its imports: the build then puts that file last for all of them. Import all of the section's sheets in the same order on every page, then compare pictures of the build with the dev server pixel by pixel. Reading `cssText` back from the build loses rules, don't use it.
+- A key sequence that leaves its last button alone on the next line on phones: count commands taller than one line, in the longest list.
+- A freeze that only shows on the first page of a fresh browser: graphics starting up. Run the page three times, and an approved page cold the same way, before blaming it.
+- A button that hides part of a list on phones only ("All 7 videos"): he wants everything shown. Search for it at 390, it is not on PC.
+- One kind's picture on every pin of a map (Hornet on all 32 bosses): each pin shows its own. And a square canvas that stretches a tall picture: fit it, don't fill.
+- A larger original with the same name that shows another thing (three melodies became one cylinder): lay old and new side by side before swapping pictures in bulk.
+- A link to `#something` tapped a second time: the address is already right, so nothing opens. And the browser's jump to it can shut the sheet that just opened.
+- A label its text doesn't answer ("Where: 20 in all"), and a line that only repeats the title ("You get: The charm Wayward Compass").
+- An empty row of tags that still takes its space under the name: `:empty { display: none; }`.
+- A test with several tabs in one browser profile: they share what the site remembers (which game is picked), so half the pages were checked in the wrong game. One game at a time.
+- A pop-up that sits outside the box whose width the container queries read: on a phone it keeps its PC columns and breaks every word. Put the container on the pop-up too.
+- `filter` moving on several large pictures at once (dimmed posters): the first move froze for 300 ms. Fade a dark layer over them with `opacity`.
+- One picture used for a pack, for the mod in it and again in the list below: give each its own. And words laid over a picture that has lettering of its own.
+- A width check that reads only headings: facts and steps broke mid-word unseen. Scan every element that holds text, with each pop-up open.
+- A sentence cut short because a helper gave back a list where one text was expected ("You get ersc _"): compare every text on the page with the data it comes from.
+- A picture beside words that grow taller than it: a hole under it, or up to 29% of it (and its logo) cropped, at 1920 and fine at 2560. Measure both on every card, at every width.
+- A good screenshot cropped by a narrow card to the wrong part of it (a nearly undressed man for "Random run"): look at each picture in its narrowest shape.
+- A map cropped by its box: "8" on the switch and six pins in sight. Fit the whole map in, and count the pins inside the box at every width, for every kind.
+- A box sized with `cqw`/`cqh` inside a `container-type: size` whose own height comes from a `min-height` in `cqw`: it measured 0 and the map was gone at 1600 and 1920 only.
+  Give the height to the grid row instead, and look again after the last small fix, not before it.
+- Map pins that answer the mouse and not the Enter key (the click is found by its place on the screen, and a key press has none).
 
 ## 4. Rate it
 

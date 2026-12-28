@@ -86,6 +86,13 @@ that config as JSON (the `FIREBASE_CONFIG` in today's `11layout.js`). Without it
 the form shows but can't send. Clash Royale's likes use the same project
 (`feedbackFirestore()`), so they need that setting too.
 
+### Netlify
+
+Netlify can't build this repo by itself: `.legacy/` and most of `public/` are not in git. Give it the finished site: run
+`npm run build` without `BASE_PATH` and with `VITE_FEEDBACK_FIREBASE` set (see above), then drop the folder `build/client` (not the project folder, not a zip). `public/_redirects`
+holds the old addresses and the player pages. The CoC and Valorant trackers only answer the Netlify names listed in
+`cloudflare/*/worker.js` of the parcore.com repo.
+
 ## Parity tester
 
 ```bash
@@ -459,22 +466,31 @@ they are committed.
 
 ## Tekken
 
-The lobby `/tekken/` (`routes/tekken/`, `sections/tekken/`): the banner, tools list and small
-sections (`Lobby.tsx`), the videos (`Highlights.tsx`), the cast and the search over every move (`Fighters.tsx`), the
-combo maker and the rank ladder (`Tools.tsx`, their logic in `moves.ts`). Tekken 8 and Tekken 7 are different games:
-the switch in the banner changes the whole page and their data never mixes. There is no Tekken 7 move data yet, so
-that side has the videos and the tools that need none (`both` in `game-nav.json`). Its pictures are in `art/`, so they
-are committed.
+`/tekken/` (`routes/tekken/`, `sections/tekken/`): Discover, 17 tool pages, and a page per fighter (`/tekken/fighters/<id>` for
+Tekken 8, `/tekken/7/<id>` for Tekken 7). They are two different games: one switch (`kept.ts`, remembered in the browser, `?game=7`
+in a link) changes the page, and their data never mixes. Pages that only exist for Tekken 8 say so and link to what Tekken 7 has.
 
-- `app/data/tekken.json` (the cast) and `app/data/tekken-moves.json` (every move, loaded on the first search) are
-  wavu.wiki's numbers through TekkenDocs, taken on the `date` in the first file. The page credits both.
-- A fighter's page, `/tekken/fighters/<id>` (`routes/tekken/fighter.tsx`, `sections/tekken/FighterPage.tsx`), needs the guide in
-  `app/data/tekken/<id>.json`, the tall picture in `art/body/<id>.webp`, and an entry in `app/legacy/added.json` and `app/data/search.json`. Combos and punishes come from wavu.wiki
-  (public domain); damage 0 means the wiki doesn't list it. `art` in the guide sizes and centres the picture.
-- A new video, or a new fighter in "New this year", goes in `sections/tekken/data.ts`.
-- The menu icons are drawn into the uncommitted `public/icons/tekken-nav/`: after a fresh import run
-  `node scripts/tekken-icons.mjs`.
-- `node --test tests/tekken.test.mjs` checks the commands, the search, the ladder and that every picture exists.
+- A tool page: its name in `TEKKEN_PAGES` (`routes/tekken/rebuilt.ts`), its component in `routes/tekken/tool.tsx`, its row in
+  `game-nav.json` (`"only": "8"` when Tekken 7 doesn't have it), its line in `legacy/added.json` and its banner picture
+  `art/ban/<page>.webp`. `Page.tsx` draws the banner, the game switch and the controller switch. The test checks all of these.
+- Moves: `tekken-moves.json` is wavu.wiki through TekkenDocs, `tekken7-moves.json` is RBNorway through TekkenDocs and
+  `tekken7-combos.json` is tekken7combo.kagewebsite.com, both made by `scripts/tekken7-data.mjs`. The big files load on the first need.
+- `facts.ts` answers questions from those tables: what is unsafe, what punishes it, what to learn first. Tekken 8's punishes and
+  combos were written down by wavu.wiki (`app/data/tekken/<id>.json`, one per fighter); Tekken 7's are worked out from the numbers.
+  Damage 0 means nobody wrote it down, and the page leaves it out.
+- Win rates, matchups, ranks and leaderboards: `tekken-live.json`, counted from a week of games on Wavu Wank by
+  `scripts/tekken-live.mjs` (a few minutes: they ask for slow requests). `.github/workflows/tekken-live.yml` counts again every day
+  and puts the file on the branch `tekken-live`, where the pages look for newer numbers. It runs only from main. Tekken 7 has none.
+- Player Tracker reads one player's page there (`wank.ts`) through `/api/tekken/`: a line in `public/_redirects` on Netlify, the proxy
+  in `vite.config.ts` on your computer. On github.io there is no such address, so the page shows the leaderboards and a link instead.
+- The tier maker shares its drag, undo and picture with Mobile Legends (`sections/ml/makerHooks.ts`, `makerPicture.ts`). A link keeps
+  a fighter by the place in `ORDER` (`TierMaker.tsx`): a new fighter goes at the end.
+- Stages (`stages.data.ts`): sizes and breaks from wavu.wiki, one scale for every plan. 19 of Tekken 7's have no picture we may use, so
+  their plan is the picture.
+- A new fighter needs `tekken.json`, moves, the guide, `art/face`, `art/body`, `added.json`, `search.json`, `ORDER` and its number in
+  `scripts/tekken-live.mjs`. New videos and "New this year" are in `data.ts`.
+- The menu icons are drawn into the uncommitted `public/icons/tekken-nav/` (Tekken 8's, blue) and its folder `7` (Tekken 7's, red): after a fresh import run `node scripts/tekken-icons.mjs`.
+- `node --test tests/tekken.test.mjs` checks all of the above that needs no browser.
 
 ## Triple A games
 
@@ -550,31 +566,44 @@ and 29 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, s
   `routes/eld/guides/`, and the usual entries in `routes.ts`, `added.json`, `search.json` and `game-nav.json`.
 - **Pictures** are FromSoftware and Bandai Namco's own, from PlayStation Blog and Xbox Wire (`public/aaa/elden-ring/photos/`, full size and
   `-s` for cards). The map and the icons are the game's.
-- **Icons**: `at(name)` in `pic.ts` gives a picture's address, a number for an item (`items/`), a word for a sign (`nav/`). `Sec` in `bits.tsx` is a
-  section with a picture beside its line; `SIGNS` in `guides/list.ts` holds each guide's banner icon and first picture.
+- **Icons**: `at(name)` in `pic.ts` gives a picture's address, a number for an item (`items/`), a word for a sign (`nav/`). `SIGNS` in `guides/list.ts` holds each guide's banner icon and first picture.
 - Your own screenshots: drop `app/sections/aaa/shots/elden-ring/<name>.webp`; names in `docs/triple-a/elden-ring-shots.md`. Any pin's name works.
 - `node --test tests/elden-ring.test.mjs` checks the weapon sums, the classes, what a level costs, what you can carry, who you can meet online, that every thing has a place and a picture, and the save check.
 
 ## Hollow Knight and Silksong
 
-`/hollow-knight/` holds both games: the lobby, the maps, 18 tools and 18 guides, built on the shared Triple A parts
+`/hollow-knight/` holds both games: the lobby, the maps and the tools, built on the shared Triple A parts
 (`sections/aaa/`). Code in `routes/hk/` and `sections/hk/`, class prefix `hk-`, status in `docs/triple-a/hollow-knight.md`.
 
 - One switch picks the game (`useWhich()` in `HkPage.tsx`). It is kept on the device, `?game=silksong` in a link wins, and ids of
   Silksong start with `ss-`.
 - The maps are our own drawings of how the rooms join. `map-hk.json` and `map-ss.json` hold the pins; bosses, abilities, charms,
   tools and wishes read their places from there, so a fix in one spot shows everywhere. Fight tips: `fights.ts`.
-- Banners and guide pictures (`public/aaa/hollow-knight/banners/`, `cards/`, `hero-*.webp`) are pieces of those maps.
-- The guides are one route file, `routes/hk/guide.tsx`, with the texts in `guide-texts.tsx`. A new one also needs its line in
-  `routes.ts`, `added.json`, `game-nav.json` and `search.json`, and its picture in `cards/` and `banners/`.
+- The pictures are the game's own. `public/aaa/hollow-knight/art/<pin id>.webp` comes from `scripts/hk-art.py`, the banners from
+  `scripts/hk-banners.py`. `Wall.tsx` is the wall of pictures with its panel (bosses, charms, tools, items); `is-hk` and `is-ss`
+  on a page set its colours.
+- A new page needs its line in `routes.ts`, `added.json`, `game-nav.json` and `search.json`, and its picture in `banners/`.
 - The save check (`save.ts`, `check.ts`) reads the file on the device and never sends it. Its ticks are the map's ticks
   (`pc-aaa-hollow-knight-found`).
 - Your own screenshots: drop `app/sections/aaa/shots/hollow-knight/<name>.webp`; names in `docs/triple-a/hollow-knight-shots.md`.
 - `node --test tests/hk-save.test.mjs tests/hk.test.mjs` checks the save reader, the counts, the links and that every picture exists.
 
+## Assassin's Creed
+
+`/assassins-creed/` holds five games, newest first: Black Flag Resynced, Shadows, Mirage, Valhalla and Odyssey. Discover is built on
+the shared `GameHome.tsx`. Each game has its own pages at `/assassins-creed/<game>/<page>` and its own menu; Discover shows the menu of the game picked there.
+Code in `routes/ac/` and `sections/ac/`, class prefix `ac-`. The plan and the rules are in `docs/triple-a/assassins-creed.md`, the research in `docs/triple-a/research/assassins-creed.md`.
+
+- **Add a page**: `sections/ac/<game>/<Name>.tsx`, then `routes/ac/<game>/<slug>.tsx`, then one entry in `sections/ac/<game>/pages.json`. `pages.ts` turns that entry into
+  the route, the menu row, the group's page, the lobby's card and the search. The build scripts read the same files.
+- **Ending Finder** (Odyssey): the six choices and the nine dinners are in `sections/ac/odyssey/rules.ts`; `tests/ac.test.mjs` tries all 64 ways.
+
+- A game's key in `home.json` is also its picture folder (`public/aaa/home/<key>/`) and its address (`?game=shadows`).
+- The scores, copies or players and hours have their sources in `sections/ac/Lobby.tsx`; the rest is from Steam. Change the date there when you check them again.
+
 ## Metal Gear
 
-`/metal-gear/` holds Metal Gear Solid V and Metal Gear Solid Delta: Snake Eater: the lobby, the maps, 16 tools and 17 guides, built on the
+`/metal-gear/` holds Metal Gear Solid V and Metal Gear Solid Delta: Snake Eater: the lobby, the maps, 17 tools and 3 guides, built on the
 shared Triple A parts (`sections/aaa/`). Code in `routes/mgs/` and `sections/mgs/`, class prefix `mg-`, status in `docs/triple-a/metal-gear.md`.
 
 - One switch picks the game (`useWhich()` in `core.tsx`, drawn by the shared `GameTabs`). `?game=delta` in a link wins. A page about one game
@@ -589,7 +618,7 @@ shared Triple A parts (`sections/aaa/`). Code in `routes/mgs/` and `sections/mgs
   and the usual entries in `routes.ts`, `added.json`, `search.json` and `game-nav.json`.
 - Pictures are Konami's own, credited on the page. The painted icons in `public/aaa/metal-gear/icons/` are ours: draw or change one in
   `scripts/mgs-icons.mjs` and run it. The 59 camos and 25 face paints are in
-  `scripts/mgs-swatches.mjs` (`c-…` and `f-…`), and `swatch()` in `data/icons.ts` finds one by its name. `signs.tsx` shows them (`Ico`, `Face`, `Sec`, `Tips`), `looks.ts` gives each part of a guide its icon and
+  `scripts/mgs-swatches.mjs` (`c-…` and `f-…`), and `swatch()` in `data/icons.ts` finds one by its name. `signs.tsx` shows them (`Ico`, `Face`, `Tips`), `looks.ts` gives each part of a guide its icon and
   picture, `data/icons.ts` gives each item, trophy and build its icon.
 - Your own screenshots: drop `app/sections/aaa/shots/metal-gear/<name>.webp`; names in `docs/triple-a/metal-gear-shots.md`.
 - What guides disagree about is said on the page, or left out and listed under "Not proven" in the status file.
@@ -626,6 +655,12 @@ The arrow beside a game in the open list (on the home page, only on the row you 
 the page. The button left of the page trail (`DesktopBar.tsx`) hides the panel. Coming pages fold into one row when a group has
 more than one. Kept in the browser through `saved.ts`: `pc-nav-pins` (pinned addresses), `pc-nav-shut` (closed
 groups), `pc-nav-hidden` (the panel), `pc-nav-aaa` (the Triple A list).
+
+Some menus hold several games behind one switch: Tekken 8 and 7, the Metal Gears, the Hollow Knights, the Assassin's Creeds.
+`app/shell/series.ts` lists them, and says which one is on: the one in the address, else the only one the page is about (`"only"` in
+`game-nav.json`), else the one picked last. The menus on PC and phones then take its name, art, icon colour (`series.css`) and pages.
+A new game in a series needs its line there, a square `public/aaa/series/<section>-<id>.webp` (112 x 112) and a wide
+`app/shell/strips/<section>-<id>.webp`. `tests/series.test.mjs` checks all of it.
 
 ## Home page
 

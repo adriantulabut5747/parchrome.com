@@ -1,10 +1,21 @@
 // Tools: every boss, what hurts it and how to win, and what each remembrance is worth.
 import { useEffect, useState } from 'react';
-import { Fold, forgetScroll, Hush, Icon, None, Page, Search, Seg, Spoiler, Tips, to, useSpoilers, useTicks } from '~/sections/aaa';
-import { at, Done, Hurt, Hurts, Pic, PinGo, Row, Sec, Tick } from './bits';
+import { Fold, forgetScroll, Hush, Icon, None, Page, Search, Seg, Spoiler, Tips, to, useSpoilers, useTicks, Section } from '~/sections/aaa';
+import { at, Done, Hurt, Hurts, Pic, PinGo, Row, Tick } from './bits';
 import { levelOf } from './areaList';
 import { AREAS, bestHits, BOSSES, KINDS, MUST, noWeak, REMS, RUNES, type Boss } from './bossList';
 import { CHECKED, ELD } from './data';
+import { Margit } from './guides/Margit';
+import { Godrick } from './guides/Godrick';
+import { Radahn } from './guides/Radahn';
+import { FireGiant } from './guides/FireGiant';
+import { GodskinDuo } from './guides/GodskinDuo';
+import { Maliketh } from './guides/Maliketh';
+import { Malenia } from './guides/Malenia';
+import { Placidusax } from './guides/Placidusax';
+import { Messmer } from './guides/Messmer';
+import { Bayle } from './guides/Bayle';
+import { LastDlcBoss } from './guides/LastDlcBoss';
 import { BEAT } from './guides/list';
 
 const SOURCES = [
@@ -40,7 +51,7 @@ function BossRow({ b, done, open, asked }: { b: Boss; done: boolean; open: boole
         <Row k="You get" v={b.gets} />
         <Row k="Story" v={MUST.has(b.id) ? 'You must beat this one to finish' : RUNES.has(b.id) && 'Holds a Great Rune. You need two of them to enter the capital'} />
       </dl>
-      {BEAT[b.id] && <a className="aa-link" {...to('/elden-ring/guides/' + BEAT[b.id])}>The whole fight, move by move<Icon n="go" /></a>}
+      {BEAT[b.id] && <a className="aa-link" {...to('/elden-ring/tools/bosses#' + BEAT[b.id])}>The whole fight, move by move<Icon n="go" /></a>}
     </>
   );
   return (
@@ -93,8 +104,11 @@ function Remembrances() {
 export function Bosses() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Bosses" art="/aaa/elden-ring/photos/duel.webp" intro="All 207 bosses with a health bar: what hurts them, the attack to watch, and the calm way to win." sources={SOURCES} noButtons>
-      <Sec id="list" ico="skull" title="Every boss" sub="In the order you reach them. Tap one for the plan. The colored marks are what it is weak to."><List /></Sec>
-      <Sec id="tips" ico="hidden-rules" title="When you are stuck" sub="Five things that beat almost every wall in this game.">
+      <Section id="list" title="Every boss" sub="In the order you reach them. Tap one for the plan. The colored marks are what it is weak to."><List /></Section>
+      <Section id="hard" title="The eleven hardest fights" sub="Where most players stop, move by move. In the order you meet them.">
+        <Margit /><Godrick /><Radahn /><FireGiant /><GodskinDuo /><Maliketh /><Malenia /><Placidusax /><Messmer /><Bayle /><LastDlcBoss />
+      </Section>
+      <Section id="tips" title="When you are stuck" sub="Five things that beat almost every wall in this game.">
         <Tips tips={[
           ['Upgrade the weapon first', 'A better weapon level adds more damage than a few levels of your own. Each area here says the level and weapon that suit it.', at('stone')],
           ['Leave and come back', 'Nothing you walk away from is lost. Stuck at Margit? The Weeping Peninsula is open, and a broken path leads around the castle into Liurnia.', at(3900)],
@@ -102,11 +116,11 @@ export function Bosses() {
           ['Call a spirit', 'Ring the bell when the small gate mark shows on the left. It gives you time to heal, and most bosses stop looking at you.', at(3092)],
           ['Roll late, not early', 'Bosses here hold a swing to catch an early roll. Watch the arm come down, then roll into it.', at('missables')],
         ]} />
-      </Sec>
-      <Sec id="remembrances" ico="radahn" title="Remembrances" sub="Enia at Roundtable Hold trades each one for one of these. Pick the one your build can use.">
+      </Section>
+      <Section id="remembrances" title="Remembrances" sub="Enia at Roundtable Hold trades each one for one of these. Pick the one your build can use.">
         <Remembrances />
         <p className="aa-note eld-foot">Want both? Take the remembrance to a Walking Mausoleum before you trade it, or after, and it gives you a second one. Each mausoleum copies one, and the ones without a bell underneath copy only the smaller bosses’. Item pictures © FromSoftware, Bandai Namco.</p>
-      </Sec>
+      </Section>
     </Page>
   );
 }

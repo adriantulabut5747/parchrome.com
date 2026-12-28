@@ -51,7 +51,7 @@ test('every inner link has a page', () => {
   for (const [f, t] of src) for (const [, p] of t.matchAll(/(?:at="|\/metal-gear\/|['"`\[]\/?)((?:tools|guides)\/[a-z][a-z0-9-]+)["'`?#]/g)) assert.ok(routes.includes(`'metal-gear/${p}'`), f + ' ' + p);
 });
 test('the menu, the pages and the addresses fit together', () => {
-  assert.deepEqual(nav.groups.map(g => g.name).slice(-3), ['Map', 'Tools', 'Guides']);
+  assert.deepEqual(nav.groups.map(g => g.name).slice(-3), ['Resources', 'Tools', 'Archive']);
   const paths = new Set(added.map(x => x.path.replace(/\/$/, '')));
   for (const g of nav.groups) for (const p of g.pages) { assert.ok(!p.soon && p.link, p.name); assert.ok(p.name.length <= 18, p.name); assert.ok(paths.has(p.link.replace(/\/$/, '')), p.link); }
   for (const x of added) { assert.ok(x.title.length <= 95, x.title); assert.ok(x.description.length >= 70 && x.description.length <= 200, x.path + ' ' + x.description.length); }
@@ -63,11 +63,10 @@ test('every painted icon a page asks for is there', async () => {
   for (const p of all) if (['animal', 'food', 'camo', 'face', 'weapon', 'gear', 'key', 'blueprint', 'plant'].includes(p.kind)) assert.ok(there(placeIcon(p.id, p.name)), p.id);
   for (const [, n] of words.matchAll(/(?:\bico(?:=|: )|<Ico n=|\bat\()["']([a-z0-9-]+)["']/g)) assert.ok(there(n), n);
 });
-test('guides: at least fourteen, both games, each with its picture and its page', () => {
+test('guides: the three that are pages, each with its picture and its page', () => {
   const list = [...read(D + 'guides/list.ts').matchAll(/^  g\('([a-z0-9-]+)', '[^']+', '[^']+', '([vd]\d+)'(?:, '(v|delta)')?\)/gm)];
-  assert.ok(list.length >= 14); assert.ok(list.filter(g => g[3] === 'v').length >= 5 && list.filter(g => g[3] === 'delta').length >= 5);
+  assert.deepEqual(list.map(g => g[3]), [undefined, 'delta', 'v']);
   for (const [, slug, img] of list) { assert.ok(routes.includes(`'metal-gear/guides/${slug}'`), slug); for (const s of ['', '-s']) assert.ok(fs.existsSync(url(`public/aaa/metal-gear/${img}${s}.webp`)), img); }
-  for (const [, row] of read(D + 'guides/list.ts').matchAll(/^const (?:V|DELTA) = \[(.*)\];/gm)) for (const [, s] of row.matchAll(/'([a-z-]+)'/g)) assert.ok(list.some(g => g[1] === s), s);
 });
 test('our own words: no long dashes, no British spelling, no leftovers', () => {
   for (const [f, t] of src) assert.doesNotMatch(t, /[–—]|\bcolours?\b|\bdefence\b|\bcentre\b|lorem|TODO|FIXME/i, f);

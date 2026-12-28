@@ -1,15 +1,18 @@
-// Every tool of the game picked in the tabs, straight from the menu (game-nav.json).
-import { ToolIndex } from '~/sections/aaa';
+// The three hub pages, Archive, Resources and Tools, for the game picked in the tabs. The address says which.
+import { ToolIndex, useHub, Section } from '~/sections/aaa';
 import { MgPage, Tabs, useWhich } from './core';
 import { notFor } from './pages';
-import { Sec } from './signs';
 
+const HUBS = {
+  Archive: { art: ['v7', 'd1'], intro: ['Everything to look up in The Phantom Pain: the map, S ranks, gear, buddies, unlocks and secrets.', 'Everything to look up in Snake Eater Delta: the map, no-alert route, bosses, radio numbers, food and secrets.'], title: 'Look it up', say: 'Each page checked against at least two guides.' },
+  Resources: { art: ['v6', 'd3'], intro: ['What you need around The Phantom Pain: mods, save files, fixes and every button.', 'What you need around Snake Eater Delta: mods, save files, fixes and every button.'], title: 'All resources', say: 'Free, and tried before they went on this page.' },
+  Tools: { art: ['v3', 'd2'], intro: ['Tick what you have in The Phantom Pain and see what is left. It stays on this device.', 'The best camo for each area of Snake Eater Delta, and a list of what you still miss.'], title: 'All tools', say: 'Free, with nothing to install.' },
+};
 export function Tools() {
-  const [which, pick] = useWhich();
+  const [which, pick] = useWhich(), name = useHub(), h = HUBS[name], i = which === 'v' ? 0 : 1;
   return (
-    <MgPage title="Every tool" art={which === 'v' ? 'v3' : 'd1'} at="50% 30%" tabs={<Tabs which={which} pick={pick} />} noSpoilers
-      intro={which === 'v' ? 'S rank routes, key items, gear, mods, save help and more for The Phantom Pain. Free, with nothing to install.' : 'No-alert route, bosses, radio numbers, camo, food and more for Snake Eater Delta. Free, with nothing to install.'}>
-      <Sec id="tools" title="Ready to use" ico="tools" say="Each one checked against at least two guides."><ToolIndex key={which} skip={notFor(which)} /></Sec>
+    <MgPage title={name} art={h.art[i]} at="50% 30%" tabs={<Tabs which={which} pick={pick} />} noButtons noSpoilers intro={h.intro[i]}>
+      <Section id="all" title={h.title} sub={h.say}><ToolIndex key={which} group={name} skip={notFor(which)} /></Section>
     </MgPage>
   );
 }

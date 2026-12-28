@@ -1,6 +1,14 @@
 # hollow-knight status
 
-Last active: 2026-12-25 02:45 UTC. Everything is done.
+Last active: 2026-12-28. The section was rebuilt that day, on Adrian's word ("everything looks cheap"). His verdict is pending. Not committed yet.
+
+## The rebuild, Dec 28
+- Taken off for now, for both games: Crests, Sea of Sorrow, Path of Pain, Pantheons, Grubs and Fleas, Geo and Rosaries, and all guides. Their texts are in commit 10357c99. Old addresses lead to the closest page (`app/data/moved.json`, `public/_redirects`)
+- Every picture is the game's own: 350 small ones and 28 banners, made by `scripts/hk-art.py` and `scripts/hk-banners.py` from a folder of collected files that is not in git. They are Team Cherry's; some come from a fan tracker on GitHub (Szymekk8461/hallownest-tracker-v1) that states no licence
+- Bosses, charms, Silksong's tools and items: a wall of pictures with a panel (`Wall.tsx`). Charms have a screen to put a set together (`Builds.tsx`)
+- Endings are blurred until tapped, and What You Can Lose lives there. The map's pins show the boss, charm, tool or key itself
+- The parts below are from the first version, Dec 25
+
 
 ## Done
 - Brief saved, repo docs read, old site imported

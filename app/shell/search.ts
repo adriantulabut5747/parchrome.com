@@ -5,6 +5,7 @@
 import searchJson from '~/data/search.json';
 import articlesJson from '~/data/articles.json';
 import { gameNav } from './nav';
+import { AC, AC_GAMES } from '~/sections/ac/pages';
 
 export interface SearchItem {
   name: string;
@@ -53,6 +54,8 @@ export function searchIndex(): SearchItem[] {
       }
     }
   }
+  const ac = searchData.groups.find(g => g.name === "Assassin's Creed")!;
+  for (const g of AC_GAMES) for (const p of g.pages) add({ name: `${g.name} ${p.name}`, tags: p.sub, link: `/${AC}/${g.id}/${p.slug}`, k: 'ac assassins ' + (p.k || '') }, ac);
   for (const a of (articleData.articles || []).filter(a => a.status === 'live')) {
     const g = searchData.groups.find(x => x.game === a.game) || { name: 'Articles', icon: '/icons/articles.svg' };
     add({

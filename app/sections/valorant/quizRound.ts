@@ -3,7 +3,7 @@ import type { Agent } from './agents';
 import type { VMap } from './maps';
 
 export interface QuizGun { name: string; cost: number; icon: string }
-export interface Question { ask: string; pic?: string; kind: 'ability' | 'map' | 'minimap' | 'gun' | 'agent' | 'text'; options: string[]; answer: string; after: string }
+export interface Question { ask: string; pic?: string; kind: 'ability' | 'map' | 'minimap' | 'gun' | 'agent' | 'text'; options: string[]; answer: string; after: string; who?: string }
 
 type Rng = () => number;
 const shuffle = <T,>(list: T[], rng: Rng): T[] => {
@@ -43,8 +43,8 @@ export function makeRound(agents: Agent[], maps: VMap[], guns: QuizGun[], rng: R
   out.push(
     { ask: 'Which map is this?', kind: 'map', pic: `/images/valorant/maps/${where[0].slug}.webp`, options: four(where[0].name, mapNames), answer: where[0].name, after: where[0].place ? `${where[0].name}: ${where[0].place}.` : `${where[0].name}.` },
     { ask: 'Which map has this layout?', kind: 'minimap', pic: `/images/valorant/maps/${where[1].slug}-minimap.webp`, options: four(where[1].name, mapNames), answer: where[1].name, after: `${where[1].name}: ${where[1].sites}.` },
-    { ask: `Which agent comes from ${home.origin}?`, kind: 'text', options: four(home.name, names), answer: home.name, after: `${home.name}: ${home.origin}.` },
-    { ask: `What is ${role.name}'s role?`, kind: 'agent', pic: `/images/valorant/agents/${role.slug}.webp`, options: ['Duelist', 'Initiator', 'Controller', 'Sentinel'], answer: role.role, after: `${role.name} is ${/^[AEIOU]/.test(role.role) ? 'an' : 'a'} ${role.role}.` },
+    { ask: `Which agent comes from ${home.origin}?`, kind: 'text', options: four(home.name, names), answer: home.name, after: `${home.name}: ${home.origin}.`, who: home.name },
+    { ask: `What is ${role.name}'s role?`, kind: 'agent', pic: `/images/valorant/agents/${role.slug}.webp`, options: ['Duelist', 'Initiator', 'Controller', 'Sentinel'], answer: role.role, after: `${role.name} is ${/^[AEIOU]/.test(role.role) ? 'an' : 'a'} ${role.role}.`, who: role.name },
   );
   const price = (n: number) => n.toLocaleString('en-US');
   for (const g of shop) {

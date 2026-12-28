@@ -1,7 +1,7 @@
 // The save check: the game's own 100% list with the share of each group, ticked by hand (PC saves are locked) or on the map.
 import { useEffect } from 'react';
-import { Fold, SaveCheck, useTicks } from '~/sections/aaa';
-import { Ico, Sec } from './bits';
+import { Fold, SaveCheck, useTicks, Section } from '~/sections/aaa';
+import { Ico } from './bits';
 import { GtaPage } from './GtaPage';
 import { GROUPS, SHARES, SUMS } from './hundred';
 import { PINS } from './places';
@@ -29,16 +29,16 @@ function Percent() {
 export function SaveCheckPage() {
   return (
     <GtaPage pic="save-check" at="50% 40%" title="Save check" intro="Everything that counts for 100%, just as the game counts it. Tick what you have and see what is left." sources={SOURCES} noButtons noSpoilers>
-      <Sec id="how-far" title="How far are you" by="Michael" say="What you tick on the map counts here too."><Percent /></Sec>
-      <Sec id="list" title="The whole list" ico="save-check" say="Mission names give away a little of the story. For the events, any 14 are enough.">
+      <Section id="how-far" title="How far are you" sub="What you tick on the map counts here too."><Percent /></Section>
+      <Section id="list" title="The whole list" sub="Mission names give away a little of the story. For the events, any 14 are enough.">
         <SaveCheck groups={LIST} why="GTA 5 locks its save files, and the way to read them isn’t public. So you tick this one by hand, on PC and console. Pause the game and open Stats, 100% Completion, to see what your game has." />
-      </Sec>
-      <Sec id="ask" title="Good to know" ico="tips" say="What the list doesn’t say.">
+      </Section>
+      <Section id="ask" title="Good to know" sub="What the list doesn’t say.">
         <Fold title="Golden peyotes, mosaics, rampages, Epsilon" sub="None of them count for 100%.">They give you achievements or fun, not percent. The same goes for the submarine parts, the nuclear waste, the bail bonds and the hunting.</Fold>
         <Fold title="My game says 14 events, but nothing happens" sub="Events need you to be close, and some need a certain hour.">Drive through the places on the map without a wanted level. If one doesn’t start, go about a kilometer away and come back later. Each place counts once, and only 14 are needed.</Fold>
         <Fold title="My game stands at 99%" sub="It is nearly always a hobby.">Look at the flight school, the shooting range and the triathlons first. All six guns need bronze in all three challenges.</Fold>
         <Fold title="What do I get for 100%" sub="More than a trophy.">The achievement Career Criminal, the UFOs in the sky, and a last mission for Franklin with a man who hunts Bigfoot.</Fold>
-      </Sec>
+      </Section>
     </GtaPage>
   );
 }

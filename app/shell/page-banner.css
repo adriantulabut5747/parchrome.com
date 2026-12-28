@@ -16,8 +16,8 @@
   background: var(--lb-box);
   box-shadow: var(--lb-shadow);
 }
-:is([data-game-nav='valorant'], [data-game-nav='minecraft'], [data-game-nav='genshin-impact']) .pb { --pb-top: 48px; }
-[data-game-nav='minecraft'] .pb { --pb-side: var(--coc-side); }
+:is([data-game-nav='valorant'], [data-game-nav='minecraft'], [data-game-nav='genshin-impact'], [data-game-nav='tekken']) .pb { --pb-top: 48px; }
+:is([data-game-nav='minecraft'], [data-game-nav='tekken']) .pb { --pb-side: var(--coc-side); }
 [data-game-nav='valorant'] .pb { --pb-side: var(--codm-side); margin-bottom: 16px; }
 
 /* The picture fills the right two-thirds and fades out to the left, so the words sit on the plain box. */
@@ -126,7 +126,7 @@
 }
 @media (max-width: 970px) {
   .pb { min-height: 0; padding: 18px 16px 16px; }
-  :is([data-game-nav='valorant'], [data-game-nav='minecraft'], [data-game-nav='genshin-impact']) .pb { --pb-top: 0px; }
+  :is([data-game-nav='valorant'], [data-game-nav='minecraft'], [data-game-nav='genshin-impact'], [data-game-nav='tekken']) .pb { --pb-top: 0px; }
   [data-game-nav='valorant'] .pb { margin-bottom: 4px; }
   [data-game-nav='minecraft'] .pb { --pb-side: 5%; } /* its pages' own phone margin */
   /* The art runs behind the words, dimmed on their side. */

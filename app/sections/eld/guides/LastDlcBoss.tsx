@@ -1,7 +1,7 @@
 import { BossGuide, Hush, L, P, Pts, TABLES } from './bits';
 
 export const LastDlcBoss = () => (
-  <BossGuide slug="last-dlc-boss" boss="b20010800" level="Scadutree Blessing 15 to 20" next={['blessings', 'missables', 'new-game-plus']}
+  <BossGuide slug="last-dlc-boss" boss="b20010800" level="Scadutree Blessing 15 to 20"
     intro="At the top of Enir-Ilim. The names stay hidden here until you ask for them."
     lead={<p><b>In short:</b> collect fragments until your blessing is at 15 or more. Stay close, at his right side, and roll after the hits, not only through them, because in the second half light falls behind each one.</p>}
     ready={<Pts>

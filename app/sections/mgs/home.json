@@ -64,18 +64,9 @@
       ["Captured", 84.7, 138, 70, 64],
       ["Awakening", 89.3, 2, 2, 64]
     ],
-    "icons": {
-      "S Rank Routes": [886, 2, 64],
-      "Gear & Buddies": [546, 70, 64],
-      "No Alert Run": [274, 70, 64],
-      "Unlocks": [206, 138, 64],
-      "Easter Eggs": [546, 138, 64],
-      "What Is It For": [2, 70, 64],
-      "Trophies": [750, 138, 64],
-      "Save Check": [70, 70, 64],
-      "Save Files": [682, 138, 64],
-      "Mods": [70, 138, 64],
-      "Fix My Game": [274, 138, 64]
+    "art": {
+      "trophies": 45, "save-check": 30, "no-alert": 15, "s-rank": 39, "unlocks": 50, "gear": 60, "easter-eggs": 32, "items": 65,
+      "v-side-ops": 15, "play-order": 50
     },
     "tab": "MGS V",
     "dx": 11,
@@ -149,20 +140,9 @@
       ["I Can Totally See You", 88.4, 662, 266, 128],
       ["War Has Changed", 93.3, 134, 530, 128]
     ],
-    "icons": {
-      "Camo Helper": [266, 530, 128],
-      "Boss Rewards": [2, 662, 128],
-      "Food List": [398, 266, 128],
-      "No Alert Run": [530, 662, 128],
-      "Radio Numbers": [530, 398, 128],
-      "Styles & Fox Hunt": [134, 530, 128],
-      "Easter Eggs": [794, 134, 128],
-      "What Is It For": [662, 530, 128],
-      "Trophies": [134, 662, 128],
-      "Save Check": [530, 266, 128],
-      "Save Files": [398, 530, 128],
-      "Mods": [662, 134, 128],
-      "Fix My Game": [134, 2, 128]
+    "art": {
+      "camo": 85, "trophies": 34, "save-check": 50, "no-alert": 66, "bosses": 37, "radio": 58, "food": 25, "styles": 55,
+      "easter-eggs": 66, "items": 50, "delta-last-chances": 50, "play-order": 74
     },
     "tab": "MGS Delta",
     "dx": 12,
@@ -225,7 +205,6 @@
       ["Solid Sun", 53.2, 134, 2, 128],
       ["Liquid Sun", 65.3, 2, 2, 128]
     ],
-    "icons": {},
     "tab": "MGS 4",
     "dx": 12
   }

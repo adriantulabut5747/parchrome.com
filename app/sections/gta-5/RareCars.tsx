@@ -1,7 +1,7 @@
 // Rare cars: the ones that stand somewhere, the ones you can only take in a mission, and how to keep them.
 import { useState } from 'react';
-import { Icon, mapLink, matches, None, Peek, Search, Seg, Steps, to, useTicks, VideoAt, type Clip } from '~/sections/aaa';
-import { Face, Ico, Sec } from './bits';
+import { Icon, mapLink, matches, None, Peek, Search, Seg, Steps, to, useTicks, VideoAt, type Clip, Section } from '~/sections/aaa';
+import { Face, Ico } from './bits';
 import { clip, CLIPS, goldClip } from './clips';
 import { GTA } from './data';
 import { GtaPage } from './GtaPage';
@@ -37,24 +37,24 @@ export function RareCars() {
   const tick = (id: string, name: string) => <button type="button" className="aa-tick" aria-pressed={t.has(id)} aria-label={`Got it: ${name}`} onClick={() => t.toggle(id)}><Icon n="check" /></button>;
   return (
     <GtaPage pic="rare-cars" at="50% 45%" title="Rare cars" intro="Where they stand, which ones you get only once, and how not to lose them again. Tick what is in your garage." sources={SOURCES} noButtons noSpoilers>
-      <Sec id="places" title="Go and get them" by="Franklin" say="These stand somewhere on the map. Tick what is in your garage." all={['All on the map', '/gta-5/map?kind=car']}>
+      <Section id="places" title="Go and get them" sub="These stand somewhere on the map. Tick what is in your garage." all={['All on the map', '/gta-5/map?kind=car']}>
         <ul className="g5-cars">{cars.map(p => (
           <li key={p.id} className={'aa-box' + (t.has(p.id) ? ' is-done' : '')}>
             <div className="g5-car-p">{SEEN[p.id] && <VideoAt {...SEEN[p.id]} />}<Spot id={p.id} name={p.name} /></div>
             <div className="g5-car-t"><header><b>{p.name}</b>{tick(p.id, p.name)}</header><p>{p.how}</p>{p.gets && <p className="g5-dim"><Ico n="gift" />{p.gets}</p>}{p.needs && <p className="g5-dim"><Ico n="key" />{p.needs}</p>}<a className="aa-link" {...to(mapLink(GTA, p.id))}><Icon n="pin" />Show on the map</a></div>
           </li>
         ))}</ul>
-      </Sec>
-      <Sec id="missions" title="Only from a mission" by="Trevor" say="No shop sells these. The red mark means that you get one chance.">
+      </Section>
+      <Section id="missions" title="Only from a mission" sub="No shop sells these. The red mark means that you get one chance.">
         <div className="aa-tools"><Search what={RIDES.length + ' cars'} value={q} set={setQ} /><Seg label="Character" items={[['', 'All'], ['Michael', 'Michael'], ['Franklin', 'Franklin'], ['Trevor', 'Trevor']] as const} value={who} pick={setWho} /></div>
         {list.length > 0 ? <ul className="aa-box g5-rides">{list.map(r => <li key={r.id} className={t.has('ride-' + r.id) ? 'is-done' : ''}>{tick('ride-' + r.id, r.name)}{r.video ? <Peek clip={r.video} /> : <span className="g5-tile"><Ico n="cart" /></span>}<div><b>{r.name}{r.once && <small>One chance</small>}</b><p>{r.how}</p></div><span>{r.who !== 'Everyone' && <Face who={r.who} />}<span>{r.mission}<small>{r.who}</small></span></span></li>)}</ul> : <None clear={() => { setQ(''); setWho(''); }}>No car fits that.</None>}
-      </Sec>
-      <Sec id="keep" title="How to keep one" ico="garage" say="A car that you leave on the street is gone.">
+      </Section>
+      <Section id="keep" title="How to keep one" sub="A car that you leave on the street is gone.">
         <div className="g5-two">
           <div className="aa-box g5-pad"><h3>Bring it home</h3><Steps steps={[['Drive it into your own garage', 'Every safehouse has one. It keeps the car just as it is.'], ['Buy the second garage', 'Each of the three can buy one for $30,000. Four more cars fit in.'], ['Save after you park', 'Leave the garage, save in bed, then drive something else.'], ['Lost it on the road', 'Look at the police impound in Davis. It holds the last cars you left behind, for $250 each.']]} /></div>
           <div className="aa-box g5-pad"><h3>Fast cars without a hunt</h3><Steps steps={[['Rockford Hills and Vinewood Hills', 'Rich streets have rich cars. Drive around the block a few times.'], ['Drive the same kind of car', 'Players find that the streets fill with cars like the one you drive. Come in a sports car to see more sports cars.'], ['Buy it on the phone', 'Legendary Motorsport brings every supercar to your garage. It costs up to $10 million, which is nothing after the stock market.']]} /></div>
         </div>
-      </Sec>
+      </Section>
     </GtaPage>
   );
 }

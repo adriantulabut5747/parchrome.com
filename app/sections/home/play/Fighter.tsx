@@ -1,6 +1,6 @@
 // Who keeps beating you? Tap a Tekken 8 fighter: what makes them dangerous, and three ways to beat them. From the fighter pages' own guides.
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import type { Guide } from '../../tekken/FighterPage';
+import type { Guide } from '../../tekken/facts';
 import { F, by, pageOf } from '../../tekken/data';
 import { Cmd, pic } from '../../tekken/parts';
 import { Arrow } from '../icons';

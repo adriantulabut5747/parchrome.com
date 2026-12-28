@@ -8725,7 +8725,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Aino\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/aino\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Aino\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/aino\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -8826,7 +8826,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Albedo\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/albedo\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Albedo\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/albedo\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -8927,7 +8927,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Alhaitham\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/alhaitham\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Alhaitham\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/alhaitham\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9028,7 +9028,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Aloy\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/aloy\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Aloy\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/aloy\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9129,7 +9129,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Alyosha\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/alyosha\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Alyosha\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/alyosha\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9230,7 +9230,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Amber\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/amber\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Amber\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/amber\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9331,7 +9331,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Arataki Itto\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/arataki-itto\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Arataki Itto\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/arataki-itto\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9432,7 +9432,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Arlecchino\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/arlecchino\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Arlecchino\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/arlecchino\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9533,7 +9533,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Baizhu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/baizhu\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Baizhu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/baizhu\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9634,7 +9634,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Barbara\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/barbara\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Barbara\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/barbara\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9735,7 +9735,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Beidou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/beidou\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Beidou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/beidou\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9836,7 +9836,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Bennett\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/bennett\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Bennett\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/bennett\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -9937,7 +9937,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Candace\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/candace\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Candace\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/candace\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10038,7 +10038,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Charlotte\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/charlotte\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Charlotte\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/charlotte\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10139,7 +10139,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chasca\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chasca\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chasca\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chasca\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10240,7 +10240,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chevreuse\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chevreuse\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chevreuse\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chevreuse\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10341,7 +10341,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chiori\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chiori\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chiori\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chiori\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10442,7 +10442,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chongyun\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chongyun\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Chongyun\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/chongyun\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10543,7 +10543,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Citlali\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/citlali\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Citlali\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/citlali\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10644,7 +10644,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Clorinde\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/clorinde\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Clorinde\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/clorinde\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10745,7 +10745,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Collei\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/collei\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Collei\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/collei\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10846,7 +10846,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Columbina\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/columbina\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Columbina\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/columbina\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -10947,7 +10947,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Cyno\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/cyno\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Cyno\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/cyno\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11048,7 +11048,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Dahlia\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/dahlia\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Dahlia\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/dahlia\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11149,7 +11149,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Dehya\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/dehya\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Dehya\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/dehya\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11250,7 +11250,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Diluc\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/diluc\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Diluc\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/diluc\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11351,7 +11351,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Diona\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/diona\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Diona\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/diona\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11452,7 +11452,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Dori\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/dori\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Dori\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/dori\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11553,7 +11553,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Durin\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/durin\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Durin\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/durin\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11654,7 +11654,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Emilie\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/emilie\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Emilie\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/emilie\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11755,7 +11755,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Escoffier\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/escoffier\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Escoffier\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/escoffier\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11856,7 +11856,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Eula\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/eula\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Eula\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/eula\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -11957,7 +11957,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Faruzan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/faruzan\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Faruzan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/faruzan\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12058,7 +12058,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Fischl\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/fischl\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Fischl\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/fischl\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12159,7 +12159,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Flins\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/flins\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Flins\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/flins\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12260,7 +12260,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Freminet\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/freminet\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Freminet\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/freminet\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12361,7 +12361,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Furina\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/furina\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Furina\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/furina\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12462,7 +12462,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Gaming\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/gaming\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Gaming\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/gaming\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12563,7 +12563,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ganyu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ganyu\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ganyu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ganyu\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12664,7 +12664,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Gorou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/gorou\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Gorou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/gorou\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12765,7 +12765,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Hu Tao\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/hu-tao\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Hu Tao\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/hu-tao\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12866,7 +12866,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Iansan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/iansan\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Iansan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/iansan\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -12967,7 +12967,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ifa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ifa\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ifa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ifa\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13068,7 +13068,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Illuga\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/illuga\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Illuga\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/illuga\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13251,7 +13251,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ineffa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ineffa\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ineffa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ineffa\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13352,7 +13352,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Jahoda\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/jahoda\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Jahoda\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/jahoda\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13453,7 +13453,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Jean\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/jean\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Jean\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/jean\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13554,7 +13554,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kachina\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kachina\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kachina\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kachina\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13655,7 +13655,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kaedehara Kazuha\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kaedehara-kazuha\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kaedehara Kazuha\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kaedehara-kazuha\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13756,7 +13756,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kaeya\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kaeya\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kaeya\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kaeya\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13857,7 +13857,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kamisato Ayaka\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kamisato-ayaka\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kamisato Ayaka\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kamisato-ayaka\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -13958,7 +13958,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kamisato Ayato\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kamisato-ayato\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kamisato Ayato\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kamisato-ayato\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14059,7 +14059,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kaveh\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kaveh\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kaveh\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kaveh\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14160,7 +14160,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Keqing\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/keqing\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Keqing\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/keqing\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14261,7 +14261,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kinich\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kinich\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kinich\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kinich\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14362,7 +14362,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kirara\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kirara\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kirara\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kirara\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14463,7 +14463,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Klee\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/klee\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Klee\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/klee\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14564,7 +14564,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kujou Sara\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kujou-sara\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kujou Sara\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kujou-sara\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14665,7 +14665,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kuki Shinobu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kuki-shinobu\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Kuki Shinobu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/kuki-shinobu\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14766,7 +14766,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lan Yan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lan-yan\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lan Yan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lan-yan\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14867,7 +14867,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lauma\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lauma\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lauma\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lauma\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -14968,7 +14968,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Layla\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/layla\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Layla\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/layla\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15069,7 +15069,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Linnea\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/linnea\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Linnea\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/linnea\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15170,7 +15170,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lisa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lisa\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lisa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lisa\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15271,7 +15271,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lohen\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lohen\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lohen\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lohen\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15372,7 +15372,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lynette\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lynette\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lynette\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lynette\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15473,7 +15473,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lyney\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lyney\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Lyney\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/lyney\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15574,7 +15574,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mavuika\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mavuika\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mavuika\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mavuika\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15675,7 +15675,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mika\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mika\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mika\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mika\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15776,7 +15776,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mona\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mona\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mona\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mona\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15877,7 +15877,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mualani\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mualani\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Mualani\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/mualani\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -15978,7 +15978,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nahida\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nahida\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nahida\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nahida\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16079,7 +16079,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Navia\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/navia\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Navia\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/navia\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16180,7 +16180,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nefer\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nefer\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nefer\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nefer\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16281,7 +16281,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Neuvillette\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/neuvillette\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Neuvillette\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/neuvillette\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16382,7 +16382,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nicole\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nicole\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nicole\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nicole\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16483,7 +16483,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nilou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nilou\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Nilou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/nilou\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16584,7 +16584,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ningguang\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ningguang\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ningguang\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ningguang\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16685,7 +16685,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Noelle\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/noelle\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Noelle\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/noelle\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16786,7 +16786,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Odette\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/odette\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Odette\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/odette\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16887,7 +16887,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ororon\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ororon\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Ororon\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/ororon\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -16988,7 +16988,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Prune\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/prune\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Prune\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/prune\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17089,7 +17089,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Qiqi\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/qiqi\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Qiqi\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/qiqi\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17190,7 +17190,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Raiden Shogun\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/raiden-shogun\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Raiden Shogun\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/raiden-shogun\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17291,7 +17291,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Razor\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/razor\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Razor\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/razor\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17392,7 +17392,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Rosaria\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/rosaria\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Rosaria\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/rosaria\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17493,7 +17493,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sandrone\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sandrone\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sandrone\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sandrone\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17594,7 +17594,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sangonomiya Kokomi\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sangonomiya-kokomi\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sangonomiya Kokomi\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sangonomiya-kokomi\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17695,7 +17695,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sayu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sayu\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sayu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sayu\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17796,7 +17796,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sethos\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sethos\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sethos\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sethos\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17897,7 +17897,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Shenhe\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/shenhe\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Shenhe\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/shenhe\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -17998,7 +17998,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Shikanoin Heizou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/shikanoin-heizou\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Shikanoin Heizou\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/shikanoin-heizou\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -18099,7 +18099,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sigewinne\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sigewinne\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sigewinne\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sigewinne\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -18200,7 +18200,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Skirk\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/skirk\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Skirk\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/skirk\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -18301,7 +18301,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sucrose\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sucrose\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Sucrose\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/sucrose\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -18402,7 +18402,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Tartaglia\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/tartaglia\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Tartaglia\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/tartaglia\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -18503,7 +18503,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Thoma\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/thoma\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Thoma\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/thoma\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -18604,7 +18604,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Tighnari\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/tighnari\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Tighnari\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/tighnari\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -18705,7 +18705,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Varesa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/varesa\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Varesa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/varesa\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -18806,7 +18806,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Varka\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/varka\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Varka\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/varka\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -18907,7 +18907,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Venti\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/venti\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Venti\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/venti\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -19008,7 +19008,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Vesna\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/vesna\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Vesna\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/vesna\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -19109,7 +19109,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Vodyanitsa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/vodyanitsa\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Vodyanitsa\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/vodyanitsa\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -19210,7 +19210,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Wanderer\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/wanderer\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Wanderer\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/wanderer\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -19311,7 +19311,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Wriothesley\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/wriothesley\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Wriothesley\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/wriothesley\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -19412,7 +19412,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xiangling\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xiangling\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xiangling\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xiangling\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -19513,7 +19513,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xianyun\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xianyun\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xianyun\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xianyun\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -19614,7 +19614,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xiao\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xiao\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xiao\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xiao\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -19715,7 +19715,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xilonen\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xilonen\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xilonen\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xilonen\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -19816,7 +19816,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xingqiu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xingqiu\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xingqiu\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xingqiu\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -19917,7 +19917,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xinyan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xinyan\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Xinyan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/xinyan\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -20018,7 +20018,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yae Miko\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yae-miko\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yae Miko\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yae-miko\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -20119,7 +20119,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yanfei\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yanfei\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yanfei\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yanfei\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -20220,7 +20220,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yaoyao\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yaoyao\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yaoyao\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yaoyao\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -20321,7 +20321,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yelan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yelan\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yelan\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yelan\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -20422,7 +20422,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yoimiya\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yoimiya\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yoimiya\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yoimiya\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -20523,7 +20523,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yumemizuki Mizuki\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yumemizuki-mizuki\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yumemizuki Mizuki\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yumemizuki-mizuki\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -20624,7 +20624,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yun Jin\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yun-jin\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Yun Jin\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/yun-jin\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -20725,7 +20725,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Zhongli\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/zhongli\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Zhongli\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/zhongli\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -20826,7 +20826,7 @@
    }
   ],
   "jsonLd": [
-   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Database\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Zibai\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/zibai\"}]}"
+   "{\"@context\": \"https://schema.org\", \"@type\": \"BreadcrumbList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Genshin Impact\", \"item\": \"https://parchrome.netlify.app/genshin-impact/\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Archive\", \"item\": \"https://parchrome.netlify.app/genshin-impact/database\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Characters\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Zibai\", \"item\": \"https://parchrome.netlify.app/genshin-impact/characters/zibai\"}]}"
   ],
   "loader": false,
   "topBar": true,
@@ -20944,8 +20944,8 @@
  {
   "key": "genshin-impact/database",
   "path": "/genshin-impact/database",
-  "title": "Genshin Impact database: characters, weapons, artifacts, enemies | Parchrome",
-  "description": "Every Genshin Impact database page on Parchrome: characters, weapons, artifact sets, enemies, nations, achievements, birthdays and today’s farm.",
+  "title": "Genshin Impact archive: characters, weapons, artifacts, enemies | Parchrome",
+  "description": "Every Genshin Impact archive page on Parchrome: characters, weapons, artifact sets, enemies, nations, achievements, birthdays and today’s farm.",
   "themeColor": "#0a0a0b",
   "canonical": null,
   "meta": [],

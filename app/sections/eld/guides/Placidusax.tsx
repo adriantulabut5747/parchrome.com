@@ -1,7 +1,7 @@
 import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Placidusax = () => (
-  <BossGuide slug="placidusax" boss="b13000830" level="Level 120 or more, weapon +24 or better" next={['hidden-places', 'maliketh', 'fastest-100']}
+  <BossGuide slug="placidusax" boss="b13000830" level="Level 120 or more, weapon +24 or better"
     intro="An old dragon in the middle of a storm. The hard part is finding the door."
     lead={<p><b>In short:</b> in Farum Azula, drop down the floating rocks under the great bridge and lie down where one place is empty. In the fight, hit the heads and look up when he turns into a cloud.</p>}
     extra={[{ id: 'way', icon: 'areas', title: 'The way there', body: <><ol>

@@ -11,7 +11,7 @@ const ALL: readonly (readonly [string, ReactNode, string, string])[] = [
   ['Death blight', 'You die at once, however much health you have.', 'Vitality (Arcane)', 'Rejuvenating Boluses'],
 ];
 export const StatusEffects = () => (
-  <EldGuide slug="status-effects" next={['hidden-mechanics', 'levels', 'malenia']} calm
+  <EldGuide slug="status-effects" next={['flasks', 'levels', 'spirit-ashes']} calm
     intro="Seven bars that fill up quietly. When one is full, it happens all at once."
     lead={<p><b>In short:</b> bleed and frost are the best two to use. Rot is the one to be scared of. And the cure for each is a small ball you can make yourself.</p>}
     parts={[
@@ -33,7 +33,7 @@ export const StatusEffects = () => (
         <P i={10320}><b>Bleed:</b> Uchigatana, then two of them. Later <L at="tools/items?q=rivers%20of%20blood">Rivers of Blood</L>.</P>
         <P i={8400}><b>Frost:</b> the skill Hoarfrost Stomp from <L at="tools/items?q=hoarfrost">an invisible beetle in Liurnia</L>, on almost any weapon.</P>
         <P i={10164}><b>Rot:</b> <L at="tools/items?q=antspur">Antspur Rapier</L>. A few hits, then keep your distance.</P>
-        <P i={10058}><b>Sleep:</b> <L at="tools/items?q=sword%20of%20st">Sword of St. Trina</L>. Made for the <L at="guides/godskin-duo">Godskin Duo</L>.</P>
+        <P i={10058}><b>Sleep:</b> <L at="tools/items?q=sword%20of%20st">Sword of St. Trina</L>. Made for the <L at="tools/bosses#godskin-duo">Godskin Duo</L>.</P>
       </Pts><p>Whole setups with these are on the <L at="tools/builds">builds page</L>.</p></> },
     ]}
     sources={[['Elden Ring Wiki: status effects', 'https://eldenring.wiki.gg/wiki/Status_Effects'], ['Fextralife: status effects', 'https://eldenring.wiki.fextralife.com/Status+Effect'], ['Gamer Tag Mythras: status effects', 'https://gamertagmythras.com/blog/elden-ring/elden-ring-status-effects-guide'], ['Game8: status effects', 'https://game8.co/games/Elden-Ring/archives/351969']]} />

@@ -26,10 +26,12 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import sidebarJson from '~/data/sidebar.json';
-import { TRIPLE_A } from './games';
+import { strip, TRIPLE_A } from './games';
 import { underPrefix, withBase } from './paths';
 import { LineIcon } from './Raw';
 import { useSaved } from './saved';
+import { dress } from './series';
+import './series.css';
 import { useShell } from './ShellContext';
 import { peekSubNav, type SubNav, type SubTab, type SubTile } from './subnav';
 
@@ -129,7 +131,7 @@ export function DeskNav() {
   const railItem = (g: SideItem, cls: string, label: string) => {
     const on = isActive(g, section);
     const inner = <>
-      <img src={withBase(g.icon)} alt="" decoding="async" />
+      <img src={withBase((on && sub?.game?.pic) || g.icon)} alt="" decoding="async" />
       <span className="rail-name">{label}</span>
       {!g.link && <span className="rail-soon">Soon</span>}
     </>;
@@ -199,6 +201,7 @@ function SectionPanel({ sub, covered, back }: { sub: SubNav; covered: boolean; b
   const [shut, setShut] = useSaved<Record<string, boolean>>('pc-nav-shut', {});
   const [pins, setPins] = useSaved<string[]>('pc-nav-pins', []); // addresses, in the order they were pinned
   const [fresh, setFresh] = useState(''); // the one pinned just now slides in
+  const { className, style } = dress(sub.game);
   const navRef = useRef<HTMLElement>(null);
 
   // Open on the page you're on, if the list is taller than the panel.
@@ -282,19 +285,19 @@ function SectionPanel({ sub, covered, back }: { sub: SubNav; covered: boolean; b
   };
 
   return (
-    <aside className={'spanel' + (back ? ' is-peek' : '')} aria-label={(back ? 'Browsing ' : '') + sub.id.name} inert={covered}>
+    <aside className={'spanel' + (back ? ' is-peek' : '') + className} style={style} aria-label={(back ? 'Browsing ' : '') + sub.id.name} inert={covered}>
       {back ? <>
         <button type="button" className="sp-back" onClick={back.go}>{CHEV}<span>Back to {back.from || 'all games'}</span></button>
         <a className="sp-art" href={withBase(sub.id.href)}>
-          {back.tile && <img src={withBase(back.tile)} alt="" decoding="async" />}
+          {(sub.game || back.tile) && <img src={sub.game ? strip(sub.id.href, sub.game) : withBase(back.tile!)} alt="" decoding="async" />}
           <small>Browsing</small>
           <b>{sub.id.name}</b>
         </a>
         <p className="sp-still">You're still on <b>{back.from || 'Home'}</b> until you pick a page.</p>
       </> : (
         <a className="sp-id" href={withBase(sub.id.href)}>
-          <Pic img={sub.id.img} svg={sub.id.svg} className="sp-id-pic" />
-          <span>{sub.id.name}</span>
+          {sub.game ? <img key={sub.game.id} src={strip(sub.id.href, sub.game)} alt="" decoding="async" /> : <Pic img={sub.id.img} svg={sub.id.svg} className="sp-id-pic" />}
+          <span>{sub.id.name}{sub.game?.of && <small>{sub.game.of}</small>}</span>
         </a>
       )}
       <nav ref={navRef} className="sp-nav" aria-label={sub.label}>

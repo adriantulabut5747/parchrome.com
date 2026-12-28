@@ -1,11 +1,11 @@
 // The map, both games. Our own boards: Metal Gear Solid V's two countries and Mother Base (scripts/mgs-map/v.py) and
 // Snake Eater Delta area by area in story order (scripts/mgs-map/delta.py), with every place in data/map-*.json pinned.
 import { useEffect } from 'react';
-import { GameMap, Missable, type MapKind, type MapPin, type MapSheet } from '~/sections/aaa';
+import { GameMap, Missable, type MapKind, type MapPin, type MapSheet, Section } from '~/sections/aaa';
 import { HOME, MgPage, src, Tabs, useWhich, type Which } from './core';
 import { isTool } from './pages';
 import { placeIcon } from './data/icons';
-import { at, Ico, Sec } from './signs';
+import { at, Ico } from './signs';
 import VPINS from './data/map-v.json';
 import DPINS from './data/map-delta.json';
 
@@ -105,14 +105,14 @@ export function MapPage() {
   const swap = (w: Which) => { const u = new URL(location.href); u.searchParams.delete('pin'); history.replaceState(history.state, '', u); pick(w); };
   return (
     <MgPage title="The map" art={which === 'v' ? 'v7' : 'd4'} intro={c.intro} tabs={<Tabs which={which} pick={swap} />} sources={SOURCES[which]}>
-      <Sec id="map" title={c.title} by={which === 'v' ? 'Miller' : 'EVA'} say={c.sub}>
+      <Section id="map" title={c.title} sub={c.sub}>
         <GameMap key={which} sheets={SHEETS[which]} kinds={KINDS[which]} pins={PINS[which]} />
         <p className="aa-note mg-mapnote">{c.note}</p>
-      </Sec>
-      <Sec id="lose" title="What you can lose for good"><Missable title={c.lose[0]}>{c.lose[1]}</Missable></Sec>
-      <Sec id="counted" title="Not on the map" ico="map" say={c.count}>
+      </Section>
+      <Section id="lose" title="What you can lose for good"><Missable title={c.lose[0]}>{c.lose[1]}</Missable></Section>
+      <Section id="counted" title="Not on the map" sub={c.count}>
         <ul className="mg-count">{c.counted.map(([n, what, say]) => <li key={what} className="aa-box"><b>{n}</b><span><strong>{what}</strong>{say}</span></li>)}</ul>
-      </Sec>
+      </Section>
     </MgPage>
   );
 }

@@ -43,7 +43,7 @@ export function Armor() {
   const [style, setStyle] = useState<Style>('stealth'), p = PICKS[style];
   const go = (w: string) => w === 'map' ? `${HOME}/map` : `${HOME}/tools/${w}`;
   return (
-    <GotPage title="Armor & charms" art={ART('bamboo')} intro="Tell us how you fight and get the set and charms for it. Then every armor set, where it comes from, and the charms worth a slot." sources={sources([...SRC.armor, ...SRC.charms])}>
+    <GotPage title="Armor & charms" art={ART('bamboo')} intro="Tell us how you fight and get the set and charms for it. Then every armor set, where it comes from, and the charms worth a slot." sources={sources([...SRC.armor, ...SRC.charms, SRC.guides[68], SRC.guides[26]])}>
       <Section id="pick" title="How do you play?" sub="Our pick for each style, from what the sets do.">
         <Seg label="Your style" items={[['stealth', 'Sneaky'], ['bow', 'Bow'], ['melee', 'Sword'], ['lethal', 'Lethal']] as const} value={style} pick={setStyle} />
         <article className="aa-box got-stance" aria-live="polite">
@@ -62,6 +62,13 @@ export function Armor() {
       <Section id="charms" title="Charms worth a slot" sub="Major charms change how you play. Most come from Shinto shrine climbs.">
         <ul className="got-armor">{CHARMS.map(([n, d, w]) => <li key={n} className="aa-box"><h3>{n}</h3><p>{d}</p><dl><div><dt>Where</dt><dd>{w}</dd></div></dl></li>)}</ul>
         <p className="aa-note got-gap">Fox dens open your charm slots first, then give the two fox charms above. All 49 give the Wolf of Tsushima mask. The shrine climbs are on our <a {...to(`${HOME}/tools/shrines`)}>shrines page</a>.</p>
+      </Section>
+      <Section id="baku" title="Baku the Voiceless" sub="Only in New Game+. He sells for Ghost Flowers.">
+        <div className="aa-box got-pad aa-read"><section>
+          <p>The tale <b>Echoes Between Worlds</b> leads you to Baku in southern Izuhara. He has hats, masks, armor dyes, new charms and curses, and two outfits.</p>
+          <ul><li><b>Deadly Rival’s Attire:</b> Ryuzo’s look, with more health, sword and ghost weapon damage. 25 flowers.</li><li><b>Archery Master’s Attire:</b> Ishikawa’s look, the bow set with bigger numbers. 25 flowers.</li><li><b>Charm of Canine Recruitment:</b> pet Mongol guard dogs and they fight for you. 25 flowers.</li></ul>
+          <p>Buying anything from him gives the trophy Grand Opening. Finishing the story again gives A Legend for All Time. Neither is needed for the platinum.</p>
+        </section></div>
       </Section>
     </GotPage>
   );

@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import { CHEATS, buttons, dial } from '../app/sections/gta-5/cheatList.ts';
-import { GUIDES, HARD, card } from '../app/sections/gta-5/guides/list.ts';
 import { CREW, HEISTS, work } from '../app/sections/gta-5/heistMath.ts';
 import { SIDE_GOLD, STORY_GOLD } from '../app/sections/gta-5/missionGoals.ts';
 import { CPUS, GPUS, LINES } from '../app/sections/gta-5/pc.ts';
@@ -27,11 +26,6 @@ test('every link to a pin or a kind of pin leads somewhere', () => {
 test('every inner link has a page', () => {
   const routes = text('app/routes.ts');
   for (const [f, t] of sources) for (const [, p] of t.matchAll(/['"`]\/gta-5\/((?:tools|guides)\/[a-z0-9-]+)/g)) assert.ok(routes.includes(`'gta-5/${p}'`), f + ' ' + p);
-  for (const [slug] of GUIDES) assert.ok(routes.includes(`'gta-5/guides/${slug}'`), slug);
-});
-test('guides: at least twelve, each with its picture', () => {
-  assert.ok(GUIDES.length >= 12); assert.ok(HARD.every(h => GUIDES.some(g => g[0] === h)));
-  for (const g of GUIDES) assert.ok(fs.existsSync(at('public' + card(g).img)), card(g).img);
 });
 test('the heists pay what the game pays', () => {
   const pay = (id, plan, crew) => Object.fromEntries(work(HEISTS.find(h => h.id === id), { plan, crew }, new Set()).lines.map(l => [l.who, Math.round(l.money)]));
@@ -59,12 +53,6 @@ test('missions: each once, with a goal, a real pin and a sane time', () => {
   assert.equal(new Set(all.map(m => m.id)).size, all.length); assert.equal(new Set(all.map(m => m.name)).size, all.length);
   for (const m of all) { assert.ok(m.time || m.goals.length, m.name); if (m.time) assert.match(m.time, /^\d{1,2}:[0-5]\d$/, m.name); if (m.map) assert.ok(ids.has(m.map), m.map); }
   assert.ok(all.length > 70);
-});
-test('businesses: the money guide and the stock page name the same numbers', () => {
-  const guide = new Map([...text('app/sections/gta-5/guides/Money.tsx').matchAll(/\['([^']+)', '[^']+', (\d+), (\d+), /g)].map(m => [m[1], m[2] + ' ' + m[3]]));
-  const page = [...text('app/sections/gta-5/Stocks.tsx').matchAll(/'([^',]+)[^']*', (\d+), '\$([\d,]+) a week'/g)];
-  assert.ok(page.length >= 10);
-  for (const [, name, price, week] of page) assert.equal(guide.get(name), price + ' ' + week.replaceAll(',', ''), name);
 });
 test('no two files differ only in capitals: Windows takes one for the other', () => {
   const stems = fs.readdirSync(at('app/sections/gta-5'), { recursive: true }).filter(f => /\.tsx?$/.test(f)).map(f => f.replace(/\.tsx?$/, '').toLowerCase());

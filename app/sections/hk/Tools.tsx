@@ -1,47 +1,38 @@
-// The tools hub and the tool pages.
-import { Hush, ModList, PuzzleCard, Section, Stops, ToolIndex } from '~/sections/aaa';
+// The three hub pages, Archive, Resources and Tools (the address says which), and some of the tool pages.
+import { gameNav } from '~/shell/nav';
+import { withBase } from '~/shell/paths';
+import { Icon, ModList, Section, to, useHub } from '~/sections/aaa';
+import { GAMES, HK, LOBBY } from './data';
 import { HkPage, useWhich } from './HkPage';
 import { HK_MODS, HK_MOD_SOURCES, HK_PACKS } from './mods-hk';
-import { CRESTS, CREST_SOURCES, JUDGE, JUDGE_SOURCES, MODS, MOD_SOURCES, SEA_BOSSES, SEA_PUZZLES, SEA_SOURCES } from './toolData';
+import { MODS, MOD_SOURCES } from './toolData';
 
-export const Tools = () => (
-  <HkPage title="Tools" intro="Answers first, then how to get there. Free, with nothing to install." noButtons noSpoilers>
-    <Section id="all" title="Every tool"><ToolIndex /></Section>
-  </HkPage>
-);
-
-export const Sea = () => (
-  <HkPage only="ss" title="Sea of Sorrow" intro="Silksong’s free expansion: how to start it, the bell answer, the crest and the bosses." sources={SEA_SOURCES} noButtons>
-    <Section id="steps" title="Way in, bells and crest" sub="In the order you meet them.">{SEA_PUZZLES.map((p, i) => <PuzzleCard key={p.id} {...p} shot={p.id} n={i + 1} tick />)}</Section>
-    <Section id="bosses" title="The five bosses" sub="Where each one is, and what you get where two guides agree.">
-      <ul className="hk-bosses">{SEA_BOSSES.map(b => <li key={b.name} className="aa-box">
-        <h3>{b.secret ? <Hush>{b.name}</Hush> : b.name}{b.secret && <small className="aa-tag">Secret</small>}</h3>
-        <dl><div><dt>Where</dt><dd>{b.where}</dd></div>{b.reach && <div><dt>Good to know</dt><dd>{b.reach}</dd></div>}{b.gets && <div><dt>You get</dt><dd>{b.gets}</dd></div>}</dl>
-      </li>)}</ul>
-    </Section>
-  </HkPage>
-);
-
-export const Judge = () => (
-  <HkPage only="ss" title="Last Judge" intro="The boss at the gate of the Citadel, and where four in ten Steam players have stopped so far." sources={JUDGE_SOURCES} noButtons noSpoilers>
-    <Section id="stop" title="You are not alone"><Stops stops={[{ name: 'Beat the Last Judge', pct: 58.2, what: 'Of Silksong’s players on Steam, read on December 24, 2026. The number moves a little every day.' }]} /></Section>
-    <Section id="fight" title="The fight" sub="From the climb to the last blast.">{JUDGE.map((p, i) => <PuzzleCard key={p.id} {...p} shot={p.id} n={i + 1} />)}</Section>
-  </HkPage>
-);
-
-export const Crests = () => (
-  <HkPage only="ss" title="Crests" intro="Where every Silksong crest is and what opens it. You start with the Hunter Crest." sources={CREST_SOURCES} noButtons noSpoilers>
-    <Section id="crests" title="All seven to find" sub="Tick the ones you have. It is kept on this device.">{CRESTS.map((p, i) => <PuzzleCard key={p.id} {...p} shot={p.id} n={i + 1} tick />)}</Section>
-  </HkPage>
-);
+const HUBS = {
+  Archive: 'Everything to look up: the map, bosses, charms, tools, wishes and endings.',
+  Resources: 'What you need around the game: mods, save files and fixes, for both games.',
+  Tools: 'Pick your own save and see what is left. It is read on your device and never uploaded.',
+} as const;
+/** The pages of a hub as pictures. Four, seven or ten of them: the first one goes across. */
+export function Tools() {
+  const name = useHub(), tabs = useWhich(), [which] = tabs, both = name === 'Archive', skip = LOBBY[which].skip;
+  const pages = gameNav[HK]?.groups?.find(g => g.name === name)?.pages.filter(p => p.link && !p.soon && !(both && skip.includes(p.link))) ?? [];
+  const pic = (link: string) => { const id = link.split('/').pop(); return withBase(`/aaa/hollow-knight/banners/${id}${both && which === 'ss' && !LOBBY.hk.skip.includes(link) ? '-ss' : ''}.webp`); };
+  return (
+    <HkPage tabs={both ? tabs : undefined} title={name} intro={HUBS[name]} noButtons noSpoilers>
+      <Section id="all" title={both ? GAMES.find(g => g[0] === which)![1] : name === 'Tools' ? 'Check your save' : 'Around the game'}>
+        <ul className={'hk-doors' + (pages.length % 3 === 1 ? ' has-lead' : '')} key={which}>{pages.map(p => <li key={p.link}><a {...to(p.link!)}><i><img src={pic(p.link!)} alt="" loading="lazy" decoding="async" /></i><span><b>{p.name}</b><small>{p.sub}</small></span><Icon n="go" /></a></li>)}</ul>
+      </Section>
+    </HkPage>
+  );
+}
 
 export function Mods() {
   const tabs = useWhich(), [which] = tabs, hk = which === 'hk';
   return (
     <HkPage tabs={tabs} title="Mods" intro={hk ? 'Mods for the first game on PC, from the official list, and four packs that work together.' : 'Silksong mods for PC, what each one needs and where to get it.'} sources={hk ? HK_MOD_SOURCES : MOD_SOURCES} noButtons noSpoilers>
-      <Section id="mods" title="Before the first one" sub={hk ? 'All of them are free, on Windows, Mac and Linux.' : 'All of them run on BepInEx 5, on Windows.'}>
-        {hk ? <ModList key="hk" mods={HK_MODS} packs={HK_PACKS} rules={<><b>Copy your save first.</b> The parts these mods stand on are made for game version 1.5.78. If your game is newer, pick that older version in Steam: right-click the game, Properties, Betas.</>} />
-          : <ModList key="ss" mods={MODS} rules={<><b>Back up your save first.</b> None of these pages says it works with Sea of Sorrow yet, so read the newest comments on a mod before you install it.</>} />}
+      <Section id="mods" title={hk ? 'Packs and mods' : 'The mods'} sub={hk ? 'All of them are free, on Windows, Mac and Linux.' : 'All of them run on BepInEx 5, on Windows.'}>
+        {hk ? <ModList key="hk" game="hk" mods={HK_MODS} packs={HK_PACKS} rules={<><b>Copy your save first.</b> The parts these mods stand on are made for game version 1.5.78. If your game is newer, pick that older version in Steam: right-click the game, Properties, Betas.</>} />
+          : <ModList key="ss" game="ss" mods={MODS} rules={<><b>Back up your save first.</b> None of these pages says it works with Sea of Sorrow yet, so read the newest comments on a mod before you install it.</>} />}
       </Section>
     </HkPage>
   );

@@ -109,7 +109,7 @@
 .vb-pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: clip; }
 .vb-pages > div { border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .vb-pages > .is-tracker { border-right: 1px solid rgba(255, 255, 255, 0.07); }
-.vb-pages > .is-database { grid-column: span 2; }
+.vb-pages > .is-archive { grid-column: span 2; }
 .vb-pages > :is(.is-tools, .is-articles) { grid-column: 1 / -1; }
 .vb .vb-pages h3 { position: relative; isolation: isolate; overflow: clip; display: grid; grid-template-columns: auto 1fr; align-content: center; gap: 6px 12px; height: 96px; padding: 0 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); font: 900 16px/1 var(--orb); text-transform: uppercase; color: #fff; }
 .vb-pages h3 > img { grid-row: 1 / 3; width: 36px; height: 36px; }
@@ -118,7 +118,7 @@
 .vb-pages-art img { --k: 0.27px; position: absolute; left: calc(62% + var(--k) * var(--x)); top: calc(54% + var(--k) * var(--y)); width: calc(var(--k) * var(--w)); max-width: none; height: auto; transition: transform 0.5s var(--lb-ease); }
 .vb-pages .is-articles h3 { height: 74px; }
 .vb .vb-pages ul { display: grid; padding: 8px; }
-.vb .vb-pages .is-database ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vb .vb-pages .is-archive ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .vb .vb-pages :is(.is-tools, .is-articles) ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .vb-pages li > * { display: flex; align-items: center; gap: 13px; height: 100%; min-height: 56px; padding: 7px 10px; border-radius: 6px; transition: background-color 0.15s; }
 .vb-pages li img { flex: none; width: 28px; height: 28px; transition: transform 0.3s var(--lb-ease); }
@@ -294,7 +294,7 @@
   .vb-pages { grid-template-columns: minmax(0, 1fr); }
   .vb .vb-pages > div { grid-column: auto; border-right: 0; }
   .vb .vb-pages h3 { height: 82px; }
-  .vb .vb-pages :is(.is-tracker, .is-database, .is-tools) ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vb .vb-pages :is(.is-tracker, .is-archive, .is-tools) ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vb-pages > :not(.is-articles) li > * { flex-direction: column; justify-content: center; gap: 8px; min-height: 78px; padding: 8px 4px; text-align: center; } .vb-pages li small { display: none; } .vb-pages li b { font-size: 13px; }
   .vb .vb-pages .is-articles ul { grid-template-columns: minmax(0, 1fr); }
   /* the maps are one row to swipe */

@@ -1,9 +1,10 @@
 // Tools: every puzzle with the answer first, the ten paintings, what copies a Remembrance, and all 58 fake walls.
 import { useEffect, useState } from 'react';
-import { Icon, Key, Missable, None, Page, PuzzleCard, Search, Seg, Shot, Tips, VideoAt, type MapPin } from '~/sections/aaa';
-import { at, Done, mapPin, Pic, PinGo, Sec, Tick, useFind } from './bits';
+import { Icon, Key, Missable, None, Page, PuzzleCard, Search, Seg, Shot, Tips, VideoAt, type MapPin, Section } from '~/sections/aaa';
+import { at, Done, mapPin, Pic, PinGo, Tick, useFind } from './bits';
 import { CLIPS } from './clips';
 import { CHECKED, ELD } from './data';
+import { HIDDEN_SOURCES, HiddenPlaces } from './guides/HiddenPlaces';
 import { PINS } from './mapData';
 import { COPIES, PAINTINGS, RIDDLES, type Got, type Painting, type Riddle } from './puzzleList';
 import { Spot } from './Spot';
@@ -79,22 +80,22 @@ function List() {
   return (
     <>
       <div className="aa-tools eld-find"><Search what="a tower, a place or a reward" value={q} set={r.setQ} /><Seg label="Which puzzles" items={GROUPS} value={at} pick={setAt} /></div>
-      {towers.length > 0 && <Sec id="towers" ico="tower" title="Towers" sub="Every tower with a seal or no way in. The numbers on the picture are the steps."><div className="eld-stack">{towers.map(x => <Card key={x.id} r={x} />)}</div></Sec>}
-      {fires.length > 0 && <Sec id="fires" ico="forge" title="Fires, seals and chariots" sub="Doors that open when you light, place or break something."><div className="eld-stack">{fires.map(x => <Card key={x.id} r={x} />)}</div></Sec>}
-      {paint.length > 0 && <Sec id="paintings" ico={3066} title="The ten paintings" sub="A painting shows a view. Find the painting first, then stand where the painter stood, and a ghost leaves you a gift.">
-        <div className="eld-stack">{paint.map(p => <Paint key={p.id} p={p} />)}</div></Sec>}
-      {shadow.length > 0 && <Sec id="shadow" ico="dlc-start" title="The Land of Shadow" sub="The hidden way north, the flooded church and three ruined forges."><div className="eld-stack">{shadow.map(x => <Card key={x.id} r={x} />)}</div></Sec>}
-      {copies.length > 0 && <Sec id="zmausoleums" ico="godrick" title="Copy a Remembrance" sub="Hit the skulls on the legs of a walking mausoleum until it sits down, then go in. Each one makes one copy, so you can get both rewards of a boss.">
+      {towers.length > 0 && <Section id="towers" title="Towers" sub="Every tower with a seal or no way in. The numbers on the picture are the steps."><div className="eld-stack">{towers.map(x => <Card key={x.id} r={x} />)}</div></Section>}
+      {fires.length > 0 && <Section id="fires" title="Fires, seals and chariots" sub="Doors that open when you light, place or break something."><div className="eld-stack">{fires.map(x => <Card key={x.id} r={x} />)}</div></Section>}
+      {paint.length > 0 && <Section id="paintings" title="The ten paintings" sub="A painting shows a view. Find the painting first, then stand where the painter stood, and a ghost leaves you a gift.">
+        <div className="eld-stack">{paint.map(p => <Paint key={p.id} p={p} />)}</div></Section>}
+      {shadow.length > 0 && <Section id="shadow" title="The Land of Shadow" sub="The hidden way north, the flooded church and three ruined forges."><div className="eld-stack">{shadow.map(x => <Card key={x.id} r={x} />)}</div></Section>}
+      {copies.length > 0 && <Section id="zmausoleums" title="Copy a Remembrance" sub="Hit the skulls on the legs of a walking mausoleum until it sits down, then go in. Each one makes one copy, so you can get both rewards of a boss.">
         <div className="aa-box eld-copies"><ul className="aa-list">{copies.map(c => (
           <li key={c.id}><Tick id={c.id} name={c.name} say="Used" /><span><b>{c.name}</b><small>{c.where}</small><small className="eld-wall-get">{c.bell === false ? 'No bell: not for a boss who dropped a Great Rune' : 'Copies every boss'}</small></span><PinGo id={c.id} name={c.name} /></li>
         ))}</ul></div>
         <p className="aa-note eld-after">Use the two without a bell first, and save the others for the bosses with a Great Rune.</p>
-      </Sec>}
-      {walls.length > 0 && <Sec id="walls" ico="ruins" title="Every fake wall" sub="Hit the wall or roll into it once, and it fades away.">
+      </Section>}
+      {walls.length > 0 && <Section id="walls" title="Every fake wall" sub="Hit the wall or roll into it once, and it fades away.">
         <Done ids={WALLS.map(w => w.id)} what="walls found" />
         {[...new Set(walls.map(w => w.area))].map(area => { const own = walls.filter(w => w.area === area); return (
           <section key={area} className="eld-qs"><h3>{area}<span>{own.length}</span></h3>
-            <div className="aa-box eld-copies"><ul className="aa-list eld-walls">{together(own).map(w => <Wall key={w.id} w={w} />)}</ul></div></section>); })}</Sec>}
+            <div className="aa-box eld-copies"><ul className="aa-list eld-walls">{together(own).map(w => <Wall key={w.id} w={w} />)}</ul></div></section>); })}</Section>}
       {none && <None clear={() => { if (!hid) r.setQ(''); setAt(''); }}>{hid ? 'It is in the list, but a filter hides it.' : 'No puzzle fits that.'}</None>}
     </>
   );
@@ -104,16 +105,17 @@ export function Puzzles() {
   // The map's cards link here by the puzzle's id.
   useEffect(() => { const id = decodeURIComponent(location.hash.slice(1)); if (id) document.getElementById(id)?.scrollIntoView(); }, []);
   return (
-    <Page game={ELD} className="eld-page" checked={CHECKED} title="Puzzles and secrets" art="/aaa/elden-ring/photos/raya-lucaria.webp" intro="Every tower, fire, painting and fake wall. The answer comes first, then the exact spot." sources={SOURCES} noButtons noSpoilers>
+    <Page game={ELD} className="eld-page" checked={CHECKED} title="Puzzles and secrets" art="/aaa/elden-ring/photos/raya-lucaria.webp" intro="Every tower, fire, painting and fake wall. The answer comes first, then the exact spot." sources={[...SOURCES, ...HIDDEN_SOURCES]} noButtons>
       <List />
-      <Sec id="tips" ico="hidden-rules" title="Good to know" sub="Small habits that open most doors.">
+      <Section id="hidden" title="Six hidden places" sub="No road leads to these. Each one is bigger than some whole games."><HiddenPlaces /></Section>
+      <Section id="tips" title="Good to know" sub="Small habits that open most doors.">
         <Tips tips={[
           ['Read the note first', 'The ghost turtles only show once you have read the note at the door. If they are gone after a rest or a death, read it again.', at(298)],
           ['Messages lie', 'Players love to write that a normal wall is fake. If one hit does nothing, move on.', at('hidden-rules')],
           ['Bring a bow', 'Any bow will do. It solves turtles in trees, ropes over chariots and traps you can’t reach.', at(10282)],
           ['Drop Rainbow Stones', 'A stone that stays in the air lies on a hidden bridge. Drop one every few steps and you can see the way back too.', at(90)],
         ]} />
-      </Sec>
+      </Section>
     </Page>
   );
 }

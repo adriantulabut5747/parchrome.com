@@ -1,7 +1,7 @@
 // Missions: every mission with its gold medal goals. Tick a gold and it counts to the 70 that the achievement wants.
 import { useMemo, useState } from 'react';
-import { Fold, Icon, mapLink, matches, None, Peek, Search, Seg, Spoiler, to, useTicks } from '~/sections/aaa';
-import { Faces, Ico, Sec } from './bits';
+import { Fold, Icon, mapLink, matches, None, Peek, Search, Seg, Spoiler, to, useTicks, Section } from '~/sections/aaa';
+import { Faces, Ico } from './bits';
 import { goldClip } from './clips';
 import { GTA } from './data';
 import { GtaPage } from './GtaPage';
@@ -47,21 +47,21 @@ export function Missions() {
   );
   return (
     <GtaPage pic="missions" at="50% 38%" title="Missions" intro="Every mission with the goals for its gold medal. Tick the golds you have." sources={SOURCES} noButtons>
-      <Sec id="gold" title="Your gold" by="Michael" say="The achievement Solid Gold, Baby! wants 70 of them.">
+      <Section id="gold" title="Your gold" sub="The achievement Solid Gold, Baby! wants 70 of them.">
         <div className="aa-box g5-golds" aria-live="polite"><Ico n="gold-medals" /><p><b>{got}</b><span>of {NEED}</span></p><i aria-hidden="true"><u style={{ transform: `scaleX(${Math.min(1, got / NEED)})` }} /></i><small>{got >= NEED ? 'That is enough for the achievement.' : `${NEED - got} to go. Story and side missions both count.`}</small></div>
-      </Sec>
-      <Sec id="list" title="Every goal" ico="missions" say="Tap a picture and watch the whole mission done for gold.">
+      </Section>
+      <Section id="list" title="Every goal" sub="Tap a picture and watch the whole mission done for gold.">
         <div className="aa-tools"><Search what={ALL.length + ' missions'} value={q} set={setQ} /><Seg label="Character" items={[['', 'All'], ['Michael', 'Michael'], ['Franklin', 'Franklin'], ['Trevor', 'Trevor']] as const} value={by} pick={setBy} /><Seg label="Which ones" items={[['all', 'Every one'], ['left', 'No gold yet']] as const} value={left ? 'left' : 'all'} pick={v => setLeft(v === 'left')} /></div>
         {story.length > 0 && <><h3 className="g5-h3">Story missions</h3>{rows(story)}</>}
         {side.length > 0 && <><h3 className="g5-h3">Strangers, freaks and rampages</h3>{rows(side)}</>}
         {story.length + side.length === 0 && <None clear={clear}>No mission fits that.</None>}
-      </Sec>
-      <Sec id="ask" title="Good to know" ico="tips" say="How the gold works.">
+      </Section>
+      <Section id="ask" title="Good to know" sub="How the gold works.">
         <Fold title="Do I need all goals in one run" sub="No.">The game remembers every goal you ever reached. Do the time in one run and the headshots in another, and the medal turns gold.</Fold>
         <Fold title="How do I play one again" sub="From the pause menu.">Open Game, then Replay Mission. Your own story and your money stay as they are.</Fold>
         <Fold title="Which golds are the easiest" sub="Start with the short ones."><a className="aa-link" {...to('/gta-5/map?pin=sf-extreme4')}>Uncalculated Risk<Icon n="go" /></a> is one jump. The masks and the boiler suits are a quick visit to a store, and Hang Ten and The Ballad of Rocco only want a good time.</Fold>
         <Fold title="Do flight school and races count" sub="Not here."><a className="aa-link" {...to('/gta-5/guides/gold-medals')}>They have their own achievement and guide<Icon n="go" /></a></Fold>
-      </Sec>
+      </Section>
     </GtaPage>
   );
 }

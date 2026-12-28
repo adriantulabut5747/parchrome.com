@@ -36,11 +36,11 @@ export function DesktopBar({ onSearch }: { onSearch: () => void }) {
   const barRef = useRef<HTMLDivElement>(null);
   const menus = useHubMenus(nav?.menus || []);
   const sec = page.secondary;
-  // The site home has no bar of its own: it gets a plain one with "Lobby".
+  // The site home has no bar of its own: it gets a plain one with "Discover".
   const generated = !sec;
   const crumbs = sec && !sec.hasCrumbs && nav?.crumbs ? crumbsHtml(nav.crumbs) : '';
   const leftHtml = generated
-    ? `<img class="th-icon" src="${withBase('/icons/parchrome-logo.svg')}" alt=""><div class="secondary-content">Lobby</div>`
+    ? `<img class="th-icon" src="${withBase('/icons/parchrome-logo.svg')}" alt=""><div class="secondary-content">Discover</div>`
     : sec.leftHtml + crumbs;
   const hub = sec?.hub;
   const buildStrip = !!hub && !hub.off && !!nav;

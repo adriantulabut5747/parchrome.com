@@ -24,8 +24,6 @@ export function stripBase(pathname: string): string {
 }
 
 /** True for every page under a folder link ("/articles/" lights up on /articles/coc/x). */
-export function underPrefix(current: string, prefix: string | undefined): boolean {
-  if (!prefix) return false;
-  const p = normalizePage(prefix);
-  return current === p || current.startsWith(p + '/');
+export function underPrefix(current: string, prefix: string | string[] | undefined): boolean {
+  return [prefix ?? []].flat().filter(Boolean).map(normalizePage).some(p => current === p || current.startsWith(p + '/'));
 }

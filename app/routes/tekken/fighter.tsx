@@ -2,7 +2,8 @@
 import { data, type ShouldRevalidateFunctionArgs } from 'react-router';
 import { pageMeta } from '~/legacy/meta';
 import { by } from '~/sections/tekken/data';
-import { FighterPage, type Guide } from '~/sections/tekken/FighterPage';
+import type { Guide } from '~/sections/tekken/facts';
+import { FighterPage } from '~/sections/tekken/FighterPage';
 import type { Move } from '~/sections/tekken/moves';
 import type { Route } from './+types/fighter';
 

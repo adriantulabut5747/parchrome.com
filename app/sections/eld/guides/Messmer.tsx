@@ -1,7 +1,7 @@
 import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Messmer = () => (
-  <BossGuide slug="messmer" boss="b21010800" level="Scadutree Blessing 8 to 10" next={['blessings', 'bayle', 'last-dlc-boss']}
+  <BossGuide slug="messmer" boss="b21010800" level="Scadutree Blessing 8 to 10"
     intro="He never lets you breathe, until you learn to walk toward him."
     lead={<p><b>In short:</b> roll into his spear, not away from it. Learn the leap he opens with, because it comes back all fight long and leaves him open. Bring holy damage and leave fire at home.</p>}
     ready={<Pts>

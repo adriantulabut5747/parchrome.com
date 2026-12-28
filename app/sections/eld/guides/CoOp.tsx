@@ -2,7 +2,7 @@ import { Together } from '../Mine';
 import { EldGuide, L } from './bits';
 
 export const CoOp = () => (
-  <EldGuide slug="co-op" next={['great-runes', 'radahn', 'first-hours']} calm
+  <EldGuide slug="co-op" next={['great-runes', 'spirit-ashes', 'levels']} calm
     intro="The game has its own way to help a friend through a boss. For the whole game together, PC has a mod."
     lead={<p><b>In short:</b> one of you puts down a gold sign, the other one touches it. Set the same password first. To play everything together from start to end, use Seamless Co-op on PC.</p>}
     parts={[

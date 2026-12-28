@@ -1,6 +1,5 @@
 // What is it for: tap a find, a piece of gear or an odd vehicle and see who wants it and what you get.
-import { ItemFor, Key, VideoAt, type Clip, type Item } from '~/sections/aaa';
-import { Sec } from './bits';
+import { ItemFor, Key, VideoAt, type Clip, type Item, Section } from '~/sections/aaa';
 import { CLIPS, goldClip } from './clips';
 import { withBase } from '~/shell/paths';
 import { GtaPage } from './GtaPage';
@@ -34,6 +33,6 @@ const ITEMS: Item[] = [
 ];
 export const Items = () => (
   <GtaPage pic="items" at="50% 45%" title="What is it for" intro="You found something strange? Pick it here and see who wants it, what you get and whether to keep it." sources={SOURCES} noButtons noSpoilers>
-    <Sec id="items" title="Pick what you found" by="Franklin" say="Tap it. I tell you who wants it and what you get."><ItemFor items={ITEMS} what="finds, gear and vehicles" /><div className="g5-more g5-gap"><Key href="/gta-5/guides/collectibles" end="go">The best order to collect</Key></div></Sec>
+    <Section id="items" title="Pick what you found" sub="Tap it to see who wants it and what you get."><ItemFor items={ITEMS} what="finds, gear and vehicles" /><div className="g5-more g5-gap"><Key href="/gta-5/guides/collectibles" end="go">The best order to collect</Key></div></Section>
   </GtaPage>
 );

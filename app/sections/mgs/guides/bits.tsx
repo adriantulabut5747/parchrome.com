@@ -2,13 +2,13 @@
 import { Children, type ReactElement, type ReactNode } from 'react';
 import { to } from '~/sections/aaa';
 import { HOME, onMap, src } from '../core';
-import { isLive, isTool } from '../pages';
+import { isTool } from '../pages';
 import { Ico } from '../signs';
 
 /** A link to one of our pages: at="tools/camo". Plain words while that page isn't built. */
 export const L = ({ at, children }: { at: string; children: ReactNode }) => {
-  const href = at.startsWith('#') ? at : `${HOME}/${at}`, page = href.split(/[?#]/)[0], built = page.startsWith(HOME + '/guides/') ? isLive(page) : isTool(page);
-  return built ? <a {...to(href)}>{children}</a> : <>{children}</>;
+  const href = `${HOME}/${at}`;
+  return isTool(href) ? <a {...to(href)}>{children}</a> : <>{children}</>;
 };
 /** A link to one place on the map. */
 export const P = ({ id, children }: { id: string; children: ReactNode }) => <a {...to(onMap(id))}>{children}</a>;

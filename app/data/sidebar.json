@@ -68,8 +68,8 @@
  
 
  {"name": "# Assassins Creed",
-   "icon": "/icons/assassinscreed.png",
-   "card": { "name": "Assassin's Creed IV Black Flag", "cover": "/icons/covers/assassins-creed.webp", "soon": true }},
+   "icon": "/icons/assassinscreed.png", "link": "/assassins-creed/",
+   "card": { "name": "Assassin's Creed", "cover": "/aaa/assassins-creed/cover.webp", "tile": "/aaa/assassins-creed/tile.webp" }},
 
  {"name": "# Clair Obscur E33",
    "icon": "/icons/expedition33.jpg",
@@ -110,6 +110,10 @@
  {"name": "# Hollow Knight",
    "icon": "/aaa/hollow-knight/icon.svg", "link": "/hollow-knight/",
    "card": { "name": "Hollow Knight" }},
+
+ {"name": "# Horizon",
+   "icon": "/aaa/horizon/icon.webp", "link": "/horizon/",
+   "card": { "name": "Horizon", "cover": "/aaa/horizon/cover.webp", "tile": "/aaa/horizon/tile.webp" }},
 
  {"name": "# Life is Strange",
    "icon": "/icons/lis.jpg",

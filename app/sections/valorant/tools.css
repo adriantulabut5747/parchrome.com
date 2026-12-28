@@ -101,7 +101,7 @@
 /* ---- QUIZ: the picture on the left, the question and its answers beside it ---- */
 .xq { margin-bottom: 80px; }
 .xq .xm-bench { display: block; }
-.xq-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 16px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.xq-top { scroll-margin-top: 100px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 16px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .xq-top p { margin: 0; font-size: 13.5px; font-weight: 500; color: #a3a5ab; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .xq-top b { font-weight: 600; color: #f2f3f5; }
 .xq-bar { display: flex; gap: 5px; }
@@ -134,22 +134,28 @@
 .xq-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; margin-top: 16px; }
 .xq-foot p { margin: 0; font-size: 14.5px; line-height: 1.45; color: #c9ccd2; }
 .xq-foot b { color: #fff; }
-.xq-end { display: grid; gap: 28px; padding: 28px 20px; }
-.xq-score { display: grid; justify-items: start; align-content: start; gap: 18px; }
-.xq-score > p { margin: 0; font: 700 28px/1 'Sora', sans-serif; color: #a3a5ab; }
-.xq-score > p b { font: 900 96px/0.9 'Orbitron Title', 'Oxanium', sans-serif; color: #fff; }
-.xq-end ol { display: grid; margin: 0; padding: 0; list-style: none; }
-.xq-end li { position: relative; padding: 11px 0 11px 24px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 14px; line-height: 1.45; color: #a3a5ab; }
-.xq-end li:first-child { border-top: 0; }
-.xq-end li::before { content: ''; position: absolute; top: 17px; left: 0; width: 10px; height: 10px; border-radius: 3px; background: #4fae78; }
-.xq-end li[data-s='no']::before { background: #d25a5a; }
+.xq-end { padding: 24px 20px 12px; }
+.xq-score { display: grid; align-items: center; justify-items: start; gap: 18px; padding-bottom: 24px; }
+.xq-score > p { margin: 0; font: 700 26px/1 'Sora', sans-serif; color: #a3a5ab; white-space: nowrap; }
+.xq-score > p b { margin-right: 4px; font-size: 64px; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+.xq-score .cv-say { margin: 0; }
+.xq-end ol { display: grid; column-gap: 32px; margin: 0; padding: 0; list-style: none; }
+.xq-end li { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 14px; line-height: 1.45; color: #a3a5ab; }
+.xq-end li img { box-sizing: border-box; width: 88px; height: 60px; padding: 8px; border-radius: 6px; background: #0b0c0e; box-shadow: 0 0 0 2px #4fae78; object-fit: contain; }
+.xq-end li[data-s='no'] img { box-shadow: 0 0 0 2px #d25a5a; }
+.xq-end li:is([data-kind='map'], [data-kind='agent'], [data-kind='text']) img { padding: 0; object-fit: cover; object-position: 50% 25%; }
+.xq-end li[data-kind='minimap'] img { padding: 3px; }
+.xq-end li p { margin: 0; }
 .xq-end li b { display: block; font-weight: 600; color: #e6e7ea; }
+.xq-end li em { display: block; font-style: normal; color: #e58a8a; }
 @container xm (min-width: 820px) {
   .xq-play { grid-template-columns: minmax(0, 1.25fr) minmax(360px, 1fr); }
   .xq-pic { height: auto; min-height: 440px; border-radius: 0 0 0 8px; }
   .xq-side { padding: 28px; }
   .xq-side h2 { font-size: 25px; }
-  .xq-end { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); padding: 36px 28px; }
+  .xq-end { padding: 28px 28px 16px; }
+  .xq-score { grid-template-columns: auto minmax(0, 1fr) auto; gap: 28px; }
+  .xq-end ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---- LINEUP BUILDER: the minimap with two markers you tap or drag, the lineup beside it ---- */
@@ -385,7 +391,8 @@ body.rl-busy .xr-groups { opacity: 0.5; pointer-events: none; }
   .xq-foot .xm-copy { scroll-margin-bottom: 100px; }
   .xq-foot { min-height: 60px; margin-top: 12px; }
   .xq-foot .xm-copy { min-width: 104px; }
-  .xq-end { padding: 20px 12px; }
+  .xq-end { padding: 20px 12px 8px; }
+  .xq-score .xm-copy { width: 100%; }
 }
 /* a title with one key beside it stays on one line */
 .xm-starts .xm-bar:has(> .xr-all) { flex-direction: row; align-items: center; }

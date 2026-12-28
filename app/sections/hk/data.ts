@@ -13,7 +13,7 @@ export const LOBBY: Record<Which, LobbyData> = {
     title: 'Hollow Knight', name: 'Hollow', red: 'Knight', intro: 'A small knight, a fallen kingdom of bugs, and a long way down.',
     keys: [['Browse tools', '/hollow-knight/tools/'], ['Open the map', '/hollow-knight/map']], strip: [['15 million+', 'copies sold'], ['87', 'on Metacritic, PC'], ['112%', 'to complete'], ['Feb 2017', 'first released']],
     tips: [['Buy the Quill', 'A map you bought doesn’t grow by itself. With the Quill, the Knight draws what you found each time you rest.'], ['Get your shade', 'You drop your geo when you die. Go back to that place and hit your shade.'], ['Listen for humming', 'Loose pages and a hum mean the map maker is close.'], ['Cast your spells', 'They hit far harder than your first nail.'], ['Bench first', 'You can only change charms while you rest.'], ['Leave a boss alone', 'Go another way for an hour. You come back stronger.']],
-    skip: ['sea-of-sorrow', 'last-judge', 'crests', 'songs', 'wishes', 'reelbugs'].map(x => '/hollow-knight/tools/' + x),
+    skip: ['songs', 'wishes', 'reelbugs'].map(x => '/hollow-knight/tools/' + x),
     about: 'You explore Hallownest, a ruined kingdom under the town of Dirtmouth. New abilities open old paths, so the way you could not go is usually the way to come back to.',
     facts: {
       items: [['Made by', 'Team Cherry'], ['Music by', 'Christopher Larkin'], ['Built with', 'Unity'], ['Copies sold', 'More than 15 million'], ['Age rating', 'Everyone 10+ (ESRB), PEGI 7'], ['Expansions', 'Four, all free: Hidden Dreams, The Grimm Troupe, Lifeblood and Godmaster']],
@@ -46,7 +46,7 @@ export const LOBBY: Record<Which, LobbyData> = {
     title: 'Hollow Knight: Silksong', name: 'Silksong', red: 'Sea of Sorrow', intro: 'Hornet, a haunted kingdom, and a climb to the Citadel at the top. Now with a sea to sail.',
     keys: [['Browse tools', '/hollow-knight/tools/'], ['Open the map', '/hollow-knight/map']], strip: [['7 million+', 'copies sold in 3 months'], ['90', 'on Metacritic, PC'], ['107%', 'with Sea of Sorrow'], ['Sept 2025', 'first released']],
     tips: [['Heal in the air', 'Binding heals three masks at once, and you can do it in a jump.'], ['Throw your tools', 'You get them back at every bench, for shell shards.'], ['Buy rosary strings', 'You keep them when you die. Loose rosaries stay behind.'], ['Skip Hunter’s March', 'It looks like the way to go. Come back with a dash and a cloak.'], ['Look before you sit', 'Some benches are traps.'], ['Take every wish', 'You need most of them later, for the last part of the game.']],
-    skip: ['path-of-pain', 'pantheons'].map(x => '/hollow-knight/tools/' + x),
+    skip: [],
     about: 'You play Hornet, taken to the kingdom of Pharloom. It is faster than the first game, you heal with silk, and the tools you carry change how you fight.',
     facts: {
       items: [['Made by', 'Team Cherry'], ['Music by', 'Christopher Larkin'], ['Built with', 'Unity'], ['Copies sold', 'More than 7 million by December 2025'], ['Age rating', 'Everyone 10+ (ESRB), PEGI 7']],

@@ -17,7 +17,7 @@ export interface MapPin {
   id: string; kind: string; /** Its sheet; the first one when left out. */ sheet?: string; /** 0 to 1 from the left and from the top of the picture. */ x: number; y: number;
   name: string; /** How to get there. */ how: ReactNode; /** What you get. */ gets?: ReactNode; /** The story progress it needs. */ needs?: ReactNode;
   /** The part of the game it is in. With it, a long list under the map folds into one group for each part. Keep the pins of one part together. */ area?: string;
-  /** Extra words the search finds it by. */ also?: string; video?: Clip; shot?: string; /** A page that says more. */ more?: readonly [name: string, href: string]; lose?: { title: string; before?: string };
+  /** Extra words the search finds it by. */ also?: string; video?: Clip; shot?: string; /** Its own small picture on its pin and its card, in place of its kind's. */ pic?: string; /** A page that says more. */ more?: readonly [name: string, href: string]; lose?: { title: string; before?: string };
 }
 export const mapLink = (game: string, pin: string) => `/${game}/map?pin=${encodeURIComponent(pin)}`;
 
@@ -29,7 +29,7 @@ const small = new Map<string, HTMLCanvasElement | null>(); // the colored pictur
 const picture = (src: string, again: () => void) => {
   if (!small.has(src)) {
     small.set(src, null); const i = new Image();
-    i.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 72; c.getContext('2d')!.drawImage(i, 0, 0, 72, 72); small.set(src, c); again(); };
+    i.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 72; const s = 72 / Math.max(i.naturalWidth, i.naturalHeight), w = i.naturalWidth * s, h = i.naturalHeight * s; c.getContext('2d')!.drawImage(i, (72 - w) / 2, (72 - h) / 2, w, h); small.set(src, c); again(); };
     i.src = withBase(src);
   }
   return small.get(src);
@@ -80,7 +80,7 @@ export function GameMap({ sheets, kinds, pins, most }: { sheets: readonly MapShe
       g.globalAlpha = done && !big ? 0.5 : 1;
       g.beginPath(); g.arc(x, y, R + 2, 0, 7); g.fillStyle = big ? '#fff' : '#060708'; g.fill();
       g.beginPath(); g.arc(x, y, R, 0, 7); g.fillStyle = done ? '#3a3d46' : k.color; g.fill();
-      const face = R >= 8.5 && !done && k.icon ? picture(k.icon, () => redraw.current()) : null;
+      const src = p.pic ?? k.icon, face = R >= 8.5 && !done && src ? picture(src, () => redraw.current()) : null;
       if (face) { g.beginPath(); g.arc(x, y, R - 2.5, 0, 7); g.fillStyle = '#1d2027'; g.fill(); g.drawImage(face, x - R * 0.68, y - R * 0.68, R * 1.36, R * 1.36); }
       else if (R >= 8.5) { const s = (R * 1.24) / 24; g.save(); g.translate(x - 12 * s, y - 12 * s); g.scale(s, s); g.fillStyle = '#fff'; g.fill(path(k.d)); g.restore(); }
       if (done && R >= 7) { g.beginPath(); g.arc(x + R * 0.78, y - R * 0.78, 5, 0, 7); g.fillStyle = '#2f7d55'; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x + R * 0.78 - 2.2, y - R * 0.78); g.lineTo(x + R * 0.78 - 0.5, y - R * 0.78 + 1.8); g.lineTo(x + R * 0.78 + 2.4, y - R * 0.78 - 1.8); g.stroke(); }
@@ -309,7 +309,7 @@ function PinCard({ p, k, done, toggle, close }: { p: MapPin; k: MapKind; done: b
     <div className="aa-box aa-pin" role="region" aria-label={p.name}>
       <button type="button" className="aa-x" aria-label="Close" onClick={close}><Icon n="x" /></button>
       <div className="aa-pin-in" ref={inside}>
-        {k.icon && <img className="aa-pin-i" src={withBase(k.icon)} alt="" width="48" height="48" decoding="async" />}<small style={{ color: 'var(--lb-ivory)' }}>{k.name}</small><h3>{p.name}</h3>
+        {(p.pic ?? k.icon) && <img className="aa-pin-i" src={withBase((p.pic ?? k.icon)!)} alt="" width="48" height="48" decoding="async" />}<small style={{ color: 'var(--lb-ivory)' }}>{k.name}</small><h3>{p.name}</h3>
         {shot && <Shot name={p.shot!} alt={p.name} />}
         <More p={p} />
         {p.video && (watch ? <VideoAt {...p.video} auto /> : <div className="aa-pin-v"><VideoAt {...p.video} /></div>)}

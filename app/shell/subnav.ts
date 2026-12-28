@@ -12,6 +12,7 @@ import cocJson from '~/data/coc-nav-data.json';
 import { ALL_GAMES } from './games';
 import { gameNav, type NavGroup, type NavPage, type NavSection } from './nav';
 import { normalizePage, underPrefix } from './paths';
+import { gameOn, menuOf, type SeriesGame } from './series';
 
 
 /** A tile's second line without the tile's own name in front ("Glossary: C6R5…" → "C6R5…"). */
@@ -49,6 +50,8 @@ export interface SubStep { name: string; href: string | null }
 export interface SubNav {
   /** The section itself, shown on the left of the top bar. */
   id: { name: string; href: string; img?: string; svg?: string };
+  /** In a menu of several games, the one that is on (series.ts). */
+  game?: SeriesGame;
   trail: SubStep[];
   tabs: SubTab[];
   label: string; // the tabs' accessible name
@@ -97,21 +100,22 @@ export function pageNameFromTitle(title: string): string {
 /**
  * page: the page's address (normalized), its title, and its nav key
  * (game-nav.json key, or none for Clash of Clans). search: the query string.
+ * on: in a menu of several games, the one it is for.
  */
-export function buildSubNav(current: string, gameKey: string | null | undefined, title: string, search = ''): SubNav | null {
+export function buildSubNav(current: string, gameKey: string | null | undefined, title: string, search = '', on?: SeriesGame): SubNav | null {
   if (current === '/' || current === '') return null;
   if (gameKey === 'coc' || underPrefix(current, '/coc')) return cocSubNav(current, title);
   if (!gameKey) return null;
   if (gameKey.startsWith('articles')) return articlesSubNav(current, title);
-  const game = gameNav[gameKey];
+  const game = on ? menuOf(gameKey, on) : gameNav[gameKey];
   if (!game) return null;
-  return game.groups ? groupsSubNav(gameKey, game, current, title, search) : pagesSubNav(gameKey, game, current, title);
+  return game.groups ? groupsSubNav(gameKey, game, current, title, search, on) : pagesSubNav(gameKey, game, current, title);
 }
 
 /** Another game's pages, looked at from elsewhere: built as on its home, with nothing marked as the page you're on. */
 export function peekSubNav(link: string): SubNav | null {
   const home = normalizePage(link);
-  const nav = buildSubNav(home, Object.keys(gameNav).find(k => normalizePage(gameNav[k].home) === home), '');
+  const key = Object.keys(gameNav).find(k => normalizePage(gameNav[k].home) === home), nav = buildSubNav(home, key, '', '', gameOn(key, home));
   return nav && { ...nav, tabs: nav.tabs.map(t => ({ ...t, active: false })) };
 }
 
@@ -128,7 +132,7 @@ const VIEW_DEFAULTS: Record<string, Record<string, string>> = {
   '/call-of-duty-mobile/loadouts': { mode: 'mp' },
 };
 
-function groupsSubNav(key: string, game: NavSection, current: string, title: string, search: string): SubNav {
+function groupsSubNav(key: string, game: NavSection, current: string, title: string, search: string, on?: SeriesGame): SubNav {
   const query = new URLSearchParams(search);
   const defaults = VIEW_DEFAULTS[current] || {};
   const isView = (p: NavPage) => !!p.link && p.link.includes('?');
@@ -169,7 +173,8 @@ function groupsSubNav(key: string, game: NavSection, current: string, title: str
   });
 
   // Trail: Game > Group > Page (> the item a page shows, like one character).
-  const { id } = identity(normalizePage(game.home), { name: game.name, href: game.home }); // an article's address isn't under its game
+  const { id: whole } = identity(normalizePage(game.home), { name: game.name, href: game.home }); // an article's address isn't under its game
+  const id = on ? { ...whole, name: on.name, img: on.pic } : whole;
   const trail: SubStep[] = [{ name: id.name, href: game.home }];
   for (const g of game.groups || []) {
     const page = g.pages.find(p => lit(g, p)) || g.pages.find(here);
@@ -188,7 +193,7 @@ function groupsSubNav(key: string, game: NavSection, current: string, title: str
   }
   // A page the nav doesn't list (Minecraft's HCPC): the game, then the page's own name.
   if (trail.length === 1 && current !== normalizePage(game.home)) trail.push({ name: pageNameFromTitle(title), href: current });
-  return { id, trail, tabs, label: game.name + ' pages' };
+  return { id, game: on, trail, tabs, label: id.name + ' pages' };
 }
 
 // ---------- Sections with plain pages (About): each page is a tab

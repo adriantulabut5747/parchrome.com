@@ -1,5 +1,5 @@
 // The one page header (Adrian, Dec 23 2026: the Layouts / Armies banner everywhere, one code): every Clash of Clans,
-// Valorant, Minecraft and Genshin page except the lobbies. An icon, the title and one line on a raised box, a picture
+// Valorant, Minecraft, Genshin and Tekken page except the lobbies. An icon, the title and one line on a raised box, a picture
 // fading in from the right. Change it here and in page-banner.css only.
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';

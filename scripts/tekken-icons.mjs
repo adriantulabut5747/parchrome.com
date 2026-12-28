@@ -1,8 +1,9 @@
-// Draws the Tekken menu pictures into public/icons/tekken-nav: ivory, steel, red and gold plates on a 48px grid, lit
-// from the top left. public/ is not committed, so run it again after a fresh import-old.
+// Draws the Tekken menu pictures into public/icons/tekken-nav: plates on a 48px grid, lit from the top left. Tekken 8's are
+// blue and pink like its cover, Tekken 7's (the folder 7) red and gold like its own, so the menu shows which game is on.
+// public/ is not committed, so run it again after a fresh import-old.
 // Usage: node scripts/tekken-icons.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
-const OUT = new URL('../public/icons/tekken-nav/', import.meta.url); mkdirSync(OUT, { recursive: true });
+const OUT = new URL('../public/icons/tekken-nav/', import.meta.url);
 const G = `<linearGradient id="iv" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffaf6"/><stop offset="1" stop-color="#cbbfb8"/></linearGradient><linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0605a"/><stop offset="1" stop-color="#a32428"/></linearGradient><linearGradient id="dr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7d2428"/><stop offset="1" stop-color="#43100f"/></linearGradient><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a9b0bd"/><stop offset="1" stop-color="#565c69"/></linearGradient><linearGradient id="ds" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a505c"/><stop offset="1" stop-color="#262a33"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd98a"/><stop offset="1" stop-color="#b87a28"/></linearGradient><linearGradient id="el" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e6f6ff"/><stop offset="1" stop-color="#4f9dff"/></linearGradient>`;
 const I = {
   lobby: `<path d="M6 40V20L24 6l18 14v20z" fill="url(#ds)"/><path d="M4 22 24 6l20 16-4 4L24 13 8 26z" fill="url(#rd)"/><path d="M18 40V28h12v12z" fill="url(#iv)"/>`,
@@ -21,12 +22,16 @@ const I = {
   electric: `<circle cx="24" cy="24" r="20" fill="url(#ds)"/><path d="M29 2 9 27h12l-5 19 23-27H26z" fill="url(#el)" stroke="#16171b" stroke-width="2"/>`,
   notation: `<path d="M5 34h38v9H5z" fill="url(#st)"/><path d="M5 34h38l-4-6H9z" fill="url(#ds)"/><path d="m21 30 6-16 4 1.500-5 15z" fill="url(#iv)"/><circle cx="30.500" cy="11.500" r="8.500" fill="url(#rd)"/><circle cx="28" cy="8.500" r="2.600" fill="#fff" opacity=".6"/>`,
   matchup: `<path d="M3 7h22l-9 34H3z" fill="url(#rd)"/><path d="M45 41H23l9-34h13z" fill="url(#st)"/><path d="m8 14 5 16 5-16h-3.500L13 21l-1.500-7zM40 19c-2-2-8-2-8 2 0 5 6 3 6 6 0 1.500-4 1.500-6 0v3.500c3 1.300 9 1 9-3.700s-6-4-6-6c0-1.200 3-1 5 0z" fill="url(#iv)"/>`,
+  rates: `<path d="M4 39h40v5H4z" fill="url(#ds)"/><path d="M7 25h8v14H7z" fill="url(#st)"/><path d="M20 16h8v23h-8z" fill="url(#iv)"/><path d="M33 6h8v33h-8z" fill="url(#rd)"/><path d="M33 6h3v33h-3z" fill="#fff" opacity=".2"/>`,
   tracker: `<path d="m31 34 4-4 10 10a2.800 2.800 0 0 1-4 4z" fill="url(#rd)"/><circle cx="21" cy="21" r="17" fill="url(#st)"/><circle cx="21" cy="21" r="13" fill="url(#ds)"/><path d="M12 30.400c1-5 4-7.400 9-7.400s8 2.400 9 7.400a13 13 0 0 1-18 0z" fill="url(#iv)"/><circle cx="21" cy="17" r="5.200" fill="url(#iv)"/>`,
   board: `<path d="M4 27h13v16H4z" fill="url(#st)"/><path d="M31 31h13v12H31z" fill="url(#dr)"/><path d="M16 20h16v23H16z" fill="url(#rd)"/><path d="m14 5 5 4 5-6 5 6 5-4-2 12H16z" fill="url(#gd)"/><path d="M23 26h3.500v11H23v-7.500l-2 1V28z" fill="url(#iv)"/>`,
   random: `<rect x="7" y="3" width="34" height="42" rx="5" fill="url(#rd)"/><rect x="10.500" y="6.500" width="27" height="35" rx="3" fill="url(#dr)"/><path d="M17.500 19a6.500 6.500 0 1 1 9.600 5.700c-2.500 1.400-3.100 2.600-3.100 5" fill="none" stroke="url(#iv)" stroke-width="4.600"/><path d="M21.600 32.500h4.800v4.800h-4.800z" fill="#e9dfd9"/>`,
   tiers: `<path d="M4 5h11v11H4z" fill="url(#rd)"/><path d="M17 5h27v11H17z" fill="url(#iv)"/><path d="M4 18.500h11v11H4z" fill="url(#gd)"/><path d="M17 18.500h19v11H17z" fill="url(#st)"/><path d="M4 32h11v11H4z" fill="url(#ds)"/><path d="M17 32h12v11H17z" fill="url(#ds)"/>`,
 };
+const EIGHT = { '#f0605a': '#6db4ff', '#a32428': '#1c50c8', '#7d2428': '#1f3f86', '#43100f': '#0e1c44', '#ffd98a': '#ff9dbd', '#b87a28': '#cf2f63', '#fffaf6': '#f8fbff', '#cbbfb8': '#b7c4dc' };
 // only the gradients a picture uses
-const defs = s => G.match(/<linearGradient.*?<\/linearGradient>/g).filter(g => s.includes(`url(#${/id="(\w+)"/.exec(g)[1]})`)).join('');
-for (const [name, s] of Object.entries(I)) writeFileSync(new URL(name + '.svg', OUT), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs>${defs(s)}</defs>${s}</svg>`);
-console.log(Object.keys(I).length + ' pictures in public/icons/tekken-nav');
+const defs = (s, all) => all.match(/<linearGradient.*?<\/linearGradient>/g).filter(g => s.includes(`url(#${/id="(\w+)"/.exec(g)[1]})`)).join('');
+const draw = (dir, all) => { mkdirSync(dir, { recursive: true }); for (const [name, s] of Object.entries(I)) writeFileSync(new URL(name + '.svg', dir), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><defs>${defs(s, all)}</defs>${s}</svg>`); };
+draw(OUT, G.replace(/#[0-9a-f]{6}/g, c => EIGHT[c] ?? c));
+draw(new URL('7/', OUT), G.replace('#e6f6ff', '#fff2c2').replace('#4f9dff', '#ffab1f'));
+console.log(Object.keys(I).length + ' pictures for each game in public/icons/tekken-nav');

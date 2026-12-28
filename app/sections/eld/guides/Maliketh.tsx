@@ -2,7 +2,7 @@ import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 import { Missable } from '~/sections/aaa';
 
 export const Maliketh = () => (
-  <BossGuide slug="maliketh" boss="b13000800" level="Level 120 or more, weapon +24 or better" next={['malenia', 'missables', 'placidusax']}
+  <BossGuide slug="maliketh" boss="b13000800" level="Level 120 or more, weapon +24 or better"
     intro="Fast from the first second, and every cut keeps burning."
     lead={<p><b>In short:</b> stay close and a little behind. Get one or two hits after each long attack. In the second half his blade eats your health for a few seconds, so drink to full straight away.</p>}
     ready={<>

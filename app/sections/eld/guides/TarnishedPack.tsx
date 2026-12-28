@@ -1,7 +1,7 @@
 import { At, EldGuide, L, P, Pts } from './bits';
 
 export const TarnishedPack = () => (
-  <EldGuide slug="tarnished-pack" next={['dlc-start', 'coming-back', 'levels']} calm
+  <EldGuide slug="tarnished-pack" next={['blessings', 'missables', 'levels']} calm
     intro="The small paid pack of August 2026: what is in it, and where each thing lies."
     lead={<p><b>In short:</b> $4.99 for two classes, four armor sets, eight weapons and shields, and three looks for Torrent. It works in the save you already have. Only <L at="#invaders">one fight</L> can be missed: do it before the capital burns.</p>}
     parts={[
@@ -9,7 +9,7 @@ export const TarnishedPack = () => (
         <P i="bell"><b>The price.</b> $4.99 or €4.99, on PC, PlayStation and Xbox since August 28, 2026. On Switch 2 it is already in the Tarnished Edition.</P>
         <P i="save-check"><b>No new game needed.</b> Nothing pops up in your bag. The new things wait in shops and out in the world, in old saves too.</P>
         <P i="fix"><b>Nothing there?</b> The pack needs version 1.17 of the game. That update is free, so get it first.</P>
-        <P i="dlc-start"><b>It isn’t the big expansion.</b> Shadow of the Erdtree is sold on its own. <L at="guides/dlc-start">How to start that one</L>.</P>
+        <P i="dlc-start"><b>It isn’t the big expansion.</b> Shadow of the Erdtree is sold on its own. <L at="guides/blessings#open">How to start that one</L>.</P>
       </Pts> },
       { id: 'buy', icon: 'bell', title: 'Buy these with runes', body: <><p>You don’t have to beat anyone for these, and the first one is for sale from your first visit to Roundtable Hold.</p><Pts>
         <P i={12403}><b>Reverse-Bladed Sword</b>, a Backhand Blade. 1,000 runes from the <At pin="n11100700">Twin Maiden Husks</At>. Needs 9 Strength and 11 Dexterity.</P>

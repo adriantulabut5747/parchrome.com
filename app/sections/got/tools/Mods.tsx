@@ -44,7 +44,7 @@ export function Mods() {
         </ul>
       </Section>
       <Section id="mods" title="Pick a pack or a mod">
-        <ModList mods={MODS} packs={PACKS} />
+        <ModList game="got" mods={MODS} packs={PACKS} />
       </Section>
     </GotPage>
   );

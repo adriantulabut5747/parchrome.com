@@ -2,7 +2,7 @@
    pattern (--pat); the shapes are the same for all. Sized by the page's own width (@container aa). */
 .tga {
   --line: color-mix(in srgb, var(--a) 34%, #17181b); --soft: color-mix(in srgb, var(--a) 50%, #b9bdc7); --head: color-mix(in srgb, var(--a) 40%, #fff);
-  --card: linear-gradient(color-mix(in srgb, var(--a) 7%, #17181c), #131417); --thin: color-mix(in srgb, var(--a) 17%, #202126);
+  
   font-size: 15px; background: linear-gradient(#0a0a0b, color-mix(in srgb, var(--t) 60%, #0a0a0b) 900px);
 }
 .tga .tga-in { padding-inline: var(--side); }
@@ -15,7 +15,7 @@
 .tga .tga-h > img { flex: none; width: auto; height: 50px; max-width: 46%; margin-block: -6px; object-fit: contain; }
 .tga .tga-cup { flex: none; display: block; width: 58px; height: 58px; border-radius: 9px; box-shadow: 0 0 0 3px #0d0e10, 0 0 0 4px var(--line); }
 
-/* ---------- the banner: the cover with the shops and the facts at the left, the clip at the right, the PC list at the foot ---------- */
+/* ---------- the banner: the cover with the shops and the facts at the left, the clip at the right, the PC bar at the foot ---------- */
 .tga-ban { --w: clamp(180px, 12.3cqw, 280px); --tx: clamp(336px, 22cqw, 460px); --gap: clamp(20px, 1.5cqw, 32px); --words: calc(var(--side) + var(--w) + var(--gap) + var(--tx)); position: relative; overflow: clip; }
 .tga-back { position: absolute; inset: 0; background: var(--t); mask: linear-gradient(#000 50%, transparent 94%); }
 .tga-back::after { content: ''; position: absolute; inset: 0; background: var(--pat) 0 0 / cover; opacity: 0.34; mask: linear-gradient(90deg, rgba(0, 0, 0, 0.26) calc(var(--words) - 40px), #000 calc(var(--words) + 130px)); }
@@ -26,7 +26,7 @@
 @keyframes tga-in { from { opacity: 0; transform: translateY(12px); } }
 .tga-body { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-inline: var(--side); }
 .tga-say { position: relative; z-index: 2; display: grid; grid-template-columns: var(--w) var(--tx); column-gap: var(--gap); }
-.tga-ban[data-turned] :is(.tga-say > *, .tga-strip) { animation: tga-in 0.5s var(--lb-ease) both; }
+.tga-ban[data-turned] .tga-say > * { animation: tga-in 0.5s var(--lb-ease) both; }
 .tga-cover { align-self: start; aspect-ratio: 2 / 3; border-radius: 9px; overflow: hidden; background: #000; box-shadow: 0 0 0 4px #0c0c0e, 0 0 0 5px var(--a), 0 26px 46px -16px #000; }
 .tga-cover img { width: 100%; height: 100%; object-fit: cover; }
 .tga-tx { display: flex; flex-direction: column; justify-content: space-between; gap: 11px; min-width: 0; }
@@ -41,63 +41,52 @@
 .tga-fx dl div { display: grid; grid-template-columns: 6.7em minmax(0, 1fr); gap: 10px; padding: 0.17em 0; }
 .tga-fx dt { color: var(--soft); }
 .tga-fx dd { color: #eceded; }
-/* the trailer and the first photos, in one row above the PC list; on a PC only */
-.tga-strip { display: none; }
-.tga .tga-strip button { position: relative; min-width: 0; aspect-ratio: 16 / 9; border-radius: 7px; overflow: hidden; background: #0e0f11; box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.18s; }
-.tga-strip img { width: 100%; height: 100%; object-fit: cover; }
-.tga .tga-strip button:hover { box-shadow: 0 0 0 2px #7d818c; }
-.tga .tga-strip button[aria-pressed='true'] { box-shadow: 0 0 0 2px #0a0a0b, 0 0 0 4px var(--a); }
-.tga .tga-strip .aa-i { position: absolute; left: calc(50% - 13px); top: calc(50% - 13px); width: 26px; height: 26px; padding: 7px; border-radius: 50%; background: rgba(6, 7, 8, 0.82); fill: #fff; stroke: none; }
 .tga .aa-key.tga-tr { min-height: 38px; padding: 0 14px 0 12px; font-size: 12.5px !important; letter-spacing: 0; text-transform: none; }
 .tga .tga-tr .aa-i { width: 14px; height: 14px; fill: currentColor; stroke: none; }
 .tga .tga-tr small { font-size: 12.5px; font-weight: 600; color: #b6b9c2; }
-.tga .tga-tr.is-pc { margin-left: auto; }
+.tga .tga-tr.is-pc { position: absolute; right: 0; bottom: calc(100% + 14px); }
 .tga .tga-stop { position: absolute; z-index: 2; right: calc(var(--side) - 4px); display: grid; place-items: center; width: 44px; height: 44px; color: #e6e7ea; }
 .tga-stop::before { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: rgba(12, 12, 14, 0.5); transition: background-color 0.2s; }
 .tga-stop:hover::before { background: rgba(12, 12, 14, 0.85); }
 .tga-stop .aa-i { position: relative; }
 
-.tga-need { position: relative; z-index: 2; padding-inline: var(--side); }
-.tga-need header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
-.tga .tga-need h2 { font-size: clamp(16px, 1cqw, 21px); }
-.tga .tga-need .aa-seg { min-height: 38px; padding: 3px; background: rgba(16, 17, 20, 0.86); }
-.tga .tga-need .aa-seg button { min-height: 32px; }
-.tga-need ul { display: grid; grid-template-columns: 1.2fr 1.14fr 0.76fr 1.1fr 0.88fr; border-radius: 12px; background: linear-gradient(color-mix(in srgb, var(--a) 6%, #191a1e), #131417); box-shadow: inset 0 0 0 1px var(--line), 0 16px 30px -18px #000; }
-.tga-need li { display: flex; align-items: center; gap: clamp(12px, 1cqw, 18px); min-width: 0; min-height: 78px; padding: 11px clamp(14px, 1.2cqw, 24px); }
-.tga-need li + li { box-shadow: -1px 0 var(--line); }
-.tga-need li svg { flex: none; width: clamp(24px, 1.7cqw, 30px); height: auto; fill: none; stroke: var(--a); stroke-width: 1.35; stroke-linejoin: round; stroke-linecap: round; }
-.tga-need li > div { min-width: 0; }
-.tga-need li span { display: block; color: var(--soft); font-size: clamp(12.5px, 0.66cqw, 15px); line-height: 1.3; }
-.tga-need li b { display: block; color: #f5f5f7; font-size: clamp(14.5px, 0.84cqw, 18px); font-weight: 700; line-height: 1.4; white-space: nowrap; }
-.tga-need li small { display: block; color: #b6b9c2; font-size: clamp(12.5px, 0.68cqw, 15px); line-height: 1.35; white-space: nowrap; }
+/* what your PC needs: one bar, its name and its switch in the first field */
+.tga-need, .tga-res a, .tga-cups { border: 2px solid var(--lb-edge); border-radius: 12px; background: var(--lb-box); box-shadow: var(--lb-shadow); }
+.tga-need { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(236px, 1.24fr) minmax(0, 5fr); margin-inline: var(--side); }
+.tga-need > div { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 9px; padding: 14px clamp(12px, 1.25cqw, 26px); }
+.tga .tga-need h2 { font-size: clamp(14.5px, 0.98cqw, 20px); letter-spacing: 0; white-space: nowrap; }
+.tga .tga-need .aa-seg { min-height: 38px; padding: 3px; }
+.tga .tga-need .aa-seg button { min-height: 32px; padding: 0 12px; font-size: 13px; }
+.tga-need ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.tga-need li { display: grid; align-content: center; gap: 1px; min-width: 0; padding: 14px clamp(12px, 1.25cqw, 26px); border-left: 1px solid rgba(255, 255, 255, 0.075); }
+.tga-need li span { display: flex; align-items: center; gap: 8px; color: #a3a7b0; font-size: 13px; line-height: 1.5; }
+.tga-need li svg { flex: none; width: 17px; height: 17px; fill: none; stroke: var(--a); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.tga-need li b { display: block; color: #f3f4f6; font-size: clamp(14px, 0.96cqw, 19px); font-weight: 700; line-height: 1.4; white-space: nowrap; }
+.tga-need li small { display: block; color: #b6b9c2; font-size: 13px; line-height: 1.45; }
 .tga-need.is-live li p { animation: tga-in 0.42s var(--lb-ease); }
 
-/* On a PC the banner is one screen tall and the PC list is its last row, so the list always ends at the bottom of the screen,
+/* On a PC the banner is one screen tall and the PC bar is its last row, so the bar always ends at the bottom of the screen,
    like the live strip of the Valorant and Minecraft lobbies. The page starts 48px under the top bar's lower edge.
-   The cover takes about a seventh of the page, less where the screen is low: --w then divides what is left between the page's
-   start, the switch of a series, the row of photos (--row) and the list with its heading and foot. */
+   The cover takes about a fifth of the page, less where the screen is low: --w then divides what is left between the page's
+   start, the switch of a series, and the bar with the room under it (--bar). */
 @media (min-width: 971px) {
-  .tga-ban { --tabs: 0px; --row: 0px; --air: 11px; --c: 14.6cqw; --w: min(clamp(150px, var(--c), 400px), (100vh - var(--topbar-height, 38px) - 48px - var(--head-top) - 158px - var(--tabs) - var(--row) - var(--air)) / 1.5); --tx: clamp(326px, 24cqw, 520px); --gap: clamp(20px, 1.7cqw, 36px); display: flex; flex-direction: column; min-height: calc(100vh - var(--topbar-height, 38px)); padding: 48px 0 30px; }
+  .tga-ban { --tabs: 0px; --bar: 130px; --w: min(clamp(150px, 19cqw, 460px), (100vh - var(--topbar-height, 38px) - 48px - var(--head-top) - var(--bar) - var(--tabs) - 11px) / 1.5); --tx: clamp(326px, 29cqw, 660px); --gap: clamp(20px, 2.1cqw, 48px); display: flex; flex-direction: column; min-height: calc(100vh - var(--topbar-height, 38px)); padding: 48px 0 30px; }
   .tga-ban:has(> .tga-body > .tga-pickg) { --tabs: 52px; }
   .tga-body { flex: 1 0 auto; justify-content: center; padding-block: var(--head-top) 16px; }
-  .tga-tx { justify-content: flex-start; gap: clamp(8px, 1.7vh, 20px); }
-  .tga h1 { font-size: clamp(21px, 1.75cqw, 38px); }
-  .tga h1.is-long { font-size: clamp(18px, 1.45cqw, 31px); }
-  .tga-fx { gap: clamp(6px, 1vh, 12px); font-size: clamp(13px, 0.85cqw, 17.5px); }
+  .tga-tx { justify-content: center; gap: clamp(8px, 2.2vh, 30px); }
+  .tga h1 { font-size: clamp(22px, 2.5cqw, 56px); }
+  .tga h1.is-long { font-size: clamp(19px, 1.95cqw, 44px); }
+  .tga .tga-shops .aa-key { flex-basis: clamp(40px, 5.2vh, 52px); min-height: clamp(40px, 5.2vh, 52px); }
+  .tga .tga-shops .is-red { max-width: 250px; font-size: clamp(13px, 0.95cqw, 17px); }
+  .tga-shops svg { width: 20px; height: 20px; }
+  .tga-fx { gap: clamp(6px, 1.3vh, 16px); font-size: clamp(13px, min(1.02cqw, 1.75vh), 22px); }
+  .tga-fx dl { padding-top: clamp(6px, 1.3vh, 16px); }
   .tga-back { top: 48px; }
   .tga-art { inset: 48px 0 70px calc(var(--words) - 11cqw); mask: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05) 5cqw, rgba(0, 0, 0, 0.2) 9cqw, rgba(0, 0, 0, 0.46) 13cqw, rgba(0, 0, 0, 0.76) 17cqw, rgba(0, 0, 0, 0.94) 21cqw, #000 24cqw), linear-gradient(#000 72%, rgba(0, 0, 0, 0.84) 80%, rgba(0, 0, 0, 0.46) 90%, rgba(0, 0, 0, 0.13) 96%, transparent); mask-composite: intersect; clip-path: inset(0 0 0 2px); /* or its left edge shows as a hairline when the page is zoomed */ }
   .tga .tga-pickg { order: 1; min-height: 38px; padding: 3px; }
   .tga .tga-pickg button { min-height: 32px; }
   .tga .tga-tr.is-phone { display: none; }
   .tga .tga-stop { top: 68px; }
-}
-/* the row of photos, where the screen is tall enough for it; its first picture is the trailer, so the trailer's key goes */
-@media (min-width: 971px) and (min-height: 711px) {
-  .tga-ban { --n: 8; --row: calc((100cqw - 2 * var(--side) - (var(--n) - 1) * 10px) / var(--n) * 9 / 16); --air: 44px; }
-  .tga-strip { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 10px; margin: 0 var(--side) 24px; }
-  .tga .tga-tr.is-pc { display: none; }
-  @container aa (max-width: 1240px) { .tga-ban { --n: 6; } .tga-strip > :nth-child(n + 7) { display: none; } }
-  @container aa (max-width: 940px) { .tga-ban { --n: 5; } .tga-strip > :nth-child(n + 6) { display: none; } }
 }
 /* a low screen: the words stand closer together */
 @media (min-width: 971px) and (max-height: 800px) {
@@ -108,8 +97,8 @@
   .tga-fx dl div { padding: 0; }
   .tga-tx { gap: 7px; }
 }
-/* a square or upright window: a bigger cover, and the banner ends with its words instead of at the bottom of the screen */
-@media (min-width: 971px) and (max-aspect-ratio: 3/2) { .tga-ban { --c: 19cqw; min-height: 0; } }
+/* a square or upright window: the banner ends with its words instead of at the bottom of the screen */
+@media (min-width: 971px) and (max-aspect-ratio: 3/2) { .tga-ban { min-height: 0; } }
 /* no room beside the words: the clip goes above them, and fades out under the cover */
 @media (max-width: 970px) {
   .tga-ban { --w: 150px; --tx: minmax(0, 1fr); padding-bottom: 14px; }
@@ -128,7 +117,7 @@
 /* ---------- about the game: the art fades into the box, the numbers stand in a small table ---------- */
 .tga-about { position: relative; display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); min-height: clamp(400px, 34cqw, 620px); border-radius: 14px; overflow: hidden; background: linear-gradient(color-mix(in srgb, var(--a) 5%, #15161a), #101114); box-shadow: 0 0 0 1px var(--line), 0 26px 50px -30px #000; }
 .tga-about::before { content: ''; position: absolute; inset: 0 0 0 30%; background: var(--pat) 50% / cover; opacity: 0.075; mask: linear-gradient(90deg, transparent, #000 40%); }
-.tga-about::after, .tga-map::after { content: ''; position: absolute; z-index: 1; inset: 9px; border: 1px solid var(--a); border-radius: 8px; opacity: 0.42; pointer-events: none; }
+.tga-about::after { content: ''; position: absolute; z-index: 1; inset: 9px; border: 1px solid var(--a); border-radius: 8px; opacity: 0.42; pointer-events: none; }
 .tga .tga-about > img { position: absolute; left: 0; top: 0; width: 50%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 20%; mask: linear-gradient(90deg, #000 62%, rgba(0, 0, 0, 0.7) 76%, rgba(0, 0, 0, 0.24) 90%, transparent); }
 .tga-about > div { grid-column: 2; position: relative; display: grid; align-content: center; gap: clamp(20px, 2cqw, 34px); padding: clamp(28px, 2.8cqw, 52px) clamp(28px, 2.8cqw, 52px) clamp(28px, 2.8cqw, 52px) 10px; }
 .tga-about p { color: #bcc0c9; font-size: clamp(14px, 0.88cqw, 17px); line-height: 1.64; }
@@ -140,74 +129,97 @@
 .tga-about dd { color: color-mix(in srgb, var(--a) 78%, #fff); font-size: clamp(16.5px, 1.16cqw, 22px); font-weight: 700; line-height: 1.35; }
 .tga-about dt { color: #a3a7b1; font-size: clamp(12.5px, 0.74cqw, 14.5px); line-height: 1.4; }
 
-/* ---------- the gallery: one strip from edge to edge, the picked picture whole in its middle and the ones beside it cut by the page ---------- */
-.tga-gl { --gw: min(72cqw, 1300px, (100vh - 86px - 176px) * 16 / 9); position: relative; }
-.tga-stage { position: relative; height: calc(var(--gw) * 9 / 16); touch-action: pan-y; user-select: none; }
-/* the layers stand ready from the start: made at the first move, they cost it a few frames */
-.tga-shot { position: absolute; left: calc(50% - var(--gw) / 2); top: 0; width: var(--gw); height: 100%; transition: transform 0.62s var(--lb-ease), opacity 0.62s var(--lb-ease); will-change: transform, opacity; }
-.tga-stage[data-drag] { cursor: grabbing; }
-.tga-stage[data-drag] .tga-shot { transition: none; }
-.tga .tga-shot > * { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 12px; }
-.tga .tga-shot > button { overflow: hidden; background: #0e0f11 center / cover; box-shadow: 0 0 0 1px var(--line), 0 24px 50px -18px #000; }
-.tga .tga-shot > button:focus-visible { outline-offset: -4px; }
-.tga .tga-shot img { width: 100%; height: 100%; object-fit: cover; }
-.tga-shot iframe { border: 0; background: #000; }
-.tga-name { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 12px; padding: 54px 16px 14px; background: linear-gradient(transparent, rgba(6, 7, 8, 0.62) 45%, rgba(6, 7, 8, 0.88)); color: #f3f3f5; font-size: 15px; text-align: left; opacity: 0; transition: opacity 0.3s; }
-.tga-shot[data-on] .tga-name { opacity: 1; transition-delay: 0.16s; }
+/* ---------- the gallery: one big box, and all pictures in two columns as tall as it ---------- */
+.tga-gl { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2fr); gap: 12px; }
+.tga-big { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0e0f11; box-shadow: 0 0 0 1px var(--line), 0 24px 50px -24px #000; touch-action: pan-y; }
+.tga .tga-big > :is(button, iframe), .tga .tga-big img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.tga .tga-big > button:focus-visible { outline-offset: -4px; }
+.tga .tga-big img { object-fit: cover; background: center / cover; }
+.tga .tga-big .is-new { animation: tga-film 0.35s ease both; }
+.tga-big iframe { z-index: 2; background: #000; }
+.tga-name { position: absolute; inset: auto 0 0; display: flex; align-items: center; gap: 14px; min-height: 124px; padding: 54px 190px 18px 20px; background: linear-gradient(transparent, rgba(6, 7, 8, 0.62) 45%, rgba(6, 7, 8, 0.88)); color: #f3f3f5; font-size: 16px; text-align: left; }
 .tga-name b { min-width: 0; }
-.tga-name small { flex: none; color: #eceef2; font-size: 13px; font-weight: 600; }
-.tga-name > .aa-i { width: 19px; height: 19px; margin-left: auto; opacity: 0.8; }
-.tga-name i { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border: 2px solid var(--lb-red-edge); border-radius: 8px; background: var(--lb-red); transition: background-color 0.18s; }
-.tga-shot button:hover .tga-name i { background: var(--lb-red-hover); }
-.tga-name i .aa-i { width: 20px; height: 20px; fill: #fff; stroke: none; }
-.tga .tga-go { position: absolute; z-index: 1; top: calc(var(--gw) * 9 / 32 - 23px); left: max(8px, (100% - var(--gw)) / 4 - 26px); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(12, 12, 14, 0.82); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); color: #fff; transition: background-color 0.18s; }
-.tga .tga-go.is-next { left: auto; right: max(8px, (100% - var(--gw)) / 4 - 26px); }
-.tga .tga-go:hover { background: var(--lb-raise-hover); }
+.tga-name small { flex: none; color: #eceef2; font-size: 14px; font-weight: 600; }
+.tga-name i { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border: 2px solid var(--lb-red-edge); border-radius: 8px; background: var(--lb-red); transition: background-color 0.18s; }
+.tga-big button:hover .tga-name i { background: var(--lb-red-hover); }
+.tga-name i .aa-i { width: 22px; height: 22px; fill: #fff; stroke: none; }
+.tga-go { position: absolute; z-index: 1; right: 16px; bottom: 22px; display: flex; align-items: center; color: #eceef2; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tga-go span { min-width: 52px; text-align: center; }
+.tga .tga-go button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; color: #fff; transition: background-color 0.18s; }
+.tga .tga-go button:hover { background: rgba(255, 255, 255, 0.14); }
 .tga-go .aa-i { width: 20px; height: 20px; transform: rotate(90deg); }
-.tga-go.is-next .aa-i { transform: rotate(-90deg); }
-.tga-pick { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; width: min(100% - 2 * var(--side), var(--gw) * 1.24); margin: 16px auto 0; }
-.tga .tga-pick button { position: relative; aspect-ratio: 16 / 9; border-radius: 7px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); transition: box-shadow 0.18s; }
-@media (max-width: 970px) { .tga .tga-pick button { aspect-ratio: auto; height: 48px; } }
-.tga .tga-pick img { width: 100%; height: 100%; border-radius: 7px; object-fit: cover; }
-.tga .tga-pick button:hover { box-shadow: 0 0 0 2px #7d818c; }
-.tga .tga-pick button[aria-pressed='true'] { box-shadow: 0 0 0 2px #0a0a0b, 0 0 0 4px var(--a); }
-.tga .tga-pick .aa-i { position: absolute; left: calc(50% - 13px); top: calc(50% - 13px); width: 26px; height: 26px; padding: 7px; border-radius: 50%; background: rgba(6, 7, 8, 0.82); fill: #fff; stroke: none; }
+.tga-go :last-child .aa-i { transform: rotate(-90deg); }
+.tga-pick { display: grid; grid-template: repeat(var(--half), minmax(0, 1fr)) / 1fr 1fr; gap: 12px; height: 0; min-height: 100%; }
+.tga .tga-pick button { position: relative; min-width: 0; border-radius: 8px; overflow: hidden; }
+.tga-pick button::after { content: ''; position: absolute; inset: 0; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); transition: box-shadow 0.18s; }
+.tga-pick button:hover::after { box-shadow: inset 0 0 0 2px #7d818c; }
+.tga-pick button[aria-pressed='true']::after { box-shadow: inset 0 0 0 2px var(--a), inset 0 0 0 4px #0a0a0b; }
+.tga .tga-pick button:focus-visible { outline-offset: -4px; }
+.tga .tga-pick img { width: 100%; height: 100%; object-fit: cover; }
+.tga .tga-pick .aa-i { position: absolute; left: calc(50% - 15px); top: calc(50% - 15px); width: 30px; height: 30px; padding: 8px; border-radius: 50%; background: rgba(6, 7, 8, 0.82); fill: #fff; stroke: none; }
 
-/* ---------- the map, the tools, the guides ---------- */
-.tga .tga-map { position: relative; display: flex; align-items: center; gap: 20px; min-height: clamp(178px, 14.5cqw, 250px); margin-bottom: 12px; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
-.tga .tga-map > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform 0.6s var(--lb-ease); }
-.tga .tga-map:hover > img { transform: scale(1.03); }
-.tga-map::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgba(12, 12, 14, 0.95), rgba(12, 12, 14, 0.86) max(380px, 36%), rgba(12, 12, 14, 0.1) max(640px, 78%)); }
-.tga-map span { position: relative; z-index: 2; max-width: 40ch; margin-left: clamp(28px, 2.4cqw, 44px); color: #d3d6dc; font-size: clamp(14px, 0.86cqw, 16.5px); line-height: 1.5; }
-.tga .tga-map b { display: block; margin-bottom: 3px; color: color-mix(in srgb, var(--a) 46%, #fff); font: 900 clamp(20px, 1.5cqw, 28px)/1.2 var(--orb); }
-.tga .tga-map .aa-key { position: relative; z-index: 2; min-height: 48px; margin: 0 clamp(26px, 2.2cqw, 40px) 0 auto; padding: 0 22px; font-style: normal !important; }
-.tga-row { container: tga-row / inline-size; }
-.tga-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); }
-.tga-grid.is-first > :first-child, .tga-grid:not(.is-first) > :last-child { grid-column: span var(--span, 1); }
-.tga-tools { gap: 12px; }
-.tga .tga-tools a { display: flex; align-items: center; gap: 15px; min-width: 0; min-height: 92px; padding: 13px 16px 13px 13px; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 1px var(--thin); transition: box-shadow 0.18s; }
-.tga .tga-tools a:hover { box-shadow: inset 0 0 0 1px var(--a); }
-.tga-tools span, .tga-guides span { min-width: 0; font-size: 13.5px; line-height: 1.45; color: #a3a7b1; }
-.tga .tga-grid b { display: block; margin-bottom: 2px; font-size: 15px; line-height: 1.35; }
-.tga-guides { gap: 14px; }
-.tga .tga-guides a { display: flex; flex-direction: column; min-width: 0; border-radius: 12px; overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--thin); transition: box-shadow 0.18s; }
-.tga .tga-guides a:hover { box-shadow: 0 0 0 1px var(--a); }
-.tga .tga-guides img { width: 100%; height: clamp(150px, 17cqw, 210px); object-fit: cover; border-bottom: 2px solid var(--line); }
-.tga-guides span { padding: 13px 16px 15px; }
+/* ---------- all pages: the map and the tools, the archive as posters, the resources as low tiles. Every row is full: --k is how many share it ---------- */
+.tga-all { --gap: 14px; display: grid; gap: var(--gap); }
+.tga-all > div { display: flex; flex-wrap: wrap; gap: var(--gap); }
+.tga-all > div:empty { display: none; }
+.tga-all a { --k: var(--k0); flex: 1 1 calc((100% - (var(--k) - 1) * var(--gap)) / var(--k) - 0.1px); min-width: 0; }
+.tga .tga-po { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 11px; overflow: hidden; background: #0e0f11; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 30px -22px #000; }
+.tga .tga-po > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform 0.6s var(--lb-ease); }
+.tga-po::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(transparent 34%, rgba(8, 8, 9, 0.72) 62%, rgba(8, 8, 9, 0.95) 88%); }
+.tga-po::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); transition: box-shadow 0.18s; pointer-events: none; }
+.tga .tga-po:hover > img { transform: scale(1.045); }
+.tga-po:hover::after { box-shadow: inset 0 0 0 2px #8b8f9a; }
+.tga .tga-po:focus-visible { outline-offset: -4px; }
+.tga-po > span { padding: 0 15px 15px; color: #c9ccd3; font-size: clamp(13px, 0.78cqw, 16px); line-height: 1.42; text-wrap: pretty; }
+.tga .tga-all b { display: block; margin-bottom: 3px; color: #fff; font-size: clamp(15px, 0.92cqw, 19px); font-weight: 700; line-height: 1.28; }
+.tga .tga-first b { margin-bottom: 5px; font: 900 clamp(14px, 1.02cqw, 20px)/1.2 var(--orb); }
+.tga-first a { flex: 1 1 0; min-height: clamp(330px, 27cqw, 600px); }
+.tga-first.is-low a { min-height: clamp(210px, 17cqw, 340px); } /* a game with no map */
+.tga-first .is-map { flex-grow: 3.1; }
+.is-map > span { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 0 clamp(18px, 1.6cqw, 30px) clamp(18px, 1.6cqw, 28px); font-size: clamp(14px, 0.94cqw, 18px); }
+.tga .is-map b { font-size: clamp(24px, 2.1cqw, 40px); }
+.is-map .aa-key { font-style: normal !important; }
+.tga-rest a { height: clamp(230px, 16.5cqw, 380px); }
+.tga .tga-res a { display: flex; align-items: center; gap: 13px; min-height: 84px; padding: 12px 15px; color: #a3a7b0; font-size: clamp(13px, 0.78cqw, 16px); line-height: 1.42; transition: background-color 0.18s; }
+.tga .tga-res a:hover { background: var(--lb-box2); }
+.tga-res span { min-width: 0; text-wrap: pretty; }
+.tga .tga-res .aa-mark { flex: none; width: 32px; height: 32px; object-fit: contain; }
+.tga .tga-res svg.aa-mark { width: 30px; height: 30px; fill: none; stroke: var(--a); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 
 /* ---------- the achievements, and where it all comes from ---------- */
-.tga-cups { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; }
-.tga-cups li { display: flex; flex-direction: var(--dir, column); align-items: center; gap: 11px 16px; min-width: 0; padding: 16px 5px 13px; border-radius: 12px; background: linear-gradient(color-mix(in srgb, var(--a) 7%, #17181c), #111215); box-shadow: inset 0 0 0 1px var(--thin); text-align: var(--say, center); font-size: 13px; line-height: 1.35; }
-.tga-cups li > div { min-width: 0; overflow-wrap: anywhere; }
-.tga .tga-cups .tga-cup { width: var(--cup, 68px); height: var(--cup, 68px); }
-.tga .tga-cups b { display: block; margin-bottom: 1px; color: color-mix(in srgb, var(--a) 78%, #fff); font-size: var(--num, 14px); font-weight: 700; }
-@container tga-row (max-width: 629.98px) { .tga-cups { gap: 8px; } .tga-cups li { gap: 10px; padding: 10px 5px 10px 10px; } .tga .tga-cups .tga-cup { width: 40px; height: 40px; } }
-@container tga-row (max-width: 335px) { .tga-cups li { font-size: 12.5px; } .tga .tga-cups .tga-cup { width: 36px; height: 36px; } }
+.tga-cups header { display: flex; align-items: center; gap: 18px; min-height: 100px; padding: 14px clamp(16px, 1.6cqw, 30px); border-bottom: 2px solid var(--lb-edge); border-radius: 10px 10px 0 0; background: #17181c; color: #a3a7b0; font-size: 14px; line-height: 1.45; }
+.tga .tga-cups header .tga-cup { width: 62px; height: 62px; }
+.tga-cups header div { min-width: 0; text-wrap: balance; }
+.tga .tga-cups header b { display: block; color: #fff; font-size: 18px; line-height: 1.3; }
+.tga-cups strong { flex: none; margin-left: auto; color: #fff; font: 900 clamp(24px, 2cqw, 38px)/1 var(--orb); }
+.tga-tier { display: grid; grid-template-columns: clamp(118px, 9.4cqw, 190px) minmax(0, 1fr); }
+.tga-tier + .tga-tier { border-top: 1px solid rgba(255, 255, 255, 0.075); }
+.tga .tga-tier h3 { display: grid; align-content: center; gap: 3px; padding: 16px clamp(14px, 1.4cqw, 26px); background: color-mix(in srgb, var(--a) var(--deep), transparent); color: #f3f4f6; font: 700 15px/1.3 'Sora', sans-serif; }
+.tga-tier:last-child h3 { border-radius: 0 0 0 10px; }
+.tga-tier h3 small { color: #b6b9c2; font-size: 13px; font-weight: 400; }
+.tga-tier ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(62px, 3.05cqw, 72px), 1fr)); gap: 12px 6px; padding: 16px clamp(12px, 1.2cqw, 24px); }
+.tga .tga-tier button { display: grid; justify-items: center; gap: 8px; width: 100%; color: #a3a7b0; font-size: 12.5px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.tga .tga-tier .tga-cup { width: 48px; height: 48px; border-radius: 8px; transition: transform 0.18s var(--lb-ease); }
+.tga-tier button:hover .tga-cup { transform: translateY(-2px); }
+.tga .tga-tier button[aria-pressed='true'] { color: #fff; }
+.tga .tga-tier button[aria-pressed='true'] .tga-cup { box-shadow: 0 0 0 2px var(--lb-box), 0 0 0 4px var(--lb-line); }
 .tga .tga-src { margin: 56px var(--side) 0; font-size: 13px; color: #979ca6; }
 .tga .aa-src { margin-top: 18px; }
 
 /* ---------- narrower ---------- */
-@container aa (max-width: 1070px) { .tga-need ul { grid-template-columns: repeat(5, auto); } .tga-need li svg { display: none; } }
+@container aa (max-width: 1180px) {
+  .tga-ban { --bar: 178px; }
+  .tga-need { grid-template-columns: minmax(0, 1fr); }
+  .tga-need > div { flex-direction: row; justify-content: flex-start; align-items: center; gap: 16px; padding-block: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.075); }
+  .tga-need ul { grid-template-columns: repeat(5, auto); }
+  .tga-need li { align-content: start; } .tga-need li:first-child { border-left: 0; }
+  .tga-need li svg { display: none; }
+  .tga-all a { --k: var(--k1); }
+  .tga-first a { flex-basis: calc((100% - (var(--k) - 1) * var(--gap)) / var(--k) - 0.1px); min-height: clamp(210px, 27cqw, 300px); }
+  .tga .tga-first b { font-size: 16.5px; } .tga .is-map b { font-size: 24px; }
+  .tga-first .is-map { flex: 1 1 100%; min-height: 300px; }
+  .tga-rest a { height: clamp(190px, 19cqw, 230px); }
+}
 @container aa (min-width: 861px) and (max-width: 1040px) {
   .tga-about dl { grid-template-columns: 1fr 1fr; }
   .tga-about dl > div:nth-child(n) { padding: 11px 6px 11px 0; box-shadow: none; }
@@ -218,13 +230,17 @@
   .tga-about::before { left: 0; }
   .tga .tga-about > img { position: relative; display: block; width: 100%; height: clamp(240px, 52cqw, 380px); object-position: 50% var(--sy); mask: linear-gradient(#000 60%, transparent); }
   .tga-about > div { padding: 4px 28px 30px; }
-  .tga-gl { --gw: min(80cqw, (100vh - 86px - 176px) * 16 / 9); }
-  .tga-pick { width: calc(100% - 2 * var(--side)); }
 }
-@container aa (max-width: 760px) { .tga-need li { padding-inline: 9px; } .tga-need li b { font-size: 13px; } .tga-tr span { display: none; } .tga .tga-tr.is-phone span { display: inline; } }
+@container aa (max-width: 760px) {
+  .tga-need li { padding-inline: 9px; } .tga-need li b { font-size: 13px; }
+  .tga-all a { --k: var(--k2); }
+  .tga-gl { grid-template-columns: minmax(0, 1fr); }
+  .tga-pick { grid-template: none; grid-template-columns: repeat(var(--half), minmax(0, 1fr)); grid-auto-rows: max(46px, 11cqw); gap: 7px; height: auto; min-height: 0; }
+  .tga-tr span { display: none; } .tga .tga-tr.is-phone span { display: inline; }
+}
 @container aa (max-width: 700px) { .tga-need li :is(b, small, span) { font-size: 12.5px; letter-spacing: -0.01em; } }
 @container aa (max-width: 620px) {
-  .tga-ban { --w: 96px; --gap: 14px; }
+  .tga-ban { --w: clamp(96px, 31cqw, 124px); --gap: 14px; }
   .tga-body { padding-top: calc(var(--head-top) + 96px); }
   .tga-tx { display: contents; }
   .tga-say { row-gap: 13px; }
@@ -233,34 +249,33 @@
   .tga .tga-shops .aa-key { flex: 1 1 44px; }
   .tga .tga-shops .is-red { flex: 1 0 100%; max-width: none; }
   .tga .tga-pickg { width: 100%; } .tga .tga-pickg button { flex: 1 1 auto; padding: 0 8px; }
+  .tga .tga-pickg:has(> :nth-child(5)) { gap: 0; padding-inline: 3px; } .tga .tga-pickg > :nth-last-child(n + 5), .tga .tga-pickg > :nth-last-child(n + 5) ~ button { padding: 0 4px; font-size: clamp(11.5px, 3.2cqw, 13.5px); } /* five games: all of them in view */
   .tga-fx { font-size: 13.5px; }
   .tga .aa-key.tga-tr.is-phone { right: auto; left: calc(var(--w) + var(--gap)); top: 28px; }
-  .tga-need header { display: grid; gap: 12px; }
+  .tga-need > div { display: grid; justify-content: stretch; gap: 10px; padding: 14px; }
+  .tga .tga-need h2 { font-size: 16px; }
   .tga .tga-need .aa-seg { width: 100%; } .tga .tga-need .aa-seg button { flex: 1; }
   .tga-need ul { grid-template-columns: minmax(0, 1fr); }
-  .tga-need li { min-height: 60px; padding: 9px 14px; gap: 14px; }
-  .tga-need li + li { box-shadow: 0 -1px var(--line); }
-  .tga-need li svg { display: block; width: 25px; }
-  .tga-need li > div { flex: 1; display: grid; grid-template-columns: 5.6em minmax(0, 1fr); align-items: center; gap: 10px; }
-  .tga-need li span { font-size: 13.5px; } .tga-need li b { font-size: 14.5px; } .tga-need li small { font-size: 13px; letter-spacing: 0; }
+  .tga-need li { grid-template-columns: 6.6em minmax(0, 1fr); align-items: center; min-height: 56px; padding: 9px 14px; border-left: 0; }
+  .tga-need li + li { border-top: 1px solid rgba(255, 255, 255, 0.075); }
+  .tga-need li svg { display: block; } .tga-need li span { font-size: 13.5px; } .tga-need li b { font-size: 15px; }
+  .tga-need li small { font-size: 13px; letter-spacing: 0; }
   .tga .tga-h { gap: 14px; margin-bottom: 18px; } .tga .tga-h > img { height: 34px; max-width: 34%; }
   .tga-about > div { padding: 0 24px 28px; gap: 20px; }
   .tga-about dl { grid-template-columns: 1fr 1fr; }
   .tga-about dl > div:nth-child(n) { padding: 11px 6px 11px 0; box-shadow: none; }
   .tga-about dl > div:nth-child(even) { padding-left: 14px; box-shadow: -1px 0 var(--line); }
-  .tga-gl { --gw: 86cqw; }
-  .tga .tga-shot > * { border-radius: 10px; }
-  .tga-name { padding: 40px 12px 11px; font-size: 14px; }
-  .tga .tga-go { display: none; }
-  .tga-pick { grid-template-columns: repeat(var(--half), minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
-  .tga .tga-pick button { aspect-ratio: auto; height: max(46px, 11cqw); }
-  .tga .tga-map { align-items: flex-end; min-height: 210px; }
-  .tga-map::before { background: linear-gradient(rgba(12, 12, 14, 0.05) 14%, rgba(12, 12, 14, 0.9) 58%, rgba(12, 12, 14, 0.96)); }
-  .tga-map span { max-width: none; margin: 0 24px 26px; }
-  .tga .tga-map .aa-key { display: none; }
-  .tga-tools { grid-template-columns: minmax(0, 1fr); gap: 8px; } .tga .tga-tools > * { --span: 1; min-height: 82px; }
-  .tga-guides { gap: 10px; } .tga .tga-guides img { height: 104px; } .tga .tga-guides > :first-child img { height: calc(104px + (var(--span, 1) - 1) * 72px); }
-  .tga-guides span { padding: 10px 12px 12px; font-size: 13px; } .tga .tga-guides b { font-size: 14.5px; }
+  .tga-name { min-height: 0; padding: 40px 12px 11px; gap: 12px; font-size: 14px; }
+  .tga-name i { width: 46px; height: 46px; }
+  .tga-go { display: none; }
+  .tga-all { --gap: 10px; } .tga-all a { --k: var(--k3); }
+  .tga-first a, .tga-rest a { height: clamp(150px, 43cqw, 250px); min-height: 0; } .tga-first .is-map { height: 250px; }
+  .tga .tga-first a:not(.is-map) b { margin-bottom: 3px; font: 700 15px/1.28 'Sora', sans-serif; }
+  .tga-po > span { padding: 0 12px 12px; } .tga .is-map > span { padding: 0 16px 16px; }
+  .tga .tga-res a { min-height: 72px; }
+  .tga-cups header { height: 104px; padding-block: 0; gap: 14px; font-size: 13.5px; line-height: 1.4; } .tga .tga-cups header b { font-size: 16px; }
+  .tga-tier { grid-template-columns: minmax(0, 1fr); } .tga .tga-tier h3 { display: flex; align-items: baseline; justify-content: space-between; padding: 9px 14px; border-radius: 0; }
+  .tga-tier ul { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 14px 10px 16px; }
 }
 /* a small phone: a shorter picture, so the keys are on the first screen */
 @media (max-width: 970px) and (max-height: 780px) { @container aa (max-width: 620px) { .tga-ban { --w: 84px; } .tga-art { height: 190px; } .tga-body { padding-top: calc(var(--head-top) + 48px); } } }

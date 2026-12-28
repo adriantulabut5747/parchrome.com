@@ -10,11 +10,6 @@
 .g5-ic { width: 40px; height: 40px; }
 .g5-face { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: #1b1c17; box-shadow: 0 0 0 2px var(--lb-edge), 0 0 0 3px rgba(255, 255, 255, 0.1), 0 4px 10px rgba(0, 0, 0, 0.5); }
 .g5-faces { flex: none; display: inline-flex; } .g5-faces .g5-face { width: 30px; height: 30px; } .g5-faces .g5-face + .g5-face { margin-left: -7px; }
-.g5-say { display: flex; align-items: center; gap: 14px; max-width: 680px; margin-top: 6px; }
-.g5-say > img { flex: none; width: 50px; height: 50px; } .g5-say > .g5-ic { width: 46px; height: 46px; }
-.g5-say > span { position: relative; padding: 9px 15px 10px; border: 2px solid var(--lb-edge); border-radius: 8px; background: var(--lb-box); box-shadow: var(--lb-shadow); font-size: 14.5px; line-height: 1.5; color: #d6d8dd; text-wrap: pretty; }
-.g5-say > span::before { position: absolute; top: 50%; left: -7px; width: 10px; height: 10px; margin-top: -5px; border: solid var(--lb-edge); border-width: 0 0 2px 2px; background: var(--lb-box); content: ''; transform: rotate(45deg); clip-path: polygon(0 0, 0 100%, 100% 100%); }
-.g5-say b { margin-right: 8px; font: 800 12px/1 'Sora', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lb-red-text); }
 
 /* cheats */
 .g5-cheat-tools { margin-top: 14px; }

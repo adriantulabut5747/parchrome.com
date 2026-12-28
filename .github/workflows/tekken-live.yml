@@ -1,0 +1,23 @@
+# Keeps the Tekken 8 win rates, ranks and leaderboards fresh between builds: runs scripts/tekken-live.mjs once a day and puts the answer
+# on a branch of its own (tekken-live, always one commit), where the pages read it. It runs only from the main branch.
+name: Tekken ranked
+on:
+  schedule: [{ cron: '41 20 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: tekken-live
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "scripts\napp/data", persist-credentials: false }
+      - run: node scripts/tekken-live.mjs
+      - env: { TOKEN: '${{ github.token }}' }
+        run: |
+          mkdir "$RUNNER_TEMP/out" && cp app/data/tekken-live.json "$RUNNER_TEMP/out/" && cd "$RUNNER_TEMP/out"
+          git init -q -b tekken-live && git add tekken-live.json
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Tekken ranked"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" tekken-live

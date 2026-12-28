@@ -1,0 +1,34 @@
+// The 45 of the Order: code names only, the real ones stay behind the spoiler key. Places from PowerPyx, seconds in their own video.
+export interface Target { id: string; name: string; group: string; where: string; at: number; what: string; steps?: readonly string[]; real?: string; auto?: true }
+const Z = 'Zealots', F = 'Warden of Faith', M = 'Warden of Wealth', L = 'Warden of Law', K = 'Warden of War', H = 'The heads';
+const RIDE = 'Rides on the main roads. A white helmet shows on the map when you are close.';
+const zeal: readonly (readonly [string, string, number, string?])[] = [['Woden', 'Cent', 0, 'Drops a tablet for Excalibur.'], ['Heike', 'Essexe', 62, 'Often east of Brentwood Outpost. Drops a tablet for Excalibur.'], ['Bercthun', 'Hamtunscire', 102], ['Hrothgar', 'Suthsexe', 136, 'On foot in the woods west of Crawleah. Drops a tablet for Excalibur.'], ['Cudberct', 'Oxenefordscire', 176], ['Horsa', 'Oxenefordscire', 217, 'On foot, south-west of Ravensthorpe.'], ['Osgar', 'Lincolnscire', 251], ['Kendall', 'Grantebridgescire', 292], ['Beorhtsige', 'Glowecestrescire', 334], ['Wealdmaer', 'Sciropescire', 383], ['Cola', 'Eurvicscire', 420, 'Rides along the river between Eurvicscire and Lincolnscire.'], ['Callin', 'Eurvicscire', 454], ['Eorforwine', 'Grantebridgescire', 489], ['Redwalda', 'Ledecestrescire', 529], ['Wuffa', 'East Anglia', 573]];
+const story = (id: string, group: string, where: string, quest: string, at: number, real: string): Target => ({ id: 'ord-' + id, name: 'The ' + id.replace(/^./, c => c.toUpperCase()), group, where: 'Story, ' + where, at, what: `Dies in the main quest ${quest}. You can’t miss it.`, real, auto: true });
+const hunt = (id: string, name: string, group: string, where: string, at: number, what: string, steps: readonly string[], real: string): Target => ({ id: 'ord-' + id, name, group, where, at, what, steps, real });
+export const ORDER: readonly Target[] = [
+  ...zeal.map(([name, where, at, more]) => ({ id: 'ord-' + name.toLowerCase(), name, group: Z, where, at, what: !more ? RIDE : /foot|Rides/.test(more) ? more : `${RIDE} ${more}` })),
+  hunt('oil', 'The Oil', F, 'Hamtunscire', 609, 'Fearnhame Ruins, asleep behind the stables.', ['Kill Hrothgar.', 'East of Henge Farm, on a table.', 'Readingum Abbey: break the lid of the well and climb down.'], 'Yohanes Loukas'),
+  hunt('sickle', 'The Sickle', F, 'Essexe', 715, 'In the west of Colcestre.', ['Kill Woden.', 'Maledun Saltern Camp: shoot the lock through the back window of the barn.'], 'Heika of Friesland'),
+  hunt('bell', 'The Bell', F, 'Suthsexe', 804, 'Brimclif Monastery, in the very south. Shoot from afar, or he runs.', ['Kill Bercthun.', 'Embert Blockade: go upstairs and shoot the lock through the grid in the floor.'], 'Beneseck of Bath'),
+  story('quill', F, 'Wincestre', 'Plucking the Quill', 892, 'Hilda'), story('gallows', F, 'Wincestre', 'Choking the Gallows', 951, 'Selwyn'), story('seax', F, 'Wincestre', 'Impaling the Seax', 995, 'Ealhferth'),
+  hunt('billhook', 'The Billhook', M, 'Lincolnscire', 1030, 'In a house in the north-west of Lincoln.', ['Kill The Vellum.', 'Aelfgarstun: in one of the houses, on a barrel.'], 'Havelok'),
+  hunt('anvil', 'The Anvil', M, 'Oxenefordscire', 1097, 'In a house in Oxeneforda. At night he sleeps there.', ['Kill The Scabbard.', 'Saint Albanes Abbey: on the forge in the corner of the round square.'], 'Patrick'),
+  hunt('lathe', 'The Lathe', M, 'Oxenefordscire', 1182, 'Behind the inn of Buckingham, by the river in the daytime.', ['Kill Horsa.', 'Beat the Orlog player in Buckingham.', 'Eatun Barn: throw an oil jar at the wall with the red X, then push the boulder.'], 'Mucel'),
+  hunt('ash-spear', 'The Ash-Spear', M, 'East Anglia', 1336, 'One of the soldiers in Forest Hideout.', ['Kill Wuffa.', 'Ruined Tower: on the cart left of the entrance.', 'The small camp south-east of Britannia’s Watch, beside the chest.'], 'Gifle'),
+  story('tang', M, 'Grantebridgescire', 'An Island of Eels', 1434, 'Wigmund'),
+  { ...story('crozier', M, 'Lincolnscire', '', 1476, 'Bishop Herefrith'), what: 'Part of the story. When depends on who you vote for as ealdorman.' },
+  hunt('vellum', 'The Vellum', L, 'Glowecestrescire', 1510, 'An overgrown, locked house by the dock of Glowecestre. Go in through the hole in the roof.', ['You don’t need any clue: go straight there.'], 'Eanbhert'),
+  hunt('dart', 'The Dart', L, 'Sciropescire', 1560, 'At the stables of Quatford.', ['Kill The Vellum.', 'The second viewpoint from the south, a tower: climb in through the window halfway up.'], 'Tata'),
+  hunt('adze', 'The Adze', L, 'Ledecestrescire', 1637, 'She sits by the docks of Repton.', ['Kill Cola.', 'Win the drinking game in Ledecestre. The lowest bet will do.', 'Cweornric: in the guarded house.'], 'Gunilla'),
+  story('firebrand', L, 'Jorvik', 'Burning the Firebrand', 1741, 'Abbess Ingeborg'), story('needle', L, 'Jorvik', 'Pricking the Needle', 1773, 'Grigorii'), story('vault', L, 'Jorvik', 'Closing the Vault', 1822, 'Audun'),
+  { id: 'ord-kjotve', name: 'Kjotve the Cruel', group: K, where: 'Story, Norway', at: 1871, what: 'The first big fight of the game.', auto: true },
+  hunt('scabbard', 'The Scabbard', K, 'Grantebridgescire', 1887, 'The camp by the water, just north-east of Utbech.', ['Build the Hidden Ones Bureau. Then she is on your map.'], 'Leofgifu'),
+  hunt('baldric', 'The Baldric', K, 'Ledecestrescire', 1938, 'On the market square of Ledecestre.', ['Build the Hidden Ones Bureau. Then he is on your map.'], 'Hunta, son of Hunta'),
+  story('leech', K, 'Lunden', 'Bleeding the Leech', 1997, 'Sister Frideswid'), story('arrow', K, 'Lunden', 'Walls and Shadows', 2050, 'Avgos Spearhand'), story('compass', K, 'Lunden', 'Smashing the Compass', 2088, 'Vicelin'),
+  hunt('rake', 'The Rake', H, 'Cent', 2137, 'In the north-west corner of Canterbury.', ['Kill all six under the Warden of Faith.'], 'Sister Blaeswith'),
+  hunt('lyre', 'The Lyre', H, 'Grantebridgescire', 2186, 'Plays music in the middle of Grantebridge, or walks around the market.', ['Kill all six under the Warden of Wealth.'], 'Tatfrid'),
+  story('instrument', H, 'Suthsexe', 'Storming the Walls', 2232, 'Fulke'),
+  hunt('vice', 'The Vice', H, 'Eurvicscire', 2263, 'By the waterfall in Picheringa.', ['Kill all six under the Warden of Law.'], 'Reeve Derby'),
+  hunt('keel', 'The Keel', H, 'Vinland', 2296, 'Narfljot Camp, the one furthest west. The game gives you no marker.', ['Kill all six under the Warden of War.', 'Talk to Hytham, then to Randvi, and scroll to the bottom of her map.', 'Talk to the woman at the docks twice to sail.'], 'Gorm Kjotvesson'),
+  hunt('father', 'The Father', H, 'Hamtunscire', 2515, 'The last one. Follow The Poor-Fellow Soldier to Aethelnay.', ['Kill the other 44.', 'Follow the quest, then go back to Hytham. If fast travel is off, ride there.'], 'King Aelfred. You don’t fight him: he hated the Order and gave you their names.'),
+];

@@ -1,6 +1,7 @@
 // The lobby's own pieces, in the Minecraft lobby's layout: the big banner with the title on the left and a window of
 // official pictures on the right, a strip of facts at its foot, the tools as an index, and the newest guides.
 import { useState, type ReactNode } from 'react';
+import { useLocation } from 'react-router';
 import { gameNav } from '~/shell/nav';
 import { withBase } from '~/shell/paths';
 import { Viewer, type Credit, type Photo } from './Gallery';
@@ -37,10 +38,13 @@ export function Hero({ top, name, red, text, art, phone, at, keys, pics = [], cr
 }
 
 /** The pages of one group of this game's menu, straight from game-nav.json: icon, name, one line. */
-export function ToolIndex({ group = 'Tools', skip = [] }: { group?: string; skip?: readonly string[] }) {
+export function ToolIndex({ group, skip = [] }: { group: string; skip?: readonly string[] }) {
   const pages = (gameNav[useGame()]?.groups ?? []).find(g => g.name === group)?.pages.filter(p => p.link && !p.soon && !skip.includes(p.link)) ?? [];
   return <ol className="aa-index">{pages.map(p => <li key={p.link}><a {...to(p.link!)}><Mark svg={p.icon} className="aa-index-i" /><b>{p.name}</b><span>{p.sub}</span><Icon n="go" /></a></li>)}</ol>;
 }
+
+/** Which page of the menu this is: /elden-ring/archive/ is "Archive". */
+export const useHub = (): 'Archive' | 'Resources' | 'Tools' => { const at = useLocation().pathname; return at.includes('/archive') ? 'Archive' : at.includes('/resources') ? 'Resources' : 'Tools'; };
 
 export interface GuideCard { href: string; title: string; sub?: string; img: string }
 export const GuideCards = ({ guides }: { guides: readonly GuideCard[] }) => (

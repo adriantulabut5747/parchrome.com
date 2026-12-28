@@ -28,7 +28,7 @@ const SHAPE: Record<string, ReactNode> = {
   cross: <path d="m6 6 12 12M18 6 6 18" />, circle: <circle cx="12" cy="12" r="7" />, square: <path d="M5.5 5.5h13v13h-13z" />, triangle: <path d="M12 4.5 20 18.5H4z" />,
 };
 
-function Cap({ t, pad }: { t: string; pad: Pad }) {
+export function Cap({ t, pad }: { t: string; pad: Pad }) {
   const k = t.toLowerCase();
   if (pad !== 'pc' && k in ARROW) return <kbd className="aa-cap is-dir" aria-label={'D-pad ' + k}><svg viewBox="0 0 24 24" aria-hidden="true" style={{ transform: `rotate(${ARROW[k]}deg)` }}><path d="M12 5 19 16H5z" /></svg></kbd>;
   if (pad === 'ps' && SHAPE[k]) return <kbd className={'aa-cap is-round is-' + k} aria-label={k}><svg viewBox="0 0 24 24" aria-hidden="true">{SHAPE[k]}</svg></kbd>;
@@ -42,6 +42,7 @@ function Cap({ t, pad }: { t: string; pad: Pad }) {
 export function Btn({ ps, xbox, pc }: { ps: string; xbox?: string; pc?: string }) {
   const [pad] = usePad(), keys = pad === 'ps' ? ps : pad === 'xbox' ? xbox ?? ps : pc;
   if (!keys) return <span className="aa-btn is-none">no key by default</span>;
+  if (keys === 'Shown_in_game') return <span className="aa-btn is-none">shown in the game</span>;
   return (
     <span className="aa-btn">
       {keys.trim().split(/\s+/).map((step, i) => <Fragment key={i}>{step.split('+').map((t, j) => <Fragment key={j}>{j > 0 && <i>+</i>}<Cap t={t.replace(/_/g, ' ')} pad={pad} /></Fragment>)}</Fragment>)}

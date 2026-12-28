@@ -16,7 +16,7 @@ const Take = ({ names }: { names: readonly string[] }) => {
   return <ul className="aa-box aa-list eld-take">{names.map(n => { const g = GEAR.find(x => x.n === n)!; return <li key={n}><Tick id={g.id} name={n} say="Found" /><span><b>{n}</b><small>{cover(g.w, open).replace(/\. Take it before the capital burns/, '')}</small></span></li>; })}</ul>;
 };
 export const Missables = () => (
-  <EldGuide slug="missables" next={['fastest-100', 'new-game-plus', 'coming-back']}
+  <EldGuide slug="missables" next={['great-runes', 'blessings', 'tarnished-pack']}
     intro="The game never warns you. This page does, in the order it happens."
     lead={<p><b>In short:</b> there are two big ones. Take everything out of the capital before you finish Crumbling Farum Azula. And finish everyone’s quest before you burn the tree in the expansion.</p>}
     parts={[

@@ -37,7 +37,7 @@ export const PlayOrder = () => (
           <li><b>Master Collection Vol. 2</b> came out on August 27, 2026 with Guns of the Patriots and Peace Walker. Before that, the first of them only ran on PlayStation 3.</li>
           <li><b>Side stories</b> like Portable Ops (2006) and Rising (2013) are extra. You can skip them and still understand everything.</li>
         </Pts>
-        <p>Played one of them long ago? <L at="guides/coming-back">Coming back</L> has a short recap and the buttons for both games on this site.</p>
+        <p>Played one of them long ago? <L at="tools/controls">Controls</L> has the buttons for both games on this site.</p>
       </> },
     ]} />
 );

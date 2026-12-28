@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Hush, Icon, matches, None, Search, Section, Seg, Tips, useTicks, to } from '~/sections/aaa';
 import { ART, GotPage, HOME, sources } from '../core';
+import { FastestHundred } from '../guides/FastestHundred';
 import PINS from '../data/pins.json';
 import TROPHIES from '../data/trophies.json';
 import SRC from '../data/sources.json';
@@ -43,7 +44,7 @@ export function Checklist() {
   const [g, setG] = useState<Group>('base'), [q, setQ] = useState('');
   const list = TROPHIES.filter(t => (!g || t.group === g) && matches(t.name + ' ' + t.text, q)), got = mine.count(list.map(t => t.id));
   return (
-    <GotPage title="100% & trophies" art={ART('grass')} intro="Nothing in Ghost of Tsushima can be missed for good. Here is what the platinum needs, every collectible with your own ticks from the map, and all 77 trophies." sources={sources(SRC.trophies)}>
+    <GotPage title="100% & trophies" art={ART('grass')} intro="Nothing in Ghost of Tsushima can be missed for good. Here is what the platinum needs, every collectible with your own ticks from the map, and all 77 trophies." sources={sources([...SRC.trophies, ...[66, 52, 67, 61].map(i => SRC.guides[i])])}>
       <Section id="short" title="The platinum in short">
         <div className="got-four"><Tips tips={[
           ['Nothing is missable', 'Every duel, tale and collectible stays open after the story. Story missions can’t be replayed, but you can’t skip their trophies either.'],
@@ -52,6 +53,7 @@ export function Checklist() {
           ['Online only for Legends', 'The 10 Legends trophies need online play. Everything else works offline.'],
         ]} /></div>
       </Section>
+      <Section id="fastest" title="The order that wastes nothing"><FastestHundred /></Section>
       <Section id="count" title="Everything to find" sub="The ticks are the same ones you set on the map, on this device.">
         <h3 className="got-count-h">Tsushima</h3><Counts rows={TSUSHIMA} iki={false} /><h3 className="got-count-h">Iki Island</h3><Counts rows={IKI} iki />
         <p className="aa-note got-gap">Also counted, but not pinned: 40 records, 50 Mongol artifacts and 80 banners on Tsushima, and 25 Records of Iki. Three more Tsushima haiku are written during tales, not at a spot on the map. Wear the Traveler's Attire and the controller buzzes when you are near one.</p>

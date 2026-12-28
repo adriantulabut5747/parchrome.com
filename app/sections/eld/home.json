@@ -64,22 +64,10 @@
       ["Margit, the Fell Omen", 70.6, 682, 70, 64],
       ["Roundtable Hold", 74.7, 614, 138, 64]
     ],
-    "icons": {
-      "Bosses": [682, 70, 64],
-      "Best Builds": [70, 70, 64],
-      "Puzzles & Secrets": [206, 138, 64],
-      "Quests": [614, 138, 64],
-      "Where to Go Next": [750, 138, 64],
-      "Best Weapon": [954, 2, 64],
-      "Endings": [70, 2, 64],
-      "Starting Classes": [2, 70, 64],
-      "Items": [138, 70, 64],
-      "100% Checklist": [2, 2, 64],
-      "Save Check": [682, 138, 64],
-      "What Is It For": [886, 2, 64],
-      "Mods": [70, 138, 64],
-      "Save Files": [138, 2, 64],
-      "Fix My Game": [206, 2, 64]
+    "art": {
+      "weapons": 45, "levels": 52, "checklist": 42, "save-check": 60, "bosses": 46, "quests": 22, "puzzles": 74, "endings": 66,
+      "items": 36, "classes": 50, "builds": 46, "areas": 26, "what-for": 48, "status-effects": 74, "great-runes": 36, "spirit-ashes": 28,
+      "flasks": 48, "blessings": 52, "missables": 48, "tarnished-pack": 66
     },
     "dx": 12,
     "map": ["Three maps, every grace, boss and golden seed.", 50]

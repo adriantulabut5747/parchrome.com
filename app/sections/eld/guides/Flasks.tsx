@@ -3,7 +3,7 @@ import { At, EldGuide, L, P, Pts, Way } from './bits';
 const HP = [250, 345, 430, 505, 570, 625, 670, 700, 730, 755, 780, 795, 810], FP = [80, 95, 110, 125, 140, 150, 160, 170, 180, 190, 200, 210, 220];
 const CHARGE: readonly (readonly [string, string, string])[] = [['5 and 6', '1 each', '2'], ['7 and 8', '2 each', '6'], ['9 and 10', '3 each', '12'], ['11 and 12', '4 each', '20'], ['13 and 14', '5 each', '30']];
 export const Flasks = () => (
-  <EldGuide slug="flasks" next={['spirit-ashes', 'levels', 'first-hours']} calm
+  <EldGuide slug="flasks" next={['spirit-ashes', 'levels', 'status-effects']} calm
     intro="Golden Seeds give you more drinks. Sacred Tears make each one stronger."
     lead={<p><b>In short:</b> 30 Golden Seeds give you all 14 charges, and 12 Sacred Tears take the flask to +12. The first five tears help the most, and four of them lie in the first two areas.</p>}
     parts={[

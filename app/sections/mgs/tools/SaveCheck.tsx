@@ -1,5 +1,5 @@
 // Save check: everything there is to find in both games, ticked off by hand. The ticks are the map's own.
-import { SaveCheck as Check, to, type SaveGroup } from '~/sections/aaa';
+import { SaveCheck as Check, to, type SaveGroup, Section } from '~/sections/aaa';
 import { HOME, MgPage, onMap, src, Tabs, useWhich, type Which } from '../core';
 import { CAMOS, FACES, type Skin } from '../data/camo';
 import DELTA_PINS from '../data/map-delta.json';
@@ -7,7 +7,7 @@ import V_PINS from '../data/map-v.json';
 import { KEYS } from '../data/unlocks';
 import { MORE_BLUEPRINTS } from '../data/items';
 import { placeIcon, swatch } from '../data/icons';
-import { at, Ico, Sec } from '../signs';
+import { at, Ico } from '../signs';
 
 interface Pin { id: string; kind: string; name: string; sheet: string; area?: string; how: string }
 const LAND: Record<string, string> = { afghanistan: 'Afghanistan', africa: 'Central Africa', 'mother-base': 'Mother Base' };
@@ -37,10 +37,10 @@ export function SaveCheck() {
     <MgPage tabs={<Tabs which={which} pick={pick} />} title="Save check" art={isV ? 'v7' : 'd8'} at="50% 40%" noButtons noSpoilers intro="Everything there is to find, with a tick for each. The map and this list share their ticks." sources={isV ? src(
       ['squib, the tool that opens the saves', 'https://github.com/unknown321/squib'], ['MGSV Modding Wiki: save files', 'https://mgsvmodding.wiki/Save_files/'], ['Gamepressure: the whole game', 'https://www.gamepressure.com/mgs5thephantompain/'],
     ) : src(['PowerPyx: all collectibles', 'https://www.powerpyx.com/metal-gear-solid-delta-snake-eater-trophy-guide-roadmap/'], ['Game8: camouflage', 'https://game8.co/games/Metal-Gear-Solid-Delta-Snake-Eater/archives/538459'])}>
-      <Sec id="check" title="What do I still miss?" ico="save-check" say="Open a list and tick what you have. Press “Only what I miss” to see the rest.">
+      <Section id="check" title="What do I still miss?" sub="Open a list and tick what you have. Press “Only what I miss” to see the rest.">
         <Check key={which} groups={GROUPS[which]} why={isV ? 'You tick this list by hand, on PC and on consoles. The saves of this game are locked. A free tool opens them, but we could not prove which number in them stands for which item, so we don’t guess. Your ticks never leave this device.' : 'You tick this list by hand, on PC and on consoles. No tool can read this game’s saves yet. Your ticks never leave this device.'} />
         <p className="aa-note mg-gap">{isV ? <>S ranks have a list of their own on the <a {...to(HOME + '/tools/s-rank')}>S rank routes</a>, and trophies on the <a {...to(HOME + '/tools/trophies?game=v')}>trophy list</a>.</> : <>Bosses have a list of their own under <a {...to(HOME + '/tools/bosses')}>boss rewards</a>, and trophies on the <a {...to(HOME + '/tools/trophies?game=delta')}>trophy list</a>.</>}</p>
-      </Sec>
+      </Section>
     </MgPage>
   );
 }

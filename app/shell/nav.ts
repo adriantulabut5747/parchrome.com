@@ -8,6 +8,7 @@
 
 import articlesJson from '~/data/articles.json';
 import gameNavJson from '~/data/game-nav.json';
+import { AC_NAV } from '~/sections/ac/pages';
 import { normalizePage, underPrefix } from './paths';
 
 export interface NavPage {
@@ -16,13 +17,15 @@ export interface NavPage {
   icon?: string; // SVG markup (starts with "<") or a picture path
   activeIcon?: string;
   img?: string;
-  activePrefix?: string;
+  activePrefix?: string | string[];
   activeOn?: string[];
   noActive?: boolean;
   soon?: boolean;
   sub?: string;
   desc?: string;
   tab?: string;
+  /** In a menu of several games (series.ts): the only one this page is about. */
+  only?: string;
 }
 
 export interface NavGroup {
@@ -53,7 +56,7 @@ const withArticles = (key: string, section: NavSection): NavSection => {
 };
 
 // Clash of Clans has its own lists (coc-nav-data.json): only its articles are here.
-const sections = { coc: { name: 'Clash of Clans', home: '/coc/', groups: [] }, ...gameNavJson } as unknown as Record<string, NavSection>;
+const sections = { coc: { name: 'Clash of Clans', home: '/coc/', groups: [] }, ...gameNavJson, ...AC_NAV } as unknown as Record<string, NavSection>;
 export const gameNav = Object.fromEntries(Object.entries(sections).map(([key, s]) => [key, withArticles(key, s)]));
 
 /** One link in the strip. */

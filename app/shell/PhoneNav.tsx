@@ -8,10 +8,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from 'react';
 import { NEWS, useUnseen } from './BarTools';
 import { isArticle, Pic, short } from './DeskNav';
-import { ALL_GAMES as GAMES, FEATURED, TRIPLE_A, type SideGame } from './games';
+import { ALL_GAMES as GAMES, FEATURED, strip, TRIPLE_A, type SideGame } from './games';
 import { normalizePage, underPrefix, withBase } from './paths';
 import { LineIcon } from './Raw';
 import { useSaved } from './saved';
+import { dress } from './series';
 import { useShell } from './ShellContext';
 import { peekSubNav, type SubNav, type SubTab, type SubTile } from './subnav';
 import { closeAllOverlays, useBackClose } from './useBackClose';
@@ -34,9 +35,6 @@ const D = {
   pin: '<path d="M9 4h6l-1 5 3 3H7l3-3z"/><path d="M12 12v8"/>',
   help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.5a2.4 2.4 0 1 1 3.5 2.2c-.8.4-1.2.9-1.2 1.8M12 16.5v.01"/>',
 };
-/** Each game's wide picture: strips/<the game's folder>.webp */
-const STRIPS = import.meta.glob<string>('./strips/*.webp', { eager: true, query: '?url', import: 'default' });
-const strip = (link: string) => STRIPS[`./strips/${link.replaceAll('/', '')}.webp`];
 
 const here = (on: boolean) => (on ? { 'aria-current': 'page' as const } : {});
 /** The game's name of a page: "TH16 Layouts", since "TH16" alone is two pages. */
@@ -70,8 +68,8 @@ export function PhoneNav() {
     setLayer(what);
   };
 
-  const game = GAMES.some(g => g.link === sub?.id.href) ? sub! : null;
-  const groups = game ? game.tabs.filter(t => !isArticles(t)) : [];
+  const game = sub && sub.tabs.length > 1 && GAMES.some(g => g.link === sub.id.href) ? sub : null; // a game with one page has nothing to list: it gets the site's own bar
+  const groups = game ? game.tabs.filter(t => !isArticles(t)) : [], look = dress(game?.game);
   const half = game ? Math.ceil(groups.length / 2) : 2;
   // Outside the games: the articles by game and the pages about Parchrome
   const site = useMemo(() => [['articles', 'Articles', D.news, ARTICLES], ['about', 'About Parchrome', '', '/about/']].map(([key, name, svg, link]): SubTab => ({
@@ -144,9 +142,9 @@ export function PhoneNav() {
         <p className={'pn-said' + (said ? ' is-on' : '')} role="status">{said}</p>
       </div>
 
-      <nav ref={bar} id="bottomNav" className={'pn-bot' + (layer === 'more' ? ' is-over' : '')} aria-label={game ? game.label : 'Parchrome'}>
+      <nav ref={bar} id="bottomNav" className={'pn-bot' + (layer === 'more' ? ' is-over' : '') + look.className} style={look.style} aria-label={game ? game.label : 'Parchrome'}>
         <div className="pn-row">
-          <span className="pn-mark" style={{ transform: `translateX(${100 * (mark < half ? Math.max(mark, 0) : mark + 1)}%)`, opacity: mark < 0 ? 0 : 1 }} aria-hidden="true" />
+          <span className="pn-mark" style={{ transform: `translateX(${100 * (mark < half ? Math.max(mark, 0) : 3 + mark - half)}%)`, opacity: mark < 0 ? 0 : 1 }} aria-hidden="true" />
           {game ? groups.slice(0, half).map(key) : <>
             {key(home, 0)}
             <button type="button" className="pn-key" aria-haspopup="dialog" aria-expanded={false} onClick={open('menu')}><LineIcon markup={D.games} /><span>Games</span></button>
@@ -165,7 +163,7 @@ export function PhoneNav() {
       <aside ref={side} className={'pn-side' + (layer === 'menu' ? ' is-open' : '')} role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1} inert={layer !== 'menu'} onClick={onPick}>
         {menus > 0 && <Games key={menus} at={game} />}
       </aside>
-      <section ref={sheet} className={'pn-sheet' + (layer === 'more' ? ' is-open' : '')} role="dialog" aria-modal="true" aria-label={lists.find(t => t.key === group)?.name ?? 'More'} tabIndex={-1} inert={layer !== 'more'} onClick={onPick}>
+      <section ref={sheet} className={'pn-sheet' + (layer === 'more' ? ' is-open' : '') + look.className} style={look.style} role="dialog" aria-modal="true" aria-label={lists.find(t => t.key === group)?.name ?? 'More'} tabIndex={-1} inert={layer !== 'more'} onClick={onPick}>
         {visit > 0 && <Sheet nav={game} lists={lists} at={group} visit={visit} on={layer === 'more'} />}
       </section>
       <section ref={card} className={'pn-card' + (layer === 'new' || layer === 'me' ? ' is-open' : '') + (top === 'new' ? ' is-new' : '')} role="dialog" aria-modal="true" aria-label={top === 'new' ? "What's new" : 'Profile'} tabIndex={-1} inert={layer !== 'new' && layer !== 'me'} onClick={onPick}>
@@ -261,8 +259,8 @@ function Sheet({ nav, lists, at, visit, on }: { nav: SubNav | null; lists: SubTa
 
 /** A game's pictures are on their way from the moment the finger lands on it. */
 const warm = (g: SideGame) => {
-  const pics = peekSubNav(g.link)?.tabs.flatMap(t => [t.img, ...(t.panel?.tiles ?? []).map(x => x.img)]) ?? [];
-  for (const src of new Set([strip(g.link), ...pics.flatMap(x => (x ? withBase(x) : []))])) if (src) new Image().src = src;
+  const nav = peekSubNav(g.link), pics = nav?.tabs.flatMap(t => [t.img, ...(t.panel?.tiles ?? []).map(x => x.img)]) ?? [];
+  for (const src of new Set([strip(g.link, nav?.game), ...pics.flatMap(x => (x ? withBase(x) : []))])) if (src) new Image().src = src;
 };
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -283,7 +281,7 @@ function Games({ at }: { at: SubNav | null }) {
   const [aaa, setAaa] = useSaved('pn-nav-aaa', true);
   const list = useRef<HTMLDivElement>(null), spot = useRef<HTMLElement>(null), panel = useRef<HTMLDivElement>(null), moved = useRef(false);
   const nav = useMemo(() => (!game ? null : game.link === at?.id.href ? at : peekSubNav(game.link)), [game, at]);
-  const seen = () => list.current!.querySelector<HTMLElement>('.is-seen');
+  const look = dress(nav?.game), seen = () => list.current!.querySelector<HTMLElement>('.is-seen');
   // The grey box slides to the game whose pages are open.
   useLayoutEffect(() => { const row = seen(); if (row) spot.current!.style.transform = `translateY(${row.offsetTop}px)`; }, [game, inside]);
   useLayoutEffect(() => { const row = seen(), box = list.current!; if (row && row.offsetTop + row.offsetHeight > box.clientHeight - 40) box.scrollTop = row.offsetTop - box.clientHeight / 2; }, []);
@@ -301,7 +299,7 @@ function Games({ at }: { at: SubNav | null }) {
         {/* beside open pages the names are covered: a tap on the box shows that game's pages, a second one brings the names back */}
         <a href={withBase(g.link)} {...here(on)} {...(inside ? { role: 'button', 'aria-label': `${g.name} pages`, 'aria-expanded': open } : {})}
           onClick={e => { if (!inside) return; e.preventDefault(); e.stopPropagation(); show(open ? null : g); }}>
-          <img src={withBase(g.icon)} alt="" decoding="async" /><span>{g.name}</span>
+          <img src={withBase((on && at?.game?.pic) || g.icon)} alt="" decoding="async" /><span>{g.name}</span>
         </a>
         <button type="button" className="pn-go" aria-label={`Show ${g.name} pages`} tabIndex={inside ? -1 : 0} onClick={() => show(g)}><LineIcon markup={D.go} /></button>
       </div>
@@ -324,11 +322,11 @@ function Games({ at }: { at: SubNav | null }) {
       </div>
       <div ref={panel} className="pn-panel" inert={!inside}>
         {game && nav && (
-          <div key={game.link} className="pn-swap">
+          <div key={game.link} className={'pn-swap' + look.className} style={look.style}>
             <header className="pn-cover">
-              <img src={strip(game.link)} alt="" />
+              <img src={strip(game.link, nav.game)} alt="" />
               <button type="button" className="pn-allg" onClick={() => show(null)}><LineIcon markup={D.back} />All games</button>
-              <h2>{game.name}</h2>
+              <h2>{nav.game?.name ?? game.name}{nav.game?.of && <small>{nav.game.of}</small>}</h2>
             </header>
             <Pages nav={nav} />
           </div>

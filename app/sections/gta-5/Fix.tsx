@@ -1,7 +1,7 @@
 // Fix my game: pick what is wrong, then do the steps from the top. Rockstar's own help pages first, then what players measured.
 import { useEffect, useState } from 'react';
-import { Fold, Key, Paste, Steps, type Step } from '~/sections/aaa';
-import { Ico, Sec } from './bits';
+import { Fold, Key, Paste, Steps, type Step, Section } from '~/sections/aaa';
+import { Ico } from './bits';
 import { GtaPage } from './GtaPage';
 
 const R = 'https://support.rockstargames.com/articles/';
@@ -28,17 +28,17 @@ export function FixPage() {
   useEffect(() => { const h = location.hash.slice(1); if (FIXES.some(x => x.id === h)) pick(h); }, []);
   return (
     <GtaPage pic="fix" at="50% 40%" title="Fix my game" intro="Pick what is wrong, then go down the steps. Try the game after each one and stop when it works." sources={SOURCES} noButtons noSpoilers>
-      <Sec id="problem" title="What is wrong" by="Trevor" say="Broken? Pick it, then do the steps from the top.">
+      <Section id="problem" title="What is wrong" sub="Broken? Pick it, then do the steps from the top.">
         <div className="aa-item-row g5-fix">
           <ul className="aa-item-l">{FIXES.map(x => <li key={x.id}><button type="button" aria-pressed={x.id === on} onClick={() => { pick(x.id); history.replaceState(null, '', '#' + x.id); }}><Ico n={x.icon} />{x.name}</button></li>)}</ul>
           <article className="aa-box g5-pad" aria-live="polite"><h3><Ico n={f.icon} />{f.name}</h3><p className="g5-dim">{f.short}</p><Steps key={f.id} steps={f.steps} />{f.more && <div className="g5-more">{f.more}</div>}</article>
         </div>
-      </Sec>
-      <Sec id="also" title="Good to know" ico="tips" say="Where options go, consoles, and stuck missions.">
+      </Section>
+      <Section id="also" title="Good to know" sub="Where options go, consoles, and stuck missions.">
         <Fold title="Where do I put a launch option" sub="Steam and Rockstar.">In Steam, right-click the game and open Properties. The box is at the bottom of General. Without Steam, make a text file named <b>commandline.txt</b> in the game’s folder and write the option in it.</Fold>
         <Fold title="On a console" sub="Four things, in this order.">Restart the console, not only the game. Free up some space on the disk. Install the newest update. If one save won’t load, load the one before it: the game keeps an autosave next to your own.</Fold>
         <Fold title="A mission won’t go on" sub="A marker doesn’t show or a door stays shut.">Save, close the game and load the save again. Turn off all cheats and take out mods. If you are stuck in the middle of a mission, fail it on purpose and start from the last checkpoint.</Fold>
-      </Sec>
+      </Section>
     </GtaPage>
   );
 }

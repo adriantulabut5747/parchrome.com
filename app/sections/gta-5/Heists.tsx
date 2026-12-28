@@ -1,8 +1,8 @@
 // The heist planner: pick a plan and a crew for each of the five heists and see what everyone takes home. A crew member who
 // lived through one heist is better in the next, so the planner keeps all five together (on the device).
 import { Fragment, useState } from 'react';
-import { Fold, Icon, Key, Seg, Sheet, Spoiler, Steps, to, useStored, VideoAt } from '~/sections/aaa';
-import { Face, Ico, Sec } from './bits';
+import { Fold, Icon, Key, Seg, Sheet, Spoiler, Steps, to, useStored, VideoAt, Section } from '~/sections/aaa';
+import { Face, Ico } from './bits';
 import { clip, goldClip, LOUD } from './clips';
 import { GtaPage } from './GtaPage';
 import type { Who } from './missionGoals';
@@ -52,7 +52,7 @@ export function Heists() {
   const job = slot >= 0 ? plan.slots[slot]?.job : undefined, options = CREW.filter(c => c.job === job && c.from <= n);
   return (
     <GtaPage pic="heists" at="50% 24%" title="Heist planner" intro="Pick a plan and a crew, and see to the dollar what Michael, Franklin and Trevor take home." sources={SOURCES} noButtons noSpoilers>
-      <Sec id="plan" title="Plan it" by="Michael" say="It opens with the best crews. Tap a name to change it, and see what that costs." act={HEISTS.some(x => { const b = best(x), v = all[x.id].pick; return v.plan !== b.plan || b.crew.some((c, i) => v.crew[i] !== c); }) ? <Key onClick={() => save(BEST)}>Back to the best crews</Key> : undefined}>
+      <Section id="plan" title="Plan it" sub="It opens with the best crews. Tap a name to change it, and see what that costs." act={HEISTS.some(x => { const b = best(x), v = all[x.id].pick; return v.plan !== b.plan || b.crew.some((c, i) => v.crew[i] !== c); }) ? <Key onClick={() => save(BEST)}>Back to the best crews</Key> : undefined}>
         <Seg label="Heist" items={HEISTS.map(x => [x.id, x.short] as const)} value={at} pick={go} className="g5-tabs" />
         <div className="g5-plan" key={h.id}>
           <div className="g5-plan-l">
@@ -75,27 +75,27 @@ export function Heists() {
             <div className="g5-best">{h.best.length > 0 && <Key red icon={isBest ? 'check' : undefined} disabled={isBest} onClick={() => set(best(h))}>{isBest ? 'This is the best crew' : 'Use the best crew'}</Key>}<p>{h.why}</p></div>
           </aside>
         </div>
-      </Sec>
+      </Section>
 
-      <Sec id="total" title="All together" ico="cash" say={full.length < paid.length ? `${full.length} of the 4 heists that pay are planned.` : 'With the crews you picked above.'}>
+      <Section id="total" title="All together" sub={full.length < paid.length ? `${full.length} of the 4 heists that pay are planned.` : 'With the crews you picked above.'}>
         <dl className="aa-box g5-sum">{(['Michael', 'Franklin', 'Trevor'] as const).map(w => <div key={w}><Face who={w} /><dt>{w}</dt><dd>{cash(sum(w))}</dd></div>)}</dl>
-      </Sec>
+      </Section>
 
-      <Sec id="crew" title="The crew" ico="people" say="A crew member who lives through a heist does better in the next one, for the same cut.">
+      <Section id="crew" title="The crew" sub="A crew member who lives through a heist does better in the next one, for the same cut.">
         {JOBS.map(([j, name, text]) => (
           <Fragment key={j}><h3 className="g5-h3">{name}</h3><p className="g5-sub">{text}</p>
             <ul className="g5-crew">{CREW.filter(c => c.job === j).map(c => (
               <li key={c.id} className="aa-box"><header><Ico n={j} /><b>{c.name}</b><em>{c.cut}%</em></header><Level n={c.level} /><Skills m={c} /><p>{c.how}</p>{c.map && <a className="aa-link" {...to('/gta-5/map?pin=' + c.map)}><Icon n="pin" />Show on the map</a>}</li>
             ))}</ul></Fragment>
         ))}
-      </Sec>
+      </Section>
 
-      <Sec id="ask" title="Good to know" ico="tips" say="Short answers before you start.">
+      <Section id="ask" title="Good to know" sub="Short answers before you start.">
         <Fold title="Can I play a heist again" sub="Yes, but only for fun.">From the pause menu you can replay it with another crew. The money and the crew’s experience of your own story stay as they were the first time.</Fold>
         <Fold title="Do I lose Packie or Taliana if I miss them" sub="Yes, so save first.">Both come from events on the road that happen when you pass. If Packie gets caught, or Taliana’s timer runs out, they are gone. Save, drive by, and load again if it goes wrong.</Fold>
         <Fold title="What should I do with the money" sub="Wait for Lester’s last four jobs.">Do them after The Big Score, when all three have about $40 million to put into the right stock. <a className="aa-link" {...to('/gta-5/tools/stocks')}>Open the stock market tool<Icon n="go" /></a></Fold>
         <div className="g5-gap"><Spoiler what="Who can still use the money at the end">With the third ending, called The Third Way, all three live and keep what they have. In the other two one of them dies. Trevor’s share is split between the two who are left, and Michael’s goes to his family. <a className="aa-link" {...to('/gta-5/guides/endings')}>Read about the endings<Icon n="go" /></a></Spoiler></div>
-      </Sec>
+      </Section>
 
       <Sheet open={slot >= 0} close={() => setSlot(-1)} label="Pick a crew member" wide>
         <div className="g5-pick"><h2>{slot >= 0 && plan.slots[slot]?.name}</h2>

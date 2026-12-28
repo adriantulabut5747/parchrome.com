@@ -1,8 +1,8 @@
 // Fix my game: pick what is wrong, then do the steps from the top.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { withBase } from '~/shell/paths';
-import { Fold, Key, Page, Paste, Steps, type Step } from '~/sections/aaa';
-import { L, Sec } from './bits';
+import { Fold, Key, Page, Paste, Steps, type Step, Section } from '~/sections/aaa';
+import { L } from './bits';
 import { CHECKED, ELD } from './data';
 import { hard } from './pic';
 
@@ -31,7 +31,7 @@ const FIXES: Fix[] = [
   { id: 'crash', icon: hard('crash'), name: 'It crashes', short: 'The game closes without a word.', steps: [['Texture Quality one step down', 'The most common cause is a graphics card with a full memory.'], VERIFY, DRIVER, ['Undo any overclock', 'Of the graphics card, the processor and the memory.'], ['Turn off overlays', 'Steam, Discord and recorders.'], ['Take your mods out', 'Then start the game once without them.']] },
   { id: 'deck', icon: hard('deck'), name: 'Steam Deck', short: 'It runs well. Go for 30 steady frames.', steps: [['1280 × 800, and a limit of 30', 'Set it in the quick menu, under Performance.'], ['Set these by hand', 'Limgrave asks the most of it. What runs there runs everywhere in the first game.'], ['You want 40?', 'Then Effects, Volumetric and Grass go down too. Expect dips, and more of them in the expansion.'], ['Ray tracing off', 'Always.']],
     more: <Rows rows={[['Texture', 'High'], ['Antialiasing', 'High'], ['SSAO', 'Medium'], ['Depth of field', 'Medium'], ['Motion blur', 'Medium'], ['Shadows', 'High'], ['Lighting and effects', 'Medium'], ['Volumetric', 'Medium'], ['Reflections', 'Low'], ['Water', 'High'], ['Shaders', 'Low'], ['Global illumination', 'Medium'], ['Grass', 'High']]} /> },
-  { id: 'pad', icon: hard('cheats'), name: 'My controller doesn’t work', short: 'Or the camera turns by itself.', steps: [['Open Steam’s controller settings', 'Steam, Settings, Controller. Turn on Steam Input for your kind of controller.'], ['Unplug everything else', 'Other controllers, wheels and joysticks, then the mouse too. The game seems to listen to the first one it finds.'], ['Remove vJoy', 'If you ever installed it. It pretends to be a joystick.'], ['Then start the game', 'With the controller already connected.']], more: <Key href="/elden-ring/guides/coming-back#hands" end="go">All the buttons</Key> },
+  { id: 'pad', icon: hard('cheats'), name: 'My controller doesn’t work', short: 'Or the camera turns by itself.', steps: [['Open Steam’s controller settings', 'Steam, Settings, Controller. Turn on Steam Input for your kind of controller.'], ['Unplug everything else', 'Other controllers, wheels and joysticks, then the mouse too. The game seems to listen to the first one it finds.'], ['Remove vJoy', 'If you ever installed it. It pretends to be a joystick.'], ['Then start the game', 'With the controller already connected.']], more: <Key href="/elden-ring/tools/controls" end="go">All the buttons</Key> },
   { id: 'save', icon: hard('save-files'), name: 'My save won’t load', short: '“Failed to load save data.”', steps: [['Try it again', 'Press OK and load it once more. Then close the game fully and start it again.'], VERIFY, ['Use the copy the game made', <>Open the save folder and move ER0000.sl2 away. Then take “.bak” off the name of ER0000.sl2.bak.<Paste text="%APPDATA%\EldenRing" /></>], ['The broken one comes back?', 'Switch off Steam Cloud for the game and do it again.']], more: <Key href="/elden-ring/tools/save-files" end="go">All about save files</Key> },
   { id: 'console', icon: hard('screen'), name: 'On a console', short: 'It isn’t smooth, or it won’t go on.', steps: [['Pick Prioritize Frame Rate', 'Game Options, Performance Settings.'], ['PS5: try the PS4 version', 'It is the one that holds 60 frames. The picture is less sharp, and a save from the PS5 version doesn’t go back to it.'], ['Xbox Series: turn on VRR', 'In the console’s video modes, if your TV can do it. It hides the dips.'], ['PS5: rebuild the database', 'In the console’s safe mode. FromSoftware gives this advice itself.'], ['Xbox: take the game out of Quick Resume', 'Then start it fresh.']] },
 ];
@@ -40,18 +40,18 @@ export function FixPage() {
   useEffect(() => { const h = location.hash.slice(1); if (FIXES.some(x => x.id === h)) pick(h); }, []);
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Fix my game" art="/aaa/elden-ring/photos/volcano-manor.webp" intro="Pick what is wrong, then go down the steps. Try the game after each one and stop when it works." sources={SOURCES} noButtons noSpoilers>
-      <Sec id="problem" ico="fix" title="What is wrong?" sub="PC, Steam Deck and consoles.">
+      <Section id="problem" title="What is wrong?" sub="PC, Steam Deck and consoles.">
         <div className="aa-item-row eld-fix">
           <ul className="aa-item-l">{FIXES.map(x => <li key={x.id}><button type="button" aria-pressed={x.id === on} onClick={() => { pick(x.id); history.replaceState(null, '', '#' + x.id); const c = card.current!; if (c.getBoundingClientRect().top < 90) c.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }}><img src={withBase(x.icon)} alt="" width="32" height="32" decoding="async" />{x.name}</button></li>)}</ul>
           <article ref={card} className="aa-box eld-pad" aria-live="polite"><h3><img src={withBase(f.icon)} alt="" width="36" height="36" decoding="async" />{f.name}</h3><p>{f.short}</p><Steps key={f.id} steps={f.steps} />{f.more && <div className="eld-fixmore">{f.more}</div>}</article>
         </div>
-      </Sec>
-      <Sec id="also" ico="hidden-rules" title="Good to know" sub="Four questions that are not really errors.">
+      </Section>
+      <Section id="also" title="Good to know" sub="Four questions that are not really errors.">
         <Fold title="It won’t go over 60 frames" sub="That is how the game is made.">The limit is built in on every platform. Only a mod takes it off, and that means playing offline.</Fold>
         <Fold title="Where is the game folder?" sub="On Steam.">Right-click Elden Ring, Manage, Browse local files. The game itself, eldenring.exe, is in the folder Game.</Fold>
         <Fold title="The expansion doesn’t show up" sub="It has no line of its own in the menu.">You get in through the game: beat Radahn and Mohg, then touch the hand in the egg in Mohg’s palace. <L at="tools/areas">Where to go next</L></Fold>
         <Fold title="A character or a door is gone" sub="Rarely a mistake of the game.">Most people move on when you beat a boss or rest at a grace. Look for the name under <L at="tools/quests">Quests</L>. It says where each one waits, and when they leave for good.</Fold>
-      </Sec>
+      </Section>
     </Page>
   );
 }

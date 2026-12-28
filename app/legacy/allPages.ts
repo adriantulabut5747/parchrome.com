@@ -4,6 +4,7 @@
 // address, title and description, and no old body; a guide also names the article scripts it runs.
 import added from './added.json';
 import pages from './pages.json';
+import { AC_ADDED } from '../sections/ac/pages';
 import type { LegacyPage } from './types';
 
 // The old phone bar and More sheet are still in the old entries; PhoneNav draws its own.
@@ -15,7 +16,7 @@ const build = ({ from, ...own }: { from: string; path: string }): LegacyPage => 
   if (!base) throw new Error(`added.json: ${own.path} borrows from ${from}, which is not in pages.json or above it in added.json`);
   return { ...base, scripts: [], jsonLd: [], contentFile: null, extrasFile: null, ...own } as LegacyPage;
 };
-for (const p of added) all.push(build(p));
+for (const p of [...added, ...AC_ADDED]) all.push(build(p));
 
 /**
  * An article is in its game's menu too: this is what it wears there (AppShell picks the side). Its trail turns

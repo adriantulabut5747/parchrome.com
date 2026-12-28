@@ -97,14 +97,13 @@
   html body .pn-mark { position: absolute; left: 0; top: 0; width: 20%; height: 100%; pointer-events: none; transition: transform 0.42s var(--pn-out), opacity 0.2s; }
   html body .pn-mark::before { content: ''; position: absolute; left: 50%; top: 7px; width: 54px; height: 32px; margin-left: -27px; border-radius: 10px; background: var(--lb-raise); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.4); }
   html body .pn-mark::after { content: ''; position: absolute; left: 50%; top: 0; width: 26px; height: 3px; margin-left: -13px; border-radius: 0 0 3px 3px; background: var(--lb-red); }
-  html body .pn-more { padding-top: 42px; }
+  html body .pn-more { grid-column: 3; padding-top: 42px; } /* under the rising edge, also in a game with two groups */
   html body .pn-more i { position: absolute; left: 50%; top: -25px; display: grid; place-items: center; width: 56px; height: 56px; margin-left: -28px; border-radius: 50%; background: radial-gradient(circle at 50% 18%, #3b3e49, #282a32 62%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 2px 0 rgba(255, 255, 255, 0.14), inset 0 -4px 0 rgba(0, 0, 0, 0.3), 0 0 0 2px #0b0c0e, 0 3px 7px rgba(0, 0, 0, 0.45); transition: scale 0.2s var(--pn-out); }
   html body .pn-more:active i { scale: 0.92; }
   html body .pn-more i svg { grid-area: 1 / 1; width: 22px; height: 22px; color: #d5d8de; transition: rotate 0.36s var(--pn-out), scale 0.36s var(--pn-out), opacity 0.18s; }
   html body .pn-more svg + svg, html body .pn-more[aria-expanded='true'] svg:first-child { rotate: -90deg; scale: 0.4; opacity: 0; }
   html body .pn-more[aria-expanded='true'] svg:first-child { rotate: 90deg; }
   html body .pn-more[aria-expanded='true'] svg + svg { rotate: 0deg; scale: 1.1; opacity: 1; color: #fff; }
-  html body .pn-more.is-here i::after { content: ''; position: absolute; left: 50%; bottom: 8px; width: 12px; height: 3px; margin-left: -6px; border-radius: 2px; background: var(--lb-red); }
 
   /* ---- The dim, and what opens over it */
   html body .pn-dim { position: fixed; z-index: 10000; inset: 0; background: rgba(0, 0, 0, 0.62); opacity: 0; visibility: hidden; touch-action: none; transition: opacity 0.28s, visibility 0s 0.28s; }
@@ -161,6 +160,7 @@
      over the names from the right, and what stays in view of the list is the row of game boxes (--pn-rail). */
   html body .pn-two { --pn-rail: 66px; position: relative; flex: 1; min-height: 0; overflow: clip; border-radius: 0 18px 18px 0; }
   html body .pn-two > .pn-ib { position: absolute; z-index: 3; right: 6px; top: 7px; color: #c9ccd2; }
+  html body .pn-two.is-in > .pn-ib { background: radial-gradient(closest-side, rgba(14, 15, 18, 0.62) 80%, transparent 84%); color: #fff; } /* over a game's picture, which can be white there */
   html body .pn-list { position: absolute; inset: 0; display: flex; flex-direction: column; }
   html body .pn-list::after { content: ''; position: absolute; inset: auto 0 0; height: 40px; background: linear-gradient(transparent, #0d0e11); pointer-events: none; }
   html body .pn-list > .pn-scroll { flex: 1; padding: 8px 0 calc(36px + env(safe-area-inset-bottom, 0px)); }

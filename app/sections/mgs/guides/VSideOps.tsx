@@ -27,8 +27,8 @@ export const VSideOps = () => (
         <p>Side Ops can be done again. The tank units pay twice: send the tanks home with a balloon and you can use or sell them.</p>
       </> },
       { id: 'story', title: 'The yellow ones', body: <>
-        <p>Yellow means that the story waits for it. In Chapter 2 those are 143 and 145 to 149 for most people. <L at="guides/v-true-ending">The way to the real ending</L></p>
-        <Missable title="Quiet’s last Side Op" before="you start Side Op 150">It leads straight into her last mission, with no way to get ready in between. <L at="guides/v-quiet">Read this first</L></Missable>
+        <p>Yellow means that the story waits for it. In Chapter 2 those are 143 and 145 to 149 for most people. <L at="tools/unlocks#truth">The way to the real ending</L></p>
+        <Missable title="Quiet’s last Side Op" before="you start Side Op 150">It leads straight into her last mission, with no way to get ready in between. <L at="tools/gear#quiet">Read this first</L></Missable>
       </> },
       { id: 'fun', title: 'Just nice to have', body: <Pts i="photo blueprint hand people aim">
         <li><b>51 to 60, wandering soldiers:</b> each brings an old photo. Take them to <P id="v-mb-paz">the door with the blue light</P>.</li>

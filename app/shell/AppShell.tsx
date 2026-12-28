@@ -19,6 +19,7 @@ import { PhoneNav } from './PhoneNav';
 import { PullToRefresh } from './PullToRefresh';
 import { SearchPanel } from './SearchPanel';
 import { useSaved } from './saved';
+import { useGameOn } from './series';
 import { whenSettled } from './skeleton';
 import { ShellContext, type ShellState } from './ShellContext';
 import { closeAllOverlays, overlayOpen } from './useBackClose';
@@ -61,7 +62,8 @@ export function AppShell({ page: own, parts, skeleton, children }: { page: Legac
   const navKey = page.gameNav ?? (underPrefix(current, '/coc') ? 'coc' : null);
   const nav = useMemo(() => (navKey ? buildSectionNav(navKey, current, search) : null), [navKey, current, search]);
   // The PC second bar: trail and every page of the section (null on the home page).
-  const sub = useMemo(() => (page.topBar ? buildSubNav(current, page.gameNav, page.title, search) : null), [page.topBar, current, page.gameNav, page.title, search]);
+  const on = useGameOn(page.gameNav, current); // Tekken 8 or 7: the one the menus are for
+  const sub = useMemo(() => (page.topBar ? buildSubNav(current, page.gameNav, page.title, search, on) : null), [page.topBar, current, page.gameNav, page.title, search, on]);
 
   // Hiding the panel moves the whole page: it is laid out once, and the browser slides the old picture to the new one.
   const [panelHidden, setPanelHidden] = useSaved('pc-nav-hidden', false);

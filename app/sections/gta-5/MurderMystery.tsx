@@ -1,6 +1,6 @@
 // The Murder Mystery, solved step by step.
-import { Fold, mapLink, Missable, Spoiler, VideoAt, Watch, type Puzzle } from '~/sections/aaa';
-import { Find, Ico, Sec } from './bits';
+import { Fold, mapLink, Missable, Spoiler, VideoAt, Watch, type Puzzle, Section } from '~/sections/aaa';
+import { Find, Ico } from './bits';
 import { CLIPS, STOPS } from './clips';
 import { GTA } from './data';
 import { GtaPage } from './GtaPage';
@@ -26,20 +26,20 @@ const card = (e: Puzzle, n: number) => <Find key={e.id} keys={e.id !== 'mystery-
 export function MurderMystery() {
   return (
     <GtaPage pic="murder-mystery" at="50% 45%" title="Murder mystery" intro="Seven stops, one old Vinewood secret. Only Michael can solve it, and it takes about an hour." sources={SOURCES} noButtons>
-      <Sec id="video" title="The whole thing in one video" by="Michael" say="Watch it once, then go. Eight minutes."><div className="g5-film"><VideoAt {...CLIPS.murder} wide /></div></Sec>
-      <Sec id="before" title="Before you start" by="Michael" say="Only I can read those walls. Have four things ready.">
+      <Section id="video" title="The whole thing in one video" sub="Watch it once, then go. Eight minutes."><div className="g5-film"><VideoAt {...CLIPS.murder} wide /></div></Section>
+      <Section id="before" title="Before you start" sub="Only Michael can read those walls. Have four things ready.">
         <Missable title="Play as Michael">The words on the walls only count when Michael reads them. If Michael dies in the ending you pick, you can’t do this any more, so solve it before the last mission.</Missable>
         <ul className="g5-wants g5-gap">{[
           ['missions', 'Finish Meltdown', 'One of the last story missions. The letter waits behind it.'], ['scuba', 'Get scuba gear', 'It comes with the Sonar Collections Dock for $250,000. Any submarine works too.'], ['sticky', 'Pack an explosive', 'One sticky bomb is enough. Ammu-Nation sells them.'], ['flashlight', 'Pack a flashlight', 'Put one on a pistol at Ammu-Nation. You need it in the mine.'],
         ].map(([i, b, t]) => <li key={b} className="aa-box g5-pad"><Ico n={i} /><h3>{b}</h3><p>{t}</p></li>)}</ul>
-      </Sec>
-      <Sec id="walls" title="Four walls" ico="hotel" say="In any order. A sound tells you that it counted."><div className="g5-stack">{CLUES.map((c, i) => card(c, i + 1))}</div></Sec>
-      <Sec id="end" title="The body, the letter, the mine" ico="mine" say="In this order."><div className="g5-stack">{END.map((c, i) => card(c, i + 5))}</div></Sec>
-      <Sec id="after" title="Use the filters" ico="film" say="Your reward changes how the whole game looks.">
+      </Section>
+      <Section id="walls" title="Four walls" sub="In any order. A sound tells you that it counted."><div className="g5-stack">{CLUES.map((c, i) => card(c, i + 1))}</div></Section>
+      <Section id="end" title="The body, the letter, the mine" sub="In this order."><div className="g5-stack">{END.map((c, i) => card(c, i + 5))}</div></Section>
+      <Section id="after" title="Use the filters" sub="Your reward changes how the whole game looks.">
         <Fold title="Turn a filter on or off" sub="Two ways." open>Call Isaac, a new contact in your phone. Each call goes to the next filter, then back to normal. You can also change it at the body in the mine. The camera of the phone has both filters too.</Fold>
         <Fold title="It doesn’t start for me" sub="Which versions have it.">On PS3 and Xbox 360 it doesn’t exist. On PS4, Xbox One and PC it was first only for players who came back from the old consoles. The GTA Wiki says that a later update opened it for everybody. If the first wall stays silent, check that you play as Michael and that the game is up to date.</Fold>
         <div className="g5-gap"><Spoiler what="Who did it, and why">Fred Quincy drew cartoons in the 1940s and worked with David Richards, the father of Solomon. Fred killed his partner Isaac and hid him in the mine. When his secretary found out and asked for money, she went into the sea with concrete on her feet. The letter in the office is Fred telling David everything.</Spoiler></div>
-      </Sec>
+      </Section>
     </GtaPage>
   );
 }

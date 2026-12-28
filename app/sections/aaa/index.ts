@@ -2,6 +2,7 @@
 export * from './ui';
 export * from './store';
 export * from './Checked';
+export * from './Controller';
 export * from './Facts';
 export * from './Gallery';
 export * from './GameMap';

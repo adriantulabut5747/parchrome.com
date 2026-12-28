@@ -331,20 +331,20 @@ async function gestures() {
     await page.click('.pn-more');
     await page.waitForTimeout(450);
     const parts = () => page.evaluate(() => [...document.querySelectorAll('.pn-sheet h3')].map(h => h.textContent).join());
-    check('phone: More has everything, the articles first', await openMenu(page) === 'More' && await parts() === 'Articles,Tracker,Database,Tools' && await page.evaluate(() => document.querySelector('.pn-sheet [aria-current]')?.textContent === 'Agents'));
+    check('phone: More has everything, the articles first', await openMenu(page) === 'More' && await parts() === 'Articles,Tracker,Archive,Tools' && await page.evaluate(() => document.querySelector('.pn-sheet [aria-current]')?.textContent === 'Agents'));
     const only = (name, count) => page.evaluate(([n, c]) => document.querySelector('.pn-sheet h2').textContent === n && document.querySelectorAll('.pn-sheet .pn-scroll a').length === c && !document.querySelector('.pn-sheet h3'), [name, count]);
     await page.click('button.pn-key:has-text("Tools")');
     await page.waitForTimeout(450);
     check('phone: a group of the bottom bar shows only its own pages', await openMenu(page) === 'Tools' && await only('Tools', 9));
     await page.click('.pn-more');
     await page.waitForTimeout(450);
-    check('phone: More brings everything back', await openMenu(page) === 'More' && await parts() === 'Articles,Tracker,Database,Tools');
+    check('phone: More brings everything back', await openMenu(page) === 'More' && await parts() === 'Articles,Tracker,Archive,Tools');
     await page.click('.pn-more');
     await page.waitForTimeout(450);
     check('phone: and closes it', await openMenu(page) === '');
-    await page.click('button.pn-key:has-text("Database")');
+    await page.click('button.pn-key:has-text("Archive")');
     await page.waitForTimeout(450);
-    check('phone: another group has its own', await openMenu(page) === 'Database' && await only('Database', 6));
+    check('phone: another group has its own', await openMenu(page) === 'Archive' && await only('Archive', 6));
     const box = await (await page.$('.pn-sheet .pn-head')).boundingBox();
     await touchDrag(page, 195, box.y + 10, box.y + 40, 20, '.pn-sheet .pn-head');
     await page.waitForTimeout(400);
@@ -395,7 +395,7 @@ async function gestures() {
     const ctx = await browser.newContext(VIEWPORTS.pc);
     const { page } = await open(ctx, NEW + '/valorant/agents/');
     check('pc: the side menu is there and the phone menus are not', await page.evaluate(() => document.querySelector('.dnav').offsetWidth > 0 && !document.querySelector('.pn-top').offsetWidth));
-    check('pc: breadcrumb shows Valorant › Database › Agents', (await page.$eval('.stb-crumbs', n => n.textContent.replace(/\s+/g, ' ').trim())).includes('Database'));
+    check('pc: breadcrumb shows Valorant › Archive › Agents', (await page.$eval('.stb-crumbs', n => n.textContent.replace(/\s+/g, ' ').trim())).includes('Archive'));
     // The second bar's links are in the side menu now, so there is nothing to hover.
     const here = (path, name) => page.evaluate(([p, n]) => [...document.querySelectorAll('.dnav a[aria-current="page"]')].some(l => l.offsetWidth && l.getAttribute('href').includes(p) && l.textContent.includes(n)), [path, name]);
     check('pc: the side menu marks the page you are on', await here('/valorant/agents', 'Agents'));

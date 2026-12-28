@@ -1,14 +1,16 @@
 // The stock market: Lester's five jobs in order, what to buy before each one, when to sell and what to buy after, with a sum
 // that runs along. Then the properties and the other quick money.
-import { Fold, Icon, Missable, Peek, Seg, to, useStored, useTicks } from '~/sections/aaa';
-import { Faces, Ico, Sec } from './bits';
+import { Fold, Icon, Missable, Peek, Seg, useStored, useTicks, Section } from '~/sections/aaa';
+import { Faces, Ico } from './bits';
 import { goldClip } from './clips';
 import { GtaPage } from './GtaPage';
+import { Money } from './guides/Money';
 import type { Who } from './missionGoals';
 
 const SOURCES = [
   ['GTA BOOM: assassination missions stocks guide', 'https://www.gtaboom.com/Lester%27s_Assassination_Missions_Stocks_Guide'], ['GamesRadar: GTA 5 stock market', 'https://gamesradar.com/gta-5-stock-market-guide'], ['GTABase: Lester’s assassinations', 'https://gtabase.com/grand-theft-auto-v/side-missions/gta-5-lester-s-assassinations-guide-how-to-make-2-billion-with-stock-market'],
   ['GTA Wiki: properties', 'https://gta.wiki/w/Properties_in_GTA_V'], ['Steam: how many players have each achievement', 'https://steamcommunity.com/stats/271590/achievements'],
+  ['GTA BOOM: ways to make money', 'https://www.gtaboom.com/how-to-make-money-in-gta-5-69cd'], ['Digital Trends: how to make money', 'https://digitaltrends.com/gaming/how-to-make-money-grand-theft-auto-5'], ['GTA Wiki: the Altruist cult', 'https://gta.wiki/w/Lord_Zapho'], ['Beebom: hidden packages', 'https://beebom.com/gta-5-hidden-packages-locations'],
 ] as const;
 
 interface Trade { id: string; /** Its painted picture. */ icon: string; stock: string; code: string; on: 'BAWSAQ' | 'LCN'; /** What it brings at least and at best, in percent. */ low: number; high: number; sell: string }
@@ -49,7 +51,7 @@ export function Stocks() {
   );
   return (
     <GtaPage pic="stocks" at="50% 45%" title="Stock market" intro="Five jobs for Lester can make all three of them billionaires. What to buy before each one, and when to sell." sources={SOURCES} noButtons noSpoilers>
-      <Sec id="jobs" title="Lester’s five jobs" by="Franklin" say="Only one in five players on Steam ever makes a profit on stocks. This is how.">
+      <Section id="jobs" title="Lester’s five jobs" sub="Only one in five players on Steam ever makes a profit on stocks. This is how.">
         <Missable title="Do only the first job during the story">You can do each job once. The more you put in, the more comes out. After The Big Score each of them has about $40 million, so the last four have to wait for that.</Missable>
         <div className="g5-stock-t">
           <div><b>What one character has</b><Seg label="Money of one character" items={START} value={start} pick={setStart} /></div>
@@ -66,8 +68,8 @@ export function Stocks() {
           );
         })}</ol>
         <p className="aa-note g5-left">The sums take the lower number every time. No character can have more than {cash(MAX)}.</p>
-      </Sec>
-      <Sec id="how" title="How to do it right" ico="stocks" say="The same five moves every time.">
+      </Section>
+      <Section id="how" title="How to do it right" sub="The same five moves every time.">
         <div className="g5-two">
           <div className="aa-box g5-pad"><h3><Ico n="clock" />Every single time</h3><ol className="aa-steps">
             <li><b>Save in a new slot</b><div>Then nothing can go wrong. If you miss the top, load it and sell earlier.</div></li>
@@ -83,17 +85,13 @@ export function Stocks() {
             <Fold title="What is a good profit" sub="For the achievement Trading Pure Alpha, any profit counts.">20.8% of players on Steam have it. Buy one thing, sell it for more, done.</Fold>
           </div>
         </div>
-      </Sec>
-      <Sec id="places" title="What is worth buying" by="Michael" say="Most businesses take years in the game to pay for themselves. A week in the game takes about 5 and a half hours.">
+      </Section>
+      <Section id="places" title="What is worth buying" sub="Most businesses take years in the game to pay for themselves. A week in the game takes about 5 and a half hours.">
         <ul className="aa-box g5-buy">{PLACES.map(([icon, name, price, gets, who, weeks, note]) => (
           <li key={name}><Ico n={icon} /><div><b>{name}</b><p>{note || `It takes ${weeks} weeks to pay for itself.`}</p></div><span><small>Price</small>{cash(price)}</span><span><small>Earns</small>{gets}</span><span><small>Who can buy it</small><span className="g5-whom"><Faces who={buyers(who)} />{who}</span></span></li>
         ))}</ul>
-      </Sec>
-      <Sec id="quick" title="Quick money" by="Trevor" say="Before the heists pay out.">
-        <ul className="g5-wants">{([
-          ['bag', 'Money cases in the sea', 'Eleven cases lie in wrecks on the sea floor.', 'cash'], ['barrel', 'Nuclear waste', '$23,000 for each of 30 barrels, and $250,000 at the end. You need the dock.', 'waste'], ['stores', 'Rob a store', 'A few hundred dollars in a minute. There are 19 of them.', 'store'],
-        ] as const).map(([icon, b, text, kind]) => <li key={kind} className="aa-box g5-pad"><Ico n={icon} /><h3>{b}</h3><p>{text}</p><a className="aa-key" {...to('/gta-5/map?kind=' + kind)}><Icon n="pin" />On the map</a></li>)}</ul>
-      </Sec>
+      </Section>
+      <Section id="quick" title="What else pays" sub="There is no cheat for money in the story, but there is this."><Money /></Section>
     </GtaPage>
   );
 }

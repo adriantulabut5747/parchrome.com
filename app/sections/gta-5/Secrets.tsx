@@ -1,6 +1,6 @@
 // The secrets: a video of each one first, then what to do, where, when and with what.
-import { mapLink, Peek, to, VideoAt, type Clip, type Puzzle } from '~/sections/aaa';
-import { Find, Ico, Sec } from './bits';
+import { mapLink, Peek, to, VideoAt, type Clip, type Puzzle, Section } from '~/sections/aaa';
+import { Find, Ico } from './bits';
 import { CLIPS } from './clips';
 import { GTA } from './data';
 import { GtaPage } from './GtaPage';
@@ -39,16 +39,16 @@ const BIG: readonly (readonly [name: string, icon: string, text: string, href: s
 export function Secrets() {
   return (
     <GtaPage pic="secrets" at="50% 40%" title="Secrets" intro="Four UFOs, a ghost, a hatch in the sea and a mountain that never told us everything." sources={SOURCES} noButtons noSpoilers>
-      <Sec id="ufos" title="The four UFOs" by="Franklin" say="One is there from the start. The other three wait for 100%.">{cards('ufo')}</Sec>
-      <Sec id="mountains" title="The mountains" by="Michael" say="A drawing nobody has solved, and a woman who fell.">{cards('chiliad')}</Sec>
-      <Sec id="sea" title="Under the sea" by="Trevor" say="Bring a submarine. The Sonar Collections Dock comes with one.">{cards('sea')}</Sec>
-      <Sec id="more" title="More to see" ico="eye" say="Short ones, for when you are close.">
+      <Section id="ufos" title="The four UFOs" sub="One is there from the start. The other three wait for 100%.">{cards('ufo')}</Section>
+      <Section id="mountains" title="The mountains" sub="A drawing nobody has solved, and a woman who fell.">{cards('chiliad')}</Section>
+      <Section id="sea" title="Under the sea" sub="Bring a submarine. The Sonar Collections Dock comes with one.">{cards('sea')}</Section>
+      <Section id="more" title="More to see" sub="Short ones, for when you are close.">
         <ul className="g5-peeks">{MORE.map(([b, when, text, video]) => <li key={b} className="aa-box"><Peek clip={video}><p>{text}</p></Peek><div><b>{b}</b><small><Ico n="clock" />{when}</small><p>{text}</p></div></li>)}
           <li className="aa-box"><span className="g5-tile"><Ico n="party" /></span><div><b>The party at the mansion</b><small><Ico n="clock" />Every night</small><p>A big house in Richman, in the north-west of the city, has a pool party. Walk in through the gate and go round the back.</p></div></li></ul>
-      </Sec>
-      <Sec id="mystery" title="Two bigger mysteries" ico="secrets" say="They have their own pages.">
+      </Section>
+      <Section id="mystery" title="Two bigger mysteries" sub="They have their own pages.">
         <div className="g5-two">{BIG.map(([b, icon, text, href, video]) => <div key={href} className="aa-box g5-bigm"><VideoAt {...video} wide /><a className="g5-link" {...to(href)}><Ico n={icon} /><span><b>{b}</b><small>{text}</small></span></a></div>)}</div>
-      </Sec>
+      </Section>
     </GtaPage>
   );
 }

@@ -1,10 +1,10 @@
 // Easter eggs in both games: what to do first, then the video of it. Anything about the story stays shut until asked for.
 import { useState } from 'react';
-import { Btn, Hush, Missable, Seg, Spoiler, VideoAt } from '~/sections/aaa';
+import { Btn, Hush, Missable, Seg, Spoiler, VideoAt, Section } from '~/sections/aaa';
 import { HOME, MgPage, onMap, src, Tabs, useWhich } from '../core';
 import { BOMB, MONKEY } from '../data/eggs';
 import { Cards, Lines } from '../parts';
-import { Find, Sec } from '../signs';
+import { Find } from '../signs';
 
 const DELTA = src(['GamesRadar: The End', 'https://www.gamesradar.com/games/metal-gear/metal-gear-solid-delta-the-end-old-age-kill-snipe-mgs-3'], ['Destructoid: secrets', 'https://www.destructoid.com/?p=1112422'], ['PowerPyx: trophy guide', 'https://www.powerpyx.com/metal-gear-solid-3-delta-snake-eater-ps5-remake-trophy-guide-roadmap/'], ['Push Square: time paradox', 'https://www.pushsquare.com/guides/metal-gear-solid-delta-how-to-create-the-ocelot-time-paradox'],
   ['VideoGamer: Guy Savage', 'https://www.videogamer.com/guides/metal-gear-solid-delta-snake-eater-guy-savage-nightmare'], ['GamingBolt: Guy Savage', 'https://gamingbolt.com/metal-gear-solid-delta-snake-eater-guide-how-to-unlock-guy-savage-minigame'], ['Gameranx: first person views', 'https://gameranx.com/features/id/550371/'], ['Game8: Snake vs Monkey', 'https://game8.co/games/Metal-Gear-Solid-Delta-Snake-Eater/archives/548017'], ['Game8: Snake vs Bomberman', 'https://game8.co/games/Metal-Gear-Solid-Delta-Snake-Eater/archives/549134'], ['GamingBolt: 15 hidden tricks', 'https://gamingbolt.com/metal-gear-solid-delta-15-hidden-mechanics-and-tricks-you-probably-missed']);
@@ -19,7 +19,7 @@ function Delta() {
   const [box, setBox] = useState<'ape' | 'bomb'>('ape');
   return (
     <>
-      <Sec id="end" title="Three ways to skip a boss" by="EVA" say="The End is an old man. The game lets you use that.">
+      <Section id="end" title="Three ways to skip a boss" sub="The End is an old man. The game lets you use that.">
         <div className="mg-stack">
           <Find tick id="egg-end-early" shot="egg-end-early" title="Shoot The End hours before his fight" answer={<>Bring a <b>sniper rifle</b> to the Warehouse Exterior and shoot him as he is rolled away in his <b>wheelchair</b>.</>} landmark="The dock outside the warehouse, across the water from where you arrive."
             when="Only on your first visit, right after the scene there." needs="The SVD rifle from the weapons store in Ponizovje West." gets="The trophy The Early End. Later you fight Ocelot’s men instead of him."
@@ -31,8 +31,8 @@ function Delta() {
           <Find tick id="egg-paradox" shot="egg-paradox" title="Break time itself" answer={<>In the Virtuous Mission, shoot <b>Ocelot</b> with a real bullet while he lies <b>knocked out</b>.</>} landmark="The ruin at Rassvet, right after you talk to Sokolov." gets="A special Game Over and the trophy Time Paradox."
             steps={['Save first.', 'Use a gun that kills, not the tranquilizer, and keep shooting until he is dead.', 'Load your save. Nothing is lost.']} video={{ id: '1SQccdTY9-o', at: 0, by: 'Platinum Zone', title: 'The Time Paradox trophy' }} />
         </div>
-      </Sec>
-      <Sec id="modes" title="Games inside the game">
+      </Section>
+      <Section id="modes" title="Games inside the game">
         <div className="mg-stack">
           <Spoiler what="Where the Guy Savage nightmare hides">
             <Find tick id="egg-savage" shot="egg-savage" title="Guy Savage" answer={<>In the <b>prison cell</b>, save by radio, quit to the title and <b>load that save</b>.</>} landmark="The cell in Groznyj Grad, after the torture scene." when="Only that one time in the story, until you break out." gets="A short sword fight against a whole horde, made by PlatinumGames."
@@ -41,14 +41,14 @@ function Delta() {
           <Find tick id="egg-theater" shot="egg-theater" title="Secret Theater" answer={<>Certain guards carry a <b>film</b>. Shake it out of them, never by shooting them.</>} landmark="One special guard per area, from Rassvet to Zaozyorje." gets="A joke scene per film, in the main menu under Secret Theater."
             steps={['Sneak up, hold him up, and aim at his head and body until he drops the film.', 'Picked the wrong guard, or he died? Load your save and he has it again.']} map={HOME + '/map?game=delta&kind=film'} video={{ id: 'loP8_kOa-Kc', at: 0, by: 'GameCompareCentral', title: 'All Secret Theater scenes' }} />
         </div>
-      </Sec>
-      <Sec id="apes" title="Snake vs Monkey and Bomberman" ico="monkey" say="Same idea, two guests: catch every one on the stage with a stun gun. PlayStation and Steam get the apes, Xbox gets Bomberman.">
+      </Section>
+      <Section id="apes" title="Snake vs Monkey and Bomberman" sub="Same idea, two guests: catch every one on the stage with a stun gun. PlayStation and Steam get the apes, Xbox gets Bomberman.">
         <div className="mg-bar"><Seg label="Mode" items={[['ape', 'Snake vs Monkey'], ['bomb', 'Snake vs Bomberman']] as const} value={box} pick={setBox} /></div>
         <div className="mg-two"><Lines items={(box === 'ape' ? MONKEY : BOMB).map(([n, c, o], i) => ({ id: `egg-${box}-${i}`, name: `${i + 1}. ${n}`, text: o, side: <span className="mg-num">{c}</span> }))} /></div>
         {box === 'ape' && <div className="mg-watch"><VideoAt id="81vFIW4ursM" at={0} by="Ben-Gun" title="Every stage, with each Astro Bot" /><div><h3 className="mg-h">What you get</h3><p className="mg-how">{PRIZE.ape}</p></div></div>}
         {box === 'bomb' && <p className="aa-note mg-gap">{PRIZE.bomb}</p>}
-      </Sec>
-      <Sec id="small" title="Small ones worth trying">
+      </Section>
+      <Section id="small" title="Small ones worth trying">
         <Cards tick items={[
           { id: 'egg-look', name: 'Look through Snake’s eyes', ico: 'eye', text: <>In many scenes a small sign shows up. Hold <Btn ps="R1" pc="Middle_Mouse" /> and you see what he sees. <Hush>Try it when EVA talks to him, when Ocelot shakes his hand and at the grave.</Hush></> },
           { id: 'egg-spin', name: 'Make Snake sick', ico: 'cure', text: 'Open the Cure menu and spin him around for half a minute. Close it and see. There is a trophy for it, Ralph Called.' },
@@ -59,14 +59,14 @@ function Delta() {
           { id: 'egg-johnny', name: 'Throw the food back', ico: 'ration', text: <>A guard gives you food while you are locked up. <Hush>Throw it back at him a few times. He gets a stomach ache, and that is one way out of the cell.</Hush></> },
           { id: 'egg-film', name: 'Talk films with Para-Medic', ico: 'film', text: 'Save by radio and she tells you about a film from the time. She has a new one for nearly every save. The trophy is Cinephile.' },
         ]} />
-      </Sec>
+      </Section>
     </>
   );
 }
 
 const Pain = () => (
   <>
-    <Sec id="big" title="Do these at least once">
+    <Section id="big" title="Do these at least once">
       <div className="mg-stack">
         <Find tick id="egg-birthday" shot="egg-birthday" title="Snake’s birthday party" answer={<>Fly to <b>Mother Base</b> on the <b>birthday</b> you typed in at the start of the game.</>} landmark="Any landing pad of Mother Base." when="On that date, by the clock of your console or PC." needs="Mission 1 finished." gets="A surprise party with cake. If Quiet is your buddy there is a second scene in the helicopter."
           steps={['The game asks for a name and a birthday before the first mission. That date is Snake’s from then on.', 'Did you forget what you typed? Then you have to wait for it: we found no proven way to change it later.']} video={{ id: 'pNkchZbXfMo', at: 0, by: 'Sixpack Games', title: 'The birthday party' }} />
@@ -74,11 +74,11 @@ const Pain = () => (
           steps={[['On a power box or a radio', 'Open its cover first. The water shorts it out without a sound.'], ['On a guard', 'A shot in the face makes him stumble, so you can walk up and grab him.'], ['On a burning enemy', 'It hurts him more than your rifle does.'], ['On Quiet', 'She doesn’t like it at all.']]} map={onMap('v-key-childrens-reward')} />
         <Find tick id="egg-paz" shot="egg-paz" title="The room with the blue light" answer={<>Go to the <b>Medical Platform</b> and open the door with the <b>blue light</b>.</>} landmark="Up the stairs of the first deck." needs="The first deck of the Medical Platform, and a few more missions." gets={<Hush>You meet Paz, alive. Bring her the ten photos from the Side Ops and her story goes on.</Hush>} map={HOME + '/map?game=v&kind=photo'} />
       </div>
-    </Sec>
-    <Sec id="lose" title="One that ends your game">
+    </Section>
+    <Section id="lose" title="One that ends your game">
       <Missable title="Free Miller in time" before="three days pass in Mission 1">If you wander around Afghanistan for three days before you free him, he dies and the game is over. Smoking the Phantom Cigar makes those days go by fast.</Missable>
-    </Sec>
-    <Sec id="small" title="Small ones worth trying">
+    </Section>
+    <Section id="small" title="Small ones worth trying">
       <Cards tick items={[
         { id: 'egg-kept', name: 'Kept you waiting, huh?', ico: 'bandana', text: <>When you find Miller in Mission 1, press <Btn ps="triangle" pc="E" /> as he speaks. Snake answers with the most famous line of the series.</> },
         { id: 'egg-box', name: 'The falling box', ico: 'hand', text: 'On Mother Base, find a sign that warns of building work and stand right by it for a moment. Better wear a helmet.' },
@@ -90,7 +90,7 @@ const Pain = () => (
         { id: 'egg-slide', name: 'Ride the box downhill', ico: 'box', text: 'Run, jump into the box on a slope, and slide. It is faster than running.' },
         { id: 'egg-hill', name: 'A radio from Silent Hills', ico: 'radio', text: 'In a tent at the Ngumba Industrial Zone a radio plays the news from P.T., the game Kojima never finished.' },
       ]} />
-    </Sec>
+    </Section>
   </>
 );
 

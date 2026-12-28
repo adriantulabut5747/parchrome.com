@@ -10,7 +10,7 @@ const RUNES: readonly (readonly [string, string, ReactNode, ReactNode])[] = [
   ['Malenia', 'rmalenia-s-great-rune', <>Win back lost health by hitting right after. Red flasks heal less.</>, <>The Isolated Divine Tower. A chest at the top of a ruined tower on the west side of the Weeping Peninsula throws you to a roof in the capital. Sneak left past the sleeping golem there, and take the portal.</>],
 ];
 export const GreatRunes = () => (
-  <EldGuide slug="great-runes" next={['levels', 'godrick', 'new-game-plus']} calm
+  <EldGuide slug="great-runes" next={['levels', 'co-op', 'flasks']} calm
     intro="You carry a big power and may not even have switched it on."
     lead={<p><b>In short:</b> beat a lord, light the rune at the top of a tower, put it on at a grace, then use a Rune Arc. It works until you die.</p>}
     parts={[
@@ -28,7 +28,7 @@ export const GreatRunes = () => (
         <P i="arc"><b>The ground.</b> Many just lie there. Read what you pick up.</P>
       </Pts> },
       { id: 'when', icon: 'skull', title: 'When to use one', body: <p>Not for exploring. Keep them for the boss you have already learned, on the try you mean to win. Without a Great Rune on, an arc only gives you a little more health, so check first.</p> },
-      { id: 'ng', icon: 821, title: 'They don’t come with you', body: <p>In New Game Plus the Great Runes are gone, and you win them again. The arcs stay. <L at="guides/new-game-plus">What else you keep</L>.</p> },
+      { id: 'ng', icon: 821, title: 'They don’t come with you', body: <p>In New Game Plus the Great Runes are gone, and you win them again. The arcs stay. <L at="tools/endings#last">What else you keep</L>.</p> },
     ]}
     sources={[['RPG Site: Great Runes', 'https://www.rpgsite.net/feature/12451-elden-ring-great-runes-rune-arc-how-to-equip-a-great-rune-to-power-up'], ['PC Gamer: Great Runes and arcs', 'https://www.pcgamer.com/how-to-use-elden-ring-great-rune-arc'], ['PC Gamer: the Isolated Divine Tower', 'https://www.pcgamer.com/elden-ring-isolated-divine-tower'], ['Elden Ring Wiki: Great Runes', 'https://eldenring.wiki.gg/wiki/Great_Runes'], ['Push Square: New Game Plus', 'https://pushsquare.com/guides/elden-ring-new-gameplus-what-carries-over-and-how-to-start-new-gameplus']]} />
 );

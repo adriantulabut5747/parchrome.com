@@ -10,7 +10,7 @@ const INTRO = {
 };
 /** Spoilers off: a late place keeps its pin and its tick, but not its name, and the way there opens with a tap. */
 const LATER: Record<string, string> = { boss: 'A later boss', ability: 'A later ability', crest: 'A later crest', tool: 'A later tool', key: 'A later key', shop: 'A later face', wish: 'A later wish' };
-const veil = (p: MapPin): MapPin => (late(p) ? { ...p, name: LATER[p.kind] ?? p.name, also: '', shot: undefined, how: <Hush key={p.id}><b>{p.name}.</b> {p.how}</Hush>, needs: undefined, gets: p.gets && <Hush key={p.id}>{p.gets}</Hush> } : p);
+const veil = (p: MapPin): MapPin => (late(p) ? { ...p, name: LATER[p.kind] ?? p.name, also: '', shot: undefined, pic: undefined, how: <Hush key={p.id}><b>{p.name}.</b> {p.how}</Hush>, needs: undefined, gets: p.gets && <Hush key={p.id}>{p.gets}</Hush> } : p);
 
 export function HkMap() {
   const tabs = useWhich(), [which] = tabs, [open] = useSpoilers();

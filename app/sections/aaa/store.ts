@@ -8,14 +8,17 @@ const subs = new Map<string, Set<() => void>>();
 const tell = (key: string) => subs.get(key)?.forEach(f => f());
 if (typeof window !== 'undefined') addEventListener('storage', e => { if (e.key) { mem.delete(e.key); tell(e.key); } }); // another tab
 
+/** What is kept under `key` now, and `f` again each time it changes: for what isn't a part of one page (shell/series.ts). */
+export const stored = <T>(key: string, init: T) => { if (!mem.has(key)) mem.set(key, read(key, init)); return mem.get(key) as T; };
+export const watch = (key: string, f: () => void) => {
+  if (!subs.has(key)) subs.set(key, new Set());
+  subs.get(key)!.add(f);
+  return () => { subs.get(key)!.delete(f); };
+};
+
 /** State kept under `key`. Every part that reads the same key changes together. The built HTML has `init`. */
 export function useStored<T>(key: string, init: T) {
-  const sub = useCallback((f: () => void) => {
-    if (!subs.has(key)) subs.set(key, new Set());
-    subs.get(key)!.add(f);
-    return () => { subs.get(key)!.delete(f); };
-  }, [key]);
-  const now = () => { if (!mem.has(key)) mem.set(key, read(key, init)); return mem.get(key) as T; };
+  const sub = useCallback((f: () => void) => watch(key, f), [key]), now = () => stored(key, init);
   const value = useSyncExternalStore(sub, now, () => init);
   const save = (next: T | ((v: T) => T)) => {
     const v = typeof next === 'function' ? (next as (v: T) => T)(now()) : next;

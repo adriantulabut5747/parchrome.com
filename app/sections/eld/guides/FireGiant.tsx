@@ -1,7 +1,7 @@
 import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const FireGiant = () => (
-  <BossGuide slug="fire-giant" boss="b1052520800" level="Level 100 to 120, weapon +20" next={['godskin-duo', 'maliketh', 'missables']}
+  <BossGuide slug="fire-giant" boss="b1052520800" level="Level 100 to 120, weapon +20"
     intro="Long, loud and slower than it looks. One ankle decides the first half."
     lead={<p><b>In short:</b> hit the left ankle, the one with the brace, until it breaks. In the second half ride behind him and hit the hands when they land near you.</p>}
     ready={<Pts>

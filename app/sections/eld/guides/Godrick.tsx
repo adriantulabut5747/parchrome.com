@@ -1,7 +1,7 @@
 import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Godrick = () => (
-  <BossGuide slug="godrick" boss="b10000800" level="Level 30 to 40, weapon +3 or better" next={['great-runes', 'radahn', 'levels']}
+  <BossGuide slug="godrick" boss="b10000800" level="Level 30 to 40, weapon +3 or better"
     intro="Two fights in one: an axe in the first half, a dragon’s head in the second."
     lead={<p><b>In short:</b> stay close and a little behind him. Hit after the ground slams. When he cuts off his arm at half health, run in: the long scene is free damage.</p>}
     ready={<Pts>

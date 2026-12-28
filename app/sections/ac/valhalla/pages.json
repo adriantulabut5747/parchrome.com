@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "get-these-early",
+    "group": "Resources",
+    "name": "Get These Early",
+    "icon": "<path d=\"M12 3.5l2.5 5.3 5.8.7-4.3 4 1.1 5.700L12 16.400l-5.100 2.800L8 13.500l-4.300-4 5.800-.700z\"/>",
+    "sub": "What to build, learn and find first.",
+    "k": "best early skills abilities buildings settlement beginner tips hidden ones bureau adrenaline",
+    "title": "Assassin's Creed Valhalla: What to Get Early and Tips | Parchrome",
+    "description": "What to build, learn and find first in Assassin's Creed Valhalla: the best buildings, skills and abilities, each with a video from the exact second."
+  },
+  {
+    "slug": "legendary-gear",
+    "group": "Tools",
+    "name": "Legendary Gear",
+    "icon": "<path d=\"M12 3v12M8.500 15h7M12 15v5.500M9.500 6 12 3l2.500 3\"/>",
+    "sub": "Mjolnir, Excalibur and every set, step by step.",
+    "k": "thor hammer mjolnir armor excalibur gungnir nodens arc isu bow thegn mentor hidden ones huntsman magister brigandine galloglach dublin champion reaper gae bolg",
+    "title": "Assassin's Creed Valhalla: Mjolnir, Excalibur and All Armor Sets | Parchrome",
+    "description": "Pick Mjolnir, Excalibur, Gungnir, Noden's Arc or any armor set of Assassin's Creed Valhalla and follow every step: place, power, video and what comes next."
+  },
+  {
+    "slug": "flyting",
+    "group": "Tools",
+    "name": "Flyting Answers",
+    "icon": "<path d=\"M4 5h16v10H11l-4.500 4v-4H4zM8 9h8M8 12h5\"/>",
+    "sub": "Pick who you face, read the right line.",
+    "k": "insult rhyme rap battle augusta alvis manning thor ratatosk fergal hogg charisma",
+    "title": "Assassin's Creed Valhalla Flyting Answers: All 16 Contests | Parchrome",
+    "description": "Every flyting answer in Assassin's Creed Valhalla. Pick your opponent or type one word of the insult and read the right line in big letters."
+  },
+  {
+    "slug": "choices-and-romance",
+    "group": "Tools",
+    "name": "Story Choices",
+    "icon": "<path d=\"M12 20.500V14M12 14 6 8.500V4M12 14l6-5.500V4\"/>",
+    "sub": "Will your brother stay? Tap your choices.",
+    "k": "sigurd strikes ending randvi traitor birna galinn gerhild rollo dag axe romance petra tarben vili",
+    "title": "Assassin's Creed Valhalla Choices: Will Sigurd Stay, Traitors, Romance | Parchrome",
+    "description": "Tap your five choices and see if Sigurd stays in Assassin's Creed Valhalla. Also who the traitors are, who joins your village, and every romance."
+  },
+  {
+    "slug": "what-next",
+    "group": "Tools",
+    "name": "What Next",
+    "icon": "<path d=\"M5 20V4M5 5h11l-2.500 3.500L16 12H5\"/>",
+    "sub": "Set your power, see which region fits.",
+    "k": "region order power level level up fast recommended",
+    "title": "Assassin's Creed Valhalla Region Order by Power Level | Parchrome",
+    "description": "Set your power in Assassin's Creed Valhalla and see which regions fit now, which are still too hard, and what is worth getting in each."
+  },
+  {
+    "slug": "checklist",
+    "group": "Tools",
+    "name": "100% Checklist",
+    "icon": "<path d=\"M4 6.500l1.800 1.800L9 5M4 13l1.800 1.800L9 11.500M4 19.500l1.800 1.500L9 18M12.500 6.500H20M12.500 13H20M12.500 19.500H20\"/>",
+    "sub": "What is left, and every achievement.",
+    "k": "trophy achievements platinum completion",
+    "title": "Assassin's Creed Valhalla 100% Checklist and Achievements | Parchrome",
+    "description": "How much you have left in Assassin's Creed Valhalla, and every achievement with its share of players and help for the hard ones."
+  },
+  {
+    "slug": "the-order",
+    "group": "Archive",
+    "name": "The Order",
+    "icon": "<path d=\"M5 10a7 7 0 0 1 14 0v4l-3 2v4H8v-4l-3-2zM9 11.500h.010M15 11.500h.010M10.500 20v-2.500M13.500 20v-2.500\"/>",
+    "sub": "All 45, with their clues in order.",
+    "k": "order of the ancients targets zealots oil sickle bell father keel vellum lathe woden heike",
+    "title": "Assassin's Creed Valhalla: All 45 Order of the Ancients and Zealots | Parchrome",
+    "description": "Where all 45 members of the Order of the Ancients are in Assassin's Creed Valhalla, with every clue in order and the kill on video. No spoilers until you ask."
+  },
+  {
+    "slug": "animals-and-bosses",
+    "group": "Archive",
+    "name": "Boss Fights",
+    "icon": "<path d=\"M7 13c0-3 2.200-5 5-5s5 2 5 5-2 6-5 6-5-3-5-6zM6 9.500 4 6M18 9.500 20 6M9.500 8 9 4.500M14.500 8l.500-3.500\"/>",
+    "sub": "Legendary animals, Drengr and witches.",
+    "k": "legendary animals lost drengr daughters of lerion cordelia goneril regan black shuck steinnbjorn orwig erik loyalskull",
+    "title": "Assassin's Creed Valhalla: Legendary Animals, Drengr and Witches | Parchrome",
+    "description": "Every legendary animal, Lost Drengr and Daughter of Lerion in Assassin's Creed Valhalla: place, power, what works and the fight on video."
+  },
+  {
+    "slug": "stuck-puzzles",
+    "group": "Archive",
+    "name": "Stuck Puzzles",
+    "icon": "<path d=\"M9 9a3 3 0 1 1 4.500 2.600c-1 .600-1.500 1.200-1.500 2.400M12 17.500v.010M4 4h16v16H4z\"/>",
+    "sub": "The well, standing stones, mushrooms, altars.",
+    "k": "unseal the well standing stones fly agaric cairn offering altar treasure hoard map offchurch taking root",
+    "title": "Assassin's Creed Valhalla Puzzle Answers: The Well, Stones, Mushrooms | Parchrome",
+    "description": "Answers for every puzzle people get stuck on in Assassin's Creed Valhalla: unseal the well, standing stones, mushrooms, altars, cairns and treasure maps."
+  },
+  {
+    "slug": "expansions-and-extras",
+    "group": "Archive",
+    "name": "Expansions",
+    "icon": "<path d=\"M12 4v16M4 12h16M6.500 6.500h11v11h-11z\"/>",
+    "sub": "How to start each one, and the Isle of Skye.",
+    "k": "isle of skye wrath of the druids siege of paris dawn of ragnarok forgotten saga river raids comb mount hood",
+    "title": "Assassin's Creed Valhalla: How to Start Every Expansion and Skye | Parchrome",
+    "description": "How to start the Isle of Skye, Wrath of the Druids, The Siege of Paris, Dawn of Ragnarök and The Forgotten Saga in Assassin's Creed Valhalla."
+  }
+]

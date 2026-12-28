@@ -43,7 +43,8 @@ Please don't change a shared part for one game. If something is missing, add an 
 | **Spoiler** | The switch is in the bar. `<Spoiler what="How it ends">...</Spoiler>` for a block, `<Hush>name</Hush>` inside a sentence. |
 | **Checked** | In the bar already (`checked` on Page). |
 | **Missable** | `<Missable title="You can lose this for good" before="you finish X">What to do.</Missable>` |
-| **ModList** | `<ModList mods packs rules />`. Packs name mods by id, in install order, with `clashes`. |
+| **ModList** | `<ModList game="eld" mods packs rules />`. Packs name mods by id, in install order, with `clashes` (shown under “Watch out”, so write whole sentences). Pictures, all 16:9 in `public/aaa/mods/`: `<game>-<mod id>.webp` 1280 wide and `-s.webp` 640 wide for each mod, `<game>-pack-<pack id>` for each pack, never the same one twice. No picture on the mod’s own page: use a photo of the game and add the mod to `STAND_IN` in `ModList.tsx`, then the page says so. |
+| **Controller** | `<Controller game="eld" groups={[['Move', [['Sprint', 'cross', 'Shift']]]]} />`: the real pad or a keyboard with a line to each button. Background: `public/aaa/pads/<game>.webp`. The two pad photos are CC BY-SA 4.0, so the credit line stays. |
 | **SaveCheck** | `<SaveCheck groups={[{ id, name, items: [{ id, name, how, href }] }]} read={async file => ({ title, facts, done: [ids] })} accept=".sl2" where={...} />`. No `read` = by hand only, with `why`. The ids are the map pins' ids, so a tick on the map is a tick here. Optional: `lazy` for very long lists, and `who` / `at` in what `read` returns when one file holds several characters. |
 | **SaveFiles** | `<SaveFiles files places={[{ name, path, sure: false }]} steps />`. `sure: false` shows "To be confirmed". |
 | **Shot** | Adrian's own screenshots: `app/sections/aaa/shots/<game>/<name>.webp`. `shot="name"` on a pin or puzzle shows it once the file is there, and nothing until then. List yours in `docs/triple-a/<game>-shots.md`. |
@@ -65,7 +66,7 @@ Every one takes an address like `/aaa/your-game/icons/x.svg`. Leave it out and t
 | Tips, Facts | a third value: `['Title', 'Text', '/aaa/…/x.svg']` |
 | Stops, Challenge | `img` on each row |
 | Specs | `icons={{ Memory: '/aaa/…/ram.svg' }}` by the name of the row |
-| ModList, SaveCheck groups, SaveFiles | `icon` on each one |
+| SaveCheck groups, SaveFiles | `icon` on each one |
 | Page | `icon`, the banner's icon on a page that has no row in your menu |
 | Guide | `icon` and `pic` on each part; the icon also stands in "On this page" |
 | ItemFor | `show` = a video or a large picture over the answer |

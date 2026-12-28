@@ -1,7 +1,7 @@
 // Can my PC run it, and Legacy or Enhanced: four picks give the answer, then the two versions side by side.
 import { useEffect, useState } from 'react';
-import { Fold, Icon, Key, Seg, Specs, Steps } from '~/sections/aaa';
-import { Ico, Sec } from './bits';
+import { Fold, Icon, Key, Seg, Specs, Steps, Section } from '~/sections/aaa';
+import { Ico } from './bits';
 import { GtaPage } from './GtaPage';
 import { SPEC_ICONS, SPECS } from './data';
 import { CPUS, GPUS, LINES } from './pc';
@@ -39,7 +39,7 @@ export function CanRun() {
   const best = g.enh === 'good' ? 'Take Enhanced.' : g.enh === 'ok' ? (g.leg === 'good' ? 'Take Legacy for smooth play, Enhanced for looks.' : 'Take Enhanced, on lower settings.') : g.leg === 'good' ? 'Take Legacy.' : g.leg === 'ok' ? 'Take Legacy, on low settings.' : 'This PC is too old for GTA 5.';
   return (
     <GtaPage pic="can-i-run-it" at="50% 45%" title="Can I run it" intro="Pick what is in your PC and see which version fits it. Your choice stays on this device." sources={SOURCES} noButtons noSpoilers>
-      <Sec id="your-pc" title="Your PC" by="Franklin" say="Your exact card isn’t there? Take the one closest to it.">
+      <Section id="your-pc" title="Your PC" sub="Your exact card isn’t there? Take the one closest to it.">
         <div className="g5-run">
           <div className="aa-box g5-pad g5-form">
             <Choose icon="gpu" label="Graphics card" value={p.gpu} set={set('gpu')} groups={GPUS} /><Choose icon="cpu" label="Processor" value={p.cpu} set={set('cpu')} groups={CPUS} />
@@ -51,19 +51,19 @@ export function CanRun() {
             {([['Enhanced', g.enh, g.on], ['Legacy', g.leg, g.bad]] as const).map(([name, how, why]) => <div key={name} className={'is-' + how}><Icon n={how === 'no' ? 'x' : 'check'} /><p><b>{name}</b><span>{WORD[how]}</span>{why.map(w => <small key={w}>{w}</small>)}</p></div>)}
           </div>
         </div>
-      </Sec>
-      <Sec id="find-out" title="Find out what you have" ico="windows" say="On Windows 10 and 11.">
+      </Section>
+      <Section id="find-out" title="Find out what you have" sub="On Windows 10 and 11.">
         <div className="aa-box g5-pad"><Steps steps={[<>Press <b>Ctrl</b>, <b>Shift</b> and <b>Esc</b> together. The Task Manager opens.</>, <>Open <b>Performance</b>. Click CPU, Memory and GPU: the name stands at the top right.</>, 'Click Disk. It says SSD or HDD under the name.']} /></div>
-      </Sec>
-      <Sec id="which" title="Legacy or Enhanced" ico="can-i-run-it" say="Both are the full game with the same story.">
+      </Section>
+      <Section id="which" title="Legacy or Enhanced" sub="Both are the full game with the same story.">
         <div className="aa-box g5-cmp"><table><thead><tr><td /><th scope="col">Legacy</th><th scope="col">Enhanced</th></tr></thead><tbody>{DIFF.map(([icon, k, a, b]) => <tr key={k}><th scope="row"><span className="aa-spec-i"><Ico n={icon} />{k}</span></th><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div>
-      </Sec>
-      <Sec id="needs" title="What Rockstar asks for" ico="gpu" say="The official numbers."><Specs versions={SPECS} icons={SPEC_ICONS} /></Sec>
-      <Sec id="weak" title="Weak PC or Steam Deck" ico="deck" say="What to change first.">
+      </Section>
+      <Section id="needs" title="What Rockstar asks for" sub="The official numbers."><Specs versions={SPECS} icons={SPEC_ICONS} /></Section>
+      <Section id="weak" title="Weak PC or Steam Deck" sub="What to change first.">
         <Fold title="On a weak PC" sub="These cost the most and show the least." open><ul className="g5-ul"><li>Turn MSAA off and FXAA on.</li><li>Set grass, water and shadows to Normal.</li><li>Leave textures on High if your card has 2 GB or more.</li><li>In the advanced graphics, set all the distance sliders to zero.</li><li>Cap the frame rate. A steady 40 feels better than a jumping 60.</li></ul></Fold>
         <Fold title="On a Steam Deck" sub="Take Legacy. The story plays well, GTA Online doesn’t work."><ul className="g5-ul"><li>Cap it at 40 frames a second and set the screen to 40 Hz.</li><li>Textures on High, everything else on Normal, MSAA off, FXAA on.</li><li>If the story won’t start, add <b>-nobattleye</b> to the launch options in Steam.</li><li>GTA Online needs BattlEye, and Rockstar hasn’t turned that on for the Deck.</li></ul></Fold>
         <div className="g5-more"><Key href="/gta-5/tools/fix" end="go">Fix my game</Key></div>
-      </Sec>
+      </Section>
     </GtaPage>
   );
 }

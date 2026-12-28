@@ -9,7 +9,7 @@ import './discover.css';
 
 const HEAD: Record<string, { art: string; title: string; desc: string }> = {
   '/genshin-impact/events': { art: 'live', title: 'Events', desc: 'What’s on in Teyvat right now, and when it ends on your server.' },
-  '/genshin-impact/database': { art: 'database', title: 'Database', desc: 'Everyone and everything in Teyvat, from the game’s own data.' },
+  '/genshin-impact/database': { art: 'database', title: 'Archive', desc: 'Everyone and everything in Teyvat, from the game’s own data.' },
   '/genshin-impact/tools': { art: 'tools', title: 'Tools', desc: 'Look up builds, test your luck, and plan your resin.' },
 };
 

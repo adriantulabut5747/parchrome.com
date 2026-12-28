@@ -53,7 +53,7 @@
 .tf-pu-gap button { min-height: 54px; border-radius: 6px; font: 800 20px/1 var(--ox); color: #9a9ea7; white-space: nowrap; transition: color 0.15s, background-color 0.15s; }
 .tf-pu-gap span { font: 600 13px/1 'Sora', sans-serif; }
 .tf-pu-gap button:hover { color: #fff; }
-.tf-pu-gap button[aria-pressed='true'] { background: var(--lb-red); box-shadow: var(--lb-btn-red); color: #fff; }
+.tf-pu-gap button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
 .tf-pu-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .tf-pu-a { display: grid; justify-items: start; align-content: start; min-height: 262px; padding: 24px 26px; }
 .tf-pu-a h3 { font: 700 18px/1.2 'Sora', sans-serif; color: #fff; }
@@ -68,7 +68,7 @@
 .tf-cb-tabs, .tf-mv-by { display: flex; flex-wrap: wrap; gap: 8px; }
 .tf-cb-tabs button, .tf-mv-by button { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 6px; background: var(--lb-well); box-shadow: var(--lb-ring-well); font: 700 13px/1 'Sora', sans-serif; color: #a8acb5; white-space: nowrap; transition: color 0.15s, background-color 0.15s; }
 :is(.tf-cb-tabs, .tf-mv-by) button:hover { color: #fff; }
-:is(.tf-cb-tabs, .tf-mv-by) button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn), inset 0 0 0 2px var(--lb-red); color: #fff; }
+:is(.tf-cb-tabs, .tf-mv-by) button[aria-pressed='true'] { background: var(--lb-raise); box-shadow: var(--lb-btn); color: #fff; }
 .tf-cb-from { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 24px; margin: 20px 0 6px; font-size: 14px; color: #a8acb5; }
 .tf-cb li { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto 92px; align-items: center; gap: 18px; padding: 16px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .tf-cb li:first-child { border-top: 0; }
@@ -77,7 +77,7 @@
 .tf-cb-c .tk-cmd { --k: 24px; }
 .tf-cb-c img { width: 24px; height: 24px; border-radius: 5px; }
 .tf-cb-d { font: 800 26px/1 var(--ox); font-variant-numeric: tabular-nums; color: #fff; }
-.tf-cb li .tk-key { min-height: 40px; padding: 0 8px; }
+.tf-cb .tk-key { min-height: 40px; padding: 0 8px; }
 .tf-cb .tk-note { margin: 8px 0 0; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
 .tf-key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 .tf-key span { display: inline-flex; align-items: center; gap: 7px; }

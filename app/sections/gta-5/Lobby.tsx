@@ -1,7 +1,6 @@
 // The GTA 5 lobby. Its words and numbers are in home.json, its layout in aaa/GameHome.tsx.
 import { GameHome, type HomeGame } from '~/sections/aaa/GameHome';
 import { CHECKED } from './data';
-import { card, GUIDES } from './guides/list';
 import HOME from './home.json';
 
 const SOURCES = [
@@ -9,4 +8,4 @@ const SOURCES = [
   ['Steam: achievement numbers', 'https://steamcommunity.com/stats/271590/achievements'], ['Metacritic: PS4', 'https://www.metacritic.com/game/grand-theft-auto-v/'],
 ] as const;
 
-export const Lobby = () => <GameHome games={HOME as unknown as HomeGame[]} home="/gta-5" guides={() => GUIDES.map(card)} checked={CHECKED} sources={() => SOURCES} />;
+export const Lobby = () => <GameHome games={HOME as unknown as HomeGame[]} home="/gta-5" checked={CHECKED} sources={() => SOURCES} />;

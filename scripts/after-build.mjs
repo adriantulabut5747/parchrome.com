@@ -9,7 +9,8 @@ import { dropRoute } from './trim-data.mjs';
 
 const client = path.resolve('build/client');
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
-const pages = [...read('app/legacy/pages.json'), ...read('app/legacy/added.json')]; // old pages + new React pages
+const pages = [...read('app/legacy/pages.json'), ...read('app/legacy/added.json'),
+  ...['black-flag', 'shadows', 'mirage', 'valhalla', 'odyssey'].flatMap(g => read(`app/sections/ac/${g}/pages.json`).map(p => ({ path: `/assassins-creed/${g}/${p.slug}` })))]; // old pages + new React pages
 
 // A build for a sub-path (BASE_PATH=/parchrome.com/ for GitHub Pages) writes its pages under
 // build/client/parchrome.com/ and the app shell for unknown addresses as build/client/index.html.
