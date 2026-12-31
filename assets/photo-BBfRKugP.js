@@ -1,0 +1,1 @@
+import{i as e}from"./paths-CmF7jUWv.js";import{t}from"./jsx-runtime-DsDUoChv.js";var n=t(),r=(t,r)=>t.map(t=>{let i=r(t);return i?{...t,also:[t.also,t.how].join(` `),how:(0,n.jsxs)(n.Fragment,{children:[(0,n.jsx)(`img`,{className:`aa-shot`,src:e(`/aaa/${i}.webp`),alt:``,loading:`lazy`,decoding:`async`}),t.how]})}:t});export{r as t};

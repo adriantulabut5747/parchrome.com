@@ -1,0 +1,1 @@
+import"./aaa-BcQpyluB.js";import{s as e}from"./store-cRTBTOkI.js";import{d as t}from"./Gallery-D1jJ98zO.js";import{t as n}from"./jsx-runtime-DsDUoChv.js";var r=n(),i=()=>e(`pc-gta-sa-version`,`de`);function a(){let[e,n]=i();return(0,r.jsx)(t,{label:`Which San Andreas`,items:[[`de`,`Definitive Edition`],[`og`,`Original`]],value:e,pick:n})}export{i as n,a as t};

@@ -1,0 +1,1 @@
+import{a as e}from"./components-VCWsMfgv.js";import{t}from"./GameLayout-DoAfEhtv.js";import{r as n}from"./page-DKDsKil8.js";import{t as r}from"./jsx-runtime-DsDUoChv.js";var i=r(),a=[`/gta-5`,`/gta-4`,`/gta-san-andreas`],o=e=>a.some(t=>n(t)(e)),s=()=>!1,c=e(function({loaderData:e}){return(0,i.jsx)(t,{styles:e,isRebuilt:o,skeleton:!0})});export{c as default,s as shouldRevalidate};

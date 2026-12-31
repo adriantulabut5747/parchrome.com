@@ -273,7 +273,7 @@
   "primaryNav": {
     "home": {
       "href": "/coc/",
-      "label": "Lobby",
+      "label": "Discover",
       "icon": "/icons/coc-nav/lobby.webp"
     },
     "layouts": {

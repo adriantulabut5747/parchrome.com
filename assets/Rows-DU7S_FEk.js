@@ -1,0 +1,1 @@
+import{t as e}from"./Rows-BssYjdMP.js";import{t}from"./jsx-runtime-DsDUoChv.js";var n=t(),r=({game:t,pics:r,...i})=>(0,n.jsx)(e,{dir:`horizon/${t}`,pics:r,...i});export{r as t};

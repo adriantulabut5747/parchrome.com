@@ -1,0 +1,1 @@
+import{a as e}from"./components-VCWsMfgv.js";import{n as t,t as n}from"./page-DKDsKil8.js";var r=e(()=>null);export{r as default,n as meta,t as shouldRevalidate};

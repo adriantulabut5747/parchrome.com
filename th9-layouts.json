@@ -5,22 +5,10 @@
   "icon": "/icons/th9icon.webp",
   "bases": [
     {
-      "id": 1,
-      "image": "th9-1_watermarked.webp",
-      "cc": [],
-      "link": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH9%3AHV%3AAAAABwAAAALqY17Lswp9KN1utRGTF2kV"
-    },
-    {
       "id": 2,
       "image": "th9-2_watermarked.webp",
       "cc": ["1 Electro Dragon"],
       "link": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH9%3AHV%3AAAAABwAAAALqY2MSrr9osDxzRokfhYIp"
-    },
-    {
-      "id": 3,
-      "image": "th9-3_watermarked.webp",
-      "cc": ["1 Electro Dragon"],
-      "link": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH9%3AHV%3AAAAABwAAAALqY2pypZlU3mDLs6nuMNV8"
     },
     {
       "id": 4,
@@ -39,12 +27,6 @@
       "image": "th9-6_watermarked.webp",
       "cc": ["1 Electro Dragon"],
       "link": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH9%3AHV%3AAAAABwAAAALqY3gKxVyQt3jQMsJZ4ynO"
-    },
-    {
-      "id": 7,
-      "image": "th9-7_watermarked.webp",
-      "cc": ["1 Electro Dragon"],
-      "link": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH9%3AHV%3AAAAABwAAAALqZDRVWveV2oZwQb_mt3Gv"
     },
     {
       "id": 8,
@@ -93,12 +75,6 @@
       "image": "th9-15_watermarked.webp",
       "cc": ["1 Electro Dragon"],
       "link": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH9%3AHV%3AAAAABwAAAALqZOGUwQMoe9TkNDZ9olCP"
-    },
-    {
-      "id": 16,
-      "image": "th9-16_watermarked.webp",
-      "cc": ["1 Electro Dragon"],
-      "link": "https://link.clashofclans.com/en/?action=OpenLayout&id=TH9%3AHV%3AAAAABwAAAALqZOaIbtI9kvgSiW_hQKuX"
     },
     {
       "id": 17,

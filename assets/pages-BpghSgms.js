@@ -1,0 +1,1 @@
+import{n as e}from"./nav-DCJkKkji.js";import"./core-DUTMffsR.js";var t=()=>(e[`metal-gear`]?.groups??[]).flatMap(e=>e.pages).filter(e=>e.link&&!e.soon),n=e=>t().filter(t=>t.only&&t.only!==e).map(e=>e.link),r=e=>t().some(t=>t.link===e.split(/[?#]/)[0]);export{n,r as t};

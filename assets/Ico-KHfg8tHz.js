@@ -1,0 +1,1 @@
+import{i as e}from"./paths-CmF7jUWv.js";import{t}from"./jsx-runtime-DsDUoChv.js";var n=t(),r=({id:t,alt:r=``})=>(0,n.jsx)(`img`,{className:`ac-od-ico`,src:e(`/aaa/ac/odyssey/gear/${t}.webp`),alt:r,width:360,height:360,loading:`lazy`,decoding:`async`});export{r as t};
