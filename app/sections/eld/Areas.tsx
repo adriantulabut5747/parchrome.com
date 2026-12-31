@@ -1,9 +1,10 @@
-// Tools: the areas in order with a level for each, early runes, Great Runes, upgrade stones, and the way into the expansion.
+// Archive: the areas in order with a map and a level for each, early runes, upgrade stones and their bells, and the whetblades.
 import { useState } from 'react';
-import { Hush, Icon, Page, Seg, Steps, Tips, to, useTicks, Section } from '~/sections/aaa';
-import { BELLS, GREAT, HAVE, inArea, LANDS, pinName, RUNES, SHADOW, STONES, WHET, type Area } from './areaList';
-import { at, mapPin, PinGo, Row, Tick } from './bits';
-import { CHECKED, ELD } from './data';
+import { Hush, Icon, Page, Seg, Tips, to, useTicks, Section } from '~/sections/aaa';
+import { BELLS, inArea, LANDS, pinName, SHADOW, STONES, WHET, type Area } from './areaList';
+import { at, L, mapPin, Row } from './bits';
+import { ELD } from './data';
+import { Cut, PinRows, Runs, type Want } from './pinRows';
 import { somber, stonesFor } from './power';
 import { Stepper } from './Stepper';
 
@@ -21,26 +22,20 @@ const Words = ({ t }: { t: string }) => <>{t.split(/(\{\{.*?\}\})/).map((x, i) =
 const HAD = new Map([...LANDS, ...SHADOW].map(a => [a, inArea(a)]));
 
 function AreaRow({ a, n, tag }: { a: Area; n: number; tag: boolean }) {
-  const t = useTicks(), have = HAD.get(a)!, all = have.flatMap(h => h.ids), got = t.count(all), boss = pinName(a.boss);
+  const t = useTicks(), have = HAD.get(a)!, all = have.flatMap(h => h.ids), boss = pinName(a.boss);
   return (
-    <li className={got === all.length ? 'is-done' : ''} id={'area-' + a.id}>
-      <span className="eld-rank">{got === all.length ? <Icon n="check" /> : n}</span>
-      <details>
-        <summary>
-          <span className="eld-it"><b>{a.n}{tag && a.story && <span className="aa-tag">Story</span>}</b><small>{a.line}</small></span>
-          <span className="eld-hit eld-lv">{a.lv ? 'Level ' + a.lv : 'Blessing ' + a.bless}{a.up && <small>weapon {a.up}</small>}</span>
-          <Icon n="chev" className="aa-chev" />
-        </summary>
-        <div className="aa-pin-more">
-          <dl>
-            <Row k="Way in" v={<Words t={a.way} />} />
-            <Row k="Do here" v={<Words t={a.do} />} />
-            <Row k="Big fight" v={boss && <a className="aa-link" {...to(mapPin(a.boss!))}>{boss}<Icon n="go" /></a>} />
-          </dl>
-          <ul className="eld-have">{have.map(h => <li key={h.kind}><b>{t.count(h.ids)}/{h.ids.length}</b> {h.name}</li>)}</ul>
-        </div>
-      </details>
-      <PinGo id={a.g} name={a.n} />
+    <li className="aa-box eld-area" id={'area-' + a.id}>
+      <Cut g={a.g} name={a.n} />
+      <div>
+        <header><h4>{n}. {a.n}{tag && a.story && <small>Part of the story</small>}</h4><strong>{a.lv ? 'Level ' + a.lv : 'Blessing ' + a.bless}{a.up && <small>weapon {a.up}</small>}</strong></header>
+        <p className="eld-area-l">{a.line}</p>
+        <dl>
+          <Row k="Way in" v={<Words t={a.way} />} />
+          <Row k="Do here" v={<Words t={a.do} />} />
+          <Row k="Big fight" v={boss && <a className="aa-link" {...to(mapPin(a.boss!))}>{boss}<Icon n="go" /></a>} />
+        </dl>
+        {all.length > 0 && <ul className="eld-have" aria-label="What you have ticked here">{have.map(h => <li key={h.kind}><b>{t.count(h.ids)} of {h.ids.length}</b> {h.name}</li>)}</ul>}
+      </div>
     </li>
   );
 }
@@ -50,33 +45,14 @@ function Route() {
   return (
     <>
       <div className="aa-tools"><Seg label="Which land" items={[['base', 'Lands Between'], ['dlc', 'Land of Shadow']]} value={land} pick={setLand} /><Seg label="How much" items={[['all', 'Everything'], ['story', 'Only the story']]} value={what} pick={setWhat} /></div>
-      <ol className="aa-box aa-list eld-its eld-why eld-route">{list.map((a, i) => <AreaRow key={a.id} a={a} n={i + 1} tag={what === 'all'} />)}</ol>
-      <p className="aa-note">The counts come from your ticks on the map. Spots with two items count as one.</p>
+      <ol className="eld-way">{list.map((a, i) => <AreaRow key={a.id} a={a} n={i + 1} tag={what === 'all'} />)}</ol>
+      <p className="aa-note eld-foot">The counts come from your ticks on the map. Spots with two items count as one.{land === 'dlc' && <> Not there yet? <L at="guides/blessings#open">How to get into the expansion</L></>}</p>
     </>
   );
 }
 
-function Things({ list }: { list: readonly { id: string; name: string; how: string; gets?: string }[] }) {
-  const t = useTicks();
-  return (
-    <ul className="aa-box aa-list eld-its eld-why">
-      {list.map(p => (
-        <li key={p.id} className={t.has(p.id) ? 'is-done' : ''}>
-          <Tick id={p.id} name={p.name} say="I have it" />
-          <details>
-            <summary><span className="eld-it"><b>{p.name}</b><small>{p.gets}</small></span><Icon n="chev" className="aa-chev" /></summary>
-            <div className="aa-pin-more"><dl><Row k="Where" v={p.how} /></dl></div>
-          </details>
-          <PinGo id={p.id} name={p.name} />
-        </li>
-      ))}
-    </ul>
-  );
-}
-function Bells() {
-  const [at, setAt] = useState('0'), b = BELLS[+at];
-  return <><Seg label="Which bells" items={BELLS.map((x, i) => [String(i), x.name] as const)} value={at} pick={setAt} /><div className="eld-gap"><Things key={at} list={b.list} /></div></>;
-}
+const asWant = (list: readonly { id: string; name: string; how: string; gets?: string }[], group?: string): Want[] => list.map(p => ({ id: p.id, name: p.name, sub: p.gets, what: p.how, group }));
+const RINGS = BELLS.flatMap(b => asWant(b.list, b.name)), BLADES = asWant(WHET);
 
 /** How many stones a weapon still needs, from the level it has to the one you want. */
 function Stones() {
@@ -101,38 +77,26 @@ function Stones() {
   );
 }
 
-export function Areas() {
-  return (
-    <Page game={ELD} className="eld-page" checked={CHECKED} noButtons title="Where to go next" art="/aaa/elden-ring/photos/stormveil.webp" intro="Every area in the order most players can handle it, with a level and a weapon to aim for. Plus early runes and upgrade stones." sources={SOURCES}>
-      <Section id="route" title="The areas in order" sub="If a place hurts too much, go one row up and come back stronger. In the Land of Shadow your blessing counts, not your level."><Route /></Section>
-      <Section id="runes" title="Runes while you’re still weak" sub="Four places that pay well for how little they ask.">
-        <ol className="eld-runes">{RUNES.map(r => <li key={r.n} className="aa-box eld-pad"><h3>{r.n}</h3><p className="eld-runes-get"><b>{r.get}</b><span>{r.when}</span></p><p>{r.how}</p><a className="aa-key is-small" {...to(mapPin(r.pin))}><Icon n="pin" />Show on the map</a></li>)}</ol>
-        <p className="aa-note">A Gold-Pickled Fowl Foot adds 30% to the runes you get for a few minutes. The <a className="aa-link" {...to('/elden-ring/tools/items?q=gold scarab')}>Gold Scarab</a> adds 20% for as long as you wear it. Use both.</p>
-      </Section>
-      <Section id="stones" title="Upgrade stones" sub="Twelve of a kind is a lot to find. Get the bells, and the shop at Roundtable Hold sells them to you.">
-        <Stones />
-        <p className="aa-note">Somber weapons use Somber Smithing Stones, one for each level. The anvil in the Church of Elleh goes up to +3. Hewg at Roundtable Hold does the rest. The Ancient Dragon ones have <a className="aa-link" {...to('/elden-ring/map?kind=stones')}>their own pins on the map</a>.</p>
-        <div className="eld-gap"><Bells /></div>
-      </Section>
-      <Section id="whetblades" title="Whetblades" sub="They change what a normal weapon grows with. Magic for a mage, Heavy for a strong arm, Blood for bleed."><Things list={WHET} /></Section>
-      <Section id="great" title="Great Runes" sub="Any two open the way into the capital. Each one needs its Divine Tower first, then a Rune Arc to switch it on until you die."><Things list={GREAT} /></Section>
-      <Section id="shadow" title="How to start the expansion" sub="You need Shadow of the Erdtree and two bosses. You don’t have to finish the game first.">
-        <Steps steps={[
-          ['Beat Starscourge Radahn', <>He waits in Redmane Castle in the south of Caelid. Level 60 to 70 is enough. <a className="aa-link" {...to(mapPin('b1252380800'))}>Show on the map</a></>],
-          ['Get to Mohgwyn Palace', <>The quick way is <a className="aa-link" {...to('/elden-ring/tools/quests#varre')}>Varré’s quest</a>, which works long before you see the snow. The slow way is the portal in the west of the Consecrated Snowfield.</>],
-          ['Beat Mohg, Lord of Blood', <>Aim for level 110 and a weapon at +20. The Purifying Crystal Tear stops his worst attack. <a className="aa-link" {...to(mapPin('b12050800'))}>Show on the map</a></>],
-          ['Touch the arm', 'It hangs out of the cocoon behind him. You wake up in Gravesite Plain, and you can go back whenever you like.'],
-          ['Look for fragments first', 'Fifty Scadutree Fragments raise your blessing to 20. Each level makes you hit harder and take less damage, and it only counts in the Land of Shadow.'],
-        ]} />
-      </Section>
-      <Section id="tips" title="Good to know" sub="Four things that hold in every area.">
-        <Tips tips={[
-          ['Levels are a guide', 'The game never tells you a level. These are what several players’ guides agree on, and a good weapon is worth ten levels.', at('levels')],
-          ['You can leave any fight', 'If a boss stops you, ride somewhere else for an evening. Nothing gets harder while you’re away.', at(3900)],
-          ['Weapon before level', 'A new weapon level often gives more than a whole evening of runes. Upgrade before you farm.', at('stone')],
-          ['Spend before you fight', 'You drop every rune you carry when you die. Level up or buy stones before you walk through a fog door.', at(162)],
-        ]} />
-      </Section>
-    </Page>
-  );
-}
+export const Areas = () => (
+  <Page game={ELD} className="eld-page" checked="2026-12-30" noButtons title="Where to go next" art="/aaa/elden-ring/photos/stormveil.webp" intro="Every area in the order most players can handle it, with a level and a weapon to aim for. Plus early runes and upgrade stones." sources={SOURCES}>
+    <Section id="route" title="The areas in order" sub="If a place hurts too much, go one up in this list and come back stronger. In the Land of Shadow your blessing counts, not your level."><Route /></Section>
+    <Section id="runes" title="Runes while you’re still weak" sub="Four places that pay well for how little they ask.">
+      <Runs />
+      <p className="aa-note eld-foot">A Gold-Pickled Fowl Foot adds 30% to the runes you get for a few minutes. The <L at="tools/items?q=gold scarab">Gold Scarab</L> adds 20% for as long as you wear it. Use both.</p>
+    </Section>
+    <Section id="stones" title="How many upgrade stones" sub="Somber weapons use Somber Smithing Stones, one for each level. Every other weapon needs twelve of a kind.">
+      <Stones />
+      <p className="aa-note eld-foot">The anvil in the Church of Elleh goes up to +3. Hewg at Roundtable Hold does the rest. The Ancient Dragon ones have <L at="map?kind=stones">their own pins on the map</L>.</p>
+    </Section>
+    <Section id="bells" title="Buy the stones instead" sub="Bring a bell to the Twin Maiden Husks at Roundtable Hold, and they sell you what it stands for, as many as you like."><PinRows list={RINGS} what="bells, by name or place" tick="Found" /></Section>
+    <Section id="whetblades" title="Whetblades" sub="They change what a normal weapon grows with. Magic for a mage, Heavy for a strong arm, Blood for bleed."><PinRows list={BLADES} what="whetblades" tick="Found" /></Section>
+    <Section id="tips" title="Good to know">
+      <Tips tips={[
+        ['Levels are a guide', 'The game never tells you a level. These are what several players’ guides agree on, and a good weapon is worth ten levels.', at('levels')],
+        ['You can leave any fight', 'If a boss stops you, ride somewhere else for an evening. Nothing gets harder while you’re away.', at(3900)],
+        ['Weapon before level', 'A new weapon level often gives more than a whole evening of runes. Upgrade before you farm.', at('stone')],
+        ['Spend before you fight', 'You drop every rune you carry when you die. Level up or buy stones before you walk through a fog door.', at(162)],
+      ]} />
+    </Section>
+  </Page>
+);

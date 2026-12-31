@@ -175,6 +175,8 @@ scripts/
   import-valorant.mjs turns today's Valorant data into app/data/valorant/*.json
   after-build.mjs     writes /page as page.html so addresses keep no trailing slash, and trims what a click
                       downloads (trim-data.mjs)
+  sitemap.mjs         /sitemap.xml, the list of pages for Google: after-build.mjs writes it from the built pages, so a
+                      new page is on it by itself; pages with robots noindex or another canonical stay out
   serve.mjs           local server that behaves like GitHub Pages / Netlify
 tests/parity/run.mjs  the tester
 ```
@@ -225,8 +227,13 @@ where the head is, what hangs loose, what glows and which map lies behind. A new
 vlr.orlandomm.net. The Worker answers only `localhost:4173`, `localhost:5173` and the real sites, so on any other port those
 parts say they aren't answering.
 
-The lobby's aim lab (`Aim.tsx`, `aim.css`) is a small Aimlabs: six tasks of one minute, named after the ones there. `aimRules.ts`
-holds what each task puts up, the points (our own, Aimlabs doesn't publish its formula) and what a round says about someone's
+The search for a player left the banner on Dec 29 2026 for its own section under it (`Tracker` in `Lobby.tsx`): Cypher's tripwire
+runs from his hand into the search. He is placed by his hand on the wire (`--wy` and `--m` in `lobby.css`), so change those two and
+not his picture's position.
+
+The aim lab (`/valorant/aim-lab`: `AimLab.tsx` is the page, `Aim.tsx` and `aim.css` the lab) is a small Aimlabs: six tasks of one
+minute, named after the ones there (`aimTasks.ts`). Only that page loads the lab; Discover shows a picture of the room
+(`aim-lab.webp`) and the tasks as links (`?task=microshot`). `aimRules.ts` holds what each task puts up, the points (our own, Aimlabs doesn't publish its formula) and what a round says about someone's
 aim; it needs no browser, so the test plays it. `aimRoom.ts` draws the room in one WebGL shader, `aimRun.ts` has the mouse, the
 clock and the sounds. The view turns 0.07 degrees per mouse count at sensitivity 1 and is 103 degrees wide, as in Valorant. On a
 touch screen you tap the orbs. Best scores, sensitivity and crosshair are kept in the browser (`vl-aim`).
@@ -249,9 +256,8 @@ played embedded and credited: `node scripts/valorant-lineups.mjs` rebuilds
 embedded). The builder's lineups are the visitor's own, kept on their device.
 `node --test tests/valorant.test.mjs` checks the economy, quiz, lineup and aim lab
 rules, and that no agent in the lobby's banner ever folds.
-The menu icons (`public/icons/valorant-nav/*.svg`) are in the uncommitted `public/`:
-keep a copy in parcore.com's `site/icons/valorant-nav/`, or a fresh `import-old`
-won't have them.
+The menu icons (the game's own signs, in its red with one off-white part) are drawn into the uncommitted
+`public/icons/valorant/`: after a fresh import run `node scripts/valorant-icons.mjs`.
 
 Rebuilt: all of Call of Duty: Mobile (8 pages), plus 2 new ones. The lobby
 (popular builds, every page, the fastest guns, this season, three small tools,
@@ -275,7 +281,7 @@ Swap by hand each season: the dates and events in
 `sections/codm/loadoutData.ts`, and `public/codm-season.json` for the season page. The game's logo is the
 Garena app icon: `public/icons/codm.png` is not committed, so after a fresh
 import copy `sections/codm/art/logo.png` over it (the same for Minecraft's App Store
-icon: `sections/mc/logo.png` over `public/icons/minecraft.png`). The pages' tester runs are named
+icon: `sections/mc/logo.png` over `public/icons/minecraft.png`, and Genshin's: `sections/gi/logo.jpg` over `public/icons/genshin.jpg`). The pages' tester runs are named
 `codm...` (`--runs=codmGunStats,...`).
 
 Rebuilt: all of Clash Royale (8 pages), redesigned in December 2026 (picks of Dec 23 and 26), so none has a parity
@@ -504,18 +510,35 @@ button switch and the pop-up sheets. `docs/triple-a/shared-parts.md` lists every
 - Every page has a "Last checked" date and its sources at the bottom. Change the date when you check a page again.
 - Pictures are the makers' own, with a credit, in `public/aaa/<game>/` (committed, unlike the rest of `public/`).
 - **The lobbies** are one component, `GameHome.tsx` with `home.css` (classes `tga-`); a section only hands it its games. Every word and number is in
-  `sections/<game>/home.json`, the pictures, clip and map in `public/aaa/home/<key>/`. The tools come from `game-nav.json` by themselves, the guides
-  from the section's own list. On a PC the list of what a PC needs always ends at the bottom of the screen (`100vh` less the top bar),
-  and above it stands a row with the trailer and the first seven photos: a pressed photo takes the clip's place, pressed again the clip is back.
-  A narrow page shows six or five of them, a low screen (710px and under) none. On a square or upright window the banner ends with its words.
-- **The gallery** (`HomeGallery.tsx`, sums in `slide.ts`) is one strip of pictures that only slide, grow and clear up. Each picture has three sizes:
-  `1.webp` (1920 wide), `1-m.webp` (1120) and `1-s.webp` (360); `t1` and `t2` are the trailers, which play from YouTube.
-- `node --test tests/aaa-home.test.mjs` checks the sums, that rows of cards and the wall of achievements end full, and that every picture, tool and guide a lobby names is there.
+  `sections/<game>/home.json`, the pictures, clip and map in `public/aaa/home/<key>/`. On a PC the bar with what a PC needs always ends at the
+  bottom of the screen (`100vh` less the top bar). On a square or upright window the banner ends with its words.
+- **All pages** come from `game-nav.json` by themselves: the map and the tools on top, the archive as posters, the resources as low tiles. A page's
+  poster is `public/aaa/home/<key>/p/<last word of its address>.webp` (630px tall), and `art` in `home.json` says how far across to look, in %, where a narrow card crops it.
+  A page with no `art` gets one of the game's photos. `slide.ts` works out rows that always end full.
+- **The gallery** (`HomeGallery.tsx`) is one big box and every trailer and photo in two columns beside it, so their number has to be even. Each picture has
+  three sizes: `1.webp` (1920 wide), `1-m.webp` (1120) and `1-s.webp` (360); `t1` and `t2` are the trailers, which play from YouTube.
+- **The achievements** stand in five groups by how many players have them (`TIERS` in `GameHome.tsx`), the picked one named on top.
+- `node --test tests/aaa-home.test.mjs` checks that every row of posters is full, and that every picture a lobby names and a poster for every page in the menu is there.
 
 ## Grand Theft Auto V
 
 `/gta-5/` (`routes/gta-5/`, `sections/gta-5/`, classes `g5-`): the lobby, the map, 13 tools and 15 guides, about the story only.
 Nothing here is for GTA Online, and there is nothing about GTA 6.
+
+**GTA IV and San Andreas** share its menu row and the switch in the banner, each at an address of its own: `/gta-4/` and `/gta-san-andreas/`, with a section
+of its own in `game-nav.json`. The three lobbies are one page (`routes/gta-5/lobbies.tsx`, words and
+numbers in `sections/gta-5/home.json`), so the banner turns instead of loading: `data-turns` in `GameHome.tsx` keeps the skeleton off it.
+Their other pages (11 for GTA IV, 12 for San Andreas) each need an entry in `app/sections/<game>/pages.json` and a file `app/routes/<game>/<slug>.tsx`; the
+menu, the search and the addresses read that list. `sections/gta/` has what both share (`GtaGame.tsx`, `gta.css`).
+- **The maps** draw `places.json` (pins as shares of the picture, 0 to 1) with `GameMap`. `places.ts` names each kind of pin. Where the data and the pictures
+  came from is in the Sources of each page. A tick is one id for the whole game: a car ticked on the map is ticked on the Cars page and in the tracker.
+- **Cheats** of all three games are one list, `sections/gta/CheatList.tsx`; each game has its own `cheatList.ts`. The switch "Simple list" (kept for all three
+  under `pc-gta-simple`) shows only the code and the cheat's `name`, two in a row, so a name has to say what the cheat does in 33 letters or fewer (tested).
+- The trackers are ticked by hand. Reading a save was not built, because there was no real save to prove it with.
+- `node --test tests/gta4.test.mjs tests/gta-sa.test.mjs` checks the counts, the pictures and every San Andreas PC code against the game's own check.
+
+To add another GTA: an object in `home.json`, its sources in `Lobby.tsx`, its address in `routes.ts`, `layout.tsx`, `added.json`, `game-nav.json`,
+`search.json` and the row's `activePrefix` in `sidebar.json`, and a line with `own: true` in `shell/series.ts`.
 
 - **Map**: `places.json` holds every pin (more than 500 in 19 kinds, listed in `places.ts`). `x` and `y` run from 0 to 1 over the
   map picture. From the game's own coordinates: `x = (gx + 4500) / 9400` and `y = (8250 - gy) / 12320`. `at` is the second in the
@@ -566,7 +589,7 @@ and 29 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, s
   `routes/eld/guides/`, and the usual entries in `routes.ts`, `added.json`, `search.json` and `game-nav.json`.
 - **Pictures** are FromSoftware and Bandai Namco's own, from PlayStation Blog and Xbox Wire (`public/aaa/elden-ring/photos/`, full size and
   `-s` for cards). The map and the icons are the game's.
-- **Icons**: `at(name)` in `pic.ts` gives a picture's address, a number for an item (`items/`), a word for a sign (`nav/`). `SIGNS` in `guides/list.ts` holds each guide's banner icon and first picture.
+- **Icons**: `at(name)` in `pic.ts` gives a picture's address, a number for an item (`items/`), a word for a sign (`nav/`). `LEAD` in `guides/list.ts` holds each guide's first picture, `SIGNS` each boss fight's icon and picture. The menu's icons are the shared silver set.
 - Your own screenshots: drop `app/sections/aaa/shots/elden-ring/<name>.webp`; names in `docs/triple-a/elden-ring-shots.md`. Any pin's name works.
 - `node --test tests/elden-ring.test.mjs` checks the weapon sums, the classes, what a level costs, what you can carry, who you can meet online, that every thing has a place and a picture, and the save check.
 
@@ -577,22 +600,29 @@ and 29 guides. Code in `routes/eld/` and `sections/eld/`, class prefix `eld-`, s
 
 - One switch picks the game (`useWhich()` in `HkPage.tsx`). It is kept on the device, `?game=silksong` in a link wins, and ids of
   Silksong start with `ss-`.
-- The maps are our own drawings of how the rooms join. `map-hk.json` and `map-ss.json` hold the pins; bosses, abilities, charms,
-  tools and wishes read their places from there, so a fix in one spot shows everywhere. Fight tips: `fights.ts`.
+- The maps are the games' own (the pause screen's), put together by `scripts/hk-map.py`, which also places the pins and prints
+  the names for `mapData.ts`; only the White Palace is our own plan, the game has no map of it. `map-hk.json` and `map-ss.json` hold the pins; bosses, abilities, charms,
+  tools and wishes read their places from there, so a fix in one spot shows everywhere. Boss guides: `guides-hk.ts`,
+  `guides-ss.ts` and `videos.ts`, shown by `Bosses.tsx`.
 - The pictures are the game's own. `public/aaa/hollow-knight/art/<pin id>.webp` comes from `scripts/hk-art.py`, the banners from
-  `scripts/hk-banners.py`. `Wall.tsx` is the wall of pictures with its panel (bosses, charms, tools, items); `is-hk` and `is-ss`
+  `scripts/hk-banners.py`. In the lobby no two posters may share a picture. `Wall.tsx` is the wall of pictures with its panel (bosses, charms, tools, items); `is-hk` and `is-ss`
   on a page set its colours.
 - A new page needs its line in `routes.ts`, `added.json`, `game-nav.json` and `search.json`, and its picture in `banners/`.
 - The save check (`save.ts`, `check.ts`) reads the file on the device and never sends it. Its ticks are the map's ticks
   (`pc-aaa-hollow-knight-found`).
 - Your own screenshots: drop `app/sections/aaa/shots/hollow-knight/<name>.webp`; names in `docs/triple-a/hollow-knight-shots.md`.
+- Two tools work with the game's own numbers, written by `scripts/hk-tools.py`: Hits to Kill (`HitsPage.tsx`, sums in `damage.ts`,
+  health in `hits.json`) and Where to Go Next (`Next.tsx`, rules in `open.ts`, what each place asks in `open.json`). Both read the ticks
+  of the map and Save Check, so one tick counts everywhere.
 - `node --test tests/hk-save.test.mjs tests/hk.test.mjs` checks the save reader, the counts, the links and that every picture exists.
 
 ## Assassin's Creed
 
 `/assassins-creed/` holds five games, newest first: Black Flag Resynced, Shadows, Mirage, Valhalla and Odyssey. Discover is built on
 the shared `GameHome.tsx`. Each game has its own pages at `/assassins-creed/<game>/<page>` and its own menu; Discover shows the menu of the game picked there.
-Code in `routes/ac/` and `sections/ac/`, class prefix `ac-`. The plan and the rules are in `docs/triple-a/assassins-creed.md`, the research in `docs/triple-a/research/assassins-creed.md`.
+Code in `routes/ac/` and `sections/ac/`, class prefix `ac-`. The rules are in `docs/triple-a/assassins-creed.md`, the research in `docs/triple-a/research/assassins-creed.md`, and what is done, shared and not proven in `docs/triple-a/assassins-creed-status.md`.
+All fifty pages were built on Dec 28, 2026. A page is a file in `sections/ac/<game>/`, a three-line route file and an entry in that game's `pages.json`: the menu, the group pages, the search and the build read it from there.
+Shared parts: `Finder.tsx` (search, tick, answer beside the list), `Trail.tsx` (steps to one thing), `Hundred.tsx` (checklists). Tests: `node --test tests/ac.test.mjs tests/ac-games.test.mjs`.
 
 - **Add a page**: `sections/ac/<game>/<Name>.tsx`, then `routes/ac/<game>/<slug>.tsx`, then one entry in `sections/ac/<game>/pages.json`. `pages.ts` turns that entry into
   the route, the menu row, the group's page, the lobby's card and the search. The build scripts read the same files.
@@ -600,6 +630,15 @@ Code in `routes/ac/` and `sections/ac/`, class prefix `ac-`. The plan and the ru
 
 - A game's key in `home.json` is also its picture folder (`public/aaa/home/<key>/`) and its address (`?game=shadows`).
 - The scores, copies or players and hours have their sources in `sections/ac/Lobby.tsx`; the rest is from Steam. Change the date there when you check them again.
+
+## Horizon
+
+`/horizon/` holds Forbidden West and Zero Dawn, newest first: one Discover page with a switch, on the shared `GameHome.tsx`.
+Nine tools: Upgrade Planner, Machine Hunter, Stuck at 99% and Door Codes for Forbidden West; Shield-Weaver, Machine Hunter, Before the End,
+Hunting Trials and Grazer Dummies for Zero Dawn. Both also have Mods, Save Files, Fix My Game and Controls. Status, sources and what is not proven: `docs/triple-a/horizon-status.md`.
+Code in `routes/hz/` and `sections/hz/`, class prefix `hz-`. Words and numbers are in `sections/hz/home.json`; a game's key there is also its
+picture folder (`public/aaa/home/<key>/`) and its address (`?game=zero-dawn`). The scores, copies and hours have their sources in `sections/hz/Lobby.tsx`.
+Zero Dawn's facts are those of the 2024 Remaster; the GOG key leads to the 2020 version.
 
 ## Metal Gear
 
@@ -617,7 +656,8 @@ shared Triple A parts (`sections/aaa/`). Code in `routes/mgs/` and `sections/mgs
 - **A new guide**: a file in `guides/`, its line in `guides/list.ts` (title, line and picture live only there), a route file in `routes/mgs/guides/`,
   and the usual entries in `routes.ts`, `added.json`, `search.json` and `game-nav.json`.
 - Pictures are Konami's own, credited on the page. The painted icons in `public/aaa/metal-gear/icons/` are ours: draw or change one in
-  `scripts/mgs-icons.mjs` and run it. The 59 camos and 25 face paints are in
+  `scripts/mgs-icons.mjs` and run it. They are silver, except the camos, face paints, animals, plants and foods; where one of those
+  is only a sign (a tip, a trophy) use its silver twin, `horse-sign`. The 59 camos and 25 face paints are in
   `scripts/mgs-swatches.mjs` (`c-…` and `f-…`), and `swatch()` in `data/icons.ts` finds one by its name. `signs.tsx` shows them (`Ico`, `Face`, `Tips`), `looks.ts` gives each part of a guide its icon and
   picture, `data/icons.ts` gives each item, trophy and build its icon.
 - Your own screenshots: drop `app/sections/aaa/shots/metal-gear/<name>.webp`; names in `docs/triple-a/metal-gear-shots.md`.
@@ -656,11 +696,17 @@ the page. The button left of the page trail (`DesktopBar.tsx`) hides the panel. 
 more than one. Kept in the browser through `saved.ts`: `pc-nav-pins` (pinned addresses), `pc-nav-shut` (closed
 groups), `pc-nav-hidden` (the panel), `pc-nav-aaa` (the Triple A list).
 
-Some menus hold several games behind one switch: Tekken 8 and 7, the Metal Gears, the Hollow Knights, the Assassin's Creeds.
+Some menus hold several games behind one switch: Tekken 8 and 7, the Metal Gears, the Hollow Knights, the Assassin's Creeds, the Horizons, the GTAs.
 `app/shell/series.ts` lists them, and says which one is on: the one in the address, else the only one the page is about (`"only"` in
-`game-nav.json`), else the one picked last. The menus on PC and phones then take its name, art, icon colour (`series.css`) and pages.
+`game-nav.json`), else the one picked last. The menus on PC and phones then take its name, art and pages.
+
+Every Triple A game has the same silver menu icons, one per kind of page: `public/aaa/nav/<name>.svg` (committed), drawn by
+`scripts/aaa-icons.mjs`. A new page takes the one that fits, or gets a new one there. The icons inside the GTA 5 and Metal Gear
+pages go through `scripts/silver.mjs`, which gives them the same tones; only camos, face paints, animals, plants and foods keep their colour.
 A new game in a series needs its line there, a square `public/aaa/series/<section>-<id>.webp` (112 x 112) and a wide
 `app/shell/strips/<section>-<id>.webp`. `tests/series.test.mjs` checks all of it.
+The game icons in the menus are the games' real ones (`icon.webp` in each game's folder, the squares in `series`, and `soon` for games without pages):
+take a new one from the game's Steam or app store icon, never a drawn one.
 
 ## Home page
 
@@ -736,6 +782,17 @@ comment (the loading screen is the layout's own, the hover menus, help button an
 down for the next tab, Firestore likes use `feedbackFirestore()`, the 3D model loads three.js from the
 same CDN as today). Regenerate a file after a change in parcore.com by porting the change by hand: the
 wires are code now, not a copy.
+
+The player tracker on `/coc/` is `sections/coc/TrackerSection.tsx`: one search for players and clans, and a 3D phone that
+swings round with the answer. The phone is two pictures of our own render (`art/phone-turn.webp`, `art/phone-front.webp`)
+with a live screen laid on the glass; `phone.ts` holds the screen's corners in each, so a new render needs new corners.
+Before a search it shows the last player or clan opened on the device, else the example in that file. It shares its lookup
+(`find` in `tracker/core.ts`) with the tracker page. The Worker only answers our real addresses and the dev server, so a
+finished build opened on localhost says the tracker server can't be reached.
+From the Clash tools down to Top players, no section on `/coc/` has a ground or a line of its own: the tracker's night camp
+(`art/camp.webp`, its edges melted away) comes up out of the page's dark and fades out behind Clash guides
+(`sections/coc/Guides.tsx`, every live Clash article from `data/articles.json`). They all
+sit in one box, `.layouts-box`, which paints the only ground. Keep it that way when adding a section there.
 
 Scripts from other sites (Google's tag and counter.dev on the CoC lobby) load once and stay.
 Like other player pages, `/coc/player/<TAG>` and `/coc/clan/<TAG>` need the host to send those

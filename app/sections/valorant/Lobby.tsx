@@ -1,14 +1,18 @@
 // /valorant/: the lobby. The banner is the game's own agent select: all thirty faces, and the picked one stands in a place, alive (Stage.tsx).
-// Under it every page, the ranked queue and the leaderboard, a buy menu, an aim lab and the pro matches. What is live comes from live.ts.
-import { lazy, Suspense, useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
+// Under it the player tracker, every page, the ranked queue and the leaderboard, a buy menu, the way to the aim lab and the pro matches. What is live comes from live.ts.
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from 'react';
 import articles from '~/data/articles.json';
 import { gameNav } from '~/shell/nav';
 import { agentBySlug, agents, pic } from './agents';
+import room from './aim-lab.webp';
+import { TaskTile } from './AimTask';
+import { TASKS } from './aimTasks';
 import { u, vars } from './format';
 import { LOOKS, placeOf } from './idle';
 import { cardArt, playerHref } from './Leaderboard';
 import { got, live, useArmory, useEvents, useLadder, useMatches, useNews, usePool, useResults, type Act, type Ev, type Gun, type Ladder, type Load, type Match } from './live';
 import { mapBySlug, mapPic, maps } from './maps';
+import { okName, okTag, readRecent, type Recent } from './playerData';
 import { cutOf, Stage } from './Stage';
 import './lobby.css';
 
@@ -36,28 +40,6 @@ function useClock() {
   const [t, set] = useState(0);
   useEffect(() => { set(Date.now()); const i = setInterval(() => set(Date.now()), 3e4); return () => clearInterval(i); }, []);
   return t;
-}
-
-function Find() {
-  const name = useRef<HTMLInputElement>(null), tag = useRef<HTMLInputElement>(null), [said, say] = useState('');
-  const go = (e: FormEvent) => {
-    e.preventDefault();
-    // a whole ID pasted into the first box works too
-    const [n, t = tag.current!.value.trim().replace(/^#/, '')] = name.current!.value.trim().split('#').map(x => x.trim());
-    if (!/^[\p{L}\p{N} _.-]{3,16}$/u.test(n) || !/^[\p{L}\p{N}]{3,5}$/u.test(t)) return say('A Riot ID is a name of 3 to 16 characters and a tag of 3 to 5 letters or numbers.');
-    location.href = playerHref({ name: n, tag: t });
-  };
-  return (
-    <form className="vb-find" role="search" noValidate onSubmit={go}>
-      <div>
-        <input ref={name} type="text" aria-label="Riot ID" placeholder="Riot ID" maxLength={22} autoComplete="off" autoCapitalize="none" spellCheck={false} onInput={() => say('')} />
-        <span aria-hidden="true">#</span>
-        <input ref={tag} type="text" aria-label="Tag" placeholder="Tag" maxLength={6} autoComplete="off" autoCapitalize="none" spellCheck={false} onInput={() => say('')} />
-        <button type="submit">Search</button>
-      </div>
-      <p role="status">{said}</p>
-    </form>
-  );
 }
 
 /** One of the four live cards. Without `big` it is still asking. */
@@ -92,7 +74,7 @@ function Banner(live: Parameters<typeof Strip>[0]) {
       <Stage slug={slug} />
       <div className="vb-in">
         <h1 className="vb-t" id="vbT">Clutch or <br /><em>get carried</em></h1>
-        <p className="vb-line">Pick an agent, or look up any player by Riot ID.</p>
+        <p className="vb-line">Pick an agent to see who they are and what they bring.</p>
         <div className="vb-pick" ref={grid} role="radiogroup" aria-label="Agents, newest first" onKeyDown={move}>
           {CAST.map(x => (
             <button key={x.slug} type="button" role="radio" aria-checked={x.slug === slug} aria-label={x.name} title={x.name} tabIndex={x.slug === slug ? 0 : -1} style={vars({ '--place': LOOKS[x.slug]?.place ?? x.c1 })}
@@ -103,16 +85,59 @@ function Banner(live: Parameters<typeof Strip>[0]) {
           <div key={slug}><b>{a.name}</b><a href={u('/valorant/agents/' + slug)}><img src={u(pic(`role-${a.role.toLowerCase()}.webp`))} alt="" width={16} height={16} /><span>{a.role}<i>, see all abilities</i></span><Arrow /></a></div>
           <ul key={slug + 'k'}>{kit.map(x => <li key={x.key} title={x.name}><img src={u(pic(`${slug}-${x.key.toLowerCase()}.webp`))} alt={x.name} width={96} height={96} /><kbd aria-hidden="true">{x.key}</kbd></li>)}</ul>
         </div>
-        <Find />
       </div>
       <Strip {...live} />
     </section>
   );
 }
 
+// ---------- player tracker ----------
+function Find() {
+  const name = useRef<HTMLInputElement>(null), tag = useRef<HTMLInputElement>(null), [said, say] = useState('');
+  const go = (e: FormEvent) => {
+    e.preventDefault();
+    // a whole ID pasted into the first box works too
+    const [n, t = tag.current!.value.trim().replace(/^#/, '')] = name.current!.value.trim().split('#').map(x => x.trim());
+    if (!okName(n) || !okTag(t)) return say('A Riot ID is a name of 3 to 16 characters and a tag of 3 to 5 letters or numbers.');
+    location.href = playerHref({ name: n, tag: t });
+  };
+  return (
+    <form className="vb-find" role="search" noValidate onSubmit={go}>
+      <div>
+        <input ref={name} type="text" aria-label="Riot ID" placeholder="Riot ID" maxLength={22} autoComplete="off" autoCapitalize="none" spellCheck={false} onInput={() => say('')} />
+        <span aria-hidden="true">#</span>
+        <input ref={tag} type="text" aria-label="Tag" placeholder="Tag" maxLength={6} autoComplete="off" autoCapitalize="none" spellCheck={false} onInput={() => say('')} />
+        <button type="submit">Search</button>
+      </div>
+      <p role="status">{said}</p>
+    </form>
+  );
+}
+
+/** Cypher and his tripwire, which runs from his hand into the search. */
+function Tracker() {
+  const [late, setLate] = useState<Recent[]>([]), cut = placeOf('cypher');
+  useEffect(() => setLate(readRecent().slice(0, 3)), []);
+  return (
+    <section className="vb-sec vb-track" aria-labelledby="vbF">
+      <div className="vb-trip">
+        <div className="vb-trip-bg"><img {...shot(mapBySlug.get(LOOKS.cypher.map)!, WIDE)} loading="lazy" /></div>
+        <span className="vb-wire" aria-hidden="true" />
+        <div className="vb-trip-man" aria-hidden="true"><img src={cutOf('cypher')} alt="" width={cut.w} height={cut.h} loading="lazy" decoding="async" /><span /></div>
+        <div className="vb-trip-in">
+          <header><h2 className="vb-h2" id="vbF">Player tracker</h2></header>
+          <Find />
+          <p>See anyone’s rank, last 50 games, and best agents, maps and guns.</p>
+          {late.length > 0 && <div className="vb-late"><h3>Opened lately</h3><ul>{late.map(x => <li key={x.n + '#' + x.t}><a href={playerHref({ name: x.n, tag: x.t })} title={x.n + '#' + x.t}><Pic src={x.card} width={128} height={128} /><span>{x.n}</span></a></li>)}</ul></div>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // ---------- every page ----------
 const GROUPS = gameNav.valorant.groups!.filter(g => g.pages.length);
-const HEADS: Record<string, string> = { Tracker: 'cypher', Archive: 'sova', Tools: 'killjoy' }; // who stands on each heading
+const HEADS: Record<string, string> = { Tracker: 'fade', Archive: 'sova', Tools: 'killjoy' }; // who stands on each heading
 /** An agent's face in the middle of a heading's end. */
 function Face({ slug }: { slug: string }) {
   const { head: [x, y], place } = LOOKS[slug], cut = placeOf(slug);
@@ -161,7 +186,7 @@ function Ranked({ pool, retry }: { pool: ReturnType<typeof usePool>; retry: () =
   const p = got(pool), list = p ? p.names.flatMap(n => mapBySlug.get(n.toLowerCase()) ?? []) : pool === 'fail' ? maps.filter(m => m.mode === maps[0].mode).slice(0, 7) : [];
   return (
     <section className="vb-sec" id="ranked" aria-labelledby="vbR">
-      <Head id="vbR" title="Ranked right now" sub={p?.old ? <>The ranked queue isn’t answering. This is the map pool from {date(p.t)}.</> : pool === 'fail' ? 'The ranked queue isn’t answering, so these are the newest maps, not today’s pool.' : 'The maps you can get in the ranked queue today.'}>
+      <Head id="vbR" title="Current competitive map pool" sub={p?.old ? <>The ranked queue isn’t answering. This is the map pool from {date(p.t)}.</> : pool === 'fail' ? 'The ranked queue isn’t answering, so these are the newest maps, not today’s pool.' : 'The maps you can get in the ranked queue today.'}>
         {(p?.old || pool === 'fail') && <button type="button" className="vb-key" onClick={retry}>Try again</button>}
         <Key href="/valorant/maps/">All maps</Key>
       </Head>
@@ -243,17 +268,17 @@ function Buy({ guns }: { guns: Load<Gun[]> }) {
 }
 
 // ---------- aim ----------
-const Lab = lazy(() => import('./Aim'));
-function Aim() {
-  const box = useRef<HTMLDivElement>(null), [near, setNear] = useState(false);
-  useEffect(() => { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { setNear(true); o.disconnect(); } }, { root: matchMedia('(min-width: 971px)').matches ? box.current!.closest('.coc-main') : null, rootMargin: '900px 0px' }); o.observe(box.current!); return () => o.disconnect(); }, []);
-  return (
-    <section className="vb-sec" aria-labelledby="vbA">
-      <Head id="vbA" title="Aim lab" sub="Six tasks of one minute each, at your own sensitivity. After a round you see where your shots land."><Key href="/valorant/crosshair-gallery">All crosshairs</Key></Head>
-      <div className="vb-aim" ref={box}>{near && <Suspense fallback={null}><Lab /></Suspense>}</div>
-    </section>
-  );
-}
+// Only a picture and links: the lab itself loads on its own page.
+const Aim = () => (
+  <section className="vb-sec" aria-labelledby="vbA">
+    <Head id="vbA" title="Aim lab" sub="Six tasks of one minute each, at your own sensitivity. After a round you see where your shots land." />
+    <a className="vb-map" href={u('/valorant/aim-lab')}>
+      <img className="is-in" src={room} alt="" width={1499} height={720} loading="lazy" decoding="async" />
+      <span><b>{TASKS[0].name}</b><small>{TASKS[0].how}</small><span className="hh-key is-red">Play</span></span>
+    </a>
+    <ul className="lab-tasks">{TASKS.map(t => <li key={t.id}><a href={u('/valorant/aim-lab?task=' + t.id)}><TaskTile t={t} /></a></li>)}</ul>
+  </section>
+);
 
 // ---------- pro scene ----------
 const stage = (m: Match) => m.event.split(/[–-]/).pop()!.trim();
@@ -294,6 +319,7 @@ export function Lobby() {
   return (
     <div className="vb">
       <Banner act={act} ladder={ladder} pool={pool} matches={matches} />
+      <Tracker />
       <Pages />
       <Ranked pool={pool} retry={() => setAgain(again + 1)} />
       <Best ladder={ladder} />

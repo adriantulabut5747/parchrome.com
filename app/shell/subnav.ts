@@ -12,7 +12,7 @@ import cocJson from '~/data/coc-nav-data.json';
 import { ALL_GAMES } from './games';
 import { gameNav, type NavGroup, type NavPage, type NavSection } from './nav';
 import { normalizePage, underPrefix } from './paths';
-import { gameOn, menuOf, type SeriesGame } from './series';
+import { gameOn, menuOf, seriesLinks, type SeriesGame, type SeriesLink } from './series';
 
 
 /** A tile's second line without the tile's own name in front ("Glossary: C6R5…" → "C6R5…"). */
@@ -52,12 +52,14 @@ export interface SubNav {
   id: { name: string; href: string; img?: string; svg?: string };
   /** In a menu of several games, the one that is on (series.ts). */
   game?: SeriesGame;
+  /** Every game of that menu, and where its picture leads. */
+  series?: SeriesLink[];
   trail: SubStep[];
   tabs: SubTab[];
   label: string; // the tabs' accessible name
 }
 
-interface SidebarGame { name: string; icon?: string; link: string; activePrefix?: string; activeOn?: string[] }
+interface SidebarGame { name: string; icon?: string; link: string; activePrefix?: string | string[]; activeOn?: string[] }
 const articles = articlesJson as unknown as {
   games: Record<string, { name: string; link?: string; icon?: string }>;
   articles: { id: string; game: string; category?: string; title: string; image?: string; status?: string }[];
@@ -193,7 +195,7 @@ function groupsSubNav(key: string, game: NavSection, current: string, title: str
   }
   // A page the nav doesn't list (Minecraft's HCPC): the game, then the page's own name.
   if (trail.length === 1 && current !== normalizePage(game.home)) trail.push({ name: pageNameFromTitle(title), href: current });
-  return { id, game: on, trail, tabs, label: id.name + ' pages' };
+  return { id, game: on, series: on && seriesLinks(key, current), trail, tabs, label: id.name + ' pages' };
 }
 
 // ---------- Sections with plain pages (About): each page is a tab

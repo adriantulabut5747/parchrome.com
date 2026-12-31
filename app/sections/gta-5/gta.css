@@ -11,48 +11,56 @@
 .g5-face { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; background: #1b1c17; box-shadow: 0 0 0 2px var(--lb-edge), 0 0 0 3px rgba(255, 255, 255, 0.1), 0 4px 10px rgba(0, 0, 0, 0.5); }
 .g5-faces { flex: none; display: inline-flex; } .g5-faces .g5-face { width: 30px; height: 30px; } .g5-faces .g5-face + .g5-face { margin-left: -7px; }
 
-/* cheats */
-.g5-cheat-tools { margin-top: 14px; }
-.g5-how { display: flex; gap: 10px; margin: 0 2px 16px; font-size: 14px; color: var(--dim); }
+/* cheats: one list for the three games (../gta/CheatList.tsx), and the same list made small */
+.g5-picks { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.g5-simple { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px 0 16px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); font: 600 14px/1 'Sora', sans-serif; color: #f2f3f5; cursor: pointer; user-select: none; }
+.g5-simple b { min-width: 25px; margin-left: 2px; font-weight: 600; color: #9da1a9; }
+.aa .g5-simple input { position: relative; flex: none; width: 44px; height: 26px; margin: 0; border: 0; border-radius: 26px; background: #0b0c0e; box-shadow: var(--lb-ring-well); appearance: none; cursor: pointer; transition: background-color 0.18s ease; }
+.aa .g5-simple input::before { content: ''; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: #6d727d; transition: transform 0.18s var(--lb-ease), background-color 0.18s ease; }
+.aa .g5-simple input:checked { background: #535866; box-shadow: inset 0 0 0 2px var(--lb-edge); } .aa .g5-simple input:checked::before { transform: translateX(18px); background: #eceef1; }
+.g5-three { margin-bottom: 14px; padding-block: 18px; } .g5-three .aa-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 28px; }
+.g5-how { display: flex; gap: 10px; margin: 0 2px 14px; font-size: 15px; color: #dcdee2; }
 .g5-how .aa-i { margin-top: 3px; color: #8b9099; }
 .g5-cheats { padding: 6px 18px; }
 .g5-cheats + .g5-cheats { margin-top: 12px; }
 .g5-cheats h3 { display: flex; align-items: center; gap: 10px; min-height: 48px; font: 700 16px/1.3 'Sora', sans-serif; color: #f2f3f5; }
-.g5-cheats h3 small { font: 600 13px/1 'Oxanium', sans-serif; color: #8b9099; }
 .g5-cheats h3 > .g5-ic { width: 34px; height: 34px; } .g5-cheats li > .g5-ic { width: 44px; height: 44px; }
-.g5-cheats li { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.05fr) 132px; align-items: center; gap: 8px 22px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-.g5-ch-t b { display: block; font-size: 15px; line-height: 1.4; }
-.g5-ch-t p { margin-top: 2px; font-size: 13.5px; line-height: 1.5; color: var(--dim); }
-.g5-ch-t em { display: block; font-style: normal; color: #d9bb7e; }
-.g5-cheats .aa-key { width: 100%; }
-.g5-word { font: 700 17px/1.3 'Oxanium', sans-serif !important; letter-spacing: 0.03em; color: #f2f3f5; user-select: all; }
+.g5-cheats li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 190px; align-items: center; gap: 8px 22px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.g5-cheats.is-keys li { grid-template-columns: 44px minmax(0, 1fr) 432px; }
+.g5-ch-t b { display: block; font-size: 16px; line-height: 1.4; }
+.g5-ch-t p { margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--dim); }
+.g5-ch-t em { font-style: normal; color: #d9bb7e; }
+.g5-word { font: 700 19px/1.3 'Oxanium', sans-serif !important; letter-spacing: 0.03em; color: #f2f3f5; user-select: all; }
+.g5-cheats .aa-cap { min-width: 32px; height: 32px; font-size: 13px !important; } .g5-cheats .aa-cap.is-round { width: 32px; } .g5-cheats .aa-cap svg { width: 17px; height: 17px; } .g5-cheats .aa-cap.is-dir svg { width: 15px; height: 15px; }
 .g5-left { margin-top: 14px; }
-.g5-big { padding: 4px 4px 12px; text-align: center; } .g5-big > .g5-ic { width: 74px; height: 74px; margin: 0 auto 10px; }
-.g5-big h2 { padding: 0 44px; font: 900 26px/1.15 var(--orb, 'Orbitron Title', sans-serif); text-transform: uppercase; color: #f2f3f5; }
-.g5-big p { margin-top: 8px; }
-.g5-big > div { display: grid; place-items: center; margin-top: 26px; }
-.g5-big .aa-btn { justify-content: center; gap: 12px; }
-.g5-big .aa-cap { min-width: 62px; height: 62px; border-radius: 12px; font-size: 24px !important; }
-.g5-big .aa-cap.is-round { width: 62px; border-radius: 50%; }
-.g5-big .aa-cap svg { width: 34px; height: 34px; }
-.g5-big .aa-cap.is-dir svg { width: 28px; height: 28px; }
+/* small: the cheat, then what it does. Two in a row, one where there is no room */
+.g5-cheats.is-simple { padding: 4px 16px 6px; } .g5-cheats.is-simple + .g5-cheats { margin-top: 8px; }
+.g5-cheats.is-simple h3 { min-height: 36px; font-size: 14px; color: #9da1a9; }
+.g5-cheats.is-simple ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+.g5-cheats.is-simple li { grid-template-columns: minmax(150px, max-content) minmax(0, 1fr); gap: 3px 14px; min-height: 36px; padding: 5px 0; font-size: 14.5px; line-height: 1.35; color: #dcdee2; }
+.g5-cheats.is-simple.is-keys li { grid-template-columns: 298px minmax(0, 1fr); }
+.g5-cheats.is-simple .g5-word { font-size: 15.5px !important; } .g5-cheats.is-simple .aa-btn { gap: 2px; }
+.g5-cheats.is-simple .aa-cap { min-width: 23px; height: 23px; padding: 0 3px; border-radius: 5px; font-size: 11px !important; } .g5-cheats.is-simple .aa-cap.is-round { width: 23px; padding: 0; border-radius: 50%; } .g5-cheats.is-simple .aa-cap svg { width: 13px; height: 13px; } .g5-cheats.is-simple .aa-cap.is-dir svg { width: 11px; height: 11px; }
+@container aa (max-width: 960px) { .g5-cheats.is-simple.is-keys ul { grid-template-columns: minmax(0, 1fr); } }
+@container aa (max-width: 700px) { .g5-cheats.is-simple ul, .g5-three .aa-steps { grid-template-columns: minmax(0, 1fr); } }
 
 @container aa (max-width: 860px) {
   .g5-two { grid-template-columns: minmax(0, 1fr); }
-  .g5-cheats li { grid-template-columns: 44px minmax(0, 1fr) auto; align-items: start; gap: 8px 14px; }
-  .g5-ch-c { grid-row: 2; grid-column: 1 / -1; padding: 4px 0 2px; }
+  .g5-cheats:not(.is-simple) li { grid-template-columns: 44px minmax(0, 1fr); gap: 8px 14px; }
+  .g5-ch-c { grid-column: 2; }
 }
-@media (max-width: 970px) { .g5-cheats .aa-key { min-height: 44px; } .g5-cheats .aa-cap { min-width: 29px; height: 29px; } .g5-cheats .aa-cap.is-round { width: 29px; } }
 @media (max-width: 560px) {
   .g5-pad { padding: 18px 16px 20px; }
-  .g5-cheats { padding: 4px 14px; } .g5-cheats .aa-key:has(> span) { width: 44px; padding: 0; } .g5-cheats .aa-key > span { display: none; }
-  .g5-big .aa-cap, .g5-big .aa-cap.is-round { min-width: 56px; width: auto; height: 56px; } .g5-big .aa-cap.is-round { width: 56px; }
+  .g5-cheats, .g5-cheats.is-simple { padding-inline: 14px; } .g5-ch-c { grid-column: 1 / -1; } .g5-simple { width: 100%; } .g5-simple b { margin-left: auto; text-align: right; }
+  .g5-cheats.is-simple li { grid-template-columns: minmax(112px, max-content) minmax(0, 1fr); } .g5-cheats.is-simple.is-keys li { grid-template-columns: minmax(0, 1fr); gap: 1px; padding: 5px 0 6px; }
+  .g5-cheats:not(.is-simple) .aa-btn { gap: 4px 3px; } .g5-cheats:not(.is-simple) .aa-cap { min-width: 28px; height: 28px; padding: 0 4px; } .g5-cheats:not(.is-simple) .aa-cap.is-round { width: 28px; padding: 0; }
+  .aa .g5-picks .aa-seg button { padding: 0 11px; }
 }
 
 /* the hub */
 .g5-wants { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 12px; }
 .g5-wants li { display: flex; flex-direction: column; align-items: flex-start; }
-.g5-wants .g5-ic { margin-bottom: 12px; } @container aa (max-width: 479px) { .g5-wants li:has(> .g5-ic) { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 14px; padding: 15px 16px; } .g5-wants li > .g5-ic { grid-row: 1 / 4; margin: 2px 0 0; } .g5-wants li:has(> .g5-ic) h3 { margin: 0; } .g5-wants li:has(> .g5-ic) p { margin: 0; } } .g5-wants p { flex: 1; margin-bottom: 18px; } .g5-wants p:last-child { margin-bottom: 0; }
+.g5-wants .g5-ic { margin-bottom: 12px; } @container aa (max-width: 479px) { .g5-wants li:has(> .g5-ic) { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 14px; padding: 15px 16px; } .g5-wants li > .g5-ic { grid-row: 1 / 4; margin: 2px 0 0; } .g5-wants li:has(> .g5-ic) h3 { margin: 0; } .g5-wants li:has(> .g5-ic) p { margin: 0; } .g5-wants p + .aa-key { margin-top: 10px; } } .g5-wants p { flex: 1; margin-bottom: 18px; } .g5-wants p:last-child { margin-bottom: 0; }
 @container aa (min-width: 480px) and (max-width: 879px) { .g5-wants:has(> li:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* heists */
@@ -280,7 +288,7 @@
 :is(.g5-gold, .g5-medal) ul .is-time { font-weight: 600; color: #f2f3f5; } :is(.g5-gold, .g5-medal) ul .is-time::before { content: none; } :is(.g5-gold, .g5-medal) .is-time svg { position: absolute; left: 0; top: 6px; width: 14px; height: 14px; color: #d8b45a; }
 .g5-gold .is-done > :not(button) { opacity: 0.5; } .g5-gold .aa-go { grid-column: 5; grid-row: 1; }
 @container aa (max-width: 860px) { .g5-gold { padding: 4px 14px; } .g5-gold > li { grid-template-columns: 112px minmax(0, 1fr) 44px; gap: 10px 14px; padding: 15px 0; } .g5-gold > li > .aa-tick { grid-area: 1 / 3; margin: -7px -12px 0 0; } .g5-gold > li > :is(.aa-peek, .g5-tile) { grid-area: 1 / 1; } .g5-gold > li > ul, .g5-gold .aa-spoil { grid-column: 1 / -1; padding-top: 0; } .g5-gold > li:has(.aa-go) > ul { grid-column: 1 / 3; } .g5-gold .aa-go { grid-area: 2 / 3; margin-right: -12px; } }
-@container aa (max-width: 560px) { :is(.g5-gold, .g5-medal) ul { columns: 1; } .g5-golds { padding: 16px; gap: 4px 16px; } .g5-golds p { grid-row: 1; grid-column: 1 / 3; } .g5-golds i, .g5-golds small { grid-column: 1 / 3; } }
+@container aa (max-width: 560px) { :is(.g5-gold, .g5-medal) ul { columns: 1; } .g5-golds { grid-template-columns: auto minmax(0, 1fr); padding: 16px; gap: 4px 14px; } .g5-golds > :first-child { grid-row: 1; width: 44px; height: 44px; } .g5-golds p { grid-row: 1; } .g5-golds p b { font-size: 36px; } .g5-golds i, .g5-golds small { grid-column: 1 / -1; } .g5-golds i { margin-top: 8px; } }
 :is(.g5-gold, .g5-medal, .aa-peek-t) li > .g5-ic { position: absolute; left: 0; top: 4px; width: 19px; height: 19px; } :is(.g5-gold, .g5-medal, .aa-peek-t) li:has(> .g5-ic) { padding-left: 28px; } .aa-peek-t ul { display: grid; gap: 8px; } .aa-peek-t li { position: relative; font-size: 14.5px; }
 .g5-medal ul { padding-top: 0; } .g5-medal .aa-link { margin-top: 8px; }
 

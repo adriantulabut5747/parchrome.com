@@ -1,0 +1,79 @@
+/* Black Flag Resynced's own parts. Everything shared is in ../ac.css. */
+
+/* Weapons, trinkets, outfits: no weapon here can be upgraded, and four big pictures under the steps in place of seven small ones */
+.ac-bf-gear .ac-weapon thead { display: none; }
+.ac-bf-gear .ac-weapon table:not(:has(th[scope='row'])), .ac-bf-gear .ac-weapon-note:empty { display: none; }
+.ac-bf-gear .ac-weapon > img { min-height: 340px; }
+.ac-bf-gear .ac-wants.is-pics ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ac-bf-gear .ac-wants.is-pics li:nth-last-child(-n + 2) { grid-column: auto; }
+.ac-bf-gear .ac-wants.is-pics button { padding: 0 12px 17px; overflow: hidden; }
+.ac-bf-gear .ac-wants.is-pics img { width: calc(100% + 24px); max-width: none; height: clamp(110px, 15cqi, 180px); margin: 0 -12px 12px; object-fit: cover; object-position: 50% 30%; }
+.ac-bf-gear .ac-maps-gets img { border-radius: 6px; object-fit: cover; }
+
+/* Legendary ships: one fight, one big box */
+.ac-bf-ships { display: grid; gap: 22px; }
+.ac-bf-ships > article { overflow: hidden; scroll-margin-top: 104px; }
+.ac-bf-shot { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: #0d0e11; overflow: hidden; cursor: zoom-in; }
+.ac-bf-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@media (hover: hover) { .ac-bf-shot:hover img { transform: scale(1.03); } }
+.ac-bf-shot:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.ac-bf-top { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+.ac-bf-top > .ac-bf-shot { height: 100%; }
+.ac-bf-top > div { display: flex; flex-direction: column; align-items: flex-start; padding: 24px 26px 22px; }
+.ac-bf-ships h3 { font: 700 24px/1.25 'Sora', sans-serif; color: #fff; text-wrap: balance; }
+.ac-bf-ships p { font-size: 15px; line-height: 1.55; } .ac-bf-top p { margin-top: 10px; } .ac-bf-ships .ac-bf-where { margin-top: 5px; font-size: 14px; color: #f2f3f5; }
+.ac-bf-map { margin: 16px 0; border-radius: 8px; }
+.ac-bf-sunk { margin-top: auto; }
+.ac-bf-ships ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 14px; padding: 18px 20px 4px; }
+.ac-bf-ships ol[data-n='3'] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* five parts: three, then two bigger ones */
+.ac-bf-ships ol[data-n='5'] { grid-template-columns: repeat(6, minmax(0, 1fr)); } .ac-bf-ships ol[data-n='5'] > li { grid-column: span 2; } .ac-bf-ships ol[data-n='5'] > li:nth-child(n + 4) { grid-column: span 3; }
+.ac-bf-ships ol .ac-bf-shot { border-radius: 8px; }
+.ac-bf-ships h4 { display: flex; align-items: baseline; gap: 9px; margin-top: 12px; font: 700 16px/1.35 'Sora', sans-serif; color: #f2f3f5; }
+.ac-bf-ships h4 i { font-style: normal; color: var(--dim); font-variant-numeric: tabular-nums; }
+.ac-bf-ships li p { margin-top: 5px; font-size: 14.5px; }
+.ac-bf-ships footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 16px 20px 0; padding: 14px 0 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.ac-bf-ships footer p { flex: 1 1 340px; } .ac-bf-ships footer b { margin-right: 6px; color: #f2f3f5; }
+@container aa (max-width: 1000px) {
+  .ac-bf-ships ol[data-n] { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ac-bf-ships ol[data-n='5'] > li:nth-child(n) { grid-column: auto; }
+}
+/* the odd one out takes the whole row, its text beside the picture */
+@container aa (min-width: 621px) and (max-width: 1000px) {
+  .ac-bf-ships ol[data-n]:is([data-n='3'], [data-n='5']) > li:last-child:nth-child(n) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: 14px; } .ac-bf-ships ol:is([data-n='3'], [data-n='5']) > li:last-child .ac-bf-shot { grid-row: span 2; } .ac-bf-ships ol:is([data-n='3'], [data-n='5']) > li:last-child h4 { margin-top: 0; }
+}
+@container aa (max-width: 760px) {
+  .ac-bf-top { grid-template-columns: minmax(0, 1fr); } .ac-bf-top > div { padding: 18px 16px 6px; } .ac-bf-sunk { width: 100%; }
+  .ac-bf-gear .ac-weapon > img { min-height: 0; }
+  .ac-bf-ships ol[data-n] { padding: 14px 16px 0; }
+  .ac-bf-ships footer { margin-inline: 16px; }
+}
+@container aa (max-width: 620px) {
+  .ac-bf-ships ol[data-n] { grid-template-columns: minmax(0, 1fr); }
+  .ac-bf-ships h3 { font-size: 21px; }
+  .ac-bf-gear .ac-wants.is-pics ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Jackdaw Planner: the list of parts */
+.ac-bf-parts ul { display: grid; gap: 6px; margin-top: 10px; }
+/* a laptop with the side menu open: "Harbormaster" on one line */
+@container aa (min-width: 621px) and (max-width: 760px) { .ac-bf-parts .ac-part { column-gap: 9px; } }
+
+/* Board games: what to do, and whose turn it is */
+.ac-bf-use { counter-reset: use; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 26px; margin-bottom: 20px; }
+.ac-bf-use li { counter-increment: use; display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: #d6d8dc; } .ac-bf-use li::before { content: counter(use); flex: none; font: 700 15px/1.5 'Sora', sans-serif; color: #fff; }
+.ac-bf-turn { min-height: 96px; } .ac-bf-turn h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font: 700 21px/1.3 'Sora', sans-serif; color: #fff; } .ac-bf-turn h3 i { width: 15px; height: 15px; border-radius: 50%; background: #ece3d4; } .ac-bf-turn h3 i.them { background: #4a7fa8; } .ac-bf-turn .ac-say { min-height: 0; }
+@container aa (max-width: 760px) { .ac-bf-use { grid-template-columns: minmax(0, 1fr); } }
+
+/* Checklist: eight tiles, so four or two across and never one alone on its row */
+.is-black-flag .ac-lists { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); } .is-black-flag .ac-lists a > img { height: auto; aspect-ratio: 16 / 7; }
+@container aa (max-width: 760px) { .is-black-flag .ac-lists { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* "The map" stays on one line */
+.is-black-flag .va-rows dt { flex: none; }
+@container aa (max-width: 1000px) { .is-black-flag .ac-lists a { grid-template-columns: minmax(0, 1fr); } }
+/* A row with long steps on a laptop: its pictures on top, or they stretch into two tall strips */
+@container aa (min-width: 621px) and (max-width: 1400px) {
+  .is-black-flag .va-rows .ac-maps[data-two] > li:has(.va-steps) { grid-template-columns: 56px calc(50% - 56px) minmax(0, 1fr); gap: 0; }
+  .is-black-flag .ac-maps > li:has(.va-steps) > .ac-maps-pic { grid-column: 1 / -1; width: auto; min-height: 0; margin: 0; aspect-ratio: 21 / 8; }
+  .is-black-flag .ac-maps > li:has(.va-steps) > .ac-maps-pic:has(+ [data-spot]) { grid-column: 1 / 3; aspect-ratio: 16 / 9; } .is-black-flag .ac-maps > li:has(.va-steps) > [data-spot] { grid-column: 3; margin-left: 2px; aspect-ratio: auto; }
+  .is-black-flag .ac-maps > li:has(.va-steps) > .aa-tick { grid-column: 1; margin-left: 14px; } .is-black-flag .ac-maps > li:has(.va-steps) > .ac-maps-t { grid-column: 2 / -1; padding-left: 12px; }
+}

@@ -1,53 +1,53 @@
-import { useTicks } from '~/sections/aaa';
+// Scadutree Blessings: your level from your ticks, how to get into the expansion, what each area asks for, and every fragment and spirit ash with its map.
+import { withBase } from '~/shell/paths';
+import { Page, Section, Steps, useTicks } from '~/sections/aaa';
 import { SHADOW } from '../areaList';
-import { PINS } from '../mapData';
-import { Tick } from '../bits';
-import { At, EldGuide, L, P, Pts } from './bits';
+import { mapPin, Pic } from '../bits';
+import { blessing } from '../count';
+import { ELD } from '../data';
+import { Item, kindOf, PinRows, worth } from '../pinRows';
+import { At, L } from './bits';
 
-const FRAGS = PINS.filter(p => p.kind === 'frag').map(p => ({ id: p.id, how: String(p.how) }));
-/** Four of the spots hold two. */
-const worth = (how: string) => (/Two here|gives two/.test(how) ? 2 : 1), ALL = 50;
-/** Fragments for the next level: 1 for the first, 2 up to level 9, then 3. */
-const cost = (n: number) => (n === 1 ? 1 : n < 10 ? 2 : 3);
-const levelOf = (n: number) => { let level = 0; while (level < 20 && n >= cost(level + 1)) n -= cost(++level); return [level, level < 20 ? cost(level + 1) - n : 0] as const; };
-/** Your own number, from the fragments you ticked on the map. */
-function Mine() {
-  const t = useTicks(), have = FRAGS.filter(p => t.has(p.id)).reduce((n, p) => n + worth(p.how), 0), [level, more] = levelOf(have);
-  return <div className="aa-box eld-mine-bless"><p><small>Fragments you ticked</small><b>{have} of {ALL}</b></p><p><small>Your blessing</small><b>{level}</b></p><p><small>To the next level</small><b>{more ? more + ' more' : 'Done'}</b></p></div>;
+const SOURCES = [['PC Gamer: how to start the expansion', 'https://pcgamer.com/games/rpg/elden-ring-how-to-start-shadow-of-the-erdtree-dlc'], ['Windows Central: Mohg', 'https://www.windowscentral.com/elden-ring-how-beat-mohg-lord-blood'], ['Elden Ring Wiki: Mohg’s Shackle', 'https://eldenring.wiki.gg/wiki/Mohg%27s_Shackle'], ['Game8: Scadutree Blessing', 'https://game8.co/games/Elden-Ring/archives/458513'], ['Prima Games: levels for each boss', 'https://primagames.com/gaming/all-elden-ring-shadow-of-the-erdtree-recommended-level-guide-bosses-and-locations'], ['GamesRadar: tips', 'https://gamesradar.com/games/action-rpg/shadow-of-the-erdtree-tips'], ['PC Gamer: tips', 'https://www.pcgamer.com/elden-ring-shadow-of-the-erdtree-tips']] as const;
+const rows = (kind: string, two: string) => kindOf(kind).map(p => ({ id: p.id, name: p.name.replace(/^[^:]+: /, ''), sub: p.also, what: p.how, note: worth(p) > 1 && two, n: worth(p) }));
+const FRAGS = rows('frag', 'Two fragments'), ASHES = rows('ash', 'Two ashes');
+function Now() {
+  const t = useTicks(), sum = (l: typeof FRAGS) => l.reduce((n, p) => n + (t.has(p.id) ? p.n : 0), 0), have = sum(FRAGS), ash = sum(ASHES), [level, more] = blessing(have);
+  return (
+    <div className="aa-box eld-tally">
+      <div><Pic i={3816} size={56} /><p><b>Blessing {level} of 20</b><span>{have} of 50 fragments. {more ? `${more} more for the next level` : 'You have them all'}</span><i aria-hidden="true"><u style={{ transform: `scaleX(${level / 20})` }} /></i></p></div>
+      <div><Pic i={3817} size={56} /><p><b>{ash} of 25 spirit ashes</b><span>For your spirits and your horse, up to level 10</span><i aria-hidden="true"><u style={{ transform: `scaleX(${ash / 25})` }} /></i></p></div>
+    </div>
+  );
 }
-/** The ones you can ride up to and take, in the order you pass them. */
-const EASY = [['f2046427700', 'Three-Path Cross', 1], ['f2045427700', 'Main Gate Cross', 1], ['f2048437700', 'Pillar Path Cross', 1], ['f2048417700', 'Church of Consolation', 2], ['f2048447500', 'Highroad Cross', 1], ['f2049447530', 'Moorth Ruins', 1], ['f2047467500', 'Church of the Crusade', 2], ['f2048377050', 'Cerulean Coast Cross', 1]] as const;
-const HOW = new Map(FRAGS.map(p => [p.id, p.how]));
 export const Blessings = () => (
-  <EldGuide slug="blessings" next={['tarnished-pack', 'missables', 'spirit-ashes']} calm
-    intro="In the Land of Shadow your level hardly counts. This does."
-    lead={<p><b>In short:</b> find Scadutree Fragments, then rest at any grace in the Land of Shadow and pick Shadow Realm Blessing. You hit harder and take less. If a boss there feels unfair, you are short of fragments, not of skill.</p>}
-    parts={[
-      { id: 'mine', icon: 'checklist', title: 'Where you are now', body: <><Mine /><p>It counts the fragments you ticked on the <L at="map?kind=frag">map</L>, or that the <L at="tools/save-check">save check</L> ticked for you.</p></> },
-      { id: 'open', icon: 3824, title: 'How to get into the expansion', body: <><ol>
-        <li>Own Shadow of the Erdtree. The Tarnished Edition has it inside.</li>
-        <li>Beat <L at="tools/bosses#radahn">Starscourge Radahn</L> in Caelid.</li>
-        <li>Beat <At pin="b12050800">Mohg, Lord of Blood</At> in <L at="tools/puzzles#mohgwyn">Mohgwyn Palace</L>.</li>
-        <li>Walk up to the cocoon behind him and touch the arm. You land at the <At pin="g76800">Gravesite Plain</At>.</li>
-      </ol><p>You can go back to the main game any time, from the map.</p></> },
-      { id: 'mohg', icon: 168, title: 'Get past Mohg', body: <Pts>
-        <P i={427}><b>His curse:</b> at half health he drains you three times, and no roll helps. Put the Purifying Crystal Tear in your Physick and drink it just before. It takes the damage away. You get it from Eleonora, who invades you at the Second Church of Marika in Altus.</P>
-        <P i={598}><b>His chain:</b> Mohg’s Shackle holds him to the ground, twice, and only before half health. It lies at the bottom of the big room full of pipes in the <At pin="g73501">sewers under the capital</At>, with two giant crayfish next to it.</P>
-        <P i={68}><b>His blood:</b> he bleeds too, and scarlet rot works on him.</P>
-        <P i={18510}><b>His fire:</b> it stays on the ground. Fight with your back to clean floor.</P>
-      </Pts> },
-      { id: 'cost', icon: 'fragment', title: 'What each level costs', body: <><table><thead><tr><th scope="col">Level</th><th scope="col">Each one costs</th><th scope="col">All together</th></tr></thead><tbody><tr><td>1</td><td>1 fragment</td><td>1</td></tr><tr><td>2 to 9</td><td>2 fragments</td><td>17</td></tr><tr><td>10 to 20</td><td>3 fragments</td><td>50</td></tr></tbody></table><p>There are exactly 50, so level 20 takes every single one. The early levels are the cheap ones, so spend as you go.</p></> },
-      { id: 'areas', icon: 3824, title: 'How many for each area', body: <><p>This follows the order most players go. You can win with fewer. It just hurts more.</p><table><thead><tr><th scope="col">Area</th><th scope="col">Blessing</th></tr></thead><tbody>{SHADOW.map(a => <tr key={a.id}><td><At pin={a.g}>{a.n}</At></td><td>{a.bless}</td></tr>)}</tbody></table></> },
-      { id: 'easy', icon: 'church', title: 'Ten easy ones', body: <><p>Ride up and take them. You need no dungeon and no boss for these, and ten of them already make level 5.</p><ul className="aa-box aa-list eld-take">{EASY.map(([id, name, n]) => <li key={id}><Tick id={id} name={name} say="Found" /><span><b><At pin={id}>{name}</At>{n > 1 && ' (two)'}</b><small>{HOW.get(id)?.replace(/ \d+ m .*/, '')}</small></span></li>)}</ul></> },
-      { id: 'find', icon: 'areas', title: 'Where the rest hide', body: <Pts>
-        <P i="fragment"><b>At crosses:</b> twelve of the golden crosses have one right next to them. So when you see a new cross, ride there first.</P>
-        <P i="stake"><b>At statues without a head:</b> in churches and in the middle of big camps.</P>
-        <P i="pot"><b>On shiny shadows with a pot on their head:</b> five of them carry one. They run away, so hit fast.</P>
-        <P i="animal"><b>In hippos:</b> four of the ones that sleep in ponds, and the golden one at the front gate of Shadow Keep, who gives two.</P>
-        <P i="erdtree"><b>All at once:</b> five lie side by side in front of the <At pin="f2049497500">Scadutree Chalice</At>, behind Shadow Keep.</P>
-      </Pts> },
-      { id: 'spirit', icon: 3817, title: 'The other one: Revered Spirit Ash', body: <p>These make your spirits and your horse stronger, in the Land of Shadow only. There are 25 of them, and they go up to level 10. If you don’t call spirits, your horse still thanks you. <L at="map?kind=ash">All 25 on the map</L>.</p> },
-      { id: 'boss', icon: 'skull', title: 'Before you blame yourself', body: <><p>Stuck on a boss in the expansion? Look at the table above first, then go and find what you are short of. The boss waits for you.</p><p>The blessing counts only in the Land of Shadow. Back in the main game it does nothing.</p></> },
-    ]}
-    sources={[['PC Gamer: how to start the expansion', 'https://pcgamer.com/games/rpg/elden-ring-how-to-start-shadow-of-the-erdtree-dlc'], ['Windows Central: Mohg', 'https://www.windowscentral.com/elden-ring-how-beat-mohg-lord-blood'], ['Elden Ring Wiki: Mohg’s Shackle', 'https://eldenring.wiki.gg/wiki/Mohg%27s_Shackle'], ['Game8: Scadutree Blessing', 'https://game8.co/games/Elden-Ring/archives/458513'], ['Prima Games: levels for each boss', 'https://primagames.com/gaming/all-elden-ring-shadow-of-the-erdtree-recommended-level-guide-bosses-and-locations'], ['GamesRadar: tips', 'https://gamesradar.com/games/action-rpg/shadow-of-the-erdtree-tips'], ['PC Gamer: tips', 'https://www.pcgamer.com/elden-ring-shadow-of-the-erdtree-tips']]} />
+  <Page game={ELD} className="eld-page" checked="2026-12-30" title="DLC blessings" art="/aaa/elden-ring/photos/castle.webp" noButtons intro="In the Land of Shadow your level hardly counts. Your blessing does. Tick the fragments you have and see how far they take you." sources={SOURCES}>
+    <Section id="mine" title="Where you are now" sub="Counted from your ticks below, on the map, or from the save check. To use fragments, rest at a grace in the Land of Shadow and pick Shadow Realm Blessing.">
+      <Now />
+      <p className="aa-note eld-foot">Level 1 costs one fragment, levels 2 to 9 cost two each, and the rest three each. There are exactly 50, so level 20 takes every single one. Back in the main game the blessing does nothing.</p>
+    </Section>
+    <Section id="areas" title="How many for each area" sub="In the order most players go. You can win with fewer, it just hurts more. Stuck on a boss? Look here first.">
+      <ol className="eld-lands">{SHADOW.map(a => <li key={a.id} className="aa-box"><a href={withBase(mapPin(a.g))}><img src={withBase(`/aaa/elden-ring/g/${a.g}.webp`)} alt="" loading="lazy" decoding="async" /><b>{a.n}</b><strong>{a.bless}</strong></a></li>)}</ol>
+    </Section>
+    <Section id="open" title="How to get into the expansion" sub="You need Shadow of the Erdtree and two bosses. You don’t have to finish the game first.">
+      <div className="aa-box va-pad"><Steps steps={[
+        ['Beat Starscourge Radahn', <>He waits in Redmane Castle, in Caelid. <L at="tools/bosses#radahn">How to beat him</L></>],
+        ['Get to Mohgwyn Palace', <>Quickest with <L at="tools/quests#varre">Varré’s quest</L>. <L at="tools/puzzles#mohgwyn">The other way</L> is a portal in the Consecrated Snowfield.</>],
+        ['Beat Mohg, Lord of Blood', <>Bring the Purifying Crystal Tear against his curse. <L at="tools/bosses#mohg">How to beat him</L></>],
+        ['Touch the arm', <>It hangs out of the cocoon behind him. You wake up in the <At pin="g76800">Gravesite Plain</At>, and you can go back to the main game whenever you like.</>],
+      ]} /></div>
+    </Section>
+    <Section id="find" title="Where fragments hide">
+      <ul className="eld-cards">
+        <li className="aa-box"><Item i="fragment" name="At golden crosses">Twelve of the crosses have one right next to them. See a new cross? Ride there first.</Item></li>
+        <li className="aa-box"><Item i="stake" name="At statues without a head">In churches, and in the middle of big camps.</Item></li>
+        <li className="aa-box"><Item i="pot" name="On shiny shadows with a pot">Five of them carry one on their head. They run away, so hit fast.</Item></li>
+        <li className="aa-box"><Item i="animal" name="In hippos">Four that sleep in ponds, and the golden one at the gate of Shadow Keep, who gives two.</Item></li>
+        <li className="aa-box"><Item i="erdtree" name="Five side by side">In front of the <At pin="f2049497500">Scadutree Chalice</At>, behind Shadow Keep.</Item></li>
+        <li className="aa-box"><Item i="church" name="The easy start">The crosses and churches of Gravesite Plain and Scadu Altus. Ten fragments there need no boss, and that is already level 5.</Item></li>
+      </ul>
+    </Section>
+    <Section id="fragments" title="All 50 Scadutree Fragments" sub="On 46 places, because four of them give two."><PinRows list={FRAGS} what="places, by name or area" tick="Found" /></Section>
+    <Section id="spirit" title="All 25 Revered Spirit Ashes" sub="They make your spirits and Torrent stronger, in the Land of Shadow only. If you don’t call spirits, your horse still thanks you."><PinRows list={ASHES} what="places, by name or area" tick="Found" /></Section>
+  </Page>
 );

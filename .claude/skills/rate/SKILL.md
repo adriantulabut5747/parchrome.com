@@ -296,6 +296,15 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
 - A freeze that only shows on the first page of a fresh browser: graphics starting up. Run the page three times, and an approved page cold the same way, before blaming it.
 - Long steps beside a small video: the video ends and the rest of its column is a hole. Run the steps under both columns, and look at the whole card on PC.
 - A button that hides part of a list on phones only ("All 7 videos"): he wants everything shown. Search for it at 390, it is not on PC.
+- The number a page is about, set in Orbitron: 17 reads as "n" and 78 is hard to make out. Use Sora 800 for it.
+- Advice ranked by a count that sends a new player to something they can't afford or reach yet: read the first advice with nothing ticked, then after each step.
+- Two posters of one lobby with the same picture, or a poster that repeats the big picture above it: look at the whole lobby again after adding a page.
+- A banner picture with a big face: on phones the words stand on it, on an upright tablet the thin band cuts the eyes. Look at 390, 768 and 970.
+- A blank picture in a screenshot: wait until every image in view has loaded, then look again, before calling it a bug.
+- A link to a part that has no element of that name (`#set-nail` read by a script): on PC the shell puts the old scroll back after it (`AppShell.tsx`), and the visitor
+  lands far down the page. Give the part a real `id`, and test the link with that page's scroll remembered, not on a first visit.
+- A box that grows over the keys that make it grow: the key slides 90px from under the finger with each tap. Hold it in place (`hold` in `app/sections/hk/Builds.tsx`), on laptops too.
+- Two files whose names differ only by a capital and the ending (`builds.ts` and `Builds.tsx`): Windows opens the wrong one.
 - One kind's picture on every pin of a map (Hornet on all 32 bosses): each pin shows its own. And a square canvas that stretches a tall picture: fit it, don't fill.
 - A larger original with the same name that shows another thing (three melodies became one cylinder): lay old and new side by side before swapping pictures in bulk.
 - A link to `#something` tapped a second time: the address is already right, so nothing opens. And the browser's jump to it can shut the sheet that just opened.
@@ -313,8 +322,46 @@ For each: where (page, size, element), what, why it looks or feels wrong. Check 
 - A box sized with `cqw`/`cqh` inside a `container-type: size` whose own height comes from a `min-height` in `cqw`: it measured 0 and the map was gone at 1600 and 1920 only.
   Give the height to the grid row instead, and look again after the last small fix, not before it.
 - Map pins that answer the mouse and not the Enter key (the click is found by its place on the screen, and a key press has none).
+- An icon made of lines moved to a new box without its line rules: black on black in two games and fine in the others. Look at each game's icons.
+- The same picture on two cards of one section (Map and Photo Spots): put all cards of each game side by side.
+- A wide photo cut down to a small square, where its person or horse falls outside: look at every square crop, and pick a photo with its subject in the middle.
+- A button with its site's name on it ("Get it on Speedrun.com") wider than its card at 971 to 1180 only: measure the longest button text, not the most common one.
+- A value that may not wrap ("Windows 10, 1909+") that fits at 1366 and 1920 and runs into the next column at 1500 and 1600: measure those two widths too, in every game that shares the bar.
 - Ticks read outside the page's own box (`useTicks()` beside `<Page>`, not inside it): they are saved under another name, so the list and the guide disagree. Tick in one place and read the count in the other.
 - A whole group of cards that all say "Hidden": one box with their number and one key to show them.
+- A look the build's minifier undoes: it wrote `font` after the digits of one width, so counters shifted on the finished site only. `vite.config.ts` keeps those two apart now;
+  the same happens to `font-feature-settings`, `font-kerning` and `font-variation-settings` beside `font:` in one rule (nobody uses them yet). Compare the build with the dev server.
+- A video whose owner blocks other sites: an empty player. Ask `youtube.com/oembed` for each one (401 means blocked) and open those on YouTube.
+- A link to one row (`#id`) that opens the row and stays at the top of the page on PC: the shell sets the scroll itself. Give the row the same id as the link, and measure where it lands.
+- A planner whose answer sits under its long list on phones: put the answer first, and what is still missing after it.
+- A switch cut off in a narrow column beside a result box: size it by its own list (a container on the list), not by the page.
+- A video as wide as the page on an upright tablet, with its words a screen below: side by side from 621 to 940.
+- A button with a dialog put inside a `<p>`: the browser breaks the paragraph and React complains. Press every button with the console open.
+- Two pages of one game with the same banner picture, and a picture with a button prompt in it ("Grab"): lay all banners of a section on one sheet, at 1920, 1366, 820 and 390.
+- A build, set or section named like a slogan ("Bow first, blade second"): name what it is ("Headshots with a bow"). List every heading of a section and read them in a row.
+- Letters with a foot (g, y, p) sliced off: `line-height: 1` with `overflow: hidden` for the "…" (every page name in the side menu). Use `overflow: clip visible`, and look at a menu at 2x.
+- A dead link to a guide: ask every outside link once. 403 and 405 are sites refusing scripts, only 404 is dead.
+- One coloured icon in a row of silver ones (a brown horse beside a grey walker): colour is for a list of the things themselves (animals, foods, camos). Read the colours
+  of every row from the built page; a script that prints nothing must first find one that you know is there.
+- A page whose banner has an icon beside a page of the same kind that has none (Archive, Tools and Resources had none): put every banner of a game on one sheet.
+- The same page with one icon in the menu and another on a card (Stock Market): take both from the menu's file.
+- Names cut to three letters in a row of columns at 971 to 1280 (the agents by year): list every element with an ellipsis whose `scrollWidth` is over its `clientWidth`, at every width.
+- An on-page link (#part) that is right on the first page and wrong on the next one: on phones the router gave them all one shared scroll place (fixed in `app/root.tsx`).
+  Tap one, scroll, open another page and tap one there.
+- A list that grew past ten phone screens with no way to jump to a part of it: a row of keys at the top, one for each part, with its count.
+- A row of narrow posters whose one word is wider than the poster (“Expansion” at 1366, “Achievements” at 1280): measure the longest label in every game, and turn the row into a grid before it stops fitting.
+- White words on bright pictures (a sunset, snow) that pass on the dark ones: measure the contrast behind the words on every picture in the data, on the phone too.
+- A setting in the data that the part never reads (each header picture had its own height, all were drawn at the middle): change it and look whether anything moves.
+- One picture cut for a wide card on PC and a narrow one on phones: the person is cut out. Give each picture its own focus point and look at every card at 390.
+- The same picture in the page’s banner and on a card under it, and the game’s own health bar left in the corner of a screenshot: crop it out, the characters get bigger too.
+- A picture band with a fixed height whose picture widens with the page: at 2560 it cuts every head off. Let the height grow with the width.
+- Sections that each have a ground of their own: two near-blacks three shades apart still draw a line on his screen ("so unprofessional"). Put them in one box with
+  one ground, let pictures melt away at the edges, and look for the line in a picture with its contrast raised four times.
+
+- A text that points to a control the page doesn't show ("Pick your buttons at the top" on Controls with `noButtons`): follow every instruction on the page once.
+- Two pictures beside long steps: they stretch to the row's height and become tall strips of a map (Officers & Quests at 971 to 1600). Put them on top there.
+- A code only its maker understands (directions as boxes like "→ 2 ← 1"): say it in words, not with a line that explains the code.
+- A banner that shows something else than the page is about (a paid ship skin on Legendary Ships): ask where each banner picture comes from.
 
 ## 4. Rate it
 

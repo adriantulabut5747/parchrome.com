@@ -7,7 +7,7 @@ import DELTA_PINS from './map-delta.json';
 import V_PINS from './map-v.json';
 import { KEYS } from './unlocks';
 
-export interface Thing { name: string; kind: string; use: ReactNode; from?: ReactNode; keep?: 'keep' | 'sell' | 'use'; also?: string; href?: string; link?: string }
+export interface Thing { name: string; /** Its pin, for the photo. */ id?: string; kind: string; use: ReactNode; from?: ReactNode; keep?: 'keep' | 'sell' | 'use'; also?: string; href?: string; link?: string }
 interface Pin { id: string; kind: string; name: string; area?: string; how: string; gets?: string }
 const T = HOME + '/tools/';
 
@@ -20,7 +20,7 @@ export const MORE_BLUEPRINTS = ([
 ] as const).map(([id, name, from, makes]) => ({ id: 'v-blu-' + id, name, from, makes }));
 
 const low = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
-const plant = (id: string, use: string, from: string): Thing => { const p = (V_PINS as Pin[]).find(x => x.id === 'v-plant-' + id)!; return { name: p.name, kind: 'Plants', use, from, href: onMap(p.id), link: 'On the map' }; };
+const plant = (id: string, use: string, from: string): Thing => { const p = (V_PINS as Pin[]).find(x => x.id === 'v-plant-' + id)!; return { id: p.id, name: p.name, kind: 'Plants', use, from, href: onMap(p.id), link: 'On the map' }; };
 export const V_THINGS: Thing[] = [
   { name: 'GMP', kind: 'Materials', use: 'Money. It pays for research, platforms, the gear you take along and every Fulton you send up.', from: 'Missions, Side Ops and dispatch missions. Your Combat Unit earns it while you play.', href: T + 'gear', link: 'Raise Mother Base fast' },
   { name: 'Fuel Resources', kind: 'Materials', use: 'Builds platforms, and some weapons ask for it.', from: 'Containers in outposts. The airport in Mission 21 has about 9,000 in one trip.' },
@@ -42,12 +42,12 @@ export const V_THINGS: Thing[] = [
   { name: 'Parasite (Mist)', kind: 'Gear', use: 'Puts you and everyone near you in thick fog. Using it caps your rank at A.', from: 'The Parasite Suit, and parasites from the Skulls of Missions 1 and 6.' },
   { name: 'Parasite (Camo)', kind: 'Gear', use: 'Makes you invisible for a while. Using it caps your rank at A.', from: 'The Parasite Suit, and parasites from the Skulls of Missions 28 and 48.' },
   { name: 'Parasite (Armor)', kind: 'Gear', use: 'Covers you in rock, so bullets do less. Using it caps your rank at A.', from: 'The Parasite Suit, and parasites from the Skulls of Missions 16, 29, 37 and 42.' },
-  ...(V_PINS as Pin[]).filter(p => p.kind === 'blueprint').map(p => ({ name: p.name, kind: 'Blueprints', use: p.gets, from: p.how, href: onMap(p.id), link: 'On the map' })),
-  ...MORE_BLUEPRINTS.map(b => ({ name: b.name + ' blueprint', kind: 'Blueprints', use: `R&D can build ${b.makes}.`, from: b.from })),
-  ...KEYS.map(k => ({ name: k.name, kind: 'Key items', use: `Opens this: ${low(k.gets).replace(/^(naked|gray|sniper|raiden|cyborg|furicorn|task|tactical|fulton|infinity)/, m => m.charAt(0).toUpperCase() + m.slice(1))}.`, from: k.hush ? <Hush>{k.how}</Hush> : k.how, href: k.pin ? onMap(k.id) : T + 'unlocks#keys', link: k.pin ? 'On the map' : 'All key items' })),
+  ...(V_PINS as Pin[]).filter(p => p.kind === 'blueprint').map(p => ({ id: p.id, name: p.name, kind: 'Blueprints', use: p.gets, from: p.how, href: onMap(p.id), link: 'On the map' })),
+  ...MORE_BLUEPRINTS.map(b => ({ id: b.id, name: b.name + ' blueprint', kind: 'Blueprints', use: `R&D can build ${b.makes}.`, from: b.from })),
+  ...KEYS.map(k => ({ id: k.id, name: k.name, kind: 'Key items', use: `Opens this: ${low(k.gets).replace(/^(naked|gray|sniper|raiden|cyborg|furicorn|task|tactical|fulton|infinity)/, m => m.charAt(0).toUpperCase() + m.slice(1))}.`, from: k.hush ? <Hush>{k.how}</Hush> : k.how, href: k.pin ? onMap(k.id) : T + 'unlocks#keys', link: k.pin ? 'On the map' : 'All key items' })),
 ];
 
-const gear = (id: string, x: Omit<Thing, 'kind' | 'name' | 'from'> & { name?: string; from?: string; kind?: string }): Thing => { const p = (DELTA_PINS as Pin[]).find(q => q.id === id)!; return { name: p.name, kind: 'Gear', from: `${p.area}. ${p.how}`, href: onMap(id), link: 'On the map', ...x }; };
+const gear = (id: string, x: Omit<Thing, 'kind' | 'name' | 'from'> & { name?: string; from?: string; kind?: string }): Thing => { const p = (DELTA_PINS as Pin[]).find(q => q.id === id)!; return { id, name: p.name, kind: 'Gear', from: `${p.area}. ${p.how}`, href: onMap(id), link: 'On the map', ...x }; };
 const START = 'In your backpack from the start.';
 export const DELTA_THINGS: Thing[] = [
   { name: 'Motion Detector', kind: 'Sensors', use: 'Shows people and animals that move. It uses the battery.', from: 'From the start on Very Easy, Easy and Normal. Harder levels don’t have it.' },

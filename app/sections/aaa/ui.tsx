@@ -1,10 +1,10 @@
 // What every Triple A page is made of: the frame with its banner, sections, keys, tabs, search, steps, folds, sheets.
 // Styles: aaa.css (every class starts with aa-). The recipes are the site's own: raised boxes and keys, sunken wells.
 import './aaa.css';
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
-import { PageBanner } from '~/shell/PageBanner';
+import { cloneElement, isValidElement, useEffect, useRef, useState, type CSSProperties, type ImgHTMLAttributes, type ReactNode, type RefObject } from 'react';
 import { normalizePage, stripBase, withBase } from '~/shell/paths';
 import { useBackClose } from '~/shell/useBackClose';
+import ART_AT from './art-at.json';
 import { Checked } from './Checked';
 import { SpoilerSwitch } from './Spoiler';
 import { Game } from './store';
@@ -16,17 +16,16 @@ const D = {
   go: 'M5 12h14M13 6l6 6-6 6', ext: 'M14 4h6v6M20 4l-9 9M10 6H4v14h14v-6', copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   check: 'm5 12.5 4.5 4.5L19 7.5', x: 'M6 6l12 12M18 6 6 18', find: 'M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM16 16l4.5 4.5',
   warn: 'M12 4 2.8 19.5h18.4zM12 10v4.5M12 17v.01', eye: 'M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z',
-  hide: 'M4 4l16 16M9.5 5.9A9.3 9.3 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.2 7.7A15.5 15.5 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4-.9',
+  hide: 'M20.5 3.5l-17 17M14.5 5.9A9.3 9.3 0 0 0 12 5.5c-6 0-9.5 6.5-9.5 6.5a16 16 0 0 0 3 3.7M17.8 7.7A15.5 15.5 0 0 1 21.5 12S18 18.5 12 18.5a9 9 0 0 1-4-.9M9.6 13.5A2.8 2.8 0 0 1 12 9.2',
   clock: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2', plus: 'M12 5v14M5 12h14', minus: 'M5 12h14', chev: 'M7 10l5 5 5-5',
   full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', fit: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
   pin: 'M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 7.7a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6z', file: 'M7 3h7l4 4v14H7zM14 3v4h4', dice: 'M4 4h16v16H4zM8.5 8.5v.01M15.5 8.5v.01M12 12v.01M8.5 15.5v.01M15.5 15.5v.01',
-  play: 'M8 5.5v13l10.5-6.500z', pause: 'M8 5v14M16 5v14', map: 'M9 5 3.500 7v12L9 17l6 2 5.500-2V5L15 7zM9 5v12M15 7v12', info: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 11v5M12 8v.01',
+  list: 'M9 6h11M9 12h11M9 18h11M4.5 6v.01M4.5 12v.01M4.5 18v.01', play: 'M8 5.5v13l10.5-6.500z', pause: 'M8 5v14M16 5v14', info: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 11v5M12 8v.01',
 } as const;
 export type IconName = keyof typeof D;
 export const Icon = ({ n, className = '' }: { n: IconName; className?: string }) => <svg className={'aa-i ' + className} viewBox="0 0 24 24" aria-hidden="true"><path d={D[n]} /></svg>;
-/** An icon from game-nav.json: SVG markup, or a picture's address. */
-export const Mark = ({ svg, className = 'aa-mark' }: { svg?: string; className?: string }) =>
-  !svg ? null : svg.startsWith('<') ? <svg className={className} viewBox="0 0 24 24" aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} /> : <img className={className} src={withBase(svg)} alt="" loading="lazy" decoding="async" />;
+/** A page's icon from game-nav.json, by its address (public/aaa/nav). */
+export const Mark = ({ src, className = 'aa-mark' }: { src?: string; className?: string }) => src && <img className={className} src={withBase(src)} alt="" loading="lazy" decoding="async" />;
 
 /** Link attributes: other sites open in a new tab, our own get the base path. */
 export const to = (href: string) => (/^https?:/.test(href) ? { href, target: '_blank', rel: 'noopener' } : { href: href.startsWith('#') ? href : withBase(href) });
@@ -81,17 +80,18 @@ export function useEdges(ref: RefObject<HTMLElement | null>, count: number) {
   }, [count]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
-/** A row of keys with one pressed. On a phone it scrolls, and the pressed one comes to its middle. */
-export function Seg<T extends string>({ label, items, value, pick, className = '' }: { label: string; items: ReadonlyArray<readonly [T, ReactNode]>; value: T; pick: (v: T) => void; className?: string }) {
+/** A row of keys with one pressed. On a phone it scrolls, and the pressed one comes to its middle. `link`: each leads to a page of its own. */
+export function Seg<T extends string>({ label, items, value, pick, link, className = '' }: { label: string; items: ReadonlyArray<readonly [T, ReactNode]>; value: T; pick: (v: T) => void; link?: (v: T) => string; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEdges(ref, items.length);
   useEffect(() => {
-    const row = ref.current!, el = row.querySelector<HTMLElement>('[aria-pressed="true"]');
+    const row = ref.current!, el = row.querySelector<HTMLElement>('[aria-pressed="true"], [aria-current]');
     if (el && row.scrollWidth > row.clientWidth) row.scrollTo({ left: el.offsetLeft - (row.clientWidth - el.offsetWidth) / 2, behavior: isCalm() ? 'auto' : 'smooth' });
   }, [value]);
   return (
     <div className={('aa-seg ' + className).trim()} role="group" aria-label={label} ref={ref}>
-      {items.map(([k, text]) => <button key={k} type="button" aria-pressed={k === value} onClick={() => pick(k)}>{text}</button>)}
+      {items.map(([k, text]) => (link ? <a key={k} {...to(link(k))} aria-current={k === value ? 'page' : undefined} onClick={() => pick(k)}>{text}</a>
+        : <button key={k} type="button" aria-pressed={k === value} onClick={() => pick(k)}>{text}</button>))}
     </div>
   );
 }
@@ -157,9 +157,7 @@ export interface PageProps {
   /** The game's address and key in game-nav.json: "gta-5". */ game: string;
   /** The day the facts on this page were last checked: "2026-12-24". */ checked: string;
   /** Where they come from, listed at the foot. */ sources?: readonly Source[];
-  title?: ReactNode; /** The banner's icon, on a page that has no row in the menu: its address. */ icon?: string; /** The banner's one line. */ intro?: ReactNode; /** The banner's picture, faded in from the right. */ art?: ReactNode;
-  /** Over the title: the switch of a page with two games (<GameTabs>). */ top?: ReactNode;
-  /** The lobby's own big banner, instead of title, intro and art. */ hero?: ReactNode;
+  title: ReactNode; /** The one line under it. */ intro?: ReactNode; /** The picture behind it: its address, or an <img className="pb-art">. */ art?: ReactNode;
   /** Leave out the buttons or the spoiler switch where a page has neither. */ noButtons?: boolean; noSpoilers?: boolean;
   /** The middle key's name where the game is not on Xbox: "Xbox controller on PC". */ xboxName?: string;
   /** For a game's own styles. */ className?: string; children: ReactNode;
@@ -180,17 +178,32 @@ function useOpenPart() {
     return () => { clearTimeout(t); removeEventListener('hashchange', open); };
   }, []);
 }
-/** Every Triple A page: the banner, the bar with your buttons, spoilers and the date, the page, its sources. */
-export function Page({ game, checked, sources = [], title, icon, intro, art, top, hero, noButtons, noSpoilers, xboxName, className = '', children }: PageProps) {
+// The banner is a wide strip, so art-at.json says which part of each picture has the face. A picture that is not listed keeps its own position.
+function aimed(art: ReactNode) {
+  const img = typeof art === 'string' ? <img className="pb-art" src={withBase(art)} alt="" decoding="async" fetchPriority="high" /> : art;
+  if (!isValidElement<ImgHTMLAttributes<HTMLImageElement>>(img)) return img;
+  const at = (ART_AT as Record<string, string>)[stripBase(img.props.src ?? '')];
+  return at ? cloneElement(img, { style: { ...img.props.style, objectPosition: at } }) : img;
+}
+
+/** Every Triple A page: the title and your buttons on its picture, then the page, the sources and the date. */
+export function Page({ game, checked, sources = [], title, intro, art, noButtons, noSpoilers, xboxName, className = '', children }: PageProps) {
   useOpenPart();
   return (
     <Game.Provider value={game}>
       <div className="coc-content">
-        <div className={('aa ' + (hero ? 'is-lobby ' : '') + className).trim()}>
-          {hero ?? <PageBanner title={title} icon={icon} art={art ?? null} kicker={top ? [top] : undefined}>{intro}</PageBanner>}
-          <div className="aa-bar">{!noButtons && <YourButtons xbox={xboxName} />}{!noSpoilers && <SpoilerSwitch />}<Checked date={checked} /></div>
-          {children}
-          <Sources list={sources} />
+        <div className={('aa ' + className).trim()}>
+          {/* --n: the longer the title, the smaller. */}
+          <header className="aa-top" style={{ '--n': typeof title === 'string' ? Math.max(title.length, 9) : 16 } as CSSProperties}>
+            {aimed(art)}
+            <h1>{title}</h1>{intro && <p>{intro}</p>}
+            {!(noButtons && noSpoilers) && <div className="aa-bar">{!noButtons && <YourButtons xbox={xboxName} />}{!noSpoilers && <SpoilerSwitch />}</div>}
+          </header>
+          <div className="aa-body">
+            {children}
+            <Sources list={sources} />
+            <Checked date={checked} />
+          </div>
         </div>
       </div>
     </Game.Provider>

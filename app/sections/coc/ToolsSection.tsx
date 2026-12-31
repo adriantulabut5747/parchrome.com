@@ -233,9 +233,6 @@ const SHARED = `
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    radial-gradient(50% 60% at 15% 70%, rgba(194, 59, 59, 0.09), rgba(194, 59, 59, 0) 70%),
-    linear-gradient(180deg, #0a0a0b 0%, #0d0e11 40%, #0b0c0e 100%);
 }
 .ptA svg, .ptB svg, .ptC svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ptA-say, .ptB-say, .ptC-say {

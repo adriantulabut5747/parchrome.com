@@ -148,6 +148,8 @@ html body .mln h3 { margin: 0; letter-spacing: 0; text-transform: none; color: #
 .mln-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; margin-bottom: 22px; }
 .mlf { display: block; font: 400 13px/1.45 'Sora', sans-serif; color: #b9bdc6; overflow-wrap: anywhere; }
 
+html body.mc-lobby :is(#ch-tools, #ch-worlds) { background: none; } /* over the old sheet's coloured bands */
+html body.mc-lobby .ml-hero.mlh { mask: linear-gradient(0deg, transparent, #000 28px); } /* the banner dissolves into the ground */
 /* ---------- tools: an inventory, the scene of the one you point at above it ---------- */
 .mlt { overflow: hidden; }
 .mlt-see { position: relative; isolation: isolate; height: clamp(360px, 36cqw, 500px); overflow: hidden; background: #0b0c0e; }

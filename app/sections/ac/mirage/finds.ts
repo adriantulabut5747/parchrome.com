@@ -2,9 +2,7 @@
 import type { Thing } from '../Finder';
 
 const Z = 'Zanj Uprising', A = 'Abbasid Knight', H = 'Hidden One';
-/** The first chest of a set gives the piece itself, the next two its upgrade plans, in any order. */
-const gives = (set: string): Thing['facts'] => [['You get', `${set}, or one of its two upgrade plans`]];
-const chest = (n: number, group: string, name: string, set: string, at: number, what: string, steps?: string[], rest: Partial<Thing> = {}): Thing => ({ id: `chest-${n}`, group, name, sub: set, at, what, steps, facts: gives(set), ...rest });
+const chest = (n: number, group: string, name: string, set: string, at: number, what: string, steps?: string[], rest: Partial<Thing> = {}): Thing => ({ id: `chest-${n}`, group, name, sub: set, at, what, steps, ...rest });
 export const CHESTS: Thing[] = [
   chest(1, 'Harbiyah', 'The ship at the harbor', Z + ' Outfit', 0, 'The chest is in the captain’s cabin, behind a maze of shelves.', ['Climb over the two stacked boxes on the right.', 'Push the shelf at the entrance all the way forward, toward the chest.', 'Pull the right shelf toward you, then take the left path and the path behind the right shelf.', 'Pull the next two shelves toward you.', 'Go back to the entrance. The way to the chest is open.'], { k: 'boat captain' }),
   chest(2, 'Harbiyah', 'Khurasan Gate Guardhouse', Z + ' Outfit', 60, 'On the roof, behind a gate. Come from the Round City side and jump from the rooftops to the wall.', ['Climb the boxes on the wall up to the roof.', 'Outside the gate, break the vases in the right corner.', 'Push the left shelf forward and leave the right one.', 'Throw a knife through the gap at the vase behind it. There is a spare knife at the gate.', 'Push the right shelf forward, break the last vases and slip through.']),
@@ -34,16 +32,16 @@ export const CHESTS: Thing[] = [
   chest(26, 'Wilderness', 'Southern Camp', H + ' Sword', 1354, 'In the open, with a few guards. The camp is south-east of the city.'),
   chest(27, 'Wilderness', 'Spymaster’s Camp', H + ' Sword', 1376, 'In a tree house. Jump over from the branch of the tree beside it.'),
   ...([[28, 'The left chest', 'The Samsaama', 2, 'dagger'], [29, 'The right chest', 'Shamshir-e Zomorrodnegar', 3, 'sword'], [30, 'The middle chest', 'Milad’s Outfit', 5, 'outfit']] as const).map(([n, name, get, shards, kind]): Thing => ({
-    id: `chest-${n}`, group: 'Hidden chamber', name, sub: get, at: 1398, what: `Under the Northern Oasis, the lake east of Anbar. Dive, and follow the tunnel to its end. This one costs ${shards} mysterious shards.`, facts: [['You get', `${get}, a ${kind}`.replace('a outfit', 'an outfit')], ['It costs', `${shards} shards`]], k: 'isu armor secret northern oasis shards ' + kind })),
+    id: `chest-${n}`, group: 'Hidden chamber', name, sub: get, at: 1398, what: `Under the Northern Oasis, the lake east of Anbar. Dive, and follow the tunnel to its end. This one costs ${shards} mysterious shards.`, k: 'isu armor secret northern oasis shards ' + kind })),
 ];
 
 const shard = (n: number, group: string, name: string, at: number, what: string): Thing => ({ id: `shard-${n}`, group, name, at, what });
 export const SHARDS: Thing[] = [
-  shard(1, 'Harbiyah', 'South of the viewpoint', 0, 'He walks with two guards, south of the Harbiyah viewpoint.'),
-  shard(2, 'Harbiyah', 'West of Damascus Gate', 27, 'He walks a little west of the gate.'),
-  shard(3, 'Abbasiyah', 'The Four Markets', 48, 'In a black robe, south-west of the market.'),
-  shard(4, 'Abbasiyah', 'By the bridge', 70, 'He stays near the bridge. The video shows which one.'),
-  shard(5, 'Karkh', 'House of the Poulterers', 92, 'He walks around the building with one guard.'),
+  shard(1, 'Harbiyah', 'South of the viewpoint', 0, 'Walks with two guards, south of the Harbiyah viewpoint.'),
+  shard(2, 'Harbiyah', 'West of Damascus Gate', 27, 'Walks a little west of the gate.'),
+  shard(3, 'Abbasiyah', 'The Four Markets', 48, 'Dressed in black, south-west of the market.'),
+  shard(4, 'Abbasiyah', 'By the bridge', 70, 'Stays near the bridge in the ring.'),
+  shard(5, 'Karkh', 'House of the Poulterers', 92, 'Walks around the building with one guard.'),
   shard(6, 'Karkh', 'Confiscation Warehouse', 114, 'In the streets north of the warehouse.'),
   shard(7, 'Round City', 'Basra Gate', 141, 'North-west of the gate.'),
   shard(8, 'Round City', 'Damascus Gate, inside the wall', 166, 'South-east of the gate.'),
@@ -51,12 +49,12 @@ export const SHARDS: Thing[] = [
   shard(10, 'Wilderness', 'Jarjaraya', 215, 'With two soldiers, most often in the south of the village.'),
 ];
 
-const enigma = (n: number, group: string, name: string, at: number, prize: string, what: string, find: string, rest: Partial<Thing> = {}): Thing => ({ id: `enigma-${n}`, group, name, sub: prize, at, what, facts: [['The prize', prize], ['The scroll is', find]], ...rest });
+const enigma = (n: number, group: string, name: string, at: number, prize: string, what: string, find: string, rest: Partial<Thing> = {}): Thing => ({ id: `enigma-${n}`, group, name, sub: prize, at, what, facts: [['Scroll', find]], ...rest });
 export const ENIGMAS: Thing[] = [
   enigma(1, 'Harbiyah', 'A Holy Hoard', 0, 'Tan Abbasid Knight dye', 'Go to the shore at the north-east corner of the Nestorian Monastery. Look in the grass between the big tree and the wrecked boat.', 'On a shelf on the ground floor of an open house, by the Prince’s Gate.'),
   enigma(2, 'Harbiyah', 'Left Behind', 59, 'Horned Lion Talisman', 'Go far west into the Wilderness, south of the Abandoned Village. Look by the river, at the small shed near the wooden docks and the net between two poles.', 'Upstairs in a locked house south of the Metal Factory. Pull down the scaffold on the balcony and climb in through the window behind it.'),
   enigma(3, 'Harbiyah', 'Find What I Stole!', 118, 'Black Zanj Uprising dye', 'Go north of The Four Markets, south of the Soap Boiler’s District. Look among the cushions inside the small wooden pavilion, under the big cloths.', 'Under a tent by the stone bridge, on the north bank, north of Damascus Gate Prison.'),
-  enigma(4, 'Abbasiyah', 'Delight by the Dome', 163, 'Mysterious Talisman', 'Go south-west of The Great Bimaristan, to the small stone pavilion in the park. Look in the pond beside it.', 'On a small table at the left of the mosque entrance, right below the viewpoint.'),
+  enigma(4, 'Abbasiyah', 'Delight by the Dome', 163, 'Mysterious Talisman', 'Go to the Dome of the Ass, east of The Great Bimaristan. In the park below it, look in the pond beside the small stone pavilion.', 'On a small table at the left of the mosque entrance, right below the viewpoint.'),
   enigma(5, 'Abbasiyah', 'A Challenge', 219, 'Black Rostam dye', 'Go to the water mill on the thin strip of land west of The Four Markets, where the river splits. Look in the heap of grain on the ground floor.', 'On a balcony south-east of the House of Wisdom, the one with plates on the wall.', { steps: ['The door is barred. Climb the mill and look through the window right of the door.', 'Throw a knife at the barred window on the other side.', 'Go around, climb in and drop down.'] }),
   enigma(6, 'Abbasiyah', 'The Gift', 296, 'Knight’s Talisman', 'Follow the river out of the city, near the Muhawwal Gate. Look on the south bank beside the wooden bridge.', 'On a small table in a roof garden, south-east of the Four Markets gate.'),
   enigma(7, 'Karkh', 'Solve This Problem Quickly For Me', 358, 'Gold Hidden One dye', 'Go to the burnt village in the Wilderness, north-east of the Palm Grove. Look on the ground behind the biggest house, near the skeletons.', 'On a bench on the roof of the Officer’s Club.'),

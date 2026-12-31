@@ -30,15 +30,15 @@ import { strip, TRIPLE_A } from './games';
 import { underPrefix, withBase } from './paths';
 import { LineIcon } from './Raw';
 import { useSaved } from './saved';
-import { dress } from './series';
 import './series.css';
+import { SeriesRow } from './SeriesRow';
 import { useShell } from './ShellContext';
 import { peekSubNav, type SubNav, type SubTab, type SubTile } from './subnav';
 
-interface SideItem { name: string; link?: string; icon: string; card?: { name?: string; tile?: string } }
+interface SideItem { name: string; link?: string; activePrefix?: string | string[]; icon: string; card?: { name?: string; tile?: string } }
 const sidebar = sidebarJson as unknown as { topBox: SideItem[]; games: SideItem[]; upcoming?: SideItem[]; tripleA: SideItem[] };
 
-const isActive = (item: SideItem, current: string) => underPrefix(current, item.link);
+const isActive = (item: SideItem, current: string) => underPrefix(current, item.activePrefix ?? item.link);
 
 /** "# Assassins Creed" (the drawer's old label) -> "Assassin's Creed IV Black Flag" */
 const aaaName = (g: SideItem) => g.card?.name || g.name.replace(/^#\s*/, '');
@@ -201,7 +201,6 @@ function SectionPanel({ sub, covered, back }: { sub: SubNav; covered: boolean; b
   const [shut, setShut] = useSaved<Record<string, boolean>>('pc-nav-shut', {});
   const [pins, setPins] = useSaved<string[]>('pc-nav-pins', []); // addresses, in the order they were pinned
   const [fresh, setFresh] = useState(''); // the one pinned just now slides in
-  const { className, style } = dress(sub.game);
   const navRef = useRef<HTMLElement>(null);
 
   // Open on the page you're on, if the list is taller than the panel.
@@ -285,7 +284,7 @@ function SectionPanel({ sub, covered, back }: { sub: SubNav; covered: boolean; b
   };
 
   return (
-    <aside className={'spanel' + (back ? ' is-peek' : '') + className} style={style} aria-label={(back ? 'Browsing ' : '') + sub.id.name} inert={covered}>
+    <aside className={'spanel' + (back ? ' is-peek' : '') + (sub.game ? ' in-series' : '')} aria-label={(back ? 'Browsing ' : '') + sub.id.name} inert={covered}>
       {back ? <>
         <button type="button" className="sp-back" onClick={back.go}>{CHEV}<span>Back to {back.from || 'all games'}</span></button>
         <a className="sp-art" href={withBase(sub.id.href)}>
@@ -295,11 +294,12 @@ function SectionPanel({ sub, covered, back }: { sub: SubNav; covered: boolean; b
         </a>
         <p className="sp-still">You're still on <b>{back.from || 'Home'}</b> until you pick a page.</p>
       </> : (
-        <a className="sp-id" href={withBase(sub.id.href)}>
+        <a className="sp-id" href={withBase(sub.trail[0]?.href ?? sub.id.href)}>
           {sub.game ? <img key={sub.game.id} src={strip(sub.id.href, sub.game)} alt="" decoding="async" /> : <Pic img={sub.id.img} svg={sub.id.svg} className="sp-id-pic" />}
           <span>{sub.id.name}{sub.game?.of && <small>{sub.game.of}</small>}</span>
         </a>
       )}
+      <SeriesRow nav={sub} />
       <nav ref={navRef} className="sp-nav" aria-label={sub.label}>
         {pinned.length > 0 && (
           <div className="sp-pinned" role="group" aria-label="Pinned pages">

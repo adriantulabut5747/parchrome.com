@@ -1,3 +1,3 @@
 export { loader } from '../aaa/page.server';
 export { meta, shouldRevalidate } from '../aaa/page';
-export { Wishes as default } from '~/sections/hk/Extra';
+export { Wishes as default } from '~/sections/hk/WishPage';

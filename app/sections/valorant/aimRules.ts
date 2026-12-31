@@ -1,15 +1,7 @@
 // The aim lab's rules, without a screen: what every task puts up, what a shot is worth and what a round says about someone's aim.
 // The six tasks follow the Aimlabs tasks of the same name. The points are ours, because Aimlabs doesn't publish its formula.
-export type TaskId = 'gridshot' | 'spidershot' | 'microshot' | 'sixshot' | 'strafetrack' | 'reflexshot';
-export interface Task { id: TaskId; name: string; trains: string; how: string }
-export const TASKS: Task[] = [
-  { id: 'gridshot', name: 'Gridshot', trains: 'Speed', how: 'Three big orbs are always up. Hit one and the next appears.' },
-  { id: 'spidershot', name: 'Spidershot', trains: 'Wide flicks', how: 'Hit the orb in the middle, flick to the one that appears, then come back.' },
-  { id: 'microshot', name: 'Microshot', trains: 'Tiny flicks', how: 'Tiny orbs right next to each other, for the last bit of every flick.' },
-  { id: 'sixshot', name: 'Sixshot', trains: 'Precision', how: 'Six small orbs, spread out. Take your time and land every shot.' },
-  { id: 'strafetrack', name: 'Strafetrack', trains: 'Tracking', how: 'Don’t shoot. Stay on the orb while it strafes until it is empty.' },
-  { id: 'reflexshot', name: 'Reflexshot', trains: 'Reaction', how: 'Wait for the orb, then shoot it as soon as you see it.' },
-];
+import type { TaskId } from './aimTasks';
+
 /** A round's seconds, the metres to the orbs, and how long one orb takes to empty in Strafetrack. */
 export const SECS = 60, FAR = 7, EMPTY = 1.6;
 

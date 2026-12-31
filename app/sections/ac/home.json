@@ -44,6 +44,7 @@
       ["Summer Game Fest trailer", "1:33", "U9EmVkQ5v54"]
     ],
     "photos": ["At the wheel of the Jackdaw", "Two ships at sunset", "Havana from the rooftops", "Coming up to an island", "A sunken wreck", "The harbour of Havana", "A dive into the fruit stall", "A pirate cove"],
+    "art": { "jackdaw-planner": 55, "board-games": 88, "checklist": 32, "legendary-ships": 82, "treasure-maps": 53, "weapons-and-outfits": 80, "art-and-fleet": 50, "officers-and-quests": 48, "mayan-stones": 40 },
     "sheet": [1088, 272],
     "cups": [
       ["Dilettante", 3.3, 2, 2, 64],
@@ -142,6 +143,7 @@
       ["Claws of Awaji trailer", "2:15", "Y5vIgUaPWZU"]
     ],
     "photos": ["Sunrise over the temple", "Yasuke rides along the lake", "A castle at sunset", "Naoe on a pine branch", "Naoe by the fire", "Yasuke fights in the snow", "Building the hideout", "Hiding under the floor"],
+    "art": { "builds": 42, "season-planner": 42, "hideout-planner": 34, "checklist": 94, "legendary-gear": 28, "castles-and-activities": 52, "kofun-and-puzzles": 100, "allies-and-romance": 8, "target-boards": 49 },
     "sheet": [1088, 340],
     "cups": [
       ["MOD Runner", 0.9, 2, 2, 64],
@@ -265,6 +267,7 @@
       ["Valley of Memory trailer", "1:50", "F3Ge-r7tc6M"]
     ],
     "photos": ["Baghdad by the river", "A fight in the round city", "A target on the red carpet", "The oasis of AlUla", "A leap from above", "Running through the canyon", "Swinging across the street", "The desert outfit"],
+    "art": { "weapons-and-outfits": 56, "checklist": 6, "gear-chests": 24, "enigmas": 26, "mysterious-shards": 56, "books-and-artifacts": 12, "stuck-quests": 58, "valley-of-memory": 61, "skills-and-tools": 30, "animus-sequences": 25 },
     "sheet": [1088, 272],
     "cups": [
       ["Playback", 2.2, 2, 2, 64],
@@ -374,6 +377,7 @@
       ["Cinematic premiere", "4:01", "rKjUAWlbTJk"]
     ],
     "photos": ["The longship on the river", "Northern lights over Norway", "A raid at night", "The ride inland", "A duel in the snow", "Sailing past the fjords", "Plans in the church", "Autumn hills"],
+    "art": { "legendary-gear": 50, "flyting": 88, "choices-and-romance": 28, "what-next": 17, "checklist": 22, "the-order": 16, "animals-and-bosses": 86, "stuck-puzzles": 14, "expansions-and-extras": 28 },
     "sheet": [1088, 408],
     "cups": [
       ["Cycle of Renewal", 0.1, 2, 2, 64],
@@ -516,6 +520,7 @@
       ["World reveal trailer", "2:05", "u7_Ucy3WUN8"]
     ],
     "photos": ["Athena over Athens", "A ride through the valley", "Fire on the water", "Words with Sokrates", "The view from the top", "A battle on the beach", "Watching the fleet", "Spartan kick"],
+    "art": { "cult-hunter": 30, "builds": 50, "level-and-money": 86, "choices": 30, "endings": 24, "checklist": 93, "weapons-and-armor": 20, "monsters": 64, "riddles-and-tombs": 54, "stuck-quests": 54, "expansions-and-extras": 50 },
     "sheet": [1088, 408],
     "cups": [
       ["Your Own Medicine", 3, 2, 2, 64],

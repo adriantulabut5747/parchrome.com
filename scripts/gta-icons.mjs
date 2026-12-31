@@ -1,6 +1,7 @@
-// Draws the GTA 5 pictures into public/aaa/gta-5/icons: small painted things on a 48px grid, lit from the top left, like
-// the Tekken ones (tekken-icons.mjs). They are committed. Usage: node scripts/gta-icons.mjs
+// Draws the GTA 5 pictures into public/aaa/gta-5/icons: small things on a 48px grid, in the silver of the menu set
+// (silver.mjs, aaa-icons.mjs) since Dec 28 2026: a colour named here only says how light a part is. They are committed. Usage: node scripts/gta-icons.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { silver } from './silver.mjs';
 const OUT = new URL('../public/aaa/gta-5/icons/', import.meta.url); mkdirSync(OUT, { recursive: true });
 const C = { iv: ['#fffaf2', '#cfc6b8'], wt: ['#ffffff', '#c9d2de'], st: ['#b4bcc9', '#5d6472'], ds: ['#545b69', '#2a2e38'], bk: ['#3a3f4a', '#16181d'], rd: ['#f4645c', '#a32428'], dr: ['#8a282b', '#481213'], gd: ['#ffdc85', '#c07f22'], gn: ['#7ddc8a', '#2b8a47'], dg: ['#2f7d46', '#123d22'], bl: ['#74c0ff', '#2468c9'], db: ['#2f62ad', '#132c57'], or: ['#ffb057', '#cf5a1c'], pu: ['#b18cff', '#5b34b8'], br: ['#c08a55', '#6b4120'], db2: ['#7a5330', '#3d2612'], pk: ['#ff9ac4', '#c03f79'], sk: ['#f0c39b', '#b57a4e'], cy: ['#b9fbff', '#2aa7c4'], ye: ['#fff27a', '#e0a512'] };
 const g = k => `url(#${k})`;
@@ -14,7 +15,6 @@ const plane = (body, wing) => p(wing, 'M4 24l3-1 12 1v4L5 27zM44 24l-3-1-12 1v4l
 
 const I = {
   // the menu
-  lobby: r('ds', 6, 16, 13, 26, 1) + r('bk', 19, 8, 12, 34, 1) + r('ds', 31, 20, 11, 22, 1) + [[9, 20], [14, 20], [9, 26], [14, 26], [9, 32], [22, 13], [26, 13], [22, 19], [26, 19], [22, 25], [34, 24], [38, 24], [38, 30], [34, 36]].map(([x, y]) => r('ye', x, y, 2.6, 3.4)).join('') + p('rd', 'M3 40h42v4H3z') + p('gn', 'M25 2v6h-1.500V2z'),
   map: p('gn', 'M4 9l13-4v34L4 43z') + p('iv', 'M17 5l14 5v34l-14-5z') + p('gn', 'M31 10l13-4v33l-13 5z') + p('bl', 'M4 30c5-1 8 2 13 1v8L4 43zM31 14c4 2 8-1 13 1v-9l-13 4z') + l('#8d8577', 'M20 32c3-6 7-3 8-10', 2, 'stroke-dasharray="3 4"') + p('rd', 'M27 4a7 7 0 0 1 7 7c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 7-7z') + c('iv', 27, 11, 2.7),
   tools: p('st', 'M39 5l4 4-7 7 1 5-23 23a4.200 4.200 0 0 1-6-6L31 15l-1-5z', 'opacity="0"') + p('st', 'M42 11a10 10 0 0 1-13 12L14 38a4.700 4.700 0 0 1-7-7l15-15A10 10 0 0 1 34 3l-6 6 1.500 6.500L36 17z') + c('#1a1c21', 10.500, 34.500, 2) + p('rd', 'M28 30l4-4 12 12a4 4 0 0 1-6 6L26 32z') + p('gd', 'M8 4l6 3 1 5 11 11-4 4L11 16l-5-1-3-6z'),
   guides: p('dr', 'M5 9c7-3 13-2 19 2v32c-6-4-12-5-19-2z') + p('dr', 'M43 9c-7-3-13-2-19 2v32c6-4 12-5 19-2z') + p('iv', 'M7 7c7-2 12-1 17 3v30c-5-4-10-5-17-3z') + p('wt', 'M41 7c-7-2-12-1-17 3v30c5-4 10-5 17-3z') + l('#9c9488', 'M11 14c4-1 6 0 9 2M11 20c4-1 6 0 9 2M11 26c4-1 6 0 9 2', 1.800) + p('rd', 'M31 5h6v15l-3-3-3 3z'),
@@ -43,6 +43,10 @@ const I = {
   run: p('rd', 'M6 20c3 2 6 1 8-3l5 5c5 5 11 7 19 8 4 .5 6 2 6 6H9c-4 0-6-3-5-7z') + p('iv', 'M4 34h41v3c0 2-1 3-3 3H8c-3 0-4-2-4-4z') + l('iv', 'M19 21l-3 3M23 25l-3 3M27.500 27.500L25 31', 2) + l('bl', 'M3 9h12M8 14h8M18 6h9', 2.500),
   swim: p('bl', 'M3 27c4-3 7-3 10.500 0s7 3 10.500 0 7-3 10.500 0 7 3 10.500 0v17H3z') + p('db', 'M3 35c4-3 7-3 10.500 0s7 3 10.500 0 7-3 10.500 0 7 3 10.500 0v9H3z') + c('sk', 35, 14, 5) + p('rd', 'M8 25l10-12 9 3-3-7 4-2 5 11-4 4-9-2-5 7c-3 2-5 0-7-2z'),
   jump: p('gn', 'M24 3l13 14h-8v11H19V17h-8z') + s('M24 3L11 17h8V8z', 0.35) + l('st', 'M12 33l24 3-24 4 24 4', 3.500) + r('ds', 9, 43, 30, 3, 1.500),
+  dumbbell: r('bk', 3, 16, 5, 16, 2) + r('st', 8, 11, 8, 26, 2.500) + r('iv', 16, 21, 16, 6, 1) + r('st', 32, 11, 8, 26, 2.500) + r('bk', 40, 16, 5, 16, 2),
+  tank: r('ds', 3, 29, 42, 12, 6) + [10, 19.300, 28.600, 38].map(x => c('st', x, 35, 3.600)).join('') + p('st', 'M9 21h30l4 8H5z') + r('iv', 13, 11, 18, 10, 3.500) + r('st', 30, 14, 17, 3.600, 1.500) + s('M13 14.500a3.500 3.500 0 0 1 3.500-3.500h11a3.500 3.500 0 0 1 3.500 3.500z', 0.3),
+  blade: p('iv', 'M43 5c2 10-4 18-15 26l-8-8C28 13 34 7 43 5z') + s('M43 5c-2 9-8 16-19 22l-4-4C28 13 34 7 43 5z', 0.3) + p('ds', 'M19.500 21.500l7.500 7.500-3 3-7.500-7.500z') + p('bk', 'M16 26l6 6-10 11a4.200 4.200 0 0 1-6-6z'),
+  jetpack: p('gd', 'M11.500 38h7L15 47zM29.500 38h7L33 47z') + r('bk', 18, 13, 12, 14, 2) + r('st', 8, 5, 14, 29, 6.500) + r('st', 26, 5, 14, 29, 6.500) + s('M12 8c2-2 4-2 5-1v24c-3 1-5 0-6-2zM30 8c2-2 4-2 5-1v24c-3 1-5 0-6-2z', 0.3) + r('ds', 10.500, 33, 9, 5, 1.500) + r('ds', 28.500, 33, 9, 5, 1.500) + l('#c8ccd4', 'M8 20H3v8M40 20h5v8', 2.500),
   parachute: p('rd', 'M3 22C3 11 12 4 24 4s21 7 21 18c-3-3-7-3-10 0-3-3-8-3-11 0-3-3-8-3-11 0-3-3-7-3-10 0z') + p('iv', 'M13 22C13 11 18 4 24 4s11 7 11 18c-3-3-8-3-11 0-3-3-8-3-11 0z') + p('rd', 'M20 20.500C20 11 21.500 4 24 4s4 7 4 16.500c-1.500 0-3 .5-4 1.500-1-1-2.500-1.500-4-1.500z') + l('#c8ccd4', 'M4 23l18 15M44 23L26 38M14 23l9 15M34 23l-9 15', 1.300) + p('ds', 'M20 37h8v8h-8z'),
   fall: p('wt', 'M10 16a6 6 0 0 1 1-12 9 9 0 0 1 17-1 7 7 0 0 1 8 13z') + p('rd', 'M19 20h10v11h8L24 45 11 31h8z') + s('M19 20h3v13h-9l-2-2h8z', 0.3),
   drunk: p('dg', 'M18 3h12v10c0 3 5 5 5 11v18a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3V24c0-6 5-8 5-11z') + r('gd', 17, 2, 14, 5, 1) + r('iv', 13, 25, 22, 13) + p('rd', 'M17 28h14v7H17z') + s('M18 13v3c-1 2-3 4-3 8v18l1 1V24c0-5 4-6 4-11V8h-2z', 0.35),
@@ -93,7 +97,6 @@ const I = {
   'gold-medals': p('gd', 'M12 4h24v11c0 9-5 14-12 14S12 24 12 15z') + `<path d="M12 8H5c0 8 3 12 9 13M36 8h7c0 8-3 12-9 13" fill="none" stroke="url(#gd)" stroke-width="3.500"/>` + s('M14 6h5v9c0 5 2 9 4 11-6-1-9-5-9-11z', 0.4) + p('gd', 'M21 28h6v7h-6z') + r('br', 13, 35, 22, 9, 1.500) + r('gd', 17, 38, 14, 3, 0.500) + star('iv', 24, 14, 6),
   achievements: p('gd', 'M24 2l6 5 8-1 1 8 6 5-4 7 2 8-8 2-4 7-7-3-7 3-4-7-8-2 2-8-4-7 6-5 1-8 8 1z') + c('dg', 24, 23, 13.500) + star('ye', 24, 22.500, 10),
   epsilon: p('bl', 'M24 3l21 38H3z') + p('db', 'M24 3v38H3z', 'opacity=".45"') + p('iv', 'M31 18H18v17h13v-4h-9v-3h7v-4h-7v-2h9z') + l('ye', 'M24 45h.01M8 45h.01M40 45h.01', 0.010),
-  'coming-back': c('bk', 24, 25, 19) + `<path d="M11 16a16 16 0 1 1-3 9" fill="none" stroke="url(#bl)" stroke-width="5.500" stroke-linecap="round"/>` + p('bl', 'M3 9l15 1-8 13z') + l('iv', 'M24 16v9l7 4', 3.600),
   // finds and gear
   part: p('st', 'M8 30c0-10 7-19 16-19s16 9 16 19l4 4c-8 6-32 6-40 0z') + p('ds', 'M4 34c8 6 32 6 40 0-2 7-10 9-20 9S6 41 4 34z') + c('gn', 24, 24, 6.500) + c('#eaffd9', 22, 22, 2.200) + c('gd', 11, 33, 2) + c('gd', 24, 35.500, 2) + c('gd', 37, 33, 2) + l('gn', 'M24 3v4M12 6l2 4M36 6l-2 4', 2.600),
   scrap: p('gd', 'M8 5l6 2 6-3 7 3 6-3 7 4-2 9 3 8-3 8 1 8-7 2-6-3-7 4-7-3-6 1 1-10-3-8 3-8z') + p('iv', 'M10 7l5 1.500 5.500-2.500 6.500 3 6-3 5 3-2 8 3 8-3 8 1 6-5 1-6-3-7 4-6.500-3-4.500 1 1-9-3-8 3-8z') + l('#7a6a52', 'M15 15h16M15 21h19M14 27h16M15 33h11', 2),
@@ -183,5 +186,5 @@ const I = {
   wheel: c('bk', 24, 24, 21) + c('st', 24, 24, 14) + c('ds', 24, 24, 11) + l('st', 'M24 24V12M24 24l11-4M24 24l7 10M24 24l-7 10M24 24l-11-4', 3.500) + c('rd', 24, 24, 3.500),
   chop: p('bk', 'M9 13l5-9 6 6h8l6-6 5 9v10c0 8-6 13-15 13S9 31 9 23z') + p('br', 'M17 24c2-4 12-4 14 0 1 7-3 11-7 11s-8-4-7-11z') + e('#050506', 24, 25, 3.600, 2.500) + c('or', 17, 18, 2.200) + c('or', 31, 18, 2.200) + r('rd', 13, 35, 22, 5, 2) + star('gd', 24, 41, 4.500),
 };
-for (const [name, body] of Object.entries(I)) writeFileSync(new URL(name + '.svg', OUT), `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><defs>${defs(body)}</defs>${body}</svg>`);
+for (const [name, body] of Object.entries(I)) writeFileSync(new URL(name + '.svg', OUT), `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">${silver(`<defs>${defs(body)}</defs>${body}`)}</svg>`);
 console.log(Object.keys(I).length + ' pictures in public/aaa/gta-5/icons');

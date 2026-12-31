@@ -9,7 +9,7 @@ import { useGame } from './store';
 import { Icon, Key, Mark, to } from './ui';
 
 export interface HeroProps {
-  /** Over the title: the switch of a page with two games (<GameTabs>). */ top?: ReactNode;
+  /** Over the title. */ top?: ReactNode;
   /** Two lines, the second one red: "Grand Theft" and "Auto V". */ name: string; red: string; text: ReactNode;
   /** A dark picture over the whole banner, 1920 wide, and one for phones (4:3). */ art: string; phone?: string; /** Where the art is kept in view: "70% 30%". */ at?: string;
   /** The first one is grey, the second red: ["Open the map", "/gta-5/map"]. */ keys: readonly (readonly [name: string, href: string])[];
@@ -37,10 +37,11 @@ export function Hero({ top, name, red, text, art, phone, at, keys, pics = [], cr
   );
 }
 
-/** The pages of one group of this game's menu, straight from game-nav.json: icon, name, one line. */
-export function ToolIndex({ group, skip = [] }: { group: string; skip?: readonly string[] }) {
+/** The pages of one group of this game's menu, straight from game-nav.json: icon, name, one line. With `art`, a folder with a picture of each page, they are picture cards. */
+export function ToolIndex({ group, skip = [], art }: { group: string; skip?: readonly string[]; art?: string }) {
   const pages = (gameNav[useGame()]?.groups ?? []).find(g => g.name === group)?.pages.filter(p => p.link && !p.soon && !skip.includes(p.link)) ?? [];
-  return <ol className="aa-index">{pages.map(p => <li key={p.link}><a {...to(p.link!)}><Mark svg={p.icon} className="aa-index-i" /><b>{p.name}</b><span>{p.sub}</span><Icon n="go" /></a></li>)}</ol>;
+  if (art) return <GuideCards guides={pages.map(p => ({ href: p.link!, title: p.name, sub: p.sub, img: `${art}${p.link!.split('/').filter(Boolean).pop()}.webp` }))} />;
+  return <ol className="aa-index">{pages.map(p => <li key={p.link}><a {...to(p.link!)}><Mark src={p.icon} className="aa-index-i" /><b>{p.name}</b><span>{p.sub}</span><Icon n="go" /></a></li>)}</ol>;
 }
 
 /** Which page of the menu this is: /elden-ring/archive/ is "Archive". */

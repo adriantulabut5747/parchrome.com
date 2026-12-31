@@ -1,100 +1,71 @@
-// Legends solved: every Mythic Tale, its clue matched to the real spot, where it starts, each step and the reward.
-import { Btn, mapLink, Missable, PuzzleCard, Section, type Puzzle } from '~/sections/aaa';
-import { ART, GOT, GotPage, sources } from '../core';
+// Mythic Tales: every one with pictures of its places, what its clue points to, each step and the reward.
+import type { ReactNode } from 'react';
+import { Btn, Icon, mapLink, Section, to } from '~/sections/aaa';
+import { ART, GOT, GotPage, HOME, sources } from '../core';
 import SRC from '../data/sources.json';
 import { VIDEO } from '../data/videos';
+import { Rows, type Row } from '../Rows';
 
-const pin = (id: string) => mapLink(GOT, 'mythic-' + id);
-const TSUSHIMA: Puzzle[] = [
-  { id: 'mythic-the-heavenly-strike', title: 'The Heavenly Strike', map: pin('the-heavenly-strike'),
-    answer: <>The painting in the watchtower is the dueling ring at <b>Shigenori’s Rest</b> on the Komatsu coast. The white leaves on the table lead to the white-tree grove near Shigenori’s Peak.</>,
-    landmark: 'A biwa player at a crossroads in Komatsu, a little south of River Falls Bridge.', needs: 'Act 1, after a few story missions.',
-    gets: <>Heavenly Strike: <Btn ps="triangle+circle" pc="Shown_in_game" />, 1 Resolve. A fast slash that can’t be blocked and hits staggered enemies hard. Plus a sword kit.</>,
-    steps: [
-      'Hear the tale at the crossroads, then ride north to the bridge and find the crying woman under it. She names the killer, Yasuhira Koga.',
-      'Follow the horse tracks north (left at the fork) to a small Mongol camp and clear it.',
-      'Search the watchtower: the painting shows a dueling ring, and there are white leaves on the table.',
-      'Find the grove of white-leafed trees on the road south of Shigenori’s Peak and free the peasant there.',
-      'Ride to Shigenori’s Rest: cross the fallen log, squeeze through the rocks and clear the Mongols in the tall grass.',
-      ['Duel Yasuhira', 'When he sheathes his sword, don’t swing. Sidestep the draw-slash once, then hit back at once. When the blades lock at the end, press the Heavenly Strike.'],
-    ] },
-  { id: 'mythic-the-curse-of-uchitsune', title: 'The Curse of Uchitsune', map: pin('the-curse-of-uchitsune'), video: VIDEO.uchitsune,
-    answer: <>The first painting is the <b>blue-flowered island off the Hiyoshi coast</b>. The second is a <b>blue-flowered mountain west of Hiyoshi Springs</b>, where the grave grotto holds the bow.</>,
-    landmark: 'The musician at Hiyoshi Springs.', needs: 'Act 1, after the opening tales of Lady Masako, Ryuzo and Sensei Ishikawa.',
-    gets: 'The Longbow, with explosive arrows. It reaches far and hits hard.',
-    steps: [
-      'Follow blue flowers along the Hiyoshi coast to a rocky mound and squeeze into Uchitsune’s Tomb.',
-      'Look at the painting on the pole: an island ringed by blue flowers. Leave by the far crack.',
-      'Swim to that island and take the second painting from the cave at its foot.',
-      'Follow the blue flowers up the mountain it shows to a grotto of graves.',
-      ['Take the bow and fight the Tengu Demon', 'He hits fast with moves you can’t block. Parry or sidestep, answer with quick light attacks, and roll away when he charges.'],
-    ] },
-  { id: 'mythic-the-legend-of-tadayori', title: 'The Legend of Tadayori', map: pin('the-legend-of-tadayori'), video: VIDEO.tadayori,
-    answer: <>The map at the Violet Crown points to <b>Tadayori’s Rest in Houren’s Pasture</b>: a lamp at the foot of the purple-flowered mountain marks the gap. The guardian’s riddle points to the <b>clifftop memorial above Azamo Bay</b>.</>,
-    landmark: 'Yamato tells it in Azamo.', needs: 'Act 1.',
-    gets: 'Tadayori’s Armor: more bow damage, faster draw and more time to aim. Not the Longbow, which comes from Uchitsune.',
-    lose: { title: 'Yamato can die here', before: 'his skull icon runs out at the memorial', text: 'If a skull shows over him, rush in. The tale fails if he dies, and you reload.' },
-    steps: [
-      'Follow the violet flowers in northern Azamo up to the Violet Crown and read the map in the box.',
-      'Crawl in beside the lamp at Houren’s Pasture to Tadayori’s Rest and look at the two graves.',
-      ['Duel Kaede, the guardian', 'Parry the first hits of her strings and punish. When she sheathes, sidestep and counter.'],
-      'Go to the peak above Azamo Bay, free Yamato, move the memorial stone for the armor and hold off the Mongols with the bow.',
-    ] },
-];
-const TOYOTAMA: Puzzle[] = [
-  { id: 'mythic-the-six-blades-of-kojiro', title: 'The Six Blades of Kojiro', map: pin('the-six-blades-of-kojiro'),
-    answer: <>No riddle: <b>five duels appear on the map</b> in any order, then Kojiro waits behind the giant Buddha at <b>Omi Monastery</b>, through a rock gap to the right.</>,
-    landmark: 'The ground floor of Lady Sanjo’s house at Umugi Cove.', needs: 'Act 2.',
-    gets: 'Kensei Armor: more Resolve from fights, and Ghost weapons hit harder.',
-    steps: ['Hear the warning in Umugi Cove: six straw-hat ronin are hunting you.', 'Win the five duels marked on the map.', 'Go back to Yamato, then to Omi Monastery.',
-      ['Duel Kojiro', 'Fast and pushy. Parry his quick strings, never swing while he sheathes, dodge the draw-strike and counter.']] },
-  { id: 'mythic-the-unbreakable-gosaku', title: 'The Unbreakable Gosaku', map: pin('the-unbreakable-gosaku'),
-    answer: <>Free the six farmsteads marked with farm icons: <b>Aoi, Kuta, Ohama and Yagata</b> in Izuhara, <b>Koshimizu and Iijima</b> in Toyotama. Each gives a key. The keys open the stone gate on the marked hill in Akashima.</>,
-    landmark: 'Akashima Village, on its southeast side.', needs: 'Act 2, from its first hours.',
-    gets: 'Gosaku’s Armor: more stagger damage, and killing a staggered enemy heals you.',
-    steps: ['Hear the story in Akashima Village.', 'Free the six farmsteads and take a key from each.', 'Beat the ambush on the hill, open the gate, climb to the top and open the chest.'] },
-  { id: 'mythic-the-spirit-of-yarikawa-s-vengeance', title: 'The Spirit of Yarikawa’s Vengeance', map: pin('the-spirit-of-yarikawa-s-vengeance'),
-    answer: <>Follow the <b>white smoke</b> around Old Yarikawa: each column has a scroll. The last scroll sends you to the <b>Garden of the Gods</b>, the field full of fireflies in the southeast.</>,
-    landmark: 'A crowd around the musician in Yarikawa, west of the Rebels’ Last Stand.', needs: 'Act 2.',
-    gets: <>Dance of Wrath: <Btn ps="L1+R1" pc="Shown_in_game" />, 3 Resolve. Three heavy strikes that can’t be blocked, each aimed with the stick.</>,
-    steps: ['Find the white smoke by the bridge in the northwest and take the scroll.', 'Break open the cage at the burning camp to the southwest, then follow the next smoke.', 'Follow Heitaro to a grave, then the sound of fighting west to a house.', 'Read the last scroll at the north edge.',
-      ['Duel the spirit in the Garden of the Gods', 'Parry early in her strings. At low health the game asks for Dance of Wrath to finish.']] },
-];
-const KAMIAGATA: Puzzle[] = [
-  { id: 'mythic-the-undying-flame', title: 'The Undying Flame', map: pin('the-undying-flame'), video: VIDEO.flame,
-    answer: <>No painting: <b>the campfires up Mount Jogaku are the path</b>. Warm up at each one before the cold gets you, and light the dark ones.</>,
-    landmark: 'The foot of Mount Jogaku.', needs: 'Act 3, once the Jogaku Temple area opens.',
-    gets: 'Way of the Flame: Jin coats his sword in incendiary oil and sets enemies alight. Plus a sword kit.',
-    steps: ['Climb from fire to fire. Shoot the wolves before they reach you.', 'Grapple across the gaps and slip past the bear near the top.', ['Duel Bettomaru at the dojo', 'His burning sword can’t be blocked. Keep your distance and roll; parry once the flame goes out.']] },
-];
-const IKI: Puzzle[] = [
-  { id: 'mythic-the-legend-of-black-hand-riku', title: 'The Legend of Black Hand Riku', map: pin('the-legend-of-black-hand-riku'), video: VIDEO.riku,
-    answer: <>Wait at Minato’s fire until night: the moon lights the water. <b>Drop from the cliffs on the northeast coast into the glowing sea</b> and swim north to the cave.</>,
-    landmark: 'Kashira at Fune’s Refuge, the raiders’ hideout. Iki has storytellers, not a musician.', needs: 'The Iki tale A Raider’s Return.',
-    gets: 'Sarugami Armor: a wider perfect parry and dodge, and a strong counter after each one.',
-    steps: ['Free Minato on Mount Takenotsuji: the shaman first, then the archers.', 'Light the cave’s braziers with fire arrows and pull the barricades down with the grapple.', ['Duel Riku in the dark', 'He chains attacks, so one dodge may not be enough. Attack only when a string ends.']] },
-  { id: 'mythic-the-legacy-of-kazumasa-sakai', title: 'The Legacy of Kazumasa Sakai', map: pin('the-legacy-of-kazumasa-sakai'), video: VIDEO.kazumasa,
-    answer: <>The armor is on the <b>easternmost wreck in Zasho Bay</b>, the one with the Sakai flag, sitting on the rocks.</>,
-    landmark: 'Jiro at the Sheltered Campsite on the east shore by Zasho Bay. Take off the Sakai Clan Armor first, or the villagers run.', needs: 'Found in the open world on Iki.',
-    gets: 'Sakai Horse Armor: a stronger charge, and you fall less when your horse is hit.',
-    steps: ['Listen at the fire, get thrown out, then crawl under the wreck on the left to overhear the rest.', 'Climb across the wrecks: pull masts down and roll a hull with the grapple; jump just after a wave breaks.', 'Take the armor and charge through the Mongols on horseback.'] },
-];
+const w = (set: string) => `${HOME}/tools/armor?want=${set}`;
+interface Tale extends Omit<Row, 'facts' | 'group'> { needs: string; gets: ReactNode; /** Its armor set, on the armor page. */ set?: string }
+const list = (group: string, tales: readonly Tale[]): Row[] => tales.map(({ needs, gets, set, ...t }) => ({
+  ...t, group, facts: [['You get', gets], ['Opens', needs]],
+  more: <p className="got-links">{set && <a {...to(w(set))}>The armor and its numbers<Icon n="go" /></a>}<a {...to(mapLink(GOT, t.id))}>The start on our map<Icon n="go" /></a></p>,
+}));
 
-const SOURCES = sources(SRC.mythic);
-
-const List = ({ list }: { list: Puzzle[] }) => <div className="got-puz">{list.map((p, i) => <PuzzleCard key={p.id} shot={p.id} {...p} n={i + 1} tick />)}</div>;
+const TALES: readonly Row[] = [
+  ...list('Izuhara', [
+    { id: 'mythic-the-heavenly-strike', name: 'The Heavenly Strike', sub: 'Starts at a crossroads in Komatsu, a little south of River Falls Bridge',
+      what: <>The painting shows the dueling ring at <b>Shigenori’s Rest</b> on the coast. The white leaves come from the <b>white tree by Shigenori’s Peak</b>.</>,
+      needs: 'Act 1, after a few story missions', gets: <>Heavenly Strike, <Btn ps="triangle+circle" pc="Shown_in_game" /> for 1 Resolve: a fast slash nobody can block. And a sword kit</>,
+      steps: ['Talk to the crying woman under the bridge, then follow the horse tracks with her. Go left at the fork.', 'Clear the camp and search the watchtower. Look at the painting and the white leaves on the table.', 'Take the road south from Shigenori’s Peak to the white tree and free the peasant at the house.',
+        'Ride southwest, cross the fallen tree and clear the Mongols at Shigenori’s Rest.', 'Beat Yasuhira Koga. When he puts his sword away, step aside once and hit back. Use the Heavenly Strike when the game asks for it.'] },
+    { id: 'mythic-the-curse-of-uchitsune', name: 'The Curse of Uchitsune', sub: 'Starts at Hiyoshi Springs', at: VIDEO.uchitsune,
+      what: <>The first painting is the <b>island off the Hiyoshi coast</b>, north of Mending Rock Shrine. The second is the <b>mountain above Yoichi’s Slope</b>. Look for blue flowers at both.</>,
+      needs: 'Act 1, after the first tales of Lady Masako, Ryuzo and Sensei Ishikawa', gets: 'The Longbow. It hits harder and further than the half bow, but it draws slowly and you can’t crouch while you aim',
+      steps: ['Go east from the springs and follow the blue flowers to a tomb in the rocks. Squeeze in.', 'Look at the painting on the pole, then leave through the gap on the far side.', 'Go north along the coast, swim to the island and take the second painting out of its cave.', 'Go southwest and follow blue flowers up the mountain to the grotto.', 'Take the bow and beat the Tengu Demon. Step aside when he rushes at you, then answer with quick hits.'] },
+    { id: 'mythic-the-legend-of-tadayori', name: 'The Legend of Tadayori', sub: 'Starts in Azamo, east of Kishi Village', at: VIDEO.tadayori, set: 'tadayori',
+      what: <>The map points to <b>Tadayori’s Rest in Houren’s Pasture</b>. The riddle on the graves points to the <b>memorial on the cliff above Azamo Bay</b>.</>,
+      needs: 'Act 1, after the first tales of Lady Masako, Ryuzo and Sensei Ishikawa', gets: 'Tadayori’s Armor, the set for the bow', warn: ['Yamato can die at the end', 'If a skull shows over him, help him first. If he dies, you only go back to the last save.'],
+      steps: ['Follow the violet flowers in the north of Azamo up to the Violet Crown and read the map in the box.', 'Ride north to Houren’s Pasture. At the foot of the mountain, crawl through the hole to the left of the lamp.', 'Look at the graves and beat Kaede. When she lifts her sword with one hand on the blade, step aside.', 'Ride to Azamo Bay. Before the gate, go right and climb the cliff, then free Yamato.', 'Take the armor from behind the statue and hold the Mongols off with your bow.'] },
+  ]),
+  ...list('Toyotama', [
+    { id: 'mythic-the-six-blades-of-kojiro', name: 'The Six Blades of Kojiro', sub: 'Starts at Umugi Cove, in Lady Sanjo’s house', set: 'kensei',
+      what: <>No riddle. <b>Five duels appear on your map</b>, in any order. Four torn banners mark each place. Then Kojiro waits at <b>Omi Monastery</b>.</>,
+      needs: 'Act 2, after A New Horizon', gets: 'Kensei Armor, the set for ghost weapons',
+      steps: ['Hear the tale at Umugi Cove.', 'Win the five duels. Fill your Resolve on some Mongols before each one.', 'Go back to Umugi Cove and talk to Yamato again.', 'At Omi Monastery, stand before the great Buddha, go right and squeeze through the gap in the rocks.', 'Beat Kojiro. Let him swing first, hit two or three times and step back. Never swing while he puts his sword away.'] },
+    { id: 'mythic-the-unbreakable-gosaku', name: 'The Unbreakable Gosaku', sub: 'Starts at the south entrance of Akashima Village', set: 'gosaku',
+      what: <>Six farmsteads each hold a key. In Izuhara: <b>Aoi, Kuta, Ohama and Yagata</b>. In Toyotama: <b>Koshimizu and Iijima</b>. If you freed some before, you already have those keys.</>,
+      needs: 'Act 2, after A New Horizon', gets: 'Gosaku’s Armor, which breaks guards and heals you. And a sword kit',
+      steps: ['Hear the tale in Akashima.', 'Free all six farmsteads. Stay hidden: the Mongols only hurt the farmers once they see you.', 'Follow the wind to the hill in Akashima and beat the ambush.', 'Open the stone gate with the keys, climb up with the grapple and open the chest.'] },
+    { id: 'mythic-the-spirit-of-yarikawa-s-vengeance', name: 'The Spirit of Yarikawa’s Vengeance', sub: 'Starts in Yarikawa, west of the Rebels’ Last Stand',
+      what: <>Follow the <b>white smoke</b>: every column has a scroll. The last one sends you to the <b>Garden of the Gods</b>, a hill full of fireflies in the southeast.</>,
+      needs: 'Act 2', gets: <>Dance of Wrath, <Btn ps="L1+R1" pc="Shown_in_game" /> for 3 Resolve: three hits nobody can block, on three enemies</>,
+      steps: ['Take the first scroll from the rock near the bridge in the northwest of Old Yarikawa.', 'Go to the Mongol camp in the southwest and open the cage.', 'Take the next scroll further southwest, then follow Heitaro from the refugee camp to a grave.', 'Go west to the house where you hear fighting. Enter at the back and look at everything inside.', 'Take the scroll north of the house, then go to the fireflies.', 'Beat the spirit. When she puts her sword away, hit her at once. At the end the game asks for Dance of Wrath.'] },
+  ]),
+  ...list('Kamiagata', [
+    { id: 'mythic-the-undying-flame', name: 'The Undying Flame', sub: 'Starts at the foot of Mount Jogaku', at: VIDEO.flame,
+      what: <>No riddle. <b>The campfires show you the way up.</b> The cold hurts you between them, so warm up at each one.</>,
+      needs: 'Act 3', gets: 'Way of the Flame: you set your sword on fire. And a sword kit', warn: ['The cold kills you', 'If the edges of the screen freeze, run to the next fire. Don’t stop to fight.'],
+      steps: ['Go west to the ledges and warm up at the first fire.', 'Go right, over the bridge. Shoot the two wolves first.', 'Use the grapple on the branch, and light the fires that are out.', 'Go around the bear near the top. The dojo is right behind it.', 'Beat Bettomaru. While his sword burns, stay away and roll. When the game asks you to, light your own.'] },
+  ]),
+  ...list('Iki Island', [
+    { id: 'mythic-the-legend-of-black-hand-riku', name: 'The Legend of Black Hand Riku', sub: 'Starts at Fune’s Refuge, the raiders’ hideout', at: VIDEO.riku, set: 'sarugami',
+      what: <>Rest at Minato’s fire until it is night. Then <b>drop into the glowing water</b> below Thunderhead Cliffs, on the northeast coast.</>,
+      needs: 'After the tale A Raider’s Return', gets: 'Sarugami Armor, for perfect parries',
+      steps: ['Hear the tale from Kashira.', 'Free Minato on Mount Takenotsuji. Kill the shaman first, then the archers.', 'Rest at her fire, go east to the cliffs and dive in. Swim into the cave.', 'Light the braziers with fire arrows and pull the barricades down with the grapple.', 'Beat Riku. He links his hits, so dodge twice and strike only when he stops. His crew waits outside.'] },
+    { id: 'mythic-the-legacy-of-kazumasa-sakai', name: 'The Legacy of Kazumasa Sakai', sub: 'Starts at the Sheltered Campsite on the east shore', at: VIDEO.kazumasa, set: 'horse',
+      what: <>The armor is in <b>the last wreck in Zasho Bay</b>, the one with the Sakai flag.</>,
+      needs: 'After the tale A Raider’s Return. Take the Sakai Clan Armor off first, or the villagers run', gets: 'Sakai Horse Armor, for a stronger charge',
+      steps: ['Listen at the fire. They throw you out, so crawl back in under the wreck and hear the rest.', 'Climb the back of the wreck on the far left and go to its bow. A rope leads up to the next mast.', 'Go from mast to mast. Where a mast stands in the way, pull it down with the grapple.', 'Swim through the gap in the wreck, turn left and pull the loose piece out of the big hull.', 'Swing over the last three masts and take the armor.', 'Put it on your horse and charge through the Mongols on the beach.'] },
+  ]),
+];
 
 export function MythicTales() {
   return (
-    <GotPage title="Legends solved" art={ART('lilies')} intro="Every Mythic Tale on Tsushima and Iki: what the clue really points to, where it starts, each step and what you earn." sources={SOURCES}>
-      <Section id="how" title="How a Mythic Tale works" sub="Answer first on every card. Tick a tale when it is done; the tick stays on this device.">
-        <Missable title="No Mythic Tale can be lost for good">Each one stays open after the story ends. Only Yamato’s life in Tadayori’s tale can fail, and that just means a reload.</Missable>
-      </Section>
-      <Section id="izuhara" title="Izuhara" sub="Act 1. Three tales, and the Longbow is one of them."><List list={TSUSHIMA} /></Section>
-      <Section id="toyotama" title="Toyotama" sub="Act 2. Three tales."><List list={TOYOTAMA} /></Section>
-      <Section id="kamiagata" title="Kamiagata" sub="Act 3. One tale, up a frozen mountain."><List list={KAMIAGATA} /></Section>
-      <Section id="iki" title="Iki Island" sub="Two tales told by storytellers.">
-        <List list={IKI} />
+    <GotPage title="Mythic Tales" art={ART('mythic-tales')} checked="2026-12-30" noSpoilers intro="All nine, with pictures of the places the paintings and riddles mean, every step and what you get." sources={sources(SRC.mythic)}>
+      <Section id="tales" title="All nine tales" sub="You can’t lose any of them. They all stay open after the story.">
+        <Rows tall list={TALES} what="tales" tick="Done" watch="Watch the whole tale" lines={{ Izuhara: 'Act 1. The musician Yamato tells them. Look for the blue mark on your map.', Toyotama: 'Act 2, once the story takes you north.', Kamiagata: 'Act 3.', 'Iki Island': 'You need the Iki Island expansion. The Director’s Cut has it.' }} />
       </Section>
     </GotPage>
   );

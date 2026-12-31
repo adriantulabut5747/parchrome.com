@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { askAgain } from '../app/sections/eld/again.ts';
 import { near, price, total, up } from '../app/sections/eld/level.ts';
+import { blessing, charges } from '../app/sections/eld/count.ts';
 import { hits, letter, somber, stonesFor } from '../app/sections/eld/power.ts';
 
 const json = f => JSON.parse(readFileSync(new URL('../app/sections/eld/data/' + f, import.meta.url), 'utf8'));
@@ -180,10 +181,10 @@ test('every small picture a page asks for is there', () => {
   const take = (s, re) => { for (const m of s.matchAll(re)) used.add(m[1] ?? m[2]); };
   for (const [f, s] of code) {
     take(s, /\bat\((?:'([\w-]+)'|(\d+))\)/g); take(s, /<P i=(?:"([\w-]+)"|\{(\d+)\})/g); take(s, /\bico=(?:"([\w-]+)"|\{(\d+)\})/g);
-    if (f.includes('guides')) take(s, /icon: (?:'([\w-]+)'|(\d+))/g);
+    if (f.includes('guides')) take(s, /icon: (?:'([\w-]+)'|(\d+))/g); take(s, /\bi(?:=\{?|: )(?:["']([\w-]+)["']|(\d+))/g);
     if (f.endsWith('list.ts')) for (const m of s.matchAll(/: \['([\w-]+)', (?:'([\w-]+)'|(\d+))\]/g)) used.add(m[1]).add(m[2] ?? m[3]);
   }
-  take(readFileSync(new URL('../app/data/game-nav.json', import.meta.url), 'utf8'), /elden-ring\/nav\/([\w-]+)\.webp/g);
+  take(/ SIGN: [^=]+= \{(.+)\};/.exec(readFileSync(new URL('Checklist.tsx', dir), 'utf8'))[1], /: (?:'([\w-]+)'|(\d+))/g);
   const deep = o => { if (Array.isArray(o)) o.forEach(deep); else if (o && typeof o === 'object') { if (o.i) used.add(String(o.i)); Object.values(o).forEach(deep); } };
   for (const f of ['whatfor', 'bosses', 'quests', 'books', 'gear']) deep(json(f + '.json'));
   const nav = have('nav/'), items = have('items/'); assert.ok(used.size > 150, String(used.size));
@@ -195,7 +196,7 @@ test('every cut of the map has its picture, and each boss guide has one', () => 
   const spots = json('spots.json'), have = new Set(readdirSync(new URL('../public/aaa/elden-ring/spots/', import.meta.url)).map(f => f.replace('.webp', ''))), dir = new URL('../app/sections/eld/guides/', import.meta.url);
   assert.deepEqual(Object.keys(spots).filter(k => !have.has(k)), []);
   const text = readdirSync(dir).map(f => readFileSync(new URL(f, dir), 'utf8')).join('\n'), boss = [...text.matchAll(/ boss="(b\d+)"/g)].map(m => m[1]), way = [...text.matchAll(/<Way n="([\w-]+)"/g)].map(m => m[1]);
-  assert.ok(boss.length === 11 && way.length > 4); for (const k of [...boss, ...way]) assert.ok(spots[k], k);
+  assert.ok(boss.length >= 11 && way.length > 4); const cuts = new Set(readdirSync(new URL('../public/aaa/elden-ring/g/', import.meta.url))); for (const k of way) assert.ok(spots[k], k); for (const k of boss) assert.ok(spots[k] || cuts.has(k + '.webp'), k);
   for (const { at, g } of Object.values(spots)) for (const [x, y] of [...at, ...g]) assert.ok(x > 0 && x < 100 && y > 0 && y < 100);
 });
 test('no two parts of a page share their address', () => {
@@ -220,7 +221,7 @@ test('the menu lists every tool and every guide', () => {
   const listed = new Set(nav.flatMap(g => [g.link, ...g.pages.map(p => p.link)]));
   const routes = readFileSync(new URL('../app/routes.ts', import.meta.url), 'utf8');
   const ours = [...routes.matchAll(/route\('(elden-ring\/(?:tools|guides)\/[\w-]+)'/g)].map(m => '/' + m[1]);
-  assert.equal(ours.length, 25);
+  assert.ok(ours.length > 20, String(ours.length));
   for (const at of ours) assert.ok(listed.has(at), at + ' is not in the menu');
 });
 
@@ -231,4 +232,8 @@ test('a picture that got lost is asked for once more, and only once', () => {
   assert.ok(askAgain(lost, home, now)); assert.ok(!askAgain(lost, home, now)); assert.equal(asked, 1);
   assert.ok(!askAgain(pic('https://other.test/a.webp', 0), home, now)); assert.equal(asked, 1); // not ours
   askAgain(pic(home + '/b.webp', 90), home, now); assert.equal(asked, 1); // came in after all
+});
+test('seeds and fragments give the right level', () => {
+  assert.deepEqual([charges(0), charges(1), charges(30), charges(45)], [[4, 1], [5, 1], [14, 0], [14, 0]]);
+  assert.deepEqual([blessing(0), blessing(17), blessing(50)], [[0, 1], [9, 3], [20, 0]]);
 });

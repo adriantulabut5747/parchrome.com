@@ -5,6 +5,7 @@
 
 import { useEffect, useState } from 'react';
 import data from '~/data/valorant/maps.json';
+import { u } from './format';
 
 export interface Callout { label: string; key: string; spots: string[][] }
 export interface CalloutGroup { title: string; items: Callout[] }
@@ -32,9 +33,7 @@ export function when(m: VMap): string {
   return m.year ? String(m.year) : '';
 }
 
-export const MAP_ICON = (
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6z" /><path d="M9 4v14M15 6v14" /></svg>
-);
+export const MAP_ICON = <img src={u('/icons/valorant/maps.svg')} width={18} height={18} alt="" />;
 
 // ---------- The ranked map pool, live ----------
 // HenrikDev's queue status through our Worker (the lobby's Map Pool box asks

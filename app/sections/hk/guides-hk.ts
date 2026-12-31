@@ -181,7 +181,7 @@ export const HK_GUIDES: Record<string, Guide> = {
       ['Hops', 'His way of getting about.', 'Hit him as he lands.'],
     ],
     heal: 'With one weak creature left alive.',
-    bring: 'A nail that kills the small ones in one hit, or Cyclone Slash, which clears them and hits him too.',
+    bring: 'A nail that kills the small ones in one hit, or Cyclone Slash, which clears them and hits him too. Defender’s Crest and Thorns of Agony thin them out by themselves.',
     mind: 'He gives no soul. At the end he stands and laughs: keep hitting, about fifteen more times.',
   },
   'boss-hornet-2': {
@@ -299,7 +299,7 @@ export const HK_GUIDES: Record<string, Guide> = {
       ['Pufferfish', 'The fire comes quicker and in tighter curves.', 'Stay by a wall, small hops, or shriek under him.'],
     ],
     heal: 'In the cloak spikes, or when he breaks up into bats.',
-    bring: 'The pure nail. Then either Quick Slash with Strength, or Shaman Stone with Spell Twister and Abyss Shriek.',
+    bring: 'The pure nail. Then either Quick Slash with Strength, or Shaman Stone with Spell Twister and Abyss Shriek. If you would rather only dodge: Weaversong, Glowing Womb and Grimmchild fight for you.',
   },
   // ---------- Small ones ----------
   'boss-massive-moss-charger': {

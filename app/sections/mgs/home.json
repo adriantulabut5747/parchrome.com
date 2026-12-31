@@ -66,7 +66,7 @@
     ],
     "art": {
       "trophies": 45, "save-check": 30, "no-alert": 15, "s-rank": 39, "unlocks": 50, "gear": 60, "easter-eggs": 32, "items": 65,
-      "v-side-ops": 15, "play-order": 50
+      "v-side-ops": 15, "play-order": 50, "mods": 55, "save-files": 45, "fix": 30, "controls": 20, "can-i": 50, "best-settings": 55, "map": 45
     },
     "tab": "MGS V",
     "dx": 11,
@@ -142,7 +142,7 @@
     ],
     "art": {
       "camo": 85, "trophies": 34, "save-check": 50, "no-alert": 66, "bosses": 37, "radio": 58, "food": 25, "styles": 55,
-      "easter-eggs": 66, "items": 50, "delta-last-chances": 50, "play-order": 74
+      "easter-eggs": 66, "items": 50, "delta-last-chances": 50, "play-order": 74, "mods": 35, "save-files": 50, "fix": 45, "controls": 55, "can-i": 50, "best-settings": 47, "map": 50
     },
     "tab": "MGS Delta",
     "dx": 12,

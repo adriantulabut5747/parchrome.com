@@ -1,5 +1,5 @@
 // Snake Eater Delta's secret radio numbers. Each row: easy (Very Easy and Easy), normal, hard, extreme; '' = none known there.
-// Healing, cancel and fire support: GamingBolt and Game8 agree on every number here. Doors: RaiderKing and GamesHorizon.
+// Healing, cancel and fire support: GamingBolt and Game8 agree on every number here, and Gameranx's photos of the radio show all 32 healing numbers. Doors: RaiderKing and GamesHorizon.
 export type Four = readonly [easy: string, normal: string, hard: string, extreme: string];
 export type Kind = 'heal' | 'cancel' | 'fire' | 'door';
 export interface Freq { kind: Kind; name: string; by?: string; at: Four }

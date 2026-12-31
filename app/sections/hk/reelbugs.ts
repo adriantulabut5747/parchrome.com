@@ -18,3 +18,18 @@ export const REELBUGS: Record<'line' | 'lava' | 'life', readonly (readonly [name
     ['Plasmified Squibble', 'Outside Saltbreak Manor, or the coast of Gamorga'], ['Watertokk', 'Gamorga, the middle of the shore'], ['Plasmella', 'Gamorga, east shore'], ['Plasmified Gel', 'Drowned Depths, upper pools'], ['Plasmamor', 'Drowned Depths, lower pools or the deepest one'],
   ],
 };
+/** Every place to cast: its name, the closest bench (or a point on the sea map), and which words above mean it. */
+export type Water = readonly [name: string, at: string | { sheet: string; x: number; y: number }, where: RegExp, tip?: string];
+const sea = (x: number, y: number) => ({ sheet: 'ss-sea', x, y });
+export const WATERS: readonly (readonly [side: string, list: readonly Water[]])[] = [
+  ['Sea of Sorrow', [
+    ['Saltbreak Manor', 'ss-bench-manor', /Saltbreak Manor/], ['Pharloom Bay', 'ss-bench-bay', /side of Pharloom Bay|town in Pharloom Bay/], ['The Salty Shell', 'ss-bench-tavern', /Salty Shell/], ['Scourer’s Fort', 'ss-bench-fort', /Scourer’s Fort/],
+    ['The Pillars', sea(0.839, 0.84), /Pillars/], ['Twin Isles', sea(0.614, 0.86), /Twin Isles/], ['Clambite Cove', sea(0.183, 0.84), /Clambite/], ['Sharpshoal Reef', sea(0.779, 0.72), /Sharpshoal/],
+    ['Drowned Depths', 'ss-bench-depths', /Drowned Depths/], ['Gamorga', 'ss-bench-gamorga', /Gamorga/],
+  ]],
+  ['Pharloom', [
+    ['Moss Grotto', 'ss-bench-ruined-chapel', /Moss Grotto/], ['Wormways', 'ss-bench-wormways-lab', /Wormways/], ['Weavenest Atla', 'ss-bench-atla', /Weavenest Atla/], ['The Marrow', 'ss-bench-marrow-bells', /The Marrow/], ['Deep Docks', 'ss-bench-forge', /Deep Docks/], ['Far Fields', 'ss-bench-sprintmaster', /Far Fields/, 'The marker is Swift’s cave, for the Salornia. The lava lies further left.'],
+    ['Greymoor', 'ss-bench-halfway', /Greymoor/], ['Wisp Thicket', 'ss-bench-wisp', /Wisp Thicket/], ['Shellwood', 'ss-bench-shellwood-low', /Shellwood/], ['Sinner’s Road', 'ss-bench-sinner', /Sinner’s Road/], ['Bilewater', 'ss-bench-bile-bellway', /Bilewater/], ['Putrified Ducts and the pale lake', 'ss-bench-fleatopia', /Putrified Ducts|pale lake/],
+    ['The Slab', 'ss-bench-slab-bellway', /The Slab/], ['Mount Fay', 'ss-bench-fay-warm', /Mount Fay/], ['Underworks', 'ss-tube-underworks', /Underworks/], ['High Halls', 'ss-bench-halls-ventrica', /High Halls/], ['Memorium', 'ss-tube-memorium', /Memorium/],
+  ]],
+];

@@ -1,0 +1,9 @@
+import { createRequire } from 'module';
+const { chromium } = createRequire('C:/Users/adrian/Downloads/parchrome.com/package.json')('playwright-core');
+const D='C:/Users/adrian/AppData/Local/Temp/hk-map/v-', b=await chromium.launch({channel:'chrome'}); setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},75000);
+const U='http://localhost:5174/';
+const go=async(n,w,h,url,sel,f)=>{ const p=await b.newPage({viewport:{width:w,height:h}}); p.on('pageerror',e=>console.log('ERR',n,e.message.slice(0,200))); try{ await p.goto(U+url,{timeout:60000}); await p.waitForSelector(sel,{timeout:40000}); await p.waitForTimeout(3500); if(f) await f(p); await p.screenshot({path:D+n+'.png'}); console.log(n,'sideways',await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)); }catch(e){console.log('FAIL',n,e.message.slice(0,200))} await p.close(); };
+const mid=p=>p.evaluate(()=>document.querySelector('.aa-stage').scrollIntoView({block:'center'})).then(()=>p.waitForTimeout(700));
+await Promise.all([go('1920',1920,1080,'hollow-knight/map','.aa-over'),go('390',390,844,'hollow-knight/map','.aa-over'),go('320',320,568,'hollow-knight/map','.aa-over')]);
+await Promise.all([go('gta',1366,768,'gta-5/map','.aa-stage',mid),go('eld',1366,768,'elden-ring/map','.aa-stage',mid),go('gta-m',390,844,'gta-5/map','.aa-stage',mid),go('next',1366,768,'hollow-knight/tools/next','.hk-go',async p=>{ await p.locator('.hk-go-l button').nth(4).click(); await p.locator('.hk-go-u .aa-key').click(); await p.waitForTimeout(600); console.log('next says:',(await p.locator('.hk-go-s').innerText()).replace(/\n/g,' '),'| count',(await p.locator('.hk-go-l > p').innerText())); await p.locator('.hk-doorlist .aa-tick').first().click(); await p.waitForTimeout(300); console.log('doors done',await p.locator('.hk-doorlist .is-done').count()); })]);
+process.exit(0);

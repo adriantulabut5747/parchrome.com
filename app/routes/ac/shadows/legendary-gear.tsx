@@ -1,3 +1,3 @@
 export { loader } from '../../aaa/page.server';
 export { meta, shouldRevalidate } from '../../aaa/page';
-export { Gear as default } from '~/sections/ac/shadows/Lists';
+export { Gear as default } from '~/sections/ac/shadows/GearPage';

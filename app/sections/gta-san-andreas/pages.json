@@ -1,0 +1,142 @@
+[
+ {
+  "slug": "mods",
+  "group": "Resources",
+  "name": "Mods",
+  "icon": "/aaa/nav/mods.svg",
+  "sub": "What to install first, and four packs that work together.",
+  "k": "mod silentpatch cleo modloader mod loader downgrade 1.0 fusionfix skygfx hd graphics definitive edition mods cheat menu first person vr mta samp open.mp multiplayer",
+  "title": "GTA San Andreas Mods: What to Install First, Old Game and Definitive Edition | Parchrome",
+  "description": "The best GTA San Andreas mods for PC: going back to version 1.0, SilentPatch, CLEO and Mod Loader, four ready sets, multiplayer, and mods for the Definitive Edition."
+ },
+ {
+  "slug": "save-files",
+  "group": "Resources",
+  "name": "Save Files",
+  "icon": "/aaa/nav/save-files.svg",
+  "sub": "Nine saves by other players, for both versions.",
+  "k": "save game savegame download 100% starter save definitive edition original every mission save location folder gta san andreas user files",
+  "title": "GTA San Andreas Save Files: 100%, Every Mission, Both Versions | Parchrome",
+  "description": "GTA San Andreas save games for PC: 100%, one after each mission, or only the story left. For the original and the Definitive Edition, with the save folder and how to swap one in."
+ },
+ {
+  "slug": "fix",
+  "group": "Resources",
+  "name": "Fix My Game",
+  "icon": "/aaa/nav/fix.svg",
+  "sub": "The dead mouse, stutter, crashes and saves that don’t load.",
+  "k": "crash stutter lag mouse not working 800x600x32 video mode won't start launch dx12 dxvk stuck camera stunt jump frame limiter save game location controller ginput classic lighting",
+  "title": "GTA San Andreas Fix: Mouse, Stutter, Crashes and Saves on PC | Parchrome",
+  "description": "GTA San Andreas doesn’t work on your PC? Pick the old game or the Definitive Edition and what is wrong: mouse, 800x600x32 error, stutter, stuck camera, crashes and saves."
+ },
+ {
+  "slug": "controls",
+  "group": "Resources",
+  "name": "Controls",
+  "icon": "/aaa/nav/controls.svg",
+  "sub": "Every button of both games, drawn as yours.",
+  "k": "buttons keys keyboard controller keybinds classic modern ps2 ps4 ps5 xbox pc fly plane hydra hover bmx bunny hop swim dive recruit gang",
+  "title": "GTA San Andreas Controls: PC, PlayStation and Xbox, Old and New | Parchrome",
+  "description": "All GTA San Andreas controls on keyboard, PlayStation and Xbox, for the original and the Definitive Edition: on foot, in a car, planes and the Hydra, BMX and swimming."
+ },
+ {
+  "slug": "can-i",
+  "group": "Resources",
+  "name": "Can I...?",
+  "icon": "/aaa/nav/what-for.svg",
+  "sub": "A yes or a no to what everyone asks.",
+  "k": "can i play two players co-op replay missions buy a house jetpack without cheat bigfoot cheats achievements phone original definitive edition",
+  "title": "GTA San Andreas: Can I...? Yes or No to 20 Questions | Parchrome",
+  "description": "Can you get the jetpack without a cheat, find Bigfoot, play with two people or buy the original? Twenty short answers for GTA San Andreas, each with a yes or a no."
+ },
+ {
+  "slug": "map",
+  "group": "Tools",
+  "name": "Map",
+  "icon": "/aaa/nav/map.svg",
+  "sub": "All tags, snapshots, horseshoes and oysters.",
+  "k": "interactive map tags graffiti oysters horseshoes snapshots locations stunt jumps collectibles los santos san fierro las venturas schools gyms 100 50",
+  "title": "GTA San Andreas Map: All Tags, Oysters, Horseshoes and Snapshots | Parchrome",
+  "description": "Interactive GTA San Andreas map with all 100 tags, 50 snapshots, 50 horseshoes, 50 oysters and 70 stunt jumps on a real picture of the state. Tick what you found."
+ },
+ {
+  "slug": "stats",
+  "group": "Tools",
+  "name": "CJ’s Stats",
+  "icon": "/aaa/nav/chart.svg",
+  "sub": "Fat, muscle and looks: how many days, meals and minutes.",
+  "k": "fat muscle stamina respect sex appeal lung capacity gym treadmill weights skinny workout calculator max stats clothes best outfit haircut weapon skill hitman recruit gang",
+  "title": "GTA San Andreas Stats: Fat, Muscle, Stamina and Sex Appeal Calculator | Parchrome",
+  "description": "Set CJ’s fat, muscle and stamina, pick what you want, and see how many gym days, meals and minutes it takes in GTA San Andreas. Plus the best clothes, respect and weapon skill."
+ },
+ {
+  "slug": "girlfriends",
+  "group": "Tools",
+  "name": "Girlfriends",
+  "icon": "/aaa/nav/heart.svg",
+  "sub": "Who is home now, and who says yes to CJ.",
+  "k": "denise helena katie michelle barbara millie dating dates girlfriend locations times keycard sex appeal fat muscle requirements gifts cars rewards",
+  "title": "GTA San Andreas Girlfriends: Times, What They Want and Rewards | Parchrome",
+  "description": "When each of the six GTA San Andreas girlfriends is home, where to take her, the fat, muscle and sex appeal she wants, and the car, outfit and extras you get."
+ },
+ {
+  "slug": "tracker",
+  "group": "Tools",
+  "name": "100% Tracker",
+  "icon": "/aaa/nav/checklist.svg",
+  "sub": "Everything the game counts, with a tick for each.",
+  "k": "100 percent completion checklist list all races homes safehouses jobs schools tags oysters horseshoes snapshots what is missing reward hydra rhino",
+  "title": "GTA San Andreas 100% Checklist: Everything That Counts and the Reward | Parchrome",
+  "description": "The full GTA San Andreas 100% checklist with a tick for each: 105 missions, 22 races, jobs, schools, 30 export cars, 29 homes with prices, tags, oysters, and what you get."
+ },
+ {
+  "slug": "cheats",
+  "group": "Archive",
+  "name": "Cheats",
+  "icon": "/aaa/nav/terminal.svg",
+  "sub": "Every code for PC, PlayStation and Xbox.",
+  "k": "hesoyam jetpack money cheat infinite health hydra tank rhino weapons flying cars codes ps2 ps4 ps5 xbox 360 pc wanted level parachute",
+  "title": "GTA San Andreas Cheats: Every Code for PC, PlayStation and Xbox | Parchrome",
+  "description": "All GTA San Andreas cheats for PC, PS2, PS3, PS4, PS5 and Xbox: jetpack, $250,000, weapons, Hydra, tank and flying cars, for the original game and the Definitive Edition."
+ },
+ {
+  "slug": "cars",
+  "group": "Archive",
+  "name": "Cars and Jetpack",
+  "icon": "/aaa/nav/car.svg",
+  "sub": "All 30 export cars, the jet, the tank and the jetpack.",
+  "k": "export import list easter basin docks wanted board hydra rhino hunter jetpack location bulletproof cars all proof infernus cheetah super gt hotknife nrg-500 monster truck driving school rewards",
+  "title": "GTA San Andreas Export Cars: All 30 Places, Jetpack, Hydra and Tank | Parchrome",
+  "description": "Where all 30 GTA San Andreas export cars stand, with a photo, the price and a checklist, plus where to find the jetpack, the Hydra, the Rhino and the bulletproof cars."
+ },
+ {
+  "slug": "missions",
+  "group": "Archive",
+  "name": "Missions",
+  "icon": "/aaa/nav/signpost.svg",
+  "sub": "The hard ones step by step, and what each one opens.",
+  "k": "mission list walkthrough guide hard hardest wrong side of the tracks supply lines zero freefall learning to fly end of the line train rewards unlock order how many missions",
+  "title": "GTA San Andreas Missions: Full List, Rewards and How to Beat the Hard Ones | Parchrome",
+  "description": "All 105 GTA San Andreas missions in order, with what each pays and opens, and short steps with a video for the hard ones: Wrong Side of the Tracks, Supply Lines, Freefall and more."
+ },
+ {
+  "slug": "myths",
+  "group": "Archive",
+  "name": "Myths",
+  "icon": "/aaa/nav/ufo.svg",
+  "sub": "Bigfoot, ghosts and aliens: what is true.",
+  "k": "myth legends bigfoot leatherface ghost cars aliens ufo easter eggs secrets gant bridge sign moon sniper zombotech mass grave las brujas ghost town real or fake",
+  "title": "GTA San Andreas Myths: Is Bigfoot Real? What You Can Really See | Parchrome",
+  "description": "GTA San Andreas myths checked: Bigfoot, Leatherface, the ghost of CJ’s mother and aliens, plus 12 strange things that are really in the game and where to find each."
+ },
+ {
+  "slug": "achievements",
+  "group": "Archive",
+  "name": "Achievements",
+  "icon": "/aaa/nav/medal.svg",
+  "sub": "All 35, and the three you can miss.",
+  "k": "trophies trophy platinum steam achievement assassin today was a good day lucky spinner who needs directions missable rare definitive edition",
+  "title": "GTA San Andreas Achievements: How to Get All 35, With the Missable Ones | Parchrome",
+  "description": "All 35 achievements and trophies of GTA San Andreas: The Definitive Edition, what to do for each, the three you can miss, and how many players have them."
+ }
+]

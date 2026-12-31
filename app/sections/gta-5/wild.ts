@@ -1,0 +1,23 @@
+// The 20 animals Los Santos Tourist Info wants photos of, for the Kraken: GamesRadar's places. Pictures: public/aaa/gta-5/g/gr-wild-<id>a|b|c.webp, the last one is the map.
+export const WILD: readonly (readonly [id: string, name: string, at: string, how: string, pics: string])[] = [
+  ['boar', 'Boar', 'Redwood Lights Track, Grand Senora Desert', 'It walks on the track just south-east of the race track. Stand still and let it come to you.', 'ab'],
+  ['cow', 'Cow', 'Redwood Lights Track, Grand Senora Desert', 'In the field just south of the race track. The boar is close by.', 'ab'],
+  ['chicken-hawk', 'Chicken-hawk', 'Grand Senora Desert, in the east', 'It flies over the dirt track off the east highway, north of Vinewood Hills.', 'ab'],
+  ['cormorant', 'Cormorant', 'Grand Senora Desert, in the east', 'It flies at the same place as the chicken-hawk.', 'a'],
+  ['coyote', 'Coyote', 'Trevor’s airstrip, Sandy Shores', 'Just south of the airstrip. Sneak up on them. At night they are more likely to stand still.', 'ab'],
+  ['crow', 'Crow', 'Trevor’s airstrip, Sandy Shores', 'They fly just north of the airstrip.', 'ab'],
+  ['deer', 'Deer', 'Foot of Mount Chiliad', 'In the forest at the bottom of the mountain. Sneak, or they run.', 'ab'],
+  ['hen', 'Hen', 'Paleto Bay', 'By a hen house in a back garden.', 'bac'],
+  ['mountain-lion', 'Mountain lion', 'Banham Canyon, Tongva Hills', 'Climb on the roof of your car to take the photo. If it kills you before you send it, the photo is lost.', 'bac'],
+  ['pig', 'Pig', 'Great Chaparral', 'In the sty of the pig farm.', 'ab'],
+  ['rabbit', 'Rabbit', 'Vinewood Hills', 'On the hills of the park north of Franklin’s big house. Don’t go too close.', 'ab'],
+  ['seagull', 'Seagull', 'Del Perro Pier', 'They fly around the pier and sit on it.', 'ab'],
+  ['cat', 'Cat', 'West Vinewood', 'It walks down the street and lies down on a driveway.', 'ab'],
+  ['border-collie', 'Border collie', 'Prosperity Street, Vespucci Canals', 'It sits on the corner while its owner looks at the shop.', 'ab'],
+  ['husky', 'Husky', 'Richman', 'In the back garden of this house. Sometimes a retriever is there instead, so come back later.', 'bac'],
+  ['poodle', 'Poodle', 'The loop of streets between Morningwood and Richman', 'The poodle, the pug and the terrier take turns here. Drive away and come back for the next one.', 'ab'],
+  ['pug', 'Pug', 'The loop of streets between Morningwood and Richman', 'The same streets as the poodle.', 'ab'],
+  ['west-highland-terrier', 'West Highland terrier', 'The loop of streets between Morningwood and Richman', 'The same streets as the poodle.', 'ab'],
+  ['retriever', 'Retriever', 'Morningwood', 'It sits in the street while its owner looks into a shop window. It can also be in the husky’s garden.', ''],
+  ['rottweiler', 'Rottweiler', 'Franklin’s big house, Vinewood Hills', 'That is Chop. He is at home.', 'ab'],
+];

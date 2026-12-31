@@ -5,7 +5,7 @@ import { withBase } from '~/shell/paths';
 import { Icon, matches, None, Search, Section, Seg, to, useTicks, Watch, type Clip } from '~/sections/aaa';
 import type { AcId } from './core';
 
-export interface Lists { name: string; href: string; ids: readonly string[]; what?: string }
+export interface Lists { name: string; href: string; ids: readonly string[]; what?: string; pic?: string }
 export interface Cups { sheet: number[]; list: (string | number)[][] }
 export interface Help { text: ReactNode; clip?: Clip }
 const slug = (s: string) => 'a-' + s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -19,7 +19,7 @@ export function Hundred({ game, lists, cups, help = {}, note }: { game: AcId; li
     <>
       <Section id="lists" title="What is left to find" sub="Tick things off on their own pages and the counts here follow. Ubisoft ties a save to its owner’s account, so no site can read it for you.">
         <ul className="ac-lists">{lists.map(l => { const n = t.count([...l.ids]); return (
-          <li key={l.href + l.name} data-done={n === l.ids.length || undefined}><a className="aa-box" {...to(l.href)}><b>{l.name}</b>{l.what && <small>{l.what}</small>}<span><em>{n}</em> of {l.ids.length}</span><i aria-hidden="true"><u style={{ transform: `scaleX(${n / l.ids.length})` }} /></i></a></li>); })}
+          <li key={l.href + l.name} data-done={n === l.ids.length || undefined}><a className="aa-box" {...to(l.href)}>{l.pic && <img src={withBase(l.pic)} alt="" loading="lazy" decoding="async" />}<b>{l.name}</b>{l.what && <small>{l.what}</small>}<span><em>{n}</em> of {l.ids.length}</span><i aria-hidden="true"><u style={{ transform: `scaleX(${n / l.ids.length})` }} /></i></a></li>); })}
         </ul>
         {note && <p className="aa-note ac-note">{note}</p>}
       </Section>

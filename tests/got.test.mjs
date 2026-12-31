@@ -34,6 +34,15 @@ test('shrine cards and easter eggs point at real pins', () => {
   for (const id of ['forgotten-shrine-iki-1', 'forgotten-shrine-iki-2', 'forgotten-shrine-iki-3']) assert.ok(ids.has(id), id);
   for (const [f, s] of src) for (const m of s.matchAll(/mythic-tales#(mythic-[a-z-]+)/g)) assert.ok(ids.has(m[1]), f + ': ' + m[1]);
 });
+test('every shrine has its gate, its map and steps inside its own clip', () => {
+  const has = f => fs.existsSync(url('public/aaa/ghost-of-tsushima/shrines/' + f + '.webp')), tsushima = shrines.filter(s => s.region !== 'Iki Island');
+  for (const s of shrines) {
+    const k = s.id.replace('shinto-shrine-', ''); assert.ok(has(k + '-gate') && has(k + '-map') && has('map-' + s.region.split(' ')[0].toLowerCase()), s.id);
+    for (const v of [...s.pin, ...s.near]) assert.ok(v > 0 && v < 100, s.id);
+    const secs = [s.clip[0], ...s.steps.map(x => x[0]), s.clip[1]]; assert.ok(secs.every((x, i) => !i || x > secs[i - 1]), s.id + ': ' + secs);
+  }
+  tsushima.forEach((s, i) => { if (i) assert.equal(s.clip[0], tsushima[i - 1].clip[1], s.id); });
+});
 test('every menu row has its page, and every page its prerender line', () => {
   const paths = new Set(added.map(a => a.path ?? a.url ?? a.href ?? a[0]).filter(Boolean));
   for (const g of nav.groups) for (const p of g.pages) {
@@ -64,4 +73,35 @@ test('every source has its own written title', () => {
     assert.ok(titles[u], 'no title for ' + u);
     assert.ok(/^[^:]+: \S/.test(titles[u]) && !/\b\d{6,}\b|\.com\b|\bghost tsushima\b/i.test(titles[u]), 'rough title: ' + titles[u]);
   }
+});
+
+const G = n => fs.existsSync(url(`public/aaa/ghost-of-tsushima/g/${n}.webp`));
+test('every picture a card names is there, and no card shows one twice', () => {
+  for (const [id, list] of Object.entries(json('app/sections/got/pics.json'))) {
+    assert.equal(new Set(list.map(p => p[0])).size, list.length, 'twice on ' + id);
+    for (const [name, alt] of list) { assert.ok(G(name), id + ': ' + name); assert.ok(alt, 'no words for ' + id + ': ' + name); }
+  }
+});
+test('the counts on the pages are the counts in the data', async () => {
+  const { SETS, COST } = await import('../app/sections/got/data/sets.ts'), { COSTS, sum } = await import('../app/sections/got/data/costs.ts');
+  assert.equal(SETS.length, 13); for (const s of SETS) { assert.ok(G('set-' + s.id), s.id); for (const x of s.steps) assert.ok(G(x.pic), s.id + ': ' + x.pic); }
+  for (const c of COSTS) assert.ok(G(c.pic), c.id);
+  const armor = sum(COSTS.find(c => c.id === 'armor').lv);
+  assert.equal(COST, `${armor.supplies.toLocaleString('en')} supplies, ${armor.linen} linen, ${armor.leather} leather and ${armor.silk} silk`);
+  const tales = json('app/sections/got/data/tales.json'), charms = json('app/sections/got/data/charms.json');
+  assert.equal(tales.length, 61); assert.equal(new Set(tales.map(t => t.id)).size, 61);
+  assert.equal(charms.length, 66); assert.equal(new Set(charms.map(c => c.n)).size, 66);
+  assert.equal(shrines.length, 17); assert.equal(pins.length, 227);
+});
+test('old addresses lead to a real page', () => {
+  const routes = fs.readFileSync(url('app/routes.ts'), 'utf8'), moved = Object.entries(json('app/data/moved.json')).filter(([from]) => from.startsWith('/ghost-of-tsushima/'));
+  assert.ok(moved.length >= 12);
+  for (const [from, to] of moved) assert.ok(routes.includes(`route('${to.split('#')[0].replace(/^\/|\/$/g, '')}'`), from + ' leads to ' + to);
+});
+
+test('every banner has its picture', () => {
+  const list = fs.readFileSync(url('app/sections/got/core.tsx'), 'utf8').match(/const BANNERS = \{[\s\S]*?\n\};/)[0];
+  const keys = [...list.matchAll(/'?([a-z-]+)'?: '\d/g)].map(m => m[1]);
+  assert.equal(keys.length, 24);
+  for (const k of keys) assert.ok(fs.existsSync(url(`public/aaa/ghost-of-tsushima/banners/${k}.webp`)), k);
 });

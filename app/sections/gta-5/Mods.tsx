@@ -1,5 +1,5 @@
-// Mods for the story: what to do before the first one, three ready packs, and every mod with its real page.
-import { Fold, Missable, ModList, Paste, Steps, VideoAt, Section } from '~/sections/aaa';
+// Mods for the story: what to do before the first one, three ready sets, and every mod with its real page.
+import { Missable, ModList, Paste, Steps, VideoAt, Section } from '~/sections/aaa';
 import { Ico } from './bits';
 import { CLIPS } from './clips';
 import { GtaPage } from './GtaPage';
@@ -16,7 +16,11 @@ const SEE = [
 
 export function Mods() {
   return (
-    <GtaPage pic="mods" at="50% 55%" title="Mods" intro="The best mods for the story, for Legacy and Enhanced on PC. What each one does, what it needs, and three packs that work together." sources={SOURCES} noButtons noSpoilers>
+    <GtaPage pic="mods" at="50% 55%" checked="2026-12-30" title="Mods" intro="The best mods for the story of GTA V, on Legacy and Enhanced. Picked by hand: five to start with, three ready sets, and the rest by what they change." sources={SOURCES} noButtons noSpoilers>
+      <ModList game="gta" mods={MODS} packs={PACKS} rules="Rockstar doesn’t ban for mods in the story, but it does in GTA Online. Take every mod out before you go there." />
+      <Section id="see" title="See them move" sub="Four of the best, in short videos.">
+        <ul className="g5-films">{SEE.map(([id, icon, name, line]) => <li key={id} className="aa-box"><VideoAt {...CLIPS[id]} wide /><div><Ico n={icon} /><div><h3>{name}</h3><p>{line}</p></div></div></li>)}</ul>
+      </Section>
       <Section id="first" title="Before the first mod" sub="Ten minutes now save you a new download later.">
         <Missable title="Never go into GTA Online with a mod">Rockstar said that it doesn’t ban people for mods in the story. In GTA Online it does. Take every mod out before you go online, or keep two copies of the game.</Missable>
         <div className="aa-box g5-pad g5-gap"><Steps steps={[
@@ -27,15 +31,13 @@ export function Mods() {
           ['Put them in one at a time', 'Start the game after each one. When it crashes, you know who did it.'],
         ]} /></div>
       </Section>
-      <Section id="see" title="See them first" sub="Four of the best, before you put anything in.">
-        <ul className="g5-films">{SEE.map(([id, icon, name, line]) => <li key={id} className="aa-box"><VideoAt {...CLIPS[id]} wide /><div><Ico n={icon} /><div><h3>{name}</h3><p>{line}</p></div></div></li>)}</ul>
-      </Section>
-      <Section id="mods" title="Packs and mods" sub="Every link goes to the maker’s own page. Nothing is hosted here."><ModList game="gta" mods={MODS} packs={PACKS} /></Section>
       <Section id="trouble" title="When something breaks" sub="It is nearly always one of these.">
-        <Fold title="“Critical error” or the game closes right after an update" sub="Script Hook V is too old for the game.">Every update of the game stops Script Hook V until its maker releases a new one, which can take some days. Take ScriptHookV.dll and dinput8.dll out of the folder until then, or start the game offline before it updates.</Fold>
-        <Fold title="A menu doesn’t open" sub="The key is taken, or a file is missing.">Look for the file ScriptHookVDotNet.log in the folder of the game. The last lines name the script that failed and what it was looking for.</Fold>
-        <Fold title="Crash with many mods" sub="The game runs out of room.">Put in a bigger gameconfig.xml for your exact version and the HeapAdjuster. Both are on GTA5-Mods.com, and the forest mod links to them.</Fold>
-        <Fold title="I want everything back to normal" sub="Two clean ways.">Rename the folders “mods” and “scripts”, and take dinput8.dll or dsound.dll out. Or let Steam, Epic or Rockstar check the game files. That puts every original file back, and your saves stay.</Fold>
+        <div className="g5-two">
+        <div className="aa-box g5-pad"><h3>“Critical error” or the game closes right after an update</h3><p>Script Hook V is too old for the game. Every update stops Script Hook V until its maker releases a new one, which can take some days. Take ScriptHookV.dll and dinput8.dll out of the folder until then, or start the game offline before it updates.</p></div>
+        <div className="aa-box g5-pad"><h3>A menu doesn’t open</h3><p>Look for the file ScriptHookVDotNet.log in the folder of the game. The last lines name the script that failed and what it was looking for.</p></div>
+        <div className="aa-box g5-pad"><h3>Crash with many mods</h3><p>Put in a bigger gameconfig.xml for your exact version and the HeapAdjuster. Both are on GTA5-Mods.com, and the forest mod links to them.</p></div>
+        <div className="aa-box g5-pad"><h3>I want everything back to normal</h3><p>Rename the folders “mods” and “scripts”, and take dinput8.dll or dsound.dll out. Or let Steam, Epic or Rockstar check the game files. That puts every original file back, and your saves stay.</p></div>
+        </div>
       </Section>
     </GtaPage>
   );

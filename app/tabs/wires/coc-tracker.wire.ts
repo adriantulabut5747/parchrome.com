@@ -1,8 +1,8 @@
 // @ts-nocheck -- the search page's half is coc-tracker.js from the old site, kept as it was. Changes: listeners, timers,
 // frames, observers and body appends go through BAG (../bag.ts), so all of them stop when the page goes.
 import type { Bag } from '../bag';
-import { cleanTag, rankClans, readLookup } from '../../sections/coc/lookup';
-import { api, clanHref, esc, file, indexArmy, message, num, playerHref, readRecent, roleName, thIcon } from '../../sections/coc/tracker/core';
+import { cleanTag, readLookup } from '../../sections/coc/lookup';
+import { api, clanHref, esc, file, find, indexArmy, message, num, playerHref, readRecent, roleName, thIcon } from '../../sections/coc/tracker/core';
 import { key } from '../../sections/coc/tracker/maths';
 import { clanPage } from '../../sections/coc/tracker/clan';
 import { playerPage } from '../../sections/coc/tracker/player';
@@ -144,28 +144,6 @@ export default function wire(BAG: Bag) {
     );
   }
 
-  // What readLookup's q finds: the player and clan with that tag, the clans by
-  // that name (closest first), and err, why a call failed.
-  function find(q) {
-    function attempt(p) {
-      return p.then(
-        function (d) { return { d: d }; },
-        function (err) { return err.message === 'notFound' ? {} : { err: err.message }; },
-      );
-    }
-    return Promise.all([
-      q.tag ? attempt(api('type=player&tag=' + q.tag)) : {},
-      q.tag ? attempt(api('type=clan&tag=' + q.tag)) : {},
-      q.name ? attempt(api('type=clansearch&name=' + encodeURIComponent(q.name))) : {},
-    ]).then(function (r) {
-      return {
-        player: r[0].d,
-        clan: r[1].d,
-        clans: rankClans((r[2].d && r[2].d.items) || [], q.name || ''),
-        err: r[0].err || r[1].err || r[2].err,
-      };
-    });
-  }
   // Why nothing was found, in the Villager's words.
   function nothing(q, err) {
     if (q.badTag) return 'That isn&rsquo;t a tag, Chief. Tags only use 0 2 8 9 P Y L Q G R J C U V.';

@@ -6,6 +6,7 @@ export * from './Controller';
 export * from './Facts';
 export * from './Gallery';
 export * from './GameMap';
+export type { RoomSet } from './tiles';
 export * from './GameTabs';
 export * from './Guide';
 export * from './Lobby';

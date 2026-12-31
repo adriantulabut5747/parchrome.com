@@ -16,6 +16,9 @@ var s=n.getAttribute('style');if(s&&s.indexOf('url(')>-1){var t=s.replace(/(url\
 function tree(n){if(n.nodeType!==1)return;el(n);var q=n.querySelectorAll('[src],[href],[srcset],[poster],[style*="url("]');for(var i=0;i<q.length;i++)el(q[i])}
 new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes')el(m.target);else for(var j=0;j<m.addedNodes.length;j++)tree(m.addedNodes[j])}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:A})})()`;
 
+// Every tap on an on-page link (#part) gets the router's one shared key, "default", so on phones it opened at the spot left on the page before.
+const scrollKey = (l: { key: string; hash: string }) => (l.hash && l.key === 'default' ? 'part' + Date.now() : l.key);
+
 export function Layout({ children }: { children: React.ReactNode }) {
   const d = useMatches().map(m => m.loaderData as LegacyPageData | undefined).find(x => x && x.page);
   return (
@@ -37,7 +40,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body className={d?.page.bodyClass || undefined} data-game-nav={d?.page.gameNav || undefined}>
         {children}
-        <ScrollRestoration />
+        <ScrollRestoration getKey={scrollKey} />
         <Scripts />
       </body>
     </html>
@@ -55,7 +58,7 @@ export function HydrateFallback() {
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const notFound = isRouteErrorResponse(error) && error.status === 404;
   return (
-    <main style={{ position: 'fixed', inset: 0, padding: 32, background: '#0a0a0b', color: '#eee', fontFamily: 'system-ui, sans-serif', visibility: 'visible' }}>
+    <main style={{ position: 'fixed', inset: 0, padding: 32, background: 'inherit', color: '#eee', fontFamily: 'system-ui, sans-serif', visibility: 'visible' }}>
       <h1>{notFound ? 'Page not found' : 'Something went wrong'}</h1>
       <p><a href={withBase('/')} style={{ color: '#8ab4ff' }}>Back to Parchrome</a></p>
       {!notFound && import.meta.env.DEV && error instanceof Error && <pre>{error.stack}</pre>}

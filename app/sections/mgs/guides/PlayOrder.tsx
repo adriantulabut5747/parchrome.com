@@ -1,43 +1,46 @@
-import { L, Pts, read } from './bits';
-import { MgGuide } from './MgGuide';
+// Which Metal Gear first: the answer, then every game by its cover, in the order they came out and in story order.
+import { Section } from '~/sections/aaa';
+import { HOME, MgPage } from '../core';
+import { Cards } from '../parts';
+import { G, Shots } from '../show';
+import { read } from './bits';
 
 const GAMES = [
-  ['1987', 'Metal Gear', '1995'], ['1990', 'Metal Gear 2: Solid Snake', '1999'], ['1998', 'Metal Gear Solid', '2005'], ['2001', 'Metal Gear Solid 2: Sons of Liberty', '2007 and 2009'],
-  ['2004', 'Metal Gear Solid 3: Snake Eater', '1964'], ['2008', 'Metal Gear Solid 4: Guns of the Patriots', '2014'], ['2010', 'Metal Gear Solid: Peace Walker', '1974'],
-  ['2014', 'Metal Gear Solid V: Ground Zeroes', '1975'], ['2015', 'Metal Gear Solid V: The Phantom Pain', '1984'], ['2025', 'Metal Gear Solid Delta: Snake Eater', '1964'],
+  { pic: 'old', out: '1987 and 1990', name: 'Metal Gear and Metal Gear 2: Solid Snake', plays: '1995 and 1999', at: 1995, where: 'Master Collection Vol. 1', note: 'Two small games seen from above. Most people come back to them later.' },
+  { pic: 'mgs1', out: '1998', name: 'Metal Gear Solid', plays: '2005', at: 2005, where: 'Master Collection Vol. 1', note: 'Start here if you want the whole series.' },
+  { pic: 'mgs2', out: '2001', name: 'Metal Gear Solid 2: Sons of Liberty', plays: '2007 and 2009', at: 2007, where: 'Master Collection Vol. 1' },
+  { pic: 'mgs3', out: '2004', name: 'Metal Gear Solid 3: Snake Eater', plays: '1964', at: 1964, where: 'Master Collection Vol. 1', note: 'The same story as Delta. You only need one of them.' },
+  { pic: 'mgs4', out: '2008', name: 'Metal Gear Solid 4: Guns of the Patriots', plays: '2014', at: 2014, where: 'Master Collection Vol. 2' },
+  { pic: 'pw', out: '2010', name: 'Metal Gear Solid: Peace Walker', plays: '1974', at: 1974, where: 'Master Collection Vol. 2' },
+  { pic: 'gz', out: '2014', name: 'Metal Gear Solid V: Ground Zeroes', plays: '1975', at: 1975, where: 'The Definitive Experience', note: 'The short first chapter of V.' },
+  { pic: 'v', out: '2015', name: 'Metal Gear Solid V: The Phantom Pain', plays: '1984', at: 1984, where: 'On its own, or in The Definitive Experience' },
+  { pic: 'delta', out: '2025', name: 'Metal Gear Solid Delta: Snake Eater', plays: '1964', at: 1964, where: 'On its own', note: 'Snake Eater made new.' },
 ] as const;
+const STORY = [...GAMES].filter(g => g.pic !== 'mgs3').sort((a, b) => a.at - b.at);
+
 export const PlayOrder = () => (
-  <MgGuide title="Which Metal Gear first" art="v8" at="50% 25%" noButtons noSpoilers sources={read('series', 'order', 'order2', 'vol2', 'gpStart')}
-    intro="Two games on this site, ten in the main line, and two ways to order them. Nothing here gives the story away."
-    lead={<p><b>In short:</b> of these two, play Snake Eater Delta first. For the whole series, start with Metal Gear Solid from 1998 and go in the order the games came out.</p>}
-    parts={[
-      { id: 'two', title: 'Delta or V first', body: <>
-        <p>Play <b>Snake Eater Delta</b> first. Three reasons:</p>
-        <Pts i="clock book map">
-          <li><b>It is where the story begins.</b> It plays in 1964. Metal Gear Solid V plays twenty years later, with some of the same people.</li>
-          <li><b>It explains itself.</b> You need to know nothing before you start. V keeps talking about things that happened in earlier games.</li>
-          <li><b>It has one clear path.</b> V is a big open land with 50 missions and 157 Side Ops, and it is easy to get lost in it.</li>
-        </Pts>
-        <h3>Starting with V is fine too</h3>
-        <p>V has the freest play of the whole series, and you can enjoy it without the older stories. Play <b>Ground Zeroes</b> first: it is the short opening chapter, and The Definitive Experience has both. Its save also brings soldiers and outfits into the main game.</p>
-      </> },
-      { id: 'release', title: 'The whole series', body: <>
-        <p>Go down this list. Each game expects that you know the ones above it, so this is the best way in.</p>
-        <table><thead><tr><th>Came out</th><th>Game</th><th>Plays in</th></tr></thead><tbody>{GAMES.map(([y, n, s]) => <tr key={n}><td>{y}</td><td><b>{n}</b></td><td>{s}</td></tr>)}</tbody></table>
-        <p>The two oldest can wait. Most people start with Metal Gear Solid from 1998 and come back to them later, or never.</p>
-        <p>Delta is Snake Eater from 2004 with new pictures and new controls: same story, same voices, same places. You only need one of them.</p>
-      </> },
-      { id: 'story', title: 'In story order', body: <>
-        <p>Good for a second time through, not for the first: the newer games explain things on purpose that the older ones keep secret, and you would jump between very old and very new controls.</p>
-        <ol>{[...GAMES].filter(g => g[0] !== '2025').sort((a, b) => a[2].localeCompare(b[2])).map(([, n, s]) => <li key={n}><b>{s.slice(0, 4)}:</b> {n === 'Metal Gear Solid 3: Snake Eater' ? 'Snake Eater, or Snake Eater Delta' : n}</li>)}</ol>
-      </> },
-      { id: 'where', title: 'Where to play the older ones', body: <>
-        <Pts i="items gift star-plus">
-          <li><b>Master Collection Vol. 1</b> has the first five games on today’s consoles and on PC.</li>
-          <li><b>Master Collection Vol. 2</b> came out on August 27, 2026 with Guns of the Patriots and Peace Walker. Before that, the first of them only ran on PlayStation 3.</li>
-          <li><b>Side stories</b> like Portable Ops (2006) and Rising (2013) are extra. You can skip them and still understand everything.</li>
-        </Pts>
-        <p>Played one of them long ago? <L at="tools/controls">Controls</L> has the buttons for both games on this site.</p>
-      </> },
-    ]} />
+  <MgPage title="Which Metal Gear first" art="v8" at="50% 25%" checked="2026-12-30" noButtons noSpoilers sources={[...read('series', 'order', 'order2', 'vol2', 'gpStart'), ['Metal Gear Informer: online services that ended', 'https://www.metalgearinformer.com/online-services-for-mgsv-xbox-360-and-ps3-versions-to-be-terminated-on-may-31st-2022/'], ['Covers: Konami on Steam', 'https://store.steampowered.com/franchise/METALGEAR']]}
+    intro="Play Snake Eater Delta before Metal Gear Solid V. Below is the whole series by its covers. Nothing here gives the story away.">
+    <Section id="two" title="Delta or V first">
+      <ul className="mg-covers is-two">
+        <li className="aa-box"><G n="cover-delta" alt="The cover of Metal Gear Solid Delta: Snake Eater" now /><div><h3>1. Snake Eater Delta</h3><p>It is where the story begins, in 1964. You need to know nothing before you start, and it has one clear path.</p></div></li>
+        <li className="aa-box"><G n="cover-v" alt="The cover of Metal Gear Solid V: The Phantom Pain" now /><div><h3>2. Metal Gear Solid V</h3><p>It plays twenty years later, with some of the same people. A big open land with 50 missions and 157 Side Ops.</p></div></li>
+      </ul>
+      <p className="aa-note mg-gap">Starting with V is fine too: it has the freest play of the series. Then take Ground Zeroes first. It is short, and its save can bring soldiers and outfits into the main game. Konami ended its online service on PS4 and Xbox One in 2022, so we can’t promise that this still works.</p>
+    </Section>
+    <Section id="release" title="The whole series" sub="In the order they came out. Each game expects that you know the ones before it, so this is the best way in.">
+      <ol className="mg-covers">{GAMES.map((g, i) => <li key={g.pic} className="aa-box"><G n={'cover-' + g.pic} alt={'The cover of ' + g.name} /><div><h3>{i + 1}. {g.name}</h3><dl className="mg-facts"><div><dt>Came out</dt><dd>{g.out}</dd></div><div><dt>Plays in</dt><dd>{g.plays}</dd></div><div><dt>Play it</dt><dd>{g.where}</dd></div></dl>{'note' in g && <p>{g.note}</p>}</div></li>)}</ol>
+    </Section>
+    <Section id="story" title="In story order" sub="Good for a second time through. The newer games explain things that the older ones keep secret, so don’t do it first.">
+      <ol className="mg-line">{STORY.map(g => <li key={g.pic}><G n={'cover-' + g.pic} alt="" /><b>{g.plays}</b><span>{g.pic === 'delta' ? 'Snake Eater, old or Delta' : g.name}</span></li>)}</ol>
+    </Section>
+    <Section id="where" title="Where to play the older ones">
+      <Shots small items={[
+        ['Master Collection Vol. 1', 'The first five games, on today’s consoles and on PC.', 'cover-mgs1', '50% 30%'],
+        ['Master Collection Vol. 2', 'Guns of the Patriots and Peace Walker, since August 27, 2026. Before that, Guns of the Patriots only ran on PlayStation 3.', 'cover-mgs4', '50% 30%'],
+      ]} />
+      <p className="aa-note mg-gap">Portable Ops (2006) and Rising (2013) are side stories. You can skip them and still understand everything.</p>
+    </Section>
+    <Section id="next" title="Next"><Cards items={[{ name: 'Can I...?', ico: 'items', text: 'Quick answers about both games.', href: HOME + '/tools/can-i', link: 'Open' }, { name: 'Controls', ico: 'mic', text: 'The buttons of both games.', href: HOME + '/tools/controls', link: 'Open' }]} /></Section>
+  </MgPage>
 );

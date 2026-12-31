@@ -7,6 +7,7 @@ import { startTransition, useEffect, useRef, useState, type CSSProperties, type 
 import { gameNav, type NavPage } from '~/shell/nav';
 import { withBase } from '~/shell/paths';
 import { day } from './Checked';
+import { ZoomView } from './ZoomView';
 import { HomeGallery, pic, type Roll } from './HomeGallery';
 import SHOPS from './shops.json';
 import { inRow } from './slide';
@@ -22,6 +23,7 @@ export interface HomeGame {
   /** Lowest and recommended. */ specs: Record<string, string[]>; build?: string; dx?: number;
   /** The part of the clip to keep, in %: on a PC, on a phone. */ look: number[]; /** Its colour, and the tone of the ground. */ accent: string; tint: string;
   /** Name, length, YouTube's id. */ clips: string[][]; photos: string[]; /** The map's line, and how far down its picture to look. */ map?: [string, number]; /** How far down side.webp to look where it is wide and low (phones, tablets), in %; 4 if left out. */ side?: number;
+  /** The makers' own drawing of its world, atlas.webp: what it is, its size, and who made it (with a link where there is one). */ atlas?: { name: string; text: string; size: [number, number]; credits: [what: string, who: string, href?: string][] };
   /** The size of cups.webp, and the achievements in it: name, share of players, place. */ sheet: number[]; cups: [string, number, number, number, number][];
   /** The posters of its pages, p/<page>.webp by the last word of the address: how far across to look in %. A page that isn't here gets one of the photos. */ art?: Record<string, number>;
 }
@@ -62,7 +64,7 @@ const PART: Record<string, string> = {
 /** One part of the list in two short lines: the part itself, and the other choice or what it is. */
 function part(g: HomeGame, k: string, at: number): [string, string] {
   const v = g.specs[k][at], [a, b = ''] = v.split(k === 'Memory' || k === 'Storage' ? ', ' : ' or ');
-  if (k === 'System') return [v + (g.build ? ', ' + g.build.replace(' or newer', '+') : ''), '64-bit' + (g.dx ? ', DirectX ' + g.dx : '')];
+  if (k === 'System') return [v, (g.build ? g.build.replace(' or newer', '+') + ', ' : '') + '64-bit' + (g.dx ? ', DirectX ' + g.dx : '')];
   return [a, k === 'Memory' ? 'RAM' : k === 'Storage' ? b.replace('the expansion', 'DLC') || 'Free space' : 'or ' + (b || 'better')];
 }
 function Needs({ g, end }: { g: HomeGame; end: ReactNode }) {
@@ -76,7 +78,7 @@ function Needs({ g, end }: { g: HomeGame; end: ReactNode }) {
   );
 }
 
-function Banner({ g, games, pick, picked, roll }: { g: HomeGame; games: HomeGame[]; pick?: (key: string) => void; picked: string; roll: Roll }) {
+function Banner({ g, games, pick, picked, link, roll }: { g: HomeGame; games: HomeGame[]; pick?: (key: string) => void; picked: string; link?: (key: string) => string; roll: Roll }) {
   const box = useRef<HTMLElement>(null), [seen, see] = useState(false), [stop, setStop] = useState(false), [runs, setRuns] = useState(false), go = seen && !stop, on = go && runs;
   const first = useRef(g), turned = useRef(false); if (g !== first.current) turned.current = true; // the words slide in when the game changes, not as the page opens
   useEffect(() => {
@@ -90,7 +92,7 @@ function Banner({ g, games, pick, picked, roll }: { g: HomeGame; games: HomeGame
     <header className="tga-ban" ref={box} data-turned={turned.current || undefined}>
       <div className="tga-back" /><Film g={g} go={go} state={setRuns} />
       <div className="tga-body">
-        {games.length > 1 && <Seg className="tga-pickg" label="Which game" items={games.map(x => [x.key, x.tab ?? x.name] as const)} value={picked} pick={k => pick?.(k)} />}
+        {games.length > 1 && <Seg className="tga-pickg" label="Which game" items={games.map(x => [x.key, x.tab ?? x.name] as const)} value={picked} pick={k => pick?.(k)} link={link} />}
         <div className="tga-say" key={g.key}>
           <div className="tga-cover"><img src={pic(g.key, 'cover')} alt={`The cover of ${g.name}`} width="600" height="900" fetchPriority="high" /></div>
           <div className="tga-tx">
@@ -119,10 +121,27 @@ function Pages({ g, base, groups }: { g: HomeGame; base: string; groups: { name:
     <section className="tga-sec tga-in" aria-label="All pages">
       <Head g={g}>{`All ${g.tab ?? g.name} pages`}</Head>
       <div className="tga-all">
-        <div className={'tga-first' + (g.map ? '' : ' is-low')}>{g.map && <a className="tga-po is-map" {...to(base + '/map')}><img src={pic(g.key, 'map')} alt="" loading="lazy" decoding="async" style={{ objectPosition: `50% ${g.map[1]}%` }} /><span><span><b>Map</b>{g.map[0]}</span><i className="aa-key"><Icon n="map" />Open</i></span></a>}{tools.map(poster)}</div>
+        <div className={'tga-first' + (g.map ? '' : ' is-low')}>{g.map && <a className="tga-po is-map" {...to(base + '/map')}><img src={pic(g.key, 'map')} alt="" loading="lazy" decoding="async" style={{ objectPosition: `50% ${g.map[1]}%` }} /><span><span><b>Map</b>{g.map[0]}</span><i className="aa-key"><Mark src="/aaa/nav/map.svg" />Open</i></span></a>}{tools.map(poster)}</div>
         <div className="tga-rest">{of('Archive').map(poster)}</div>
-        <div className="tga-res">{res.map((t, i) => <a key={t.link} style={row(i, res.length, 7, 3, 2, 1)} {...to(t.link!)}><Mark svg={t.icon} /><span><b>{t.name}</b>{t.sub}</span></a>)}</div>
+        <div className="tga-res">{res.map((t, i) => <a key={t.link} style={row(i, res.length, 7, 3, 2, 1)} {...to(t.link!)}><Mark src={t.icon} /><span><b>{t.name}</b>{t.sub}</span></a>)}</div>
       </div>
+    </section>
+  );
+}
+
+/** The makers' own drawing of the world, with who drew it and where it comes from beside it. */
+function Atlas({ g, a: { name, text, size: [w, h], credits }, base }: { g: HomeGame; a: NonNullable<HomeGame['atlas']>; base: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <section className="tga-sec tga-in" aria-label={name}>
+      <Head g={g}>{name}</Head>
+      <figure className="tga-atlas">
+        <button type="button" aria-label={'Open the picture: ' + name} onClick={() => setOpen(true)}><img src={pic(g.key, 'atlas')} alt={`${name}, drawn by ${credits[0][1]}`} width={w} height={h} loading="lazy" decoding="async" /></button>
+        <figcaption><p>{text}</p>
+          <dl>{credits.map(([what, who, href]) => <div key={what}><dt>{what}</dt><dd>{href ? <a {...to(href)}>{who}<Icon n="ext" /></a> : who}</dd></div>)}</dl>
+          {g.map && <a className="aa-key" {...to(base + '/map')}><Mark src="/aaa/nav/map.svg" />Open the map with pins</a>}</figcaption>
+      </figure>
+      <ZoomView src={`/aaa/home/${g.key}/atlas.webp`} alt={`${name}, by ${credits[0][1]}`} w={w} h={h} open={open} close={() => setOpen(false)} />
     </section>
   );
 }
@@ -146,7 +165,7 @@ function Cups({ g }: { g: HomeGame }) {
 const GROUPS = ['Resources', 'Tools', 'Archive'];
 function Below({ g, home, skip, roll }: { g: HomeGame; home: string; skip: readonly string[]; roll: Roll }) {
   const own = gameNav[`${home.slice(1)}/${g.key}`], base = own ? `${home}/${g.key}` : home; // a series where each game has a menu of its own
-  const groups = !g.map && !own ? [] : ((own ?? gameNav[home.slice(1)])?.groups ?? []).filter(x => GROUPS.includes(x.name)).map(x => ({ name: x.name, pages: x.pages.filter(p => p.link && !p.soon && p.link !== base + '/map' && !skip.includes(p.link)) }));
+  const groups = !g.map && !own && home !== '/' + g.key ? [] : ((own ?? gameNav[home.slice(1)])?.groups ?? []).filter(x => GROUPS.includes(x.name)).map(x => ({ name: x.name, pages: x.pages.filter(p => p.link && !p.soon && p.link !== base + '/map' && !skip.includes(p.link)) }));
   const [hours, all] = g.hours, numbers = [...g.facts, [hours + ' hours', 'to finish the story'], [all + ' hours', 'to do everything'], [g.languages + ' languages', 'on Steam'], ['Controller', g.controller + ' support']];
   return (
     <>
@@ -155,6 +174,7 @@ function Below({ g, home, skip, roll }: { g: HomeGame; home: string; skip: reado
         <div className="tga-about"><img src={pic(g.key, 'side')} alt="" loading="lazy" decoding="async" style={{ '--sy': (g.side ?? 4) + '%' } as CSSProperties} /><div><div>{g.story.map(p => <p key={p}>{p}</p>)}</div><dl>{numbers.map(([v, k]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div></div>
       </section>
       {groups.length > 0 && <Pages g={g} base={base} groups={groups} />}
+      {g.atlas && <Atlas g={g} a={g.atlas} base={base} />}
       <section className="tga-sec tga-in" aria-label="Gallery"><Head g={g}>Gallery</Head><HomeGallery g={g} roll={roll} /></section>
       <Cups g={g} />
     </>
@@ -163,7 +183,7 @@ function Below({ g, home, skip, roll }: { g: HomeGame; home: string; skip: reado
 
 export interface GameHomeProps {
   /** The games of this section, the picked one, and what the switch does. */ games: HomeGame[]; at?: string; pick?: (key: string) => void;
-  /** The section's address: "/gta-5". */ home: string; /** Pages of the other game only. */ skip?: (key: string) => readonly string[];
+  /** The section's address: "/horizon". Or each game's own, and the switch leads there: "/gta-4". */ home: string | ((key: string) => string); /** Pages of the other game only. */ skip?: (key: string) => readonly string[];
   /** The day the facts were read, and where. */ checked: string; sources: (key: string) => readonly Source[];
 }
 export function GameHome({ games, at = games[0].key, pick, home, skip, checked, sources }: GameHomeProps) {
@@ -177,14 +197,15 @@ export function GameHome({ games, at = games[0].key, pick, home, skip, checked, 
     void Promise.race([Promise.all(load), new Promise(r => setTimeout(r, 600))]).then(() => { if (!live) return; setG(next); t = window.setTimeout(() => startTransition(() => setLow(next)), isCalm() ? 0 : 420); });
     return () => { live = false; clearTimeout(t); };
   }, [next]); // eslint-disable-line react-hooks/exhaustive-deps
+  const own = typeof home === 'function' ? home : undefined, homeOf = own ?? (() => home as string);
   const dress = (x: HomeGame) => ({ '--a': x.accent, '--t': x.tint, '--pat': `url(${pic(x.key, 'tex')})` }) as CSSProperties;
   return (
-    <Game.Provider value={home.slice(1)}>
+    <Game.Provider value={homeOf(low.key).slice(1)}>
       <div className="coc-content">
-        <div className="aa is-lobby tga" style={dress(g)}>
-          <Banner g={g} games={games} picked={next.key} pick={k => { tapped.current = true; pick?.(k); }} roll={roll} />
+        <div className="aa is-lobby tga" style={dress(g)} data-turns={own && games.map(x => own(x.key)).join(' ')}>
+          <Banner g={g} games={games} picked={next.key} link={own && (k => own(k) + '/')} pick={k => { tapped.current = true; pick?.(k); }} roll={roll} />
           <div key={low.key} style={dress(low)} className="tga-low">
-            <Below g={low} home={home} skip={skip?.(low.key) ?? []} roll={roll} />
+            <Below g={low} home={homeOf(low.key)} skip={skip?.(low.key) ?? []} roll={roll} />
             <p className="tga-src">Pictures and trailers: {low.by}, from Steam and the makers’ own pages. Achievement numbers and PC needs: Steam, <time dateTime={checked}>{day(checked)}</time>. Hours: averages from HowLongToBeat and game sites, rounded.</p>
           </div>
           <Sources list={sources(low.key)} />

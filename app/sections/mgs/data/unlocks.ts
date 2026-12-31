@@ -26,15 +26,15 @@ export const KEYS: KeyItem[] = [
 ];
 
 /** Side Ops, missions and tapes on the way to Mission 46. Gamepressure, Gamer Guides, Shacknews and Twinfinite. */
-export const TRUTH: { id: string; name: string; text: string; hush?: string }[] = [
-  { id: 'story', name: 'Finish Missions 1 to 31', text: 'That is all of Chapter 1.' },
-  { id: 'm32', name: 'Mission 32, To Know Too Much', text: 'It opens at the start of Chapter 2.' },
-  { id: 'm35', name: 'Mission 35, Cursed Legacy', text: 'You can skip the harder repeats in between, like Mission 33.' },
-  { id: 'm38', name: 'Mission 38, Extraordinary', text: 'Find a film in the ruins and carry it out. A quiet, short job.' },
-  { id: 'm41', name: 'Mission 41, Proxy War Without End', text: 'Bring rockets, or the best Fulton you have for the vehicles.' },
-  { id: 'side', name: 'Every yellow Side Op', text: 'Yellow means important. Numbers 143 and 145 to 149 are the ones most players have left.' },
-  { id: 'm43', name: 'Mission 43, Shining Lights, Even in Death', text: 'It plays at Mother Base and is mostly story.' },
-  { id: 'tapes', name: 'Play every tape with a yellow dot', text: 'Above all the six called “Questioning Huey”. They hold the door shut when you skip them.' },
-  { id: 'scene', name: 'Go home when they call you', text: 'Fly to Mother Base each time a scene waits there.', hush: 'The last one is where the scientist is sent away.' },
-  { id: 'm46', name: 'Play Mission 46', text: 'It shows up in the mission list. It is a long one, so keep time for it.' },
+export const TRUTH: { id: string; pic: string; name: string; text: string; hush?: string }[] = [
+  { id: 'story', pic: 'mgv-st22', name: 'Finish Missions 1 to 31', text: 'That is all of Chapter 1.' },
+  { id: 'm32', pic: 'mgv-m32-4', name: 'Mission 32, To Know Too Much', text: 'It opens at the start of Chapter 2.' },
+  { id: 'm35', pic: 'mgv-m35-4', name: 'Mission 35, Cursed Legacy', text: 'You can skip the harder repeats in between, like Mission 33.' },
+  { id: 'm38', pic: 'mgv-m38-1', name: 'Mission 38, Extraordinary', text: 'Find a film in the ruins and carry it out. A quiet, short job.' },
+  { id: 'm41', pic: 'mgv-m41-2', name: 'Mission 41, Proxy War Without End', text: 'Bring rockets, or the best Fulton you have for the vehicles.' },
+  { id: 'side', pic: 'mgv-so131-2', name: 'Every yellow Side Op', text: 'Yellow means important. Numbers 143 and 145 to 149 are the ones most players have left.' },
+  { id: 'm43', pic: 'mgv-m43-2', name: 'Mission 43, Shining Lights, Even in Death', text: 'It plays at Mother Base and is mostly story.' },
+  { id: 'tapes', pic: 'mgv-tapes-2', name: 'Play every tape with a yellow dot', text: 'Above all the six called “Questioning Huey”. They hold the door shut when you skip them.' },
+  { id: 'scene', pic: 'mgv-st11', name: 'Go home when they call you', text: 'Fly to Mother Base each time a scene waits there.', hush: 'The last one is where the scientist is sent away.' },
+  { id: 'm46', pic: 'mgv-m46-2', name: 'Play Mission 46', text: 'It shows up in the mission list. It is a long one, so keep time for it.' },
 ];

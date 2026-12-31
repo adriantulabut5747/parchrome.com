@@ -25,7 +25,7 @@ export function Viewer({ pics, at, set, credit }: { pics: readonly Photo[]; at: 
       onKeyDown={e => { if (e.key === 'ArrowRight') void turn(1); else if (e.key === 'ArrowLeft') void turn(-1); }}
       onPointerDown={e => { from.current = e.clientX; }} onPointerUp={e => { const d = from.current == null ? 0 : e.clientX - from.current; from.current = null; if (e.pointerType !== 'mouse' && Math.abs(d) > 45) void turn(d < 0 ? 1 : -1); }}>
       {open && <figure><div className={'aa-view-p' + (was.current ? ' is-turned' : '')} style={{ '--d': was.current?.d ?? 0 } as CSSProperties}>{was.current && was.current.p !== p && <img key={was.current.p.src} className="is-out" src={withBase(was.current.p.src)} alt="" draggable={false} />}<img key={p.src} src={withBase(p.src)} alt={p.alt} draggable={false} /></div>
-        <figcaption><span>{p.alt}</span><small>{at + 1} of {pics.length}{credit && <> · Picture: <a {...to(credit.href)}>{credit.name}</a></>}</small></figcaption></figure>}
+        <figcaption><span>{p.alt}</span><small>{pics.length > 1 && `${at + 1} of ${pics.length}`}{credit && <> · Picture: <a {...to(credit.href)}>{credit.name}</a></>}</small></figcaption></figure>}
       <button type="button" className="aa-x" aria-label="Close" onClick={shut}><Icon n="x" /></button>
       {pics.length > 1 && <><button type="button" className="aa-view-go is-prev" aria-label="Previous photo" onClick={() => void turn(-1)}><Icon n="go" /></button><button type="button" className="aa-view-go" aria-label="Next photo" onClick={() => void turn(1)}><Icon n="go" /></button></>}
     </dialog>

@@ -17,7 +17,7 @@ Last active: 2026-12-25 09:38 UTC
 ## /rate, Dec 25 (built site; 360, 390, 768, 970, 971, 1024, 1180, 1280, 1366, 1440 and 1920 wide, both games)
 - **10**: Lobby, the Tools page, No Alert Run, Boss Rewards, Camo Helper, Radio Numbers, Food List, Styles & Fox Hunt, S Rank Routes, Unlocks, Gear & Buddies, Easter Eggs, What Is It For, Trophies, Mods, Fix My Game, the Guides page and all 17 guides
 - **9**: Map. The boards are our own drawing, because Konami has no map picture to use, so a pin marks the place and the words and video give the exact spot
-- **9**: Save Check, because it is ticked by hand. Save Files, because the ready saves are still placeholders
+- **9**: Save Check, because it is ticked by hand. Save Files, because the 21 saves other players made (Dec 28) were read about but not played by us
 - Fixed on the way there: links in sentences with no underline, saves and mod facts left alone in a last row, items with no picture (281 small drawings now), long map lists that never folded, a pin's video that opened out of sight on phones and took two taps, a link to one pin that could open the other game, two story spoilers on the map
 - Not seen here: a video playing. On the test site the preview pictures load and one tap opens YouTube's own player, but YouTube then answered "Video unavailable" to my browser for every video, also on its own site. All 24 videos on our pages were looked up there and exist with the right title and channel. The seconds were read from the chapters each channel wrote under its own video, not by watching them
 - **The other games:** 326 of their pages, built from main and from here and compared pixel by pixel on phone and PC (the top of each page). 638 of 652 pictures are the same. The other 14 only had a picture still loading, or the seed map's random seed. Nothing moved
@@ -27,7 +27,7 @@ Last active: 2026-12-25 09:38 UTC
 - Nothing. The test site has these pages since the 09:26 UTC update (Elden Ring's push, built from triple-a with our newest work in it: all 726 pages compared with our own build, same content)
 
 ## Next
-- Only Adrian's own files: screenshots (docs/triple-a/metal-gear-shots.md), one V save to read, and ready-made saves
+- Only Adrian's own files: screenshots (docs/triple-a/metal-gear-shots.md) and one V save to read
 
 ## What I picked
 - Code in app/sections/mgs/ and app/routes/mgs/, class prefix `mg-`

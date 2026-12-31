@@ -65,3 +65,15 @@ Read through web search results on Dec 24 2026; the pages themselves were blocke
 - (2) Help in the Forum: Shakra (all maps bought, Trail's End done), else Garmond and Zaza (gamerblurb.com: after the duel). Break the web above the Forum and the Clawmaidens stop: silksongmap.pages.dev, OreoPancakes' video.
 - (1) The words of the reef's riddle: Postmode's video text; three other videos use the same order and counts.
 - Can't be read by our tools: hollowknight.wiki, game8.co, nintendolife.com, insider-gaming.com, sportskeeda.com.
+
+## Charms and Builds, Dec 28
+- (3) The Hollow Knight sets: the numbers from Hallownest Calculator (Albert, MIT, read as text only), the choice of charms held against Game Rant, Noobfeed, GamesFuze, gamersdecide and a Steam thread.
+- (2) The Silksong sets, one per crest: Pharloom Calculator (Albert, MIT), Gamereactor, The Escapist, silksongwiki.com, allthings.how, nerdschalk, gaming.net, Fextralife's crest page.
+- (1) Seafarer: games.gg only, so the set is our own pick and the page says so.
+- Videos: all 49 candidates opened and playable on other sites. The parts of the Hollow Knight ones were checked on preview pictures, the Silksong ones only on the makers' chapter names.
+- Can't be read by our tools: progameguides.com, gamesradar's crest page, Fextralife /Builds, YouTube captions.
+
+## Hits to Kill and Where to Go Next, Dec 29
+- (1) Boss health, damage of nails, needles, crests, charms and tools: Hallownest Calculator and Pharloom Calculator (Albert, betorzdev on GitHub, MIT), which read them out of the game's files. Read as text only.
+- (1) What each place asks: the same two projects, joined with the needs already on our map; where they differ the stricter one counts.
+- No second source was held against the health numbers, and nothing was tried in the game.

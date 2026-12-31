@@ -1,50 +1,12 @@
-// The guides that live inside another page: the FOXHOUND rank and what guards learn (No alert run), Quiet (Gear and buddies),
+// The guides that live inside another page: what guards learn (No alert run), Quiet (Gear and buddies),
 // the way to the real ending (Unlocks), wounds (Food list), the levels and the first question (Styles).
-import { Missable, Parts, Spoiler, VideoAt, type GuidePart } from '~/sections/aaa';
+import { Missable, Spoiler, VideoAt, type GuidePart } from '~/sections/aaa';
 import { at } from '../signs';
+import { G, Open } from '../show';
 import { L, P, Pts } from './bits';
 
-const FOXHOUND: GuidePart[] = [
-  { id: 'fox-rules', title: 'The rules', icon: at('medal'), body: <>
-    <table><tbody>{[['Level', 'Extreme or European Extreme'], ['Time', 'Under 5 hours'], ['Alerts', 'None'], ['Kills', 'None'], ['Continues', 'None. Load a save instead'], ['Serious wounds', '20 at most'], ['Health lost', '5 bars at most'], ['Life Medicine', 'None'], ['Special items', 'No Stealth Camo, no EZ Gun, no Infinity face paint']].map(([a, b]) => <tr key={a}><th>{a}</th><td>{b}</td></tr>)}</tbody></table>
-    <p>You may use the Ghillie Suit from the ducks and the Patriot. The rank gives you the Stealth Camo, the Infinity face paint and the EZ Gun.</p>
-  </> },
-  { id: 'watch', title: 'Watch a full run', icon: at('camera'), body: <div className="mg-watch"><VideoAt id="-NVOIWUGOHY" by="Perfect Stealth" title="The Ultimate Foxhound Rank Guide" /><div>
-    <p>Two hours and twenty minutes, from the first jump to the last scene. Keep it open on a second screen and play one area after another.</p>
-    <p>Want it in words? <a href="#route">The whole way</a> has a line for every area, with ticks.</p>
-  </div></div> },
-  { id: 'ready', title: 'Get ready first', icon: at('bag'), body: <Pts i="book duck bosses">
-    <li><b>Play it once on Normal.</b> You need to know where every guard walks.</li>
-    <li><b>Shoot all 64 ducks</b> in that run or this one. The Ghillie Suit makes hiding much easier, and it is allowed.</li>
-    <li><b>Learn the bosses without killing.</b> Sleep darts only, and stun grenades. <L at="tools/bosses">All of them</L></li>
-  </Pts> },
-  { id: 'load', title: 'How to save and load', icon: at('save-files'), body: <Pts i="save-files again clock film">
-    <li><b>Every new area saves by itself.</b> Someone saw you? Open the menu and load that save. The alert never happened.</li>
-    <li><b>Never press Continue</b> on the screen after you die. Load from there.</li>
-    <li><b>The clock runs in the radio and in menus,</b> but not in the pause menu. Pause when the phone rings.</li>
-    <li><b>Skip every scene and call.</b> That alone keeps you far under five hours.</li>
-  </Pts> },
-  { id: 'kills', title: 'What counts as a kill', icon: at('mistakes'), body: <>
-    <Pts i="mistakes rabbit">
-      <li><b>Counts:</b> a sleeping man who is eaten by vultures, drowns, falls or touches a live fence after you put him out.</li>
-      <li><b>Doesn’t count:</b> animals, men who die by a barrel you shot, and the pilots of the flying platforms you put to sleep.</li>
-    </Pts>
-    <p>Look it up at any time: pause, Records and Titles, Records (Now), Humans Killed. It must say 0.</p>
-  </> },
-  { id: 'else', title: 'Close, but not quite', icon: at('aim'), body: <p>The same run on Hard gives the rank FOX, on Normal DOBERMAN and on Easy HOUND. Only FOXHOUND has a trophy.</p> },
-];
-export const Foxhound = () => <Parts parts={FOXHOUND} />;
-
 const QUIET: GuidePart[] = [
-  { id: 'get', title: 'How to get her', icon: at('scope'), body: <>
-    <Missable title="This choice counts" before="the end of Mission 11">Kill her there and she never joins. Win the duel, then don’t shoot when the game lets you.</Missable>
-    <ol>
-      <li><b>Mission 11, the duel.</b> Drop two supply crates on her head: mark where she lies, order any drop on that spot, do it again. She is out, and she lives.</li>
-      <li><b>Pick her up</b> and take her to the helicopter.</li>
-      <li><b>After Mission 14</b> do Side Op 111, Visit Quiet. <P id="v-mb-quiet">Her cell</P> is on the Medical Platform. Then she is yours to call.</li>
-    </ol>
-  </> },
-  { id: 'use', title: 'How to use her', icon: at('aim'), body: <Pts i="binos scope hush rain grenade people">
+  { id: 'orders', title: 'Her orders', icon: at('aim'), body: <Pts i="binos scope hush rain grenade people">
     <li><b>Scout:</b> send her to a spot on the map. She marks everyone in the base before you arrive.</li>
     <li><b>Cover me:</b> from then on she shoots who comes near you.</li>
     <li><b>Give her a silencer</b> and later the tranquilizer rifle. Until then each of her shots wakes the whole base.</li>
@@ -78,7 +40,7 @@ const QUIET: GuidePart[] = [
     </div></div>
   </Spoiler> },
 ];
-export const Quiet = () => <Parts parts={QUIET} />;
+export const Quiet = () => <Open parts={QUIET} />;
 
 const ENDING: GuidePart[] = [
   { id: 'skip', title: 'What you can skip', icon: at('run'), body: <p>Chapter 2 is full of missions you have played before, now with words like Extreme, Subsistence or Total Stealth behind the name. None of them is needed. Play them later for S ranks if you like them.</p> },
@@ -94,7 +56,7 @@ const ENDING: GuidePart[] = [
     <Spoiler what="What Mission 46 tells you"><p>You were never Big Boss. You are the medic from the helicopter, made to look and think like him, so that the real one could disappear.</p></Spoiler>
   </> },
 ];
-export const Ending = () => <Parts parts={ENDING} />;
+export const Ending = () => <Open parts={ENDING} />;
 
 const CURE = [
   ['Cut', 'Disinfectant, styptic, suture kit, bandage'], ['Gunshot', 'Knife, disinfectant, styptic, bandage'], ['Burn', 'Ointment, bandage'], ['Broken bone', 'Splint, bandage'],
@@ -123,15 +85,16 @@ export const Levels = () => (
     <p>You can’t change it during a run. Only one trophy needs a special level: <L at="tools/no-alert#foxhound">FOXHOUND</L>.</p>
   </section></div>
 );
+/** Your answer, the present, what it does, its picture. */
 const FIRST = [
-  ['I’m playing for the first time', 'Mummy', 'No wound needs a bandage.'], ['I like MGS1', 'DPM and Auscam', 'Health comes back twice as fast, or a third less damage.'], ['I like MGS2', 'Desert Tiger, and a mask in the opening', 'Silencers never wear out.'],
-  ['I like MGS3', 'Flecktarn', 'Batteries never run down.'], ['I like MGS4', 'Green and Brown face paint', 'Hang on longer, or breathe longer under water.'], ['I like Peace Walker', 'Banana', 'All food tastes great.'], ['I like MGSV', 'Flag face paints', 'Only for looks.'], ['I like all of them', 'Grenade', 'Grenades never run out.'],
+  ['I’m playing for the first time', 'Mummy', 'No wound needs a bandage.', 'camo-mummy'], ['I like MGS1', 'DPM and Auscam', 'Health comes back twice as fast, or a third less damage.', 'camo-dpm'], ['I like MGS2', 'Desert Tiger', 'Silencers never wear out. You also wear a mask in the opening.', 'camo-desert-tiger'],
+  ['I like MGS3', 'Flecktarn', 'Batteries never run down.', 'camo-flecktarn'], ['I like MGS4', 'Green and Brown face paint', 'Hang on longer, or breathe longer under water.', 'face-green'], ['I like Peace Walker', 'Banana', 'All food tastes great.', 'camo-banana'], ['I like MGSV', 'Flag face paints', 'Only for looks.', 'face-united-states'], ['I like all of them', 'Grenade', 'Grenades never run out.', 'camo-grenade'],
 ] as const;
 export const Question = () => (
-  <div className="aa-read is-in"><section>
-    <table><thead><tr><th>Your answer</th><th>You get</th><th>What it does</th></tr></thead><tbody>{FIRST.map(([a, b, c]) => <tr key={a}><td>{a}</td><td><b>{b}</b></td><td>{c}</td></tr>)}</tbody></table>
-    <p>Nothing is lost: finish the game once and all of these outfits are yours.</p>
-  </section></div>
+  <>
+    <ul className="mg-wall mg-first" data-n={FIRST.length}>{FIRST.map(([a, b, c, p]) => <li key={a} className="aa-box"><span className="mg-wall-p"><G n={p} alt={b} />{p === 'face-green' && <G n="face-brown" />}</span><div><em>{a}</em><h4>{b}</h4><p>{c}</p></div></li>)}</ul>
+    <p className="aa-note mg-gap">Nothing is lost: finish the game once and all of these outfits are yours.</p>
+  </>
 );
 
 const LEARN = [

@@ -12,7 +12,7 @@ import { ALL_GAMES as GAMES, FEATURED, strip, TRIPLE_A, type SideGame } from './
 import { normalizePage, underPrefix, withBase } from './paths';
 import { LineIcon } from './Raw';
 import { useSaved } from './saved';
-import { dress } from './series';
+import { SeriesRow } from './SeriesRow';
 import { useShell } from './ShellContext';
 import { peekSubNav, type SubNav, type SubTab, type SubTile } from './subnav';
 import { closeAllOverlays, useBackClose } from './useBackClose';
@@ -41,6 +41,7 @@ const here = (on: boolean) => (on ? { 'aria-current': 'page' as const } : {});
 const fullName = (x: SubTile, t: SubTab) => (short(x.name) === x.name ? x.name : `${short(x.name)} ${t.name}`);
 const liveFirst = (tiles: SubTile[]) => [...tiles.filter(x => x.href), ...tiles.filter(x => !x.href)];
 const isTownHalls = (t: SubTab) => !!t.panel && t.panel.tiles.every(x => short(x.name) !== x.name);
+const series = (nav?: SubNav | null) => (nav?.game ? ' in-series' : '');
 const isArticles = (t: SubTab) => !!t.panel?.tiles[0] && isArticle(t.panel.tiles[0]);
 const useIsoLayout = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -69,7 +70,7 @@ export function PhoneNav() {
   };
 
   const game = sub && sub.tabs.length > 1 && GAMES.some(g => g.link === sub.id.href) ? sub : null; // a game with one page has nothing to list: it gets the site's own bar
-  const groups = game ? game.tabs.filter(t => !isArticles(t)) : [], look = dress(game?.game);
+  const groups = game ? game.tabs.filter(t => !isArticles(t)) : [];
   const half = game ? Math.ceil(groups.length / 2) : 2;
   // Outside the games: the articles by game and the pages about Parchrome
   const site = useMemo(() => [['articles', 'Articles', D.news, ARTICLES], ['about', 'About Parchrome', '', '/about/']].map(([key, name, svg, link]): SubTab => ({
@@ -142,7 +143,7 @@ export function PhoneNav() {
         <p className={'pn-said' + (said ? ' is-on' : '')} role="status">{said}</p>
       </div>
 
-      <nav ref={bar} id="bottomNav" className={'pn-bot' + (layer === 'more' ? ' is-over' : '') + look.className} style={look.style} aria-label={game ? game.label : 'Parchrome'}>
+      <nav ref={bar} id="bottomNav" className={'pn-bot' + (layer === 'more' ? ' is-over' : '') + series(game)} aria-label={game ? game.label : 'Parchrome'}>
         <div className="pn-row">
           <span className="pn-mark" style={{ transform: `translateX(${100 * (mark < half ? Math.max(mark, 0) : 3 + mark - half)}%)`, opacity: mark < 0 ? 0 : 1 }} aria-hidden="true" />
           {game ? groups.slice(0, half).map(key) : <>
@@ -163,7 +164,7 @@ export function PhoneNav() {
       <aside ref={side} className={'pn-side' + (layer === 'menu' ? ' is-open' : '')} role="dialog" aria-modal="true" aria-label="Menu" tabIndex={-1} inert={layer !== 'menu'} onClick={onPick}>
         {menus > 0 && <Games key={menus} at={game} />}
       </aside>
-      <section ref={sheet} className={'pn-sheet' + (layer === 'more' ? ' is-open' : '') + look.className} style={look.style} role="dialog" aria-modal="true" aria-label={lists.find(t => t.key === group)?.name ?? 'More'} tabIndex={-1} inert={layer !== 'more'} onClick={onPick}>
+      <section ref={sheet} className={'pn-sheet' + (layer === 'more' ? ' is-open' : '') + series(game)} role="dialog" aria-modal="true" aria-label={lists.find(t => t.key === group)?.name ?? 'More'} tabIndex={-1} inert={layer !== 'more'} onClick={onPick}>
         {visit > 0 && <Sheet nav={game} lists={lists} at={group} visit={visit} on={layer === 'more'} />}
       </section>
       <section ref={card} className={'pn-card' + (layer === 'new' || layer === 'me' ? ' is-open' : '') + (top === 'new' ? ' is-new' : '')} role="dialog" aria-modal="true" aria-label={top === 'new' ? "What's new" : 'Profile'} tabIndex={-1} inert={layer !== 'new' && layer !== 'me'} onClick={onPick}>
@@ -281,7 +282,7 @@ function Games({ at }: { at: SubNav | null }) {
   const [aaa, setAaa] = useSaved('pn-nav-aaa', true);
   const list = useRef<HTMLDivElement>(null), spot = useRef<HTMLElement>(null), panel = useRef<HTMLDivElement>(null), moved = useRef(false);
   const nav = useMemo(() => (!game ? null : game.link === at?.id.href ? at : peekSubNav(game.link)), [game, at]);
-  const look = dress(nav?.game), seen = () => list.current!.querySelector<HTMLElement>('.is-seen');
+  const seen = () => list.current!.querySelector<HTMLElement>('.is-seen');
   // The grey box slides to the game whose pages are open.
   useLayoutEffect(() => { const row = seen(); if (row) spot.current!.style.transform = `translateY(${row.offsetTop}px)`; }, [game, inside]);
   useLayoutEffect(() => { const row = seen(), box = list.current!; if (row && row.offsetTop + row.offsetHeight > box.clientHeight - 40) box.scrollTop = row.offsetTop - box.clientHeight / 2; }, []);
@@ -322,12 +323,13 @@ function Games({ at }: { at: SubNav | null }) {
       </div>
       <div ref={panel} className="pn-panel" inert={!inside}>
         {game && nav && (
-          <div key={game.link} className={'pn-swap' + look.className} style={look.style}>
+          <div key={game.link} className={'pn-swap' + series(nav)}>
             <header className="pn-cover">
               <img src={strip(game.link, nav.game)} alt="" />
               <button type="button" className="pn-allg" onClick={() => show(null)}><LineIcon markup={D.back} />All games</button>
               <h2>{nav.game?.name ?? game.name}{nav.game?.of && <small>{nav.game.of}</small>}</h2>
             </header>
+            <SeriesRow nav={nav} />
             <Pages nav={nav} />
           </div>
         )}

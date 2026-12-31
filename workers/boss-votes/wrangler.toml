@@ -1,0 +1,8 @@
+name = "boss-votes"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "boss-votes"
+database_id = "" # from `wrangler d1 create boss-votes`

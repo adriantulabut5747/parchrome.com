@@ -1,9 +1,8 @@
 // What every Ghost of Tsushima page shares: the game's key, the day its facts were checked, the official pictures and
 // one Page wrapper that names the middle buttons "Xbox controller on PC" (the game never came out on Xbox).
 import type { ReactNode } from 'react';
-import { Guide, Page, to, type GuidePart, type PageProps, type Photo, type Source } from '~/sections/aaa';
+import { Page, to, type PageProps, type Photo, type Source } from '~/sections/aaa';
 import { withBase } from '~/shell/paths';
-import SRC from './data/sources.json';
 import TITLES from './data/source-titles.json';
 import './got.css';
 
@@ -54,17 +53,14 @@ export const ALT: Record<PicKey, string> = {
 const photo = (k: PicKey): Photo => ({ src: pic(k), small: pic(k, true), alt: ALT[k] });
 /** The lobby's photos, the best first. Thirteen fill the grid with the big first one, on phone and PC. */
 export const PHOTOS: Photo[] = (['lilies', 'bridge', 'coast', 'flute', 'roof', 'haiku', 'foxden', 'bird', 'temple', 'rope', 'bamboo', 'kurosawa', 'iki'] as const).map(photo);
-/** The art of each page's banner, one of Sony's pictures. */
-export const ART = (k: PicKey) => pic(k);
-/** One of Sony's pictures inside a page, with what it shows underneath. */
-export const Fig = ({ k, note, side = false }: { k: PicKey; note?: ReactNode; side?: boolean }) => (
-  <figure className={'got-fig' + (side ? ' got-fig-side' : '')}>
-    <img src={withBase(pic(k, true))} alt={ALT[k]} width="720" height="374" loading="lazy" decoding="async" />
-    <figcaption>{note ?? ALT[k]}<small>Picture: Sony Interactive Entertainment</small></figcaption>
-  </figure>
-);
-/** A small line icon in a 24 box. */
-export const Ico = ({ d, className = 'got-ico' }: { d: string; className?: string }) => <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>;
+/** Each page's banner in public/aaa/ghost-of-tsushima/banners, and the part a phone or a low screen keeps. Sony's and Steam's own
+ *  pictures at their full size, cut to the banner's shape with the subject right of the title. */
+const BANNERS = {
+  archive: '46% 30%', resources: '50% 40%', tools: '72% 45%', map: '32% 45%', 'mythic-tales': '95% 60%', shrines: '66% 25%', duels: '82% 40%', stances: '68% 35%', armor: '64% 30%', upgrades: '70% 35%',
+  'easter-eggs': '88% 35%', legends: '64% 40%', checklist: '85% 45%', items: '85% 40%', fix: '42% 60%', 'can-i': '62% 30%', 'best-settings': '55% 40%', early: '75% 40%', mods: '74% 20%', 'save-check': '75% 45%',
+  'save-files': '88% 45%', controls: '60% 65%', 'photo-spots': '65% 60%', tales: '68% 30%',
+};
+export const ART = (k: keyof typeof BANNERS) => <img className="pb-art" src={withBase(`/aaa/ghost-of-tsushima/banners/${k}.webp`)} alt="" decoding="async" fetchPriority="high" style={{ objectPosition: BANNERS[k] }} />;
 
 type GotProps = Omit<PageProps, 'game' | 'checked' | 'xboxName'> & { checked?: string; children: ReactNode };
 /** A Ghost of Tsushima page: the shared Triple A frame with this game's settings. */
@@ -95,10 +91,6 @@ export function named(url: string): Source {
 /** Sources from a data file's list of addresses, one per page, sorted by site. */
 /** One line per page: two addresses of the same page share a title, so the title keeps one. */
 export const sources = (urls: readonly string[]) => [...new Map(urls.map(named).map(x => [x[0], x])).values()].sort((a, b) => a[0].localeCompare(b[0]));
-
-type GuideProps = Omit<PageProps, 'game' | 'checked' | 'xboxName' | 'children' | 'hero' | 'sources'> & { parts: readonly GuidePart[]; lead?: ReactNode; after?: ReactNode; checked?: string; sources: readonly number[] };
-/** A Ghost of Tsushima guide. `sources` are places in data/sources.json's guides list. */
-export const GotGuide = ({ checked = CHECKED, sources: n, className = '', ...p }: GuideProps) => <Guide game={GOT} checked={checked} xboxName={XBOX} className={('got-page ' + className).trim()} sources={sources(n.map(i => SRC.guides[i]))} {...p} />;
 
 /** A link inside this game: <Go href="tools/stances">, with the site's base path on the test site. */
 export const Go = ({ href, children }: { href: string; children: ReactNode }) => <a {...to(href.startsWith('/') || href.startsWith('http') ? href : `${HOME}/${href}`)}>{children}</a>;

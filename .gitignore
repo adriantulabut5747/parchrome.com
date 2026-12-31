@@ -15,3 +15,5 @@ __pycache__/
 
 # the Triple A games' own pictures (app/sections/aaa): kept here, at /aaa/<game>/...
 !public/aaa/
+# hundreds of megabytes of room tiles for the Hollow Knight map, made by scripts/hk-rooms/web.py
+public/aaa/hollow-knight/rooms/

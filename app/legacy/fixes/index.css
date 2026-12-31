@@ -3,9 +3,9 @@
    page's column. They were in the old home page's own styles. The page itself: app/sections/home. */
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Sora', sans-serif; -webkit-tap-highlight-color: transparent; }
 html, body { touch-action: pan-x pan-y; overscroll-behavior: contain; }
-body { height: 100vh; background: #0a0a0b; color: #f1f1f3; display: flex; flex-direction: column; overflow: hidden; }
+body { height: 100vh; color: #f1f1f3; display: flex; flex-direction: column; overflow: hidden; }
 .main { margin-top: 0; }
-.coc-main { position: relative; display: flex; flex-direction: column; overflow-y: auto; flex: 1 1 auto; min-width: 0; width: 100%; padding-top: var(--topbar-height, 52px); background: #0a0a0b; }
+.coc-main { position: relative; display: flex; flex-direction: column; overflow-y: auto; flex: 1 1 auto; min-width: 0; width: 100%; padding-top: var(--topbar-height, 52px); }
 .sidebar, .sidebar *, .top-bar-title a { font-family: 'Oxanium', sans-serif; }
 .sidebar a.active::before,
 .sidebar .game.active::before { background: linear-gradient(180deg, rgb(194, 59, 59) 36%, rgb(143, 31, 31) 100%); }

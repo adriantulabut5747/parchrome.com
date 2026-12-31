@@ -9,6 +9,8 @@
 import articlesJson from '~/data/articles.json';
 import gameNavJson from '~/data/game-nav.json';
 import { AC_NAV } from '~/sections/ac/pages';
+import { GTA_NAV } from '~/sections/gta/pages';
+import { HZ_NAV } from '~/sections/hz/pages';
 import { normalizePage, underPrefix } from './paths';
 
 export interface NavPage {
@@ -56,7 +58,7 @@ const withArticles = (key: string, section: NavSection): NavSection => {
 };
 
 // Clash of Clans has its own lists (coc-nav-data.json): only its articles are here.
-const sections = { coc: { name: 'Clash of Clans', home: '/coc/', groups: [] }, ...gameNavJson, ...AC_NAV } as unknown as Record<string, NavSection>;
+const sections = { coc: { name: 'Clash of Clans', home: '/coc/', groups: [] }, ...gameNavJson, ...AC_NAV, ...GTA_NAV, ...HZ_NAV } as unknown as Record<string, NavSection>;
 export const gameNav = Object.fromEntries(Object.entries(sections).map(([key, s]) => [key, withArticles(key, s)]));
 
 /** One link in the strip. */
@@ -110,13 +112,14 @@ function itemActive(item: NavPage, current: string): boolean {
 }
 
 function hubItem(item: NavPage, current: string, menuKey: string | null = null): HubItem {
-  const active = itemActive(item, current);
+  const active = itemActive(item, current), icon = (active && item.activeIcon) || item.icon || '';
+  const img = item.img || (icon && !isSvg(icon) ? icon : null);
   return {
     name: item.name,
     href: item.soon ? null : item.link || null,
     active,
-    svg: item.img ? null : (active && item.activeIcon) || item.icon || '',
-    img: item.img || null,
+    svg: img ? null : icon,
+    img,
     menuKey,
   };
 }

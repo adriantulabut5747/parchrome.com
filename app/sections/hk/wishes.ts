@@ -1,0 +1,90 @@
+// What each wish asks and gives, by the end of its pin's id (ss-wish-…). Where you take it comes from the map.
+// `ask`: how many of what, with its picture. `spot`: the place to go when that is not where you take it; '' = no single place.
+import type { Source } from '~/sections/aaa';
+
+export interface Wish { ask?: readonly [n: number, what: string, art?: string]; say: string; steps?: readonly (readonly [title: string, text: string])[]; when?: string; get: readonly (readonly [text: string, art?: string])[]; spot?: string; tip?: string; link?: readonly [label: string, href: string] }
+const SHARD = 'item-ss-shell-shard', BEAD = 'item-ss-rosary-string', MASK = ['A mask shard', 'item-ss-mask-shard'] as const, OIL = ['Pale Oil', 'item-ss-pale-oil'] as const;
+const NECK = ['Rosary Necklace, 120 rosaries', BEAD] as const, HEAVY = ['Heavy Rosary Necklace, 220 rosaries', BEAD] as const;
+const T = '/hollow-knight/tools/', M = '/hollow-knight/map?game=silksong&kind=', BOSS = (id: string) => T + 'bosses?game=silksong#ss-boss-' + id;
+
+export const WISHES: Record<string, Wish> = {
+  // Bone Bottom
+  repairs: { ask: [200, 'shell shards', SHARD], say: 'Pay at the board. The town gets built up again.', get: [['A better Bone Bottom']], spot: '' },
+  pilgrims: { ask: [12, 'pilgrim shawls'], say: 'Any pilgrim that turned on you can drop one, in every early area.', get: [NECK], spot: '' },
+  flintbeetles: { ask: [3, 'Flintgems'], say: 'Three beetles hide in The Marrow. Look for golden dung on the floor and follow it to the wall or ceiling where one sits.', steps: [['Top of the middle', 'Near the big face in the wall, in the upper right corner.'], ['By the way to Bone Bottom', 'The dung lies at the bottom, the beetle hangs from the ceiling.'], ['By the way to Hunter’s March', 'Climb up the ledges and go left. It sits on the left wall.']], tip: 'They fight with fire. Magma Bell takes the sting out of it.', when: 'once you have been to Greymoor', get: [['A Memory Locket', 'item-ss-memory-locket']], spot: '' },
+  bridge: { ask: [300, 'shell shards', SHARD], say: 'Pay at the board. The town gets a bridge.', when: 'after Bone Bottom Repairs, once you have been to Greymoor', get: [['A bridge in Bone Bottom']], spot: '' },
+  tyrant: { say: 'Beat the Skull Tyrant and bring the Crown Fragment back to the board.', when: 'once you have Cling Grip', get: [HEAVY], spot: 'ss-boss-skull-tyrant', link: ['How to beat it', BOSS('skull-tyrant')] },
+  icon: { ask: [440, 'shell shards', SHARD], say: 'Pay at the board. The town puts up a statue of Hornet.', get: [['The Hornet Statuette']], spot: '' },
+  // Bellhart
+  'silver-bells': { ask: [8, 'silver bells', 'item-ss-silver-bell'], say: 'They lie in the shell of bells around the town: four above it, four below. Leave the bellway station through its right wall to get there.', when: 'once Widow is beaten', get: [NECK], spot: '' },
+  crawbugs: { ask: [25, 'Ragpelts'], say: 'Hunt crawbugs in Greymoor. A small one drops 1, a tall one 3, a fat one 5. Bring them to Creige at the bar in Halfway Home, not to the board.', when: 'once Widow is beaten', get: [['A Crafting Kit', 'item-ss-crafting-kit']], spot: 'ss-bench-halfway' },
+  courier: { say: 'Follow the marks through lower Shellwood, on the side of Bone Bottom, until you find Tipp.', when: 'once Widow is beaten', get: [['More for sale at Frey’s shop']], spot: '' },
+  bellhart: { ask: [250, 'rosaries', BEAD], say: 'Pay at the board. The town gets cleaned up.', when: 'once Widow is beaten, Plinney has sharpened your needle and you sold a relic to Scrounge', get: [['A better Bellhart']], spot: '' },
+  brother: { say: 'Pill hangs in a cage in Sinner’s Road. Follow the marks and let Pill out.', when: 'after My Missing Courier', get: [['The couriers give you deliveries']], spot: '' },
+  glory: { ask: [400, 'rosaries', BEAD], say: 'Pay at the board, then talk to Pavo in town. He hands you the key to a home of your own.', when: 'after Restoration of Bellhart, and Clawline, Songclave or the Cogwork Dancers', get: [['Your Bellhome']], spot: 'ss-bench-bellhome' },
+  beastfly: { say: 'It is back, in the room where you fought the Fourth Chorus. Bring its Horn Fragment to the board.', when: 'if you beat the one in Hunter’s March', get: [MASK], spot: 'ss-boss-savage-beastfly-2', link: ['How to beat it', BOSS('savage-beastfly-2')] },
+  trail: { say: 'Look for Shakra and her master in Bilewater.', when: 'on every board, once you own all of Shakra’s maps', get: [['Throwing Ring', 'ss-tool-throwing-ring'], ['Shakra helps in the High Halls']], spot: 'ss-tool-throwing-ring', link: ['All maps', M + 'map'] },
+  oil: { ask: [1, 'Pale Oil', 'item-ss-pale-oil'], say: 'Find a Pale Oil and give it to Plinney. There are only three.', when: 'after he sharpened your needle the first time', get: [['A stronger needle']], link: ['All three oils', M + 'oil'] },
+  egg: { say: 'Carry the egg to Styx in Sinner’s Road. It is fragile, so don’t get hit.', when: 'once you got a Silkeater from Styx', get: [['260 rosaries, 290 in Act 3', BEAD]], spot: '' },
+  lacquer: { say: 'Carry it to the Mask Maker on Mount Fay without a scratch.', when: 'after Queen’s Egg, once you have the Faydown Cloak and have played the Threefold Melody', get: [['560 rosaries, 650 in Act 3', BEAD]], spot: '' },
+  fatal: { say: 'Pinstress waits for you on Mount Fay. Beat her.', when: 'once you are back from the Abyss', get: [['Pin Badge', 'ss-tool-pin-badge']], spot: 'ss-boss-pinstress', link: ['How to beat her', BOSS('pinstress')] },
+  hero: { say: 'Garmond needs you, near the bellway of the Blasted Steps.', when: 'after you saw Garmond and Zaza fight a few times in Act 3', get: [['Hero’s Memento']], spot: 'ss-boss-lost-garmond', link: ['How to beat him', BOSS('lost-garmond')] },
+  'dark-hearts': { ask: [12, 'Void Masses'], say: 'They grow all over Pharloom in Act 3, about 45 of them. Twelve are enough. Hitting them gives you no silk.', when: 'after you met the Caretaker in the Ruined Chapel', get: [MASK], spot: '' },
+  'hidden-hunter': { say: 'Gurr stole Gilly’s doll. Beat him in Far Fields and bring the Grass Doll back.', when: 'once you have Silk Soar and met Karmelita', get: [MASK], spot: 'ss-boss-gurr', link: ['How to beat him', BOSS('gurr')] },
+  ecstasy: { say: 'Beat the high score in all three Flea Games in Fleatopia: Juggle, Dodge and Bounce.', when: 'once all 30 fleas are home', get: [OIL], spot: 'ss-oil-3' },
+  forgotten: { say: 'Talk to the couriers in Bellhart, then open the way east of Fleatopia. It leads down to Pharloom Bay.', get: [['The way to Sea of Sorrow']], spot: '', tip: 'You can walk there in Act 2 as well, without this wish.' },
+  // Songclave
+  merchant: { say: 'Follow the marks to Jubilana. She is lost in the lower Choral Chambers.', get: [['The Songclave shop opens']], spot: '' },
+  'fine-pins': { ask: [10, 'Fine Pins'], say: 'Hunt the choir bugs of the Citadel that throw pins.', get: [HEAVY], spot: '' },
+  build: { ask: [300, 'rosaries', BEAD], say: 'Pay at the board.', get: [['A better Songclave']], spot: '' },
+  strengthen: { ask: [500, 'rosaries', BEAD], say: 'Pay at the board.', when: 'after Building Up Songclave', get: [['A better Songclave']], spot: '' },
+  cloaks: { ask: [15, 'choir cloaks'], say: 'Hunt the choir bugs of the Citadel for their cloaks.', when: 'after Building Up Songclave and Fine Pins', get: [HEAVY], spot: '' },
+  'lost-merchant': { say: 'Jubilana is lost again, near the Memorium. Follow the marks.', when: 'after The Wandering Merchant and Strengthening Songclave, once you have the Faydown Cloak', get: [], spot: '' },
+  mother: { say: 'Follow the trail of slime through the Slab to the Broodmother and bring back her eye.', when: 'after The Wandering Merchant and Strengthening Songclave', get: [HEAVY], spot: 'ss-boss-broodmother', link: ['How to beat her', BOSS('broodmother')] },
+  balm: { say: 'Follow the marks to Sherma in Whiteward.', when: 'once you have found Whiteward', get: [['A spool fragment', 'item-ss-spool-fragment']], spot: 'ss-spool-13' },
+  audience: { say: 'The Second Sentinel wants to see you in the High Halls. Its marks show you the way.', when: 'once you have the Conductor’s Melody and woke the Second Sentinel with three Cogheart Pieces', get: [['Reserve Bind', 'ss-tool-reserve-bind']], spot: 'ss-boss-second-sentinel', link: ['How to beat it', BOSS('second-sentinel')] },
+  'silk-soul': { say: 'Bring the Caretaker four things for a trap. It opens Act 3.', get: [['Act 3']], link: ['Step by step', T + 'wishes#act-3'] },
+  misery: { say: 'Trobbio is back on the stage beside the Whispering Vaults.', when: 'once you have his Claw Mirror and Silk Soar', get: [['A better Claw Mirror', 'ss-tool-claw-mirror']], spot: 'ss-boss-trobbio-2', link: ['How to beat him', BOSS('trobbio-2')] },
+  // Pharloom Bay
+  groll: { ask: [6, 'Groll Eggs'], say: 'All six lie on the cliffs above the town, and you can get them right away.', steps: [['1', 'On the right side of the big room above the town.'], ['2', 'Top left, at the very top.'], ['3', 'On the platform with the lamppost, in the middle.'], ['4 and 5', 'At the very top, near the way to Fleatopia. Both in one corner.'], ['6', 'Glide down from there, past the balloons.']], get: [HEAVY], spot: '' },
+  jigs: { ask: [4, 'Squib Jigs'], say: 'One in each of four places.', steps: [['Pharloom Bay', 'Climb up and left from the town to a wall you can break. Follow the path past two lanterns, then Silk Soar up on the right.'], ['Twin Isles', 'Go on until you need Silk Soar. Up there, bounce off the lantern on the left. The floor before the jig is a trap.'], ['Clambite Cove', 'On the beach on the right. Two enemies guard it.'], ['Sharpshoal Reef', 'From the boat a bit right, straight down into the cold water, then left.']], get: [['Salt Satchel', 'ss-tool-salt-satchel']], spot: '' },
+  abersham: { say: 'Keep him out of the Salty Shell, then go after him to the Pillars. Bring the Groll Plume to Gurly.', get: [['A Pale Rosary Necklace', BEAD]], spot: 'ss-boss-abersham', link: ['How to beat him', BOSS('abersham')] },
+  mercy: { ask: [360, 'rosaries', BEAD], say: 'Pay at the board.', get: [], spot: '' },
+  sorrow: { say: 'The main story of Sea of Sorrow.', steps: [['Drive off the raid', 'It starts when you come back to the town by boat.'], ['Talk to Meego', 'On top of the Scourer’s Fort.'], ['Fetch the Lodestone', 'Out of the Drowned Depths.'], ['Follow the fleet', 'To Hatchery Rock, to Captain Blueblood.']], get: [], spot: 'ss-boss-blueblood', link: ['How to beat him', BOSS('blueblood')] },
+  reeler: { ask: [12, 'kinds of reelbug', 'ss-tool-linecaster'], say: 'Scratch gives you the Linecaster. Bring back twelve kinds.', get: [['A Memory Locket', 'item-ss-memory-locket']], link: ['All 60 and where', T + 'reelbugs'] },
+  adrift: { say: 'Boatbug takes you to the raft of the reelers. Save the bugs there and pick up the Lightning Bulb.', get: [] },
+  // from people
+  fleas: { ask: [30, 'lost fleas', 'item-ss-lost-flea'], say: 'Touch a flea and it goes home by itself. The caravan moves on when enough of them are back.', steps: [['5 fleas', 'Flea Brew, and the caravan goes to Greymoor.'], ['25 fleas', 'Enough for the way to Act 3.'], ['All 30', 'The Egg of Flealia.']], get: [['A spool fragment', 'item-ss-spool-fragment'], ['A Tool Pouch', 'item-ss-tool-pouch'], ['Egg of Flealia', 'ss-tool-egg-of-flealia']], link: ['All 30 on the map', M + 'flea'] },
+  berries: { ask: [3, 'mossberries'], say: 'Hit them down, then bring them to the Moss Druid.', steps: [['Moss Grotto, right side', 'High up in the top right corner. Bounce off the flying bug to reach it.'], ['Moss Grotto, below Bone Bottom', 'Take the path left, then climb the ledges to the top right.'], ['Above Bone Bottom', 'Take the lift up and go right. A flying bug carries it in its mouth.']], get: [['Druid’s Eye', 'ss-tool-druids-eye']] },
+  spines: { ask: [25, 'Spine Cores'], say: 'The Hokers around her home drop them. You need this one for the story.', get: [['Drifter’s Cloak', 'ss-drift']] },
+  alchemist: { ask: [3, 'fills of Plasmium'], say: 'He gives you a Needle Phial. Charge it fully, then stab the glowing plants with it.', when: 'after you talked to him twice', get: [['Plasmium Phial', 'ss-tool-plasmium-phial']] },
+  pollip: { ask: [6, 'Pollip Hearts'], say: 'Purple flowers in Shellwood show that one is close. Break the big one.', steps: [['Right of Greyroot', 'Up the ledges, in the top right corner.'], ['By the bench in the middle', 'Leave through the top left and bounce up the white flowers.'], ['Left of the shrine', 'Up the wall, through the weak wall on the left, and break the purple husk.'], ['Left of Sister Splinter', 'Out of her room on the left, then down to the bottom left.'], ['By the way to Bellhart', 'In the top right corner.'], ['Right of the bench in the middle', 'Out at the top right, through the wall of bells and the weak walls after it, then left as far as you can.']], tip: 'You need Cling Grip for some of them.', get: [['Pollip Pouch', 'ss-tool-pollip-pouch']] },
+  rebirth: { ask: [1, 'Twisted Bud', 'item-ss-twisted-bud'], say: 'Bring Greyroot the bud from Bilewater. It puts a curse on you: no healing, no tools.', when: 'after Rite of the Pollip', get: [['The way to the Witch Crest'], ['Or another ending']], link: ['The ending', T + 'endings?game=silksong'] },
+  infestation: { say: 'Yarnaby in Greymoor can take the curse away. Get the Steel Spines from Crull and Benjin in Sinner’s Road first.', when: 'after Rite of Rebirth', get: [['Witch Crest', 'crest-witch']] },
+  bugs: { ask: [100, 'kinds in your journal'], say: 'Every new kind you beat goes into the Hunter’s Journal. Nuu sits in Halfway Home.', get: [['A Tool Pouch', 'item-ss-tool-pouch']] },
+  roach: { ask: [10, 'Roach Guts'], say: 'Hunt the roaches of Sinner’s Road and bring the guts to the hut.', get: [['Tacks', 'ss-tool-tacks']] },
+  vassal: { say: 'Look at the three resting places the Seer marks, then go to the ritual site beside Bonegrave.', when: 'only in Steel Soul', get: [['Growstone']] },
+  taste: { ask: [5, 'dishes'], say: 'Bring them to the dining room, left in the Choral Chambers.', steps: [['Mossberry Stew', 'From the Moss Druid, after Berry Picking.'], ['Vintage Nectar', 'Halfway Home, for 480 rosaries and a fight in the cellar.'], ['Crustnut', 'Sands of Karak. You need Clawline.'], ['Pickled Muckmaggot', 'Sinner’s Road: jump up to the chef Lugoli and beat him.'], ['Courier’s Rasher', 'From the couriers in Bellhart, after My Missing Brother. It goes bad on the way, so fetch it last.']], get: [OIL], spot: 'ss-oil-2' },
+  broodfeast: { ask: [60, 'pieces of meat'], say: 'The Huntress wants them done in three ways. What counts is the tool that lands the last hit.', steps: [['35 shredded', 'Conchcutter, Sawtooth Circlet, Cogwork Wheel or Delver’s Drill.'], ['15 seared', 'Flintslate, Pimpillo, Voltvessels or Wispfire Lantern.'], ['10 skewered', 'Longpin or Sting Shard.']], tip: 'In Act 3 her child asks, and the wish is called Runtfeast.', get: [['Longclaw', 'ss-tool-longclaw']] },
+  alchemy: { ask: [10, 'Plasmified Blood'], say: 'Hunt the bugs in Wormways that the plasmium has changed.', when: 'after Alchemist’s Assistant', get: [['Plasmium Gland']] },
+  fastest: { ask: [3, 'races'], say: 'Beat Sprintmaster Swift three times. Each win has its own prize.', get: [NECK, ['A Beast Shard', 'item-ss-beast-shard'], MASK] },
+  passing: { ask: [7, 'meetings'], say: 'Find the herald seven times, in the order of the riddle.', get: [['A hidden scene at the end']], link: ['All seven places', T + 'endings?game=silksong#herald'] },
+};
+/** The other loads the couriers give you, after My Missing Brother: where to, who takes it, and the rosaries for it. */
+export const LOADS = [['Bone Bottom', 'Flick takes it', '150 rosaries'], ['Pilgrim’s Rest', '', '180 rosaries'], ['Songclave', 'The Caretaker takes it', '360 rosaries, 410 in Act 3'], ['Fleatopia', '', '410 rosaries, 480 in Act 3'], ['Survivor’s Camp', 'Flick takes it, only in Act 3', '180 rosaries'], ['Pharloom Bay', 'Brack takes it. No fast travel on the way', '']] as const;
+
+/** Silk and Soul: the wishes of each town that must be done first. `maybe`: guides disagree. */
+export const BOARDS = [['Bone Bottom', 'repairs pilgrims flintbeetles bridge tyrant icon'], ['Bellhart', 'silver-bells crawbugs courier brother bellhart glory beastfly trail'], ['Songclave', 'fine-pins build strengthen cloaks merchant lost-merchant balm mother audience']] as const;
+export const MAYBE = ['mother', 'audience'];
+/** The four things the Caretaker wants: name, the place on the map, the way. */
+export const TRAP = [
+  ['Maiden’s Soul', 'ss-bench-ruined-chapel', 'Talk to the Chapel Maid, left of Bone Bottom.'],
+  ['Hermit’s Soul', 'ss-stag-bellhart', 'Talk to the Bell Hermit, under the bellway of Bellhart. Go down through its right side.'],
+  ['Snare Setter', 'ss-tool-snare-setter', 'Open the door of Weavenest Atla with the Needolin. The corridor above the bench, on the left, has a hole in its ceiling.'],
+  ['Seeker’s Soul', 'ss-boss-groal', 'Beat Groal the Great in Bilewater. It lies in the small hut behind him.'],
+] as const;
+export const WISH_SOURCES: Source[] = [
+  ['Silksong Completionist: what each wish needs (MIT)', 'https://github.com/br3zzly/silksong-completionist'], ['Guides4Gamers: all wishes', 'https://guides4gamers.com/hollow-knight-silksong/pois/wishes/'], ['Into Indie Games: the wishes of Act 1', 'https://intoindiegames.com/walkthroughs/tips-tricks/hollow-knight-silksong-all-wishes-and-how-to-complete-them/'],
+  ['Nerd’s Chalk: all wishes', 'https://nerdschalk.com/hollow-knight-silksong-all-wishes-and-how-to-complete-them/'], ['PC Gamer: Great Taste of Pharloom', 'https://www.pcgamer.com/games/action/silksong-great-taste-of-pharloom'],
+  ['GamesRadar: how to unlock Act 3', 'https://www.gamesradar.com/games/action/hollow-knight-silksong-act-3'], ['PC Gamer: how to unlock Act 3', 'https://www.pcgamer.com/games/action/silksong-act-3-unlock'],
+];

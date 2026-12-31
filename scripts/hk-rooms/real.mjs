@@ -1,0 +1,9 @@
+// node real.mjs [pin] : the room view on PC and phone: whole, one step in, on a pin at full depth
+import { createRequire } from 'module';
+const { chromium } = createRequire('C:/Users/adrian/Downloads/parchrome.com/package.json')('playwright-core'); setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},75000);
+const D='C:/Users/adrian/AppData/Local/Temp/hk-map/r-', b=await chromium.launch({channel:'chrome'}), pin=process.argv[2]??'bench-hidden-station';
+await Promise.all([['pc',1366,768,1],['m',390,844,2]].map(async([n,w,h,s])=>{ const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:s}); p.on('pageerror',e=>console.log('ERR',n,e.message.slice(0,300))); let bytes=0,files=0; p.on('response',async r=>{ if(/\.avif/.test(r.url())){ files++; if(r.status()!==200) console.log('bad',r.status(),r.url()); bytes+=+(r.headers()['content-length']||0);} });
+ try{ await p.goto('http://localhost:5174/hollow-knight/map',{timeout:40000,waitUntil:'domcontentloaded'}); await p.waitForSelector('.aa-look-k'); await p.waitForTimeout(1500); await p.getByRole('button',{name:'Real rooms'}).click(); await p.waitForTimeout(3000); await p.screenshot({path:D+n+'1.png'}); console.log(n,'whole',files,'files',bytes>>10,'KB');
+ await p.goto('http://localhost:5174/hollow-knight/map?pin='+pin,{timeout:40000,waitUntil:'domcontentloaded'}); await p.waitForSelector('.aa-pin'); await p.waitForTimeout(1200); await p.getByRole('button',{name:'Real rooms'}).click(); await p.waitForTimeout(4500); await p.screenshot({path:D+n+'2.png'}); console.log(n,'pin',files,'files',bytes>>10,'KB');
+ for(let i=0;i<3;i++){ await p.locator('.aa-zoom button').first().click(); await p.waitForTimeout(500); } await p.waitForTimeout(3000); await p.screenshot({path:D+n+'3.png'}); console.log(n,'deep',files,'files',bytes>>10,'KB');
+ }catch(e){console.log('FAIL',n,e.message.slice(0,300))} })); process.exit(0);

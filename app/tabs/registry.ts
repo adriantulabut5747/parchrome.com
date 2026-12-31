@@ -43,8 +43,6 @@ export const WIRES: Record<string, () => Promise<{ default: Wire }>> = {
   'coc__index.2': () => import('./wires/coc__index.2.wire'),
   'coc__index.3': () => import('./wires/coc__index.3.wire'),
   'coc__index.4': () => import('./wires/coc__index.4.wire'),
-  'coc__index.5': () => import('./wires/coc__index.5.wire'),
-  'coc__index.6': () => import('./wires/coc__index.6.wire'),
   'coc__index.7': () => import('./wires/coc__index.7.wire'),
   'coc__index.8': () => import('./wires/coc__index.8.wire'),
   'coc__index.9': () => import('./wires/coc__index.9.wire'),

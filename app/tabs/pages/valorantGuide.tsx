@@ -16,7 +16,7 @@ export interface GuideProps {
   game?: string; icons?: string; ext?: string;
 }
 
-export function Guide({ title, pic, alt, mins, toc, summary, more, children, end, game = 'Valorant', icons = '/icons/valorant-nav/', ext = '.svg' }: GuideProps) {
+export function Guide({ title, pic, alt, mins, toc, summary, more, children, end, game = 'Valorant', icons = '/icons/valorant/', ext = '.svg' }: GuideProps) {
   return (
     <article className="ap">
       <div className="ap-banner">
@@ -52,7 +52,7 @@ export function Guide({ title, pic, alt, mins, toc, summary, more, children, end
 
 /** A link in the text to one of our tools, with its icon. */
 export const Tool = ({ href, icon, children }: { href: string; icon: string; children: ReactNode }) =>
-  <a className="ap-tool" href={u(href)}><img src={u(`/icons/valorant-nav/${icon}.svg`)} alt="" loading="lazy" />{children}</a>;
+  <a className="ap-tool" href={u(href)}><img src={u(`/icons/valorant/${icon}.svg`)} alt="" loading="lazy" />{children}</a>;
 
 export const Table = ({ head, rows }: { head: string[]; rows: ReactNode[][] }) => (
   <div className="ap-table"><table>

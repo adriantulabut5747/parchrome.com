@@ -18,17 +18,8 @@ export const LOSE: Record<Which, readonly (readonly [title: string, text: string
   hk: [['Zote', 'Save him from the Vengefly King in Greenpath. If he dies there, you never meet him again, and one boss is gone.'], ['The first ending', 'After that you can’t see it on this save.', 'you have Void Heart'], ['The Nailsmith', 'After the last upgrade you strike him or you let him live. Each choice has its own achievement.'], ['Grimm’s troupe', 'You fight to the end or send them away. It is one or the other.']],
   ss: [['The cursed ending', 'You can only see it in Act 2.', 'Act 3'], ['Garmond and Zaza', 'Their friendly fight is only there in Act 2.', 'Act 3'], ['Shops', 'Pebb and Mort are gone in Act 3, but Grindle has what they sold.']],
 };
-/** Inside Wishes (Act 3) and Save Check (the two percent lists). */
+/** Inside Save Check: the two percent lists. */
 export const INSIDE = {
-  'act-3': {
-    sources: [S.act3, S.tracker],
-    lead: <p>Finish the wish Silk and Soul before you beat the last boss of Act 2. Then the game goes on.</p>,
-    parts: [
-      { id: 'need', title: 'When the wish shows up', body: <><p>It hangs on the board in Songclave once you have done all of this:</p><ul><li>You beat <L at={pin('ss-boss-lace-2')}>Lace</L> in the Cradle.</li><li>You saved 25 of the <L at="map?game=silksong&kind=flea">30 fleas</L> and the caravan is in Fleatopia.</li><li>You own your Bellhome in Bellhart.</li><li>The big wishes of Bone Bottom, Bellhart and Songclave are done.</li></ul></> },
-      { id: 'often', title: 'What people miss', body: <Tips tips={[['Fleas', 'You need 25, not a few. Pick only fleas on our map and tick them.'], ['The building wishes', 'Bone Bottom, Bellhart and Songclave each ask for shards or rosaries. They look optional.'], ['The courier wishes', 'Take them from the board in Bellhart early. They cost time, not skill.']]} /> },
-      { id: 'after', title: 'After you take it', body: <p>Talk to the Caretaker in Songclave and bring what the wish asks for. Then go up to the last boss as before. The end of that fight is different, and Act 3 starts.</p> },
-      { id: 'gone', title: 'What changes for good', body: <Missable title="Look at this before you start Act 3">The cursed ending is only in Act 2, and so is the fight with Garmond and Zaza. The goods of Pebb and Mort move to Grindle.</Missable> },
-    ] },
   '112-percent': {
     sources: [S.pc112, S.ach, S.wiki],
     lead: <p>100% is the game as it came out. The other 12% come from the free expansions. <L at="tools/save-check">Save Check</L> reads your save and shows only what you miss.</p>,

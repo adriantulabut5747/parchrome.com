@@ -2743,9 +2743,6 @@
     "href": "/coc-cards.css"
    },
    {
-    "href": "/article-cards.css"
-   },
-   {
     "href": "/coc-lobby.css"
    },
    {
@@ -2759,9 +2756,6 @@
    },
    {
     "inline": "coc__index.5.css"
-   },
-   {
-    "inline": "coc__index.6.css"
    },
    {
     "inline": "coc__index.7.css"
@@ -2802,12 +2796,6 @@
     "inline": "coc__index.4.js"
    },
    {
-    "inline": "coc__index.5.js"
-   },
-   {
-    "inline": "coc__index.6.js"
-   },
-   {
     "inline": "coc__index.7.js"
    },
    {
@@ -2824,9 +2812,6 @@
    },
    {
     "src": "/coc-lobby.js?v=20261024fb"
-   },
-   {
-    "src": "/article-cards.js?v=20261031logo"
    },
    {
     "src": "/coc-events.js?v=20261211cl"

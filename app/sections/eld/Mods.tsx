@@ -1,4 +1,4 @@
-// Mods: what to do before the first one, four ready packs, and every mod with its real page.
+// Mods: what to do before the first one, four ready sets, and every mod with its real page.
 import { Fold, Key, Missable, ModList, Page, Paste, Steps, Section } from '~/sections/aaa';
 import './eld.css';
 import { CHECKED, ELD } from './data';
@@ -9,7 +9,8 @@ const SOURCES = [
   ['PC Gamer: the best mods', 'https://www.pcgamer.com/elden-ring-mods'], ['Windows Central: anti-cheat off and on', 'https://www.windowscentral.com/how-disable-anti-cheat-elden-ring'], ['me3', 'https://github.com/garyttierney/me3/releases'],
 ] as const;
 export const Mods = () => (
-  <Page game={ELD} className="eld-page" checked={CHECKED} title="Mods" art="/aaa/elden-ring/photos/fire-spirit.webp" intro="The best mods for Elden Ring on PC. What each one does, what it needs, and four packs that work together." sources={SOURCES} noButtons noSpoilers>
+  <Page game={ELD} className="eld-page" checked={CHECKED} title="Mods" art="/aaa/elden-ring/photos/fire-spirit.webp" intro="The best mods for Elden Ring on PC, picked by hand: five to start with, four ready sets, and the rest by what they change." sources={SOURCES} noButtons noSpoilers>
+    <ModList game="eld" mods={MODS} packs={PACKS} rules="Mods need the anti-cheat off, and going online with one can get you banned. Only Seamless Co-op goes online, on its own servers." />
     <Section id="first" title="Before the first mod" sub="Five minutes that keep your game and your account safe.">
       <Missable title="Never go online with a mod">Mods need the anti-cheat off. If you go online with a mod, or with a save that a mod changed, you can get banned. Only Seamless Co-op goes online, on its own servers.</Missable>
       <div className="aa-box eld-pad eld-gap"><Steps steps={[
@@ -19,7 +20,6 @@ export const Mods = () => (
         ['Put them in one at a time', 'Start the game after each one. When it crashes, you know which one did it.'],
       ]} /></div>
     </Section>
-    <Section id="mods" title="Packs and mods" sub="Every link goes to the maker’s own page. Nothing is hosted here."><ModList game="eld" mods={MODS} packs={PACKS} /></Section>
     <Section id="trouble" title="When something breaks" sub="It is nearly always one of these.">
       <Fold title="“Inappropriate activity detected”" sub="Normal with the anti-cheat off. Not normal with Seamless Co-op.">With the toggler or Elden Mod Loader you can ignore it and play offline. When Seamless Co-op shows it, the mod didn’t load. Your antivirus often took a file away. Let the game folder through and unzip the mod again.</Fold>
       <Fold title="It worked before the last update" sub="The mod is older than the game.">Look at the mod’s page for a new version. For mods that change regulation.bin, let Steam check the game files first, then put the new file in.</Fold>

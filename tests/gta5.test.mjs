@@ -4,6 +4,11 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { CHEATS, buttons, dial } from '../app/sections/gta-5/cheatList.ts';
 import { CREW, HEISTS, work } from '../app/sections/gta-5/heistMath.ts';
+import { FIXES, picOf as fixPic } from '../app/sections/gta-5/fixes.ts';
+import { PCS, ROWS } from '../app/sections/gta-5/graphics.ts';
+import { TOPICS, picOf as canPic } from '../app/sections/gta-5/can.ts';
+import { missionPic } from '../app/sections/gta-5/missionPics.ts';
+import { WILD } from '../app/sections/gta-5/wild.ts';
 import { SIDE_GOLD, STORY_GOLD } from '../app/sections/gta-5/missionGoals.ts';
 import { CPUS, GPUS, LINES } from '../app/sections/gta-5/pc.ts';
 
@@ -57,4 +62,19 @@ test('missions: each once, with a goal, a real pin and a sane time', () => {
 test('no two files differ only in capitals: Windows takes one for the other', () => {
   const stems = fs.readdirSync(at('app/sections/gta-5'), { recursive: true }).filter(f => /\.tsx?$/.test(f)).map(f => f.replace(/\.tsx?$/, '').toLowerCase());
   assert.equal(new Set(stems).size, stems.length);
+});
+const there = p => assert.ok(fs.existsSync(at('public' + p)), p), g = n => there(`/aaa/gta-5/g/${n}.webp`);
+test('every picture a page asks for exists', () => {
+  for (const [kind, photo] of [['part', 'gr-part-'], ['scrap', 'gr-scrap-'], ['peyote', 'gr-peyote-'], ['tract', 'gr-tract-'], ['jump', 'jump-']]) for (const p of places[kind]) g(photo + p.id.split('-')[1]);
+  for (const p of places.jump) g(`jump-${p.id.split('-')[1]}b`);
+  for (const kind of ['part', 'scrap', 'jump', 'mosaic', 'bridge', 'knife', 'waste', 'peyote', 'golden', 'tract', 'cash', 'epcar', 'rampage']) for (const p of places[kind]) g('m-' + p.id);
+  for (const [id, , , , pics] of WILD) for (const c of pics) g(`gr-wild-${id}${c}`);
+  for (const m of [...STORY_GOLD, ...SIDE_GOLD]) { const p = missionPic(m.id); if (p) g(p); else if (m.map) g('m-' + m.map); }
+  for (const [f, t] of sources) for (const [, n] of t.matchAll(/'((?:gr|gm|car|jump|mosaic)-[a-z0-9-]*[a-z0-9])'/g)) if (!/^(car-(docker|adder|fib|ranger|tractor|dozer|tank|buzzard))$/.test(n)) assert.ok(fs.existsSync(at(`public/aaa/gta-5/g/${n}.webp`)), f + ' ' + n);
+  for (const x of FIXES) there(fixPic(x.id)); for (const x of TOPICS) there(canPic(x.id)); for (const v of Object.values(PCS)) for (const [id] of v) there(`/aaa/gta-5/set/${id}.webp`);
+});
+test('fixes, questions, settings and animals: each once and complete', () => {
+  const once = (l, n) => { assert.equal(new Set(l).size, l.length); assert.equal(l.length, n); };
+  once(FIXES.map(x => x.id), 10); assert.ok(FIXES.every(x => x.when && x.steps.length > 2)); once(TOPICS.flatMap(t => t.asks.map(a => a.q)), 24); once(WILD.map(w => w[0]), 20);
+  for (const rows of Object.values(ROWS)) { once(rows.map(r => r[0]), rows.length); assert.ok(rows.every(r => r.length === 6 && r[4] >= 0 && r[4] <= 3)); }
 });

@@ -126,7 +126,7 @@
   "part": null,
   "name": "Southwest of Golden Forest / Golden Temple",
   "region": "Izuhara · Ariake",
-  "how": "Southwest of the Golden Temple near an easily climbed rocky outcrop. (Match between guides is by landmark only.).",
+  "how": "Southwest of the Golden Temple near an easily climbed rocky outcrop.",
   "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
   "one": false,
   "src": [
@@ -158,11 +158,11 @@
   "sheet": "izuhara",
   "sub": "Ariake",
   "part": null,
-  "name": "Fox den in Ariake, 1 of 2",
+  "name": "Northeast of Golden Forest",
   "region": "Izuhara · Ariake",
-  "how": "Somewhere in Ariake. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "how": "On a small hill in an open field, under three yellow trees. The fox runs through the grass and the forest to a shrine set in a bank of earth.",
   "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
-  "one": true,
+  "one": false,
   "src": [
    "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
    "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
@@ -174,11 +174,11 @@
   "sheet": "izuhara",
   "sub": "Ariake",
   "part": null,
-  "name": "Fox den in Ariake, 2 of 2",
+  "name": "East of Golden Forest",
   "region": "Izuhara · Ariake",
-  "how": "Somewhere in Ariake. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "how": "On the main road just outside the survivor camp. The fox goes south, then drops to a lower cliff: follow it down to the shrine.",
   "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
-  "one": true,
+  "one": false,
   "src": [
    "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
    "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
@@ -292,11 +292,11 @@
   "sheet": "izuhara",
   "sub": "Komoda",
   "part": null,
-  "name": "Fox den in Komoda",
+  "name": "West of Kashine Hills",
   "region": "Izuhara · Komoda",
-  "how": "Somewhere in Komoda. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "how": "Under a tree by the road along the cliff, over the beach on the west coast. The shrine is down the cliff, to the west.",
   "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
-  "one": true,
+  "one": false,
   "src": [
    "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
    "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
@@ -359,11 +359,11 @@
   "sheet": "izuhara",
   "sub": "Hiyoshi",
   "part": null,
-  "name": "Fox den in Hiyoshi",
+  "name": "Southwest of Castle Kaneda",
   "region": "Izuhara · Hiyoshi",
-  "how": "Somewhere in Hiyoshi. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "how": "At the crossroads beside the burned village. The fox leads west, to a crack in the rocks near the river.",
   "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
-  "one": true,
+  "one": false,
   "src": [
    "https://www.powerpyx.com/ghost-of-tsushima-all-inari-shrines-locations-fox-dens/",
    "https://samurai-gamers.com/ghost-of-tsushima/inari-shrine-locations-and-guide/"
@@ -375,9 +375,9 @@
   "sheet": "toyotama",
   "sub": "Akashima",
   "part": null,
-  "name": "Fox den in Akashima, 1 of 2",
+  "name": "East of Spirit Grove Cemetery",
   "region": "Toyotama · Akashima",
-  "how": "Somewhere in Akashima. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "how": "One guide puts it at a lone yellow tree east of the cemetery. If you don’t see it, listen for the fox’s call.",
   "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
   "one": true,
   "src": [
@@ -408,9 +408,9 @@
   "sheet": "toyotama",
   "sub": "Akashima",
   "part": null,
-  "name": "Fox den in Akashima, 2 of 2",
+  "name": "West of Akashima Village",
   "region": "Toyotama · Akashima",
-  "how": "Somewhere in Akashima. Only one guide gives its exact landmark, so we leave that out: listen for the fox’s call once you are in the area and follow it.",
+  "how": "One guide puts it by the road along the coast, west of the village. If you don’t see it, listen for the fox’s call.",
   "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
   "one": true,
   "src": [
@@ -727,7 +727,7 @@
   "part": null,
   "name": "Southwest of Cedar Temple",
   "region": "Kamiagata · Kin",
-  "how": "Follow the river west toward the coast past the Silk Farm; the den is between Mongol territory and a waterfall. A PowerPyx reader says it needs Norio’s last tale done first (unverified).",
+  "how": "Follow the river west toward the coast past the Silk Farm; the den is between Mongol territory and a waterfall. No fox there? Finish Norio’s last tale first: one player needed that.",
   "gets": "Counts toward Inari’s gifts: more charm slots first, then the Charm of Inari’s Might (20 shrines) and the Charm of Silence (24).",
   "one": false,
   "src": [
@@ -1590,7 +1590,7 @@
   "part": null,
   "name": "Sago Lighthouse",
   "region": "Kamiagata · Sago",
-  "how": "At Sibling Bay, southwest of Fort Kaminodake.",
+  "how": "At Sibling Bay, southwest of Fort Kaminodake. The road goes through the open gate on the hillside in the south.",
   "gets": "A small boost to your Legend.",
   "one": false,
   "src": [
@@ -1624,7 +1624,7 @@
   "part": null,
   "name": "Jogaku Lighthouse",
   "region": "Kamiagata · Jogaku",
-  "how": "Take the road east of Izumi Village. It is heavily guarded; sneak in along the right-hand side. A PowerPyx reader says it can only be lit after ’Eternal Blue Sky’.",
+  "how": "Take the road east of Izumi Village. It is heavily guarded; sneak in along the right-hand side. Can’t light it? Come back after the story tale Eternal Blue Sky.",
   "gets": "A small boost to your Legend.",
   "one": false,
   "src": [
@@ -2072,6 +2072,54 @@
   "src": [
    "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations",
    "https://www.gamespot.com/articles/ghost-of-tsushima-iki-island-expansion-shinto-shrine-guide/1100-6495385/"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-iki-1",
+  "kind": "pillar-of-honor",
+  "sheet": "iki",
+  "sub": null,
+  "part": "northwest",
+  "name": "Sentinel’s Peak",
+  "region": "Iki Island",
+  "how": "North of Wanderer’s Bluff, behind the Mongol stronghold. Ride around the camp and climb the cliff at its back.",
+  "gets": "The sword kit Immortal Hope.",
+  "one": false,
+  "src": [
+   "https://www.gamepur.com/guides/how-to-find-the-immortal-hope-sword-kit-in-ghost-of-tsushima",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-iki-2",
+  "kind": "pillar-of-honor",
+  "sheet": "iki",
+  "sub": null,
+  "part": "southwest",
+  "name": "Saru Island",
+  "region": "Iki Island",
+  "how": "Swim to Saru Island from the south coast and go to its highest point. A monkey sits on the kit: play the flute and it moves.",
+  "gets": "The sword kit Nekoma’s Fang.",
+  "one": false,
+  "src": [
+   "https://www.gamepur.com/guides/how-to-find-the-nekomas-fang-sword-kit-in-ghost-of-tsushima",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
+  ]
+ },
+ {
+  "id": "pillar-of-honor-iki-4",
+  "kind": "pillar-of-honor",
+  "sheet": "iki",
+  "sub": null,
+  "part": "centre",
+  "name": "Hill by Zasho River",
+  "region": "Iki Island",
+  "how": "On top of a hill west of the river, close to Katayama Market. Mongols hold the market, so come up from below.",
+  "gets": "The sword kit The Stonecutter.",
+  "one": false,
+  "src": [
+   "https://www.gamepur.com/guides/how-to-find-the-the-stonecutter-sword-kit-in-ghost-of-tsushima",
+   "https://www.gamerguides.com/ghost-of-tsushima-directors-cut/checklists/pillar-of-honor-locations"
   ]
  },
  {
@@ -2548,9 +2596,9 @@
   "sheet": "izuhara",
   "sub": "Hiyoshi",
   "part": null,
-  "name": "Second haiku",
+  "name": "Old Woodsman’s Canopy",
   "region": "Izuhara · Hiyoshi",
-  "how": "south of Old Woodsman’s Canopy; eastern edge of Kukai’s Falls (conflict – check in game).",
+  "how": "South of Old Woodsman’s Canopy, near Kukai’s Falls. The game marks it with a question mark once you are close.",
   "gets": "The Headband of Peace.",
   "one": false,
   "src": [
@@ -3311,7 +3359,7 @@
   "name": "Deer sanctuary, north Iki",
   "region": "Iki Island",
   "how": "Centre of the forest; clear the Mongols at the campfire first.",
-  "gets": "Charm of Sugaru’s Sight, one step stronger (multi-arrow bow shots).",
+  "gets": "Charm of Sugaru’s Sight, one step stronger (more arrows in one shot).",
   "one": false,
   "src": [
    "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
@@ -3362,7 +3410,7 @@
   "name": "Cat sanctuary, north-east Iki",
   "region": "Iki Island",
   "how": "Easiest from Thunderhead Cliffs: climb down east, cross the bridge and follow the path into a ravine with Mongols.",
-  "gets": "Charm of Nekoma’s Hunt, one step stronger (longer chain-assassination kunai range).",
+  "gets": "Charm of Nekoma’s Hunt, one step stronger (kunai reach further in a chain assassination).",
   "one": false,
   "src": [
    "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
@@ -3413,7 +3461,7 @@
   "name": "Monkey sanctuary, north Iki",
   "region": "Iki Island",
   "how": "Island off the coast north of Sly Hunter’s Forest; beat the Mongols guarding the caged monkeys.",
-  "gets": "Charm of Mashira’s Protection, one step stronger (Resolve healing widens parry/dodge windows).",
+  "gets": "Charm of Mashira’s Protection, one step stronger (after you heal, parries and dodges are easier).",
   "one": false,
   "src": [
    "https://gamerguides.com/ghost-of-tsushima-directors-cut/guide/iki-island-expansion/collectibles/animal-sanctuaries",
@@ -3429,7 +3477,7 @@
   "part": "south",
   "name": "Monkey sanctuary, south Iki",
   "region": "Iki Island",
-  "how": "Southwest of Smuggler’s Wood, a short way west of the Saruiwa Overlook territory (pushsquare: clear that camp first).",
+  "how": "Southwest of Smuggler’s Wood, a short way west of the Saruiwa Overlook territory. Clear that camp first.",
   "gets": "Charm of Mashira’s Protection, one step stronger.",
   "one": false,
   "src": [
@@ -3548,7 +3596,7 @@
   "part": "east / northeast",
   "name": "Shrine of Ash",
   "region": "Iki Island",
-  "how": "Wear the Sakai Clan Armor, stand at the statue and swipe the touchpad to draw your sword.",
+  "how": "Wear the Sakai Clan Armor, stand at the statue and draw your sword without attacking.",
   "gets": "God of War look: Helm of War, Spartan mask and ’Ghost of Sparta’ dye for the Sakai Clan Armor.",
   "one": false,
   "src": [
@@ -3742,6 +3790,22 @@
    "https://www.powerpyx.com/ghost-of-tsushima-the-legacy-of-kazumasa-sakai-walkthrough/",
    "https://www.gamepressure.com/ghost-of-tsushima/the-legacy-of-kazumasa-sakai/z0ee5a",
    "https://ghostoftsushima.wiki.fextralife.com/Tales+of+Iki"
+  ]
+ },
+ {
+  "id": "forgotten-shrine-iki-4",
+  "kind": "forgotten-shrine",
+  "sheet": "iki",
+  "sub": null,
+  "part": "north",
+  "name": "Forbidden Shrine",
+  "region": "Iki Island",
+  "how": "On the northernmost island, in Raider’s Promontory. Wear Tadayori’s Armor, use Focused Hearing and shoot the three points that light up.",
+  "gets": "Horizon look: Seeker’s Attire for Tadayori’s Armor and the Sign of the Hunter headband.",
+  "one": false,
+  "src": [
+   "https://ghostfranchise.fandom.com/wiki/Forbidden_Shrine",
+   "https://www.toomuchgaming.net/blog-news/how-to-get-the-horizon-themed-armor-in-ghost-of-tsushima-directors-cut"
   ]
  }
 ]

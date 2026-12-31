@@ -23,6 +23,7 @@ export function Stage({ slug }: { slug: string }) {
     host.append(canvas);
     const s = stage.current;
     const fit = () => {
+      if (!man.current) return; // resized while the page is being left
       const { x, y, w, cx, top } = placeOf(at.current), k = man.current!.offsetWidth / w, h = host.clientHeight;
       s.size({ w: host.clientWidth, h, k, ax: man.current!.offsetLeft - (x - cx) * k, ay: man.current!.offsetTop - (y - top) * k, edge: ground.current!.offsetLeft + LEAN * h });
     };

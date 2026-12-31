@@ -1,7 +1,7 @@
-// What every Metal Gear page shares: the two games and the switch between them, the day the facts were checked, Konami's
+// What every Metal Gear page shares: which of the two games is on, the day the facts were checked, Konami's
 // pictures, and one Page wrapper with this game's settings.
 import { useEffect } from 'react';
-import { GameTabs, mapLink, Page, useGameTab, useStored, type PageProps, type Photo, type Source } from '~/sections/aaa';
+import { mapLink, Page, useGameTab, useStored, type PageProps, type Photo, type Source } from '~/sections/aaa';
 import { withBase } from '~/shell/paths';
 import './mg.css';
 
@@ -11,16 +11,7 @@ export const CHECKED = '2026-12-25';
 
 export type Which = 'v' | 'delta';
 export const V = 'Metal Gear Solid V', DELTA = 'Snake Eater Delta';
-const GAMES = [['v', <><span className="mg-full">{V}</span><span className="mg-brief">MGS V</span></>], ['delta', DELTA]] as const; // the full name doesn't fit beside the other on a phone
 export const useWhich = () => useGameTab<Which>(MG, ['v', 'delta']);
-/** The two tabs of every page that covers both games. */
-export const Tabs = ({ which, pick }: { which: Which; pick: (w: Which) => void }) => <GameTabs label="Which Metal Gear" items={GAMES} value={which} pick={pick} />;
-/** Over the title of a page about one of them. Opening it picks that game, so the map and the tools you go to next open on it. */
-const Only = ({ game }: { game: Which }) => {
-  const [, save] = useStored<Which>(`pc-aaa-${MG}-game`, 'v');
-  useEffect(() => save(game), [game]);
-  return <span className="mg-only">{game === 'v' ? V : DELTA}</span>;
-};
 /** A place on the map, in the right one of the two games. */
 export const onMap = (id: string) => `${mapLink(MG, id)}&game=${id.startsWith('d-') ? 'delta' : 'v'}`;
 
@@ -42,15 +33,19 @@ export const PHOTOS: Record<Which, Photo[]> = {
   ],
 };
 
-export type Props = Omit<PageProps, 'game' | 'art' | 'checked' | 'top'> & {
+export type Props = Omit<PageProps, 'game' | 'art' | 'checked'> & {
   checked?: string; /** The banner's picture: public/aaa/metal-gear/<art>.webp */ art?: string; /** The part of it to keep in view: "50% 30%". */ at?: string;
-  /** The page's tabs, or the one game it is about. */ tabs?: PageProps['top']; only?: Which;
+  /** The one game the page is about. Opening it picks that game, so the map and the tools you go to next open on it. */ only?: Which;
 };
-export const fill = ({ checked = CHECKED, art, at, tabs, only, sources = [], ...rest }: Props) => ({
-  ...rest, game: MG, checked, top: tabs ?? (only ? <Only game={only} /> : undefined),
+export const fill = ({ checked = CHECKED, art, at, sources = [], ...rest }: Props) => ({
+  ...rest, game: MG, checked,
   sources: art ? [...sources, ['Banner picture: ' + KONAMI[art[0] === 'v' ? 'v' : 'delta'].name, KONAMI[art[0] === 'v' ? 'v' : 'delta'].href] as const] : sources,
   art: art && <img key={art} className="pb-art" src={withBase(pic(art))} alt="" decoding="async" fetchPriority="high" style={at ? { objectPosition: at } : undefined} />,
 });
-export const MgPage = (p: Props) => <Page {...fill(p)} />;
+export function MgPage({ only, ...p }: Props) {
+  const [, save] = useStored<Which>(`pc-aaa-${MG}-game`, 'v');
+  useEffect(() => { if (only) save(only); }, [only]);
+  return <Page className="mg" {...fill(p)} />;
+}
 
 export const src = (...list: Source[]) => list;

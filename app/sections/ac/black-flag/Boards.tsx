@@ -1,8 +1,9 @@
 // Board Games: keep it open beside a tavern table. It shows your best move; you tap what the other side did. The rules and the
 // search are in games.ts and run in a worker, so the page never freezes.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Key, Section, Seg } from '~/sections/aaa';
+import { Key, Section, Seg, Tips } from '~/sections/aaa';
 import { AcPage } from '../core';
+import './black-flag.css';
 import { GAMES, ways, type GameId, type Move, type State } from './games';
 
 type XY = [number, number];
@@ -36,9 +37,10 @@ export function Boards() {
   const path = (m: Move | null | undefined) => (m ? m.taps.filter(p => !m.take.includes(p)) : []), show = mine && hint && !taps.length ? hint.move : null, way = path(show), left = [1, 2].map(t => s.b.filter(x => x && (x % 2 ? 1 : 2) === t).length + s.hand[t - 1]);
   const say = edit != null ? 'Pick a piece, then tap the points where it stands. Tap again to take it off.' : over ? (mine ? 'You have no move left. They win this one.' : 'They have no move left. You win.') : taps.length ? (whole ? 'Tap on, or stop here.' : 'Now tap where it goes, and what it takes if you are asked.') : mine ? (busy ? 'Looking for your best move.' : hint?.win ? `You can win in ${hint.win} ${hint.win === 1 ? 'move' : 'moves'}. Follow the marks.` : 'Your best move is marked on the board.') : 'Now tap the move they made.';
   return (
-    <AcPage game="black-flag" checked="2026-12-28" title="Board games" art={7} at="50% 40%" noButtons noSpoilers intro="Play a tavern game with this page beside you. It shows your best move every turn."
+    <AcPage game="black-flag" checked="2026-12-28" title="Board games" art="board-games" at="50% 12%" noButtons noSpoilers intro="Play a tavern game with this page beside you. It shows your best move every turn."
       sources={[['Steam guide, how the three games work', 'https://steamcommunity.com/sharedfiles/filedetails/?id=3765218449'], ['PowerPyx, the achievement Grandmaster', 'https://www.powerpyx.com/assassins-creed-4-black-flag-resynced-trophy-guide-roadmap/']]}>
-      <Section id="board" title="Your board" sub="You sit at the bottom with the light pieces. Copy each move from your game: yours with one key, theirs by tapping it.">
+      <Section id="board" title="Your board" sub="You sit at the bottom with the light pieces.">
+        <ol className="ac-bf-use"><li>Sit down at a table in the game and pick the same game here.</li><li>Play the move that is marked, then press “I played it”.</li><li>Tap the move they made. Your next one shows up.</li></ol>
         <div className="aa-tools"><Seg label="Game" items={(Object.keys(HOW) as GameId[]).map(g => [g, HOW[g].name] as const)} value={id} pick={g => begin(g)} /></div>
         <div className="ac-game" data-wide={id === 'fanorona' || undefined}>
           <div className="ac-board"><svg viewBox={`0 0 ${B.w} ${B.h}`} role="group" aria-label={HOW[id].name + ', the board'}>
@@ -52,7 +54,7 @@ export function Boards() {
             {way.length > 0 && <g className="hint" aria-hidden="true">{way.length > 1 && <polyline points={way.map(p => B.at(p).join()).join(' ')} />}{way.map((p, i) => { const [x, y] = B.at(p); return i || way.length === 1 ? <g key={i} transform={`translate(${x} ${y})`}><circle r="2.700" /><text y="1.150">{way.length > 1 ? i : ''}</text></g> : <circle key={i} cx={x} cy={y} r={B.r + 0.7} className="from" />; })}</g>}
           </svg></div>
           <div className="ac-game-side">
-            <p className="ac-say" aria-live="polite">{say}</p>
+            <div className="ac-bf-turn" aria-live="polite">{edit == null && !over && <h3><i className={mine ? 'me' : 'them'} />{mine ? 'Your turn' : 'Their turn'}</h3>}<p className="ac-say">{say}</p></div>
             {edit == null ? <>
               <div className="ac-keys"><Key red icon="check" disabled={!show} onClick={() => show && play(show)}>I played it</Key>{whole && <Key onClick={() => play(whole)}>Stop here</Key>}<Key disabled={fresh} onClick={() => { const back = past.findLastIndex(x => x.turn === 1), k = back < 0 ? 0 : back; setS(past[k]); setPast(past.slice(0, k)); }}>Undo</Key></div>
               <dl className="ac-score"><div><dt><i className="me" />You</dt><dd>{left[0]}</dd></div><div><dt><i className="them" />They</dt><dd>{left[1]}</dd></div></dl>
@@ -63,9 +65,9 @@ export function Boards() {
               <div className="ac-keys"><Key red onClick={() => { setPast([]); setS({ ...s, turn: 1 }); setEdit(null); }}>My turn</Key><Key onClick={() => { setPast([]); setS({ ...s, turn: 2 }); setEdit(null); }}>Their turn</Key></div>
             </>}
           </div>
-          <div className="ac-game-how"><h3>How {HOW[id].name} works</h3><dl>{HOW[id].rules.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p>{HOW[id].where}. One win at each of the three games is enough for the achievement Grandmaster, and the one-star tables count.</p></div>
         </div>
       </Section>
+      <Section id="rules" title={`How ${HOW[id].name} works`} sub={`${HOW[id].where}. One win at each of the three games is enough for the achievement Grandmaster, and the one-star tables count.`}><Tips tips={HOW[id].rules} /></Section>
     </AcPage>
   );
 }

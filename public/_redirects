@@ -191,6 +191,7 @@
 /elden-ring/guides/fastest-100  /elden-ring/tools/checklist  301
 /elden-ring/guides/hidden-places  /elden-ring/tools/puzzles?go=hidden  301
 /elden-ring/guides/farming  /elden-ring/guides/levels?go=farm  301
+/elden-ring/guides/missables  /elden-ring/tools/quests?go=before  301
 /elden-ring/guides/margit  /elden-ring/tools/bosses?go=margit  301
 /elden-ring/guides/godrick  /elden-ring/tools/bosses?go=godrick  301
 /elden-ring/guides/radahn  /elden-ring/tools/bosses?go=radahn  301
@@ -209,6 +210,10 @@
 /gta-5/guides/100-percent  /gta-5/tools/save-check  301
 /gta-5/guides/coming-back  /gta-5/guides/shortcuts  301
 /gta-5/guides/money  /gta-5/tools/stocks?go=quick  301
+/gta-5/tools/items  /gta-5/guides/collectibles  301
+/gta-5/guides/rampages  /gta-5/tools/missions?go=gold-ram1  301
+/gta-5/guides/stores  /gta-5/map?kind=store  301
+/gta-5/guides/gold-medals  /gta-5/tools/missions?go=hobbies  301
 /hollow-knight/guides  /hollow-knight/archive/  301
 /hollow-knight/guides/before-you-start  /hollow-knight/archive/  301
 /hollow-knight/guides/first-hours  /hollow-knight/archive/  301
@@ -231,7 +236,7 @@
 /hollow-knight/tools/pantheons  /hollow-knight/map?pin=godtuner  301
 /hollow-knight/guides/missables  /hollow-knight/tools/endings?go=lose  301
 /hollow-knight/guides/money  /hollow-knight/archive/  301
-/hollow-knight/guides/grubs-and-fleas  /hollow-knight/map?game=hollow-knight&kind=grub  301
+/hollow-knight/guides/grubs-and-fleas  /hollow-knight/tools/grubs  301
 /hollow-knight/guides/107-percent  /hollow-knight/tools/save-check?game=silksong&go=percent  301
 /ghost-of-tsushima/guides  /ghost-of-tsushima/archive/  301
 /ghost-of-tsushima/guides/before-you-start  /ghost-of-tsushima/archive/  301
@@ -244,6 +249,7 @@
 /ghost-of-tsushima/guides/coming-back  /ghost-of-tsushima/tools/controls  301
 /ghost-of-tsushima/guides/new-game-plus  /ghost-of-tsushima/tools/armor?go=baku  301
 /ghost-of-tsushima/guides/fastest-100  /ghost-of-tsushima/tools/checklist?go=fastest  301
+/ghost-of-tsushima/guides/ghost-weapons  /ghost-of-tsushima/tools/get-these-early?go=skills  301
 /metal-gear/guides  /metal-gear/archive/  301
 /metal-gear/guides/common-mistakes  /metal-gear/archive/  301
 /metal-gear/guides/where-players-stop  /metal-gear/archive/  301

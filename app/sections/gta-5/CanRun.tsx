@@ -1,13 +1,16 @@
-// Can my PC run it, and Legacy or Enhanced: four picks give the answer, then the two versions side by side.
+// Can my PC run it, and Legacy or Enhanced: four picks give the answer, then the best settings of each version and the two side by side.
 import { useEffect, useState } from 'react';
-import { Fold, Icon, Key, Seg, Specs, Steps, Section } from '~/sections/aaa';
+import { Icon, Seg, Specs, Steps, Section, to } from '~/sections/aaa';
+import { Settings } from '../ac/Settings';
 import { Ico } from './bits';
+import { PCS, ROWS } from './graphics';
 import { GtaPage } from './GtaPage';
 import { SPEC_ICONS, SPECS } from './data';
 import { CPUS, GPUS, LINES } from './pc';
 
 const SOURCES = [
   ['Steam: what Enhanced needs', 'https://store.steampowered.com/app/3240220/'], ['Steam: what Legacy needs', 'https://store.steampowered.com/app/271590/'], ['PassMark: graphics card scores', 'https://www.videocardbenchmark.net/gpu_list.php'],
+  ['NVIDIA: every setting of Legacy, tested', 'https://www.nvidia.com/en-us/geforce/news/grand-theft-auto-v-pc-graphics-and-performance-guide/'], ['PC Gamer: Enhanced, tested on two cards', 'https://www.pcgamer.com/uk/hardware/gta-5-enhanced-performance-analysis-forget-max-settings-my-advice-is-to-enable-very-high-rt-and-enjoy-the-show/'], ['Hone: settings for both versions', 'https://hone.gg/blog/gta-5-settings/'], ['Twisted Voxel: settings for Enhanced', 'https://twistedvoxel.com/gta-v-enhanced-and-expanded-best-settings-guide-pc/'],
   ['PC Gamer: what Enhanced changes', 'https://pcgamer.com/games/grand-theft-auto/gta-5-enhanced-release-date-features-upgrades'], ['Destructoid: Enhanced and Legacy', 'https://www.destructoid.com/gta-5-enhanced-vs-legacy-pc-versions-explained/'], ['Steam Deck HQ: Legacy or Enhanced', 'https://steamdeckhq.com/news/grand-theft-auto-v-legacy-vs-enhanced/'], ['Switchblade Gaming: GTA 5 on Steam Deck', 'https://www.switchbladegaming.com/game-settings/gta-5-steam-deck/'], ['PC Gamer: GTA Online and Steam Deck', 'https://pcgamer.com/games/grand-theft-auto/gta-online-is-no-longer-compatible-with-steam-deck-thanks-to-its-new-anti-cheat-software-despite-battleye-having-an-opt-in-system-for-this-sort-of-thing'],
 ] as const;
 const ALL = GPUS.flatMap(g => g[1]), CPU = CPUS.flatMap(g => g[1]);
@@ -34,11 +37,12 @@ const DIFF = [
 ] as const;
 
 export function CanRun() {
+  const [ver, pickVer] = useState<'enh' | 'leg'>('enh');
   const [p, put] = useState<Pick>(FIRST), g = grade(p), set = <K extends keyof Pick>(k: K) => (v: Pick[K]) => put(x => { const n = { ...x, [k]: v }; try { localStorage.setItem('pc-gta5-pc', JSON.stringify(n)); } catch { /* private mode */ } return n; });
   useEffect(() => { try { const s = JSON.parse(localStorage.getItem('pc-gta5-pc')!) as Pick; if (ALL.some(x => x[0] === s.gpu) && CPU.some(x => x[0] === s.cpu)) put({ ...FIRST, ...s }); } catch { /* nothing saved */ } }, []);
   const best = g.enh === 'good' ? 'Take Enhanced.' : g.enh === 'ok' ? (g.leg === 'good' ? 'Take Legacy for smooth play, Enhanced for looks.' : 'Take Enhanced, on lower settings.') : g.leg === 'good' ? 'Take Legacy.' : g.leg === 'ok' ? 'Take Legacy, on low settings.' : 'This PC is too old for GTA 5.';
   return (
-    <GtaPage pic="can-i-run-it" at="50% 45%" title="Can I run it" intro="Pick what is in your PC and see which version fits it. Your choice stays on this device." sources={SOURCES} noButtons noSpoilers>
+    <GtaPage pic="can-i-run-it" at="50% 45%" checked="2026-12-30" title="Can I run it" intro="Pick what is in your PC, see which version fits it, and set the graphics the right way." sources={SOURCES} noButtons noSpoilers>
       <Section id="your-pc" title="Your PC" sub="Your exact card isn’t there? Take the one closest to it.">
         <div className="g5-run">
           <div className="aa-box g5-pad g5-form">
@@ -52,6 +56,11 @@ export function CanRun() {
           </div>
         </div>
       </Section>
+      <Section id="settings" title="Best settings" sub="Pick your version and how strong your PC is. The names are the ones in the game’s own Graphics menu.">
+        <div className="aa-tools"><Seg label="Version" items={[['enh', 'Enhanced'], ['leg', 'Legacy']] as const} value={ver} pick={pickVer} /></div>
+        <Settings key={ver} dir="gta-5" pcs={PCS[ver]} rows={ROWS[ver]} />
+        <p className="aa-note g5-gap">{ver === 'enh' ? 'PC Gamer tested single settings in Enhanced and gained very little. The ray tracing level and the frame scaling decide nearly everything.' : 'The costs are from NVIDIA’s test of every setting.'} Still slow, or it crashes? <a {...to('/gta-5/tools/fix')}>Fix my game</a></p>
+      </Section>
       <Section id="find-out" title="Find out what you have" sub="On Windows 10 and 11.">
         <div className="aa-box g5-pad"><Steps steps={[<>Press <b>Ctrl</b>, <b>Shift</b> and <b>Esc</b> together. The Task Manager opens.</>, <>Open <b>Performance</b>. Click CPU, Memory and GPU: the name stands at the top right.</>, 'Click Disk. It says SSD or HDD under the name.']} /></div>
       </Section>
@@ -59,11 +68,6 @@ export function CanRun() {
         <div className="aa-box g5-cmp"><table><thead><tr><td /><th scope="col">Legacy</th><th scope="col">Enhanced</th></tr></thead><tbody>{DIFF.map(([icon, k, a, b]) => <tr key={k}><th scope="row"><span className="aa-spec-i"><Ico n={icon} />{k}</span></th><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div>
       </Section>
       <Section id="needs" title="What Rockstar asks for" sub="The official numbers."><Specs versions={SPECS} icons={SPEC_ICONS} /></Section>
-      <Section id="weak" title="Weak PC or Steam Deck" sub="What to change first.">
-        <Fold title="On a weak PC" sub="These cost the most and show the least." open><ul className="g5-ul"><li>Turn MSAA off and FXAA on.</li><li>Set grass, water and shadows to Normal.</li><li>Leave textures on High if your card has 2 GB or more.</li><li>In the advanced graphics, set all the distance sliders to zero.</li><li>Cap the frame rate. A steady 40 feels better than a jumping 60.</li></ul></Fold>
-        <Fold title="On a Steam Deck" sub="Take Legacy. The story plays well, GTA Online doesn’t work."><ul className="g5-ul"><li>Cap it at 40 frames a second and set the screen to 40 Hz.</li><li>Textures on High, everything else on Normal, MSAA off, FXAA on.</li><li>If the story won’t start, add <b>-nobattleye</b> to the launch options in Steam.</li><li>GTA Online needs BattlEye, and Rockstar hasn’t turned that on for the Deck.</li></ul></Fold>
-        <div className="g5-more"><Key href="/gta-5/tools/fix" end="go">Fix my game</Key></div>
-      </Section>
     </GtaPage>
   );
 }

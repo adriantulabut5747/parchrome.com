@@ -1,21 +1,17 @@
 // What Next: set your power and see which regions fit, which wait, and what each one is worth going for.
-import { Icon, Key, Section, Tips, useStored, useTicks } from '~/sections/aaa';
+import { Key, Section, Tips, useStored, useTicks } from '~/sections/aaa';
 import { AcPage } from '../core';
+import { Reg } from '../Reg';
 import { plan, REGIONS, type Region } from './regions';
 
 const MAX = 400;
 export function WhatNext() {
   const [power, save] = useStored('pc-aaa-ac-va-power', 20), t = useTicks(), { now, later, over } = plan(power, t.has), top = now.find(r => r.power) ?? now[0];
   const set = (n: number) => save(Math.min(MAX, Math.max(1, Math.round(n) || 1)));
-  const Row = ({ r, wait }: { r: Region; wait?: boolean }) => { const done = t.has(r.id); return (
-    <li className="ac-reg" data-top={r === top || undefined} data-wait={wait || undefined} data-done={done || undefined}>
-      <button type="button" className="aa-tick" aria-pressed={done} aria-label={`Finished: ${r.name}`} onClick={() => t.toggle(r.id)}><Icon n="check" /></button>
-      <div><h3>{r.name}{r === top && <small>Go here next</small>}</h3><p>{r.what}</p>{r.note && <p className="ac-reg-n">{r.note}</p>}</div>
-      <span><b>{r.power || 'Any'}</b><small>{wait ? `${r.power - power} above you` : 'power'}</small></span>
-    </li>); };
+  const Row = ({ r, wait }: { r: Region; wait?: boolean }) => <Reg id={r.id} name={r.name} what={r.what} note={r.note} need={r.power} unit="power" mine={power} top={r === top} wait={wait} pic={`/aaa/ac/valhalla/reg/${r.id.slice(4)}.webp`} />;
   return (
-    <AcPage game="valhalla" checked="2026-12-28" title="What next" art={4} at="50% 42%" noButtons noSpoilers intro="Set your power and see where to go now, what waits there for you, and what is still too hard."
-      sources={[['gamepressure, the order of regions', 'https://www.gamepressure.com/assassins-creed-valhalla/in-wich-order-explore-regions/zfdbde'], ['PowerPyx, trophy guide', 'https://www.powerpyx.com/assassins-creed-valhalla-trophy-guide-roadmap/'], ['Legacy Gaming, level up fast', 'https://www.youtube.com/watch?v=V3NnXa9QxBA'], ['JorRaptor, what I wish I knew', 'https://www.youtube.com/watch?v=Atm03ARH6KU']]}>
+    <AcPage game="valhalla" checked="2026-12-29" title="What next" art="what-next" at="50% 48%" noButtons noSpoilers intro="Set your power and see where to go now, what waits there for you, and what is still too hard."
+      sources={[['Assassin’s Creed Wiki, pictures', 'https://assassinscreed.fandom.com/wiki/Assassin%27s_Creed:_Valhalla'], ['gamepressure, the order of regions', 'https://www.gamepressure.com/assassins-creed-valhalla/in-wich-order-explore-regions/zfdbde'], ['PowerPyx, trophy guide', 'https://www.powerpyx.com/assassins-creed-valhalla-trophy-guide-roadmap/'], ['Legacy Gaming, level up fast', 'https://www.youtube.com/watch?v=V3NnXa9QxBA'], ['JorRaptor, what I wish I knew', 'https://www.youtube.com/watch?v=Atm03ARH6KU']]}>
       <Section id="power" title="What is your power?" sub="It stands at the bottom of the skills menu. Tick a region when its story is finished.">
         <div className="aa-box ac-power">
           <label htmlFor="power">Your power</label>
@@ -27,7 +23,7 @@ export function WhatNext() {
       <Section id="now" title={now.length ? 'You can go there now' : 'Nothing at your level is left'} sub={now.length ? 'Up to 30 above your power is fine. More than that and every hit hurts.' : 'Do mysteries and gather wealth until the next region comes within reach.'}>
         {now.length > 0 && <ul className="ac-regs">{now.map(r => <Row key={r.id} r={r} />)}</ul>}
       </Section>
-      {later.length > 0 && <Section id="later" title="Still too hard"><ul className="ac-regs">{later.map(r => <Row key={r.id} r={r} wait />)}</ul></Section>}
+      {later.length > 0 && <Section id="later" title="Later"><ul className="ac-regs">{later.map(r => <Row key={r.id} r={r} wait />)}</ul></Section>}
       {over.length > 0 && <Section id="over" title="Finished"><ul className="ac-regs">{over.map(r => <Row key={r.id} r={r} />)}</ul></Section>}
       <Section id="fast" title="Level up faster">
         <Tips tips={[

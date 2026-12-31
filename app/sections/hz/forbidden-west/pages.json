@@ -1,0 +1,102 @@
+[
+  {
+    "slug": "upgrade-planner",
+    "group": "Tools",
+    "name": "Upgrade Planner",
+    "icon": "/aaa/nav/hammer.svg",
+    "sub": "Every part your gear needs, and which ones you can just buy.",
+    "k": "materials crafting resources workbench upgrade weapons outfits legendary machine parts keep or sell thunderjaw tail circulator heart brainstem",
+    "title": "Horizon Forbidden West Upgrade Planner: Every Part You Need | Parchrome",
+    "description": "Pick your weapons and outfits in Horizon Forbidden West and get one list of every part they need: which machine has it, what to shoot off first, what a salvager sells, and what you can sell."
+  },
+  {
+    "slug": "machine-hunter",
+    "group": "Tools",
+    "name": "Machine Hunter",
+    "icon": "/aaa/nav/target.svg",
+    "sub": "What to hit each machine with, and what to shoot off first.",
+    "k": "machines weakness weaknesses weak points elements components override cauldron tear apex fire frost shock acid plasma purgewater burning shores",
+    "title": "Horizon Forbidden West Machine Weaknesses and Weak Points | Parchrome",
+    "description": "Pick any machine in Horizon Forbidden West and the Burning Shores: what it is weak to, which parts stop its attacks, what to take off before it dies, and a video of the fight."
+  },
+  {
+    "slug": "stuck-at-99",
+    "group": "Tools",
+    "name": "Stuck at 99%",
+    "icon": "/aaa/nav/checklist.svg",
+    "sub": "Type your number and see what is still missing.",
+    "k": "100% completion complete 99 98 percent missing machine scan notebook specter grimhorn supply drop broken locks legendary weapons outfits checklist",
+    "title": "Horizon Forbidden West Stuck at 99%: What Is Still Missing | Parchrome",
+    "description": "Stuck at 99% in Horizon Forbidden West? Type your completion number to see what fits it, then check the machine scans, errands and legendary gear most players miss."
+  },
+  {
+    "slug": "door-codes",
+    "group": "Tools",
+    "name": "Door Codes",
+    "icon": "/aaa/nav/door.svg",
+    "sub": "Every locked door, with a video of each.",
+    "k": "door code codes password keypad deaths door cradle of echoes forbidden legacy nights of lights relic ruins daunt spinebreak base burning shores heaven and earth fandom zone dino digits",
+    "title": "Horizon Forbidden West Door Codes: Every Locked Door | Parchrome",
+    "description": "All door codes in Horizon Forbidden West and the Burning Shores: main quests, side quests, relic ruins, the Base, Heaven and Earth, the Fandom Zone and the Dino Digits quiz, each with a video of the door."
+  },
+  {
+    "slug": "mods",
+    "group": "Resources",
+    "name": "Mods",
+    "icon": "/aaa/nav/mods.svg",
+    "sub": "Three packs that work together, and how to install each mod.",
+    "k": "mod nexus mod manager reshade cheat menu shieldwing talanah inventory outfits hair pc",
+    "title": "Horizon Forbidden West Mods: Ready Packs and How to Install Them | Parchrome",
+    "description": "The best mods for Horizon Forbidden West on PC in three ready sets: what each one does, what it needs, how to install it step by step, and which ones clash."
+  },
+  {
+    "slug": "save-files",
+    "group": "Resources",
+    "name": "Save Files",
+    "icon": "/aaa/nav/save-files.svg",
+    "sub": "Start anywhere with a save another player made.",
+    "k": "save file location download 100 percent new game plus burning shores ultra hard save game folder pc backup",
+    "title": "Horizon Forbidden West Save Files: 100%, New Game+ and Burning Shores | Parchrome",
+    "description": "PC saves for Horizon Forbidden West from the middle of the story to 100%: ready for Burning Shores or New Game+, where the save folder is, and how to put one in safely."
+  },
+  {
+    "slug": "can-i",
+    "group": "Resources",
+    "name": "Can I...?",
+    "icon": "/aaa/nav/what-for.svg",
+    "sub": "A yes or a no to what everyone asks.",
+    "k": "can you questions answers faq respec transmog missable new game plus ng+ difficulty save transfer after ending fly sunwing diving mask burning shores varl regalla seyka romance ps4 ps5 specter",
+    "title": "Horizon Forbidden West: Can You Respec, Play After the Ending, Miss Things | Parchrome",
+    "description": "Yes or no to what everyone asks about Horizon Forbidden West: flying, taking skill points back, New Game+, moving a PS4 save, Burning Shores and more."
+  },
+  {
+    "slug": "fix",
+    "group": "Resources",
+    "name": "Fix My Game",
+    "icon": "/aaa/nav/fix.svg",
+    "sub": "Pick what is wrong and get one step at a time.",
+    "k": "crash crashing stutter lag fps low frame rate wont start not saving steam deck settings error 0x887A0006 video memory controller sound troubleshooting",
+    "title": "Horizon Forbidden West Crashing or Stuttering? How to Fix It | Parchrome",
+    "description": "Horizon Forbidden West crashes, stutters, runs out of video memory or does not save? Pick the problem and go one step at a time, on PC and Steam Deck."
+  },
+  {
+    "slug": "best-settings",
+    "group": "Resources",
+    "name": "Best Settings",
+    "icon": "/aaa/nav/chart.svg",
+    "sub": "What to set for more frames, on PC and Steam Deck.",
+    "k": "graphics fps frames performance low end pc optimize shadows textures dlss fsr steam deck ps5 60 40 mode vram slow",
+    "title": "Horizon Forbidden West Best Settings: PC and Steam Deck | Parchrome",
+    "description": "The best graphics settings for Horizon Forbidden West on a slow, normal or strong PC and on the Steam Deck, and what each one costs you."
+  },
+  {
+    "slug": "controls",
+    "group": "Resources",
+    "name": "Controls",
+    "icon": "/aaa/nav/controls.svg",
+    "sub": "Every button on PlayStation, Xbox and keyboard.",
+    "k": "controls buttons keys keybinds keyboard mouse controller pullcaster shieldwing crouch sunwing double tap dodge",
+    "title": "Horizon Forbidden West Controls: Controller and Keyboard | Parchrome",
+    "description": "Every button in Horizon Forbidden West for PlayStation, Xbox and keyboard: on foot, in a fight, in the air, under water and on a mount, with tips the game says once."
+  }
+]

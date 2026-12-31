@@ -16,9 +16,6 @@ const CHARMS = ['Gathering Swarm', 'Wayward Compass', 'Grubsong', 'Stalwart Shel
   'Flukenest', 'Thorns of Agony', 'Mark of Pride', 'Steady Body', 'Heavy Blow', 'Sharp Shadow', 'Spore Shroom', 'Longnail', 'Shaman Stone', 'Soul Catcher',
   'Soul Eater', 'Glowing Womb', 'Fragile Heart', 'Fragile Greed', 'Fragile Strength', 'Nailmaster’s Glory', 'Joni’s Blessing', 'Shape of Unn', 'Hiveblood', 'Dream Wielder',
   'Dashmaster', 'Quick Slash', 'Spell Twister', 'Deep Focus', 'Grubberfly’s Elegy', 'Kingsoul', 'Sprintmaster', 'Dreamshield', 'Weaversong', 'Grimmchild or Carefree Melody'];
-// id on the map, its room, and the name of the jar when a room has more than one
-const GRUBS = `crossroads-acid Crossroads_35|crossroads-center Crossroads_05|crossroads-stag Crossroads_03|crossroads-spike Crossroads_31|crossroads-guarded Crossroads_48|greenpath-cornifer Fungus1_06|greenpath-journal Fungus1_07|greenpath-mmc Fungus1_13|greenpath-stag Fungus1_21|fog-canyon Fungus3_47|fungal-bouncy Fungus2_18|fungal-spore-shroom Fungus2_20|deepnest-mimic Deepnest_36|deepnest-nosk Deepnest_31|deepnest-spike Deepnest_03|dark-deepnest Deepnest_39|beasts-den Deepnest_Spider_Town|kingdoms-edge-oro Deepnest_East_14|kingdoms-edge-camp Deepnest_East_11|hive-external Hive_03|hive-internal Hive_04|basin-requires-wings Abyss_19|basin-requires-dive Abyss_17|waterways-main Waterways_04|ismas-grove Waterways_13|waterways-requires-tram Waterways_14|city-of-tears-left Ruins1_05|soul-sanctum Ruins1_32|watchers-spire Ruins2_03|city-of-tears-guarded Ruins_House_01|kings-station Ruins2_07|resting-grounds RestingGrounds_10|crystal-peak-below-chest Mines_04|crystallized-mound Mines_35|crystal-peak-spike Mines_03|crystal-peak-mimic Mines_16|crystal-peak-crushers Mines_19|crystal-heart Mines_31|hallownest-crown Mines_24|howling-cliffs Fungus1_28|queens-gardens-stag Fungus3_10|queens-gardens-marmu Fungus3_48|queens-gardens-top Fungus3_22|collector-1 Ruins2_11|collector-2 Ruins2_11 1|collector-3 Ruins2_11 2`;
-const grubName = (id: string) => id.replace(/-requires-/, ', ').replace(/-/g, ' ').replace(/\b(kings|queens|kingdoms|watchers|beasts|ismas)\b/g, w => w.slice(0, -1) + '’s').replace(/^./, c => c.toUpperCase());
 
 const HK: Group[] = [
   group('abilities', 'Abilities', '2% each', [f('dash', 'Mothwing Cloak', 'hasDash'), f('claw', 'Mantis Claw', 'hasWalljump'), f('heart', 'Crystal Heart', 'hasSuperDash'), f('wings', 'Monarch Wings', 'hasDoubleJump'), f('isma', 'Isma’s Tear', 'hasAcidArmour'), f('brand', 'King’s Brand', 'hasKingsBrand'), f('shade', 'Shade Cloak', 'hasShadowDash')]),
@@ -50,7 +47,6 @@ const HK: Group[] = [
     f('boss-grimm', 'Troupe Master Grimm', 'killedGrimm'), ['grimm-end', 'Nightmare King Grimm, or the troupe sent away', ['f:killedNightmareGrimm', 'f:defeatedNightmareGrimm', 'f:destroyedNightmareLantern']], f('boss-hive-knight', 'Hive Knight', 'killedHiveKnight'), f('godtuner', 'Godtuner', 'hasGodfinder'),
     ['pantheon-1', 'Pantheon of the Master', 'door:1'], ['pantheon-2', 'Pantheon of the Artist', 'door:2'], ['pantheon-3', 'Pantheon of the Sage', 'door:3'], ['pantheon-4', 'Pantheon of the Knight', 'door:4'],
   ]),
-  group('grubs', 'Grubs', '46 in all. Not part of the 112%', GRUBS.split('|').map(g => { const [id, room, n] = g.split(' '); return [`grub-${id}`, grubName(id), `s:${room}:Grub Bottle${n ? ` (${n})` : ''}`] as const; })),
   group('ore', 'Pale ore', '6 in all, for the nail', [['ore-basin', 'Ancient Basin', 's:Abyss_17:Battle Scene Ore'], ['ore-seer', 'The Seer', 'f:dreamReward3'], ['ore-crystal-peak', 'Crystal Peak', 's:Mines_34:Shiny Item Stand'], ['ore-nosk', 'Nosk', 's:Deepnest_32:Shiny Item Stand'], ['ore-grubfather', 'The Grubfather', 's:Crossroads_38:Shiny Item Ore'], ['ore-colosseum', 'Colosseum of Fools', 's:Room_Colosseum_Silver:Shiny Item']]),
   group('items', 'Keys and light', 'Not part of the 112%', [f('lantern', 'Lumafly Lantern', 'hasLantern'), f('tram', 'Tram Pass', 'hasTramPass')]),
 ];
@@ -63,8 +59,6 @@ const num = (v: unknown) => (typeof v === 'number' ? v : 0);
 /** Answers one rule at a time for one save. */
 export function reader({ game, player, scene }: Save) {
   const things = new Set((game === 'hk' ? arr(scene.persistentBoolItems).filter(x => x.activated === true).map(x => `${x.sceneName}:${x.id}`) : arr(obj(scene.persistentBools).serializedList).filter(x => !!x.Value).map(x => `${x.SceneName}:${x.ID}`)));
-  // One jar of grubs in the City has "(1)" after its name in some saves, so the room alone decides where a room has one jar.
-  const jars = new Set([...things].filter(t => /:Grub Bottle/.test(t)).map(t => t.split(':')[0])), saved = new Set(Array.isArray(player.scenesGrubRescued) ? (player.scenesGrubRescued as string[]) : []);
   const box = new Map<string, Map<string, Json>>();
   const data = (name: string, id: string) => { let m = box.get(name); if (!m) box.set(name, (m = new Map(arr(obj(player[name]).savedData).map(x => [String(x.Name), obj(x.Data)])))); return obj(m.get(id)); };
   const journal = new Map(arr(obj(player.EnemyJournalKillData).list).map(x => [String(x.Name), num(obj(x.Record).Kills)]));
@@ -75,7 +69,7 @@ export function reader({ game, player, scene }: Save) {
     switch (kind) {
       case 'f': return !!player[name];
       case 'n': { const [k, least] = name.split(':'); return num(player[k]) >= Number(least); }
-      case 's': { const [room, thing] = name.split(':'); return things.has(name) || (thing === 'Grub Bottle' && room !== 'Ruins2_11' && (jars.has(room) || saved.has(room))); }
+      case 's': return things.has(name);
       case 'v': return rooms.has(name);
       case 'door': return obj(player['bossDoorStateTier' + name]).completed === true;
       case 't': return data('Tools', name).IsUnlocked === true;

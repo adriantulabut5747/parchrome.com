@@ -1,6 +1,6 @@
 // Tools: the save check. A PC player picks ER0000.sl2, it is read on their own device, and every list, the map and the quests are ticked from it.
 import { useMemo } from 'react';
-import { Fold, Page, Paste, SaveCheck, to, useSpoilers, useTicks, type SaveRead, Section } from '~/sections/aaa';
+import { Page, Paste, SaveCheck, to, useSpoilers, useTicks, type SaveRead, Section } from '~/sections/aaa';
 import { bestLevel, doneIn, journey, UNREAD, type SaveIds } from './check';
 import { LIST_SOURCES, useOpenList, useSame } from './Checklist';
 import { CHECKED, ELD } from './data';
@@ -8,6 +8,7 @@ import IDS from './data/saveids.json';
 import { cups, groups } from './hundred';
 import { useLevel, useMine } from './Mine';
 import { TOP } from './level';
+import { Item } from './pinRows';
 import { QUESTS, stepId } from './questList';
 import { readSave, type Character } from './save';
 import './eld.css';
@@ -57,13 +58,13 @@ export function SaveCheckPage() {
           <p>Press the Windows key and R together, paste that, and open the folder with the long number.</p>
         </>} />
       </Section>
-      <Section id="ask" title="Good to know" sub="What it reads, and how far you can trust it.">
-        <Fold title="What does it read?" sub="Everything the lists above show.">Every boss, grace, quest step, map piece, Golden Seed, cookbook, key and gesture, straight from the game’s own notes in the save. For weapons, talismans, spells and ashes it looks through your bags, your chest and the list of all you ever picked up, so something you sold still counts.</Fold>
-        <Fold title="It misses something I have" sub="Leave the game first.">The game saves when you quit to the menu. If you copied the file while playing, it can be a few minutes old. Pick the right character too: one file holds up to ten. If a line is still wrong, tick it yourself.</Fold>
-        <Fold title="I play on a console" sub="No console lets you open the save.">Tick the list by hand, here or on the <a className="aa-link" {...to('/elden-ring/map')}>map</a>. It is one list, and it stays on this device.</Fold>
-        <Fold title="What is the long number?" sub="Your Steam ID.">Each save belongs to one Steam account, and the folder is named after it. That is why a save from someone else won’t load until its number is changed. For this page it doesn’t matter.</Fold>
-        <Fold title="How we tested it" sub="And what we could not test.">We read 170 characters from 17 saves that players share in the open and compared 245,140 marks with the open package named below. All were the same. Those saves are from before the expansion, so the Land of Shadow part follows the game’s own tables but has not met a real save yet.</Fold>
-      </Section>
+      <Section id="ask" title="Good to know"><ul className="eld-cards is-two">
+        <li className="aa-box"><Item i="save-check" name="What does it read?">Every boss, grace, quest step, map piece, Golden Seed, cookbook, key and gesture, straight from the game’s own notes in the save. For weapons, talismans, spells and ashes it looks through your bags, your chest and the list of all you ever picked up, so something you sold still counts.</Item></li>
+        <li className="aa-box"><Item i="hidden-rules" name="It misses something I have">The game saves when you quit to the menu. If you copied the file while playing, it can be a few minutes old. Pick the right character too: one file holds up to ten. If a line is still wrong, tick it yourself.</Item></li>
+        <li className="aa-box"><Item i="checklist" name="I play on a console">Tick the list by hand, here or on the <a className="aa-link" {...to('/elden-ring/map')}>map</a>. It is one list, and it stays on this device.</Item></li>
+        <li className="aa-box"><Item i="flag" name="What is the long number?">Each save belongs to one Steam account, and the folder is named after it. That is why a save from someone else won’t load until its number is changed. For this page it doesn’t matter.</Item></li>
+        <li className="aa-box"><Item i="grace" name="How we tested it">We read 170 characters from 17 saves that players share in the open and compared 245,140 marks with the open package named below. All were the same. Those saves are from before the expansion, so the Land of Shadow part follows the game’s own tables but has not met a real save yet.</Item></li>
+      </ul></Section>
     </Page>
   );
 }

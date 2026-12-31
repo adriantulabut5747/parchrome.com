@@ -1,6 +1,6 @@
 {
 "part": [
-{"id": "part-1", "x": 0.4787, "y": 0.6696, "name": "Farm yard north of Mount Chiliad", "how": "Two big barns stand in this farm yard. Go into the one with the Zancudo Grain Growers sign on its side and walk to the back wall.", "at": 25},
+{"id":"part-1","x":0.5218,"y":0.1447, "name": "Farm yard north of Mount Chiliad", "how": "Two big barns stand in this farm yard. Go into the one with the Zancudo Grain Growers sign on its side and walk to the back wall.", "at": 25},
 {"id": "part-2", "x": 0.7124, "y": 0.2152, "name": "Farm east of Mount Chiliad", "how": "Look for the large open shed with a red crate by the entrance. The part is on the floor inside.", "at": 44},
 {"id": "part-3", "x": 0.738, "y": 0.2817, "name": "Cow field, Grapeseed", "how": "A field split up by metal cattle pens. The part lies on the ground in the middle, between the cows.", "at": 64},
 {"id": "part-4", "x": 0.8852, "y": 0.3091, "name": "Mountain top, San Chianski", "how": "Drive the dirt trail up until it ends in a loop. A wrecked red boat sits next to a barn, and the part is inside that barn.", "at": 84},
@@ -15,8 +15,8 @@
 {"id": "part-13", "x": 0.8132, "y": 0.4923, "name": "Sea cave by the wind farm", "how": "Take a boat or a jet ski into the cave on the coast, then dive. The part glows on the bottom.", "at": 309},
 {"id": "part-14", "x": 0.7874, "y": 0.605, "name": "Tiny beach, Tataviam Mountains", "how": "Right of the big cave opening is a very small beach. The part is on the sand.", "at": 335},
 {"id": "part-15", "x": 0.6878, "y": 0.6245, "name": "Water pipes at the reservoir, Tataviam", "how": "Five big pipes run down to the water. Walk into the pipe on the far left.", "at": 361},
-{"id": "part-16", "x": 0.6579, "y": 0.6663, "name": "Small jetty, Davis canal mouth", "how": "By the rocks is a wooden jetty with two red life rings. Dive under it, the part is on the bottom.", "at": 383},
-{"id": "part-17", "x": 0.6098, "y": 0.7591, "name": "Storm drain, Murrieta Heights", "how": "Below the freeway is a brown walkway with three concrete pillars sticking out. It is on the middle pillar.", "at": 408},
+{"id": "part-16", "x": 0.6579, "y": 0.6663, "name": "Small jetty, Land Act Reservoir", "how": "By the rocks is a wooden jetty with two red life rings. Dive under it, the part is on the bottom.", "at": 383},
+{"id": "part-17", "x": 0.6098, "y": 0.7591, "name": "Land Act Dam, Murrieta Heights", "how": "Below the freeway is a brown walkway with three concrete pillars sticking out. It is on the middle pillar.", "at": 408},
 {"id": "part-18", "x": 0.664, "y": 0.801, "name": "Building site, El Burro Heights", "how": "Two containers stand side by side on the site. The green one is open and the part is inside.", "at": 436},
 {"id": "part-19", "x": 0.6479, "y": 0.8977, "name": "Small island off the east coast", "how": "Swim or take a boat to the island and climb up. The part is between the rocks.", "at": 460},
 {"id": "part-20", "x": 0.5993, "y": 0.8811, "name": "Drain pipe by the Vagos wall, El Burro Heights", "how": "Look for the wall with the VAGOS writing under the freeway, then the pipe that runs out to the sea. It is beside the opening.", "at": 491},
@@ -52,7 +52,7 @@
 {"id": "part-50", "x": 0.4382, "y": 0.1756, "name": "Grey tower, Paleto Forest", "how": "Walk two flights up the metal stairs around the grey tower and jump in through the window.", "at": 1444}
 ],
 "scrap": [
-{"id": "scrap-1", "x": 0.4787, "y": 0.6696, "name": "Boarded-up house, Paleto Bay", "how": "The empty wooden house by the road. Go around to the back door, the letter is in that room.", "at": 5},
+{"id":"scrap-1","x":0.4818,"y":0.1312, "name": "Boarded-up house, Paleto Bay", "how": "The empty wooden house by the road. Go around to the back door, the letter is in that room.", "at": 5},
 {"id": "scrap-2", "x": 0.6351, "y": 0.1378, "name": "Toilet hut, Paleto Bay", "how": "By the round road stands a small wooden toilet building. Left side, up the steps, in front of the men’s door.", "at": 26},
 {"id": "scrap-3", "x": 0.6319, "y": 0.1554, "name": "Protest camp, Mount Chiliad", "how": "A camp of tents with banners. The letter is in the entrance of the white tent with the Social Justice For All banner.", "at": 46},
 {"id": "scrap-4", "x": 0.6784, "y": 0.2574, "name": "Plastic tunnels, Mount Chiliad", "how": "A farm that grows under long white tunnels. Facing downhill take the second one on the left and walk halfway in.", "at": 63},
@@ -390,7 +390,7 @@
 {"id": "waste-18", "x": 0.678, "y": 0.9142, "name": "Barrel 18", "how": "On the sea floor, 47 m down.", "at": 411},
 {"id": "waste-19", "x": 0.2826, "y": 0.772, "name": "Barrel 19", "how": "On the sea floor, 22 m down.", "at": 428},
 {"id": "waste-20", "x": 0.2706, "y": 0.761, "name": "Barrel 20", "how": "On the sea floor, 37 m down.", "at": 446},
-{"id": "waste-21", "x": 0.4787, "y": 0.6696, "name": "Barrel 21", "how": "On the sea floor, 0 m down.", "at": 465},
+{"id":"waste-21","x":0.2355,"y":0.7518, "name": "Barrel 21", "how": "On the sea floor, 0 m down.", "at": 465},
 {"id": "waste-22", "x": 0.203, "y": 0.7078, "name": "Barrel 22", "how": "On the sea floor, 30 m down.", "at": 485},
 {"id": "waste-23", "x": 0.155, "y": 0.6869, "name": "Barrel 23", "how": "On the sea floor, 23 m down.", "at": 503},
 {"id": "waste-24", "x": 0.1156, "y": 0.6023, "name": "Barrel 24", "how": "On the sea floor, 13 m down.", "at": 524},

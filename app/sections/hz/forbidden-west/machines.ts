@@ -1,0 +1,80 @@
+// The 44 machines of Forbidden West and the Burning Shores that you can fight and scan. Weaknesses: the Horizon Wiki held against Android
+// Central and PowerPyx's page per machine; where a kind is named by the wiki alone it carries `one`. Parts: the wiki's tables against
+// PowerPyx's lists. The seconds are the chapters of PowerPyx's video, each looked at. Stingspawn (one source only) and Tallnecks are left out.
+import type { Kind, Machine, Words } from '../hunter';
+
+const k = (n: string, weak: string, strong: string, cans = '', one?: 1): Kind => ({ n, weak, strong, cans, one });
+
+export const WORDS: Words = {
+  el: { F: 'Fire', Z: 'Frost', S: 'Shock', A: 'Acid', P: 'Plasma', W: 'Purgewater' },
+  can: { F: 'Blaze Canister', Z: 'Chillwater Canister', S: 'Sparker', A: 'Acid Canister', P: 'Glowblast Canister', W: 'Purgewater Canister' },
+  parts: {
+    'Acid Bomb Launcher': 'On the acid kind. No more acid bombs.', 'Adhesive Sac': 'No more sticky goo.', 'Amplifying Sac': 'It can’t make other machines hit harder.', Antenna: 'It can’t call other machines.', Antlers: 'It can’t charge at you.',
+    Beak: 'It can’t pick loot off dead machines.', 'Blaze Bomb Launcher': 'On the fire kind. No more fire bombs.', 'Blaze Sac': 'No more fire.', 'Bomb Launcher': 'No more bombs.',
+    'Cargo Claw': 'No more swings with the claw, and no more pods.', 'Cargo Holders': 'The cargo falls off, with loot inside.', 'Chillwater Sac': 'No more frost.', 'Cluster Launcher': 'No more cluster bombs.', 'Concussion Sac': 'No more concussion blasts.',
+    'Damage Dampener Sac': 'Your hits do full damage again.', 'Dart Gun': 'No more darts.', 'Disc Launcher': 'No more flying discs.', 'Drill Horns': 'No more attacks with the horns.', Earthgrinder: 'No more grinding attacks.', 'Elemental Canister': 'An arrow of its own element blows it up: fire on a blaze canister, frost on chillwater.', 'Egg Launcher': 'Break both, and no more Stingspawn come out.',
+    'Fertilizer Sac': 'Plants grow over the machine and hold it in place for a while.', 'Flash Blinders': 'Break both, and it can’t blind you.', 'Force Loader': 'It can’t lift you or throw rocks.', 'Frost Blaster': 'No more sprays of frost.',
+    'Glinthawk Sac': 'Blaze or chillwater. No more shots from above.', 'Gravity Generator': 'It can’t pull its armor plates back on.', 'Grenade Launcher': 'No more grenades.', 'Gular Pouch': 'No more gravel.', Gullet: 'It can’t spit any more. The gullet blows up when it breaks.',
+    'Hammer Tail': 'No more hits with the tail.', Horns: 'It can’t charge at you.', 'Grimhorn Horns': 'Its fire attacks get weaker.', 'Plowhorn Horns': 'Its adhesive attacks get weaker.', 'Lancer Prime': 'No more exploding lances.', 'Lightning Gun': 'No more shock shots.',
+    'Metal Fang': 'Break both, and its bite gets much weaker.', 'Metalbite Sac': 'No more acid.', 'Mine Launcher': 'No more mines.', 'Mining Claw': 'Break all four, and it can’t dig any more.', 'Noxious Container': 'No more gas that stops you from healing.',
+    'Plasma Cannon': 'No more plasma along the ground.', 'Plasma Cell': 'No more plasma. A plasma arrow blows it up.', 'Plasma Earthblaster': 'No more plasma along the ground, and its weak core lies open.', 'Plasma Energizer': 'Hit it while it charges, or the next attacks hit harder.', 'Plasma Fin': 'No more plasma. It only sticks out during some attacks.', 'Plasma Generator': 'No more plasma.', 'Plasma Spine Launcher': 'No more plasma balls that follow you.',
+    'Power Cell': 'No more shots. A shock arrow blows it up.', 'Leaplasher Power Cell': 'A shock arrow blows it up.', 'Scorcher Power Generator': 'It blows up and stuns the machine for a moment.', 'Power Generator': 'No more shock attacks, and no shield.', 'Pulse Cannon': 'No more fast shots.', 'Purgewater Cannon': 'Break both, and no more water beams.', 'Purgewater Sac': 'No more purgewater.',
+    Radar: 'It can’t find you in the grass or scramble your Focus.', 'Ravager Cannon': 'No more shots from far away.', 'Razor Tail': 'No more tail attacks.', 'Clawstrider Razor Tail': 'On the plain kind. No more tail attacks.', 'Regeneration Unit': 'Hit it while it works, and the armor stops growing back.', 'Rotor Horns': 'No more attacks with the horns.',
+    'Salvo Cannon': 'No more salvos.', 'Scanning Ear': 'On its head.', 'Scanning Unit': 'It can’t find you in the grass.', 'Shell Bolt': 'Break them all, and the shell that takes every hit falls off.', 'Shield Caster': 'Break both, and nothing covers its wings.', 'Shield Claw': 'No more shield.', 'Shock Cannon': 'No more shock balls that follow you.', 'Shock Orb': 'No more shock attacks.', 'Siege Mortar': 'No more rain of explosives.',
+    'Sonic Hood': 'No more sonic blast. You can only hurt it while it is spread open.', Soundshell: 'No more concussion blasts.', 'Spike Launcher': 'No more spikes from far away.', 'Spinetail Lancer': 'No more plasma beams from the tail.', 'Stamina Drain Container': 'It can’t drain your weapon stamina.', 'Stamina Drain Sac': 'It can’t drain your weapon stamina.', 'Stealth Generator': 'It can’t turn invisible.', 'Storm Cannon': 'No more lightning.',
+    Tail: 'No more tail attacks.', 'Tail Clamp': 'Shoot it and the tail opens, with loot inside.', 'Tail Duster': 'No more gas that stops you from healing.', 'Rapidfire Cannon': 'No more cannon bursts.', 'Tidal Disc': 'No more water spin.', 'Tracking Container': 'It can’t mark you and follow you.', 'Tracking Sprayer': 'On the Tracker kind. It can’t mark you and follow you.',
+    Tusks: 'Its attacks get weaker. You can only hit them while its mouth is open.', 'Bristleback Tusks': 'Break both, and its hardest attacks are over.', 'Tremortusk Tusks': 'Break all four, and its hardest attacks are over.', 'Vacuum Turbine': 'It can’t pull you in any more.', 'Vector Thruster': 'Its jumps get weaker.', 'Wing Burner': 'Break both, and no more fire.', 'Wing Thrusters': 'Break them all, and it can’t dive at you.',
+  },
+  spots: {
+    Booster: 'Hurts it most when it is overheated.', 'Control Nexus': 'Under the armor, so shoot that off first.', 'Data Nexus': 'Under the armor, so shoot that off first.', 'Exhaust Port': '', 'Tideripper Exhaust Port': 'Only comes out when it has no purgewater left.', Eye: '', Heart: 'Under the armor, so shoot that off first.',
+    'Heat Core': 'Only open when it overheats.', 'Heat Sink': 'Only open after the Salvo Cannon has overheated.', 'Kinetic Dynamo': 'Under the shell and its armor.', 'Plasma Core': 'Under the Plasma Earthblaster.', Thruster: 'Hurts it most while it glows red.', 'Vacuum Unit': '',
+  },
+};
+
+const MU = 'Cauldron MU', IOTA = 'Cauldron IOTA', CHI = 'Cauldron CHI', KAPPA = 'Cauldron KAPPA', TAU = 'Repair Bay TAU, in the quest The Dying Lands';
+export const MACHINES: Machine[] = [
+  { n: 'Behemoth', at: 1245, over: CHI, kinds: [k('Behemoth', 'FA', 'ZS', 'AZ'), k('Apex', 'AZ', 'SP', 'FP')], stop: ['Force Loader', 'Cargo Holders', 'Antenna'] },
+  { n: 'Bellowback', at: 567, over: IOTA, kinds: [k('Fire', 'Z', 'F', 'S'), k('Frost', 'F', 'Z', 'S'), k('Acid', 'W', 'A', 'S', 1), k('Apex', 'Z', 'FW', 'S', 1)], stop: ['Gullet', 'Antenna'] },
+  { n: 'Bilegut', over: 'Cauldron THETA, in the Burning Shores', kinds: [k('Bilegut', 'FZ', 'AW', 'S'), k('Apex', 'PW', 'AFZ', 'W', 1)], stop: ['Egg Launcher', 'Metalbite Sac', 'Adhesive Sac'], k: 'burning shores frog toad' },
+  { n: 'Bristleback', at: 360, over: TAU, kinds: [k('Acid', 'S', 'A', 'A'), k('Fire', 'S', 'F', 'F'), k('Apex Acid', 'W', 'A', 'A'), k('Apex Fire', 'Z', 'F', 'F', 1)], stop: ['Tusks'], k: 'boar pig' },
+  { n: 'Burrower', at: 37, over: MU, kinds: [k('Burrower', 'F', ''), k('With a canister', 'S', 'F'), k('Tracker', 'A', 'S'), k('Apex', '', 'F')], stop: ['Soundshell', 'Elemental Canister', 'Tracking Sprayer'], spots: ['Eye'] },
+  { n: 'Charger', at: 279, over: 'From the start, and you can ride it', kinds: [k('Charger', 'S', '', 'F')], stop: ['Horns'], k: 'mount ram' },
+  { n: 'Clamberjaw', at: 996, over: CHI, kinds: [k('Fire', 'W', 'FP', 'S'), k('Apex', 'S', 'APW', 'W', 1)], stop: ['Tail Duster', 'Concussion Sac'], k: 'monkey ape' },
+  { n: 'Clawstrider', at: 468, over: IOTA + ', and you can ride it', kinds: [k('Clawstrider', 'S', 'A', 'S'), k('Acid', 'P', 'A'), k('Fire', 'W', 'F'), k('Apex', 'S', 'AP', 'P'), k('Apex Acid', 'P', 'AF'), k('Apex Fire', 'W', 'F')], stop: ['Razor Tail'], gun: ['Acid Bomb Launcher', 'Blaze Bomb Launcher'], k: 'raptor mount' },
+  { n: 'Corruptor', at: 496, kinds: [k('Corruptor', 'F', '')], stop: ['Grenade Launcher', 'Spike Launcher'], spots: ['Heat Core'] },
+  { n: 'Dreadwing', at: 1291, over: KAPPA, kinds: [k('Dreadwing', 'F', 'AZS', 'SW'), k('Apex', 'P', 'FZW', 'PA', 1)], stop: ['Stealth Generator', 'Metalbite Sac', 'Flash Blinders', 'Metal Fang', 'Noxious Container', 'Stamina Drain Container', 'Radar', 'Antenna'], gun: ['Bomb Launcher'], k: 'bat' },
+  { n: 'Fanghorn', at: 386, over: MU, kinds: [k('Fanghorn', 'Z', 'F', 'FW')], stop: ['Antlers'], k: 'deer' },
+  { n: 'Fireclaw', at: 2170, over: CHI, kinds: [k('Fireclaw', 'ZW', 'F', 'WS'), k('Apex', 'Z', 'FS', 'ZP', 1)], stop: ['Blaze Sac'], k: 'bear' },
+  { n: 'Frostclaw', at: 1715, over: CHI, kinds: [k('Frostclaw', 'FS', 'Z', 'S'), k('Apex', 'F', 'ZS', 'P', 1)], stop: ['Chillwater Sac'], k: 'bear' },
+  { n: 'Glinthawk', at: 597, over: IOTA, kinds: [k('Fire', 'ZS', 'F'), k('Frost', 'FS', 'Z'), k('Apex', 'S', '', '', 1)], stop: ['Sac', 'Beak'], k: 'bird vulture blaze chillwater sac' },
+  { n: 'Grazer', at: 0, over: MU, kinds: [k('Grazer', 'S', 'A', 'F')], stop: ['Rotor Horns'], k: 'deer' },
+  { n: 'Grimhorn', at: 718, over: TAU, kinds: [k('Grimhorn', 'AW', 'FS'), k('Apex', 'A', 'FS')], stop: ['Blaze Sac', 'Horns', 'Tail Clamp'], gun: ['Cluster Launcher'], k: 'triceratops' },
+  { n: 'Lancehorn', at: 304, over: IOTA, kinds: [k('Lancehorn', 'F', 'Z', 'Z')], stop: ['Drill Horns'], k: 'deer goat' },
+  { n: 'Leaplasher', at: 99, over: IOTA, kinds: [k('All kinds', 'W', 'S')], stop: ['Cargo Claw', 'Elemental Canister', 'Power Cell'], k: 'kangaroo acid fire frost apex' },
+  { n: 'Longleg', at: 331, over: IOTA, kinds: [k('Longleg', 'S', 'A', 'S'), k('Apex', 'Z', 'AS', 'P')], stop: ['Antenna', 'Concussion Sac', 'Wing Burner'], k: 'bird ostrich' },
+  { n: 'Plowhorn', at: 234, over: TAU, kinds: [k('Plowhorn', 'A', 'ZW'), k('Apex', 'W', 'Z', '', 1)], stop: ['Fertilizer Sac', 'Adhesive Sac', 'Horns', 'Tail Clamp'], k: 'triceratops' },
+  { n: 'Ravager', at: 813, over: IOTA, kinds: [k('Ravager', 'AW', 'ZS', 'SP'), k('Apex', 'P', 'ZS', 'ZF')], stop: ['Antenna'], gun: ['Ravager Cannon'], k: 'cat' },
+  { n: 'Redeye Watcher', at: 413, over: CHI, kinds: [k('Redeye Watcher', 'S', 'FP'), k('Apex', 'Z', 'F', '', 1)], spots: ['Eye'] },
+  { n: 'Rockbreaker', at: 1130, over: KAPPA, kinds: [k('Rockbreaker', 'ZS', 'F'), k('Apex', 'F', 'ZS')], stop: ['Mining Claw'], spots: ['Exhaust Port'], k: 'mole' },
+  { n: 'Rollerback', at: 1051, over: IOTA, kinds: [k('Rollerback', 'A', 'ZS', 'A'), k('Apex', 'Z', 'AS', 'S')], stop: ['Gravity Generator', 'Hammer Tail', 'Adhesive Sac', 'Cargo Holders'], spots: ['Thruster'], k: 'armadillo' },
+  { n: 'Scorcher', at: 1807, over: CHI, kinds: [k('Scorcher', 'ZS', 'F'), k('Apex', 'W', 'ZS', '', 1)], stop: ['Power Generator'], gun: ['Mine Launcher'], k: 'wolf fox' },
+  { n: 'Scrapper', at: 130, over: MU, kinds: [k('Scrapper', 'S', 'P'), k('Apex', 'S', 'FP')], stop: ['Plasma Cell', 'Radar'], k: 'hyena' },
+  { n: 'Scrounger', at: 68, over: MU, kinds: [k('Scrounger', 'AZ', ''), k('Apex', 'S', 'Z')], stop: ['Power Cell'], k: 'sentry' },
+  { n: 'Shell-Walker', at: 622, over: CHI, kinds: [k('Shell-Walker and Apex', 'A', 'FS')], stop: ['Shield Claw', 'Power Generator', 'Lightning Gun', 'Cargo Holders', 'Antenna'], k: 'crab' },
+  { n: 'Shellsnapper', at: 1424, over: CHI, kinds: [k('Shellsnapper', 'AF', 'ZP', 'S'), k('Apex', 'AZ', 'FP', 'A')], stop: ['Shell Bolt', 'Plasma Generator', 'Chillwater Sac'], gun: ['Frost Blaster'], spots: ['Kinetic Dynamo'], k: 'turtle' },
+  { n: 'Skydrifter', at: 195, over: IOTA, kinds: [k('Skydrifter', 'Z', 'F', 'S'), k('Apex', 'Z', 'F', 'A')], stop: ['Razor Tail', 'Scanning Unit', 'Tracking Container', 'Antenna'], spots: ['Booster'], k: 'bird' },
+  { n: 'Slaughterspine', at: 2329, over: KAPPA, kinds: [k('Slaughterspine', 'ZW', 'AFPS', 'WZ'), k('Apex', 'AF', 'ZPSW', 'AF', 1)], stop: ['Plasma Earthblaster', 'Plasma Energizer', 'Antenna'], gun: ['Spinetail Lancer', 'Plasma Spine Launcher'], spots: ['Plasma Core'], k: 'spinosaurus' },
+  { n: 'Slitherfang', at: 1894, over: KAPPA, kinds: [k('Slitherfang', 'FZP', 'AWS', 'PSWA'), k('Apex', 'FP', 'AZWS', 'PSWA', 1)], stop: ['Sonic Hood', 'Metalbite Sac', 'Earthgrinder'], gun: ['Shock Orb'], spots: ['Data Nexus'], k: 'snake' },
+  { n: 'Snapmaw', at: 900, over: IOTA, kinds: [k('Snapmaw', 'FS', 'ZW', 'W'), k('Apex', 'F', 'AW', 'P')], k: 'crocodile alligator' },
+  { n: 'Specter', at: 2598, kinds: [k('Specter', 'AP', 'FSW')], stop: ['Regeneration Unit', 'Vector Thruster'], gun: ['Pulse Cannon'], spots: ['Control Nexus'], k: 'missable' },
+  { n: 'Specter Prime', at: 2647, kinds: [k('Specter Prime', 'AP', 'FSW')], stop: ['Regeneration Unit', 'Siege Mortar', 'Lancer Prime', 'Vector Thruster'], gun: ['Pulse Cannon'], spots: ['Control Nexus'], k: 'missable last final boss' },
+  { n: 'Spikesnout', at: 157, over: CHI, kinds: [k('Spikesnout', 'FW', 'S', 'A'), k('Apex', 'P', 'SW', 'A')], stop: ['Amplifying Sac', 'Damage Dampener Sac'], k: 'anteater' },
+  { n: 'Stalker', at: 659, over: CHI, kinds: [k('Stalker', 'S', 'AF'), k('Apex', 'P', 'AFW')], stop: ['Stealth Generator', 'Mine Launcher', 'Antenna'], gun: ['Dart Gun'], k: 'invisible' },
+  { n: 'Stormbird', at: 1517, over: KAPPA, kinds: [k('Stormbird', 'AP', 'FS', 'ZW'), k('Apex', 'A', 'FZS', 'AP', 1)], stop: ['Storm Cannon', 'Wing Thrusters'], k: 'eagle' },
+  { n: 'Sunwing', at: 965, over: 'In the quest Gemini. You can fly on it', kinds: [k('Sunwing', 'W', 'P', 'S')], stop: ['Plasma Fin', 'Shield Caster'], k: 'fly mount pterosaur' },
+  { n: 'Thunderjaw', at: 1639, over: KAPPA, kinds: [k('Thunderjaw', 'AW', 'ZS', 'ZPS'), k('Apex', 'A', 'FZPSW', 'AFW')], stop: ['Rapidfire Cannon', 'Tail', 'Radar', 'Antenna'], gun: ['Disc Launcher'], spots: ['Data Nexus', 'Heart'], k: 't-rex trex' },
+  { n: 'Tideripper', at: 1355, over: KAPPA, kinds: [k('Tideripper', 'ZS', 'FW', 'ZPS'), k('Apex', 'ZS', 'FW', 'PFA', 1)], stop: ['Tail', 'Tidal Disc', 'Purgewater Cannon', 'Antenna'], spots: ['Heart', 'Exhaust Port'], k: 'plesiosaur' },
+  { n: 'Tremortusk', at: 2048, over: KAPPA, kinds: [k('Tremortusk', 'Z', 'F', 'S'), k('Apex', 'S', 'PW', 'Z', 1)], stop: ['Tusks', 'Salvo Cannon', 'Blaze Sac', 'Amplifying Sac', 'Antenna'], gun: ['Shock Cannon', 'Plasma Cannon'], spots: ['Heat Sink'], k: 'elephant mammoth' },
+  { n: 'Waterwing', over: 'In the quest For His Amusement. You can fly and dive on it', kinds: [k('Waterwing', 'F', 'SW', 'Z'), k('Apex', 'P', 'FZ', 'F', 1)], stop: ['Gular Pouch'], k: 'burning shores bird pelican mount' },
+  { n: 'Widemaw', at: 439, over: MU, kinds: [k('Widemaw', 'W', 'AFZPS', 'S'), k('Apex', 'W', 'AFZPS', 'P', 1)], stop: ['Vacuum Turbine', 'Tusks', 'Purgewater Sac'], spots: ['Vacuum Unit'], k: 'hippo' },
+];

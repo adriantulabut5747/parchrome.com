@@ -6,7 +6,7 @@ export const Maliketh = () => (
     intro="Fast from the first second, and every cut keeps burning."
     lead={<p><b>In short:</b> stay close and a little behind. Get one or two hits after each long attack. In the second half his blade eats your health for a few seconds, so drink to full straight away.</p>}
     ready={<>
-      <Missable title="Finish the capital first"><p>When he dies, Leyndell turns to ash for good. Whole streets, their items and some quests are gone. See <L at="guides/missables#maliketh">what to pick up before</L>.</p></Missable>
+      <Missable title="Finish the capital first"><p>When he dies, Leyndell turns to ash for good. Whole streets, their items and some quests are gone. See <L at="tools/quests#city">what to pick up before</L>.</p></Missable>
       <Pts>
         <P i={94}><b>The Blasphemous Claw</b> can turn his red blade waves back at him. <L at="tools/quests#bernahl">Bernahl</L> drops it when he invades you near the <At pin="g71310">Beside the Great Bridge</At> grace. Use it when the sword glows gold. It takes practice, so treat it as a bonus.</P>
         <P i="spirit"><b>Call your spirit first.</b> There is a short moment at the start. Do it as you walk in.</P>

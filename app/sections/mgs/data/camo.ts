@@ -38,21 +38,22 @@ export const PICKS: Pick[] = [
 export type Got = 'start' | 'found' | 'clear' | 'deluxe';
 export const GOT = [['', 'All'], ['start', 'From the start'], ['found', 'Found'], ['clear', 'After the story'], ['deluxe', 'Deluxe']] as const;
 export interface Skin { n: number; id: string; name: string; got: Got; does?: string; how: string; pin?: string }
-const old = 'A free download in the 2004 game, now a reward.', dlx = 'Digital Deluxe Edition, or its extra pack.';
+/** The 18 that were free downloads for the 2004 game. */
+export const old = 'One finished story.', dlx = 'Digital Deluxe Edition, or its extra pack.';
 const S = (n: number, name: string, got: Got, how: string, does?: string, pin?: string): Skin => ({ n, id: (n === 9 ? '' : pin) || 'd-camo-' + name.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, ''), name, got, how, does, pin });
 export const CAMOS: Skin[] = [
   S(1, 'Naked', 'start', 'Take your uniform off.', 'No cover at all, and STAMINA runs out faster.'),
   S(2, 'Olive Drab', 'start', 'You wear it at the start.', 'Weak nearly everywhere. Change out of it at once.'),
-  S(3, 'Tiger Stripe', 'start', 'In your list from the start.', 'Woods, grass and soil.'),
-  S(4, 'Leaf', 'start', 'In your list from the start.', 'Forest floor and bushes.'),
+  S(3, 'Tiger Stripe', 'start', 'In your list from the start.', 'Good in woods, on grass and on soil.'),
+  S(4, 'Leaf', 'start', 'In your list from the start.', 'Good on the forest floor and in bushes.'),
   S(5, 'Tree Bark', 'found', 'In your backpack, Dremuchij South.', 'Best when you stand flat against a tree.', 'd-camo-start'),
-  S(6, 'Choco Chip', 'found', 'Bolshaya Past South, by the tree stump in the northwest.', 'Desert, soil and mountains.', 'd-camo-choco'),
-  S(7, 'Splitter', 'found', 'Bolshaya Past South, across the ledge on the east side.', 'Concrete, brick and rooms.', 'd-camo-splitter'),
-  S(8, 'Raindrop', 'found', 'Dolinovodno, in the nook under the bridge.', 'Rain.', 'd-camo-raindrop'),
-  S(9, 'Squares', 'found', 'In your backpack, together with Tree Bark.', 'Brown walls and ground.', 'd-camo-start'),
-  S(10, 'Water', 'found', 'Bolshaya Past Base, on the roof of the central building.', 'Under water.', 'd-camo-water'),
-  S(11, 'Black', 'start', 'In your list from the start.', 'Darkness.'),
-  S(12, 'Snow', 'found', 'Chyornaya Peschera Cave, at the end of the crawl space on the right.', 'Snow and white flowers.', 'd-camo-snow'),
+  S(6, 'Choco Chip', 'found', 'Bolshaya Past South, by the tree stump in the northwest.', 'Good on sand, soil and bare rock.', 'd-camo-choco'),
+  S(7, 'Splitter', 'found', 'Bolshaya Past South, across the ledge on the east side.', 'Good on concrete and brick, and in rooms.', 'd-camo-splitter'),
+  S(8, 'Raindrop', 'found', 'Dolinovodno, in the nook under the bridge.', 'Good in the rain.', 'd-camo-raindrop'),
+  S(9, 'Squares', 'found', 'In your backpack, together with Tree Bark.', 'Good on brown walls and brown ground.', 'd-camo-start'),
+  S(10, 'Water', 'found', 'Bolshaya Past Base, on the roof of the central building.', 'Good under water.', 'd-camo-water'),
+  S(11, 'Black', 'start', 'In your list from the start.', 'Good in the dark.'),
+  S(12, 'Snow', 'found', 'Chyornaya Peschera Cave, at the end of the crawl space on the right.', 'Good on snow and in white flowers.', 'd-camo-snow'),
   S(13, 'Animals', 'found', 'Drain Ocelot’s STAMINA. It lies in front of you in Cave Branch.', 'Your hands don’t shake when you aim.', 'd-camo-animals'),
   S(14, 'Hornet Stripe', 'found', 'Drain The Pain’s STAMINA.', 'Hornets, spiders and leeches leave you alone.', 'd-camo-hornet'),
   S(15, 'Spider', 'found', 'Drain The Fear’s STAMINA.', 'Very strong cover, but it eats your own STAMINA.', 'd-camo-spider'),
@@ -88,16 +89,16 @@ const F = (n: number, name: string, got: Got, how: string, does?: string, pin?: 
 const flag = 'One finished story, or “I like MGSV” at the start.';
 export const FACES: Skin[] = [
   F(1, 'No Paint', 'start', 'Always there.', 'Wear none with the Scientist and Maintenance clothes.'),
-  F(2, 'Woodland', 'start', 'In your list from the start.', 'Grass, trees and soil. The one you use most.'),
-  F(3, 'Water', 'found', 'Ponizovje South, in the shallows outside the cave, after you meet Granin.', 'Under water.', 'd-face-water'),
-  F(4, 'Desert', 'found', 'Ponizovje Warehouse, ground floor, by the red door.', 'Soil, sand and rock.', 'd-face-desert'),
-  F(5, 'Splitter', 'start', 'In your list from the start.', 'Rooms and brick.'),
-  F(6, 'Snow', 'found', 'Bolshaya Past Base, in the west trench.', 'Snow, white walls and flowers.', 'd-face-snow'),
+  F(2, 'Woodland', 'start', 'In your list from the start.', 'Good in grass, by trees and on soil. The one you use most.'),
+  F(3, 'Water', 'found', 'Ponizovje South, in the shallows outside the cave, after you meet Granin.', 'Good under water.', 'd-face-water'),
+  F(4, 'Desert', 'found', 'Ponizovje Warehouse, ground floor, by the red door.', 'Good on soil, sand and rock.', 'd-face-desert'),
+  F(5, 'Splitter', 'start', 'In your list from the start.', 'Good in rooms and on brick.'),
+  F(6, 'Snow', 'found', 'Bolshaya Past Base, in the west trench.', 'Good on snow, by white walls and in white flowers.', 'd-face-snow'),
   ...['Soviet Union', 'United Kingdom', 'France', 'Germany', 'Italy', 'Spain', 'Sweden', 'Japan', 'United States'].map((name, i) => F(7 + i, name, 'clear', flag, 'A flag, for looks.')),
-  F(16, 'Kabuki', 'found', 'Tikhogornyj, at the bottom of the pool by the waterfall.', 'Leaves, rooms and flowers.', 'd-face-kabuki'),
-  F(17, 'Zombie', 'found', 'Rassvet, behind the building, on your second visit.', 'Rooms and gray walls.', 'd-face-zombie'),
-  F(18, 'Oyama', 'found', 'Graniny Gorki Lab, in an air vent on the west side.', 'Bright rooms and flowers.', 'd-face-oyama'),
-  F(19, 'Black', 'start', 'In your list from the start.', 'Night and darkness.'),
+  F(16, 'Kabuki', 'found', 'Tikhogornyj, at the bottom of the pool by the waterfall.', 'Good in leaves, rooms and flowers.', 'd-face-kabuki'),
+  F(17, 'Zombie', 'found', 'Rassvet, behind the building, on your second visit.', 'Good in rooms and by gray walls.', 'd-face-zombie'),
+  F(18, 'Oyama', 'found', 'Graniny Gorki Lab, in an air vent on the west side.', 'Good in bright rooms and in flowers.', 'd-face-oyama'),
+  F(19, 'Black', 'start', 'In your list from the start.', 'Good at night and in the dark.'),
   F(20, 'Green', 'clear', 'One finished story, or “I like MGS4” at the start.', 'You can hang on without losing grip.'),
   F(21, 'Brown', 'clear', 'One finished story, or “I like MGS4” at the start.', 'You don’t run out of air under water.'),
   F(22, 'Infinity', 'clear', 'Bring a live Tsuchinoko to the end, or finish with a FOXHOUND rank.', 'Ammo never runs out. It blocks the top ranks.'),
@@ -105,3 +106,8 @@ export const FACES: Skin[] = [
   F(24, 'Glasses', 'deluxe', dlx, 'For looks.'),
   F(25, 'Sunglasses', 'deluxe', dlx, 'For looks.'),
 ];
+
+const FILE: Record<string, string> = { 'Choco Chip': 'choco', 'Hornet Stripe': 'hornet', 'Sneaking Suit': 'sneaking', 'GA-KO': 'gako' }, slug = (n: string) => n.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '');
+/** The picture of a uniform, and of a face paint. Six paints have no portrait anywhere: they keep our drawing of the pattern. */
+export const camoPic = (name: string) => 'camo-' + (FILE[name] ?? slug(name));
+export const facePic = (name: string) => (['Water', 'Desert', 'Snow', 'Kabuki', 'Zombie', 'Oyama'].includes(name) ? undefined : 'face-' + slug(name));

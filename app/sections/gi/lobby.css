@@ -296,3 +296,5 @@ body.gi-page .gi-today-h { font-size: 13px; letter-spacing: 0; text-transform: n
   .gi-rx { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .gi-rx .rx-wheel-col { justify-self: center; width: min(100%, 440px); }
 }
+/* the banner dissolves into the ground (over public/genshin-lobby.css); on phones its card stands on the edge, so no fade there */
+@media (min-width: 971px) { .gi-page .gi-hero { mask: linear-gradient(0deg, transparent, #000 40px); } }

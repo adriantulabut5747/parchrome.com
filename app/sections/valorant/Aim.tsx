@@ -1,12 +1,14 @@
-// The lobby's aim lab: a small Aimlabs in the page. Six tasks of a minute in one room, at the visitor's own sensitivity and crosshair,
+// The aim lab of /valorant/aim-lab (AimLab.tsx loads it): a small Aimlabs in the page. Six tasks of a minute in one room, at the visitor's own sensitivity and crosshair,
 // and after every round where their shots landed. The rules are in aimRules.ts, the room in aimRoom.ts, the mouse and the clock in aimRun.ts.
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { calm } from '~/shell/seen';
 import { json } from '../codm/util';
 import { Copy } from '../home/play/bits';
 import { openRoom } from './aimRoom';
-import { TASKS, type Reading, type TaskId } from './aimRules';
+import type { Reading } from './aimRules';
 import { runLab, type Phase } from './aimRun';
+import { TaskTile } from './AimTask';
+import { TASKS, type TaskId } from './aimTasks';
 import { dpr, drawCross, ok, parse, reach, store } from './crosshair';
 import { u } from './format';
 import paint from './walls/greybrick.webp';
@@ -27,22 +29,6 @@ function Cross({ code, size }: { code: string; size: number }) {
   return <canvas ref={c} style={{ width: size, height: size }} aria-hidden="true" />;
 }
 
-// ---------- the small drawing of every task: x, y, size, and 1 for an orb that comes later ----------
-const ART: Record<TaskId, number[][]> = {
-  gridshot: [[32, 18, 7], [80, 36, 7], [104, 54, 7], [56, 18, 7, 1], [80, 18, 7, 1], [104, 18, 7, 1], [32, 36, 7, 1], [56, 36, 7, 1], [104, 36, 7, 1], [32, 54, 7, 1], [56, 54, 7, 1], [80, 54, 7, 1]],
-  spidershot: [[68, 36, 8], [22, 22, 7, 1], [112, 18, 7, 1], [32, 58, 7, 1], [118, 52, 7, 1]],
-  microshot: [[68, 36, 4], [80, 30, 4, 1], [60, 46, 4, 1], [76, 44, 4, 1]],
-  sixshot: [[26, 24, 4], [50, 50, 4], [64, 18, 4], [84, 42, 4], [106, 22, 4], [114, 54, 4]],
-  strafetrack: [[78, 36, 9], [58, 36, 9, 1], [38, 36, 9, 1]],
-  reflexshot: [[68, 36, 9]],
-};
-const Art = ({ id }: { id: TaskId }) => (
-  <svg viewBox="0 0 136 72" aria-hidden="true">
-    {id === 'spidershot' && <path d="M68 36 22 22M68 36l44-18M68 36 32 58M68 36l50 16" />}{id === 'strafetrack' && <path d="M22 36h92M30 28l-8 8 8 8M106 28l8 8-8 8" />}{id === 'reflexshot' && <><circle cx="68" cy="36" r="17" className="is-ring" /><circle cx="68" cy="36" r="26" className="is-ring" /></>}
-    {ART[id].map(([x, y, r, later], i) => <circle key={i} cx={x} cy={y} r={r} className={later ? 'is-later' : 'is-up'} />)}
-  </svg>
-);
-
 /** Every shot around one orb, turned so each flick comes in from the left. */
 const Landed = ({ got, track }: { got: Reading; track: boolean }) => (
   <figure className="lab-map">
@@ -56,7 +42,7 @@ const Landed = ({ got, track }: { got: Reading; track: boolean }) => (
 
 export default function Aim() {
   const [kept] = useState(() => store.get<Kept>(KEY, {}) || {}), [best, setBest] = useState(kept.best ?? {}), [mute, setMute] = useState(!!kept.mute), [sens, setSens] = useState(String(sensOf(String(kept.sens ?? '')) || 0.4));
-  const [id, setId] = useState<TaskId>('gridshot'), [phase, setPhase] = useState<Phase>('wait'), [got, setGot] = useState<Reading & { was: number }>(), [dead, setDead] = useState(false), [ready, setReady] = useState(false);
+  const [id, setId] = useState<TaskId>(() => TASKS.find(t => t.id === new URLSearchParams(location.search).get('task'))?.id ?? 'gridshot'), [phase, setPhase] = useState<Phase>('wait'), [got, setGot] = useState<Reading & { was: number }>(), [dead, setDead] = useState(false), [ready, setReady] = useState(false);
   const [list, setList] = useState<Xh[]>([]), [xh, setXh] = useState<Xh>();
   const view = useRef<HTMLDivElement>(null), cross = useRef<HTMLDivElement>(null), count = useRef<HTMLElement>(null), time = useRef<HTMLElement>(null), points = useRef<HTMLElement>(null), share = useRef<HTMLElement>(null);
   const lab = useRef<ReturnType<typeof runLab> | null>(null), over = useRef(0), now = useRef({ sens: 0.4, mute, id, best }), task = TASKS.find(t => t.id === id)!, track = id === 'strafetrack';
@@ -82,14 +68,14 @@ export default function Aim() {
           const { id, best } = now.current, was = best[id] ?? 0; over.current = performance.now(); setGot({ ...r, was }); if (r.points > was) setBest({ ...best, [id]: r.points });
         },
       });
-      lab.current.pick('gridshot'); setReady(true);
+      lab.current.pick(now.current.id); setReady(true);
     }).catch(e => { if (on) { console.warn('The aim lab needs WebGL 2:', e); setDead(true); } });
     return () => { on = false; lab.current?.stop(); lab.current = null; canvas.remove(); };
   }, []);
 
   const pick = (t: TaskId) => { setId(t); lab.current?.pick(t); };
-  // the last shots of a round must not press the key that appears under them
-  const go = (e: MouseEvent, f: 'start' | 'resume' = 'start') => { if (performance.now() - over.current < 700) return; view.current!.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }); void lab.current?.[f](byTouch(e)); };
+  // The last shots of a round must not press the key that appears under them. The page moves only when part of the room is out of view, and before the mouse is taken.
+  const go = (e: MouseEvent, f: 'start' | 'resume' = 'start') => { if (performance.now() - over.current < 700) return; view.current!.scrollIntoView({ block: 'nearest', behavior: 'instant' }); void lab.current?.[f](byTouch(e)); };
   const full = () => { void (document.fullscreenElement ? document.exitFullscreen() : view.current!.requestFullscreen()).catch(() => {}); };
   const good = sensOf(sens) > 0, playing = phase === 'play' || phase === 'count', next = TASKS[(TASKS.indexOf(task) + 1) % TASKS.length];
   return (
@@ -124,7 +110,7 @@ export default function Aim() {
         )}
       </div>
 
-      <ul className="lab-tasks">{TASKS.map(t => <li key={t.id}><button type="button" aria-pressed={t.id === id} disabled={playing} onClick={() => pick(t.id)}><Art id={t.id} /><b>{t.name}</b><small>{t.trains}</small><em className="lab-n">{best[t.id] ? `Best ${en(best[t.id]!)}` : ''}</em></button></li>)}</ul>
+      <ul className="lab-tasks">{TASKS.map(t => <li key={t.id}><button type="button" aria-pressed={t.id === id} disabled={playing} onClick={() => pick(t.id)}><TaskTile t={t} /><em className="lab-n">{best[t.id] ? `Best ${en(best[t.id]!)}` : ''}</em></button></li>)}</ul>
 
       <div className="lab-set vb-box">
         <div className="lab-sens">

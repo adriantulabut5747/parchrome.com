@@ -1,0 +1,41 @@
+/* Shadows' own pieces. The shared ones are in ../ac.css and ../valhalla/resources.css. */
+.ac-sh-rooms { display: grid; gap: 10px; }
+.ac-sh-rooms > li { display: grid; grid-template-columns: 168px minmax(0, 1fr) auto; align-items: center; gap: 0 20px; min-height: 112px; padding-right: 18px; overflow: hidden; }
+.ac-sh-rooms img { width: 168px; height: 100%; min-height: 112px; object-fit: cover; }
+.ac-sh-rooms > li > div:nth-child(2) { padding: 12px 0; }
+.ac-sh-rooms h3 { font: 700 16px/1.35 'Sora', sans-serif; color: #f2f3f5; }
+.ac-sh-rooms p { margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: #c4c7cd; }
+.ac-sh-rooms .ac-sh-dim { font-size: 13.5px; color: var(--dim); }
+.ac-sh-price { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 7px; font-size: 13.5px; color: var(--dim); font-variant-numeric: tabular-nums; } .ac-sh-price b { margin-right: 5px; font-weight: 700; color: #f2f3f5; }
+.ac-sh-lv { display: flex; gap: 6px; }
+.ac-sh-lv button { min-width: 42px; height: 42px; padding: 0 12px; border: 0; border-radius: 8px; background: #0a0b0d; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); color: #8b8f98; font: 600 13px/1 'Sora', sans-serif; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.ac-sh-lv button:only-child { min-width: 138px; } .ac-sh-lv button:hover:not(:disabled) { color: #fff; } .ac-sh-lv button:disabled { cursor: default; }
+.ac-sh-lv button[aria-pressed='true'] { background: #33363d; color: #fff; box-shadow: inset 0 1px rgba(255, 255, 255, 0.1), inset 0 -2px var(--a); }
+.ac-sh-rooms > [data-done] img { opacity: 0.6; }
+@container aa (max-width: 620px) {
+  .ac-sh-rooms > li { grid-template-columns: 112px minmax(0, 1fr); gap: 12px 14px; padding: 0 0 14px; align-items: start; } .ac-sh-rooms img { width: 112px; height: 100%; min-height: 96px; }
+  .ac-sh-rooms > li > div:nth-child(2) { padding: 12px 14px 0 0; } .ac-sh-lv { grid-column: 1 / -1; padding: 0 14px; } .ac-sh-lv button { flex: 1; height: 44px; }
+}
+/* Legendary Gear: nine smaller sets under the big one, one or two things on the left of a piece, and the seven gold weapons. */
+.is-shadows .ac-wants.is-pics ul { grid-template-columns: repeat(9, minmax(0, 1fr)); } .is-shadows .ac-wants.is-pics li:nth-child(n) { grid-column: auto; } .is-shadows .ac-wants.is-pics button { justify-content: flex-start; padding: 0 0 18px; } .is-shadows .ac-wants.is-pics img { width: 100%; height: 118px; object-fit: cover; } .is-shadows .ac-wants.is-pics :is(b, small) { padding-inline: 8px; }
+.is-shadows .ac-wants.is-big img { object-position: 50% 50%; } .is-shadows .ac-weapon-two { min-height: 380px; } .is-shadows .ac-weapon-two img { object-position: 50% 50%; } .is-shadows .ac-weapon > img { object-position: 50% 50%; }
+.ac-weapon td { padding-left: 24px; line-height: 1.5; } .is-shadows .ac-weapon tbody th { white-space: nowrap; vertical-align: top; } .is-shadows .ac-weapon tbody td { font-weight: 400; font-size: 14.5px; }
+.ac-sh-gold { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; } .ac-sh-gold li { position: relative; padding: 12px 14px 16px; } .ac-sh-gold img { width: 100%; height: 118px; object-fit: contain; } .ac-sh-gold .aa-tick { position: absolute; top: 10px; right: 10px; }
+.ac-sh-gold h3 { margin-top: 8px; font: 700 15.5px/1.35 'Sora', sans-serif; color: #f2f3f5; } .ac-sh-gold small { display: block; margin-top: 2px; font-size: 13px; color: var(--dim); } .ac-sh-gold p { margin-top: 8px; font-size: 14px; line-height: 1.5; color: #c4c7cd; } .ac-sh-gold b { color: #f2f3f5; font-weight: 600; }
+@container aa (max-width: 1100px) { .is-shadows .ac-wants.is-pics ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ac-sh-gold { grid-template-columns: minmax(0, 1fr); } .ac-sh-gold li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 14px; } .ac-sh-gold :is(h3, small) { padding-right: 48px; } .ac-sh-gold img { grid-row: 1 / span 3; height: 100%; max-height: 120px; } }
+@container aa (max-width: 760px) { .is-shadows .ac-weapon-two { min-height: 0; } .is-shadows .ac-weapon-two img { aspect-ratio: 1; } }
+/* A row that gets tall has its two pictures one above the other: side by side they would be narrow slices. */
+@container aa (min-width: 861px) {
+  .is-shadows .va-rows .ac-maps[data-two] > li:has(.ac-maps-pic + .ac-maps-pic ~ * .va-shots > :nth-child(4)) { grid-template: 1fr 1fr / minmax(0, 36%) 44px minmax(0, 1fr); } .is-shadows .va-rows .ac-maps[data-two] > li:has(.ac-maps-pic + .ac-maps-pic ~ * .va-shots > :nth-child(4)) > .ac-maps-pic { grid-column: 1; width: 100%; min-height: 150px; margin: 0; }
+  .is-shadows .va-rows .ac-maps[data-two] > li:has(.ac-maps-pic + .ac-maps-pic ~ * .va-shots > :nth-child(4)) > .ac-maps-pic + .ac-maps-pic { grid-row: 2; margin-top: 2px; } .is-shadows .va-rows .ac-maps[data-two] > li:has(.ac-maps-pic + .ac-maps-pic ~ * .va-shots > :nth-child(4)) > :is(.aa-tick, .ac-maps-t) { grid-row: 1 / span 2; }
+}
+@container aa (min-width: 621px) and (max-width: 1150px) {
+  .is-shadows .va-rows .ac-maps[data-two] > li:has(.ac-maps-pic + .ac-maps-pic ~ * :is(.va-shots, .va-steps > :nth-child(3))) { grid-template: 1fr 1fr / minmax(0, 36%) 44px minmax(0, 1fr); } .is-shadows .va-rows .ac-maps[data-two] > li:has(.ac-maps-pic + .ac-maps-pic ~ * :is(.va-shots, .va-steps > :nth-child(3))) > .ac-maps-pic { grid-column: 1; width: 100%; min-height: 150px; margin: 0; }
+  .is-shadows .va-rows .ac-maps[data-two] > li:has(.ac-maps-pic + .ac-maps-pic ~ * :is(.va-shots, .va-steps > :nth-child(3))) > .ac-maps-pic + .ac-maps-pic { grid-row: 2; margin-top: 2px; } .is-shadows .va-rows .ac-maps[data-two] > li:has(.ac-maps-pic + .ac-maps-pic ~ * :is(.va-shots, .va-steps > :nth-child(3))) > :is(.aa-tick, .ac-maps-t) { grid-row: 1 / span 2; }
+}
+/* The pictures of gear have no ground of their own: this is it, so they are shown whole without an edge. */
+.is-shadows img[src*='/g/i-'] { background: linear-gradient(#2c2e36, #16171c); } .is-shadows :is(.va-rows, .ac-wants) img[src*='/g/i-'] { object-fit: contain; }
+/* Builds: what to learn beside how to fight. */
+.ac-sh-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } @container aa (max-width: 760px) { .ac-sh-two { grid-template-columns: minmax(0, 1fr); } }
+/* One video alone: the box ends where the video does. */
+.is-shadows .ac-watch[data-parts='1'] { max-width: 892px; }

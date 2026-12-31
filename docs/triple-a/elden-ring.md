@@ -60,7 +60,7 @@ Last active: 2026-12-25 14:29 UTC
 - **10**: Lobby, the Tools page, Bosses, Quests, Endings, Items, Best Weapon, Starting Classes, Best Builds, Where to Go Next, 100% Checklist, What Is It For, Mods, Fix My Game, the Guides page and all 29 guides
 - **9**: Map and Puzzles. Everything works and every place has its way there, but a picture of the spot itself would make them better, and those have to be g10’s own (100 slots are ready). The puzzle videos start where their makers say, I could not watch them here
 - **9**: Save Check. Right on 17 sample saves with 170 characters, but not tried on g10’s own save, and no open sample holds the expansion
-- **9**: Save Files. The place, the backup and the swap are there, the ready-made saves are not
+- **9**: Save Files. 22 saves other players made (Dec 28), read about on their pages but not played by us
 - Fixed on the way there: the map kept its old size after a phone was turned or went full screen, an open quest cut its own line, one place link in the Fire Giant guide, room above the farming places, dark item pictures, the menu of the guides, empty room in the save check’s top box, a picture lost on a weak signal is asked for once more
 - Not seen here: anything narrower than 500, because the browser stops there. I checked 360 to 430 in the CSS only
 - **The other games:** metal-gear’s look at all 726 pages on this shared build found nothing moved. The tests of all 16 files pass
@@ -69,7 +69,7 @@ Last active: 2026-12-25 14:29 UTC
 - Nothing, it is finished
 
 ## Next
-- Only g10 can add these: own screenshots (docs/triple-a/elden-ring-shots.md), the ready-made save files, and one try of the save check with a real save
+- Only g10 can add these: own screenshots (docs/triple-a/elden-ring-shots.md), and one try of the save check with a real save
 
 ## What I picked
 - My data files have their own names now (bossList.ts, mapData.ts and so on), so Windows can’t mix them up with the pages. Thank you, gta-5
@@ -101,6 +101,10 @@ Last active: 2026-12-25 14:29 UTC
 - New optional field, for all games: `icon` on `Page` gives the banner an icon on a page that has no row in the menu
 
 ## Not proven
+- Boss Tier List (/elden-ring/tools/boss-tiers, Dec 31): the order S to D is our own (`OURS` in tierList.ts), Adrian has to check it. Visitors’ votes replace it for a boss after 20 votes
+- Its vote server (workers/boss-votes) is written and tested here but not online. Until the site is built with VITE_BOSS_VOTES, votes stay on the visitor’s device and no visitor numbers show
+- The speedrun times are the ones in the videos’ titles. Don’t copy times from Speedrun.com: its terms are said to forbid it since Oct 1, 2026 (their page refused us, so that is second-hand)
+- Eight bosses only have their small statue on the tier list (Rennala, Morgott, Mohg, Godfrey, Fire Giant, Godskin Duo, Placidusax, the last boss); the last boss of the expansion shows a place. Own screenshots can replace them
 - The painter of The Sacred Tower: one source says it only shows after the Sealing Tree burns, no second one says so. Left out
 - The save check on a save from the expansion: every open sample save is older, so the Land of Shadow part follows the game’s tables only
 - The puzzle videos: YouTube doesn't play in this browser, so I read each title, channel and chapter list but could not watch them. The seconds are the ones the makers wrote

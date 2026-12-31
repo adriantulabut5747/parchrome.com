@@ -1,10 +1,182 @@
 [
   {
-    "slug": "endings", "group": "Tools", "name": "Ending Finder",
-    "icon": "<path d=\"M12 20v-6M12 14 6 8.500M12 14l6-5.500M6 8.500V4M18 8.500V4M3.500 6 6 3.500 8.500 6M15.500 6 18 3.500 20.500 6\"/>",
+    "slug": "get-these-early",
+    "group": "Resources",
+    "name": "Get These Early",
+    "icon": "/aaa/nav/sunrise.svg",
+    "sub": "Free gear, Korfu and your first skills.",
+    "k": "best early weapons free aya korfu hedgehog odessa bow heitor harpe beginner tips skills",
+    "title": "Assassin's Creed Odyssey: Best Things to Get Early and Tips | Parchrome",
+    "description": "The best weapons, free gear and skills for your first hours in Assassin's Creed Odyssey, in a good order, with the place of each one and a video from the exact second."
+  },
+  {
+    "slug": "can-i",
+    "group": "Resources",
+    "name": "Can I...?",
+    "icon": "/aaa/nav/what-for.svg",
+    "sub": "A yes or a no to what everyone asks.",
+    "k": "can i play both characters switch gender new game plus transmog free roam after ending co-op horse color crossplay save",
+    "title": "Assassin's Creed Odyssey: Can I...? Yes or No to 20 Questions | Parchrome",
+    "description": "Short, clear answers for Assassin's Creed Odyssey: play on after the ending, change your hero, swap your looks, start the expansions, and what you can lose for good."
+  },
+  {
+    "slug": "fix",
+    "group": "Resources",
+    "name": "Fix My Game",
+    "icon": "/aaa/nav/fix.svg",
+    "sub": "It won’t open, crashes or a quest is stuck.",
+    "k": "not launching crash stutter black screen low fps save lost quest marker missing ubisoft connect fix",
+    "title": "Assassin's Creed Odyssey Fix: Won't Start, Crashes, Stutter, Lost Saves | Parchrome",
+    "description": "Pick what is wrong with your Assassin's Creed Odyssey and try the fixes one after the other, the easiest first: it won't start, it crashes, it stutters or a save is gone."
+  },
+  {
+    "slug": "save-files",
+    "group": "Resources",
+    "name": "Save Files",
+    "icon": "/aaa/nav/save-files.svg",
+    "sub": "Saves other players made, and how to put one in.",
+    "k": "save game download 100 percent kassandra alexios new game plus boss save location acsavetool",
+    "title": "Assassin's Creed Odyssey Save Files: 100%, Fresh Start and Boss Saves | Parchrome",
+    "description": "Eleven Assassin's Creed Odyssey saves by other players, from a fresh start at level 50 to 100% done, with what is in each one and how to make it work on your account."
+  },
+  {
+    "slug": "mods",
+    "group": "Resources",
+    "name": "Mods",
+    "icon": "/aaa/nav/mods.svg",
+    "sub": "Ready packs and how to put each mod in.",
+    "k": "best mods forger patch manager reshade dlss fast launch dxvk tweak pack camera hud",
+    "title": "Best Assassin's Creed Odyssey Mods and How to Install Them | Parchrome",
+    "description": "The best Assassin's Creed Odyssey mods for PC, three ready sets, and the exact steps to put each one in and take it out again."
+  },
+  {
+    "slug": "best-settings",
+    "group": "Resources",
+    "name": "Best Settings",
+    "icon": "/aaa/nav/chart.svg",
+    "sub": "What to set for more frames, on PC and consoles.",
+    "k": "best graphics settings fps low end pc volumetric clouds 60 fps ps5 xbox series x steam deck",
+    "title": "Best Assassin's Creed Odyssey Settings for More FPS | Parchrome",
+    "description": "Which Assassin's Creed Odyssey graphics settings cost the most frames and what to set for a slow, a middle or a strong PC, and how it runs on consoles."
+  },
+  {
+    "slug": "controls",
+    "group": "Resources",
+    "name": "Controls",
+    "icon": "/aaa/nav/controls.svg",
+    "sub": "Every button on a controller and a keyboard.",
+    "k": "controls buttons keyboard ps4 ps5 xbox pc parry ship ikaros horse abilities",
+    "title": "Assassin's Creed Odyssey Controls: PlayStation, Xbox and Keyboard | Parchrome",
+    "description": "All Assassin's Creed Odyssey controls for PlayStation, Xbox and keyboard: on foot, in a fight and on the ship, with the moves the game explains only once."
+  },
+  {
+    "slug": "cult-hunter",
+    "group": "Tools",
+    "name": "Cult Hunter",
+    "icon": "/aaa/nav/hood.svg",
+    "sub": "Who you can hunt at your level.",
+    "k": "cultists of kosmos locations clues sage ghost spear fragments all 44 eyes of kosmos silver vein",
+    "title": "Assassin's Creed Odyssey Cultist Locations: Who to Hunt at Your Level | Parchrome",
+    "description": "All 44 Cultists of Kosmos in Assassin's Creed Odyssey: set your level and see who you can hunt now, where they are, their clues and what they drop, with a meter for your spear."
+  },
+  {
+    "slug": "builds",
+    "group": "Tools",
+    "name": "Builds",
+    "icon": "/aaa/nav/shield.svg",
+    "sub": "The best one for your level and style.",
+    "k": "best build warrior hunter assassin crit nemean lion heitor harpe big horn bow engravings skills",
+    "title": "Assassin's Creed Odyssey Best Builds: Warrior, Hunter and Assassin | Parchrome",
+    "description": "Set your level and style in Assassin's Creed Odyssey and get the build that fits: weapons, armor, engravings, skills and how to fight, with where every piece is."
+  },
+  {
+    "slug": "level-and-money",
+    "group": "Tools",
+    "name": "Level and Money",
+    "icon": "/aaa/nav/coins.svg",
+    "sub": "Where to go now, and the fastest XP.",
+    "k": "region levels level up fast xp farm money drachmae order of regions where to go next arena contracts",
+    "title": "Assassin's Creed Odyssey Region Levels, Fast XP and Money | Parchrome",
+    "description": "Set your level in Assassin's Creed Odyssey and see which regions fit, what each one is worth going for, and the fastest ways to get XP and drachmae."
+  },
+  {
+    "slug": "choices",
+    "group": "Tools",
+    "name": "Choices",
+    "icon": "/aaa/nav/fork.svg",
+    "sub": "What each answer leads to, and romance.",
+    "k": "blood fever monger lagos nikolaos spare kill praxithea romance alkibiades kyra thaletas daphnae odessa lykaon",
+    "title": "Assassin's Creed Odyssey Choices and Romances: What Each Answer Does | Parchrome",
+    "description": "What every important choice in Assassin's Creed Odyssey leads to, from the Blood Fever to Lagos, and how to romance all 14 characters."
+  },
+  {
+    "slug": "endings",
+    "group": "Tools",
+    "name": "Ending Finder",
+    "icon": "/aaa/nav/door.svg",
     "sub": "Tap your choices, see who comes home.",
     "k": "good ending best worst family deimos nikolaos stentor myrrine kassandra alexios choices",
     "title": "Assassin's Creed Odyssey Endings: Which of the Nine Will You Get | Parchrome",
     "description": "Tap the choices you made in Assassin's Creed Odyssey and see which of the nine family endings you get, who survives, and the exact lines to pick for the best ending."
+  },
+  {
+    "slug": "checklist",
+    "group": "Tools",
+    "name": "100% Checklist",
+    "icon": "/aaa/nav/checklist.svg",
+    "sub": "What is left, and every achievement.",
+    "k": "achievements trophies trophy guide 100 percent completion rarest",
+    "title": "Assassin's Creed Odyssey 100% Checklist and Achievements | Parchrome",
+    "description": "How much of Assassin's Creed Odyssey you have left, and all 93 achievements by how rare they are, with help for the tricky ones."
+  },
+  {
+    "slug": "weapons-and-armor",
+    "group": "Archive",
+    "name": "Weapons & Armor",
+    "icon": "/aaa/nav/helmet.svg",
+    "sub": "All twelve sets and the best weapons.",
+    "k": "legendary armor sets pirate set artemis pilgrim demigod weapons locations falx of olympos poseidon trident chests",
+    "title": "Assassin's Creed Odyssey All Legendary Armor Sets and Weapons | Parchrome",
+    "description": "All twelve legendary armor sets in Assassin's Creed Odyssey, piece by piece, and 45 weapons with their effect, place and a video from the exact second."
+  },
+  {
+    "slug": "monsters",
+    "group": "Archive",
+    "name": "Monsters",
+    "icon": "/aaa/nav/minotaur.svg",
+    "sub": "How to beat each one, and the riddles.",
+    "k": "minotaur medusa cyclops sphinx riddles answers legendary animals daughters of artemis steropes arges",
+    "title": "Assassin's Creed Odyssey Monsters, Legendary Animals and Sphinx Riddles | Parchrome",
+    "description": "How to start and beat the Minotaur, Medusa, the Cyclopes and all eight legendary animals in Assassin's Creed Odyssey, with every answer to the Sphinx."
+  },
+  {
+    "slug": "riddles-and-tombs",
+    "group": "Archive",
+    "name": "Riddles & Tombs",
+    "icon": "/aaa/nav/tomb.svg",
+    "sub": "All 60 stone riddles, solved.",
+    "k": "ainigmata ostraka solutions tomb locations steles skill points hound docked stadium love",
+    "title": "Assassin's Creed Odyssey All 60 Ainigmata Ostraka Answers and Tombs | Parchrome",
+    "description": "The answer to all 60 Ainigmata Ostraka in Assassin's Creed Odyssey, where each tablet lies and what it improves, and all 22 tombs with video."
+  },
+  {
+    "slug": "stuck-quests",
+    "group": "Archive",
+    "name": "Stuck Quests",
+    "icon": "/aaa/nav/key.svg",
+    "sub": "Journey's End, Korfu, the closed doors.",
+    "k": "journeys end buttons korfu how to get to arena location forgotten isle petrified temple door xenia bracelet",
+    "title": "Assassin's Creed Odyssey Stuck Quests: Journey's End, Korfu, the Arena | Parchrome",
+    "description": "The answers people look for most in Assassin's Creed Odyssey: the buttons of Journey's End, how to get to Korfu and the Arena, and how the closed doors open."
+  },
+  {
+    "slug": "expansions-and-extras",
+    "group": "Archive",
+    "name": "Expansions",
+    "icon": "/aaa/nav/ship.svg",
+    "sub": "How to start each one, and what level you need.",
+    "k": "dlc legacy of the first blade fate of atlantis lost tales of greece korfu blind king secrets of greece discovery tour season pass order level",
+    "title": "Assassin's Creed Odyssey Expansions: How to Start Every DLC | Parchrome",
+    "description": "How to start Legacy of the First Blade, The Fate of Atlantis, all twelve Lost Tales of Greece and Korfu in Assassin's Creed Odyssey, with the level, the place on the map and the best order."
   }
 ]

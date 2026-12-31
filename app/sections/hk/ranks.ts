@@ -1,0 +1,168 @@
+// The tier lists on Charms and Builds, and what goes well together. The order: for the charms, where two full rankings and two shorter
+// ones agree; for the tools, a vote by 604 players, moved up a tier where Game Rant puts one much higher (RANK_SOURCES). The reasons are ours.
+import type { Source } from '~/sections/aaa';
+import type { Which } from './data';
+
+/** A charm's number, or a tool's pin without "ss-tool-". */
+type Part = number | string;
+export const pinOfPart = (p: Part) => (typeof p === 'number' ? 'charm-' + p : 'ss-tool-' + p);
+
+export interface Tier { tier: string; /** What the letter means. */ say: string; /** Each one, and why it stands here or when to use it. */ list: readonly (readonly [part: Part, why: string])[] }
+export const TIERS: Record<Which, readonly Tier[]> = {
+  hk: [
+    { tier: 'S', say: 'The best. Good in almost every fight.', list: [
+      [32, 'You land almost half again as many hits, and every hit also brings soul. The best charm for the nail.'],
+      [25, 'Every hit does 50% more, all the time. It breaks when you die, until Divine makes it unbreakable.'],
+      [19, 'Every spell gets bigger and hits a third to a half harder. The best charm for spells.'],
+      [13, '25% more reach, so you hit without standing next to the boss. It helps you attack and stay safe.'],
+    ] },
+    { tier: 'A', say: 'Very good. Fits in many sets.', list: [
+      [7, 'A heal takes 0.6 seconds instead of 0.9, so it fits between two attacks. Take it when a boss gives you no time to heal.'],
+      [33, 'Four spells from full soul, not three. Always wear it when you fight with spells.'],
+      [3, 'Costs only 1 notch, and each hit you take pays for nearly half a heal. Great while you still get hit a lot.'],
+      [20, 'More soul from every hit, early in the game. That means more heals and more spells.'],
+      [26, 'Costs only 1 notch. Nail arts are ready in about half the time, and they hit very hard.'],
+      [23, 'Two more masks and nothing to learn. Good for any boss you are stuck on. It breaks when you die.'],
+      [6, '75% more damage, but only at one mask. For players who know the boss well.'],
+    ] },
+    { tier: 'B', say: 'Good at the right moment.', list: [
+      [18, 'Longer reach early on. Mark of Pride does it better later, and the two add up.'],
+      [14, 'Costs 1 notch. You are not pushed back when you hit, so you can keep swinging.'],
+      [28, 'You can slide away while you heal. Good against bosses that shoot at you.'],
+      [16, 'With Shade Cloak you dash through a boss and hurt it. Good against bosses that rush at you.'],
+      [9, 'Four extra blue masks. They don’t come back in the fight, so it is best for one short, hard boss.'],
+      [21, 'A lot of soul, but it takes 4 notches. Only for sets that live on spells.'],
+      [35, 'Your nail shoots a beam while you have all your masks. One hit and it is gone, so it is for careful players.'],
+      [31, 'You dash more often. Good for exploring, and against bosses you have to dodge all the time.'],
+      [29, 'Your last lost mask grows back by itself. Too slow for most bosses, great in the White Palace.'],
+      [11, 'Very strong right next to a big boss, weak from far away.'],
+      [10, 'Costs 1 notch. Weak alone, but it changes flukes, hatchlings and spores into poison clouds.'],
+      [40, 'Grimmchild shoots by itself while you dodge. Carefree Melody sometimes blocks a hit instead.'],
+      [2, 'You see where you are on the map. Wear it until you know the world, then take it off.'],
+      [1, 'Geo flies to you. Good at the start, when you need to buy things. Take it off for a boss.'],
+    ] },
+    { tier: 'C', say: 'Only for one special job.', list: [
+      [4, 'More time to get away after a hit. Fine early on, but healing faster helps more.'],
+      [8, 'Two extra blue masks. Lifeblood Core gives four for one notch more.'],
+      [5, 'Protects you while you heal, four times. Then it is broken until you rest.'],
+      [34, 'Two masks from one heal, but it takes much longer. Only good together with Quick Focus.'],
+      [24, 'Only for collecting money. Take it off before a hard boss, or you may lose it.'],
+      [27, '40% more masks, but you can’t heal at all. Only for special sets.'],
+      [37, 'You run faster. For long walks, not for fights.'],
+      [30, 'The Dream Nail is faster and gives more soul. Wear it when you collect essence.'],
+      [17, 'Your heal leaves a cloud that hurts. Only worth it with Defender’s Crest.'],
+      [39, 'Three small helpers that do little damage. Only for a set full of helpers.'],
+      [22, 'It spends your soul on small helpers. That soul is usually better as a heal.'],
+      [12, 'It hits back when you get hit. It is better not to get hit.'],
+      [38, 'A shield circles you and blocks some shots. You can’t decide where it is.'],
+      [36, 'A little soul all the time, for 5 notches. You need it for an ending, not for a fight.'],
+      [15, 'It pushes enemies away, so your next hit misses. It gets in the way of Quick Slash.'],
+    ] },
+  ],
+  ss: [
+    { tier: 'S', say: 'The best. Good in almost every fight.', list: [
+      ['cogfly', 'It finds the boss and attacks by itself while you dodge. The top pick of the players.'],
+      ['magnetite-dice', 'Now and then a hit does nothing to you. It is luck, but it works in every fight.'],
+      ['pollip-pouch', 'All your red tools also poison. The best blue tool when you throw a lot.'],
+      ['injector-band', 'You heal 40% faster, so a heal fits into a short opening. It helps with every crest.'],
+    ] },
+    { tier: 'A', say: 'Very good. Fits in many sets.', list: [
+      ['tacks', 'Throw them on the floor and let the boss run over them. Great against bosses that dash along the ground.'],
+      ['fractured-mask', 'It saves you once from the hit that would kill you. Good for any boss you are stuck on.'],
+      ['volt-filament', 'Your silk skills hit 25% harder. Take it when you fight with skills.'],
+      ['longclaw', '20% more reach, so you hit from a safer place.'],
+      ['multibinder', 'More masks from each heal, but it takes longer. Good when a boss gives you long breaks.'],
+      ['curveclaw', 'It flies out and comes back, so it can hit twice. Good against things in the air.'],
+      ['flintslate', 'Your needle hits 50% harder for 8 seconds. Use it when the boss is open.'],
+      ['sting-shard', 'A trap that hangs in the air. Put it where the boss will be next.'],
+      ['voltvessels', 'A burst of lightning. Good for a lot of damage in a short time.'],
+      ['compass', 'You see where you are on the map. Wear it until you know the area.'],
+    ] },
+    { tier: 'B', say: 'Good at the right moment.', list: [
+      ['flea-brew', 'You move and hit faster for 10 seconds. Drink it when the boss is open.'],
+      ['plasmium-phial', 'One extra blue mask in the middle of a fight. Good when you have no silk to heal.'],
+      ['cogwork-wheel', 'A saw that rolls along the floor. Good against big bosses on the ground.'],
+      ['claw-mirror', 'Your heal also hurts what is close. Good with crests that heal next to the boss.'],
+      ['reserve-bind', 'One free heal when you have no silk left. It fills up again on a bench.'],
+      ['weavelight', 'Your silk comes back faster, so you heal and use skills more often.'],
+      ['warding-bell', 'Nothing can hurt you while you heal. Good while you are learning a boss.'],
+      ['magma-bell', 'Fire and lava hurt less. For burning bosses and Deep Docks, not for anything else.'],
+      ['conchcutter', 'It goes through enemies and bounces off walls. Good in small rooms.'],
+      ['silkshot', 'One strong shot from far away. It costs silk, so you may miss it for a heal.'],
+      ['threefold-pin', 'Three pins in a fan. Easy to aim, and you find it early.'],
+      ['throwing-ring', 'It bounces between enemies and walls. Good against a group.'],
+      ['pimpillo', 'A bomb with a strong hit. Throw it when the boss stands still.'],
+      ['spool-extender', 'You carry more silk, so a heal and a skill both fit.'],
+      ['weighted-belt', 'You are pushed back less, so you stay close and keep hitting.'],
+      ['ascendants-grip', 'You hold on to walls. Very good for climbing, little use in a fight.'],
+      ['silkspeed-anklets', 'You run faster, but it uses up silk. For long ways, and for running from attacks.'],
+      ['magnetite-brooch', 'Rosaries fly to you. Good while you save up, take it off for a boss.'],
+    ] },
+    { tier: 'C', say: 'Only for one special job.', list: [
+      ['druids-eye', 'You get silk when you are hit. Good at the very start, better tools come soon.'],
+      ['quick-sling', 'You throw two tools at once, so you also run out twice as fast. For sets full of red tools.'],
+      ['barbed-bracelet', 'Your needle hits 25% harder, but you take double damage. Only for a boss you know well.'],
+      ['pin-badge', 'Needle Strike charges faster. Only if you use that attack a lot.'],
+      ['wreath-of-purity', 'It keeps maggots off you. For places full of maggots, nothing else.'],
+      ['delvers-drill', 'You drill straight down. Good only when the boss is right under you.'],
+      ['sawtooth-circlet', 'Blades cut around you when you open your cloak. Good if you float a lot.'],
+      ['straight-pin', 'Your first tool. Fine until you find almost any other one.'],
+      ['longpin', 'It goes through enemies, but not far. Good when they stand in a line.'],
+      ['shard-pendant', 'More shell shards. Wear it when you keep running out of tools.'],
+      ['thiefs-mark', 'More rosaries, but you lose some when you are hit. Only for collecting money.'],
+      ['egg-of-flealia', 'Skills cost less, but only while you have all your masks.'],
+      ['wispfire-lantern', 'Small flames attack for you, and use up the silk you heal with.'],
+      ['memory-crystal', 'It hurts enemies after you get hit. It is better not to get hit.'],
+      ['snare-setter', 'A trap on the ground. Most bosses jump over it.'],
+      ['snitch-pick', 'You steal rosaries and shards with Clawline. For collecting, not for bosses.'],
+      ['dead-bugs-purse', 'You keep half of your rosaries when you die. For dangerous new places.'],
+      ['scuttlebrace', 'A quick step backwards. Your dash does the same job.'],
+      ['rosary-cannon', 'It shoots your money. Strong, but you pay for every shot.'],
+      ['spider-strings', 'Your Needolin reaches further. Not made for fights.'],
+    ] },
+    { tier: 'New', say: 'From Sea of Sorrow. Too new to rank.', list: [
+      ['deep-pearl', 'It takes one hit for you, and seven hits of yours in a row fill it again.'],
+      ['salt-satchel', 'A fully charged Needle Strike hits 20% harder. Only if you use that attack a lot.'],
+      ['saltpillo', 'It bounces and leaves a cloud of salt that hurts.'],
+      ['trextant', 'It points at treasure close to you. For exploring.'],
+      ['linecaster', 'Your fishing line, for reelbugs. Not made for fights.'],
+    ] },
+  ],
+};
+
+/** Two or three that make each other stronger. */
+export const PAIRS: Record<Which, readonly { on: readonly Part[]; /** Good when... */ when: string; /** What they do together. */ why: string }[]> = {
+  hk: [
+    { on: [32, 25, 13], when: 'the boss lets you stay close', why: 'More hits, harder hits, and from further away. Together more than twice the damage of a bare nail.' },
+    { on: [19, 33], when: 'you fight with spells', why: 'Your spells are stronger, and you get four of them instead of three.' },
+    { on: [7, 28], when: 'the boss never gives you time to heal', why: 'You heal fast and slide away while you do it. Quick Focus makes you slide faster too.' },
+    { on: [7, 34], when: 'you want two masks from each heal', why: 'Deep Focus gives two masks but is slow. Quick Focus takes that time away again.' },
+    { on: [18, 13], when: 'you want to stay far away', why: 'Their reach adds up. It is the longest nail you can have.' },
+    { on: [31, 16], when: 'the boss rushes at you', why: 'Dashing through a boss hurts it half again as much, and you can do it more often.' },
+    { on: [6, 35], when: 'you play on one mask', why: 'Normally the beam needs all your masks. With Fury it also works on your last one, and hits harder.' },
+    { on: [35, 3], when: 'you use the beam but still get hit', why: 'A hit turns the beam off. Together they give you a lot more soul for it, so you heal back to full sooner.' },
+    { on: [10, 11], when: 'the boss is big and stands still', why: 'Your flukes become one big one that bursts into a poison cloud.' },
+    { on: [10, 17], when: 'small enemies surround you while you heal', why: 'The cloud from your heal does 40 damage instead of 28. Both cost only 1 notch.' },
+    { on: [39, 3, 37], when: 'you want helpers to fight for you', why: 'The weavers bring you soul with Grubsong, and Sprintmaster makes them faster.' },
+    { on: [29, 27], when: 'there are only spikes and no enemies', why: 'More masks, and the last one keeps growing back. You can’t heal by yourself with this.' },
+  ],
+  ss: [
+    { on: ['pollip-pouch', 'cogfly', 'tacks'], when: 'you want damage while you only dodge', why: 'The Cogflies attack and the Tacks lie on the floor. The pouch puts poison on both.' },
+    { on: ['pollip-pouch', 'quick-sling'], when: 'you throw a lot of tools', why: 'Two tools fly at once, and both poison. You run out faster, so bring shards.' },
+    { on: ['injector-band', 'multibinder'], when: 'you need more health from each heal', why: 'Multibinder heals more but is slow. Injector Band takes that time away again.' },
+    { on: ['warding-bell', 'injector-band', 'reserve-bind'], when: 'you are still learning a boss', why: 'Your heal is fast, nothing can hurt you in it, and you have a free one for when your silk is empty.' },
+    { on: ['flintslate', 'flea-brew'], when: 'the boss is open for a while', why: 'Your needle burns and you swing faster at the same time. Use both, then attack.' },
+    { on: ['volt-filament', 'egg-of-flealia'], when: 'you fight with silk skills', why: 'Skills hit harder and cost less, as long as you have all your masks.' },
+    { on: ['spool-extender', 'weavelight'], when: 'you always run out of silk', why: 'You carry more of it, and it comes back faster.' },
+    { on: ['claw-mirror', 'warding-bell'], when: 'you heal right next to the boss', why: 'The bell keeps you safe while you heal, and the mirror hurts whatever is close.' },
+    { on: ['barbed-bracelet', 'fractured-mask'], when: 'you want the most needle damage', why: 'You hit harder but take double damage. The mask saves you from one mistake.' },
+    { on: ['magma-bell', 'fractured-mask'], when: 'the boss burns', why: 'Fire takes one mask less, and the hit that would kill you doesn’t.' },
+    { on: ['compass', 'magnetite-brooch', 'ascendants-grip'], when: 'you explore a new area', why: 'You see where you are, rosaries come to you, and you can rest on walls.' },
+    { on: ['shard-pendant', 'magnetite-brooch'], when: 'you are out of shards and rosaries', why: 'You pick up more of both. Wear them on the way, not for the boss.' },
+  ],
+};
+
+export const RANK_SOURCES: Record<Which, readonly Source[]> = {
+  hk: [['Choost: every charm ranked', 'https://choostgames.com/blog/hollow-knight-charm-tier-list/'], ['Steamah: every charm ranked', 'https://steamah.com/hollow-knight-charm-tier-list-guide/'], ['Rogue Ranker: the best charms', 'https://rogueranker.com/best-charms-hollow-knight/'], ['Fextralife: charms and the players’ tier list', 'https://hollowknight.wiki.fextralife.com/Charms'], ['Rogue Ranker: charm combos', 'https://rogueranker.com/hollow-knight-charm-combos/']],
+  ss: [['Unduel: 604 players vote on the tools', 'https://unduel.com/t/silksong/silksong-tools-ZV2YXdOjXwbyZHBNtSk1Z/tier-list'], ['Game Rant: every tool ranked', 'https://gamerant.com/silksong-tool-tier-list-best-tools-ranked/'], ['AllThings.How: tools that go together', 'https://allthings.how/silksongs-tools-system-explained-slots-loadouts-and-standouts/']],
+};

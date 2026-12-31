@@ -17,9 +17,9 @@ test('every row of posters is full', () => {
 });
 
 test('every picture and clip of a lobby exists', () => {
-  assert.equal(GAMES.length, 15);
+  assert.equal(GAMES.length, 17);
   for (const g of GAMES) {
-    const files = ['cover', 'calm', 'cups', 'side', 'tex', 'em', ...(g.map ? ['map'] : []), ...g.clips.map((_, i) => 't' + (i + 1)).concat(g.photos.map((_, i) => String(i + 1))).flatMap(f => [f, f + '-m', f + '-s'])];
+    const files = ['cover', 'calm', 'cups', 'side', 'tex', 'em', ...(g.map ? ['map'] : []), ...(g.atlas ? ['atlas'] : []), ...g.clips.map((_, i) => 't' + (i + 1)).concat(g.photos.map((_, i) => String(i + 1))).flatMap(f => [f, f + '-m', f + '-s'])];
     for (const f of files) assert.ok(here(`${g.key}/${f}.webp`), `${g.key}/${f}.webp`);
     assert.ok(here(g.key + '/calm.mp4'));
     assert.equal((g.clips.length + g.photos.length) % 2, 0, g.key + ': the two columns of the gallery end level');
@@ -27,18 +27,22 @@ test('every picture and clip of a lobby exists', () => {
     for (const [name, share, x, y, s] of g.cups) assert.ok(share > 0 && share <= 100 && x + s <= g.sheet[0] && y + s <= g.sheet[1], `${g.key}: ${name}`);
     assert.deepEqual(g.cups.map(c => c[1]), g.cups.map(c => c[1]).sort((a, b) => a - b), g.key + ': rarest first');
     for (const [k, v] of Object.entries(g.specs)) assert.equal(v.length, 2, g.key + ' ' + k);
-    if (!g.map) continue;
+    // the Assassin's Creed games, GTA IV, San Andreas and Horizon list their pages in a file of their own
+    const own = g.nav === 'assassins-creed' ? `app/sections/ac/${g.key}/pages.json` : g.nav === 'horizon' ? `app/sections/hz/${g.key}/pages.json` : /^gta-(4|san)/.test(g.key) && `app/sections/${g.key}/pages.json`;
+    if (!g.map && !own) continue;
     // a page of one game only says so in `only`, with that game's name in the address
-    const only = { ss: 'silksong', mgv: 'v', mgd: 'delta' }[g.key], pages = NAV[g.nav].groups.filter(x => /Tools|Archive/.test(x.name)).flatMap(x => x.pages).filter(p => p.name !== 'Map' && !p.soon && (!p.only || p.only === only)).map(p => p.link.split('/').pop());
-    assert.deepEqual(Object.keys(g.art).sort(), pages.sort(), g.key + ': one poster for each page in the menu');
-    for (const [id, x] of Object.entries(g.art)) assert.ok(x >= 0 && x <= 100 && here(`${g.key}/p/${id}.webp`), `${g.key}/p/${id}.webp`);
+    const only = { ss: 'silksong', mgv: 'v', mgd: 'delta' }[g.key], pages = !own ? NAV[g.nav].groups.filter(x => /Tools|Archive/.test(x.name)).flatMap(x => x.pages).filter(p => p.name !== 'Map' && !p.soon && (!p.only || p.only === only)).map(p => p.link.split('/').pop())
+      : json(own).filter(p => /Tools|Archive/.test(p.group) && p.slug !== 'map').map(p => p.slug);
+    // some games also have posters for their Resources pages, for the picture cards on that page
+    assert.deepEqual(pages.filter(p => !(p in (g.art ?? {}))), [], g.key + ': a poster for each page in the menu');
+    for (const [id, x] of Object.entries(g.art ?? {})) assert.ok(x >= 0 && x <= 100 && here(`${g.key}/p/${id}.webp`), `${g.key}/p/${id}.webp`);
   }
 });
 
 test('the four main pages stand in the same order in every game that has them', () => {
   for (const k of ['elden-ring', 'gta-5', 'hollow-knight', 'ghost-of-tsushima', 'metal-gear']) {
     assert.deepEqual(NAV[k].groups.map(g => g.name), ['Discover', 'Resources', 'Tools', 'Archive'], k);
-    assert.equal(NAV[k].groups[3].pages[0].link, `/${k}/map`, k + ': the map is the first page of the archive');
+    assert.equal(NAV[k].groups[2].pages[0].link, `/${k}/map`, k + ': the map is the first of the tools');
   }
 });
 

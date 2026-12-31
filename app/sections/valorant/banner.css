@@ -69,6 +69,21 @@
   [data-game-nav='valorant'] .va-yr-a { gap: 6px; padding: 4px 2px; }
   [data-game-nav='valorant'] .va-yr-a small { letter-spacing: -0.02em; }
 }
+/* small laptops: seven columns cut every name, so the years lie down as on phones, with the names kept */
+@media (min-width: 971px) and (max-width: 1439px) {
+  [data-game-nav='valorant'] .va-years { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  [data-game-nav='valorant'] .va-yr { flex-direction: row-reverse; }
+  [data-game-nav='valorant'] .va-yr-foot { flex: 0 0 100px; justify-content: center; border-top: 0; border-right: 2px solid var(--lb-edge); }
+  [data-game-nav='valorant'] .va-yr-list { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 2px 6px; }
+}
+@media (min-width: 1440px) { [data-game-nav='valorant'] .va-yr-a img { width: 28px; height: 28px; } [data-game-nav='valorant'] .va-yr-a b { font-size: 12.5px; } }
+[data-game-nav='valorant'] .va-faces { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); }
+[data-game-nav='valorant'] .va-faces--big { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+[data-game-nav='valorant'] .va-faces--big a { padding-inline: 0; }
+[data-game-nav='valorant'] .va-faces--big b { font-size: 11px; letter-spacing: -0.02em; }
+@media (max-width: 385px) { [data-game-nav='valorant'] .va-faces--big b { font-size: 10px; } }
+[data-game-nav='valorant'] .va-head { gap: 4px; }
+[data-game-nav='valorant'] .va-unlock .ct-steps li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
 /* ---- CHAT ART: the line that measures a chat row ---- */
 .ca-ruler p { margin: 0 0 12px; }

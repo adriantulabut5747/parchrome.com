@@ -100,8 +100,9 @@
       ["Gathering Storm", 92.7, 134, 2, 128]
     ],
     "art": {
-      "checklist": 15, "save-check": 37, "mythic-tales": 93, "shrines": 36, "duels": 96, "stances": 13, "armor": 15, "upgrades": 74,
-      "easter-eggs": 47, "legends": 26, "items": 22, "ghost-weapons": 28, "tales-and-allies": 12, "photo-mode": 40
+      "checklist": 15, "save-check": 37, "mythic-tales": 93, "shrines": 36, "duels": 96, "stances": 13, "armor": 49, "upgrades": 74,
+      "easter-eggs": 47, "legends": 26, "items": 22, "tales-and-allies": 12, "photo-mode": 22,
+      "mods": 74, "save-files": 32, "fix-my-game": 36, "controls": 45, "map": 32, "can-i": 62, "best-settings": 40, "get-these-early": 34
     },
     "map": ["Tsushima and Iki, with every shrine, fox and haiku.", 66]
   }

@@ -62,3 +62,15 @@ export const LEGS: Leg[] = [
   ] },
 ];
 export const STOPS = LEGS.flatMap(l => l.stops);
+
+/** The game's own map of each area and a photo taken there: Gameranx. The sewers and the last run through Zaozyorje West have no map in any guide. */
+export const SHOTS: Record<string, readonly [map: string, photo: string]> = {
+  v1: ['mgs-start-map', 'mgs-frog1'], v2: ['mgs-frog2-map', 'mgs-gavial'], v3: ['mgs-frog3-map', 'mgs-film1-view'], v4: ['mgs-frog4-map', 'mgs-film2-view'], v5: ['mgs-frog5-map', 'mgs-frog5'],
+  j1: ['mgs-duck7-map', 'mgs-frog7'], j2: ['mgs-rain-map', 'mgs-rain-drop'], j3: ['mgs-frog9-map', 'mgs-frog9'], j4: ['mgs-gako-map', 'mgs-croc-tree'],
+  b1: ['mgs-frog13-map', 'mgs-film3-view'], b2: ['mgs-frog14-map', 'mgs-film4-view'], b3: ['mgs-frog15-map', 'mgs-ocelot-overlook'], b4: ['mgs-frog17-map', 'mgs-frog17'],
+  g1: ['mgs-frog19-map', 'mgs-frog19'], g2: ['mgs-frog20-map', 'mgs-film5-view'], g3: ['mgs-frog22-map', 'mgs-film6-view'], g4: ['mgs-frog23-map', 'mgs-agaric'], g5: ['mgs-avadavat-map', 'mgs-avadavat'], g6: ['mgs-frog25-map', 'mgs-film7-view'], g7: ['mgs-frog26-map', 'mgs-fly-door'],
+  f1: ['mgs-frog29-map', 'mgs-melon'], f2: ['mgs-frog30-map', 'mgs-duck30'], f3: ['mgs-frog31-map', 'mgs-film8-view'], f4: ['mgs-frog34-map', 'mgs-end-holdup'],
+  m1: ['mgs-frog36-map', 'mgs-film9-view'], m2: ['mgs-frog37-map', 'mgs-rpg-building'], m3: ['mgs-frog38-map', 'mgs-duck38'], m4: ['mgs-duck38-map', 'mgs-film10-view'], m5: ['mgs-frog41-map', 'mgs-frog41'],
+  z1: ['mgs-frog42-map', 'mgs-duck42'], z2: ['mgs-frog43-map', 'mgs-duck46'], z3: ['mgs-frog45-map', 'mgs-duck45'], z4: ['mgs-frog47-map', 'mgs-officer-raikov'], z5: ['mgs-frog46-map', 'mgs-frog46-path'],
+  e1: ['mgs-kabuki-face-map', 'mgs-kabuki-face-waterfall'], e2: ['mgs-frog51-map', 'mgs-film13-view'], e3: ['mgs-film14-map', 'mgs-film14-view'], e4: ['', 'mgs-frog53'], e5: ['', 'mgs-frog62'], e6: ['mgs-film15-map', 'mgs-film15-threat'],
+};

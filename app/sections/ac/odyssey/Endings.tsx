@@ -1,14 +1,18 @@
 // The Ending Finder: tap the six choices, see who comes to the last dinner, and watch that dinner.
 import { useState, type ReactNode } from 'react';
-import { Icon, Key, Section, Seg, Steps, Tips, useClip, useStored, VideoAt } from '~/sections/aaa';
+import { withBase } from '~/shell/paths';
+import { Icon, Key, Missable, Section, Seg, Steps, Tips, useClip, useStored, VideoAt } from '~/sections/aaa';
 import { AcPage } from '../core';
 import { BEST, DINNERS, endOf, type Dinner, type Picks, type Who } from './rules';
+import './odyssey.css';
 
 const SOURCES = [
   ['PowerPyx: how to get the good ending', 'https://www.powerpyx.com/assassins-creed-odyssey-how-to-get-good-ending-everyone-lives/'], ['Gamers Decide: how to get each ending', 'https://www.gamersdecide.com/articles/ac-odyssey-best-ending-all-endings-ranked'],
   ['Screen Rant: the nine endings', 'https://screenrant.com/assassins-creed-odyssey-every-ending-ranked/'], ['TheGamer: the nine endings', 'https://www.thegamer.com/assassins-creed-odyssey-best-endings/'],
-  ['xLetalis: the endings and the talk in prison', 'https://www.youtube.com/watch?v=OHsI81Hlftw'], ['Retbit: the exact lines', 'https://www.retbit.com/2025/12/01/how-to-see-the-different-ac-odyssey-endings-in-assassins-creed-odyssey/'],
+  ['xLetalis: the endings and the talk in prison', 'https://www.youtube.com/watch?v=OHsI81Hlftw'], ['Retbit: the exact lines', 'https://www.retbit.com/2025/12/01/how-to-see-the-different-ac-odyssey-endings-in-assassins-creed-odyssey/'], ['Assassin’s Creed Wiki: pictures', 'https://assassinscreedwiki.accesstheanimus.com/'],
 ] as const;
+/** A scene of a choice or a face of the family. */
+const Pic = ({ id }: { id: string }) => <img src={withBase(`/aaa/ac/odyssey/end/${id}.webp`)} alt="" loading="lazy" decoding="async" />;
 const clip = (d: Dinner) => ({ id: 'yLu0ICA9VVg', at: d.at, end: d.end, by: 'deathmule', title: `The dinner: ${d.name.toLowerCase()}` });
 
 /** id, where it is, what it is, the good and the other answer, and a word on it. */
@@ -27,6 +31,7 @@ function DinnerBox({ d, on, set }: { d: Dinner; on: boolean; set: () => void }) 
   return (
     <li className="aa-box ac-dinner">
       <h3>{d.name}{on && <small>Yours now</small>}</h3><p>{d.what}</p>
+      <ul className="ac-od-table" aria-hidden="true">{FAMILY.map(([w]) => <li key={w} data-home={!endOf(d.picks).fate[w] || undefined}><Pic id={w} /></li>)}</ul>
       <div><Key small icon="play" onClick={watch} label={`Watch the dinner: ${d.name}`}>Watch</Key><Key small onClick={set} label={`How to get it: ${d.name}`}>How to get it</Key></div>
       {sheet}
     </li>
@@ -39,14 +44,15 @@ export function Endings() {
   // no Stentor to talk about once his father is dead or never went to him
   const off = (id: keyof Picks) => (id === 'send' && !p.spare) || (id === 'mercy' && !(p.spare && p.send));
   return (
-    <AcPage game="odyssey" checked="2026-12-28" title="Odyssey Ending Finder" art={5} at="50% 40%" noButtons noSpoilers sources={SOURCES}
-      intro="Six choices decide which of the nine family endings you get. Tap yours and see who comes home. This page tells how the story ends.">
+    <AcPage game="odyssey" checked="2026-12-30" title="Odyssey Ending Finder" art="endings" at="50% 52%" noButtons noSpoilers sources={SOURCES}
+      intro="Six choices decide which of the nine family endings you get. Tap yours and see who comes home.">
       <Section id="choices" title="Your choices" sub="It opens on the best ending. Change what you did, or what you plan to do.">
+        <div className="ac-od-warn"><Missable title="This page gives away the ending">Your whole family is named and shown here, and who lives or dies. Come back later if you still want to be surprised.</Missable></div>
         <div className="ac-find">
           <ol className="ac-asks">
             {ASK.map(([id, where, what, yes, no, tip]) => (
-              <li key={id} className="aa-box ac-ask" data-off={off(id) || undefined}>
-                <div><small>{where}</small><h3>{what}</h3><p>{off(id) ? (id === 'send' ? 'He is dead in your game, so this never happens.' : 'Without Nikolaos beside him, you lose Stentor.') : tip}</p></div>
+              <li key={id} className="aa-box ac-ask ac-od-ask" data-off={off(id) || undefined}>
+                <Pic id={id} /><div><small>{where}</small><h3>{what}</h3><p>{off(id) ? (id === 'send' ? 'He is dead in your game, so this never happens.' : 'Without Nikolaos beside him, you lose Stentor.') : tip}</p></div>
                 {!off(id) && <Seg label={what} items={[['yes', yes], ['no', no]] as const} value={p[id] ? 'yes' : 'no'} pick={v => { say(''); save(x => ({ ...x, [id]: v === 'yes' })); }} />}
               </li>
             ))}
@@ -55,7 +61,7 @@ export function Endings() {
             <div aria-live="polite"><small>At the last dinner{said && <span> · {said}</span>}</small><h3>{d.name}</h3><p>{d.what}</p>
               {!e.sure && <p className="ac-unsure"><Icon n="warn" />Two guides say you must make the promise in chapter 6 to save Deimos, one isn’t sure. Make it, to be safe.</p>}
             </div>
-            <ul>{FAMILY.map(([w, name, is]) => <li key={w} data-home={!e.fate[w] || undefined}><Icon n={e.fate[w] ? 'x' : 'check'} /><b>{name}<small>{is}</small></b><span>{e.fate[w] || 'Comes home'}</span></li>)}</ul>
+            <ul className="ac-od-family">{FAMILY.map(([w, name, is]) => <li key={w} data-home={!e.fate[w] || undefined}><Pic id={w} /><Icon n={e.fate[w] ? 'x' : 'check'} /><b>{name}<small>{is}</small></b><span>{e.fate[w] || 'Comes home'}</span></li>)}</ul>
             <VideoAt key={d.key} {...clip(d)} />
           </div>
         </div>

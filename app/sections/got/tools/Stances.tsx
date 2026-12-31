@@ -1,56 +1,40 @@
-// Stances: tap the enemy in front of you and see the stance that breaks it, with your own buttons to switch.
-import { useState } from 'react';
-import { Btn, Controls, Section, Seg } from '~/sections/aaa';
-import { ART, GotPage, Ico, sources } from '../core';
+// Stances: each enemy with its picture, the stance that breaks it and your buttons for it.
+import type { ReactNode } from 'react';
+import { Btn, Section } from '~/sections/aaa';
+import { ART, Go, GotPage, sources } from '../core';
 import SRC from '../data/sources.json';
+import { Rows, type Row } from '../Rows';
 
-type Foe = 'sword' | 'shield' | 'spear' | 'brute';
-const STANCES = [
-  { foe: 'sword' as Foe, enemy: 'Swordsman', name: 'Stone', ps: 'R2+cross', pc: '1', unlock: 'You have it from the start.',
-    breaks: 'Swordsmen, the most common enemy. Its heavy attacks cut through a sword guard and break their stance fast.',
-    moves: [['Swordbreaker', 'Three heavy attacks in a row: two cuts and a rising slash.'], ['Piercing Strike', 'Hold the heavy attack for a thrust that hits staggered enemies very hard.']] },
-  { foe: 'shield' as Foe, enemy: 'Shieldman', name: 'Water', ps: 'R2+circle', pc: '2', unlock: 'Learn it from Mongol leaders: 3 points.',
-    breaks: 'Shieldmen. A quick flurry of strikes knocks the shield aside so you can hit what is behind it.',
-    moves: [['Shieldbreaker', 'Three heavy attacks in a row that batter the shield.'], ['Flurry Strike', 'Hold the heavy attack, then tap it twice for fast strikes that break a shield.']] },
-  { foe: 'spear' as Foe, enemy: 'Spearman', name: 'Wind', ps: 'R2+triangle', pc: '3', unlock: 'More leaders: 8 points in all.',
-    breaks: 'Spearmen. Leaping strikes and a low kick get past the long reach of a spear.',
-    moves: [['Spearbreaker', 'Three heavy attacks: leaping strikes that end in a kick.'], ['Typhoon Kick', 'Hold the heavy attack for a low kick that knocks them back and breaks their guard.']] },
-  { foe: 'brute' as Foe, enemy: 'Brute', name: 'Moon', ps: 'R2+square', pc: '4', unlock: 'The last one, from still more leaders.',
-    breaks: 'Brutes, the big ones with heavy weapons. Kicks and a spinning slam knock them off balance.',
-    moves: [['Heavy Strike', 'Three heavy attacks: two kicks and a slam from above.'], ['Spinning Strike', 'Hold the heavy attack for a wide spin that staggers a group.']] },
+const Heavy = () => <Btn ps="triangle" pc="Right_Mouse" />;
+const s = (id: string, name: string, stance: string, ps: string, pc: string, sub: string, what: string, three: string, hold: string, skills: string, unlock: string): Row => ({
+  id: 'foe-' + id, group: 'The four enemies', name, tag: stance + ' stance', sub, what,
+  facts: [['Switch', <Btn ps={ps} pc={pc} />], ['Three times', <><Heavy /> {three}</>], ['Hold', <><Heavy /> {hold}</>], ['Skills', skills], ['You learn it', unlock]],
+});
+const o = (id: string, name: string, tag: string, what: ReactNode): Row => ({ id: 'foe-' + id, group: 'Everyone else', name, tag, what });
+
+const FOES: readonly Row[] = [
+  s('sword', 'Swordsman', 'Stone', 'R2+cross', '1', 'One sword or two. The most common enemy', 'Strong cuts with both hands break the guard of a sword.', 'Swordbreaker: two cuts down, one strong cut up', 'Piercing Strike: a stab that does a lot of damage', 'Puncture and Full Puncture add a second and a third stab. Momentum makes the heavy attack fast.', 'You have it from the start'),
+  s('shield', 'Shieldman', 'Water', 'R2+circle', '2', 'Sword and shield. All six Mongol leaders you duel fight like this', 'Fast cuts push the shield away. Arrows only hit the shield.', 'Shieldbreaker: two cuts up, one hard cut down', 'Flurry Strike: hold, then tap twice for three fast cuts', 'Flowing Strikes makes it four cuts, Surging Strikes five. Downpour makes each cut stronger.', 'After 3 leaders'),
+  s('spear', 'Spearman', 'Wind', 'R2+triangle', '3', 'A long spear with a wide reach', 'Jumps and kicks get you past the point. Dodge his red stab first.', 'Spearbreaker: two leaps and a kick', 'Typhoon Kick: a low kick that throws him back. Next to a cliff, it kills', 'Spear Defense parries spears for you while you attack. Take it first.', 'After 8 leaders'),
+  s('brute', 'Brute', 'Moon', 'R2+square', '4', 'Big, with a heavy weapon, a shield or a hand cannon', 'You can’t stop his swings. Kick him off balance, then cut.', 'Heavy Strike: two kicks and a slam', 'Spinning Strike: a wide spin that hits everyone near you', 'Whirlwind and Tornado add a second and a third spin.', 'After 12 leaders'),
+  o('archer', 'Archer', 'Any stance', 'Go for them first. They die in one or two hits up close, and before they shoot they shout a warning. When they draw a sword, use Stone.'),
+  o('dog', 'War dog', 'Any stance', <>One or two hits. Its hide pays for bigger quivers and bags. <Go href="tools/items">What hides are for</Go></>),
+  o('leader', 'Mongol leader', 'Look at the weapon', 'Better armor than the rest. Before you have Ghost Stance, a stab from behind only hurts him. Throw kunai, then use the stance for his weapon.'),
+  o('shaman', 'Shaman', 'Any stance', 'Only on Iki. While he sings, everyone around him hits harder and faster, and is harder to break. Kill him before anyone else: kunai, then a heavy attack.'),
 ];
 
-/** The enemy's weapon, drawn by us. */
-const WEAPON: Record<Foe, string> = {
-  sword: 'M5 19 17 7l1.5-3.5L22 2l-1.5 3.5L17 7M5 19l-2 2M4 15l5 5',
-  shield: 'M12 3 4.5 6v6c0 4.5 3.2 7.6 7.5 9 4.3-1.4 7.5-4.5 7.5-9V6zM12 3v18M4.5 11.5h15',
-  spear: 'M4 20 16 8M16 8l1-4.5L21 3l-.5 4L16 8M6.5 15.5l2 2',
-  brute: 'M4 20l9-9M11 6.5l6.5 6.5 3-3L14 3.5zM8.5 9l6.5 6.5',
-};
-const PLURAL: Record<Foe, string> = { sword: 'swordsmen', shield: 'shieldmen', spear: 'spearmen', brute: 'brutes' };
-
 export function Stances() {
-  const [foe, setFoe] = useState<Foe>('sword'), s = STANCES.find(x => x.foe === foe)!;
   return (
-    <GotPage title="Stances" art={ART('autumn')} intro="Stone, Water, Wind and Moon: which enemy each one breaks, and your buttons to switch in a blink." sources={sources(SRC.stances)}>
-      <Section id="pick" title="Who is in front of you?" sub="Tap the enemy. The stance that breaks it comes up with your buttons.">
-        <Seg label="Enemy" className="got-seg-i" items={STANCES.map(x => [x.foe, <><Ico d={WEAPON[x.foe]} />{x.enemy}</>] as const)} value={foe} pick={setFoe} />
-        <article className="aa-box got-stance" aria-live="polite">
-          <header><small>Use</small><h3>{s.name} stance</h3><Btn ps={s.ps} pc={s.pc} /></header>
-          <p>{s.breaks}</p>
-          <dl>{s.moves.map(([n, t]) => <div key={n}><dt>{n}</dt><dd>{t}</dd></div>)}<div><dt>How to get it</dt><dd>{s.unlock}</dd></div></dl>
-        </article>
+    <GotPage noSpoilers title="Stances" art={ART('stances')} checked="2026-12-30" intro="Which stance beats which enemy, and your buttons to switch." sources={sources(SRC.stances)}>
+      <Section id="foes" title="Who is in front of you?" sub="Look at the weapon. You can switch in the middle of a fight, and time slows down while you do.">
+        <Rows list={FOES} what="enemies" />
+        <p className="aa-note got-gap">Keyboard: 1 to 4 pick a stance at once, T opens the wheel. You can change every key in Options, Controls.</p>
       </Section>
-      <Section id="switch" title="Switch fast" sub="Switching is free and instant, even in the middle of a combo.">
-        <Controls rows={STANCES.map(x => [`${x.name}, against ${PLURAL[x.foe]}`, x.ps, x.pc] as const)} />
-        <p className="aa-note got-gap">Keyboard: the number keys pick a stance straight away, and T opens the stance wheel. These are the usual keys on PC; every key can be changed in Options, Controls. With an Xbox controller on PC, hold the right trigger and press the face button in the same place as on a PlayStation pad.</p>
-      </Section>
-      <Section id="unlock" title="How to learn them" sub="Water, Wind and Moon come from Mongol leaders, in that order.">
-        <ul className="aa-tips got-rules">
-          <li className="aa-box"><b>Watch, then kill</b><p>A leader practising sword swings in a camp gives a point when you watch him unseen, and another when you kill him. One leader can give two.</p></li>
-          <li className="aa-box"><b>Stay in the grass</b><p>Leaders stand in the middle of camps. Watch from tall grass, and you keep both points.</p></li>
-          <li className="aa-box"><b>Ghost Stance is apart</b><p>It comes from the story in Act 2. When its meter is full, <Btn ps="L3+R3" pc="Shown_in_game" /> turns your next few strikes into instant kills.</p></li>
-        </ul>
+      <Section id="unlock" title="How to learn them" sub="Mongol leaders teach you, always in this order: Water, Wind, Moon.">
+        <Rows list={[
+          { id: 'stance-watch', group: '', name: 'Watch the leader first', sub: 'In every big Mongol camp', what: 'Watching him counts once, and killing him counts again. So one camp can give you two.', steps: ['Sneak into the tall grass near him. He is often training with his sword.', <>Look at him and hold <Btn ps="R2" pc="Shown_in_game" /> until the ring is full.</>, 'Now kill him.', 'When you have enough, the stance opens by itself. Each one then has four skills you pay with technique points.'] },
+          { id: 'stance-ghost', group: '', name: 'Ghost Stance', sub: 'Act 2. You get it in the story tale The Ghost of Yarikawa', what: <>Fill its bar by killing without being hit, then press <Btn ps="L3+R3" pc="Shown_in_game" />. Your next hits kill at once.</>, facts: [['Fills with', '7 kills in a row without being hit, or one leader you assassinate'], ['Trophy', 'Haunting Precision: 20 kills with it']] },
+        ]} what="ways" />
       </Section>
     </GotPage>
   );

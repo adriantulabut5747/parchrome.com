@@ -85,7 +85,7 @@ export const LOBBY: Record<Which, LobbyData> = {
 /** Short tips over the first hour, without spoilers. The guide Before you start has all of them. */
 export const START: Record<Which, readonly [title: string, text: string, icon: string][]> = {
   v: [
-    ['Play Ground Zeroes first', 'The short opening chapter. Load its save in the menu, and soldiers and outfits come along.', 'helipad'],
+    ['Play Ground Zeroes first', 'The short opening chapter. If the upload still works for you, soldiers and outfits come along.', 'helipad'],
     ['Look before you go in', 'Hold still on a hill and mark every guard with the binoculars. The marks stay, also after you die.', 'binos'],
     ['Sleep, don’t shoot', 'A sleeping guard goes home with a balloon and works for you. A dead one is worth nothing.', 'mk22'],
     ['Side Op 1 before anything else', 'The Russian interpreter. Without him you can’t understand what a guard tells you.', 'side-ops'],

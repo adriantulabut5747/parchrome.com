@@ -1,5 +1,7 @@
 // Shadows, everything to find: legendary gear, castles, kofun, Kuji-kiri, kata and the five animals. The seconds are those of the
 // video of each kind (VIDEO). Facts by Game8 and PowerPyx, checked against each other; prices and places in our own words.
+import type { Row } from '../Rows';
+
 export const VIDEO = {
   chest: { id: 'tQriCTZt3-c', by: 'GosuNoob' }, castle: { id: 'O0f-NJMLIvM', by: 'Assassin’s Creed Series' }, kofun: { id: 'FhwmNKdmRJc', by: 'PowerPyx' },
   kuji: { id: '032PL9AjNGk', by: 'PowerPyx' }, kata: { id: 'z1zdJgfh5xQ', by: 'CJR Gaming' }, animal: { id: 'vT3Ii_kYyqs', by: 'PowerPyx' },
@@ -23,6 +25,19 @@ export const CASTLES = castles.map(([name, region, at, daisho]) => ({ id: 'cas-'
 
 export const TYPES = { Katana: 'Naoe', Tanto: 'Naoe', Kusarigama: 'Naoe', 'Light armor': 'Naoe', Headgear: 'Naoe', Trinket: 'Naoe', 'Long katana': 'Yasuke', Naginata: 'Yasuke', Kanabo: 'Yasuke', Teppo: 'Yasuke', Bow: 'Yasuke', Armor: 'Yasuke', Helmet: 'Yasuke', Amulet: 'Yasuke' } as const;
 export type Type = keyof typeof TYPES;
+/** The quest gear on video: the videos of each kind (Backseat Guides, NN GAMING SHORTS), and the second of each piece in it. */
+const QUEST_CLIPS: Record<string, readonly [id: string, by: string, at: Record<string, number>]> = {
+  Katana: ['yLyBnBNRO4I', 'Backseat Guides', { 'Violet Night': 159, 'Steel Blossom': 248, Snakebite: 272, 'Dragon’s Edge': 287 }], Tanto: ['gYwKt6mXgtE', 'Backseat Guides', { 'Shinobi’s Fury': 35, 'Call of the Void': 153, 'Warrior’s Garden': 318 }],
+  Kusarigama: ['uVqkrMBx18c', 'Backseat Guides', { 'Ocean’s Grip': 154, 'Death Whisperer': 285, 'Winds of War': 299 }], 'Long katana': ['8IQxu8B-nCY', 'Backseat Guides', { 'Crimson’s Edge': 177, 'Flowing Peace': 208, 'Whisper of Muramasa': 227, 'Myth Slayer': 319 }],
+  Naginata: ['MSRfroUqQ8g', 'Backseat Guides', { 'Shade of Blight': 65, 'Celestial Blade': 114, 'Sage’s Reach': 191, 'Vengeful Foe': 218, 'Lustrous Pearl': 258 }], Kanabo: ['wda7LqrIGIA', 'Backseat Guides', { 'Woe’s Fog': 123, 'Boulder Fall': 174, 'Phantom Fist': 253, 'Daybreak’s Fury': 308 }],
+  Teppo: ['ksITi4gKnx8', 'Backseat Guides', { 'Repeating Fate': 204, 'Wave of Wasps': 252, 'Dark Burst': 320 }], Bow: ['4QatXPgsHFg', 'Backseat Guides', { 'Dragon’s Wrath': 75, 'Falcon’s Eye': 149, 'A Thousand Cuts': 245, 'Blood Rain': 296, 'Last Breath': 337 }],
+  Trinket: ['KhFwMHqzlqs', 'NN GAMING SHORTS', { 'Flight of the Ubagabi': 517, 'Dragonfly’s Cunning': 553, 'Soaring Tatsu': 570, 'Fujin’s Tempest': 590 }], Amulet: ['LvaC21muCDU', 'NN GAMING SHORTS', { 'Fujin’s Tempest, amulet': 166, 'Kitsune’s Trickery': 206, 'Rat Tail Finisher': 363, Heartseeker: 393, 'Howl of the Dragon': 418, 'Warrior’s Respite': 418 }],
+  'Light armor': ['2j0gF1C-TLI', 'Sixburn Gaming', { 'Master Assassin Gear': 36 }], Headgear: ['2j0gF1C-TLI', 'Sixburn Gaming', { 'Master Assassin Hood': 36 }],
+};
+/** The video of a piece, from its second. */
+export const clipOf = (g: Gear) => { const [id, by, at] = QUEST_CLIPS[g.type] ?? []; return id && at![g.name] != null ? { id, by: by!, at: at![g.name], title: g.name } : g.at == null || g.kind === 'quest' ? undefined : { ...VIDEO[g.kind], at: g.at, title: g.kind === 'chest' ? g.name : g.from }; };
+/** The level enemies start at in a region. Izumi Settsu is where you begin. */
+export const LEVEL: Record<string, number> = { Yamashiro: 10, Omi: 18, Iga: 23, Harima: 23, Yamato: 29, Wakasa: 29, Tamba: 35, Kii: 35 };
 export interface Gear { id: string; name: string; type: Type; hero: 'Naoe' | 'Yasuke'; perk: string; region: string; from: string; kind: 'castle' | 'chest' | 'kofun' | 'quest'; at?: number }
 /** Name, type, what it does, where: a castle's name, a kofun's ("kofun:"), a chest in the open with its second ("place|region|second") or a quest ("quest:how|region"). */
 const gear: [string, Type, string, string][] = [
@@ -33,6 +48,7 @@ const gear: [string, Type, string, string][] = [
   ['Dragon’s Edge', 'Katana', 'Your dodge attacks hit everyone around you.', 'quest:The main quest Topple the Traitor|Yamashiro'],
   ['Steel Blossom', 'Katana', 'A posture attack is charged at once after you vault.', 'quest:The Fool, in the main quests|Yamashiro'],
   ['Violet Night', 'Katana', 'A deflect poisons the attacker.', 'quest:Yuki Onna of the Yokai, in Kawachi Kaza-ana Cave. She is surely there in winter|Omi'],
+  ['Snakebite', 'Katana', 'A posture attack is charged at once after you use a tool.', 'quest:The Fox, in the main quest The Performer|Wakasa'],
   ['Igan Sunset', 'Tanto', 'Time slows down on an Escape Strike.', 'In the shack of Tozuku’s Lair, in the Katano Foothills. A few guards.|Izumi Settsu|121'],
   ['Yukimitsu’s Revenge', 'Tanto', 'Enemies with an affliction are vulnerable.', 'kofun:Ancient Tomb of Nanjo'],
   ['Scarlet Fate', 'Tanto', 'Your attacks hit with more impact.', 'kofun:Chasuriyama Kofun'],
@@ -53,17 +69,18 @@ const gear: [string, Type, string, string][] = [
   ['Yurei-Walker Robes', 'Light armor', 'Enemies hear you less.', 'Shoryuji Castle'],
   ['Tools Master Gear', 'Light armor', 'An assassination also throws a kunai at the closest enemy.', 'Katano Castle'],
   ['Peasant Clothes', 'Light armor', 'Every hit has a 3% chance to take a health segment.', 'Osaka Castle'],
-  ['Swift Shinobi Robes', 'Light armor', 'Air Assassinate takes 2 more health segments.', 'Kunimiyama Fort'],
+  ['Swift Shinobi Robes', 'Light armor', 'Air Assassinate takes 2 more health segments.', 'Hijiyama Fort'],
   ['Mamushi Snake Robes', 'Light armor', 'Bodies let out poison when someone looks at them.', 'Nagahama Castle'],
   ['Legendary Onna-musha Kosode', 'Light armor', 'Slide into enemies to knock them down.', 'Uda Matsuyama Castle'],
   ['Hidden Servant Kosode', 'Light armor', '25% more adrenaline in restricted zones.', 'Kameyama Castle'],
   ['Last Dance of the Onryo Robe', 'Light armor', 'Once, death leaves you untouchable for 8 seconds instead.', 'On the Grave of the Three Emperors.|Wakasa|1954'],
   ['Noh Masterstroke Costume', 'Light armor', 'Killing an enemy with an affliction spreads 25% of it.', 'In the camp of Iimori Cave. You get there over the rocks and trees.|Kii|2237'],
-  ['Master Assassin Gear', 'Light armor', 'Assassinations take 2 more health segments.', 'quest:The end of the Epilogue|'],
+  ['Master Assassin Gear', 'Light armor', 'Assassinations take 2 more health segments.', 'quest:Out of the Shadows, once all three personal stories are done|'],
+  ['Master Assassin Hood', 'Headgear', 'Ground attacks take 2 health segments.', 'quest:Out of the Shadows, once all three personal stories are done|'],
   ['Yurei-Walker Hood', 'Headgear', 'Assassinations from the shadows take 2 more health segments.', 'Yamazaki Castle'],
   ['Tools Master Mask', 'Headgear', 'Shuriken no longer break on hard things.', 'Amagasaki Castle'],
   ['Peasant Hat', 'Headgear', 'You start a fight with a full adrenaline chunk.', 'Takatsuki Castle'],
-  ['Swift Shinobi Hood', 'Headgear', 'Time slows down when someone sees you.', 'Hijiyama Fort'],
+  ['Swift Shinobi Hood', 'Headgear', 'Time slows down when someone sees you.', 'Kunimiyama Fort'],
   ['Mamushi Snake Hood', 'Headgear', 'Allies are ready again 33% sooner.', 'Omizo Castle'],
   ['Legendary Onna-musha Headband', 'Headgear', 'Sprint at enemies to vault over them.', 'Koriyama Castle'],
   ['Hidden Servant Hat', 'Headgear', 'Twice the adrenaline from assassinations.', 'Takeda Castle'],
@@ -82,6 +99,7 @@ const gear: [string, Type, string, string][] = [
   ['Minogame’s Protection', 'Trinket', '50% more damage for every armor piece you leave empty.', 'Mibuno Castle'],
   ['Dragonfly’s Cunning', 'Trinket', 'Better stats with only a katana.', 'quest:The Hoarder, of The Corrupt Daikan|Omi'],
   ['Flight of the Ubagabi', 'Trinket', 'More adrenaline for every point in the Kusarigama tree.', 'quest:The Laughing Man, of The Kabukimono|Harima'],
+  ['Soaring Tatsu', 'Trinket', '1% more armor piercing for every point in the Tanto tree.', 'quest:All of the Godai Shinobi|Omi'],
   ['Fujin’s Tempest', 'Trinket', 'More damage for every province on alert.', 'quest:The whole Iron Hand Guild|Izumi Settsu'],
 
   ['Claw of the Tides', 'Long katana', 'A posture attack that hits charges the next one at once.', 'In the open in Uchinakao Burrows, east of Sotomo Gate.|Wakasa|1822'],
@@ -145,6 +163,7 @@ const gear: [string, Type, string, string][] = [
   ['Elegant Samurai Hat', 'Helmet', 'Every enemy in the fight makes you take 5% less damage.', 'In Yama Camp, south-east of Takatori.|Yamato|1463'],
   ['Extravagant Kabukimono Headgear', 'Helmet', 'A parry hits the weak point by itself.', 'At Narutaki Falls, right where the water comes down.|Tamba|2424'],
   ['Destroyer Samurai Helmet', 'Helmet', 'Every 10% of health you miss adds 10% damage.', 'quest:Fighting for the Cause, of the Templars|Kii'],
+  ['Fujin’s Tempest, amulet', 'Amulet', '10% more damage for every province on alert.', 'In Koromodako Cave on the Shattered Coast. It opens once The Pirate Alliance is done. Dive to get in.|Wakasa'],
   ['Headhunter', 'Amulet', '15% better stats with only a long katana.', 'In the hidden cave at Blackstone Cascades, through the crack behind the waterfall.|Harima|1272'],
   ['Armor Eater', 'Amulet', '15% better stats with a bow or teppo.', 'By the lake behind Aokura Shrine.|Tamba|2499'],
   ['Scale of the Koi', 'Amulet', '1% more armor piercing for every point in the Kanabo tree.', 'Near the kata in the east of Onyu Pass.|Wakasa|2029'],
@@ -205,3 +224,13 @@ export const EVENTS: readonly Event[] = [
 /** Hours of play until a season starts: a season is two halves of 90 minutes. `done` is how full the circle on the map is, 0 to 1. */
 export const SEASON_HOURS = 3;
 export const hoursTo = (now: Season, done: number, goal: readonly Season[]) => (!goal.length || goal.includes(now) ? 0 : Math.min(...goal.map(g => ((SEASONS.indexOf(g) - SEASONS.indexOf(now) + 4) % 4 - done) * SEASON_HOURS)));
+
+/** Every legendary piece as a row: what it does, its level and where it is. Legendary Gear shows them all, Builds the ones of a set. */
+const ARMS = ['Katana', 'Tanto', 'Kusarigama', 'Long katana', 'Naginata', 'Kanabo', 'Teppo', 'Bow'];
+export const LEGENDARY: Row[] = (['Naoe', 'Yasuke'] as const).flatMap(hero => (['weapons', 'armor'] as const).flatMap(part => GEAR.filter(g => g.hero === hero && (part === 'weapons') === ARMS.includes(g.type)).map((g): Row => {
+  const n = g.kind === 'castle' ? CASTLES.find(x => x.name === g.from)?.daisho : 0, lv = LEVEL[g.region];
+  return {
+    id: g.id, name: g.name, group: `${hero}, ${part}`, tag: lv ? `Level ${lv} region` : undefined, sub: `${g.type}${g.region && `, ${g.region}`}`, what: g.perk, k: g.kind, at: clipOf(g),
+    facts: [['Where', g.kind === 'castle' ? `${g.from}. Kill ${n ? `all ${n}` : 'every'} Samurai Daisho and the big chest in the main tower opens` : g.kind === 'kofun' ? `The chest at the end of ${g.from}` : g.from]],
+  };
+})));

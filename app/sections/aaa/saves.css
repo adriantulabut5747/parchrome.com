@@ -1,0 +1,54 @@
+/* Save files (SaveFiles.tsx): a chapter for each kind, its picture in the header and its saves as cards. The cards, the rows and the sheet are the ones of mods.css. */
+.aa-own { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 14px 28px; padding: 18px 20px; }
+.aa-own h2 { font: 700 16px/1.35 'Sora', sans-serif; color: #f2f3f5; }
+.aa-own > div > p { margin-top: 3px; font-size: 14px; line-height: 1.55; }
+.aa-own .aa-paste { margin-top: 0; }
+.aa-own .aa-paste + .aa-paste { margin-top: 8px; }
+:is(.aa-own, .is-save) .aa-paste:has(> .aa-tag) { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+:is(.aa-own, .is-save) .aa-paste > .aa-tag { grid-column: 1 / -1; justify-self: start; margin: 5px 0 0 5px; }
+.aa-own > .aa-mod-warn { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.aa-own .is-phone { display: none; }
+
+.aa-ch + .aa-ch { margin-top: 30px; }
+.aa-ch > header { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(168px, 13.5cqw, 260px); overflow: hidden; border-radius: 8px 8px 0 0; }
+.aa-ch > header img { position: absolute; z-index: -1; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover; mask: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.4) 32%, #000 68%); }
+.aa-ch > header > div { max-width: min(440px, 56%); padding: 22px 0 22px 24px; }
+.aa-ch > header h3 { font: 900 clamp(19px, 2.2cqw, 26px)/1.18 var(--orb); text-transform: uppercase; text-wrap: balance; color: #fff; }
+.aa-ch > header p { margin-top: 8px; font-size: 14.5px; line-height: 1.5; color: #d2d5db; }
+.aa-ch > .aa-six { padding: 14px; }
+.aa-ch .aa-cd { background: #1b1c21; }
+.aa-ch .aa-cd:hover { background: #212329; }
+.aa-ch .aa-pic .aa-tag { position: absolute; left: 10px; bottom: 10px; z-index: 1; background: rgba(10, 11, 13, 0.88); box-shadow: none; font-style: normal; color: #eceef2; }
+.aa-ch .aa-pic .aa-tag:not(:last-child) { top: 10px; bottom: auto; background: var(--lb-raise); }
+.aa-ch .aa-cd-t > b, .aa-ch .aa-pic .aa-tag { text-wrap: balance; }
+.aa-ch .aa-cd-t small { gap: 0 14px; }
+.aa-ch .aa-cd-t small > span { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.aa-ch-s { white-space: nowrap; }
+.aa-note.aa-ch-n { max-width: 92ch; margin-top: 18px; font-size: 13.5px; }
+.aa-ch-n a, .aa-fold-in a.aa-in { color: #f2f3f5; text-decoration: underline; text-underline-offset: 3px; }
+
+.aa-mod-in .aa-pick { margin-bottom: 18px; padding: 11px 15px; border-radius: 8px; background: var(--lb-well); box-shadow: var(--lb-ring-well); font-size: 14px; overflow-wrap: anywhere; }
+.aa-pick b { display: block; color: #f2f3f5; }
+.is-save .aa-mod-in .aa-note { margin-top: 9px; }
+.is-save .aa-mod-in .aa-key + .aa-mod-warn, .is-save .aa-note + .aa-mod-warn { margin-top: 16px; }
+.is-save .aa-mod-in dt { flex-basis: 86px; }
+
+/* inside a chapter the cards have less room: two across until three are wide enough */
+@container aa (min-width: 821px) and (max-width: 1040px) {
+  .aa-ch > .aa-six { grid-template-columns: repeat(2, minmax(0, 1fr)); } .aa-ch > .aa-six > li { grid-column: auto; } .aa-ch > .aa-six.is-odd > :first-child { grid-column: 1 / -1; }
+}
+@container aa (max-width: 820px) { .aa-own { grid-template-columns: minmax(0, 1fr); } }
+@container aa (max-width: 600px) {
+  .aa-own { padding: 16px; } .aa-own .is-pc { display: none; } .aa-own .is-phone { display: inline; }
+  .aa-ch + .aa-ch { margin-top: 20px; }
+  .aa-ch > header { align-items: flex-end; min-height: 188px; }
+  .aa-ch > header img { width: 100%; mask: linear-gradient(0deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.22) 38%, #000 80%); }
+  .aa-ch > header > div { max-width: none; padding: 60px 16px 14px; }
+  .aa-ch > header p { margin-top: 5px; font-size: 13.5px; }
+  .aa-ch > .aa-six { gap: 8px; padding: 8px; }
+  .aa-ch .aa-cd { display: grid; grid-template-columns: 118px minmax(0, 1fr); }
+  .aa-ch .aa-pic { min-height: 112px; aspect-ratio: auto; } .aa-ch .aa-pic img { position: absolute; inset: 0; }
+  .aa-ch .aa-cd-t { gap: 4px; padding: 12px 13px; } .aa-ch .aa-cd-t > b { font-size: 15px; } .aa-ch .aa-cd-t > span { font-size: 13.5px; line-height: 1.45; } .aa-ch .aa-cd-t small { padding-top: 6px; font-size: 12.5px; }
+  .aa-ch .aa-pic .aa-tag { left: 6px; right: 6px; bottom: 6px; justify-content: center; height: auto; min-height: 24px; padding: 4px 6px; line-height: 1.2; text-align: center; white-space: normal; }
+  .aa-ch .aa-pic .aa-tag:not(:last-child) { top: 6px; bottom: auto; }
+}

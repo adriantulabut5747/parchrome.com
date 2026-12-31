@@ -3,6 +3,7 @@ import { data } from 'react-router';
 import { pageMeta } from '~/legacy/meta';
 import { requestPath } from '~/legacy/requestPath';
 import { normalizePage } from '~/shell/paths';
+import { AimLab } from '~/sections/valorant/AimLab';
 import { ChatArt } from '~/sections/valorant/ChatArt';
 import { ChatArtGallery } from '~/sections/valorant/ChatArtGallery';
 import { Crosshairs } from '~/sections/valorant/Crosshairs';
@@ -31,6 +32,7 @@ export const TOOLS: Record<string, () => React.ReactNode> = {
   '/valorant/instalock-roulette': Roulette,
   '/valorant/crosshairs': Crosshairs,
   '/valorant/crosshair-gallery': CrosshairGallery,
+  '/valorant/aim-lab': AimLab,
   '/valorant/chat-art': ChatArt,
   '/valorant/chat-art-gallery': ChatArtGallery,
   '/valorant/player': Player,

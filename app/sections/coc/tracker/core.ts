@@ -3,6 +3,7 @@
 // each answer for 5 minutes).
 
 import { withBase } from '~/shell/paths';
+import { rankClans, type Lookup } from '../lookup';
 import { key } from './maths';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -43,6 +44,19 @@ async function diagnose(err: Error) {
     if ((e as Error).name === 'TimeoutError') return 'slow';
     return ping('/sidebar.json?ping=' + Date.now()).then(() => 'server', () => 'offline');
   }
+}
+
+/** What a search finds (readLookup's answer): the player and the clan with that tag, the clans by that name (closest
+ * first), and err, why a call failed. */
+export async function find(q: Pick<Lookup, 'tag' | 'name'>): Promise<{ player?: Any; clan?: Any; clans: Any[]; err?: string }> {
+  const attempt = (query: string | null): Promise<{ d?: Any; err?: string }> =>
+    query ? api(query).then(d => ({ d }), (e: Error) => (e.message === 'notFound' ? {} : { err: e.message })) : Promise.resolve({});
+  const [player, clan, named] = await Promise.all([
+    attempt(q.tag && 'type=player&tag=' + q.tag),
+    attempt(q.tag && 'type=clan&tag=' + q.tag),
+    attempt(q.name && 'type=clansearch&name=' + encodeURIComponent(q.name)),
+  ]);
+  return { player: player.d, clan: clan.d, clans: rankClans(named.d?.items || [], q.name || ''), err: player.err || clan.err || named.err };
 }
 
 export const esc = (s: unknown) =>

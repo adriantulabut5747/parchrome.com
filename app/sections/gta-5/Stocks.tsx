@@ -1,15 +1,18 @@
 // The stock market: Lester's five jobs in order, what to buy before each one, when to sell and what to buy after, with a sum
 // that runs along. Then the properties and the other quick money.
-import { Fold, Icon, Missable, Peek, Seg, useStored, useTicks, Section } from '~/sections/aaa';
+import type { CSSProperties } from 'react';
+import { Icon, Missable, Peek, Seg, useStored, useTicks, Section } from '~/sections/aaa';
 import { Faces, Ico } from './bits';
 import { goldClip } from './clips';
 import { GtaPage } from './GtaPage';
 import { Money } from './guides/Money';
 import type { Who } from './missionGoals';
+import { missionPic } from './missionPics';
+import { g } from './Place';
 
 const SOURCES = [
   ['GTA BOOM: assassination missions stocks guide', 'https://www.gtaboom.com/Lester%27s_Assassination_Missions_Stocks_Guide'], ['GamesRadar: GTA 5 stock market', 'https://gamesradar.com/gta-5-stock-market-guide'], ['GTABase: Lester’s assassinations', 'https://gtabase.com/grand-theft-auto-v/side-missions/gta-5-lester-s-assassinations-guide-how-to-make-2-billion-with-stock-market'],
-  ['GTA Wiki: properties', 'https://gta.wiki/w/Properties_in_GTA_V'], ['Steam: how many players have each achievement', 'https://steamcommunity.com/stats/271590/achievements'],
+  ['GTABase: pictures of the missions', 'https://www.gtabase.com/grand-theft-auto-v/missions/'], ['GTA Wiki: properties', 'https://gta.wiki/w/Properties_in_GTA_V'], ['Steam: how many players have each achievement', 'https://steamcommunity.com/stats/271590/achievements'],
   ['GTA BOOM: ways to make money', 'https://www.gtaboom.com/how-to-make-money-in-gta-5-69cd'], ['Digital Trends: how to make money', 'https://digitaltrends.com/gaming/how-to-make-money-grand-theft-auto-5'], ['GTA Wiki: the Altruist cult', 'https://gta.wiki/w/Lord_Zapho'], ['Beebom: hidden packages', 'https://beebom.com/gta-5-hidden-packages-locations'],
 ] as const;
 
@@ -50,7 +53,7 @@ export function Stocks() {
     </li>
   );
   return (
-    <GtaPage pic="stocks" at="50% 45%" title="Stock market" intro="Five jobs for Lester can make all three of them billionaires. What to buy before each one, and when to sell." sources={SOURCES} noButtons noSpoilers>
+    <GtaPage pic="stocks" at="50% 45%" checked="2026-12-30" title="Stock market" intro="Five jobs for Lester can make all three of them billionaires. What to buy before each one, and when to sell." sources={SOURCES} noButtons noSpoilers>
       <Section id="jobs" title="Lester’s five jobs" sub="Only one in five players on Steam ever makes a profit on stocks. This is how.">
         <Missable title="Do only the first job during the story">You can do each job once. The more you put in, the more comes out. After The Big Score each of them has about $40 million, so the last four have to wait for that.</Missable>
         <div className="g5-stock-t">
@@ -62,7 +65,7 @@ export function Stocks() {
           const end = sums[j.after?.id ?? ''] ?? sums[j.before?.id ?? ''];
           return (
             <li key={j.id} className="aa-box">
-              <header><Peek clip={goldClip(j.film, j.name)!} /><i>{i + 1}</i><div><h3>{j.name}</h3><p>{j.who}</p></div>{end != null && <strong>{short(end)}</strong>}</header>
+              <header className="g5p-peek" style={{ '--pic': `url(${g(missionPic('gold-' + j.film)!)})` } as CSSProperties}><Peek clip={goldClip(j.film, j.name)!} /><i>{i + 1}</i><div><h3>{j.name}</h3><p>{j.who}</p></div>{end != null && <strong>{short(end)}</strong>}</header>
               <ul>{step(j.before, 'Buy before it')}{step(j.after, 'Buy after it')}</ul>
             </li>
           );
@@ -78,11 +81,11 @@ export function Stocks() {
             <li><b>Watch the price</b><div>Look at the return in percent on your own page. Sell with all three when it stops going up.</div></li>
             <li><b>Pass the time in bed</b><div>Six hours for Michael, eight for Franklin, twelve for Trevor. Trevor is the fastest.</div></li>
           </ol></div>
-          <div>
-            <Fold title="BAWSAQ says it is down" sub="It uses Rockstar’s own servers." open>Go online with the console or PC, wait a few minutes and open it again. If it stays closed, the LCN stocks alone still bring each of them about ten times the money.</Fold>
-            <Fold title="I already did the jobs too early" sub="You can’t do them again.">Smaller profits are left. LCN prices go up and down on their own. Buy one that is close to its lowest price, save, sleep a few nights, and sell when it is up.</Fold>
-            <Fold title="Do the missions of Trevor and Michael move stocks too" sub="A little.">Yes, but nothing like Lester’s jobs. It isn’t worth waiting for.</Fold>
-            <Fold title="What is a good profit" sub="For the achievement Trading Pure Alpha, any profit counts.">20.8% of players on Steam have it. Buy one thing, sell it for more, done.</Fold>
+          <div className="g5p-side">
+            <div className="aa-box g5-pad"><h3>BAWSAQ says it is down</h3><p>Go online with the console or PC, wait a few minutes and open it again. If it stays closed, the LCN stocks alone still bring each of them about ten times the money.</p></div>
+            <div className="aa-box g5-pad"><h3>You did the jobs too early</h3><p>Smaller profits are left. LCN prices go up and down on their own. Buy one that is close to its lowest price, save, sleep a few nights, and sell when it is up.</p></div>
+            <div className="aa-box g5-pad"><h3>Do the missions of Trevor and Michael move stocks too?</h3><p>A little, but nothing like Lester’s jobs. It isn’t worth waiting for.</p></div>
+            <div className="aa-box g5-pad"><h3>What is a good profit?</h3><p>For the achievement Trading Pure Alpha any profit counts. Buy one thing, sell it for more, done.</p></div>
           </div>
         </div>
       </Section>

@@ -1,10 +1,13 @@
-// Tools: every boss, what hurts it and how to win, and what each remembrance is worth.
-import { useEffect, useState } from 'react';
-import { Fold, forgetScroll, Hush, Icon, None, Page, Search, Seg, Spoiler, Tips, to, useSpoilers, useTicks, Section } from '~/sections/aaa';
-import { at, Done, Hurt, Hurts, Pic, PinGo, Row, Tick } from './bits';
+// Archive: the twenty big fights in full, what each remembrance is worth, and every boss with its map, its photo and how to win.
+import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import { withBase } from '~/shell/paths';
+import { Cover, forgetScroll, Hush, Icon, isCalm, Page, Seg, Spoiler, Tips, to, useSpoilers, useStored, useTicks, Section } from '~/sections/aaa';
+import { Rows, srcOf, type Pics, type Row as Line } from '~/sections/ac/Rows';
+import { at, Hurts, mapPin, Pic, Row } from './bits';
 import { levelOf } from './areaList';
 import { AREAS, bestHits, BOSSES, KINDS, MUST, noWeak, REMS, RUNES, type Boss } from './bossList';
 import { CHECKED, ELD } from './data';
+import { mapPic, photoOf, STATUE } from './fightPics';
 import { Margit } from './guides/Margit';
 import { Godrick } from './guides/Godrick';
 import { Radahn } from './guides/Radahn';
@@ -16,7 +19,8 @@ import { Placidusax } from './guides/Placidusax';
 import { Messmer } from './guides/Messmer';
 import { Bayle } from './guides/Bayle';
 import { LastDlcBoss } from './guides/LastDlcBoss';
-import { BEAT } from './guides/list';
+import { DancingLion, EldenBeast, Gaius, HoarahLoux, Mohg, Morgott, Rellana, Rennala, Rykard } from './guides/MoreFights';
+import { BEAT, FIGHTS } from './guides/list';
 
 const SOURCES = [
   ['The game’s own tables, read with an open tool', 'https://github.com/thefifthmatt/SoulsRandomizers'], ['MapGenie: Elden Ring', 'https://mapgenie.io/elden-ring'],
@@ -27,64 +31,72 @@ const SOURCES = [
   ['GamesRadar: the bosses you must beat', 'https://www.gamesradar.com/elden-ring-main-bosses-required'], ['Destructoid: the same list, in order', 'https://www.destructoid.com/all-elden-ring-mandatory-boss-fights-in-order/'],
   ['Game8: the three the expansion needs', 'https://game8.co/games/Elden-Ring/archives/457029'], ['Sportskeeda: the same three', 'https://sportskeeda.com/esports/which-remembrance-bosses-mandatory-elden-ring-shadow-erdtree'],
 ] as const;
+const TOLD: Record<string, ComponentType> = { margit: Margit, godrick: Godrick, rennala: Rennala, radahn: Radahn, rykard: Rykard, morgott: Morgott, 'fire-giant': FireGiant, 'godskin-duo': GodskinDuo, maliketh: Maliketh, placidusax: Placidusax, mohg: Mohg, malenia: Malenia, 'hoarah-loux': HoarahLoux, 'elden-beast': EldenBeast, 'dancing-lion': DancingLion, rellana: Rellana, messmer: Messmer, bayle: Bayle, gaius: Gaius, 'last-dlc-boss': LastDlcBoss };
 const WHERE = [['', 'All'], ['base', 'Lands Between'], ['dlc', 'Land of Shadow'], ['rem', 'With a remembrance'], ['must', 'Must beat']] as const;
-const LEVEL = new Map(AREAS.map(a => [a.n, levelOf(a.n)] as const));
-const HAS_REM = new Set(REMS.map(r => r.id));
-/** What the search looks through: the name, the place, the area, the reward, and what it is weak to. */
-const TEXT = new Map(AREAS.flatMap(a => a.list.map(b => { const k = KINDS[b.k]; return [b.id, [b.n, b.at, a.n, b.gets, ...(k.weak ?? []), ...(k.fast ?? [])].join(' ').toLowerCase()] as const; })));
+const LINES = Object.fromEntries(AREAS.map(a => [a.n, levelOf(a.n)]));
+const HAS_REM = new Set(REMS.map(r => r.id)), DLC = new Set(AREAS.flatMap(a => (a.dlc ? a.list.map(b => b.id) : [])));
+const BY = new Map(BOSSES.map(b => [b.id, b]));
 
-function BossRow({ b, done, open, asked }: { b: Boss; done: boolean; open: boolean; asked: string[] }) {
-  const k = KINDS[b.k], name = open || !b.veil ? b.n : b.veil;
-  // A weakness you search for comes first, so every hit shows why it is in the list.
-  const hit = [...(k.weak ?? []), ...(k.fast ?? [])].filter(n => asked.some(w => w.length > 2 && n.toLowerCase().includes(w))), marks = [...new Set([...hit, ...(k.weak ?? k.fast ?? [])])].slice(0, 3);
-  const best = bestHits(k), plan = (
-    <>
-      <p>{b.how}</p>
-      <p className="eld-win"><b>How to win</b>{k.win}</p>
-      <dl>
-        <Row k="Watch for" v={k.watch} />
-        <Row k="Weak to" v={k.weak ? <Hurts list={k.weak} /> : noWeak(k) && 'Nothing. It resists every kind of damage'} />
-        <Row k="Hits best" v={best.length > 0 && <Hurts list={best} />} />
-        <Row k="Works fast" v={k.fast && <Hurts list={k.fast} />} />
-        <Row k="Resists" v={k.res?.join(', ')} />
-        <Row k="No use" v={k.no?.join(', ')} />
-        <Row k="You get" v={b.gets} />
-        <Row k="Story" v={MUST.has(b.id) ? 'You must beat this one to finish' : RUNES.has(b.id) && 'Holds a Great Rune. You need two of them to enter the capital'} />
-      </dl>
-      {BEAT[b.id] && <a className="aa-link" {...to('/elden-ring/tools/bosses#' + BEAT[b.id])}>The whole fight, move by move<Icon n="go" /></a>}
-    </>
-  );
+/** Pick one of the twenty, and it stands under the pictures in full. #malenia opens the page on her. */
+function Fights() {
+  const [at, save] = useStored('pc-eld-fight', FIGHTS[0][0]), [open] = useSpoilers(), t = useTicks(), box = useRef<HTMLDivElement>(null);
+  const [slug, pin, own] = FIGHTS.find(f => f[0] === at) ?? FIGHTS[0], Told = TOLD[slug], name = (pin: string, own: string) => (!open && BY.get(pin)!.veil) || own;
+  const pick = (x: string) => { save(x); requestAnimationFrame(() => box.current?.scrollIntoView({ block: 'start', behavior: isCalm() ? 'auto' : 'smooth' })); };
+  useEffect(() => {
+    const go = () => { const x = location.hash.slice(1); if (TOLD[x]) { forgetScroll(); pick(x); } };
+    go(); addEventListener('hashchange', go); return () => removeEventListener('hashchange', go);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <li className={done ? 'is-done' : ''}>
-      <Tick id={b.id} name={name} say="Beaten" />
-      <details>
-        <summary><span className="eld-boss"><b>{name}</b><small>{b.at}</small></span><span className="eld-marks">{marks.map(n => <Hurt key={n} n={n} />)}</span><Icon n="chev" className="aa-chev" /></summary>
-        <div className="aa-pin-more">{b.veil ? <Spoiler what="Where it is and how to win">{plan}</Spoiler> : plan}</div>
-      </details>
-      <PinGo id={b.id} name={name} />
-    </li>
+    <>
+      <Section id="fights" title="The twenty big fights" sub="Pick one and get it move by move, in the order you meet them.">
+        <ul className="eld-wants">{FIGHTS.map(([s, p, own]) => { const b = BY.get(p)!, veiled = !open && !!b.veil, photo = veiled ? undefined : photoOf(b), done = t.has(p); return (
+          <li key={s}><button type="button" aria-pressed={s === slug} onClick={() => pick(s)}>
+            {veiled ? <Cover /> : <img src={withBase(srcOf(ELD, photo?.[0] ?? p))} alt="" data-top={photo?.[2] === 'top' || undefined} loading="lazy" decoding="async" />}
+            {!photo && STATUE[s] && !veiled && <img className="eld-statue" src={withBase(srcOf(ELD, 'cup-' + STATUE[s]))} alt="" width={64} height={64} loading="lazy" decoding="async" />}
+            <b>{name(p, own)}</b><small>{done ? <><Icon n="check" />Beaten</> : b.at}</small>
+          </button></li>); })}</ul>
+      </Section>
+      <div ref={box} className="eld-fight-at"><Section id="fight" title={name(pin, own)}><Told key={slug} /></Section></div>
+    </>
   );
 }
 
+/** What stands under a boss's place: how to win first, then what it is weak to and what it gives. */
+const Plan = ({ b }: { b: Boss }) => { const k = KINDS[b.k], best = bestHits(k); return (
+  <>
+    <p className="eld-win"><b>How to win.</b> {k.win}</p>
+    <dl className="eld-plan">
+      <Row k="Watch for" v={k.watch} />
+      <Row k="Weak to" v={k.weak ? <Hurts list={k.weak} /> : noWeak(k) && 'Nothing. It resists every kind of damage'} />
+      <Row k="Hits best" v={best.length > 0 && <Hurts list={best} />} />
+      <Row k="Works fast" v={k.fast && <Hurts list={k.fast} />} />
+      <Row k="Resists" v={k.res?.join(', ')} />
+      <Row k="No use" v={k.no?.join(', ')} />
+      <Row k="You get" v={b.gets} />
+      <Row k="Story" v={MUST.has(b.id) ? 'You must beat this one to finish' : RUNES.has(b.id) && 'Holds a Great Rune. You need two of them to enter the capital'} />
+    </dl>
+    <p className="eld-more">{BEAT[b.id] && <a href={'#' + BEAT[b.id]}>The whole fight, move by move<Icon n="go" /></a>}<a {...to(mapPin(b.id))}>Open the big map here<Icon n="pin" /></a></p>
+  </>
+); };
+
 function List() {
-  const t = useTicks(), [open] = useSpoilers(), [q, setQ] = useState(''), [at, setAt] = useState<(typeof WHERE)[number][0]>(''), [hide, setHide] = useState(false);
-  useEffect(() => { if (new URLSearchParams(location.search).get('show') === 'must') { setAt('must'); forgetScroll(); } }, []); // the endings page links here
-  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean), asked = words.length > 0 || at === 'rem' || at === 'must' || hide;
-  const areas = AREAS.filter(a => (at === 'base' ? !a.dlc : at === 'dlc' ? a.dlc : true))
-    .map(a => ({ ...a, all: a.list, list: a.list.filter(b => (at !== 'rem' || HAS_REM.has(b.id)) && (at !== 'must' || MUST.has(b.id)) && (!hide || !t.has(b.id)) && words.every(w => TEXT.get(b.id)!.includes(w))) })).filter(a => a.list.length);
-  const hits = areas.reduce((n, a) => n + a.list.length, 0), hid = !hits && words.length > 0 && BOSSES.some(b => words.every(w => TEXT.get(b.id)!.includes(w)));
-  const clear = () => { if (!hid) setQ(''); setAt(''); setHide(false); };
+  const [open] = useSpoilers(), [at, setAt] = useState<(typeof WHERE)[number][0]>('');
+  useEffect(() => { if (new URLSearchParams(location.search).get('show') === 'must') { setAt('must'); forgetScroll(); document.getElementById('list')?.scrollIntoView(); } }, []); // the endings page links here
+  const [list, pics] = useMemo(() => {
+    const list: Line[] = [], pics: Pics = {};
+    for (const a of AREAS) for (const b of a.list) {
+      if (at === 'base' ? DLC.has(b.id) : at === 'dlc' ? !DLC.has(b.id) : at === 'rem' ? !HAS_REM.has(b.id) : at === 'must' && !MUST.has(b.id)) continue;
+      const k = KINDS[b.k], veiled = !!b.veil && !open, name = veiled ? b.veil! : b.n, photo = veiled ? undefined : photoOf(b);
+      list.push({ id: b.id, name, group: a.n, sub: b.at, what: veiled ? '' : b.how, k: [b.gets, ...(k.weak ?? []), ...(k.fast ?? [])].join(' '), more: veiled ? <Spoiler what="Where it is and how to win"><p>{b.how}</p><Plan b={b} /></Spoiler> : <Plan b={b} /> });
+      pics[b.id] = photo ? [mapPic(b.id, name), photo] : [mapPic(b.id, name)];
+    }
+    return [list, pics];
+  }, [open, at]);
   return (
-    <div className="eld-bosses">
-      <div className="aa-tools"><Search what="a boss, a place or a weakness" value={q} set={setQ} /><Seg label="Where" items={WHERE} value={at} pick={setAt} /></div>
-      <div className="eld-bar"><Done ids={BOSSES.map(b => b.id)} what="bosses beaten" /><button type="button" className="aa-link" aria-pressed={hide} onClick={() => setHide(!hide)}>{hide ? 'Show beaten' : 'Hide beaten'}</button></div>
+    <div className="eld-bosses eld-stack">
+      <Seg label="Where" items={WHERE} value={at} pick={setAt} />
       {at === 'must' && <p className="eld-must">Eight bosses stand between you and the ending, and three more in the expansion. Before the capital you also need two Great Runes, and you choose who to take them from: Godrick, Rennala, Radahn, Rykard or Mohg. The expansion opens after Radahn and Mohg. <a className="aa-link" {...to('/elden-ring/guides/great-runes')}>Every Great Rune<Icon n="go" /></a></p>}
-      {areas.map((a, i) => (
-        <Fold key={a.n + (asked ? '+' : '')} title={a.n} sub={LEVEL.get(a.n)} open={asked ? hits < 40 || i < 3 : i === 0} end={<span className="eld-n">{asked ? a.list.length : `${t.count(a.all.map(b => b.id))}/${a.all.length}`}</span>}>
-          <ul className="aa-list">{a.list.map(b => <BossRow key={b.id} b={b} done={t.has(b.id)} open={open} asked={words} />)}</ul>
-        </Fold>
-      ))}
-      {!areas.length && <None clear={clear}>{hid ? 'It is in the list, but a filter hides it.' : 'No boss fits that.'}</None>}
+      <Rows key={at} dir={ELD} pics={pics} list={list} what="bosses, by name, place or weakness" tick="Beaten" lines={LINES} />
     </div>
   );
 }
@@ -104,23 +116,21 @@ function Remembrances() {
 export function Bosses() {
   return (
     <Page game={ELD} className="eld-page" checked={CHECKED} title="Bosses" art="/aaa/elden-ring/photos/duel.webp" intro="All 207 bosses with a health bar: what hurts them, the attack to watch, and the calm way to win." sources={SOURCES} noButtons>
-      <Section id="list" title="Every boss" sub="In the order you reach them. Tap one for the plan. The colored marks are what it is weak to."><List /></Section>
-      <Section id="hard" title="The eleven hardest fights" sub="Where most players stop, move by move. In the order you meet them.">
-        <Margit /><Godrick /><Radahn /><FireGiant /><GodskinDuo /><Maliketh /><Malenia /><Placidusax /><Messmer /><Bayle /><LastDlcBoss />
-      </Section>
+      <Fights />
       <Section id="tips" title="When you are stuck" sub="Five things that beat almost every wall in this game.">
         <Tips tips={[
           ['Upgrade the weapon first', 'A better weapon level adds more damage than a few levels of your own. Each area here says the level and weapon that suit it.', at('stone')],
           ['Leave and come back', 'Nothing you walk away from is lost. Stuck at Margit? The Weeping Peninsula is open, and a broken path leads around the castle into Liurnia.', at(3900)],
-          ['Bring what it is weak to', 'Grease for a weapon, a pot to throw, or a different Ash of War. The colored marks show which one to bring.', at(68)],
+          ['Bring what it is weak to', 'Grease for a weapon, a pot to throw, or a different Ash of War. The list below says which one to bring.', at(68)],
           ['Call a spirit', 'Ring the bell when the small gate mark shows on the left. It gives you time to heal, and most bosses stop looking at you.', at(3092)],
           ['Roll late, not early', 'Bosses here hold a swing to catch an early roll. Watch the arm come down, then roll into it.', at('missables')],
         ]} />
       </Section>
       <Section id="remembrances" title="Remembrances" sub="Enia at Roundtable Hold trades each one for one of these. Pick the one your build can use.">
         <Remembrances />
-        <p className="aa-note eld-foot">Want both? Take the remembrance to a Walking Mausoleum before you trade it, or after, and it gives you a second one. Each mausoleum copies one, and the ones without a bell underneath copy only the smaller bosses’. Item pictures © FromSoftware, Bandai Namco.</p>
+        <p className="aa-note eld-foot">Want both? Take the remembrance to a Walking Mausoleum before you trade it, or after, and it gives you a second one. Each mausoleum copies one, and the ones without a bell underneath copy only the smaller bosses’. Pictures © FromSoftware, Bandai Namco.</p>
       </Section>
+      <Section id="list" title="Every boss" sub="All 207, in the order you reach them. The red mark on the map is the boss, the flames are graces."><List /></Section>
     </Page>
   );
 }

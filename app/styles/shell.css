@@ -2804,6 +2804,21 @@ html:root body .ct-title {
    ======================================================================= */
 .dnav, .brand-strip, .stb-id, .stb-panel, .skip-link { display: none; }
 
+/* THE GROUND (Adrian, Dec 29 2026: the CoC Layouts background "is a 10/10 ... applied on ALL parchrome pages"). Fine grain on a
+   near-black fade, and a whisper of red at the top. The one place it is set: a page never paints its own over it, and a picture
+   that ends on it fades with a mask, not to a colour. On PCs the grain stays put (the body does not scroll) and only the red
+   scrolls away. :not(#_) is weight only: the old sheets in public/ still set their own. --ground: the same tone, flat, for a
+   sticky bar that has to cover what passes under it. */
+:root { --ground: #101011; --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-0.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"); }
+html body:not(#_) {
+  background:
+    var(--grain) 0 0 / 220px 220px,
+    linear-gradient(rgb(16, 16, 16), rgb(4, 4, 4)) no-repeat,
+    #040404;
+}
+html body:not(#_) .coc-main { background: radial-gradient(1100px 460px at 22% 86px, rgba(194, 59, 59, 0.07), rgba(194, 59, 59, 0) 70%) local; }
+html body:not(#_) .coc-content { background: none; }
+
 /* Room between the top bar and the first thing in a page's header. Every
    header uses this for its padding-top; see CLAUDE.md. */
 :root { --head-top: 44px; }
@@ -3026,7 +3041,7 @@ html:root body .ct-title {
     display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--sb-line);
     font: 600 15px/1 'Sora', sans-serif; color: #eff2f5; text-decoration: none;
   }
-  html body .sp-id span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body .sp-id span { min-width: 0; overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; }
   html body .sp-id-pic { width: 26px; height: 26px; flex: none; border-radius: 7px; object-fit: cover; }
   html body .sp-id-pic.is-svg { padding: 4px; box-sizing: border-box; background: var(--lb-raise); }
   html body .sp-id:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
@@ -3040,7 +3055,7 @@ html:root body .ct-title {
     border: 2px solid transparent; border-radius: var(--lb-r); text-decoration: none; color: #c8cbcd;
     transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.1s ease;
   }
-  html body .sp-row span, html body .sp-kid span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html body .sp-row span, html body .sp-kid span { min-width: 0; overflow: clip visible; text-overflow: ellipsis; white-space: nowrap; } /* sideways only: a box as low as its letters cut the foot of g and y */
   html body .sp-row { flex: none; height: 38px; padding: 0 10px; gap: 11px; font: 500 14px/1 'Sora', sans-serif; }
   html body .sp-row.is-in { color: #eff2f5; font-weight: 600; }
   html body .sp-pic { width: 22px; height: 22px; flex: none; object-fit: contain; }
@@ -3070,7 +3085,7 @@ html:root body .ct-title {
   html body .is-grid .sp-kid { height: 33px; padding: 0 6px; gap: 5px; font-size: 12.5px; }
   /* article titles: two lines rather than cut mid-word at the panel's edge */
   html body .sp-kid.is-text { height: auto; min-height: 32px; padding-block: 6px; }
-  html body .sp-kid.is-text span { white-space: normal; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  html body .sp-kid.is-text span { overflow: hidden; white-space: normal; line-height: 1.3; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   html body a.sp-row:hover, html body a.sp-kid:hover { background: rgba(255, 255, 255, 0.05); color: #eff2f5; }
   html body .sp-row:focus-visible, html body .sp-kid:focus-visible, html body .sp-chev:focus-visible { outline: 2px solid #e6e8ec; outline-offset: -2px; }
   html body .sp-row.is-here, html body .sp-kid.is-here,

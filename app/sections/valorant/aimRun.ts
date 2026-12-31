@@ -1,7 +1,8 @@
 // One visitor in the aim lab: the clock, the mouse or finger, the sounds and the camera around the rules (aimRules.ts) and the room (aimRoom.ts).
 // A mouse is locked to the room and turns the view like in the game. Where there is no mouse to lock, the view stands still and you tap the orbs.
-import { dirTo, fire, gap, newRound, ray, read, SECS, step, type Orb, type Reading, type TaskId } from './aimRules';
+import { dirTo, fire, gap, newRound, ray, read, SECS, step, type Orb, type Reading } from './aimRules';
 import type { Room } from './aimRoom';
+import type { TaskId } from './aimTasks';
 
 export type Phase = 'wait' | 'count' | 'play' | 'pause' | 'over';
 interface Hud { cross: HTMLElement; count: HTMLElement; time: HTMLElement; points: HTMLElement; share: HTMLElement }
@@ -89,10 +90,12 @@ export function runLab(canvas: HTMLCanvasElement, room: Room, hud: Hud, o: Ways)
   const turn = (e: MouseEvent) => { if (!busy() || !locked()) return; const k = (YAW * o.sens() * Math.PI) / 180; aim = [aim[0] + e.movementX * k, Math.min(1.45, Math.max(-1.45, aim[1] - e.movementY * k))]; };
   const freed = () => { if (!locked() && !tap) pause(); };
   const hid = () => { if (document.hidden) pause(); };
-  const keep = (e: Event) => { if (busy()) e.preventDefault(); };
-  const keys = (e: KeyboardEvent) => { if (!busy()) return; if (e.key === 'Escape' && tap) pause(); if ([' ', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Tab'].includes(e.key)) e.preventDefault(); };
-  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('wheel', keep, { passive: false }); canvas.addEventListener('contextmenu', keep);
-  document.addEventListener('mousemove', turn); document.addEventListener('pointerlockchange', freed); document.addEventListener('visibilitychange', hid); document.addEventListener('keydown', keys);
+  // During a round the page gets no wheel, mouse button or key, wherever the mouse is: End, the middle button or a side button would scroll away or leave. Only Esc and the F keys still work.
+  const keep = (e: Event) => { if (busy()) e.preventDefault(); }, KEPT = ['wheel', 'mousedown', 'mouseup', 'contextmenu'];
+  const keys = (e: KeyboardEvent) => { if (!busy()) return; if (e.key === 'Escape') { if (tap) pause(); } else if (!/^F\d/.test(e.key)) { e.preventDefault(); e.stopPropagation(); } };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  for (const k of KEPT) document.addEventListener(k, keep, { passive: false });
+  document.addEventListener('mousemove', turn); document.addEventListener('pointerlockchange', freed); document.addEventListener('visibilitychange', hid); document.addEventListener('keydown', keys, true);
   const grown = new ResizeObserver(() => { w = canvas.clientWidth; h = canvas.clientHeight; if (!busy()) draw(); }); grown.observe(canvas);
   const look = new IntersectionObserver(e => { seen = e[0].isIntersecting; if (!seen) pause(); run(); }); look.observe(canvas);
 
@@ -107,7 +110,7 @@ export function runLab(canvas: HTMLCanvasElement, room: Room, hud: Hud, o: Ways)
     async resume(touch: boolean) { if (!(await hold(touch)) && !tap) return; lead = BEAT * 3; to('count'); },
     stop() {
       cancelAnimationFrame(frame); grown.disconnect(); look.disconnect(); if (locked()) document.exitPointerLock(); void ac?.close();
-      document.removeEventListener('mousemove', turn); document.removeEventListener('pointerlockchange', freed); document.removeEventListener('visibilitychange', hid); document.removeEventListener('keydown', keys); room.stop();
+      document.removeEventListener('mousemove', turn); document.removeEventListener('pointerlockchange', freed); document.removeEventListener('visibilitychange', hid); document.removeEventListener('keydown', keys, true); for (const k of KEPT) document.removeEventListener(k, keep); room.stop();
     },
   };
 }

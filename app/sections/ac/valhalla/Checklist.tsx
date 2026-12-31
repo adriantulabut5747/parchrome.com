@@ -3,9 +3,10 @@ import { Hundred, type Help } from '../Hundred';
 import cups from './achievements.json';
 import { LEGS } from './hunts';
 import { RIVALS } from './insults';
-import { BEASTS, PUZZLES } from './Lists';
+import { BEASTS } from './Lists';
 import { ORDER } from './order';
 import { REGIONS } from './regions';
+import { PUZZLES } from './stuck';
 
 const ids = (l: readonly { id: string }[]) => l.map(x => x.id), at = '/assassins-creed/valhalla/', puz = (k: string) => ids(PUZZLES.filter(p => p.id.startsWith('puz-' + k)));
 const HELP: Record<string, Help> = {
@@ -28,12 +29,12 @@ const HELP: Record<string, Help> = {
   'Worthy': { text: 'The last thing you do: all of Thor’s armor first, then the far north of Norway.', clip: { id: 'fDq_Kif0kek', at: 242, title: 'Mjolnir', by: 'Arekkz Gaming' } },
 };
 export const Checklist = () => (
-  <AcPage game="valhalla" checked="2026-12-28" title="Valhalla 100% checklist" art={8} at="50% 40%" noButtons noSpoilers intro={`How much you have left, and all ${cups.list.length} achievements with help for the tricky ones. The ones with an expansion’s name need that expansion.`}
+  <AcPage game="valhalla" checked="2026-12-29" title="Valhalla 100% checklist" art="checklist" at="50% 33%" noButtons noSpoilers intro={`How much you have left, and all ${cups.list.length} achievements with help for the tricky ones. The ones with an expansion’s name need that expansion.`}
     sources={[['Steam, achievements and their shares', 'https://steamcommunity.com/stats/2208920/achievements'], ['PowerPyx, trophy guide', 'https://www.powerpyx.com/assassins-creed-valhalla-trophy-guide-roadmap/']]}>
     <Hundred game="valhalla" cups={cups} help={HELP} lists={[
-      { name: 'Regions', href: at + 'what-next', ids: ids(REGIONS) }, { name: 'The Order', href: at + 'the-order', ids: ids(ORDER) }, { name: 'Legendary gear', href: at + 'legendary-gear', ids: LEGS.map(l => l.id).filter(i => i.startsWith('gear-')) },
-      { name: 'Excalibur’s caves', href: at + 'legendary-gear', ids: LEGS.map(l => l.id).filter(i => i.startsWith('tre-')) }, { name: 'Boss fights', href: at + 'animals-and-bosses', ids: ids(BEASTS) }, { name: 'Flytings', href: at + 'flyting', ids: ids(RIVALS) },
-      { name: 'Standing stones', href: at + 'stuck-puzzles#puz-stone-1', ids: puz('stone') }, { name: 'Mushrooms', href: at + 'stuck-puzzles#puz-mush-1', ids: puz('mush') }, { name: 'Altars', href: at + 'stuck-puzzles#puz-altar-1', ids: puz('altar') }, { name: 'Cairns', href: at + 'stuck-puzzles#puz-cairn-1', ids: puz('cairn') }, { name: 'Treasure maps', href: at + 'stuck-puzzles#puz-map-1', ids: puz('map') },
+      { name: 'Regions', href: at + 'what-next', ids: ids(REGIONS), pic: '/aaa/ac/valhalla/reg/cent.webp' }, { name: 'The Order', href: at + 'the-order', ids: ids(ORDER), pic: '/aaa/home/valhalla/p/the-order.webp' }, { name: 'Legendary gear', href: at + 'legendary-gear', ids: LEGS.map(l => l.id).filter(i => i.startsWith('gear-')), pic: '/aaa/home/valhalla/p/legendary-gear.webp' },
+      { name: 'Excalibur’s caves', href: at + 'legendary-gear', ids: LEGS.map(l => l.id).filter(i => i.startsWith('tre-')), pic: '/aaa/assassins-creed/valhalla/gear/excalibur.webp' }, { name: 'Boss fights', href: at + 'animals-and-bosses', ids: ids(BEASTS), pic: '/aaa/home/valhalla/p/animals-and-bosses.webp' }, { name: 'Flytings', href: at + 'flyting', ids: ids(RIVALS), pic: '/aaa/home/valhalla/p/flyting.webp' },
+      { name: 'Standing stones', href: at + 'stuck-puzzles#puz-stone-1', ids: puz('stone'), pic: '/aaa/ac/valhalla/g/puz-stone-1-2.webp' }, { name: 'Mushrooms', href: at + 'stuck-puzzles#puz-mush-1', ids: puz('mush'), pic: '/aaa/ac/valhalla/g/puz-mush-1-2.webp' }, { name: 'Altars', href: at + 'stuck-puzzles#puz-altar-1', ids: puz('altar'), pic: '/aaa/ac/valhalla/g/puz-altar-1-2.webp' }, { name: 'Cairns', href: at + 'stuck-puzzles#puz-cairn-1', ids: puz('cairn'), pic: '/aaa/ac/valhalla/g/puz-cairn-10-3.webp' }, { name: 'Treasure maps', href: at + 'stuck-puzzles#puz-map-1', ids: puz('map'), pic: '/aaa/ac/valhalla/g/puz-map-1-2.webp' },
     ]} />
   </AcPage>
 );

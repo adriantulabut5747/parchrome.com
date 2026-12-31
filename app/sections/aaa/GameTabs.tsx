@@ -1,12 +1,6 @@
-// Two games on one page: the switch from the Tekken 8 / Tekken 7 banner. It goes in the lobby's banner (<Hero top>) and in
-// every other page's banner (<Page top>), so it's in the same place and looks the same everywhere.
-import { useEffect, type ReactNode } from 'react';
+// Two games on one page: which one is on. The switch is the row of pictures in the side menus (shell/SeriesRow.tsx).
+import { useEffect } from 'react';
 import { useStored } from './store';
-
-export type GameTab<T extends string> = readonly [id: T, name: ReactNode];
-export const GameTabs = <T extends string>({ label, items, value, pick }: { label: string; items: readonly GameTab<T>[]; value: T; pick: (v: T) => void }) => (
-  <span className="aa-games" role="group" aria-label={label}>{items.map(([k, name]) => <button key={k} type="button" aria-pressed={k === value} onClick={() => pick(k)}>{name}</button>)}</span>
-);
 
 /** The game that was picked. It is kept on the device, so the map and the tools open on the same one, and `?game=<id>` in a link wins. */
 export function useGameTab<T extends string>(game: string, ids: readonly T[]) {

@@ -1,0 +1,15 @@
+// node pal.mjs : the White Palace as real rooms (PC, phone), and Hallownest at 1920 and on three pins
+import { createRequire } from 'module';
+const { chromium } = createRequire('C:/Users/adrian/Downloads/parchrome.com/package.json')('playwright-core'); setTimeout(()=>{console.log('TIMEOUT');process.exit(1)},100000);
+const D='C:/Users/adrian/AppData/Local/Temp/hk-map/p-', b=await chromium.launch({channel:'chrome'}), U='http://localhost:5174/hollow-knight/map';
+const open=async(n,w,h,s,q='')=>{ const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:s}); p.on('pageerror',e=>console.log('ERR',n,e.message.slice(0,300))); p.on('response',r=>{ if(r.status()>=400) console.log('bad',r.status(),r.url()); }); await p.goto(U+q,{timeout:60000,waitUntil:'domcontentloaded'}); await p.waitForSelector('.aa-look-k'); await p.waitForTimeout(1500); return p; };
+const run=async(n,f)=>{ try{ await f(); console.log('ok',n); }catch(e){ console.log('FAIL',n,e.message.slice(0,300)); } };
+await run('warm',async()=>{ const p=await open('warm',800,600,1); await p.close(); });
+await Promise.all([
+ run('sw pin',async()=>{ const p=await open('swp',1366,768,1,'?pin=bench-palace-balcony'); for(const k of ['Real rooms','Drawn map']){ await p.getByRole('button',{name:k}).click(); await p.waitForTimeout(2500); await p.screenshot({path:D+'sw-'+k[0]+'.png'}); } }),
+ run('320',async()=>{ const p=await open('s',320,640,2); await p.getByRole('button',{name:'Real rooms'}).click(); await p.waitForTimeout(2500); await p.screenshot({path:D+'320.png'}); console.log('320 sideways',await p.evaluate(()=>document.documentElement.scrollWidth)); }),
+ run('pal pc',async()=>{ const p=await open('pc',1366,768,1); await p.getByRole('button',{name:'White Palace'}).click(); await p.waitForTimeout(500); await p.getByRole('button',{name:'Real rooms'}).click(); await p.waitForTimeout(2500); await p.screenshot({path:D+'pc1.png'}); for(let i=0;i<4;i++){ await p.locator('.aa-zoom button').first().click(); await p.waitForTimeout(400); } await p.waitForTimeout(2500); await p.screenshot({path:D+'pc2.png'}); await p.getByRole('button',{name:'Drawn map'}).click(); await p.waitForTimeout(1200); await p.screenshot({path:D+'pc3.png'}); }),
+ run('pal pin',async()=>{ const p=await open('pin',1366,768,1,'?pin=bench-palace-atrium'); await p.getByRole('button',{name:'Real rooms'}).click(); await p.waitForTimeout(3500); await p.screenshot({path:D+'pin.png'}); }),
+ run('pal m',async()=>{ const p=await open('m',390,844,2); await p.getByRole('button',{name:'White Palace'}).click(); await p.waitForTimeout(500); await p.getByRole('button',{name:'Real rooms'}).click(); await p.waitForTimeout(3000); await p.screenshot({path:D+'m1.png'}); }),
+ run('hk 1920',async()=>{ const p=await open('w',1920,1080,1); await p.getByRole('button',{name:'Real rooms'}).click(); await p.waitForTimeout(2500); await p.screenshot({path:D+'w1.png'}); for(let i=0;i<3;i++){ await p.locator('.aa-zoom button').first().click(); await p.waitForTimeout(400); } await p.waitForTimeout(3000); await p.screenshot({path:D+'w2.png'}); }),
+]); process.exit(0);

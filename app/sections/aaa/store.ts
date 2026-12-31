@@ -10,6 +10,8 @@ if (typeof window !== 'undefined') addEventListener('storage', e => { if (e.key)
 
 /** What is kept under `key` now, and `f` again each time it changes: for what isn't a part of one page (shell/series.ts). */
 export const stored = <T>(key: string, init: T) => { if (!mem.has(key)) mem.set(key, read(key, init)); return mem.get(key) as T; };
+/** Keeps `v` under `key` and tells every part that reads it. */
+export const keep = (key: string, v: unknown) => { mem.set(key, v); write(key, v); tell(key); };
 export const watch = (key: string, f: () => void) => {
   if (!subs.has(key)) subs.set(key, new Set());
   subs.get(key)!.add(f);
@@ -20,10 +22,7 @@ export const watch = (key: string, f: () => void) => {
 export function useStored<T>(key: string, init: T) {
   const sub = useCallback((f: () => void) => watch(key, f), [key]), now = () => stored(key, init);
   const value = useSyncExternalStore(sub, now, () => init);
-  const save = (next: T | ((v: T) => T)) => {
-    const v = typeof next === 'function' ? (next as (v: T) => T)(now()) : next;
-    mem.set(key, v); write(key, v); tell(key);
-  };
+  const save = (next: T | ((v: T) => T)) => keep(key, typeof next === 'function' ? (next as (v: T) => T)(now()) : next);
   return [value, save] as const;
 }
 

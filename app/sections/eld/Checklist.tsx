@@ -3,7 +3,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { Icon, Page, SaveCheck, Seg, Tips, to, useSpoilers, useTicks, Section } from '~/sections/aaa';
 import { at, Tick } from './bits';
 import { CUPS } from './cups';
+import { withBase } from '~/shell/paths';
 import { CHECKED, ELD } from './data';
+import HOME from './home.json';
 import { BOARD, cupHow, cupHref, cupName, groups, questEnd } from './hundred';
 import { mustIds, QUESTS } from './questList';
 
@@ -31,14 +33,22 @@ export function useOpenList() {
   }, []);
 }
 
+/** What stands beside each list on the board. */
+const SIGN: Record<string, number | string> = { graces: 'grace', maps: 'map', bosses: 'skull', quests: 'quests', weapons: 10120, armor: 'classes', talismans: 'talisman', cookbooks: 'book', spells: 'spell', wars: 'war-ash', spirits: 'spirit' };
+/** The achievement's own picture, cut out of the sheet that the Discover page uses too. */
+const { cups: ART, sheet: [WIDE, HIGH] } = (HOME as unknown as { cups: [name: string, pct: number, x: number, y: number, size: number][]; sheet: [number, number] }[])[0], SPOT = new Map(ART.map(([n, , x, y, w]) => [n, [x, y, w]]));
+function CupPic({ name }: { name: string }) {
+  const p = SPOT.get(name.replace('Maliketh,', 'Maliketh')), k = 48 / (p?.[2] ?? 64);
+  return p ? <i className="eld-cup-pic" aria-hidden="true" style={{ backgroundImage: `url(${withBase('/aaa/home/eld/cups.webp')})`, backgroundSize: `${WIDE * k}px ${HIGH * k}px`, backgroundPosition: `${-p[0] * k}px ${-p[1] * k}px` }} /> : null;
+}
 const SHORT = { graces: 'Sites of Grace', maps: 'Map pieces', bosses: 'Bosses', quests: 'Quests', weapons: 'Weapons', armor: 'Armor sets', talismans: 'Talismans', cookbooks: 'Cookbooks', spells: 'Spells', wars: 'Ashes of War', spirits: 'Spirit Ashes' };
 function Board() {
   const t = useTicks(), list = useMemo(() => groups(false), []);
-  const rows = [...BOARD.map(id => ({ id: '#save-' + id, name: SHORT[id], ids: list.find(g => g.id === id)!.items.map(x => x.id) })), { id: '#cups', name: 'Achievements', ids: CUPS.map(x => x.id) }];
+  const rows = [...BOARD.map(id => ({ id: '#save-' + id, name: SHORT[id], pic: SIGN[id], ids: list.find(g => g.id === id)!.items.map(x => x.id) })), { id: '#cups', name: 'Achievements', pic: 'legend', ids: CUPS.map(x => x.id) }];
   return (
     <ul className="aa-box eld-board">
       {rows.map(r => { const n = t.count(r.ids); return (
-        <li key={r.id}><a href={r.id}><span>{r.name}</span><b>{n}<small> of {r.ids.length}</small></b><i aria-hidden="true"><u style={{ transform: `scaleX(${n / r.ids.length})` }} /></i></a></li>
+        <li key={r.id}><a href={r.id}><img src={withBase(at(r.pic))} alt="" width="44" height="44" loading="lazy" decoding="async" /><span>{r.name}</span><b>{n}<small> of {r.ids.length}</small></b><i aria-hidden="true"><u style={{ transform: `scaleX(${n / r.ids.length})` }} /></i></a></li>
       ); })}
     </ul>
   );
@@ -54,6 +64,7 @@ function Cups() {
       {list.length ? <ul className="aa-box aa-list eld-cups">{list.map(x => { const href = cupHref(x, open), name = cupName(x, open); return (
         <li key={x.id} className={t.has(x.id) ? 'is-done' : ''}>
           <Tick id={x.id} name={name} />
+          <CupPic name={x.name} />
           <span><b>{name}</b><small>{cupHow(x, open)}{x.to && ' ' + x.to}</small>{x.miss && <small className="eld-cup-miss"><Icon n="warn" />{x.miss}</small>}</span>
           <em title="Players on Steam who have it">{x.pct}%</em>
           {href ? <a className="aa-go" aria-label={'Show ' + name} {...to(href)}><Icon n={href.includes('/map') ? 'pin' : 'go'} /></a> : <i />}

@@ -67,7 +67,8 @@
     "art": {
       "weapons": 45, "levels": 52, "checklist": 42, "save-check": 60, "bosses": 46, "quests": 22, "puzzles": 74, "endings": 66,
       "items": 36, "classes": 50, "builds": 46, "areas": 26, "what-for": 48, "status-effects": 74, "great-runes": 36, "spirit-ashes": 28,
-      "flasks": 48, "blessings": 52, "missables": 48, "tarnished-pack": 66
+      "flasks": 48, "blessings": 52, "tarnished-pack": 66, "legendary-weapons": 62,
+      "mods": 66, "save-files": 54, "fix": 50, "controls": 80, "co-op": 45, "can-i": 48, "best-settings": 52, "get-these-early": 46, "boss-tiers": 62
     },
     "dx": 12,
     "map": ["Three maps, every grace, boss and golden seed.", 50]

@@ -28,8 +28,8 @@ export const STORES: Store[] = [
 ];
 /** Steam's own numbers for GTA V Legacy, read on Dec 22, 2026. */
 export const STOPS: Stop[] = [
-  { name: 'Multi-Disciplined', img: ach('multi'), pct: 11.1, what: 'A gold medal in six hobbies. Few know that one of each is enough.', href: '/gta-5/guides/gold-medals' }, { name: 'Stick Up Kid', img: ach('stickup'), pct: 11.6, what: 'Rob all 20 stores. Most lose count.', href: '/gta-5/guides/stores' }, { name: 'Show Off', img: ach('showoff'), pct: 14.6, what: 'Land all 50 stunt jumps.', href: '/gta-5/guides/stunt-jumps' },
-  { name: 'Red Mist', img: ach('redmist'), pct: 14.9, what: 'Finish Trevor’s five rampages.', href: '/gta-5/guides/rampages' }, { name: 'Trading Pure Alpha', img: ach('alpha'), pct: 20.8, what: 'Sell one stock with a profit.', href: '/gta-5/tools/stocks' },
+  { name: 'Multi-Disciplined', img: ach('multi'), pct: 11.1, what: 'A gold medal in six hobbies. Few know that one of each is enough.', href: '/gta-5/tools/missions#hobbies' }, { name: 'Stick Up Kid', img: ach('stickup'), pct: 11.6, what: 'Rob all 20 stores in GTA Online. Most lose count.', href: '/gta-5/map?kind=store' }, { name: 'Show Off', img: ach('showoff'), pct: 14.6, what: 'Land all 50 stunt jumps.', href: '/gta-5/guides/stunt-jumps' },
+  { name: 'Red Mist', img: ach('redmist'), pct: 14.9, what: 'Finish Trevor’s five rampages.', href: '/gta-5/tools/missions#gold-ram1' }, { name: 'Trading Pure Alpha', img: ach('alpha'), pct: 20.8, what: 'Sell one stock with a profit.', href: '/gta-5/tools/stocks' },
 ];
 export const TIPS = [
   ['Follow the story first', 'Until you have all three characters. After that everything else is easier.', ic('missions')], ['Use the special ability', 'Each of the three has his own, and it fills up again fast. Don’t save it for the end.', ic('power')], ['Wait with Lester’s targets', 'Do the first, then leave the other four for after the story. They make you rich.', ic('stocks')],

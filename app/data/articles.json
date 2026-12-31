@@ -40,7 +40,7 @@
     "tekken": {
       "name": "Tekken",
       "related": "valorant",
-      "icon": "/icons/tekken.jpg",
+      "icon": "/aaa/series/tekken-8.webp",
       "tile": "/icons/tiles/tekken.webp",
       "glow": "#e0302f"
     },

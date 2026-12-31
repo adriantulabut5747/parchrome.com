@@ -44,7 +44,7 @@
   },
   {
     "name": "Tekken", "short": "Tekken",  "activeOn":["/tekken/"],
-    "icon": "/icons/tekken.jpg", "glyph": "/icons/sidebar/tekken.svg",
+    "icon": "/aaa/series/tekken-8.webp", "glyph": "/icons/sidebar/tekken.svg",
     "link": "/tekken/",
     "card": { "name": "Tekken 8", "sub": "Fighters · Moves · Combos", "cover": "/icons/covers/tekken.webp", "tile": "/icons/tiles/tekken.webp", "glow": "#e0302f" }
   }
@@ -68,15 +68,15 @@
  
 
  {"name": "# Assassins Creed",
-   "icon": "/icons/assassinscreed.png", "link": "/assassins-creed/",
+   "icon": "/aaa/assassins-creed/icon.webp", "link": "/assassins-creed/",
    "card": { "name": "Assassin's Creed", "cover": "/aaa/assassins-creed/cover.webp", "tile": "/aaa/assassins-creed/tile.webp" }},
 
  {"name": "# Clair Obscur E33",
-   "icon": "/icons/expedition33.jpg",
+   "icon": "/aaa/soon/expedition-33.webp",
    "card": { "name": "Clair Obscur: Expedition 33", "cover": "/icons/covers/clair-obscur.webp", "soon": true }},
 
  {"name": "# COD Modern Warfare",
-   "icon": "/icons/codmw.jpg",
+   "icon": "/aaa/soon/modern-warfare.webp",
    "card": { "name": "Call of Duty: Modern Warfare III", "cover": "/icons/covers/cod-mw.webp", "soon": true }},
 
  {"name": "# Elden Ring",
@@ -84,11 +84,11 @@
    "card": { "name": "Elden Ring", "cover": "/aaa/elden-ring/cover.webp", "tile": "/aaa/elden-ring/tile.webp" }},
 
  {"name": "# Cyberpunk 2077",
-   "icon": "/icons/cyberpunk.jpg",
+   "icon": "/aaa/soon/cyberpunk.webp",
    "card": { "name": "Cyberpunk 2077", "cover": "/icons/covers/cyberpunk.webp", "soon": true }},
 
  {"name": "# Final Fantasy",
-   "icon": "/icons/ff7.jpg",
+   "icon": "/aaa/soon/final-fantasy.webp",
    "card": { "name": "Final Fantasy VII Remake", "cover": "/icons/covers/final-fantasy.webp", "soon": true }},
 
  {"name": "# Ghost of Tsushima",
@@ -96,19 +96,19 @@
    "card": { "name": "Ghost of Tsushima", "cover": "/aaa/ghost-of-tsushima/cover.webp", "tile": "/aaa/ghost-of-tsushima/tile.webp" }},
 
  {"name": "# God of War III",
-   "icon": "/icons/gow.jpg",
+   "icon": "/aaa/soon/god-of-war.webp",
    "card": { "name": "God of War", "cover": "/icons/covers/god-of-war.webp", "soon": true }},
 
- {"name": "# GTA 5",
-   "icon": "/aaa/gta-5/icon.webp", "link": "/gta-5/",
-   "card": { "name": "Grand Theft Auto V", "cover": "/aaa/gta-5/cover.webp", "tile": "/aaa/gta-5/tile.webp" }},
+ {"name": "# Grand Theft Auto",
+   "icon": "/aaa/gta-5/icon.webp", "link": "/gta-5/", "activePrefix": ["/gta-5/", "/gta-4/", "/gta-san-andreas/"],
+   "card": { "name": "Grand Theft Auto", "cover": "/aaa/gta-5/cover.webp", "tile": "/aaa/gta-5/tile.webp" }},
 
  {"name": "# Hogwarts Legacy",
-   "icon": "/icons/hogwarts.jpg",
+   "icon": "/aaa/soon/hogwarts.webp",
    "card": { "name": "Hogwarts Legacy", "cover": "/icons/covers/hogwarts-legacy.webp", "soon": true }},
 
  {"name": "# Hollow Knight",
-   "icon": "/aaa/hollow-knight/icon.svg", "link": "/hollow-knight/",
+   "icon": "/aaa/series/hollow-knight-hollow-knight.webp", "link": "/hollow-knight/",
    "card": { "name": "Hollow Knight" }},
 
  {"name": "# Horizon",
@@ -116,7 +116,7 @@
    "card": { "name": "Horizon", "cover": "/aaa/horizon/cover.webp", "tile": "/aaa/horizon/tile.webp" }},
 
  {"name": "# Life is Strange",
-   "icon": "/icons/lis.jpg",
+   "icon": "/aaa/soon/life-is-strange.webp",
    "card": { "name": "Life is Strange", "cover": "/icons/covers/life-is-strange.webp", "soon": true }},
 
  {"name": "# Metal Gear Solid",
@@ -124,15 +124,15 @@
    "card": { "name": "Metal Gear Solid", "cover": "/aaa/metal-gear/cover.webp", "tile": "/aaa/metal-gear/tile.webp" }},
 
  {"name": "# Spider Man",
-   "icon": "/icons/spiderman.jpg",
+   "icon": "/aaa/soon/spider-man.webp",
    "card": { "name": "Marvel's Spider-Man", "cover": "/icons/covers/spider-man.webp", "soon": true }},
 
  {"name": "# Tekken",
-   "icon": "/icons/tekken.jpg",
+   "icon": "/aaa/series/tekken-8.webp",
    "link": "/elden.html"},
 
  {"name": "# Uncharted",
-   "icon": "/icons/uncharted.webp",
+   "icon": "/aaa/soon/uncharted.webp",
    "card": { "name": "Uncharted 4", "cover": "/icons/covers/uncharted.webp", "soon": true }}
 
   ]

@@ -7,6 +7,7 @@ import { fromSearch, near, toSearch } from '../app/sections/valorant/lineup.ts';
 import { lineups, onlyMap } from '../scripts/lineup-stamps.mjs';
 import { LOOKS, net, placeOf, pose } from '../app/sections/valorant/idle.ts';
 import * as aim from '../app/sections/valorant/aimRules.ts';
+import { TASKS } from '../app/sections/valorant/aimTasks.ts';
 import { makeRound } from '../app/sections/valorant/quizRound.ts';
 
 const json = f => JSON.parse(fs.readFileSync(new URL('../app/data/valorant/' + f, import.meta.url), 'utf8'));
@@ -170,7 +171,7 @@ test('lobby banner: every agent has a picture, a place and a motion that never f
 test('aim lab: every task plays, orbs stay in the room, and a miss knows short from past', () => {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const up = { gridshot: 3, spidershot: 1, microshot: 1, sixshot: 6, strafetrack: 1 };
-  for (const { id } of aim.TASKS) for (const touch of [false, true]) {
+  for (const { id } of TASKS) for (const touch of [false, true]) {
     const r = aim.newRound(id, touch, rnd); let at = [0, 0];
     while (r.t < aim.SECS) {
       aim.step(r, 0.05, ...at);

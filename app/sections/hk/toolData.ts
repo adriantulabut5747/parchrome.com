@@ -1,22 +1,66 @@
 // The words of the Hollow Knight tool pages. A detail stands here only when two guides agree on it;
 // what they disagree on is in docs/triple-a/research/hollow-knight.md.
-import type { Mod, Source } from '~/sections/aaa';
+import type { SaveShelf, Source } from '~/sections/aaa';
+
 
 export const JUDGE_SOURCES: Source[] = [
   ['Game8: Last Judge', 'https://game8.co/games/Hollow-Knight-Silksong/archives/549951'], ['Silksong Wiki: Last Judge', 'https://silksongwiki.com/bosses/last-judge/'], ['Prima Games: Last Judge', 'https://primagames.com/tips/how-to-beat-last-judge-in-hollow-knight-silksong'],
   ['Screen Rant: Last Judge', 'https://screenrant.com/hollow-knight-silksong-last-judge-boss-guide-runback/'], ['GamesRadar: Last Judge', 'https://www.gamesradar.com/games/action/hollow-knight-silksong-last-judge/'], ['Hardcore Gamer: Last Judge', 'https://hardcoregamer.com/hollow-knight-silksong-last-judge/'], ['Insider Gaming: the old bells', 'https://insider-gaming.com/hollow-knight-silksong-old-bell/'], ['Silksong Wiki: Grand Gate', 'https://silksongwiki.com/quests/grand-gate/'], ['Steam: achievement numbers', 'https://steamcommunity.com/stats/1030300/achievements/'],
 ];
 
-const nexus = (n: number) => 'https://www.nexusmods.com/hollowknightsilksong/mods/' + n;
-const plug = 'Put its files in BepInEx\\plugins, inside the game’s folder.';
-export const MODS: Mod[] = [
-  { id: 'compass', name: 'Always Have Compass Effect', by: 'its page on Nexus Mods', href: nexus(21), site: 'Nexus Mods', kind: 'Easier', does: 'You always see yourself on the map, and the compass no longer takes a tool slot.', needs: ['BepInEx 5, the x64 version'], install: ['Install BepInEx 5 and start the game once.', plug] },
-  { id: 'bonfire', name: 'Bonfire Teleport', by: 'its page on Nexus Mods', href: nexus(156), site: 'Nexus Mods', kind: 'Easier', does: 'Travel between the benches you have unlocked. Its settings can limit that to when you sit on a bench.', needs: ['BepInEx 5.4.23.3'], install: ['Install BepInEx 5 and start the game once.', plug, 'Start the game again. Its settings are now in silksong.mod.BonfireTeleport.cfg.'] },
-  { id: 'coop', name: 'SilklessCoop', by: 'its page on Nexus Mods', href: nexus(73), site: 'Nexus Mods', kind: 'With friends', does: 'See your friends in your world while you all play.', needs: ['BepInEx 5, tested on 5.4.23.3'], install: ['Install BepInEx 5 and start the game once.', 'Unpack SilklessCoop.zip into the game’s own folder, not into plugins.'] },
-];
-export const MOD_SOURCES: Source[] = MODS.map(m => ['Nexus Mods: ' + m.name, m.href]);
-
 /** Team Cherry's own help page lists these three. */
+const hkMod = (id: number) => 'https://www.nexusmods.com/hollowknight/mods/' + id, ssMod = (id: number) => 'https://www.nexusmods.com/hollowknightsilksong/mods/' + id;
+/** Saves other players made. What each one holds is what its own page said on Dec 28, 2026. */
+export const SAVE_FILES: Record<'hk' | 'ss', readonly SaveShelf[]> = {
+  hk: [
+    { title: 'From a point in the game', line: 'A strong new game, or right before the last fight.', pic: 'hk-in-start', at: 20, files: [
+      { name: 'A new game with charms and spells', pic: 'hk-new-game-with-charms-and-spells', spot: 'The start', short: 'Almost every charm, and plenty of Geo.', progress: 'The start of the game with 11 charm notches, almost every charm, the upgraded spells and plenty of Geo.', by: 'kijo111', href: hkMod(65), when: 'Jan 2025', downloads: '7,700', pick: 'user1.dat. In user2.dat every charm costs only one notch.' },
+      { name: 'Just before the last fight', pic: 'hk-just-before-the-last-fight', spot: 'Last boss', short: 'One save for each of the five endings.', progress: 'One save for each ending, so you can see all five. The endings with a hidden quest have it done already.', by: 'Jiuer Sarah', href: hkMod(186), when: 'Jul 2026', downloads: '3,000', pick: 'All-in-One Savefile Pack' },
+      { name: 'Path of Pain and White Palace', pic: 'hk-path-of-pain-and-white-palace', spot: 'Two challenges', short: 'Play both again, each with its own save.', progress: 'Both are ready to play again, each with its own save in the same pack.', by: 'Jiuer Sarah', href: hkMod(186), when: 'Jul 2026', downloads: '3,000', pick: 'All-in-One Savefile Pack' },
+      { name: 'Colosseum of Fools', pic: 'hk-colosseum-of-fools', spot: 'Three trials', short: 'All three open, and every charm is yours.', progress: 'All three trials are open and every charm, ability and upgrade is yours. From the speedrun page of the game.', by: 'BeamTrigger', href: 'https://www.speedrun.com/hollowknight/resources/y9ops', when: 'Jun 2024' },
+      { name: 'Pantheons with blue hearts', pic: 'hk-pantheons-with-blue-hearts', spot: 'Pantheons', short: 'A Godseeker save for racing through them.', progress: 'A Godseeker save for racing through the pantheons, with the extra blue hearts. From the speedrun page of the game.', by: 'MonStahLer', href: 'https://www.speedrun.com/hollowknight/resources/w0910', when: 'Sep 2018' },
+    ] },
+    { title: 'Everything done', line: 'The whole game at 112%, up to every boss on Radiant.', pic: 'hk-in-all', at: 85, files: [
+      { name: '112%', pic: 'hk-112', spot: 'Dirtmouth', short: 'The whole map, every charm and a full journal.', progress: 'Starts in Dirtmouth with the whole map open, every charm and the Hunter’s Journal full. Its maker used an editor and cheats to get there.', by: 'MetalFilingCabinet', href: hkMod(145), when: 'Nov 2025', downloads: '10,000' },
+      { name: '112% and every pantheon', pic: 'hk-112-and-every-pantheon', spot: 'All done', short: 'All five beaten with every binding on.', progress: 'All five pantheons are beaten with every binding on, and the secret room behind them is open.', by: 'N1mxVault', href: hkMod(273), when: 'Aug 2026', downloads: '670' },
+      { name: 'Every boss on Radiant', pic: 'hk-every-boss-on-radiant', spot: '112%', short: 'Where one hit ends the fight.', progress: '112%, all pantheons, and every boss beaten on Radiant, where one hit ends the fight.', by: 'Chaos Dawn', href: hkMod(163), when: 'Feb 2026', downloads: '5,900' },
+      { name: 'Two challenges left for you', pic: 'hk-two-challenges-left-for-you', spot: 'Nearly done', short: 'The fifth pantheon and the Path of Pain.', progress: 'Everything is done but the fifth pantheon and the Path of Pain. You start in Godhome.', by: 'xb4rt3k121', href: hkMod(194), when: 'May 2026', downloads: '1,500' },
+    ] },
+    { title: 'For achievements', line: 'Steel Soul and the ones you get only once.', pic: 'hk-in-ach', at: 55, files: [
+      { name: 'One save for each achievement', pic: 'hk-one-save-for-each-achievement', spot: 'Achievements', short: 'Speedruns, endings and choices you get once.', progress: 'Steel Soul, the speedruns, endings, the Hunter’s Journal and the choices you only get once.', by: 'ArtisanDragon', href: hkMod(64), when: 'Jan 2025', downloads: '10,000' },
+      { name: 'Steel Soul at 112%', pic: 'hk-steel-soul-at-112', spot: 'Last boss', short: 'Win one fight for three achievements.', progress: 'Under 20 hours and one last fight from the end. Beat it and you get Steel Soul, the speedrun and 112% together.', by: 'Leyllara', href: hkMod(128), when: 'Oct 2025', downloads: '4,700' },
+      { name: 'Steel Soul, played by hand', pic: 'hk-steel-soul-played-by-hand', x: 58, spot: '112%', short: '121 hours, and no editor used.', progress: '112% and every pantheon with all bindings on, in 121 hours. Its maker used no editor.', by: 'shade', href: hkMod(165), when: 'Feb 2026', downloads: '2,900', note: 'Carefree Melody and the Banishment achievement are missing.' },
+    ] },
+  ],
+  ss: [
+    { title: 'From a point in the game', line: 'A new game with everything, or the end of an act.', pic: 'ss-in-start', at: 77, files: [
+      { name: 'A new game with everything', pic: 'ss-new-game-with-everything', spot: 'The start', short: 'Every crest, tool and skill at the first bench.', progress: 'Starts at the first bench with all crests, abilities, skills and tools, and 15,000 rosaries.', by: 'E4RLY123', href: ssMod(181), when: 'Dec 2026', downloads: '8,600', pick: 'New Game Plus - Sea Of Sorrow', note: 'Its maker says it is not for your first time through the game.' },
+      { name: 'Choose what you start with', pic: 'ss-choose-what-you-start-with', spot: 'The start', short: 'Ten fresh saves, from one item to all of them.', progress: 'Ten fresh saves. One has all crests and nothing else, one only the map and the quill, one everything. Each comes for Steel Soul too.', by: 'OnlyArtic', href: ssMod(276), when: 'Oct 2025', downloads: '4,100', pick: '“Proper NGPlus (Default)” has all crests, tools and masks. “All Abilities” has the abilities too.', note: 'It is older than Sea of Sorrow.' },
+      { name: 'The dark world from the start', pic: 'ss-dark-world-from-the-start', spot: 'The start', short: 'The Abyss is everywhere. A hard one.', progress: 'The black threads of the Abyss are everywhere already, and all you have is the Silkspear. Its maker calls it a hard one.', by: 'Diaronackion', href: ssMod(723), when: 'Oct 2025', downloads: '300' },
+      { name: 'One full save for each act', pic: 'ss-one-full-save-for-each-act', x: 38, spot: 'Acts 1 to 3', short: 'Every wall, lever and door is open.', progress: 'Acts 1, 2 and 3 on Steel Soul. Every wall, lever, shortcut and locked door is open, and Trobbio’s purple quill is there.', by: 'Aum', href: ssMod(684), when: 'Oct 2025', downloads: '820', pick: 'The number is the act: user1 is Act 1.' },
+      { name: 'All of Act 1 done', pic: 'ss-all-of-act-1-done', spot: 'End of Act 1', short: '63%, the most you can reach by then.', progress: '63%, the most you can reach before Act 2.', by: 'starheshik', href: ssMod(1462), when: 'Dec 2026', downloads: '530' },
+      { name: 'Citadel gate', pic: 'ss-citadel-gate', spot: 'End of Act 1', short: 'In front of the Last Judge.', progress: 'In front of the Last Judge, with Act 2 behind the gate.', by: 'LUSTERKA', href: ssMod(1321), when: 'Sep 2026', downloads: '310' },
+      { name: 'Before the last fight', pic: 'ss-before-the-last-fight', spot: 'End of Act 2', short: 'All done and found but the Hunter’s Journal.', progress: 'The end of Act 2 with everything done and found but the Hunter’s Journal.', by: 'ign0r3', href: ssMod(349), when: 'Sep 2025', downloads: '8,100' },
+    ] },
+    { title: 'Practice a boss', line: 'Stand in front of a fight and try it again.', pic: 'ss-in-boss', at: 25, files: [
+      { name: 'Every boss and event', pic: 'ss-every-boss-and-event', x: 33, spot: 'Every boss', short: 'One save for each, Sea of Sorrow too.', progress: 'A save for each boss of the game and of Sea of Sorrow, and a few big moments of the story.', by: 'GameYR', href: ssMod(1082), when: 'Dec 2026', downloads: '1,000', pick: 'All Boss Saves And Miscellaneous - Sea Of Sorrow' },
+      { name: 'The bosses of Sea of Sorrow', pic: 'ss-bosses-of-sea-of-sorrow', spot: 'Sea of Sorrow', short: 'Right before each fight, the secret one too.', progress: 'One save right before each fight, the secret one too.', by: 'ZIAD9X', href: ssMod(1585), when: 'Dec 2026', downloads: '510', pick: 'Sea Of Sorrow Bosses' },
+      { name: 'Bosses in story order', pic: 'ss-bosses-in-story-order', spot: 'Acts 1 to 3', short: 'Steel Soul, from the first boss to the last.', progress: 'Steel Soul saves from the first boss to the last, and the start of Acts 2 and 3. Everything you could have by then is found.', by: 'ItchyAmp', href: ssMod(375), when: 'Sep 2025', downloads: '9,900', note: 'It is older than Sea of Sorrow.' },
+      { name: 'Six bosses of Act 3', pic: 'ss-six-bosses-of-act-3', x: 72, spot: 'Act 3', short: 'Karmelita, Nyleth, Khann and three more.', progress: 'Crust King Khann, Nyleth, Skarrsinger Karmelita, the Clover Dancers, Pinstress and Lost Garmond. Each has its own file, and its page says where to walk.', by: 'UraharaBr', href: ssMod(62), when: 'Sep 2025', downloads: '1,400' },
+      { name: 'Fights you can miss', pic: 'ss-fights-you-can-miss', spot: 'Three fights', short: 'Garmond and Zaza, Shakra, and Plasmidia.', progress: 'One save before Garmond and Zaza, one before Shakra and one before Plasmidia.', by: 'Helmschrot', href: ssMod(308), when: 'Dec 2026', downloads: '24,000', pick: 'The one with the name of the fight: “Save before Shakra fight”' },
+    ] },
+    { title: 'Everything done, and endings', line: 'Sea of Sorrow too, or the cursed ending.', pic: 'ss-in-all', at: 31, files: [
+      { name: '107% with Sea of Sorrow', pic: 'ss-107-with-sea-of-sorrow', spot: 'All done', short: 'The game and Sea of Sorrow, done.', progress: 'The game and Sea of Sorrow done in slot 4, Steel Soul at 100% in slot 3, and slots 1 and 2 close to four achievements.', by: 'UraharaBr', href: ssMod(29), when: 'Dec 2026', downloads: '13,000', pick: 'FINAL SAVE', note: 'It fills all four slots.' },
+      { name: 'The cursed ending', pic: 'ss-cursed-ending', spot: 'Last boss', short: 'The curse is on Hornet. You only have to win.', progress: 'The curse is on Hornet already and she stands outside the last boss. You only have to win.', by: 'Schwadler', href: ssMod(204), when: 'Sep 2025', downloads: '4,200', note: 'It is a restore point and goes in another way. The steps are on its page.' },
+    ] },
+    { title: 'For achievements', line: 'One step from the hard ones.', pic: 'ss-in-ach', at: 75, files: [
+      { name: 'Speedrunner', pic: 'ss-speedrunner', spot: 'Last boss', short: '3 hours and 52 minutes in. Win and it’s yours.', progress: 'At the last boss after 3 hours and 52 minutes. Win, and the achievement is yours.', by: 'Volcyy', href: ssMod(160), when: 'Sep 2025', downloads: '2,600', note: 'It goes in slot 2.' },
+      { name: 'Steel Soul at 100%', pic: 'ss-steel-soul-at-100', x: 67, spot: 'Last boss', short: '24 hours in, with everything done.', progress: 'At the last bench before the end of Act 3, after 24 hours, with every item and quest done.', by: '17NIGHTING', href: ssMod(140), when: 'Sep 2025', downloads: '9,600', pick: '3rd act 100 Percent Steel Soul 1.2', note: 'One death ends a Steel Soul save, so keep a copy.' },
+      { name: 'True Hunter', pic: 'ss-true-hunter', x: 36, spot: 'Journal ready', short: 'Talk to Nuu. That is all.', progress: 'The Hunter’s Journal is ready. Talk to Nuu, and the achievement is yours.', by: 'Suchiaru', href: ssMod(379), when: 'Sep 2025', downloads: '920' },
+      { name: 'The angler’s achievement', pic: 'ss-anglers-achievement', x: 74, spot: 'Sea of Sorrow', short: 'Hand in the last two reelbugs.', progress: 'Hand the last two reelbugs to Saltservant Scratch in Saltbreak Manor, and the achievement is yours. You can fight Plasmidia after that.', by: 'Zireaela55', href: ssMod(1607), when: 'Dec 2026', downloads: '150', note: 'You need Sea of Sorrow.' },
+    ] },
+  ],
+};
 export const SAVE_PLACES: Record<'hk' | 'ss', readonly (readonly [string, string])[]> = {
   hk: [['Windows', '%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight'], ['Mac', '~/Library/Application Support/unity.Team Cherry.Hollow Knight'], ['Linux', '~/.config/unity3d/Team Cherry/Hollow Knight']],
   ss: [['Windows', '%USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong']],

@@ -1,6 +1,6 @@
 /* The home page. Every class starts with hh-. The side space
    (--hh-pad) and the page's base rules are in app/legacy/fixes/index.css. */
-.hh { --hh-ground: #101114; --hh-veil: rgba(16, 17, 20, 0.55); color: #c9ccd2; font: 400 15px/1.6 'Sora', sans-serif; -webkit-font-smoothing: antialiased; }
+.hh { --hh-ground: var(--ground); color: #c9ccd2; font: 400 15px/1.6 'Sora', sans-serif; -webkit-font-smoothing: antialiased; }
 .hh :where(*) { min-width: 0; font-family: inherit; }
 .hh a { color: inherit; text-decoration: none; }
 .hh ul { list-style: none; }
@@ -31,7 +31,7 @@
 .hh-lit { opacity: 0; will-change: opacity; } /* the V while the wind blows, faded by scene.ts */
 .hh-fx { position: absolute; inset: 0; width: 100%; height: 100%; }
 @media (min-width: 641px) { /* and upright tablets */
-  .hh-hero { isolation: isolate; } /* or the text's box lies over the top of the game cards and takes their clicks */
+  .hh-hero { isolation: isolate; mask: linear-gradient(0deg, transparent, #000 46px); } /* or the text's box lies over the top of the game cards and takes their clicks */
   .hh-wall { position: absolute; inset: 0; background: linear-gradient(transparent calc(100% - 180px), var(--hh-ground)), linear-gradient(rgba(16, 17, 20, 0.72) 0 0), url('./art/wall.webp') 0 100% / cover; clip-path: polygon(0 0, 38% 0, calc(38% + 800px) 1000px, 0 1000px); }
   .hh-wall, .hh-jett, .hh-fx { z-index: 1; } /* the panel lies over the V */
   /* the red ends like the panel, in the page's ground; the second fade is over the character, whose cut edge shows between the cards */
@@ -109,12 +109,10 @@
   .hh-search i { width: 44px; height: 44px; }
 }
 
-/* ---- The smoke, twice: under the topics and under the tickets */
-.hh-smoke { position: relative; z-index: 1; isolation: isolate; background: url('./art/grain.webp') 0 0 / 220px, var(--hh-ground) url('/icons/smoke-epek.webp') 50% 100% / 100% auto no-repeat; }
+/* ---- The embers, twice: under the topics and under the tickets */
+.hh-smoke { position: relative; z-index: 1; isolation: isolate; }
 .hh-smoke--top { overflow: visible; overflow-x: clip; }
-.hh-smoke--low { overflow: clip; background-color: #0a0a0b; }
-.hh-smoke::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--hh-ground), transparent 130px), linear-gradient(to top, #0a0a0b, rgba(10, 10, 11, 0.62) 150px, var(--hh-veil) 460px); }
-.hh-smoke--low::before { background: linear-gradient(#0a0a0b, rgba(10, 10, 11, 0.72) 240px, rgba(10, 10, 11, 0.72) calc(100% - 560px), rgba(10, 10, 11, 0.3) calc(100% - 200px), #0a0a0b); }
+.hh-smoke--low { overflow: clip; }
 .hh-embers { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
 .hh-embers i { position: absolute; border-radius: 50%; background: #ffb066; box-shadow: 0 0 6px 1px rgba(255, 110, 40, 0.7); opacity: 0; animation: hh-ember linear infinite; }
 @keyframes hh-ember { 0% { opacity: 0; transform: none; } 12% { opacity: var(--o); } 70% { opacity: calc(var(--o) * 0.6); } 100% { opacity: 0; transform: translate(var(--x), var(--h)) scale(0.4); } }
@@ -300,9 +298,7 @@
 
 /* ---- Phones (Adrian picked it Dec 24 2026): the PC banner stood upright, then flat ground and plain lists, 52px apart */
 @media (max-width: 970px) {
-  .hh { --hh-ground: #101114; background: var(--hh-ground); }
-  .hh-smoke { background: none; }
-  .hh-smoke::before, .hh-embers { display: none; }
+  .hh-embers { display: none; }
   .hh-h { font-size: 22px; }
   .hh-head { align-items: baseline; margin-bottom: 16px; }
   .hh-head .hh-key { gap: 6px; height: 44px; margin-block: -12px; padding: 0; background: none; box-shadow: none; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
@@ -383,10 +379,9 @@
 }
 /* the banner on a phone: one square picture as wide as the screen (scripts/moving-jett/phone.sh), sunk into the ground under the title */
 @media (max-width: 640px) {
-  .hh-hero { background: var(--hh-ground); }
+  .hh-hero { background: none; }
   .hh-mark, .hh-wall, .hh-fx { display: none; }
-  .hh-jett { inset: 0 0 auto; height: auto; aspect-ratio: 1; }
-  .hh-hero::after { content: ''; position: absolute; inset: 38vw 0 0; z-index: 1; background: linear-gradient(transparent, rgba(16, 17, 20, 0.86) 34vw, var(--hh-ground) 58vw); }
+  .hh-jett { inset: 0 0 auto; height: auto; aspect-ratio: 1; mask: linear-gradient(#000 38%, rgba(0, 0, 0, 0.14) 72%, transparent 96%); }
   .hh-hero-in { display: block; height: auto; padding-block: 61vw 28px; }
   .hh-title { width: auto; }
   .hh-title h1 { margin-bottom: 14px; font-size: clamp(31px, 10.2vw, 60px); line-height: 0.98; }

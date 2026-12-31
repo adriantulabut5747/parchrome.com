@@ -110,7 +110,7 @@ export function AgentsIndex() {
       </Section>
 
       <Section id="vaYearsTitle" title="Release timeline"
-        jett={`How the roster grew, year by year: ${years['2020'].length} agents in 2020, then a few each year. Taller column, busier year. Still none faster than me.`}>
+        jett={`How the roster grew, year by year: ${years['2020'].length} agents in 2020, then a few each year. More faces, busier year. Still none faster than me.`}>
         <div className="va-years" style={vars({ '--years': Object.keys(years).length })}>
           {Object.entries(years).map(([y, list]) => (
             <div key={y} className="va-yr" style={vars({ '--n': list.length })}>

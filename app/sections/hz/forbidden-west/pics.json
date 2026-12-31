@@ -1,0 +1,114 @@
+{
+ "stuck-notebook": [
+  [
+   "../m/corruptor",
+   "The machine list in the Notebook"
+  ]
+ ],
+ "stuck-specter": [
+  [
+   "../m/specter",
+   "A Specter"
+  ]
+ ],
+ "stuck-grimhorn": [
+  [
+   "../m/grimhorn",
+   "A Grimhorn"
+  ]
+ ],
+ "stuck-burrower": [
+  [
+   "../m/burrower",
+   "Burrowers"
+  ]
+ ],
+ "stuck-locks": [
+  [
+   "spinebreak-map",
+   "The Spinebreak on the map, where Breaking Even takes place"
+  ]
+ ],
+ "stuck-bow": [
+  [
+   "w-sun-scourge",
+   "The Sun Scourge in the inventory"
+  ]
+ ],
+ "stuck-ancestor": [
+  [
+   "w-ancestors-return",
+   "Ancestor’s Return in the inventory"
+  ],
+  [
+   "stemmur",
+   "Stemmur in Hidden Ember"
+  ],
+  [
+   "ember-map",
+   "Hidden Ember on the map"
+  ]
+ ],
+ "stuck-gauntlet": [
+  [
+   "w-carjas-bane",
+   "Carja’s Bane in the inventory"
+  ]
+ ],
+ "stuck-weapons": [
+  [
+   "w-death-seekers",
+   "Death-Seeker’s Shadow"
+  ],
+  [
+   "w-forgefall",
+   "Forgefall"
+  ],
+  [
+   "w-blast-forge",
+   "The Blast Forge"
+  ],
+  [
+   "w-wings",
+   "Wings of the Ten"
+  ],
+  [
+   "w-tinkers-pride",
+   "Tinker’s Pride"
+  ],
+  [
+   "w-skykiller",
+   "The Skykiller"
+  ],
+  [
+   "untalla",
+   "Untalla, who takes the black boxes"
+  ]
+ ],
+ "stuck-outfits": [
+  [
+   "stalker-elite",
+   "Carja Stalker Elite"
+  ],
+  [
+   "thunder-warrior",
+   "Nora Thunder Warrior"
+  ],
+  [
+   "vanquisher",
+   "Tenakth Vanquisher"
+  ],
+  [
+   "artificer",
+   "Oseram Artificer"
+  ],
+  [
+   "keruf",
+   "Keruf, who hands it out"
+  ],
+  [
+   "salvage-map",
+   "The four salvage camps on the map"
+  ]
+ ]
+}

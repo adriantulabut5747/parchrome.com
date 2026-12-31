@@ -1,12 +1,12 @@
 // Valhalla's regions with the power the game's own map suggests, in the order of that power (gamepressure's list).
 export interface Region { id: string; name: string; /** 0 = no number. */ power: number; what: string; note?: string }
 export const REGIONS: readonly Region[] = ([
-  ['vinland', 'Vinland', 0, 'You arrive with nothing, so your power doesn’t count. Gorm of the Order hides here.', 'Opens after Lunden'],
   ['ledecestrescire', 'Ledecestrescire', 20, 'The Huntsman helm and cloak, and Harpoon Impalement, the best ability against one strong enemy.'],
   ['grantebridgescire', 'Grantebridgescire', 20, 'The Incendiary Powder Trap, which opens every weak wall in the game, and the rest of the Huntsman set.'],
   ['east-anglia', 'East Anglia', 55, 'Your settlement reaches level 3 at the end, and that lets you build the Seer’s Hut.'],
   ['oxenefordscire', 'Oxenefordscire', 90, 'Vengeance of Thor and three pieces of the Magister’s set.'],
   ['lunden', 'Lunden', 90, 'Three of the Order, the way to Vinland, and the Hidden Ones mask.'],
+  ['vinland', 'Vinland', 0, 'You arrive with nothing, so your power doesn’t count. Gorm of the Order hides here.', 'Opens after Lunden'],
   ['asgard', 'Asgard', 90, 'A long story of its own. You can wake up and leave after its first quest.', 'Needs the Seer’s Hut'],
   ['sciropescire', 'Sciropescire', 130, 'The Brigandine cape and helm, and the giant bear under Uriconium.'],
   ['cent', 'Cent', 130, 'The rest of the Brigandine set, and Woden with a tablet for Excalibur.'],
@@ -25,6 +25,6 @@ export const REGIONS: readonly Region[] = ([
 export const REACH = 30;
 /** Which are open to you now, which wait: finished ones are out. */
 export function plan(power: number, done: (id: string) => boolean) {
-  const left = REGIONS.filter(r => !done(r.id));
-  return { now: left.filter(r => r.power <= power + REACH), later: left.filter(r => r.power > power + REACH), over: REGIONS.filter(r => done(r.id)) };
+  const left = REGIONS.filter(r => !done(r.id)), open = (r: Region) => r.power <= power + REACH && (r.id !== 'reg-vinland' || done('reg-lunden'));
+  return { now: left.filter(open), later: left.filter(r => !open(r)), over: REGIONS.filter(r => done(r.id)) };
 }

@@ -6,6 +6,8 @@ import searchJson from '~/data/search.json';
 import articlesJson from '~/data/articles.json';
 import { gameNav } from './nav';
 import { AC, AC_GAMES } from '~/sections/ac/pages';
+import { GTA_GAMES } from '~/sections/gta/pages';
+import { HZ, HZ_GAMES } from '~/sections/hz/pages';
 
 export interface SearchItem {
   name: string;
@@ -56,6 +58,9 @@ export function searchIndex(): SearchItem[] {
   }
   const ac = searchData.groups.find(g => g.name === "Assassin's Creed")!;
   for (const g of AC_GAMES) for (const p of g.pages) add({ name: `${g.name} ${p.name}`, tags: p.sub, link: `/${AC}/${g.id}/${p.slug}`, k: 'ac assassins ' + (p.k || '') }, ac);
+  for (const g of GTA_GAMES) { const own = searchData.groups.find(x => x.game === g.id)!; for (const p of g.pages) add({ name: `${g.name} ${p.name}`, tags: p.sub, link: `/${g.id}/${p.slug}`, k: `${g.id} ${g.id.replace(/-/g, '')} ${p.k || ''}` }, own); } // people type "gta 4", "gta4" and "gtasa"
+  const hz = searchData.groups.find(g => g.game === HZ)!;
+  for (const g of HZ_GAMES) for (const p of g.pages) add({ name: `${g.name} ${p.name}`, tags: p.sub, link: `/${HZ}/${g.id}/${p.slug}`, k: 'horizon aloy ' + (p.k || '') }, hz);
   for (const a of (articleData.articles || []).filter(a => a.status === 'live')) {
     const g = searchData.groups.find(x => x.game === a.game) || { name: 'Articles', icon: '/icons/articles.svg' };
     add({

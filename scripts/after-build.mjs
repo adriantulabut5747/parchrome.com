@@ -5,12 +5,12 @@
 // The folder is removed when nothing else is in it.
 import fs from 'node:fs';
 import path from 'node:path';
+import config from '../react-router.config.ts';
+import { sitemap } from './sitemap.mjs';
 import { dropRoute } from './trim-data.mjs';
 
 const client = path.resolve('build/client');
-const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
-const pages = [...read('app/legacy/pages.json'), ...read('app/legacy/added.json'),
-  ...['black-flag', 'shadows', 'mirage', 'valhalla', 'odyssey'].flatMap(g => read(`app/sections/ac/${g}/pages.json`).map(p => ({ path: `/assassins-creed/${g}/${p.slug}` })))]; // old pages + new React pages
+const paths = await config.prerender.paths(); // the same list the build was made from
 
 // A build for a sub-path (BASE_PATH=/parchrome.com/ for GitHub Pages) writes its pages under
 // build/client/parchrome.com/ and the app shell for unknown addresses as build/client/index.html.
@@ -53,17 +53,22 @@ if (fs.existsSync(coc)) for (const f of fs.readdirSync(coc, { recursive: true })
   fs.writeFileSync(file, dropRoute(fs.readFileSync(file, 'utf8'), 'tabs-coc'));
 }
 let n = 0;
-for (const p of pages) {
-  if (p.path.endsWith('/')) continue;
-  const from = path.join(client, p.path, 'index.html');
+for (const p of paths) {
+  if (p.endsWith('/')) continue;
+  const from = path.join(client, p, 'index.html');
   if (!fs.existsSync(from)) continue;
-  fs.renameSync(from, path.join(client, p.path + '.html'));
+  fs.renameSync(from, path.join(client, p + '.html'));
   const dir = path.dirname(from);
   if (fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
   n++;
 }
 // /articles/ and the lobbies fetch /articles.json. public/ holds a copy that isn't committed, so the list always comes from app/data.
 fs.copyFileSync('app/data/articles.json', path.join(client, 'articles.json'));
+// The list of pages for Google, in place of the old one from public/.
+fs.writeFileSync(path.join(client, 'sitemap.xml'), sitemap(paths, p => {
+  const file = path.join(client, p.endsWith('/') ? p + 'index.html' : p + '.html');
+  return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : undefined;
+}));
 // Not-found page for static hosts: the app shell shows its own message.
 const fallback = path.join(client, '__spa-fallback.html');
 if (fs.existsSync(fallback)) fs.copyFileSync(fallback, path.join(client, '404.html'));

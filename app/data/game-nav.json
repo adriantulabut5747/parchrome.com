@@ -2,143 +2,149 @@
   "valorant": {
     "name": "Valorant",
     "home": "/valorant/",
-    "_groups": "Oct 29 2026 (Adrian): Lobby / Tracker / Database / Tools, on the groups engine like CODM + Minecraft. Icons (Dec 22 2026, Adrian: the old ones were too red and too common) = one drawn set in /icons/valorant-nav/*.svg: 48px grid, sharp cuts, lit from the top left in four tones (#f4ede7 #cdc7c4 #96969c #5f646e), no red; a new page gets one in the same style. The groups' SVG markup 'icon' stays as the fallback. A group without a 'link' has no group page yet (desktop = hover menu, phones = More sheet at that section, like Minecraft's Spin-offs); give it a link when its page ships. Database data = valorant-api.com (free, no key); Tracker = HenrikDev through cloudflare/valorant-api.",
+    "_groups": "Oct 29 2026 (Adrian): Lobby / Tracker / Database / Tools, on the groups engine like CODM + Minecraft. Icons (Dec 28 2026) = the game's own signs in /icons/valorant/*.svg, Valorant's red with one off-white part, drawn by scripts/valorant-icons.mjs; a new page gets one there, after a sign the game has. The silver set they had before is every Triple A game's now (/aaa/nav/, scripts/aaa-icons.mjs). The groups' SVG markup 'icon' stays as the fallback. A group without a 'link' has no group page yet (desktop = hover menu, phones = More sheet at that section, like Minecraft's Spin-offs); give it a link when its page ships. Database data = valorant-api.com (free, no key); Tracker = HenrikDev through cloudflare/valorant-api.",
     "groups": [
       {
         "name": "Discover",
         "link": "/valorant/",
-        "img": "/icons/valorant-nav/lobby.svg",
+        "img": "/icons/valorant/lobby.svg",
         "icon": "<path d=\"M4 10.2 12 4l8 6.2V19a1.5 1.5 0 0 1-1.5 1.5H15v-4.5a3 3 0 0 0-6 0v4.5H5.5A1.5 1.5 0 0 1 4 19z\"/>",
         "pages": []
       },
       {
         "name": "Tracker",
-        "img": "/icons/valorant-nav/tracker.svg",
+        "img": "/icons/valorant/tracker.svg",
         "icon": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 19c0-3 2.7-5.4 6-5.4s6 2.4 6 5.4\"/><path d=\"M16 5.5a3 3 0 0 1 0 5\"/><path d=\"M17.5 14c2 .6 3.5 2.5 3.5 5\"/>",
         "pages": [
           {
             "name": "Player Tracker",
             "link": "/valorant/player/",
             "activePrefix": "/valorant/player",
-            "icon": "/icons/valorant-nav/player-tracker.svg",
+            "icon": "/icons/valorant/player-tracker.svg",
             "sub": "Rank, matches, top agents"
           },
           {
             "name": "Leaderboards",
             "link": "/valorant/leaderboard",
-            "icon": "/icons/valorant-nav/leaderboards.svg",
+            "icon": "/icons/valorant/leaderboards.svg",
             "sub": "Top players by region"
           },
           {
             "name": "Pro Teams",
             "link": "/valorant/teams",
-            "icon": "/icons/valorant-nav/pro-teams.svg",
+            "icon": "/icons/valorant/pro-teams.svg",
             "sub": "Rosters, matches and results"
           }
         ]
       },
       {
         "name": "Archive",
-        "img": "/icons/valorant-nav/database.svg",
+        "img": "/icons/valorant/database.svg",
         "icon": "<rect x=\"4\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"13.5\" y=\"4\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"4\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"13.5\" y=\"13.5\" width=\"6.5\" height=\"6.5\" rx=\"1\"/>",
         "pages": [
           {
             "name": "Agents",
             "link": "/valorant/agents/",
             "activePrefix": "/valorant/agents",
-            "icon": "/icons/valorant-nav/agents.svg",
+            "icon": "/icons/valorant/agents.svg",
             "sub": "Every agent, ability and release date"
-          },
-          {
-            "name": "Maps",
-            "link": "/valorant/maps/",
-            "activePrefix": "/valorant/maps",
-            "icon": "/icons/valorant-nav/maps.svg",
-            "sub": "Callouts, guides and the map pool"
           },
           {
             "name": "Weapons",
             "link": "/valorant/weapons",
-            "icon": "/icons/valorant-nav/weapons.svg",
+            "icon": "/icons/valorant/weapons.svg",
             "sub": "Damage, fire rate, cost"
           },
           {
             "name": "Ranks",
             "link": "/valorant/ranks",
-            "icon": "/icons/valorant-nav/ranks.svg",
+            "icon": "/icons/valorant/ranks.svg",
             "sub": "Iron to Radiant, RR and party rules"
           },
           {
             "name": "Lineups",
             "link": "/valorant/lineups",
-            "icon": "/icons/valorant-nav/lineups.svg",
+            "icon": "/icons/valorant/lineups.svg",
             "sub": "2,500+ to watch, by map and agent"
           },
           {
             "name": "Skins & Bundles",
             "link": "/valorant/skins",
-            "icon": "/icons/valorant-nav/skins.svg",
+            "icon": "/icons/valorant/skins.svg",
             "sub": "Every bundle, gun and tier"
           }
         ]
       },
       {
         "name": "Tools",
-        "img": "/icons/valorant-nav/tools.svg",
+        "img": "/icons/valorant/tools.svg",
         "icon": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z\"/>",
         "pages": [
           {
+            "name": "Maps",
+            "link": "/valorant/maps/",
+            "activePrefix": "/valorant/maps",
+            "icon": "/icons/valorant/maps.svg",
+            "sub": "Callouts, guides and the map pool"
+          },
+          {
             "name": "Crosshair Maker",
             "link": "/valorant/crosshairs",
-            "icon": "/icons/valorant-nav/crosshairs.svg",
+            "icon": "/icons/valorant/crosshairs.svg",
             "sub": "Make, test and copy codes"
           },
           {
             "name": "Crosshair Gallery",
             "link": "/valorant/crosshair-gallery",
-            "icon": "/icons/valorant-nav/crosshair-gallery.svg",
+            "icon": "/icons/valorant/crosshair-gallery.svg",
             "sub": "Ready-made codes to copy"
+          },
+          {
+            "name": "Aim Lab",
+            "link": "/valorant/aim-lab",
+            "icon": "/icons/valorant/aim-lab.svg",
+            "sub": "Six tasks at your own sensitivity"
           },
           {
             "name": "Lineup Builder",
             "link": "/valorant/lineup-builder",
-            "icon": "/icons/valorant-nav/lineup-builder.svg",
+            "icon": "/icons/valorant/lineup-builder.svg",
             "sub": "Mark, save and share your own"
           },
           {
             "name": "Chat Art Maker",
             "link": "/valorant/chat-art",
-            "icon": "/icons/valorant-nav/chat-art.svg",
+            "icon": "/icons/valorant/chat-art.svg",
             "sub": "Draw it, type it, paste it in chat"
           },
           {
             "name": "Chat Art Gallery",
             "link": "/valorant/chat-art-gallery",
-            "icon": "/icons/valorant-nav/chat-art-gallery.svg",
+            "icon": "/icons/valorant/chat-art-gallery.svg",
             "sub": "Ready-made drawings to copy"
           },
           {
             "name": "Instalock Roulette",
             "link": "/valorant/instalock-roulette",
-            "icon": "/icons/valorant-nav/instalock-roulette.svg",
+            "icon": "/icons/valorant/instalock-roulette.svg",
             "sub": "Random agent, gun and challenge"
           },
           {
             "name": "Sensitivity",
             "link": "/valorant/sensitivity",
-            "icon": "/icons/valorant-nav/sensitivity.svg",
+            "icon": "/icons/valorant/sensitivity.svg",
             "sub": "From other games to Valorant"
           },
           {
             "name": "Economy",
             "link": "/valorant/economy",
-            "icon": "/icons/valorant-nav/economy.svg",
+            "icon": "/icons/valorant/economy.svg",
             "sub": "Buy, save or force"
           },
           {
             "name": "Valo Quiz",
             "link": "/valorant/quiz",
-            "icon": "/icons/valorant-nav/quiz.svg",
+            "icon": "/icons/valorant/quiz.svg",
             "sub": "How well do you know the game?"
           }
         ]
@@ -582,33 +588,35 @@
   "metal-gear": {
     "name": "Metal Gear", "home": "/metal-gear/",
     "groups": [
-      { "name": "Discover", "link": "/metal-gear/", "icon": "/aaa/metal-gear/icons/lobby.svg", "pages": [] },
-      { "name": "Resources", "link": "/metal-gear/resources/", "icon": "/aaa/metal-gear/icons/bag.svg", "pages": [
-        {"name": "Mods", "link": "/metal-gear/tools/mods", "icon": "/aaa/metal-gear/icons/mods.svg", "sub": "The best ones, and three ready packs."},
-        {"name": "Save Files", "link": "/metal-gear/tools/save-files", "icon": "/aaa/metal-gear/icons/save-files.svg", "sub": "Where your save is, and how to swap it."},
-        {"name": "Fix My Game", "link": "/metal-gear/tools/fix", "icon": "/aaa/metal-gear/icons/fix.svg", "sub": "Crashes, stutter, weak PCs and Steam Deck."},
-        {"name": "Controls", "link": "/metal-gear/tools/controls", "icon": "/aaa/metal-gear/icons/coming-back.svg", "sub": "Every button, drawn as yours."}
+      { "name": "Discover", "link": "/metal-gear/", "icon": "/aaa/nav/discover.svg", "pages": [] },
+      { "name": "Resources", "link": "/metal-gear/resources/", "icon": "/aaa/nav/resources.svg", "pages": [
+        {"name": "Mods", "link": "/metal-gear/tools/mods", "icon": "/aaa/nav/mods.svg", "sub": "My top picks first, and three ready sets."},
+        {"name": "Save Files", "link": "/metal-gear/tools/save-files", "icon": "/aaa/nav/save-files.svg", "sub": "Saves to start from, and where yours is."},
+        {"name": "Fix My Game", "link": "/metal-gear/tools/fix", "icon": "/aaa/nav/fix.svg", "sub": "Crashes, stutter and black screens, step by step."},
+        {"name": "Best Settings", "link": "/metal-gear/tools/best-settings", "icon": "/aaa/nav/can-i-run-it.svg", "sub": "For your PC, a Steam Deck or a console."},
+        {"name": "Can I...?", "link": "/metal-gear/tools/can-i", "icon": "/aaa/nav/speech.svg", "sub": "What everyone asks, with a yes or a no."},
+        {"name": "Controls", "link": "/metal-gear/tools/controls", "icon": "/aaa/nav/controls.svg", "sub": "Every button, drawn as yours."}
       ] },
-      { "name": "Tools", "link": "/metal-gear/tools/", "icon": "/aaa/metal-gear/icons/tools.svg", "pages": [
-        {"name": "Camo Helper", "link": "/metal-gear/tools/camo", "only": "delta", "icon": "/aaa/metal-gear/icons/camo.svg", "sub": "What to wear in each area, and all 59 camos."},
-        {"name": "Trophies", "link": "/metal-gear/tools/trophies", "icon": "/aaa/metal-gear/icons/achievements.svg", "sub": "Every trophy, with ticks and Steam numbers."},
-        {"name": "Save Check", "link": "/metal-gear/tools/save-check", "icon": "/aaa/metal-gear/icons/save-check.svg", "sub": "See what you still miss for 100%."}
+      { "name": "Tools", "link": "/metal-gear/tools/", "icon": "/aaa/nav/tools.svg", "pages": [
+        {"name": "Map", "link": "/metal-gear/map", "icon": "/aaa/nav/map.svg", "sub": "Every invoice, blueprint and frog."},
+        {"name": "Camo Helper", "link": "/metal-gear/tools/camo", "only": "delta", "icon": "/aaa/nav/camo.svg", "sub": "What to wear in each area, and all 59 camos."},
+        {"name": "Trophies", "link": "/metal-gear/tools/trophies", "icon": "/aaa/nav/trophy.svg", "sub": "Every trophy, with ticks and Steam numbers."},
+        {"name": "Save Check", "link": "/metal-gear/tools/save-check", "icon": "/aaa/nav/save-check.svg", "sub": "See what you still miss for 100%."}
       ] },
-      { "name": "Archive", "link": "/metal-gear/archive/", "icon": "/aaa/metal-gear/icons/guides.svg", "pages": [
-        {"name": "Map", "link": "/metal-gear/map", "icon": "/aaa/metal-gear/icons/map.svg", "sub": "Every invoice, blueprint and frog."},
-        {"name": "No Alert Run", "link": "/metal-gear/tools/no-alert", "icon": "/aaa/metal-gear/icons/no-alert.svg", "sub": "Unseen from start to end, and FOXHOUND."},
-        {"name": "Boss Rewards", "link": "/metal-gear/tools/bosses", "only": "delta", "icon": "/aaa/metal-gear/icons/bosses.svg", "sub": "Every boss without killing, and the camo."},
-        {"name": "Radio Numbers", "link": "/metal-gear/tools/radio", "only": "delta", "icon": "/aaa/metal-gear/icons/radio.svg", "sub": "Healing, cancel an alert, fire support and doors."},
-        {"name": "Food List", "link": "/metal-gear/tools/food", "only": "delta", "icon": "/aaa/metal-gear/icons/food.svg", "sub": "All 48, and the cure for every wound."},
-        {"name": "Styles & Fox Hunt", "link": "/metal-gear/tools/styles", "only": "delta", "icon": "/aaa/metal-gear/icons/styles.svg", "sub": "New or Legacy, difficulty, and online."},
-        {"name": "S Rank Routes", "link": "/metal-gear/tools/s-rank", "only": "v", "icon": "/aaa/metal-gear/icons/s-rank.svg", "sub": "The simplest way through every mission."},
-        {"name": "Unlocks", "link": "/metal-gear/tools/unlocks", "only": "v", "icon": "/aaa/metal-gear/icons/unlocks.svg", "sub": "Raiden, Stealth Camo, the true ending."},
-        {"name": "Gear & Buddies", "link": "/metal-gear/tools/gear", "only": "v", "icon": "/aaa/metal-gear/icons/gear.svg", "sub": "What to build first, and how to get Quiet."},
-        {"name": "Easter Eggs", "link": "/metal-gear/tools/easter-eggs", "icon": "/aaa/metal-gear/icons/easter-eggs.svg", "sub": "The secrets most people walk past."},
-        {"name": "What Is It For", "link": "/metal-gear/tools/items", "icon": "/aaa/metal-gear/icons/items.svg", "sub": "Tap an item and see what it does."},
-        {"name": "Last Chances", "link": "/metal-gear/guides/delta-last-chances", "only": "delta", "icon": "/aaa/metal-gear/icons/door.svg", "sub": "All you can lose, in order."},
-        {"name": "Best Side Ops", "link": "/metal-gear/guides/v-side-ops", "only": "v", "icon": "/aaa/metal-gear/icons/side-ops.svg", "sub": "Which of the 157 to do."},
-        {"name": "Story Order", "link": "/metal-gear/guides/play-order", "icon": "/aaa/metal-gear/icons/play-order.svg", "sub": "Which Metal Gear to play first."}
+      { "name": "Archive", "link": "/metal-gear/archive/", "icon": "/aaa/nav/archive.svg", "pages": [
+        {"name": "No Alert Run", "link": "/metal-gear/tools/no-alert", "icon": "/aaa/nav/box.svg", "sub": "Unseen from start to end, and FOXHOUND."},
+        {"name": "Boss Rewards", "link": "/metal-gear/tools/bosses", "only": "delta", "icon": "/aaa/nav/gasmask.svg", "sub": "Every boss without killing, and the camo."},
+        {"name": "Radio Numbers", "link": "/metal-gear/tools/radio", "only": "delta", "icon": "/aaa/nav/radio.svg", "sub": "Healing, cancel an alert, fire support and doors."},
+        {"name": "Food List", "link": "/metal-gear/tools/food", "only": "delta", "icon": "/aaa/nav/food.svg", "sub": "All 48, and the cure for every wound."},
+        {"name": "Styles & Fox Hunt", "link": "/metal-gear/tools/styles", "only": "delta", "icon": "/aaa/nav/fox.svg", "sub": "New or Legacy, difficulty, and online."},
+        {"name": "S Rank Routes", "link": "/metal-gear/tools/s-rank", "only": "v", "icon": "/aaa/nav/s-rank.svg", "sub": "The simplest way through every mission."},
+        {"name": "Unlocks", "link": "/metal-gear/tools/unlocks", "only": "v", "icon": "/aaa/nav/unlock.svg", "sub": "Raiden, Stealth Camo, the true ending."},
+        {"name": "Gear & Buddies", "link": "/metal-gear/tools/gear", "only": "v", "icon": "/aaa/nav/backpack.svg", "sub": "What to build first, and how to get Quiet."},
+        {"name": "Easter Eggs", "link": "/metal-gear/tools/easter-eggs", "icon": "/aaa/nav/easter-eggs.svg", "sub": "The secrets most people walk past."},
+        {"name": "What Is It For", "link": "/metal-gear/tools/items", "icon": "/aaa/nav/what-for.svg", "sub": "Tap an item and see what it does."},
+        {"name": "Last Chances", "link": "/metal-gear/guides/delta-last-chances", "only": "delta", "icon": "/aaa/nav/hourglass.svg", "sub": "All you can lose, in order."},
+        {"name": "Best Side Ops", "link": "/metal-gear/guides/v-side-ops", "only": "v", "icon": "/aaa/nav/target.svg", "sub": "Which of the 157 to do."},
+        {"name": "Story Order", "link": "/metal-gear/guides/play-order", "icon": "/aaa/nav/order.svg", "sub": "Which Metal Gear to play first."}
       ] }
     ]
   },
@@ -627,7 +635,7 @@
       { "name": "Minecraft", "link": "/articles/?game=minecraft", "img": "/icons/minecraft.png", "activePrefix": "/articles/minecraft/" },
       { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
       { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
-      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
+      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/aaa/series/tekken-8.webp", "activePrefix": "/articles/tekken/" },
       { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
       { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
     ]
@@ -647,7 +655,7 @@
       { "name": "Minecraft", "link": "/articles/?game=minecraft", "img": "/icons/minecraft.png", "activePrefix": "/articles/minecraft/" },
       { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
       { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
-      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
+      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/aaa/series/tekken-8.webp", "activePrefix": "/articles/tekken/" },
       { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
       { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
     ]
@@ -667,7 +675,7 @@
       { "name": "Minecraft", "link": "/articles/?game=minecraft", "img": "/icons/minecraft.png", "activePrefix": "/articles/minecraft/" },
       { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
       { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
-      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
+      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/aaa/series/tekken-8.webp", "activePrefix": "/articles/tekken/" },
       { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
       { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
     ]
@@ -687,7 +695,7 @@
       { "name": "Minecraft", "link": "/articles/?game=minecraft", "img": "/icons/minecraft.png", "activePrefix": "/articles/minecraft/" },
       { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
       { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
-      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
+      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/aaa/series/tekken-8.webp", "activePrefix": "/articles/tekken/" },
       { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
       { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
     ]
@@ -707,7 +715,7 @@
       { "name": "Minecraft", "link": "/articles/?game=minecraft", "img": "/icons/minecraft.png", "activePrefix": "/articles/minecraft/" },
       { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
       { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
-      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
+      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/aaa/series/tekken-8.webp", "activePrefix": "/articles/tekken/" },
       { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
       { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
     ]
@@ -727,7 +735,7 @@
       { "name": "Minecraft", "link": "/articles/?game=minecraft", "img": "/icons/minecraft.png", "activePrefix": "/articles/minecraft/" },
       { "name": "Call of Duty", "link": "/articles/?game=call-of-duty-mobile", "img": "/icons/codm.png", "activePrefix": "/articles/call-of-duty-mobile/" },
       { "name": "Genshin Impact", "link": "/articles/?game=genshin-impact", "img": "/icons/genshin.jpg", "activePrefix": "/articles/genshin-impact/" },
-      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/icons/tekken.jpg", "activePrefix": "/articles/tekken/" },
+      { "name": "Tekken", "link": "/articles/?game=tekken", "img": "/aaa/series/tekken-8.webp", "activePrefix": "/articles/tekken/" },
       { "name": "Valorant", "link": "/articles/?game=valorant", "img": "/icons/valorant.png", "activePrefix": "/articles/valorant/" },
       { "name": "Mobile Legends", "link": "/articles/?game=mobile-legends", "img": "/icons/mobilelegends.webp", "activePrefix": "/articles/mobile-legends/" }
     ]
@@ -830,38 +838,42 @@
     "name": "Elden Ring",
     "home": "/elden-ring/",
     "groups": [
-      { "name": "Discover", "link": "/elden-ring/", "icon": "/aaa/elden-ring/nav/grace.webp", "pages": [] },
-      { "name": "Resources", "link": "/elden-ring/resources/", "icon": "/aaa/elden-ring/nav/hold.webp", "pages": [
-        {"name": "Mods", "link": "/elden-ring/tools/mods", "icon": "/aaa/elden-ring/nav/mods.webp", "sub": "The best ones, and four ready packs."},
-        {"name": "Save Files", "link": "/elden-ring/tools/save-files", "icon": "/aaa/elden-ring/nav/chest.webp", "sub": "Where they are, and how to swap one."},
-        {"name": "Fix My Game", "link": "/elden-ring/tools/fix", "icon": "/aaa/elden-ring/nav/fix.webp", "sub": "Crashes, stutter, best settings."},
-        {"name": "Controls", "link": "/elden-ring/tools/controls", "icon": "/aaa/elden-ring/nav/stake.webp", "sub": "Every button, drawn as yours."},
-        {"name": "Play Together", "link": "/elden-ring/guides/co-op", "icon": "/aaa/elden-ring/nav/co-op.webp", "sub": "Signs, or the co-op mod."}
+      { "name": "Discover", "link": "/elden-ring/", "icon": "/aaa/nav/discover.svg", "pages": [] },
+      { "name": "Resources", "link": "/elden-ring/resources/", "icon": "/aaa/nav/resources.svg", "pages": [
+        {"name": "Mods", "link": "/elden-ring/tools/mods", "icon": "/aaa/nav/mods.svg", "sub": "My top picks first, and four ready sets."},
+        {"name": "Save Files", "link": "/elden-ring/tools/save-files", "icon": "/aaa/nav/save-files.svg", "sub": "Saves to start from, and where yours is."},
+        {"name": "Fix My Game", "link": "/elden-ring/tools/fix", "icon": "/aaa/nav/fix.svg", "sub": "One step at a time, until it works."},
+        {"name": "Best Settings", "link": "/elden-ring/tools/best-settings", "icon": "/aaa/nav/can-i-run-it.svg", "sub": "For your PC, a Steam Deck or a console."},
+        {"name": "Controls", "link": "/elden-ring/tools/controls", "icon": "/aaa/nav/controls.svg", "sub": "Every button, drawn as yours."},
+        {"name": "Play Together", "link": "/elden-ring/guides/co-op", "icon": "/aaa/nav/co-op.svg", "sub": "Signs, or the co-op mod."},
+        {"name": "Can I...?", "link": "/elden-ring/tools/can-i", "icon": "/aaa/nav/speech.svg", "sub": "Yes or no, to what everyone asks."},
+        {"name": "Get These Early", "link": "/elden-ring/tools/get-these-early", "icon": "/aaa/nav/backpack.svg", "sub": "Nineteen things, in order, with maps."}
       ] },
-      { "name": "Tools", "link": "/elden-ring/tools/", "icon": "/aaa/elden-ring/nav/tools.webp", "pages": [
-        {"name": "Best Weapon", "link": "/elden-ring/tools/weapons", "icon": "/aaa/elden-ring/nav/weapon.webp", "sub": "Put in your stats, see what hits hardest."},
-        {"name": "Level Calculator", "link": "/elden-ring/guides/levels", "icon": "/aaa/elden-ring/nav/levels.webp", "sub": "What a level costs, and where it goes."},
-        {"name": "100% Checklist", "link": "/elden-ring/tools/checklist", "icon": "/aaa/elden-ring/nav/checklist.webp", "sub": "Everything to beat, find and own."},
-        {"name": "Save Check", "link": "/elden-ring/tools/save-check", "icon": "/aaa/elden-ring/nav/save-check.webp", "sub": "Pick your save, see what you miss."}
+      { "name": "Tools", "link": "/elden-ring/tools/", "icon": "/aaa/nav/tools.svg", "pages": [
+        {"name": "Map", "link": "/elden-ring/map", "icon": "/aaa/nav/map.svg", "sub": "Every grace, boss and golden seed."},
+        {"name": "Boss Tier List", "link": "/elden-ring/tools/boss-tiers", "icon": "/aaa/nav/podium.svg", "sub": "Hardest first, and if you are ready."},
+        {"name": "Best Weapon", "link": "/elden-ring/tools/weapons", "icon": "/aaa/nav/sword.svg", "sub": "Put in your stats, see what hits hardest."},
+        {"name": "Level Calculator", "link": "/elden-ring/guides/levels", "icon": "/aaa/nav/levels.svg", "sub": "What a level costs, and where it goes."},
+        {"name": "100% Checklist", "link": "/elden-ring/tools/checklist", "icon": "/aaa/nav/checklist.svg", "sub": "Everything to beat, find and own."},
+        {"name": "Save Check", "link": "/elden-ring/tools/save-check", "icon": "/aaa/nav/save-check.svg", "sub": "Pick your save, see what you miss."}
       ] },
-      { "name": "Archive", "link": "/elden-ring/archive/", "icon": "/aaa/elden-ring/nav/guides.webp", "pages": [
-        {"name": "Map", "link": "/elden-ring/map", "icon": "/aaa/elden-ring/nav/map.webp", "sub": "Every grace, boss and golden seed."},
-        {"name": "Bosses", "link": "/elden-ring/tools/bosses", "icon": "/aaa/elden-ring/nav/skull.webp", "sub": "All 207, and the 11 hardest move by move."},
-        {"name": "Quests", "link": "/elden-ring/tools/quests", "icon": "/aaa/elden-ring/nav/quests.webp", "sub": "All 49, with what you can miss."},
-        {"name": "Puzzles & Secrets", "link": "/elden-ring/tools/puzzles", "icon": "/aaa/elden-ring/nav/evergaol.webp", "sub": "Towers, fake walls, six hidden places."},
-        {"name": "Endings", "link": "/elden-ring/tools/endings", "icon": "/aaa/elden-ring/nav/erdtree.webp", "sub": "All six, and how to undo the flame."},
-        {"name": "Items", "link": "/elden-ring/tools/items", "icon": "/aaa/elden-ring/nav/items.webp", "sub": "1,280 of them, and where each one is."},
-        {"name": "Starting Classes", "link": "/elden-ring/tools/classes", "icon": "/aaa/elden-ring/nav/classes.webp", "sub": "Which one to pick, and why."},
-        {"name": "Best Builds", "link": "/elden-ring/tools/builds", "icon": "/aaa/elden-ring/nav/builds.webp", "sub": "Six ways to play, early to late."},
-        {"name": "Where to Go Next", "link": "/elden-ring/tools/areas", "icon": "/aaa/elden-ring/nav/areas.webp", "sub": "Areas in order, runes, upgrade stones."},
-        {"name": "What Is It For", "link": "/elden-ring/tools/what-for", "icon": "/aaa/elden-ring/nav/what-for.webp", "sub": "Who wants it, and what it does."},
-        {"name": "Status Effects", "link": "/elden-ring/guides/status-effects", "icon": "/aaa/elden-ring/nav/status.webp", "sub": "Bleed, frost, rot and the rest."},
-        {"name": "Great Runes", "link": "/elden-ring/guides/great-runes", "icon": "/aaa/elden-ring/nav/tower.webp", "sub": "What each gives, and where to light it."},
-        {"name": "Spirit Ashes", "link": "/elden-ring/guides/spirit-ashes", "icon": "/aaa/elden-ring/nav/spirit-ashes.webp", "sub": "The eight best, and how to call them."},
-        {"name": "Flasks", "link": "/elden-ring/guides/flasks", "icon": "/aaa/elden-ring/nav/flasks.webp", "sub": "More drinks, stronger drinks."},
-        {"name": "DLC Blessings", "link": "/elden-ring/guides/blessings", "icon": "/aaa/elden-ring/nav/blessings.webp", "sub": "The levels of the expansion."},
-        {"name": "Missables", "link": "/elden-ring/guides/missables", "icon": "/aaa/elden-ring/nav/missables.webp", "sub": "Before each point of no return."},
-        {"name": "Tarnished Pack", "link": "/elden-ring/guides/tarnished-pack", "icon": "/aaa/elden-ring/nav/tarnished-pack.webp", "sub": "Each new weapon, set and look."}
+      { "name": "Archive", "link": "/elden-ring/archive/", "icon": "/aaa/nav/archive.svg", "pages": [
+        {"name": "Bosses", "link": "/elden-ring/tools/bosses", "icon": "/aaa/nav/skull.svg", "sub": "All 207, and 20 of them move by move."},
+        {"name": "Quests", "link": "/elden-ring/tools/quests", "icon": "/aaa/nav/scroll.svg", "sub": "All 49, with what you can miss."},
+        {"name": "Legendary Weapons", "link": "/elden-ring/tools/legendary-weapons", "icon": "/aaa/nav/swords.svg", "sub": "Fifteen, with a map for each."},
+        {"name": "Puzzles & Secrets", "link": "/elden-ring/tools/puzzles", "icon": "/aaa/nav/secret.svg", "sub": "Towers, fake walls, six hidden places."},
+        {"name": "Endings", "link": "/elden-ring/tools/endings", "icon": "/aaa/nav/door.svg", "sub": "All six, and how to undo the flame."},
+        {"name": "Items", "link": "/elden-ring/tools/items", "icon": "/aaa/nav/chest.svg", "sub": "1,280 of them, and where each one is."},
+        {"name": "Starting Classes", "link": "/elden-ring/tools/classes", "icon": "/aaa/nav/helmet.svg", "sub": "Which one to pick, and why."},
+        {"name": "Best Builds", "link": "/elden-ring/tools/builds", "icon": "/aaa/nav/shield.svg", "sub": "Six ways to play, early to late."},
+        {"name": "Where to Go Next", "link": "/elden-ring/tools/areas", "icon": "/aaa/nav/signpost.svg", "sub": "Areas in order, runes, upgrade stones."},
+        {"name": "What Is It For", "link": "/elden-ring/tools/what-for", "icon": "/aaa/nav/what-for.svg", "sub": "Who wants it, and what it does."},
+        {"name": "Status Effects", "link": "/elden-ring/guides/status-effects", "icon": "/aaa/nav/flame.svg", "sub": "Bleed, frost, rot and the rest."},
+        {"name": "Great Runes", "link": "/elden-ring/guides/great-runes", "icon": "/aaa/nav/rune.svg", "sub": "What each gives, and where to light it."},
+        {"name": "Spirit Ashes", "link": "/elden-ring/guides/spirit-ashes", "icon": "/aaa/nav/bell.svg", "sub": "The eight best, and how to call them."},
+        {"name": "Flasks", "link": "/elden-ring/guides/flasks", "icon": "/aaa/nav/flask.svg", "sub": "More drinks, stronger drinks."},
+        {"name": "DLC Blessings", "link": "/elden-ring/guides/blessings", "icon": "/aaa/nav/tree.svg", "sub": "The levels of the expansion."},
+        {"name": "Tarnished Pack", "link": "/elden-ring/guides/tarnished-pack", "icon": "/aaa/nav/horse.svg", "sub": "Each new weapon, set and look."}
       ] }
     ]
   },
@@ -869,35 +881,32 @@
     "name": "GTA 5",
     "home": "/gta-5/",
     "groups": [
-      { "name": "Discover", "link": "/gta-5/", "icon": "/aaa/gta-5/icons/lobby.svg", "pages": [] },
-      { "name": "Resources", "link": "/gta-5/resources/", "icon": "/aaa/gta-5/icons/coming-back.svg", "pages": [
-        {"name": "Mods", "link": "/gta-5/tools/mods", "icon": "/aaa/gta-5/icons/mods.svg", "sub": "The best ones, and three ready packs."},
-        {"name": "Save Files", "link": "/gta-5/tools/save-files", "icon": "/aaa/gta-5/icons/save-files.svg", "sub": "Where your saves are, and how to swap them."},
-        {"name": "Fix My Game", "link": "/gta-5/tools/fix", "icon": "/aaa/gta-5/icons/fix.svg", "sub": "Crashes, stutter, weak PCs and Steam Deck."},
-        {"name": "Can I Run It", "link": "/gta-5/tools/can-i-run-it", "icon": "/aaa/gta-5/icons/can-i-run-it.svg", "sub": "Check your PC, and pick Legacy or Enhanced."},
-        {"name": "Controls", "link": "/gta-5/guides/shortcuts", "icon": "/aaa/gta-5/icons/shortcuts.svg", "sub": "Every button, drawn as yours."}
+      { "name": "Discover", "link": "/gta-5/", "icon": "/aaa/nav/discover.svg", "pages": [] },
+      { "name": "Resources", "link": "/gta-5/resources/", "icon": "/aaa/nav/resources.svg", "pages": [
+        {"name": "Mods", "link": "/gta-5/tools/mods", "icon": "/aaa/nav/mods.svg", "sub": "My top picks first, and three ready sets."},
+        {"name": "Save Files", "link": "/gta-5/tools/save-files", "icon": "/aaa/nav/save-files.svg", "sub": "Saves to start from, and where yours is."},
+        {"name": "Fix My Game", "link": "/gta-5/tools/fix", "icon": "/aaa/nav/fix.svg", "sub": "Crashes, stutter, weak PCs and Steam Deck."},
+        {"name": "Can I Run It", "link": "/gta-5/tools/can-i-run-it", "icon": "/aaa/nav/can-i-run-it.svg", "sub": "Legacy or Enhanced, and the best settings."},
+        {"name": "Can I...?", "link": "/gta-5/tools/can-i", "icon": "/aaa/nav/speech.svg", "sub": "What everyone asks, with a yes or a no."},
+        {"name": "Controls", "link": "/gta-5/guides/shortcuts", "icon": "/aaa/nav/controls.svg", "sub": "Every button, drawn as yours."}
       ] },
-      { "name": "Tools", "link": "/gta-5/tools/", "icon": "/aaa/gta-5/icons/tools.svg", "pages": [
-        {"name": "Heist Planner", "link": "/gta-5/tools/heists", "icon": "/aaa/gta-5/icons/heists.svg", "sub": "Every plan and crew, with what you take home."},
-        {"name": "Stock Market", "link": "/gta-5/tools/stocks", "icon": "/aaa/gta-5/icons/stocks.svg", "sub": "What to buy, when, and what else pays."},
-        {"name": "Save Check", "link": "/gta-5/tools/save-check", "icon": "/aaa/gta-5/icons/save-check.svg", "sub": "See what you still miss for 100%."}
+      { "name": "Tools", "link": "/gta-5/tools/", "icon": "/aaa/nav/tools.svg", "pages": [
+        {"name": "Map", "link": "/gta-5/map", "icon": "/aaa/nav/map.svg", "sub": "Every collectible, car, secret and store."},
+        {"name": "Heist Planner", "link": "/gta-5/tools/heists", "icon": "/aaa/nav/money-bag.svg", "sub": "Every plan and crew, with what you take home."},
+        {"name": "Stock Market", "link": "/gta-5/tools/stocks", "icon": "/aaa/nav/chart.svg", "sub": "What to buy, when, and what else pays."},
+        {"name": "Save Check", "link": "/gta-5/tools/save-check", "icon": "/aaa/nav/save-check.svg", "sub": "See what you still miss for 100%."}
       ] },
-      { "name": "Archive", "link": "/gta-5/archive/", "icon": "/aaa/gta-5/icons/guides.svg", "pages": [
-        {"name": "Map", "link": "/gta-5/map", "icon": "/aaa/gta-5/icons/map.svg", "sub": "Every collectible, car and secret."},
-        {"name": "Cheats", "link": "/gta-5/tools/cheats", "icon": "/aaa/gta-5/icons/cheats.svg", "sub": "Every code for your console, PC or phone."},
-        {"name": "Rare Cars", "link": "/gta-5/tools/rare-cars", "icon": "/aaa/gta-5/icons/rare-cars.svg", "sub": "Where and when each one appears."},
-        {"name": "Secrets", "link": "/gta-5/tools/secrets", "icon": "/aaa/gta-5/icons/secrets.svg", "sub": "UFOs, the ghost, the mural and the Hatch."},
-        {"name": "Murder Mystery", "link": "/gta-5/tools/murder-mystery", "icon": "/aaa/gta-5/icons/murder-mystery.svg", "sub": "Solved step by step, with the reward."},
-        {"name": "Missions", "link": "/gta-5/tools/missions", "icon": "/aaa/gta-5/icons/missions.svg", "sub": "Every gold medal goal, with a tick for each."},
-        {"name": "What Is It For", "link": "/gta-5/tools/items", "icon": "/aaa/gta-5/icons/items.svg", "sub": "Tap a find and see what it does."},
-        {"name": "The Endings", "link": "/gta-5/guides/endings", "icon": "/aaa/gta-5/icons/endings.svg", "sub": "What each choice costs. Spoilers stay hidden."},
-        {"name": "Collectibles", "link": "/gta-5/guides/collectibles", "icon": "/aaa/gta-5/icons/collectibles.svg", "sub": "What they are for and where to start."},
-        {"name": "Stunt Jumps", "link": "/gta-5/guides/stunt-jumps", "icon": "/aaa/gta-5/icons/stunt-jumps.svg", "sub": "All 50, with a list to tick."},
-        {"name": "Rampages", "link": "/gta-5/guides/rampages", "icon": "/aaa/gta-5/icons/rampages.svg", "sub": "All five, with gold."},
-        {"name": "Store Robberies", "link": "/gta-5/guides/stores", "icon": "/aaa/gta-5/icons/stores.svg", "sub": "Do it clean, and don’t lose count."},
-        {"name": "Gold Medals", "link": "/gta-5/guides/gold-medals", "icon": "/aaa/gta-5/icons/gold-medals.svg", "sub": "Flight school, shooting, races, triathlon."},
-        {"name": "Achievements", "link": "/gta-5/guides/achievements", "icon": "/aaa/gta-5/icons/achievements.svg", "sub": "The quick ones, and the ones you can miss."},
-        {"name": "Epsilon Program", "link": "/gta-5/guides/epsilon", "icon": "/aaa/gta-5/icons/epsilon.svg", "sub": "Eight missions and $2.1 million."}
+      { "name": "Archive", "link": "/gta-5/archive/", "icon": "/aaa/nav/archive.svg", "pages": [
+        {"name": "Cheats", "link": "/gta-5/tools/cheats", "icon": "/aaa/nav/terminal.svg", "sub": "Every code for your console, PC or phone."},
+        {"name": "Rare Cars", "link": "/gta-5/tools/rare-cars", "icon": "/aaa/nav/car.svg", "sub": "Where and when each one appears."},
+        {"name": "Secrets", "link": "/gta-5/tools/secrets", "icon": "/aaa/nav/ufo.svg", "sub": "UFOs, the ghost, the mural and the Hatch."},
+        {"name": "Murder Mystery", "link": "/gta-5/tools/murder-mystery", "icon": "/aaa/nav/magnifier.svg", "sub": "Solved step by step, with the reward."},
+        {"name": "Missions", "link": "/gta-5/tools/missions", "icon": "/aaa/nav/medal.svg", "sub": "Every gold medal goal, rampages and hobbies too."},
+        {"name": "The Endings", "link": "/gta-5/guides/endings", "icon": "/aaa/nav/door.svg", "sub": "What each choice costs. Spoilers stay hidden."},
+        {"name": "Collectibles", "link": "/gta-5/guides/collectibles", "icon": "/aaa/nav/gem.svg", "sub": "Where every one is, and what it is for."},
+        {"name": "Stunt Jumps", "link": "/gta-5/guides/stunt-jumps", "icon": "/aaa/nav/ramp.svg", "sub": "All 50, each with its ramp."},
+        {"name": "Achievements", "link": "/gta-5/guides/achievements", "icon": "/aaa/nav/trophy.svg", "sub": "The quick ones, and the ones you can miss."},
+        {"name": "Epsilon Program", "link": "/gta-5/guides/epsilon", "icon": "/aaa/nav/pyramid.svg", "sub": "Eight missions and $2.1 million."}
       ] }
     ]
   },
@@ -1061,7 +1070,7 @@
       {
         "name": "Discover",
         "link": "/assassins-creed/",
-        "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>",
+        "icon": "/aaa/nav/discover.svg",
         "pages": []
       }
     ]
@@ -1070,33 +1079,39 @@
     "name": "Horizon",
     "home": "/horizon/",
     "groups": [
-      { "name": "Discover", "link": "/horizon/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] }
+      { "name": "Discover", "link": "/horizon/", "icon": "/aaa/nav/discover.svg", "pages": [] }
     ]
   },
   "hollow-knight": {
     "name": "Hollow Knight",
     "home": "/hollow-knight/",
     "groups": [
-      { "name": "Discover", "link": "/hollow-knight/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] },
-      { "name": "Resources", "link": "/hollow-knight/resources/", "icon": "<path d=\"M4 8h16v12H4zM9 8V5h6v3M4 13h16M12 11.500v3\"/>", "pages": [
-        {"name": "Mods", "link": "/hollow-knight/tools/mods", "icon": "<path d=\"M9 4h6v4h5v6h-4v6H8v-6H4V8h5z\"/>", "sub": "For both games, with ready packs."},
-        {"name": "Save Files", "link": "/hollow-knight/tools/save-files", "icon": "<path d=\"M12 4v10M8 10.500l4 4 4-4\"/><path d=\"M5 16v4h14v-4\"/>", "sub": "Where your saves are, and how to swap them."},
-        {"name": "Fix My Game", "link": "/hollow-knight/tools/fix", "icon": "<path d=\"M12 3.5 5 6.5v5c0 4.3 3 7.5 7 9 4-1.5 7-4.7 7-9v-5z\"/><path d=\"M12 8.500v4.500M12 15.500h.01\"/>", "sub": "Controller, black screens, stutter and lost saves."}
+      { "name": "Discover", "link": "/hollow-knight/", "icon": "/aaa/nav/discover.svg", "pages": [] },
+      { "name": "Resources", "link": "/hollow-knight/resources/", "icon": "/aaa/nav/resources.svg", "pages": [
+        {"name": "Mods", "link": "/hollow-knight/tools/mods", "icon": "/aaa/nav/mods.svg", "sub": "My top picks for both games, and ready sets."},
+        {"name": "Save Files", "link": "/hollow-knight/tools/save-files", "icon": "/aaa/nav/save-files.svg", "sub": "Saves to start from, and where yours is."},
+        {"name": "Fix My Game", "link": "/hollow-knight/tools/fix", "icon": "/aaa/nav/fix.svg", "sub": "Controller, black screens, stutter and lost saves."},
+        {"name": "Controls", "link": "/hollow-knight/tools/controls", "icon": "/aaa/nav/controls.svg", "sub": "Every button, and moves the game says once."},
+        {"name": "Can I...?", "link": "/hollow-knight/tools/can-i", "icon": "/aaa/nav/what-for.svg", "sub": "Yes or no, to what everyone asks."}
       ] },
-      { "name": "Tools", "link": "/hollow-knight/tools/", "icon": "<path d=\"M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z\"/>", "pages": [
-        {"name": "Save Check", "link": "/hollow-knight/tools/save-check", "icon": "<path d=\"M5 4h11l3 3v13H5zM8 4v5h7V4M8.5 15l2.5 2.500 4.500-5\"/>", "sub": "What you still miss for 112% or 107%."}
+      { "name": "Tools", "link": "/hollow-knight/tools/", "icon": "/aaa/nav/tools.svg", "pages": [
+        {"name": "Map", "link": "/hollow-knight/map", "icon": "/aaa/nav/map.svg", "sub": "Every charm, grub, flea and bench."},
+        {"name": "Save Check", "link": "/hollow-knight/tools/save-check", "icon": "/aaa/nav/save-check.svg", "sub": "What you still miss for 112% or 107%."},
+        {"name": "Where to Go Next", "link": "/hollow-knight/tools/next", "icon": "/aaa/nav/signpost.svg", "sub": "Tick what you have, see every place you can reach."},
+        {"name": "Hits to Kill", "link": "/hollow-knight/tools/hits", "icon": "/aaa/nav/swords.svg", "sub": "How many hits each boss takes with your weapon."},
+        {"name": "Challenge Roulette", "link": "/hollow-knight/tools/roulette", "icon": "/aaa/nav/dice.svg", "sub": "Spin for a boss, a set and a rule."}
       ] },
-      { "name": "Archive", "link": "/hollow-knight/archive/", "icon": "<path d=\"M4 8.500h16V20H4zM3 4.500h18v4H3zM9.500 12h5\"/>", "pages": [
-        {"name": "Map", "link": "/hollow-knight/map", "icon": "<path d=\"M9 5 3.5 7v12L9 17l6 2 5.5-2V5L15 7z\"/><path d=\"M9 5v12M15 7v12\"/>", "sub": "Every charm, grub, flea and bench."},
-        {"name": "Bosses", "link": "/hollow-knight/tools/bosses", "icon": "<path d=\"M12 3.5a7.5 7.5 0 0 1 5 13V20H7v-3.5a7.5 7.5 0 0 1 5-13z\"/><path d=\"M9.2 11h.01M14.8 11h.01M10.5 20v-2.5M13.5 20v-2.5\"/>", "sub": "All 105, with how to win, drops and videos."},
-        {"name": "Charms and Builds", "link": "/hollow-knight/tools/builds", "icon": "<path d=\"M12 3.5l7.5 4.3v8.4L12 20.5l-7.5-4.3V7.8z\"/><path d=\"M12 8.5l3 1.8v3.4l-3 1.8-3-1.8v-3.4z\"/>", "sub": "All 40 charms, every tool, and sets that fit."},
-        {"name": "Abilities", "link": "/hollow-knight/tools/abilities", "icon": "<path d=\"M13 3 5 13.500h6L10 21l8.500-10.500h-6z\"/>", "sub": "How to get every power, and your buttons."},
-        {"name": "Songs and Bells", "link": "/hollow-knight/tools/songs", "only": "silksong", "icon": "<path d=\"M9 17.5V6l10-2v11.5\"/><path d=\"M6.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM16.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z\"/>", "sub": "The three melodies, the pillars and all bells."},
-        {"name": "Wishes", "link": "/hollow-knight/tools/wishes", "only": "silksong", "icon": "<path d=\"M6 3.500h12v17l-6-3.500-6 3.500z\"/><path d=\"M9 8.500h6M9 12h4\"/>", "sub": "Who gives them, and the way to Act 3."},
-        {"name": "Reelbugs", "link": "/hollow-knight/tools/reelbugs", "only": "silksong", "icon": "<path d=\"M4 12c3-4.5 7-6 11-4.5L20 5v14l-5-2.5C11 18 7 16.5 4 12zM9.5 11h.01\"/>", "sub": "All 60 catches and where to cast."},
-        {"name": "Endings", "link": "/hollow-knight/tools/endings", "icon": "<path d=\"M5 20V5M5 5h12l-2.500 4 2.500 4H5\"/>", "sub": "How to get each one. Hidden until you tap."},
-        {"name": "Steel Soul", "link": "/hollow-knight/tools/steel-soul", "icon": "<path d=\"M12 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 10.5V14l2.5 1.5M9.500 3.500h5M12 3.500V7\"/>", "sub": "One life or against the clock, with a plan."},
-        {"name": "What Is It For", "link": "/hollow-knight/tools/items", "icon": "<path d=\"M5 8.5 12 5l7 3.5v7L12 19l-7-3.5z\"/><path d=\"M5 8.500 12 12l7-3.500M12 12v7\"/>", "sub": "Tap an item: keep it, use it or sell it."}
+      { "name": "Archive", "link": "/hollow-knight/archive/", "icon": "/aaa/nav/archive.svg", "pages": [
+        {"name": "Bosses", "link": "/hollow-knight/tools/bosses", "icon": "/aaa/nav/mask.svg", "sub": "All 105, with how to win, drops and videos."},
+        {"name": "Charms and Builds", "link": "/hollow-knight/tools/builds", "icon": "/aaa/nav/charm.svg", "sub": "The best charms and tools, good partners, and how to get them all."},
+        {"name": "Abilities", "link": "/hollow-knight/tools/abilities", "icon": "/aaa/nav/wings.svg", "sub": "Which one to get next, and how to get there."},
+        {"name": "Grubs and Fleas", "link": "/hollow-knight/tools/grubs", "icon": "/aaa/nav/jar.svg", "sub": "Where each one is, with a picture and a video."},
+        {"name": "Songs and Bells", "link": "/hollow-knight/tools/songs", "only": "silksong", "icon": "/aaa/nav/bell.svg", "sub": "The three melodies, the pillars and all bells."},
+        {"name": "Wishes", "link": "/hollow-knight/tools/wishes", "only": "silksong", "icon": "/aaa/nav/scroll.svg", "sub": "All 56: who asks, where to go, what you get."},
+        {"name": "Reelbugs", "link": "/hollow-knight/tools/reelbugs", "only": "silksong", "icon": "/aaa/nav/hook.svg", "sub": "All 60 catches and where to cast."},
+        {"name": "Endings", "link": "/hollow-knight/tools/endings", "icon": "/aaa/nav/door.svg", "sub": "How to get each one. Hidden until you tap."},
+        {"name": "Steel Soul", "link": "/hollow-knight/tools/steel-soul", "icon": "/aaa/nav/clock.svg", "sub": "One life or against the clock, with a plan."},
+        {"name": "What Is It For", "link": "/hollow-knight/tools/items", "icon": "/aaa/nav/what-for.svg", "sub": "Every item: keep it, use it or sell it."}
       ] }
     ]
   },
@@ -1104,33 +1119,35 @@
     "name": "Ghost of Tsushima",
     "short": "Ghost",
     "home": "/ghost-of-tsushima/",
-    "_groups": "Dec 28 2026: Discover / Archive / Resources / Tools (Tools always last). Icons are SVG paths (24 box, drawn as lines). A row with soon has no page yet.",
+    "_groups": "Dec 28 2026: Discover / Archive / Resources / Tools (Tools always last). Icons are the silver set of every Triple A game (/aaa/nav/, scripts/aaa-icons.mjs). A row with soon has no page yet.",
     "groups": [
-      { "name": "Discover", "link": "/ghost-of-tsushima/", "icon": "<path d=\"M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z\"/>", "pages": [] },
-      { "name": "Resources", "link": "/ghost-of-tsushima/resources/", "icon": "<path d=\"M4 8h16v12H4zM9 8V5h6v3M4 13h16M12 11.500v3\"/>", "pages": [
-        {"name": "Mods", "link": "/ghost-of-tsushima/tools/mods", "icon": "<path d=\"M10 3.5h4v3a1.5 1.5 0 0 0 3 0v-.5h3.5v4H20a1.5 1.5 0 0 0 0 3h.5v4H17v-.5a1.5 1.5 0 0 0-3 0v.5h-4v-4h.5a1.5 1.5 0 0 0 0-3H10zM3.5 6.5h4M3.5 17.5h4\"/>", "sub": "The best mods, what each needs, and two ready packs."},
-        {"name": "Save Files", "link": "/ghost-of-tsushima/tools/save-files", "icon": "<path d=\"M6 3.5h8l4 4v13H6zM14 3.5v4h4M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5\"/>", "sub": "Where your PC save lives, and ready saves to start from."},
-        {"name": "Fix My Game", "link": "/ghost-of-tsushima/tools/fix-my-game", "icon": "<path d=\"M3.5 5.5h17v10h-17zM9 20h6M12 15.5V20M8.5 10.5l2 2 4-4\"/>", "sub": "Crashes, stutter and the best settings on PC and Deck."},
-        {"name": "Controls", "link": "/ghost-of-tsushima/tools/controls", "icon": "<path d=\"M7 7.500h10a4.500 4.500 0 0 1 4.300 5.700l-1 3.500a2.300 2.300 0 0 1-4 .9L14.500 15h-5l-1.800 2.600a2.300 2.300 0 0 1-4-.9l-1-3.500A4.500 4.500 0 0 1 7 7.500zM7.500 10v3M6 11.500h3M15.500 10.500h.01M17.500 12.500h.01\"/>", "sub": "Every button, drawn as yours."}
+      { "name": "Discover", "link": "/ghost-of-tsushima/", "icon": "/aaa/nav/discover.svg", "pages": [] },
+      { "name": "Resources", "link": "/ghost-of-tsushima/resources/", "icon": "/aaa/nav/resources.svg", "pages": [
+        {"name": "Mods", "link": "/ghost-of-tsushima/tools/mods", "icon": "/aaa/nav/mods.svg", "sub": "My top picks first, and two ready sets."},
+        {"name": "Save Files", "link": "/ghost-of-tsushima/tools/save-files", "icon": "/aaa/nav/save-files.svg", "sub": "Saves to start from, and where yours is."},
+        {"name": "Fix My Game", "link": "/ghost-of-tsushima/tools/fix-my-game", "icon": "/aaa/nav/fix.svg", "sub": "Crashes, a black screen and stutter, one step at a time."},
+        {"name": "Best Settings", "link": "/ghost-of-tsushima/tools/best-settings", "icon": "/aaa/nav/can-i-run-it.svg", "sub": "For a slow, a middle and a strong PC, and the Steam Deck."},
+        {"name": "Can I...?", "link": "/ghost-of-tsushima/tools/can-i", "icon": "/aaa/nav/speech.svg", "sub": "What everyone asks, with a yes or a no."},
+        {"name": "Get These Early", "link": "/ghost-of-tsushima/tools/get-these-early", "icon": "/aaa/nav/kunai.svg", "sub": "What to fetch in Act 1, and the first techniques to take."},
+        {"name": "Controls", "link": "/ghost-of-tsushima/tools/controls", "icon": "/aaa/nav/controls.svg", "sub": "Every button, drawn as yours."}
       ] },
-      { "name": "Tools", "link": "/ghost-of-tsushima/tools/", "icon": "<path d=\"M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z\"/>", "pages": [
-        {"name": "100% & Trophies", "link": "/ghost-of-tsushima/tools/checklist", "icon": "<path d=\"M4 6.5l1.5 1.5L8.5 5M4 12.5l1.5 1.5 3-3M4 18.5 5.5 20l3-3M11.5 7h8.5M11.5 13h8.5M11.5 19h8.5\"/>", "sub": "Every trophy, a 100% list and the quickest order."},
-        {"name": "Save Check", "link": "/ghost-of-tsushima/tools/save-check", "icon": "<path d=\"M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6\"/>", "sub": "Tick what you have done and see what is still missing."}
+      { "name": "Tools", "link": "/ghost-of-tsushima/tools/", "icon": "/aaa/nav/tools.svg", "pages": [
+        {"name": "Map", "link": "/ghost-of-tsushima/map", "icon": "/aaa/nav/map.svg", "sub": "Every shrine, fox den and haiku."},
+        {"name": "100% & Trophies", "link": "/ghost-of-tsushima/tools/checklist", "icon": "/aaa/nav/checklist.svg", "sub": "Every trophy, a 100% list and the quickest order."},
+        {"name": "Save Check", "link": "/ghost-of-tsushima/tools/save-check", "icon": "/aaa/nav/save-check.svg", "sub": "Tick what you have done and see what is still missing."}
       ] },
-      { "name": "Archive", "link": "/ghost-of-tsushima/archive/", "icon": "<path d=\"M4 8.500h16V20H4zM3 4.500h18v4H3zM9.500 12h5\"/>", "pages": [
-        {"name": "Map", "link": "/ghost-of-tsushima/map", "icon": "<path d=\"M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5-5.5 2.5zM9 4v13.5M15 6.5V20\"/>", "sub": "Every shrine, fox den and haiku."},
-        {"name": "Legends Solved", "link": "/ghost-of-tsushima/tools/mythic-tales", "icon": "<path d=\"M7 4h11v13a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h12v1a3 3 0 0 0 3 3M7 4a2 2 0 0 0-2 2v10M10 8h5M10 11.5h5\"/>", "sub": "Every Mythic Tale: the drawing, the place, each step and the reward."},
-        {"name": "Shrine Climbs", "link": "/ghost-of-tsushima/tools/shrines", "icon": "<path d=\"M3 6.5c6 1 12 1 18 0M5 10h14M7 6.8V20M17 6.8V20M12 7v3\"/>", "sub": "All 17 Shinto shrines: the way up and the charm at the top."},
-        {"name": "Duels", "link": "/ghost-of-tsushima/tools/duels", "icon": "<path d=\"M4 4l11 11M15 15l2.5-.5L20 17l-3 3-2.5-2.5zM20 4 9 15M9 15l-2.5-.5L4 17l3 3 2.5-2.5z\"/>", "sub": "All 25 duels and the Iki fights: best stance and one tip each."},
-        {"name": "Stances", "link": "/ghost-of-tsushima/tools/stances", "icon": "<path d=\"M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 3.5c-2.5 2.5-2.5 6 0 8.5s2.5 6 0 8.5M3.5 12h17\"/>", "sub": "Stone, Water, Wind and Moon: who each one breaks."},
-        {"name": "Armor & Charms", "link": "/ghost-of-tsushima/tools/armor", "icon": "<path d=\"M5 10c0-4 3-6.5 7-6.5S19 6 19 10v3H5zM3 13h18M7.5 13v4.5c1.5 1.5 7.5 1.5 9 0V13M12 3.5V8\"/>", "sub": "Every set, how to get it, and the best picks."},
-        {"name": "Upgrade Costs", "link": "/ghost-of-tsushima/tools/upgrades", "icon": "<path d=\"M12 20V5M6 11l6-6 6 6M5 20h14\"/>", "sub": "What each sword, bow and armor level needs."},
-        {"name": "Easter Eggs", "link": "/ghost-of-tsushima/tools/easter-eggs", "icon": "<path d=\"M12 3.5c-3.5 0-6.5 6-6.5 10a6.5 6.5 0 0 0 13 0c0-4-3-10-6.5-10zM8 13.5l2.5 2 3-3 2.5 2\"/>", "sub": "Hidden altars and the PlayStation shrines on Iki."},
-        {"name": "Legends Mode", "link": "/ghost-of-tsushima/tools/legends", "icon": "<path d=\"M8.5 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19.5c.5-3.5 2.5-5.5 5.5-5.5s5 2 5.5 5.5M16 11a2.5 2.5 0 1 0 0-5M17 14c2.5.3 3.7 2.3 4 5.5\"/>", "sub": "Classes, modes and how to join the co-op."},
-        {"name": "What Is It For", "link": "/ghost-of-tsushima/tools/items", "icon": "<path d=\"M6 8h12l-1 12H7zM9 8V6.5a3 3 0 0 1 6 0V8\"/>", "sub": "Tap a material and see what spends it."},
-        {"name": "Best Skills", "link": "/ghost-of-tsushima/guides/ghost-weapons", "icon": "<path d=\"M12 2.5 15 9l-3 8.5L9 9zM12 17.5v3M9 21h6\"/>", "sub": "What to unlock first and why."},
-        {"name": "Tales and Allies", "link": "/ghost-of-tsushima/guides/tales-and-allies", "icon": "<path d=\"M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 20c.4-3.4 2.4-5.5 5.5-5.5 1.6 0 2.9.6 3.8 1.6M21.5 20c-.4-3.4-2.4-5.5-5.5-5.5s-5.1 2.1-5.5 5.5\"/>", "sub": "Every ally story and its reward."},
-        {"name": "Photo Spots", "link": "/ghost-of-tsushima/guides/photo-mode", "icon": "<path d=\"M3.5 7.5h4L9 5h6l1.5 2.5h4V19h-17zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z\"/>", "sub": "Where to shoot, and with which settings."}
+      { "name": "Archive", "link": "/ghost-of-tsushima/archive/", "icon": "/aaa/nav/archive.svg", "pages": [
+        {"name": "Mythic Tales", "link": "/ghost-of-tsushima/tools/mythic-tales", "icon": "/aaa/nav/scroll.svg", "sub": "All nine: where each clue leads, every step and the reward."},
+        {"name": "Shrine Climbs", "link": "/ghost-of-tsushima/tools/shrines", "icon": "/aaa/nav/torii.svg", "sub": "All 17 Shinto shrines: the way up and the charm at the top."},
+        {"name": "Duels", "link": "/ghost-of-tsushima/tools/duels", "icon": "/aaa/nav/swords.svg", "sub": "Every duel and the Iki fights: best stance and one tip each."},
+        {"name": "Stances", "link": "/ghost-of-tsushima/tools/stances", "icon": "/aaa/nav/stances.svg", "sub": "Stone, Water, Wind and Moon: who each one breaks."},
+        {"name": "Armor & Charms", "link": "/ghost-of-tsushima/tools/armor", "icon": "/aaa/nav/kabuto.svg", "sub": "Every set and charm: what it does and where to get it."},
+        {"name": "Upgrade Costs", "link": "/ghost-of-tsushima/tools/upgrades", "icon": "/aaa/nav/anvil.svg", "sub": "What each sword, bow and armor level needs."},
+        {"name": "Easter Eggs", "link": "/ghost-of-tsushima/tools/easter-eggs", "icon": "/aaa/nav/easter-eggs.svg", "sub": "Hidden altars and the PlayStation shrines on Iki."},
+        {"name": "Legends Mode", "link": "/ghost-of-tsushima/tools/legends", "icon": "/aaa/nav/oni.svg", "sub": "Classes, modes and how to join the co-op."},
+        {"name": "What Is It For", "link": "/ghost-of-tsushima/tools/items", "icon": "/aaa/nav/what-for.svg", "sub": "Tap a material and see what spends it."},
+        {"name": "Tales and Allies", "link": "/ghost-of-tsushima/guides/tales-and-allies", "icon": "/aaa/nav/co-op.svg", "sub": "All 61 side tales and what they give."},
+        {"name": "Photo Spots", "link": "/ghost-of-tsushima/guides/photo-mode", "icon": "/aaa/nav/camera.svg", "sub": "Thirteen places and the way there."}
       ] }
     ]
   },

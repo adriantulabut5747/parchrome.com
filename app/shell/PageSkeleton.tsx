@@ -18,9 +18,15 @@ export function useOpening(path: string): string | null {
   return to === normalizePage(path) ? null : to;
 }
 
+/** True for two addresses of one page that turns from one to the other by itself (the GTA lobbies, data-turns="/gta-5 /gta-4"): nothing covers that. */
+const turns = (main: HTMLElement, from: string, to: string) => {
+  const list = main.querySelector<HTMLElement>('[data-turns]')?.dataset.turns?.split(' ') ?? [];
+  return [from, to].every(x => list.includes(normalizePage(x)));
+};
+
 export function PageSkeleton({ path }: { path: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const opening = !!useOpening(path);
+  const next = useOpening(path), opening = !!next;
   const clicked = useRef(0);
   const shown = useRef(path);
 
@@ -30,6 +36,7 @@ export function PageSkeleton({ path }: { path: string }) {
       if (shown.current === path) { layer.innerHTML = ''; delete main.dataset.sk; } // the click was called off
       return;
     }
+    if (turns(main, path, next!)) return;
     clicked.current = performance.now();
     const t = window.setTimeout(() => {
       layer.classList.remove('is-out');
@@ -43,8 +50,9 @@ export function PageSkeleton({ path }: { path: string }) {
 
   useLayoutEffect(() => {
     if (opening || shown.current === path) return; // the page the visit started on: the cube screen covers that one
+    const layer = ref.current!, main = layer.parentElement!, turned = turns(main, shown.current, path);
     shown.current = path;
-    const layer = ref.current!, main = layer.parentElement!;
+    if (turned) return;
     const rest = clicked.current ? WAIT - (performance.now() - clicked.current) : WAIT;
     clicked.current = 0;
     if (rest > 0) layer.innerHTML = ''; // what an earlier page left

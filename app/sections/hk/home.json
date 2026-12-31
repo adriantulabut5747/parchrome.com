@@ -86,12 +86,23 @@
       ["Charmed", 76.6, 2, 2, 64]
     ],
     "art": {
-      "save-check": 48, "bosses": 32, "builds": 50, "abilities": 36, "endings": 62, "steel-soul": 42, "items": 52
+      "save-check": 48, "next": 100, "hits": 46, "roulette": 45, "bosses": 32, "builds": 50, "abilities": 36, "endings": 62, "steel-soul": 42, "items": 52, "grubs": 50
     },
     "tab": "Hollow Knight",
     "build": "21H1 or newer",
     "dx": 10,
-    "map": ["All of Hallownest, with every charm, grub and bench.", 36]
+    "map": ["All of Hallownest, with every charm, grub and bench.", 36],
+    "atlas": {
+      "name": "Map of Hallownest",
+      "text": "The makers’ own drawing of the kingdom, from King’s Pass at the top to the Ancient Basin far below. A few secret places are left out.",
+      "size": [1287, 736],
+      "credits": [
+        ["Art by", "Ari Gibson", "https://www.fangamer.com/products/hollow-knight-switch-ps4-pc-collectors-edition-game"],
+        ["Studio", "Team Cherry", "https://www.teamcherry.com.au/"],
+        ["Made for", "Backers of the game’s Kickstarter", "https://www.kickstarter.com/projects/11662585/hollow-knight/posts/1801455"],
+        ["Copyright", "© Team Cherry, 2017"]
+      ]
+    }
   },
   {
     "key": "ss", "side": 34,
@@ -169,8 +180,8 @@
       ["Equipped", 89.5, 2, 2, 128]
     ],
     "art": {
-      "save-check": 62, "bosses": 36, "builds": 20, "abilities": 52, "songs": 50, "wishes": 47, "reelbugs": 50, "endings": 56,
-      "steel-soul": 52, "items": 62
+      "save-check": 62, "next": 60, "hits": 45, "roulette": 45, "bosses": 36, "builds": 20, "abilities": 52, "songs": 50, "wishes": 47, "reelbugs": 50, "endings": 56,
+      "steel-soul": 45, "items": 62, "grubs": 10
     },
     "tab": "Silksong",
     "build": "21H1 or newer",

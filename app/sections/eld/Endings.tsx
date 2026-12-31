@@ -1,5 +1,6 @@
 // Tools: the six endings, what each one takes, how to pick it at the end, and how to undo the Frenzied Flame.
 import { Icon, Missable, Page, Spoiler, Steps, Tips, to, useSpoilers, Section } from '~/sections/aaa';
+import { withBase } from '~/shell/paths';
 import { at, Done, mapPin, Pic } from './bits';
 import { CHECKED, ELD } from './data';
 import { MUST_BASE } from './must';
@@ -21,10 +22,14 @@ const ENDS: readonly End[] = [
   { id: 'flame', veil: 'The flame ending', name: 'Lord of Frenzied Flame', quest: 'hyetta', icon: 11249, take: 'Take the hand of the Three Fingers, deep below the capital. Hyetta’s quest leads you there, but you can go alone.', pick: 'Touch the statue. This is the only choice you have left.', what: 'Your head becomes a ball of yellow fire, and the whole world burns. Melina lives, and swears to find you.', cup: 'Lord of Frenzied Flame', pct: 16.4 },
 ];
 
+/** Ranni herself, and for the others the place where it is decided. */
+const SEEN: Record<string, string> = { fracture: 'g/g71100', stars: 'who/ranni', order: 'g/g71123', duskborn: 'g/g71230', despair: 'g/g73501', flame: 'g/g73504' };
+
 function EndBox({ e }: { e: End }) {
   const [open] = useSpoilers(), q = QUESTS.find(x => x.id === e.quest);
   return (
     <article className="aa-box eld-end" id={e.id}>
+      <img className="eld-end-p" src={withBase(`/aaa/elden-ring/${SEEN[e.id]}.webp`)} alt="" loading="lazy" decoding="async" />
       <header><Pic i={e.icon} size={56} /><h3>{open ? e.name : e.veil}<small>Achievement: {e.cup}, {e.pct}%</small></h3></header>
       <dl>
         <div><dt>It takes</dt><dd>{e.take}</dd></div>

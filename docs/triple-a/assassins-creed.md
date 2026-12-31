@@ -1,5 +1,7 @@
 # Assassin's Creed: rules for the five sessions
 
+**All fifty pages were built on Dec 28, 2026 in one session.** What is done, shared and not proven: `assassins-creed-status.md`. The rules below still hold for any new page.
+
 Five sessions build at the same time in the same folder, one for each game: `black-flag`, `shadows`, `mirage`, `valhalla`, `odyssey`.
 Read this file, then `research/assassins-creed.md` (what players look for, numbers, videos, sources), then your own prompt in `prompts/ac-<game>.md`.
 Also read `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `shared-parts.md` in this folder, and the Assassin's Creed part of `README.md`.
@@ -20,7 +22,7 @@ If you need a change in something that isn't yours, write it in your status file
 
 The finished example is Odyssey's Ending Finder: `app/sections/ac/odyssey/` (`Endings.tsx`, `rules.ts`, `pages.json`) and `app/routes/ac/odyssey/endings.tsx`.
 
-1. The page: `app/sections/ac/<game>/<Name>.tsx`, drawn with `<AcPage game="<game>" art={3} title intro checked sources>` from `../core`. `art` is a picture of the lobby's gallery, 1 to 8.
+1. The page: `app/sections/ac/<game>/<Name>.tsx`, drawn with `<AcPage game="<game>" art={3} title intro checked sources>` from `../core`. `art` is the page's own poster by its slug (`art="monsters"`, 960px wide or more) or a picture of the gallery, 1 to 8; no two pages of a game share one.
 2. The route file: `app/routes/ac/<game>/<slug>.tsx`, three lines, copied from `endings.tsx`.
 3. **Only then** one entry in your `pages.json`: `slug`, `group` (Resources, Tools or Archive), `name`, `icon`, `sub`, `k` (words people search), `title` ending in ` | Parchrome`, `description`.
 
@@ -37,7 +39,8 @@ The menu, the group's own page, the lobby's cards, the search and the build pick
 - Plain, simple English. No slogans, no small label over a title, no filler, no reading guides. A page is something you use: pick, search, tick, solve.
 - Show everything: no "Show all" button.
 - The picked button is raised grey, never white. One red button per choice at most.
-- Real pictures only: Ubisoft's own, with credit. Never a drawn stand-in, never a screenshot taken from a video or another site. For a spot, play the YouTube video from the exact second with `VideoAt`, with the channel's name.
+- Real pictures only: Ubisoft's own, with credit. Never a drawn stand-in, never a screenshot taken from a video. Valhalla's Legendary Gear is the one exception Adrian agreed to on Dec 29, 2026: item pictures from the Assassin's Creed Wiki and map screenshots from guides, credited under Sources. For a spot, play the YouTube video from the exact second with `VideoAt`, with the channel's name.
+- The page's poster on the main page: `public/aaa/home/<game>/p/<slug>.webp` (630px tall, no logo or text in it) and a line in `art` in `home.json`; `tests/aaa-home.test.mjs` fails without one. Good places: the game's Steam pages and news, the Steam points shop, ubisoft.com articles. Not the "AC Day" and "#ACFINEST" posts: those are photos by fans.
 - A clear warning before anything a player can lose for good, and a spoiler warning where the story is told.
 - Saves can't be read (they are tied to a Ubisoft account), so lists are ticked by hand. Say so on the page.
 - Mods and downloads only from their real page. Shops only the official ones.

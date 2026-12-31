@@ -1,7 +1,7 @@
 import { At, BossGuide, L, P, Pts, TABLES } from './bits';
 
 export const Margit = () => (
-  <BossGuide slug="margit" won={554} boss="b10000850" level="Level 20 to 30, weapon +3"
+  <BossGuide slug="margit" boss="b10000850" level="Level 20 to 30, weapon +3"
     intro="He is meant to stop you. Go away, grow a little, and the same fight feels fair."
     lead={<><p><b>In short:</b> clear the Weeping Peninsula first and come back with a +3 weapon. In the fight, wait. His arm stays up on purpose, so roll when it comes down, not when it goes up.</p></>}
     ready={<>

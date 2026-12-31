@@ -1,0 +1,449 @@
+[
+{
+"n": "Inari",
+"k": "Utility",
+"d": "More supplies, hides, bamboo and yew wood from everything you pick up. Get this one first.",
+"f": "Arrow Peak Shrine, Izuhara",
+"major": 1,
+"shrine": "shinto-shrine-izuhara-1"
+},
+{
+"n": "Mizu-no-Kami",
+"k": "Defense",
+"d": "Parries, perfect parries and perfect dodges get easier to time.",
+"f": "Spring Falls Shrine, Izuhara",
+"major": 1,
+"shrine": "shinto-shrine-izuhara-6"
+},
+{
+"n": "Amaterasu",
+"k": "Defense",
+"d": "Every kill gives you some health back.",
+"f": "Golden Summit Shrine, Izuhara",
+"major": 1,
+"shrine": "shinto-shrine-izuhara-4"
+},
+{
+"n": "Okuninushi",
+"k": "Defense",
+"d": "Your health slowly comes back outside of fights.",
+"f": "Mending Rock Shrine, Izuhara",
+"major": 1,
+"shrine": "shinto-shrine-izuhara-7"
+},
+{
+"n": "Kagu-Tsuchi",
+"k": "Melee",
+"d": "You hit harder while you are at half health or less.",
+"f": "Plum Blossom Shrine, Izuhara",
+"major": 1,
+"shrine": "shinto-shrine-izuhara-3"
+},
+{
+"n": "Izanagi",
+"k": "Ranged",
+"d": "A headshot has a 40% chance to give the arrow back.",
+"f": "Winding Mountain Shrine, Izuhara",
+"major": 1,
+"shrine": "shinto-shrine-izuhara-2"
+},
+{
+"n": "Susanoo",
+"k": "Melee",
+"d": "An enemy whose guard breaks has a 30% chance to fall over.",
+"f": "Stone Dragon Shrine, Izuhara",
+"major": 1,
+"shrine": "shinto-shrine-izuhara-5"
+},
+{
+"n": "Izanami",
+"k": "Defense",
+"d": "Iron Will brings you back with half your health.",
+"f": "Marsh Rock Shrine, Toyotama",
+"major": 1,
+"shrine": "shinto-shrine-toyotama-1"
+},
+{
+"n": "Tsukuyomi",
+"k": "Stealth",
+"d": "Enemies you assassinate drop more ammo or supplies.",
+"f": "Scarlet Rock Shrine, Toyotama",
+"major": 1,
+"shrine": "shinto-shrine-toyotama-2"
+},
+{
+"n": "Ryuujin",
+"k": "Melee",
+"d": "A perfect dodge gives you one kunai back.",
+"f": "Hazy Cliff Shrine, Toyotama",
+"major": 1,
+"shrine": "shinto-shrine-toyotama-3"
+},
+{
+"n": "Shinatsuhiko",
+"k": "Melee",
+"d": "After you break a guard, nothing interrupts your sword for 6 seconds.",
+"f": "Lush Peak Shrine, Toyotama",
+"major": 1,
+"shrine": "shinto-shrine-toyotama-4"
+},
+{
+"n": "Azumi-no-Isora",
+"k": "Ranged",
+"d": "Your arrows make no sound when they hit.",
+"f": "Cloud Ridge Shrine, Toyotama",
+"major": 1,
+"shrine": "shinto-shrine-toyotama-5"
+},
+{
+"n": "Hoori-no-Mikoto",
+"k": "Stealth",
+"d": "You stay hidden when you assassinate from tall grass.",
+"f": "Turtle Rock Shrine, Toyotama",
+"major": 1,
+"shrine": "shinto-shrine-toyotama-6"
+},
+{
+"n": "Nigihayahi-no-Mikoto",
+"k": "Melee",
+"d": "You hit harder while your health is full.",
+"f": "Frost Cliff Shrine, Kamiagata",
+"major": 1,
+"shrine": "shinto-shrine-kamiagata-1"
+},
+{
+"n": "Ikazuchi-no-Kami",
+"k": "Stealth",
+"d": "Everything that scares enemies away works 25% more often.",
+"f": "Crane Mountain Shrine, Kamiagata",
+"major": 1,
+"shrine": "shinto-shrine-kamiagata-2"
+},
+{
+"n": "Takemikazuchi",
+"k": "Melee",
+"d": "A kill makes your sword a little stronger for a few seconds.",
+"f": "Snowlit Peak Shrine, Kamiagata",
+"major": 1,
+"shrine": "shinto-shrine-kamiagata-3"
+},
+{
+"n": "Reflexive Sight",
+"k": "Stealth",
+"d": "When someone starts to see you, aim and your bow finds them.",
+"f": "Nakajima Shrine, Iki",
+"major": 1
+},
+{
+"n": "Hidden Blades",
+"k": "Utility",
+"d": "You throw two more kunai at once.",
+"f": "Legend rank The Demon’s Blade",
+"major": 1
+},
+{
+"n": "Unseen Respite",
+"k": "Utility",
+"d": "A smoke bomb gives back 25% of your health.",
+"f": "Legend rank The Avenging Guardian",
+"major": 1
+},
+{
+"n": "Uneven Standing",
+"k": "Utility",
+"d": "Sticky bombs knock everyone over.",
+"f": "Legend rank The Ghost of Tsushima",
+"major": 1
+},
+{
+"n": "Incineration",
+"k": "Defense",
+"d": "Black powder bombs set enemies on fire.",
+"f": "Legend rank The Raging Storm",
+"major": 1
+},
+{
+"n": "Toxic Demise",
+"k": "Stealth",
+"d": "Wind chimes poison whoever picks them up.",
+"f": "Legend rank The Phantom Samurai",
+"major": 1
+},
+{
+"n": "Nekoma’s Hunt",
+"k": "Stealth",
+"d": "Throw a kunai in the middle of a chain of assassinations to reach further.",
+"f": "The cat sanctuaries, Iki",
+"major": 1
+},
+{
+"n": "Sugaru’s Sight",
+"k": "Ranged",
+"d": "You shoot up to three arrows at once.",
+"f": "The deer sanctuaries, Iki",
+"major": 1
+},
+{
+"n": "Mashira’s Protection",
+"k": "Defense",
+"d": "After you heal, parries and dodges are easier for a while. Healing costs 1 more Resolve.",
+"f": "The monkey sanctuaries, Iki",
+"major": 1
+},
+{
+"n": "Abundant Reserves",
+"k": "Utility",
+"d": "You pick up twice as much ammo.",
+"f": "Legend rank Unwavering Son, Iki",
+"major": 1
+},
+{
+"n": "Versatile Skills",
+"k": "Utility",
+"d": "A minor charm works twice as well if it is the only one of its kind you wear.",
+"f": "Legend rank Legacy Redeemer, Iki",
+"major": 1
+},
+{
+"n": "Canine Recruitment",
+"k": "Utility",
+"d": "Sneak up on a Mongol dog and pet it. It then fights for you.",
+"f": "Baku, 25 Ghost Flowers",
+"major": 1,
+"ng": 1
+},
+{
+"n": "Blazing Flame",
+"k": "Melee",
+"d": "Way of the Flame burns harder, and heavy attacks spread it.",
+"f": "Baku, 25 Ghost Flowers",
+"major": 1,
+"ng": 1
+},
+{
+"n": "Heavenly Rebuke",
+"k": "Melee",
+"d": "Heavenly Strike can call lightning down on someone near.",
+"f": "Baku, 25 Ghost Flowers",
+"major": 1,
+"ng": 1
+},
+{
+"n": "Ghostly Fury",
+"k": "Utility",
+"d": "A hit costs you one kill on the way to Ghost Stance, not all of them. In Ghost Stance you kill one more.",
+"f": "Baku, 15 Ghost Flowers",
+"major": 1,
+"ng": 1
+},
+{
+"n": "Inari’s Might",
+"k": "Melee",
+"d": "More health and sword damage. It grows with more shrines.",
+"f": "20 fox dens"
+},
+{
+"n": "Silence",
+"k": "Stealth",
+"d": "Enemies notice you 15% slower and you gain more Resolve. It grows with more shrines.",
+"f": "24 fox dens"
+},
+{
+"n": "Resistance I",
+"k": "Defense",
+"d": "A little less damage.",
+"f": "Lost at Sea, Empty Baskets"
+},
+{
+"n": "Resistance II",
+"k": "Defense",
+"d": "Less damage.",
+"f": "The Last Warrior Monk, The Blood Sutra"
+},
+{
+"n": "Resistance III",
+"k": "Defense",
+"d": "Much less damage.",
+"f": "The Guardian of Tsushima"
+},
+{
+"n": "Vitality",
+"k": "Defense",
+"d": "More health.",
+"f": "Unfinished Business; Three Actions, Three Illusions; This Threefold World"
+},
+{
+"n": "Unyielding I",
+"k": "Defense",
+"d": "Less damage while you are at half health or less.",
+"f": "Incident at Hiyoshi Pass"
+},
+{
+"n": "Unyielding II",
+"k": "Defense",
+"d": "Much less damage while you are at half health or less.",
+"f": "Ghosts in the Fog"
+},
+{
+"n": "Fortitude",
+"k": "Defense",
+"d": "A 20% chance to live through a killing blow.",
+"f": "The End of Suffering"
+},
+{
+"n": "Broken Barriers",
+"k": "Defense",
+"d": "Breaking a guard gives you 15% Resolve.",
+"f": "Honor Buried Deep, The Delicate Art of Negotiation"
+},
+{
+"n": "Rejuvenation",
+"k": "Defense",
+"d": "You slowly gain up to 2 Resolve in a fight.",
+"f": "The Tale of Yuna"
+},
+{
+"n": "Immunity",
+"k": "Defense",
+"d": "15% of arrows do nothing to you.",
+"f": "The Way of the Bow, Flesh and Stone"
+},
+{
+"n": "Ferocity",
+"k": "Melee",
+"d": "More sword damage.",
+"f": "The Family Man, A Thief of Innocence, The Traitor"
+},
+{
+"n": "Dual Destruction I",
+"k": "Melee",
+"d": "A 5% chance of double damage.",
+"f": "The Husband, Whispers in the Woods"
+},
+{
+"n": "Dual Destruction II",
+"k": "Melee",
+"d": "A 10% chance of double damage.",
+"f": "The Conspirator, A Final Request"
+},
+{
+"n": "Bludgeoning",
+"k": "Melee",
+"d": "Guards break sooner.",
+"f": "The Thief, The River Children, The Laughing Bandits"
+},
+{
+"n": "Advantage",
+"k": "Melee",
+"d": "Ghost weapons hit 20% harder.",
+"f": "The Cost of Iron, Nattou and the Sake Seller"
+},
+{
+"n": "Efficiency",
+"k": "Ranged",
+"d": "You draw and reload 15% faster.",
+"f": "The Sensei and the Student, The Terror of Otsuna"
+},
+{
+"n": "Precision",
+"k": "Ranged",
+"d": "Arrows hit harder.",
+"f": "The Past Never Passes, Dreams of Conquest, Laid to Rest"
+},
+{
+"n": "Swift Return",
+"k": "Ranged",
+"d": "A 25% chance to get a missed arrow back.",
+"f": "The Ghost and the Demon Sensei, Message in Blood"
+},
+{
+"n": "Yuriko’s Keepsake",
+"k": "Ranged",
+"d": "Arrows have a 15% chance to poison.",
+"f": "The Proud Do Not Endure, The Art of Seeing"
+},
+{
+"n": "Shadows",
+"k": "Stealth",
+"d": "Enemies notice you 10% slower.",
+"f": "The Other Side of Honor, The Black Wolf, The Generosity of Lady Sanjo"
+},
+{
+"n": "Hidden Sight",
+"k": "Stealth",
+"d": "Enemies stop looking for you 40% sooner.",
+"f": "For Tsushima, Silent Death"
+},
+{
+"n": "Fire Doctrine",
+"k": "Stealth",
+"d": "Setting someone on fire has a 15% chance to scare the others.",
+"f": "A Father’s Choice, The Cost of Fear"
+},
+{
+"n": "The Lost Mind",
+"k": "Stealth",
+"d": "Enemies who see things hit each other 50% harder.",
+"f": "The Sister Betrayed, Hidden in Snow"
+},
+{
+"n": "Resolve I",
+"k": "Utility",
+"d": "15% more Resolve.",
+"f": "The Value of Sake, The Headman"
+},
+{
+"n": "Resolve II",
+"k": "Utility",
+"d": "25% more Resolve.",
+"f": "The Fool"
+},
+{
+"n": "Fortunate Return",
+"k": "Utility",
+"d": "A 15% chance to get 1 Resolve back when you spend some.",
+"f": "A Mother’s Peace, A Wealthy Man Has All He Needs"
+},
+{
+"n": "Fortune I",
+"k": "Utility",
+"d": "Everything with a chance happens more often.",
+"f": "Peace for the Divine"
+},
+{
+"n": "Fortune II",
+"k": "Utility",
+"d": "The stronger one of the two.",
+"f": "Friends in Passing"
+},
+{
+"n": "Well-Being I",
+"k": "Utility",
+"d": "Healing gives 7.5% more health.",
+"f": "Servant of the People, A Place to Call Home"
+},
+{
+"n": "Well-Being II",
+"k": "Utility",
+"d": "Healing gives 15% more health.",
+"f": "The Cause of Suffering"
+},
+{
+"n": "Divine Healing I",
+"k": "Utility",
+"d": "At half health or less, healing gives 15% more.",
+"f": "A Healer’s Touch"
+},
+{
+"n": "Divine Healing II",
+"k": "Utility",
+"d": "At half health or less, healing gives 30% more.",
+"f": "The Burden of Theft"
+},
+{
+"n": "Enduring Affliction",
+"k": "Utility",
+"d": "Poison and fire last 50% longer and hurt 50% more.",
+"f": "A Debt Repaid"
+}
+]

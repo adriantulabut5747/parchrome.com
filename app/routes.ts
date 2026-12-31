@@ -8,6 +8,8 @@ import { ML_PAGES } from './routes/ml/rebuilt';
 import { TEKKEN_PAGES } from './routes/tekken/rebuilt';
 import { VALORANT_TOOLS } from './routes/valorant/rebuilt';
 import { AC_ADDED } from './sections/ac/pages';
+import { GTA_ADDED } from './sections/gta/pages';
+import { HZ_ADDED } from './sections/hz/pages';
 import { TAB_GROUPS } from './routes/tabs/groups';
 
 const tabFile = (p: string) => 'routes/tabs/pages/' + (p === '/' ? 'index' : p.slice(1).replace(/\/$/, '/index').replace(/\//g, '__')) + '.tsx';
@@ -49,6 +51,8 @@ export default [
     route('metal-gear/tools/save-files', 'routes/mgs/tools/save-files.tsx', { id: 'mgs-save-files' }),
     route('metal-gear/tools/mods', 'routes/mgs/tools/mods.tsx', { id: 'mgs-mods' }),
     route('metal-gear/tools/fix', 'routes/mgs/tools/fix.tsx', { id: 'mgs-fix' }),
+    route('metal-gear/tools/best-settings', 'routes/mgs/tools/best-settings.tsx', { id: 'mgs-best-settings' }),
+    route('metal-gear/tools/can-i', 'routes/mgs/tools/can-i.tsx', { id: 'mgs-can-i' }),
     route('metal-gear/guides/play-order', 'routes/mgs/guides/play-order.tsx', { id: 'mgs-guide-play-order' }),
     route('metal-gear/guides/delta-last-chances', 'routes/mgs/guides/delta-last-chances.tsx', { id: 'mgs-guide-delta-last-chances' }),
     route('metal-gear/guides/v-side-ops', 'routes/mgs/guides/v-side-ops.tsx', { id: 'mgs-guide-v-side-ops' }),
@@ -77,7 +81,10 @@ export default [
     route('tekken/7/:slug', 'routes/tekken/seven.tsx'),
   ]),
   layout('routes/gta-5/layout.tsx', [
-    route('gta-5', 'routes/gta-5/lobby.tsx', { id: 'gta-5-lobby' }),
+    layout('routes/gta-5/lobbies.tsx', ['gta-5', 'gta-4', 'gta-san-andreas'].map(g => route(g, 'routes/gta-5/lobby.tsx', { id: g + '-lobby' }))),
+    // GTA IV and San Andreas: their pages come from sections/<game>/pages.json; each needs its file routes/<game>/<slug>.tsx
+    ...GTA_ADDED.map(({ path: p }) => ({ at: p.slice(1).replace(/\/$/, ''), file: p.endsWith('/') ? 'routes/gta-5/hub.tsx' : 'routes' + p + '.tsx' })).filter(p => fs.existsSync('app/' + p.file))
+      .map(p => route(p.at, p.file, { id: p.at.replace(/\//g, '-') })),
     route('gta-5/map', 'routes/gta-5/map.tsx', { id: 'gta-5-map' }),
     route('gta-5/archive', 'routes/gta-5/tools/index.tsx', { id: 'gta-5-archive' }),
     route('gta-5/resources', 'routes/gta-5/tools/index.tsx', { id: 'gta-5-resources' }),
@@ -91,17 +98,14 @@ export default [
     route('gta-5/tools/mods', 'routes/gta-5/tools/mods.tsx', { id: 'gta-5-mods' }),
     route('gta-5/tools/save-check', 'routes/gta-5/tools/save-check.tsx', { id: 'gta-5-save-check' }),
     route('gta-5/tools/can-i-run-it', 'routes/gta-5/tools/can-i-run-it.tsx', { id: 'gta-5-can-i-run-it' }),
+    route('gta-5/tools/can-i', 'routes/gta-5/tools/can-i.tsx', { id: 'gta-5-can-i' }),
     route('gta-5/tools/save-files', 'routes/gta-5/tools/save-files.tsx', { id: 'gta-5-save-files' }),
     route('gta-5/tools/fix', 'routes/gta-5/tools/fix.tsx', { id: 'gta-5-fix' }),
-    route('gta-5/tools/items', 'routes/gta-5/tools/items.tsx', { id: 'gta-5-items' }),
     route('gta-5/tools/missions', 'routes/gta-5/tools/missions.tsx', { id: 'gta-5-missions' }),
     route('gta-5/guides/shortcuts', 'routes/gta-5/guides/shortcuts.tsx', { id: 'gta-5-g-shortcuts' }),
     route('gta-5/guides/endings', 'routes/gta-5/guides/endings.tsx', { id: 'gta-5-g-endings' }),
     route('gta-5/guides/collectibles', 'routes/gta-5/guides/collectibles.tsx', { id: 'gta-5-g-collectibles' }),
     route('gta-5/guides/stunt-jumps', 'routes/gta-5/guides/stunt-jumps.tsx', { id: 'gta-5-g-stunt-jumps' }),
-    route('gta-5/guides/rampages', 'routes/gta-5/guides/rampages.tsx', { id: 'gta-5-g-rampages' }),
-    route('gta-5/guides/stores', 'routes/gta-5/guides/stores.tsx', { id: 'gta-5-g-stores' }),
-    route('gta-5/guides/gold-medals', 'routes/gta-5/guides/gold-medals.tsx', { id: 'gta-5-g-gold-medals' }),
     route('gta-5/guides/achievements', 'routes/gta-5/guides/achievements.tsx', { id: 'gta-5-g-achievements' }),
     route('gta-5/guides/epsilon', 'routes/gta-5/guides/epsilon.tsx', { id: 'gta-5-g-epsilon' }),
   ]),
@@ -113,7 +117,9 @@ export default [
     route('elden-ring/tools', 'routes/eld/tools.tsx', { id: 'elden-ring-tools' }),
     route('elden-ring/tools/controls', 'routes/eld/controls.tsx', { id: 'elden-ring-tools-controls' }),
     route('elden-ring/tools/bosses', 'routes/eld/bosses.tsx', { id: 'elden-ring-tools-bosses' }),
+    route('elden-ring/tools/boss-tiers', 'routes/eld/boss-tiers.tsx', { id: 'elden-ring-tools-boss-tiers' }),
     route('elden-ring/tools/quests', 'routes/eld/quests.tsx', { id: 'elden-ring-tools-quests' }),
+    route('elden-ring/tools/legendary-weapons', 'routes/eld/legendary-weapons.tsx', { id: 'elden-ring-tools-legendary-weapons' }),
     route('elden-ring/tools/puzzles', 'routes/eld/puzzles.tsx', { id: 'elden-ring-tools-puzzles' }),
     route('elden-ring/tools/endings', 'routes/eld/endings.tsx', { id: 'elden-ring-tools-endings' }),
     route('elden-ring/tools/items', 'routes/eld/items.tsx', { id: 'elden-ring-tools-items' }),
@@ -127,6 +133,9 @@ export default [
     route('elden-ring/tools/mods', 'routes/eld/mods.tsx', { id: 'elden-ring-tools-mods' }),
     route('elden-ring/tools/save-files', 'routes/eld/save-files.tsx', { id: 'elden-ring-tools-save-files' }),
     route('elden-ring/tools/fix', 'routes/eld/fix.tsx', { id: 'elden-ring-tools-fix' }),
+    route('elden-ring/tools/best-settings', 'routes/eld/best-settings.tsx', { id: 'elden-ring-tools-best-settings' }),
+    route('elden-ring/tools/can-i', 'routes/eld/can-i.tsx', { id: 'elden-ring-tools-can-i' }),
+    route('elden-ring/tools/get-these-early', 'routes/eld/get-these-early.tsx', { id: 'elden-ring-tools-get-these-early' }),
     route('elden-ring/guides/levels', 'routes/eld/guides/levels.tsx', { id: 'elden-ring-guides-levels' }),
     route('elden-ring/guides/blessings', 'routes/eld/guides/blessings.tsx', { id: 'elden-ring-guides-blessings' }),
     route('elden-ring/guides/flasks', 'routes/eld/guides/flasks.tsx', { id: 'elden-ring-guides-flasks' }),
@@ -134,7 +143,6 @@ export default [
     route('elden-ring/guides/status-effects', 'routes/eld/guides/status-effects.tsx', { id: 'elden-ring-guides-status-effects' }),
     route('elden-ring/guides/great-runes', 'routes/eld/guides/great-runes.tsx', { id: 'elden-ring-guides-great-runes' }),
     route('elden-ring/guides/co-op', 'routes/eld/guides/co-op.tsx', { id: 'elden-ring-guides-co-op' }),
-    route('elden-ring/guides/missables', 'routes/eld/guides/missables.tsx', { id: 'elden-ring-guides-missables' }),
     route('elden-ring/guides/tarnished-pack', 'routes/eld/guides/tarnished-pack.tsx', { id: 'elden-ring-guides-tarnished-pack' }),
   ]),
   // the pages of its five games come from sections/ac/<game>/pages.json; each needs its file routes/ac/<game>/<slug>.tsx
@@ -146,6 +154,8 @@ export default [
   ]),
   layout('routes/hz/layout.tsx', [
     route('horizon', 'routes/hz/lobby.tsx', { id: 'hz-lobby' }),
+    ...HZ_ADDED.map(({ path: p }) => ({ at: p.slice(1).replace(/\/$/, ''), file: p.endsWith('/') ? 'routes/hz/hub.tsx' : p.replace('/horizon', 'routes/hz') + '.tsx' })).filter(p => fs.existsSync('app/' + p.file))
+      .map(p => route(p.at, p.file, { id: 'hz' + p.at.slice('horizon'.length).replace(/\//g, '-') })),
   ]),
   layout('routes/hk/layout.tsx', [
     route('hollow-knight', 'routes/hk/lobby.tsx', { id: 'hk-lobby' }),
@@ -155,9 +165,13 @@ export default [
     route('hollow-knight/tools', 'routes/hk/tools.tsx', { id: 'hk-tools' }),
     route('hollow-knight/tools/mods', 'routes/hk/mods.tsx', { id: 'hk-mods' }),
     route('hollow-knight/tools/save-check', 'routes/hk/save-check.tsx', { id: 'hk-save-check' }),
+    route('hollow-knight/tools/hits', 'routes/hk/hits.tsx', { id: 'hk-hits' }),
+    route('hollow-knight/tools/roulette', 'routes/hk/roulette.tsx', { id: 'hk-roulette' }),
+    route('hollow-knight/tools/next', 'routes/hk/next.tsx', { id: 'hk-next' }),
     route('hollow-knight/tools/bosses', 'routes/hk/bosses.tsx', { id: 'hk-bosses' }),
     route('hollow-knight/tools/builds', 'routes/hk/builds.tsx', { id: 'hk-builds' }),
     route('hollow-knight/tools/abilities', 'routes/hk/abilities.tsx', { id: 'hk-abilities' }),
+    route('hollow-knight/tools/grubs', 'routes/hk/grubs.tsx', { id: 'hk-grubs' }),
     route('hollow-knight/tools/songs', 'routes/hk/songs.tsx', { id: 'hk-songs' }),
     route('hollow-knight/tools/endings', 'routes/hk/endings.tsx', { id: 'hk-endings' }),
     route('hollow-knight/tools/steel-soul', 'routes/hk/steel-soul.tsx', { id: 'hk-steel-soul' }),
@@ -165,6 +179,8 @@ export default [
     route('hollow-knight/tools/reelbugs', 'routes/hk/reelbugs.tsx', { id: 'hk-reelbugs' }),
     route('hollow-knight/tools/items', 'routes/hk/items.tsx', { id: 'hk-items' }),
     route('hollow-knight/tools/fix', 'routes/hk/fix.tsx', { id: 'hk-fix' }),
+    route('hollow-knight/tools/controls', 'routes/hk/controls.tsx', { id: 'hk-controls' }),
+    route('hollow-knight/tools/can-i', 'routes/hk/can-i.tsx', { id: 'hk-can-i' }),
     route('hollow-knight/tools/save-files', 'routes/hk/save-files.tsx', { id: 'hk-save-files' }),
   ]),
   layout('routes/got/layout.tsx', [
@@ -185,11 +201,13 @@ export default [
     route('ghost-of-tsushima/tools/checklist', 'routes/got/tools/checklist.tsx', { id: 'got-tool-checklist' }),
     route('ghost-of-tsushima/tools/items', 'routes/got/tools/items.tsx', { id: 'got-tool-items' }),
     route('ghost-of-tsushima/tools/fix-my-game', 'routes/got/tools/fix-my-game.tsx', { id: 'got-tool-fix-my-game' }),
+    route('ghost-of-tsushima/tools/can-i', 'routes/got/tools/can-i.tsx', { id: 'got-tool-can-i' }),
+    route('ghost-of-tsushima/tools/best-settings', 'routes/got/tools/best-settings.tsx', { id: 'got-tool-best-settings' }),
+    route('ghost-of-tsushima/tools/get-these-early', 'routes/got/tools/get-these-early.tsx', { id: 'got-tool-get-these-early' }),
     route('ghost-of-tsushima/tools/mods', 'routes/got/tools/mods.tsx', { id: 'got-tool-mods' }),
     route('ghost-of-tsushima/tools/save-check', 'routes/got/tools/save-check.tsx', { id: 'got-tool-save-check' }),
     route('ghost-of-tsushima/tools/save-files', 'routes/got/tools/save-files.tsx', { id: 'got-tool-save-files' }),
     route('ghost-of-tsushima/guides/photo-mode', 'routes/got/guides/photo-mode.tsx', { id: 'got-guide-photo-mode' }),
-    route('ghost-of-tsushima/guides/ghost-weapons', 'routes/got/guides/ghost-weapons.tsx', { id: 'got-guide-ghost-weapons' }),
     route('ghost-of-tsushima/guides/tales-and-allies', 'routes/got/guides/tales-and-allies.tsx', { id: 'got-guide-tales-and-allies' }),
   ]),
   layout('routes/gi/layout.tsx', [

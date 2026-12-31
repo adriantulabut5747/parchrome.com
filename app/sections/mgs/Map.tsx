@@ -2,9 +2,12 @@
 // Snake Eater Delta area by area in story order (scripts/mgs-map/delta.py), with every place in data/map-*.json pinned.
 import { useEffect } from 'react';
 import { GameMap, Missable, type MapKind, type MapPin, type MapSheet, Section } from '~/sections/aaa';
-import { HOME, MgPage, src, Tabs, useWhich, type Which } from './core';
+import { HOME, MgPage, src, useWhich, type Which } from './core';
 import { isTool } from './pages';
 import { placeIcon } from './data/icons';
+import { photos } from './data/photo';
+import { by } from './data/shots';
+import { Shots, Spot } from './show';
 import { at, Ico } from './signs';
 import VPINS from './data/map-v.json';
 import DPINS from './data/map-delta.json';
@@ -35,21 +38,21 @@ const KINDS: Record<Which, MapKind[]> = {
     { id: 'soldier', icon: at('soldier'), name: 'Skilled soldiers', color: '#9b7cc4', d: D.star, about: 'Interpreters and specialists. Fulton them alive: they open gear you can’t build without them.' },
     { id: 'prisoner', icon: at('prisoner'), name: 'Prisoners', color: '#6f8fc9', d: D.man, about: 'Many are better than the guards around them, and most missions want them out.' },
     { id: 'tape', icon: at('tape'), name: 'Music tapes', color: '#b45c82', d: D.tape, about: 'Songs that play from a cassette player. Follow the music.' },
-    { id: 'animal', icon: at('bear'), name: 'Animals', color: '#8fae57', d: D.paw, about: 'All 47 kinds, with the way to catch each one.' },
-    { id: 'plant', icon: at('plant'), name: 'Rare plants', color: '#5e9a45', d: D.leaf, about: 'Where the plants you always run out of grow.' },
+    { id: 'animal', icon: at('bear-sign'), name: 'Animals', color: '#8fae57', d: D.paw, about: 'All 47 kinds, with the way to catch each one.' },
+    { id: 'plant', icon: at('plant-sign'), name: 'Rare plants', color: '#5e9a45', d: D.leaf, about: 'Where the plants you always run out of grow.' },
     { id: 'photo', icon: at('photo'), name: 'Photos for Paz', color: '#a8844a', d: D.photo, about: 'Ten memories to bring to the Medical Platform.' },
     { id: 'base', icon: at('helipad'), name: 'Mother Base', on: true, color: '#3fa197', d: D.base, about: 'Things to do and see on your own base.' },
   ],
   delta: [
-    { id: 'kerotan', icon: at('frog'), name: 'Kerotans', on: true, color: '#4d9444', d: D.frog, about: 'Shoot the green frog and it shakes. All 64 give you the Stealth Camo. The numbers are ours, in story order.' },
-    { id: 'gako', icon: at('duck'), name: 'GA-KOs', on: true, color: '#c29a2c', d: D.duck, about: 'The yellow ducks, new in Delta. All 64 give you the Ghillie Suit camo.' },
+    { id: 'kerotan', icon: at('frog-sign'), name: 'Kerotans', on: true, color: '#4d9444', d: D.frog, about: 'Shoot the green frog and it shakes. All 64 give you the Stealth Camo. The numbers are ours, in story order.' },
+    { id: 'gako', icon: at('duck-sign'), name: 'GA-KOs', on: true, color: '#c29a2c', d: D.duck, about: 'The yellow ducks, new in Delta. All 64 give you the Ghillie Suit camo.' },
     { id: 'last', icon: at('door'), name: 'No way back', on: true, color: '#c23b3b', d: D.stop, about: 'Where the story shuts a door behind you. Save in a new slot before each one.' },
     { id: 'film', icon: at('film'), name: 'Secret films', color: '#8d97a3', d: D.film, about: 'Fifteen guards carry a film can. Aim at them from behind and never hit them: a hurt guard ruins his film.' },
     { id: 'camo', icon: at('camo'), name: 'Camos', color: '#7a8f4a', d: D.shirt, about: 'Uniforms you pick up or win. The others are yours from the menu or after the story.' },
     { id: 'face', icon: at('paint'), name: 'Face paints', color: '#9b7cc4', d: D.face, about: 'Seven to find. The rest you start with or unlock.' },
     { id: 'weapon', icon: at('revolver'), name: 'Weapons', color: '#b4632f', d: D.gun, about: 'Where each gun lies, and the second chance for the ones you missed.' },
     { id: 'gear', icon: at('goggles'), name: 'Gear', color: '#3f86c8', d: D.gear, about: 'Goggles, boxes, batteries and the crocodile cap.' },
-    { id: 'food', icon: at('food'), name: 'Food', color: '#b45c82', d: D.food, about: 'All the animals, fruits and mushrooms on the game’s list. Eat each one once. A pin marks where it lives.' },
+    { id: 'food', icon: at('food-sign'), name: 'Food', color: '#b45c82', d: D.food, about: 'All the animals, fruits and mushrooms on the game’s list. Eat each one once. A pin marks where it lives.' },
   ],
 };
 
@@ -58,7 +61,7 @@ type Raw = Omit<MapPin, 'more'> & { area?: string; more?: string[] };
 const BOARD = Object.fromEntries([...SHEETS.v, ...SHEETS.delta].map(b => [b.id, b.name]));
 /** A camouflage, an animal, a food or a weapon shows its own picture beside what you get. */
 const worn = (p: Raw) => { const n = placeIcon(p.id, p.name); return n && p.gets ? <span className="mg-worn"><Ico n={n} />{p.gets}</span> : p.gets; };
-const pins = (list: Raw[]): MapPin[] => list.map(({ area, more, also, ...p }) => ({ ...p, gets: worn(p as Raw), area: BOARD[p.sheet ?? ''], shot: p.id, also: [also, area].filter(Boolean).join(' '), more: more && isTool(more[1]) ? [more[0], more[1]] as const : undefined }));
+const pins = (list: Raw[]): MapPin[] => list.map(({ area, more, also, how, ...p }) => { const pics = photos(p.id); return { ...p, how: pics.length ? <>{how}<Spot pics={pics} /></> : how, gets: worn(p as Raw), area: BOARD[p.sheet ?? ''], also: [also, area, how].filter(Boolean).join(' '), more: more && isTool(more[1]) ? [more[0], more[1]] as const : undefined }; });
 const PINS: Record<Which, MapPin[]> = { v: pins(VPINS as unknown as Raw[]), delta: pins(DPINS as unknown as Raw[]) };
 
 const COPY = {
@@ -82,6 +85,7 @@ const COPY = {
 
 const SOURCES = {
   v: src(
+    ['Photos of the animals and where they live: Steam guide', 'https://steamcommunity.com/sharedfiles/filedetails/?id=513717736'], ['Photos: Gamer Guides', 'https://www.gamerguides.com/metal-gear-solid-v-the-phantom-pain/guide'], ...by('birthday-5', 'shower-7'),
     ['PowerPyx: every collectible of The Phantom Pain', 'https://www.powerpyx.com/guide/metal-gear-solid-v-the-phantom-pain-collector-trophy-achievement-guide.html'],
     ['PowerPyx on video: blueprints', 'https://www.youtube.com/watch?v=rY0XNSqRgjU'], ['PowerPyx on video: key items', 'https://www.youtube.com/watch?v=BxcoIXMCs4s'], ['PowerPyx on video: animals', 'https://www.youtube.com/watch?v=dEzPe4lioso'],
     ['PowerPyx on video: invoices, Afghanistan', 'https://www.youtube.com/watch?v=Ub3E0GlVY0E'], ['PowerPyx on video: invoices, Africa', 'https://www.youtube.com/watch?v=p6YQsTkjZY4'],
@@ -91,6 +95,7 @@ const SOURCES = {
     ['Gamer Guides: cassette tapes', 'https://www.gamerguides.com/metal-gear-solid-v-the-phantom-pain/guide/extras-22/collectibles-16/cassette-tapes'], ['SegmentNext: cassette tapes', 'https://segmentnext.com/metal-gear-solid-5/items/cassette-tapes'], ['GameZone: all key items', 'https://gamezone.com/?p=112981'],
   ),
   delta: src(
+    ['Photos and the game’s own maps: Gameranx', 'https://gameranx.com/'],
     ['PowerPyx: all collectibles, area by area', 'https://www.powerpyx.com/metal-gear-solid-3-delta-all-collectible-locations-guide/'], ['PC Gamer: all Kerotans', 'https://www.pcgamer.com/games/action/metal-gear-solid-delta-snake-eater-kerotan-locations'], ['PC Gamer: all GA-KOs', 'https://www.pcgamer.com/games/action/metal-gear-solid-delta-snake-eater-gako-locations/'],
     ['PowerPyx: camos and face paints', 'https://www.powerpyx.com/metal-gear-solid-3-delta-all-camo-face-paint-locations/'], ['Push Square: uniforms', 'https://www.pushsquare.com/guides/metal-gear-solid-delta-all-uniforms-and-how-to-get-them'], ['Gameranx: camos and face paints', 'https://gameranx.com/features/id/546916/article/metal-gear-solid-delta-snake-eater-all-camo-and-face-paint-locations/'],
     ['Gameranx: secret films', 'https://gameranx.com/features/id/550416/article/metal-gear-solid-delta-snake-eater-all-secret-theater-8mm-film-locations/'], ['Game8: secret films', 'https://game8.co/games/Metal-Gear-Solid-Delta-Snake-Eater/archives/546217'], ['Gameranx: weapons', 'https://gameranx.com/features/id/546820/article/metal-gear-solid-delta-snake-eater-all-weapon-locations/'],
@@ -98,17 +103,24 @@ const SOURCES = {
   ),
 };
 
+const LOOK = [
+  ['An invoice', 'A plate on the pole beside a loading platform. Take it, and you can travel there in a cardboard box.', 'mgv-inv-2'],
+  ['A blueprint', 'A folder on a table or a shelf, inside a tent or a house. Guards tell you where, if you question them.', 'mgv-bp-1'],
+  ['A tape', 'In a radio that plays. Follow the music, then take the cassette out.', 'mgv-tapes-1'],
+  ['An animal in a cage', 'Put the cage down, leave the area and come back later. Large animals you put to sleep and lift out with the Fulton.', 'mgv-an-2'],
+] as const;
+
 export function MapPage() {
   const [which, pick] = useWhich(), c = COPY[which];
   // a shared link to one pin opens that pin's game, and a pin never follows you to the other game
   useEffect(() => { const q = new URLSearchParams(location.search), pin = q.get('pin'); if (pin && !q.has('game')) pick(pin.startsWith('d-') ? 'delta' : 'v'); }, []);
-  const swap = (w: Which) => { const u = new URL(location.href); u.searchParams.delete('pin'); history.replaceState(history.state, '', u); pick(w); };
   return (
-    <MgPage title="The map" art={which === 'v' ? 'v7' : 'd4'} intro={c.intro} tabs={<Tabs which={which} pick={swap} />} sources={SOURCES[which]}>
+    <MgPage title="The map" art={which === 'v' ? 'v7' : 'd4'} intro={c.intro} checked="2026-12-30" sources={SOURCES[which]}>
       <Section id="map" title={c.title} sub={c.sub}>
         <GameMap key={which} sheets={SHEETS[which]} kinds={KINDS[which]} pins={PINS[which]} />
         <p className="aa-note mg-mapnote">{c.note}</p>
       </Section>
+      {which === 'v' && <Section id="look" title="What to look for" sub="What the things on this map look like in the game."><Shots small items={LOOK} /></Section>}
       <Section id="lose" title="What you can lose for good"><Missable title={c.lose[0]}>{c.lose[1]}</Missable></Section>
       <Section id="counted" title="Not on the map" sub={c.count}>
         <ul className="mg-count">{c.counted.map(([n, what, say]) => <li key={what} className="aa-box"><b>{n}</b><span><strong>{what}</strong>{say}</span></li>)}</ul>

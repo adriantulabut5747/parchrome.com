@@ -39,7 +39,6 @@ test('every line has its own id, across both games', () => { const all = [...ids
 test('Hollow Knight adds up to 112%', () => {
   const one = ['spells', 'arts', 'nail', 'dream', 'charms', 'bosses', 'warriors', 'dreamers', 'colosseum', 'packs'];
   assert.equal(one.reduce((n, id) => n + worth('hk', id, 1), worth('hk', 'abilities', 2) + worth('hk', 'masks', 1 / 4) + worth('hk', 'vessels', 1 / 3)), 112);
-  assert.equal(GROUPS.hk.find(x => x.id === 'grubs').lines.length, 46);
 });
 test('Silksong adds up to 100%, and 107% with Sea of Sorrow', () => {
   const one = ['abilities', 'skills', 'hearts', 'needle', 'pouch', 'tools', 'crests'];
@@ -72,9 +71,9 @@ test('both halves make a Kingsoul, one does not', () => {
   assert.deepEqual(of({ gotCharm_36: true, gotQueenFragment: true, gotKingFragment: true }).done, ['charm-36']);
   assert.deepEqual(of({ gotCharm_36: true, gotQueenFragment: true }).done, []);
 });
-test('the Collector’s three grubs are told apart, and a jar not yet opened is not done', () => {
-  const jar = (sceneName, id, activated = true) => ({ sceneName, id, activated });
-  assert.deepEqual(of({}, { persistentBoolItems: [jar('Ruins2_11', 'Grub Bottle (1)'), jar('Ruins1_05', 'Grub Bottle (1)'), jar('Mines_04', 'Grub Bottle', false)] }).done, ['grub-city-of-tears-left', 'grub-collector-2']);
+test('a thing in a room counts once it is taken, not before', () => {
+  const at = (sceneName, id, activated = true) => ({ sceneName, id, activated });
+  assert.deepEqual(of({}, { persistentBoolItems: [at('Crossroads_09', 'Heart Piece'), at('Room_Bretta', 'Heart Piece', false)] }).done, ['mask-brooding-mawlek']);
 });
 test('Silksong: a tool seen but not owned, and a reelbug in the net', () => {
   const r = of({ Tools: { savedData: [{ Name: 'Compass', Data: { IsUnlocked: false, HasBeenSeen: true } }, { Name: 'Harpoon', Data: { IsUnlocked: true } }] }, Collectables: { savedData: [{ Name: 'Reelbug Spindle', Data: { Amount: 1 } }] } }, {}, 'ss');

@@ -1,0 +1,22 @@
+import { createRequire } from 'module'; import fs from 'fs';
+const { chromium } = createRequire('C:/Users/adrian/Downloads/parchrome.com/package.json')('playwright-core');
+const D='C:/Users/adrian/AppData/Local/Temp/hk-map/', b=await chromium.launch({channel:'chrome'}), out=[]; const save=x=>fs.writeFileSync(D+'act.txt',out.sort().join('\n')+'\n'+x); setTimeout(()=>{save('TIMEOUT');process.exit(1)},88000);
+const U='http://localhost:5174/hollow-knight/map';
+const run=async(n,w,h,f)=>{ const p=await b.newPage({viewport:{width:w,height:h}}), ok=(l,v)=>out.push(`${v?'ok  ':'FAIL'} ${n} ${l}`); p.on('pageerror',e=>out.push('FAIL '+n+' error '+e.message.slice(0,200))); try{ await f(p,ok) }catch(e){ out.push('FAIL '+n+' '+e.message.slice(0,250)) } await p.close(); };
+const box=(p,s)=>p.locator(s).first().boundingBox();
+await Promise.all([
+ run('pc',1366,768,async(p,ok)=>{ await p.goto(U+'?pin=boss-false-knight',{timeout:60000}); await p.waitForSelector('.aa-pin'); await p.waitForTimeout(2500); await p.screenshot({path:D+'p-card.png'});
+  const c=await box(p,'.aa-pin'), st=await box(p,'.aa-stage'); ok('card inside map '+JSON.stringify(c),c.x>=st.x&&c.x+c.width<=st.x+st.width&&c.y+c.height<=st.y+st.height);
+  const k=p.locator('.aa-pin-k button').first(), a=await k.boundingBox(); await k.click(); await p.waitForTimeout(200); const a2=await k.boundingBox(); ok('done key same size',a.width===a2.width); 
+  const wk=p.locator('.aa-what button'); const w0=await wk.nth(0).boundingBox(); await wk.nth(2).click(); ok('Done filter',await wk.nth(2).getAttribute('aria-pressed')==='true'); const w1=await wk.nth(0).boundingBox(); ok('switch same size',w0.width===w1.width&&w0.x===w1.x); await wk.nth(0).click();
+  await p.goBack(); await p.waitForTimeout(500); ok('Back closes the place',!(await p.locator('.aa-pin').count())&&p.url().endsWith('/map'));
+  const cv=await box(p,'.aa-stage canvas'); 
+  await p.locator('.aa-leg-h button').click(); await p.waitForTimeout(500); const cv2=await box(p,'.aa-stage canvas'); ok('fold makes room',cv2.width>cv.width+200); ok('legend key shows',await p.locator('.is-leg').isVisible()); await p.screenshot({path:D+'p-shut.png'}); await p.locator('.is-leg').click(); await p.waitForTimeout(300); ok('opens again',await p.locator('.aa-leg-h').isVisible());
+  await p.locator('.aa-reach-k').click(); await p.waitForTimeout(600); await p.screenshot({path:D+'p-reach.png'}); await p.locator('.hk-reach li button').first().click(); await p.waitForTimeout(200); await p.keyboard.press('Escape'); await p.waitForTimeout(900); ok('reach on',await p.locator('.aa-reach-k').getAttribute('aria-pressed')==='true'); await p.screenshot({path:D+'p-reach2.png'}); }),
+ run('cluster',1366,768,async(p,ok)=>{ await p.goto(U,{timeout:60000}); await p.waitForSelector('.aa-over'); await p.waitForTimeout(3000); const cv=await box(p,'.aa-stage canvas'); // find a joined pin by its tip
+  let hit; for(let y=cv.y+170;y<cv.y+500&&!hit;y+=14) for(let x=cv.x+200;x<cv.x+700;x+=14){ await p.mouse.move(x,y); const t=await p.evaluate(()=>{const e=document.querySelector('.aa-tip');return e.hidden?'':e.textContent}); if(/^\d+ places/.test(t)){hit=[x,y,t];break;} }
+  ok('joined pin tip '+hit?.[2],!!hit); const im=await p.locator('.aa-stage canvas').screenshot(); await p.mouse.click(hit[0],hit[1]); await p.waitForTimeout(900); ok('click zooms, opens nothing',!(await p.locator('.aa-pin').count())&&!im.equals(await p.locator('.aa-stage canvas').screenshot())); await p.screenshot({path:D+'p-split.png'}); }),
+ run('phone',390,844,async(p,ok)=>{ await p.goto(U+'?pin=person-midwife-deepnest',{timeout:60000}); await p.waitForSelector('.aa-pin'); await p.waitForTimeout(2500); await p.screenshot({path:D+'m-card.png'}); const c=await box(p,'.aa-pin'); ok('card at the foot '+JSON.stringify(c),c.x===8&&c.width===374&&c.y>350); ok('no sideways scroll',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await p.locator('.aa-pin .aa-x').click(); await p.waitForTimeout(400); await p.locator('.is-reach').click(); await p.waitForTimeout(700); await p.screenshot({path:D+'m-reach.png'}); ok('reach drawer',await p.locator('.hk-reach').isVisible()); }),
+ run('silksong',1366,768,async(p,ok)=>{ await p.goto(U+'?game=silksong',{timeout:60000}); await p.waitForSelector('.aa-over'); await p.waitForTimeout(3500); await p.screenshot({path:D+'ss.png'}); ok('title',(await p.locator('h1').textContent())==='Silksong map'); }),
+]); save('end'); process.exit(0);

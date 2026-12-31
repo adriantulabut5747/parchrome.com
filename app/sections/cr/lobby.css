@@ -1,7 +1,6 @@
 /* Clash Royale lobby, "The Heist" (Dec 23 2026), its parts from the picks of Dec 26 2026. Edges and shadows are shell.css's own tokens;
-   the ground and the boxes are the Heist woods: green shade, and warm light from above every now and then.
+   the boxes keep the green of the Heist woods.
    Everything folds by the page column (@container ry), not the window: at 971px the side menu leaves about 500px. */
-.coc-main:has(> .ry), .coc-main:has(> * > .ry) { background: #0b110e; }
 .ry {
   --bar: 48px; /* the page starts this far behind the fixed bars */
   --side: var(--coc-side, 20px);
@@ -15,7 +14,6 @@
   container: ry / inline-size;
   overflow: clip;
   padding-bottom: 88px;
-  background: radial-gradient(62% 460px at 74% 520px, rgba(214, 164, 72, 0.15), transparent), radial-gradient(58% 620px at 6% 1100px, rgba(52, 118, 88, 0.2), transparent) 0 0 / 100% 1800px, #0b110e;
   font: 400 14px/1.5 var(--so);
   color: #c9ccd2;
   -webkit-font-smoothing: antialiased;

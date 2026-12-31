@@ -100,7 +100,6 @@ export const STONES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'Ancient Dra
 const pins = (test: (p: Pin) => boolean) => (RAW as (Pin & { how: string; gets?: string })[]).filter(test);
 export const BELLS = [['Normal weapons', 'ksmith-'], ['Somber weapons', 'ksomber-'], ['Spirit ashes', 'kglove-'], ['Special spirit ashes', 'kghost-']].map(([name, at]) => ({ name, list: pins(p => p.id.startsWith(at)) }));
 export const WHET = ['kwhetstone', 'kiron-whetblade', 'kglint-whetblade', 'khot-whetblade', 'ksacred-whetblade', 'kblack-whetblade'].map(id => pins(p => p.id === id)[0]);
-export const GREAT = pins(p => p.kind === 'rune');
 
 /** Boss areas that hold more than one stop of the route. */
 const WIDE: Record<string, string[]> = {

@@ -1,7 +1,7 @@
 // Trophies and achievements: the platinum in short, what is found so far (the map's own ticks), and every one to tick off.
 import { useState } from 'react';
 import { Hush, Icon, matches, None, Search, Seg, to, useTicks, Section } from '~/sections/aaa';
-import { HOME, MgPage, src, Tabs, useWhich } from '../core';
+import { HOME, MgPage, src, useWhich } from '../core';
 import PINS_D from '../data/map-delta.json';
 import PINS_V from '../data/map-v.json';
 import { trophyIcon } from '../data/icons';
@@ -13,9 +13,9 @@ const COUNT = {
   delta: [['kerotan', 'Kerotan frogs', 'It Ain’t Easy Being Green'], ['gako', 'GA-KO ducks', 'It’s Duck Season'], ['food', 'Food on the map', 'Gastronome'], ['camo', 'Camouflage on the map', 'A Snake Has Many Skins'], ['face', 'Face paints on the map', 'A Snake Has Many Skins'], ['film', 'Film reels', 'No trophy, but fun']],
   v: [['animal', 'Kinds of animals', 'Conservation'], ['blueprint', 'Blueprints on the map', 'Collector'], ['key', 'Key items on the map', 'Collector'], ['photo', 'Memento photos', 'Reminiscence'], ['invoice', 'Invoices', 'Not needed, but they open fast travel'], ['prisoner', 'Prisoners', 'Not needed, but good staff']],
 } as const;
-const FOUND = { kerotan: 'frog', gako: 'duck', food: 'food', camo: 'camo', face: 'paint', film: 'film', animal: 'bear', blueprint: 'blueprint', key: 'key', photo: 'photo', invoice: 'invoice', prisoner: 'prisoner' } as const;
+const FOUND = { kerotan: 'frog-sign', gako: 'duck-sign', food: 'food-sign', camo: 'camo', face: 'paint', film: 'film', animal: 'bear-sign', blueprint: 'blueprint', key: 'key', photo: 'photo', invoice: 'invoice', prisoner: 'prisoner' } as const;
 const TIPS = {
-  delta: [['Plan two runs', 'One to learn the story and collect. One without killing, and FOXHOUND on Extreme if you feel ready. Most people need 20 to 25 hours in all.', 'play-order'], ['Never kill a person', 'Do it from your first run on. Two of the gold trophies ask for it, and so do most camouflages from bosses.', 'hand'], ['Tick frogs and ducks as you go', 'What you shot stays shot in your next run too, so you only have to find the rest.', 'frog'], ['Keep three saves', 'One before the warehouse where The End appears, one before The Pain, one before The Boss.', 'save-files']],
+  delta: [['Plan two runs', 'One to learn the story and collect. One without killing, and FOXHOUND on Extreme if you feel ready. Most people need 20 to 25 hours in all.', 'play-order'], ['Never kill a person', 'Do it from your first run on. Two of the gold trophies ask for it, and so do most camouflages from bosses.', 'hand'], ['Tick frogs and ducks as you go', 'What you shot stays shot in your next run too, so you only have to find the rest.', 'frog-sign'], ['Keep three saves', 'One before the warehouse where The End appears, one before The Pain, one before The Boss.', 'save-files']],
   v: [['Nothing can be missed', 'Every mission and Side Op can be played again, and animals and blueprints come back.', 'again'], ['Tasks and S ranks can be apart', 'Get the rank in one run, the tasks in another. They add up.', 's-rank'], ['Start the slow ones early', 'Send dispatch teams out all the time, and put cages down in every place you visit.', 'stopwatch'], ['A few need the internet', 'Intruder needs FOB missions, and the two about nuclear weapons need an FOB.', 'dish']],
 } as const;
 const SRC = {
@@ -25,13 +25,13 @@ const SRC = {
 const ORDER = [['', 'By grade'], ['hard', 'Hardest first'], ['easy', 'Easiest first']] as const;
 
 export function Trophies() {
-  const [which, pick] = useWhich(), found = useTicks(), mine = useTicks('trophies'), d = which === 'delta';
+  const [which] = useWhich(), found = useTicks(), mine = useTicks('trophies'), d = which === 'delta';
   const [g, setG] = useState(''), [by, setBy] = useState<'' | 'hard' | 'easy'>(''), [q, setQ] = useState(''), [open, setOpen] = useState(false);
   const all = d ? DELTA : PAIN, pins = d ? PINS_D : PINS_V, groups: readonly (readonly [string, string])[] = d ? DELTA_GROUPS : V_GROUPS, on = groups.some(x => x[0] === g) ? g : '';
   let list = all.filter(t => (!on || t.group === on) && (!open || !mine.has(t.id)) && matches(t.name + ' ' + (t.hush ? '' : t.text) + ' ' + t.grade, q));
   if (by) list = list.filter(t => t.pct != null).sort((a, b) => (by === 'hard' ? 1 : -1) * (a.pct! - b.pct!));
   return (
-    <MgPage title="Trophies" art={d ? 'd9' : 'v10'} at={d ? '50% 45%' : '50% 35%'} tabs={<Tabs which={which} pick={pick} />} sources={SRC[which]}
+    <MgPage title="Trophies" art={d ? 'd9' : 'v10'} at={d ? '50% 45%' : '50% 35%'} sources={SRC[which]}
       intro={d ? 'All 46, what the platinum really asks for, and how far you are. Your ticks stay on this device.' : 'All 43, what the platinum really asks for, and how far you are. On Xbox and PC it is 42: there is no platinum there.'}>
       <Section id="short" title="The platinum in short"><Tips tips={TIPS[which]} /></Section>
       <Section id="count" title="What you found so far" sub="These are your own ticks from the map.">

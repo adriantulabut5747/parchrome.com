@@ -1,0 +1,142 @@
+[
+ {
+  "slug": "mods",
+  "group": "Resources",
+  "name": "Mods",
+  "icon": "/aaa/nav/mods.svg",
+  "sub": "What to install first, and four ready sets.",
+  "k": "best mods fusionfix fusion fix various fixes console visuals enb graphics trainer dlss dxvk scripthook",
+  "title": "GTA IV Best Mods for the Complete Edition: 4 Ready Packs | Parchrome",
+  "description": "The best GTA IV mods for the Complete Edition on PC, checked on their own pages: what each one does, what it needs, how to install it, and four packs that work together."
+ },
+ {
+  "slug": "save-files",
+  "group": "Resources",
+  "name": "Save Files",
+  "icon": "/aaa/nav/save-files.svg",
+  "sub": "Five saves by other players, and where yours are.",
+  "k": "save game savegame download 100% complete edition last mission tbogt tlad save location folder",
+  "title": "GTA IV Save Files: 100% Saves and Where to Put Them | Parchrome",
+  "description": "GTA IV save games for PC made by other players: 100% in all three stories, all missions done, or right before the last mission. With the save folder and how to swap one in."
+ },
+ {
+  "slug": "fix",
+  "group": "Resources",
+  "name": "Fix My Game",
+  "icon": "/aaa/nav/fix.svg",
+  "sub": "Stutter, crashes, the taxi bug and Steam Deck.",
+  "k": "crash stutter lag low fps performance commandline taxi bug black screen launcher steam deck linux settings.cfg optimization",
+  "title": "GTA IV Fix: Stutter, Crashes, Taxi Bug and Low FPS on PC | Parchrome",
+  "description": "GTA IV runs badly or won’t start? Pick what is wrong and follow the steps: stutter, low FPS, crashes, only taxis, disappearing roads, the last mission and Steam Deck."
+ },
+ {
+  "slug": "best-settings",
+  "group": "Resources",
+  "name": "Best Settings",
+  "icon": "/aaa/nav/chart.svg",
+  "sub": "What to set on a PC and a Steam Deck.",
+  "k": "best graphics settings fps low end pc fusionfix vulkan dxvk shadow quality view distance vehicle density steam deck",
+  "title": "Best GTA IV Settings for PC and Steam Deck | Parchrome",
+  "description": "The best GTA IV graphics settings without mods, with FusionFix and on a Steam Deck, with what each one does and how much speed it costs."
+ },
+ {
+  "slug": "controls",
+  "group": "Resources",
+  "name": "Controls",
+  "icon": "/aaa/nav/controls.svg",
+  "sub": "Every button, drawn as yours.",
+  "k": "buttons keys keyboard controller keybinds helicopter cover xbox ps3 pc",
+  "title": "GTA IV Controls: Every Button on PC, PlayStation and Xbox | Parchrome",
+  "description": "All GTA IV controls on keyboard, PlayStation and Xbox, drawn on your own controller: on foot, in cover, in a car, in a helicopter and on the phone."
+ },
+ {
+  "slug": "can-i",
+  "group": "Resources",
+  "name": "Can I...?",
+  "icon": "/aaa/nav/what-for.svg",
+  "sub": "A yes or a no to what everyone asks.",
+  "k": "can i fly a plane swim replay missions buy a house play online ps5 steam deck both endings keep playing after the end date",
+  "title": "GTA IV: Can I...? Yes or No to 19 Questions | Parchrome",
+  "description": "Can you fly a plane, swim, buy a house, play a mission again or go online in GTA IV? Nineteen short answers, each with a yes or a no."
+ },
+ {
+  "slug": "map",
+  "group": "Tools",
+  "name": "Map",
+  "icon": "/aaa/nav/map.svg",
+  "sub": "All 200 pigeons, 50 jumps and Stevie’s cars.",
+  "k": "interactive map liberty city pigeons flying rats locations stunt jumps stevie cars most wanted strangers random characters weapons body armor health algonquin broker dukes bohan alderney",
+  "title": "GTA 4 Map: All 200 Pigeons, Stunt Jumps, Stevie's Cars and Weapons | Parchrome",
+  "description": "Interactive map of GTA IV with all 200 pigeons, 50 stunt jumps, Stevie's 30 cars, the 30 most wanted, every stranger, free weapons and body armor. Tick what you found."
+ },
+ {
+  "slug": "choices",
+  "group": "Tools",
+  "name": "Choices",
+  "icon": "/aaa/nav/fork.svg",
+  "sub": "What each side gives you, and what it takes.",
+  "k": "deal or revenge playboy x or dwayne derrick or francis ivan cherise clarence darko endings decision best choice",
+  "title": "GTA IV Choices: Playboy X or Dwayne, Deal or Revenge | Parchrome",
+  "description": "All eight GTA IV choices side by side: Playboy X or Dwayne, Derrick or Francis, Deal or Revenge. What each one gives you, what you lose, and who you can still meet."
+ },
+ {
+  "slug": "friends",
+  "group": "Tools",
+  "name": "Friends and Dates",
+  "icon": "/aaa/nav/co-op.svg",
+  "sub": "Who picks up now, and what they do for you.",
+  "k": "roman little jacob brucie packie dwayne michelle kate carmen kiki alex girlfriends dating activities like 75 percent love-meet",
+  "title": "GTA IV Friends and Girlfriends: Times, Favors and What They Like | Parchrome",
+  "description": "When each GTA IV friend and girlfriend picks up the phone, where they like to go, what to wear and drive, and the favor you get at 75%."
+ },
+ {
+  "slug": "tracker",
+  "group": "Tools",
+  "name": "100% Tracker",
+  "icon": "/aaa/nav/checklist.svg",
+  "sub": "Tick what you have and see what is left.",
+  "k": "100 percent completion checklist stunt jumps most wanted vigilante pigeons flying rats races drug deliveries fixer assassinations",
+  "title": "GTA IV 100% Checklist: Everything That Counts, With the Street | Parchrome",
+  "description": "The full GTA IV 100% checklist to tick: missions, strangers, friends, Stevie’s cars, 50 stunt jumps, 30 most wanted, races, deliveries and pigeons, with the street for each."
+ },
+ {
+  "slug": "cheats",
+  "group": "Archive",
+  "name": "Cheats",
+  "icon": "/aaa/nav/terminal.svg",
+  "sub": "Every phone number, for both episodes too.",
+  "k": "cheat codes phone numbers health weapons wanted level cars helicopter annihilator turismo comet pc ps3 xbox 360",
+  "title": "GTA IV Cheats: Every Phone Number for PC, PlayStation and Xbox | Parchrome",
+  "description": "All GTA IV cheats by phone number: health, weapons, no wanted level, cars, bikes and the Annihilator, plus The Lost and Damned and The Ballad of Gay Tony, and which ones block achievements."
+ },
+ {
+  "slug": "cars",
+  "group": "Archive",
+  "name": "Cars",
+  "icon": "/aaa/nav/car.svg",
+  "sub": "Stevie’s thirty, with a photo and the street.",
+  "k": "stevie car thefts locations list prices exotic exports brucie best cars free infernus comet turismo super gt garage",
+  "title": "GTA IV Car Locations: Stevie’s 30 Cars With Photos and Prices | Parchrome",
+  "description": "Where all 30 of Stevie’s cars stand in GTA IV, with a photo, the street and the price of each, Brucie’s ten exports, and the cars you can keep for free."
+ },
+ {
+  "slug": "missions",
+  "group": "Archive",
+  "name": "Missions",
+  "icon": "/aaa/nav/signpost.svg",
+  "sub": "What each one pays, and what it opens.",
+  "k": "mission list story order rewards random characters strangers locations unlocks safehouse three leaf clover",
+  "title": "GTA IV Missions: What Each One Pays and Unlocks, Plus Strangers | Parchrome",
+  "description": "All GTA IV missions by the person who gives them, with the money and what each one unlocks, and all the random strangers with a photo, the place and the hour."
+ },
+ {
+  "slug": "achievements",
+  "group": "Archive",
+  "name": "Achievements",
+  "icon": "/aaa/nav/medal.svg",
+  "sub": "All 55 on Steam, and which ones need a plan.",
+  "k": "trophies steam list liberty city minute walk free one man army key to the city qub3d under the radar tlad tbogt",
+  "title": "GTA IV Achievements: All 55 on Steam and How to Get Them | Parchrome",
+  "description": "All 55 GTA IV achievements on Steam, with The Lost and Damned and The Ballad of Gay Tony: what to do for each, which ones need a plan, and how many players have them."
+ }
+]

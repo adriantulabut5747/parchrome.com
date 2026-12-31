@@ -1,6 +1,58 @@
 # GTA 5: status
 
-**Last active: 2026-12-25 08:28 UTC**
+**Last active: 2026-12-30**
+
+## Third round, Dec 30: every page the Valhalla way
+
+Nothing of it is committed, pushed or published. Adrian answered the questions with "just do what you must, stop asking, get the best out of it, go all in", so all of it follows my own recommendations.
+
+| Page | State | What changed |
+|---|---|---|
+| Resources, Tools, Archive | done | Picture cards |
+| Rare Cars (showpiece) | done | Each car large: photo, map, steps, numbers, "one chance" warnings |
+| Secrets | done | 21 of them, five new; photo, map, steps |
+| Murder Mystery | done | Every stop with its photos and its map |
+| Heist Planner | done | Heists, plans and setups with pictures; works as before |
+| Missions | done | 125 rows with picture and gold goals. **Rampages and Gold Medals are in here now** |
+| Fix My Game | done | One step at a time, ten problems (new: stuck missions, consoles) |
+| Can I Run It | done | **New: best settings**, for Legacy and for Enhanced |
+| Can I...? | done | **New page**, 24 questions |
+| Collectibles | done | 12 kinds, every place with its map, 5 kinds with a photo of nearly every place, 20 animals. **What Is It For is in here now** |
+| Stunt Jumps | done | All 50 with ramp, flight, map and the second in the video |
+| Epsilon Program | done | Eight missions, five cars, ten tracts with photo and map |
+| Endings, Achievements | done | What each choice costs at a glance; a tick for each achievement |
+| Map | done | No "Show all"; **Store Robberies are in here now**; two place names corrected |
+| Stock Market, Save Check, Mods, Save Files | done | Closed answers are open now, mission pictures in the stock market |
+| Controls | looked at, not changed | |
+| Cheats | not touched, on Adrian's word | |
+
+Old addresses lead on: `guides/gold-medals`, `guides/rampages`, `guides/stores`, `tools/items`. No tick was renamed, so visitors keep theirs.
+
+### Pictures: Adrian decides before this is published
+- `gr-*` in `public/aaa/gta-5/g/` is from GamesRadar, whose pages say "Not to be reproduced without permission".
+- `gm-*` (83 mission pictures) is from GTABase, "All Rights Reserved".
+- `jump-*` is from PowerPyx, `mosaic-*` and `car-*` from GTA BOOM; both have only an "all rights reserved" footer.
+- `m-*` are cuts of our own map. Every source is named on its page.
+
+### No photo yet: needs screenshots from his own game
+45 of the 50 monkey mosaics (only 20, 25, 28, 34 and 41 have one), the 50 bridges, 15 knife flights, 30 barrels, 12 money cases, 7 golden peyotes, 19 stores, the side missions and rampages, the retriever, the hatch, and where the five Epsilon cars stand. They have the map, and most have a video at the right second.
+
+### Not proven
+- Nobody played any of this. The facts come from the sources named on each page.
+- Only one source each: no money transfer between the three; no difficulty setting; the fee at the police impound (so no sum is given); which places the animals are at (GamesRadar only).
+- The settings lists are put together from NVIDIA, PC Gamer, Hone and Twisted Voxel. Not measured here. The three PC sizes are our own.
+- The photos of the five Epsilon cars show the model, sometimes in another color.
+
+### For the next session
+- `Place.tsx` = one big card, `Rows.tsx` = the shared list with GTA V's pictures, `pages.css` = all new styles (`g5p-`). `gta.css` was not changed.
+- `tests/gta5.test.mjs` checks that every picture exists.
+- Port 5173 is often too busy; 5174 served the same project.
+
+---
+
+# Before Dec 30
+
+Last active then: 2026-12-25
 
 This session also built the shared parts in `app/sections/aaa/`.
 
@@ -28,7 +80,7 @@ Adrian's words: "Go add those screenshots and images, you lack images here, icon
 Pictures, icons and clarity count in full now.
 - **10**: Lobby, Tools, Secrets, Rare cars, Missions, Cheats, Heist planner, What is it for, the Guides page, First hours, Tips, Mistakes, Money, Collectibles, Rampages, Epsilon, Achievements, Coming back, Endings, 100%.
 - **9**: Map (the pins are icons, but 35 of the 505 places show a video of their own and 255 play one from the right second, the rest have words only), Murder mystery (four walls show the words and the map from above, not the wall itself), Stock market and Mods (much to read by nature), Stores and Stunt jumps (a list of places, no picture of each), Gold medals, Controls, Can I run it, Fix my game.
-- **8**: Save check (GTA 5 locks its saves, so it is ticked by hand) and Save files (the downloads are still placeholders).
+- **8**: Save check (GTA 5 locks its saves, so it is ticked by hand) and Save files (19 saves other players made since Dec 28, read about but not played by us).
 - What would lift the 9s: own screenshots (`gta-5-shots.md`) or fan wiki pictures, which is Adrian's choice.
 
 ## Doing now
@@ -39,7 +91,7 @@ Pictures, icons and clarity count in full now.
 - My last changes after the ratings: gold medal goals in the heist planner, and four files renamed for Windows.
 
 ## Next
-- Only Adrian's own files: screenshots (`docs/triple-a/gta-5-shots.md`) and save files. The scheduled run is not needed any more.
+- Only Adrian's own files: screenshots (`docs/triple-a/gta-5-shots.md`). The scheduled run is not needed any more.
 
 ## What I picked
 - An extra tool, **Missions**: every goal for the 70 gold medals, 125 missions. It is what players look up most after the map, and the game's own table has all the numbers. I held my list against that table: nothing is missing and nothing differs.

@@ -62,17 +62,20 @@ test('every painted icon a page asks for is there', async () => {
   for (const p of PICKS) assert.ok(there(swatch('c', p.camo)) && there(swatch('f', p.face)), p.area);
   for (const p of all) if (['animal', 'food', 'camo', 'face', 'weapon', 'gear', 'key', 'blueprint', 'plant'].includes(p.kind)) assert.ok(there(placeIcon(p.id, p.name)), p.id);
   for (const [, n] of words.matchAll(/(?:\bico(?:=|: )|<Ico n=|\bat\()["']([a-z0-9-]+)["']/g)) assert.ok(there(n), n);
+  for (const [, list] of words.matchAll(/<Pts i="([^"]+)"/g)) for (const n of list.split(' ')) assert.ok(there(n), n);
 });
 test('guides: the three that are pages, each with its picture and its page', () => {
-  const list = [...read(D + 'guides/list.ts').matchAll(/^  g\('([a-z0-9-]+)', '[^']+', '[^']+', '([vd]\d+)'(?:, '(v|delta)')?\)/gm)];
-  assert.deepEqual(list.map(g => g[3]), [undefined, 'delta', 'v']);
-  for (const [, slug, img] of list) { assert.ok(routes.includes(`'metal-gear/guides/${slug}'`), slug); for (const s of ['', '-s']) assert.ok(fs.existsSync(url(`public/aaa/metal-gear/${img}${s}.webp`)), img); }
+  for (const [slug, file, only] of [['play-order', 'PlayOrder'], ['delta-last-chances', 'DeltaLastChances', 'delta'], ['v-side-ops', 'VSideOps', 'v']]) {
+    const page = read(`${D}guides/${file}.tsx`), img = page.match(/<MgPage [^>]*?\bart="([vd]\d+)"/)?.[1];
+    assert.ok(routes.includes(`'metal-gear/guides/${slug}'`), slug); assert.equal(page.match(/<MgPage [^>]*?\bonly="(v|delta)"/)?.[1], only, slug);
+    for (const s of ['', '-s']) assert.ok(fs.existsSync(url(`public/aaa/metal-gear/${img}${s}.webp`)), slug + ' ' + img);
+  }
 });
 test('our own words: no long dashes, no British spelling, no leftovers', () => {
   for (const [f, t] of src) assert.doesNotMatch(t, /[–—]|\bcolours?\b|\bdefence\b|\bcentre\b|lorem|TODO|FIXME/i, f);
   assert.ok(!/i\.imgur|c46xM5-wScg|n9ox4NisSIQ/.test(words));
 });
 test('every screenshot slot in the list is a real one', () => {
-  const used = new Set([...ids, ...[...words.matchAll(/shot="([a-z0-9-]+)"/g)].map(m => m[1])]);
+  const used = new Set([...ids, ...[...words.matchAll(/(?:shot|<Egg id)="([a-z0-9-]+)"/g)].map(m => m[1])]);
   for (const [, id] of read('docs/triple-a/metal-gear-shots.md').matchAll(/^\| `([a-z0-9-]+)`/gm)) assert.ok(used.has(id) || id.startsWith('d-boss-'), id);
 });

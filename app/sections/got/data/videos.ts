@@ -2,7 +2,7 @@
 import type { Clip } from '~/sections/aaa';
 const v = (id: string, title: string): Clip => ({ id, by: 'PowerPyx', title });
 export const VIDEO = {
-  shrines: v('u2ucCqsFlFY', 'All Shinto shrine locations'), altars: v('q-neqJy91lg', '10 hidden altar locations'), duels: v('2U5c5f9_kb8', 'All duel locations'),
+  altars: v('q-neqJy91lg', '10 hidden altar locations'), duels: v('2U5c5f9_kb8', 'All duel locations'),
   uchitsune: v('6XQ45T4ruDQ', 'The Curse of Uchitsune, the whole tale'), tadayori: v('oZQOFZk8SCo', 'The Legend of Tadayori, the whole tale'), flame: v('vU9ubU8KxJs', 'The Undying Flame and the climb of Mount Jogaku'),
   riku: v('1OtMmxIHo9E', 'The Legend of Black Hand Riku, the whole tale'), kazumasa: v('rK9pR_TOr0E', 'The Legacy of Kazumasa Sakai and the horse armor'),
   sanctuaries: v('8lNwD6mNJtI', 'All animal sanctuary locations on Iki'), monkey: v('PxxFb_H3lm0', 'The Monkey See trophy on Saruiwa'), cove: v('qnitnSBwf-Y', 'All bokken duels at the Hidden Cove'),

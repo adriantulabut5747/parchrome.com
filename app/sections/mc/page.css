@@ -1,19 +1,6 @@
 /* What every Minecraft page shares, over the old site's sheets (public/mc-*.css, not committed). Loaded by routes/mc/layout.tsx.
    "html body" and :is(.mc-home, .mc-worlds) are there to outrank those sheets, whichever loads last. */
 
-/* The ground (Adrian, Dec 23 2026: "remove that image, were doing a color instead"): the CoC Layouts / Armies pages' one
-   (public/th-layouts.css): fine grain on a near-black fade and a whisper of red at the top. No stone, slate or dirt tiles. */
-html body[data-game-nav='minecraft']:is(.mc-home, .mc-worlds) .coc-main {
-  background-color: #040404;
-  background-image:
-    radial-gradient(1100px 460px at 22% 0%, rgba(194, 59, 59, 0.07), rgba(194, 59, 59, 0) 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncG type='linear' slope='2.4' intercept='-0.7'/%3E%3CfeFuncB type='linear' slope='2.4' intercept='-0.7'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
-    linear-gradient(rgb(16, 16, 16), rgb(4, 4, 4));
-  background-size: auto, 220px 220px, auto;
-  background-repeat: no-repeat, repeat, no-repeat;
-  background-attachment: local, scroll, scroll;
-}
-html body[data-game-nav='minecraft']:is(.mc-home, .mc-worlds) .coc-content { background: none; }
 html body[data-game-nav='minecraft'].mc-worlds .coc-content::before { display: none; } /* the dirt photo's dimmer */
 html body[data-game-nav='minecraft'] .mch .mch-ch:is(.mch-ch--play, .mch-ch--solid) { border-top: 0; background: none; }
 

@@ -1,12 +1,12 @@
 // Tools: six builds, each at three points of the game: the stats, what to carry, why, and where to pick it up.
 import { useEffect, useState } from 'react';
-import { Icon, Key, Page, Seg, Tips, to, useSpoilers, useTicks, Section } from '~/sections/aaa';
-import { at, Pic, PinGo, Row, Tick } from './bits';
-import { BUILDS, CAPS, CLASSES, levelFor, type Build, type Pick } from './buildList';
+import { Icon, Key, Page, Seg, Tips, to, useSpoilers, Section } from '~/sections/aaa';
+import { at, Pic } from './bits';
+import { BUILDS, CAPS, CLASSES, levelFor, type Build } from './buildList';
 import { byName, Eight } from './Classes';
 import { CHECKED, ELD } from './data';
-import { cover, needs } from './gear';
 import { useMine } from './Mine';
+import { Piece } from './pieces';
 
 const SOURCES = [
   ['Mobalytics: strength', 'https://mobalytics.gg/gamebase/guides/elden-ring-strength-build'], ['Mobalytics: dexterity', 'https://mobalytics.gg/gamebase/guides/elden-ring-dexterity-build'], ['Mobalytics: bleed', 'https://mobalytics.gg/gamebase/guides/elden-ring-bleed-build'],
@@ -18,27 +18,8 @@ const STAGES = [['early', 'Early'], ['middle', 'Middle'], ['late', 'Late']] as c
 type At = (typeof STAGES)[number][0];
 const KINDS = [['weapon', 'Weapons'], ['spell', 'Spells'], ['ash', 'Ashes of War'], ['talisman', 'Talismans']] as const, UP = { early: 6, middle: 15, late: 25 };
 
-function PickRow({ p }: { p: Pick }) {
-  const t = useTicks(), [open] = useSpoilers(), g = byName.get(p.kind + ':' + p.n)!;
-  return (
-    <li className={t.has(g.id) ? 'is-done' : ''}>
-      <Tick id={g.id} name={g.n} say="I have it" />
-      <details>
-        <summary><Pic i={g.i} size={44} /><span className="eld-it"><b>{g.n}</b><small>{p.why}</small></span><Icon n="chev" className="aa-chev" /></summary>
-        <div className="aa-pin-more">
-          <dl>
-            <Row k="Where" v={<>{cover(g.w, open)}.{g.to && <> <a className="aa-link" {...to('/elden-ring/tools/quests#' + g.to)}>The quest<Icon n="go" /></a></>}</>} />
-            <Row k="Does" v={g.d} /><Row k="Needs" v={needs(g.q)} /><Row k="Skill" v={g.s} />
-          </dl>
-        </div>
-      </details>
-      {g.g ? <PinGo id={g.g} name={g.n} /> : <i className="aa-go is-off" />}
-    </li>
-  );
-}
-
 function Panel({ b, at, setAt }: { b: Build; at: At; setAt: (a: At) => void }) {
-  const [, set] = useMine(), s = b.stages.find(x => x.id === at)!, k = CLASSES.find(c => c.id === b.start)!;
+  const [, set] = useMine(), [open] = useSpoilers(), s = b.stages.find(x => x.id === at)!, k = CLASSES.find(c => c.id === b.start)!;
   const use = () => set(o => ({ ...o, v: [...s.v.slice(3)], two: b.id === 'strength', up: UP[at] }));
   return (
     <div className="eld-build" id={b.id}>
@@ -53,7 +34,7 @@ function Panel({ b, at, setAt }: { b: Build; at: At; setAt: (a: At) => void }) {
           <Key small end="go" href="/elden-ring/tools/weapons" onClick={use}>What hits hardest with these stats</Key></header>
         <Eight v={s.v} max={80} base={k.v} />
       </div>
-      {KINDS.map(([id, name]) => { const l = s.picks.filter(p => p.kind === id); return l.length > 0 && <section key={id} className="eld-qs"><h3>{name}</h3><ul className="aa-box aa-list eld-its eld-why">{l.map(p => <PickRow key={p.n} p={p} />)}</ul></section>; })}
+      {KINDS.map(([id, name]) => { const l = s.picks.filter(p => p.kind === id); return l.length > 0 && <section key={id} className="eld-qs"><h3>{name}</h3><ul className="eld-pieces">{l.map(p => <Piece key={p.n} g={byName.get(p.kind + ':' + p.n)!} open={open} why={p.why} />)}</ul></section>; })}
     </div>
   );
 }

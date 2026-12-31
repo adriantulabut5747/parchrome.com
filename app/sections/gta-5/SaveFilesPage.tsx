@@ -1,26 +1,53 @@
-// Save files: the front for sharing saves, where the folder is, how to put one in and how to move your own to Enhanced.
-import { Key, SaveFiles, Steps, type SaveFile, Section } from '~/sections/aaa';
+// Save files: saves other players made, where the folder is, how to put one in and how to move your own to Enhanced.
+import { Fold, SaveFiles, SAVES_CHECKED, type SaveShelf } from '~/sections/aaa';
 import { GtaPage } from './GtaPage';
 
 const SOURCES = [
   ['GTASnP: where the save files are', 'https://gtasnp.com/help/games/gtav'], ['MiniTool: the Enhanced save folder', 'https://www.minitool.com/news/grand-theft-auto-v-enhanced-save-file-location.html'], ['Rockstar: move your story save to Enhanced', 'https://support.rockstargames.com/articles/mmRgMVfuQC3xNzXK4Cq9b'], ['PC Gamer: transfer your save', 'https://www.pcgamer.com/games/grand-theft-auto/gta-5-enhanced-save-file-transfer-how-to'],
 ] as const;
-const FILES: SaveFile[] = [
-  { name: 'Everything done', icon: '/aaa/gta-5/icons/100-percent.svg', progress: '100% of the game, every collectible', version: 'Legacy and Enhanced on PC' }, { name: 'Before the last choice', icon: '/aaa/gta-5/icons/endings.svg', progress: 'All missions done but the ending, so you can see all three', version: 'Legacy and Enhanced on PC' },
-  { name: 'Before The Big Score', icon: '/aaa/gta-5/icons/heists.svg', progress: 'Ready for the biggest heist, no stocks bought yet', version: 'Legacy and Enhanced on PC' }, { name: 'Three characters unlocked', icon: '/aaa/gta-5/icons/people.svg', progress: 'Right after Trevor joins, for a quick second run', version: 'Legacy and Enhanced on PC' },
+const nexus = (id: number) => 'https://www.nexusmods.com/gta5/mods/' + id;
+const KINDS: SaveShelf[] = [
+  { title: 'The first missions', line: 'Begin with money, gear or the searching done for you.', pic: 'gta-in-start', at: 5, files: [
+    { name: 'The start, with the searching done', pic: 'gta-start-with-the-searching-done', x: 100, spot: 'After the prologue', short: 'The collecting is done, the story is not.', progress: 'Only the prologue is played. The letter scraps, submarine parts, toxic waste, stunt jumps, base jumps, knife flights and bridges are done.', by: 'Micha2500', href: nexus(436), when: 'Mar 2025', downloads: '1,400', pick: 'GTA V Starter Save for Legacy, GTA V Enhanced Starter Save for Enhanced' },
+    { name: 'The first missions, fully geared', pic: 'gta-first-missions-fully-geared', spot: 'First missions', short: 'Full skills, a tuned car and loaded guns.', progress: 'Two saves: one right after “Franklin and Lamar”, one with Michael ready to play. All skills are full, the car is tuned and the guns are loaded.', by: 'Fino', href: nexus(1221), when: 'Mar 2025', downloads: '600', note: 'For Legacy and Enhanced. In Enhanced, its maker says to stay out of the gun shops until everything is unlocked.' },
+    { name: 'Start as the one you like', pic: 'gta-start-as-the-one-you-like', spot: 'First missions', short: 'Franklin, Michael or Trevor, five saves each.', progress: 'Five saves each for Franklin, Michael and Trevor, from the moment they are yours. Choose full skills, collectibles found, all weapons or the money on top of it.', by: 'kingcodebra', href: nexus(508), when: 'Jul 2022', downloads: '1,500', pick: 'Franklin, Michael or Trevor Collection' },
+    { name: 'Three characters unlocked', pic: 'gta-three-characters-unlocked', x: 80, spot: '24%', short: 'Michael, Franklin and Trevor are all yours.', progress: 'Michael, Franklin and Trevor are all yours, at 24% of the game.', by: 'ProRs', href: 'https://www.gta5-mods.com/misc/gta-24-savegame', when: 'Sep 2018', downloads: '33,000', note: 'It is from 2018. A player wrote in July 2026 that it still works.' },
+    { name: 'Trevor joins, everyone armed', pic: 'gta-trevor-joins-everyone-armed', spot: 'Trevor joins', short: 'Every weapon and a pile of money for all three.', progress: 'For Enhanced. It starts when you get Trevor, and all three have every weapon with its upgrades and a pile of money.', by: 'MrDabalina', href: nexus(1198), when: 'Mar 2025', downloads: '7,900' },
+  ] },
+  { title: 'Later in the story', line: 'Before the biggest heist, before the last choice, or after any mission.', pic: 'gta-in-later', at: 5, files: [
+    { name: 'Before The Big Score', pic: 'gta-before-the-big-score', x: 60, spot: '83.3%', short: 'One mission before the biggest heist.', progress: '83.3%, one mission before the biggest heist. All of Lester’s assassinations are still open, and all three own some stocks already.', by: 'Haasman Sachs', href: nexus(722), when: 'Sep 2023', downloads: '490' },
+    { name: 'Before the last choice', pic: 'gta-before-the-last-choice', x: 70, spot: 'Last mission', short: 'See all three endings from one save.', progress: 'Every story mission is done but the last one and Lester’s, so you can see all three endings.', by: 'Sweetghy', href: 'https://libertycity.net/files/gta-5/177907-save-before-the-final-mission.html', when: 'Jul 2022', downloads: '3,500', note: 'Use the plain archive key there. You don’t need the site’s own installer.' },
+    { name: 'A save after each mission', pic: 'gta-save-after-each-mission', spot: 'Every mission', short: 'The whole story in steps. Go back to any point.', progress: 'The whole story in steps, so you can go back to any point.', by: 'акробат', href: 'https://libertycity.net/files/gta-5/89606-save-after-each-mission.html', when: 'Sep 2015', downloads: '26,000', note: 'It is from 2015, for Legacy. Use the plain archive key there, not the site’s own installer.' },
+    { name: 'The Epsilon missions', pic: 'gta-epsilon-missions', x: 15, spot: 'Side missions', short: 'For the missions of the Epsilon Program.', progress: 'Saves for the missions of the Epsilon Program, from the GTA V speedrun page.', by: 'Dagaznau', href: 'https://www.speedrun.com/gtav/resources/7pnhs', when: 'Jun 2024' },
+    { name: 'Saves for speedrun practice', pic: 'gta-saves-for-speedrun-practice', spot: 'Speedrun parts', short: 'The start of each part that runners race.', progress: 'The start of each part that speedrunners race, from the GTA V speedrun page.', by: 'UnNameD', href: 'https://www.speedrun.com/gtav/resources/d7et7', when: 'Jun 2026' },
+  ] },
+  { title: 'The story is done', line: 'The city is yours, and there is still a lot to do.', pic: 'gta-in-done', at: 25, files: [
+    { name: 'Only the story', pic: 'gta-only-the-story', x: 28, spot: '61.1%', short: 'Rich without cheats, and little else done.', progress: '61.1%. The story is finished and little else, and each character made about $220 million on the stock market. Played without cheats.', by: 'Flash_The_Fifth', href: 'https://www.gta5-mods.com/misc/completed-storyline-save', when: 'Apr 2015', downloads: '95,000', note: 'It is from 2015, for Legacy. A player wrote in January 2025 that it still works.' },
+    { name: 'The hobbies are left', pic: 'gta-hobbies-are-left', x: 15, spot: '90%', short: '20 hobbies are still open for you.', progress: '90%. Every story mission, stranger and random event is done, with all spaceship parts and letter scraps. 20 hobbies are still open.', by: 'Frankmods47', href: nexus(1276), when: 'Apr 2025', downloads: '1,000', note: 'For Legacy.' },
+  ] },
+  { title: 'Everything done', line: 'Gold medals, full garages, or one step from 100%.', pic: 'gta-in-all', at: 35, files: [
+    { name: '100% with gold everywhere', pic: 'gta-100-with-gold-everywhere', x: 22, spot: '100%', short: 'Gold in every mission, every collectible found.', progress: 'Gold in all 69 story missions, all 46 Strangers and Freaks and all 61 hobbies, with every collectible found.', by: 'Lix7PTE', href: nexus(817), when: 'Dec 2026', downloads: '5,800', pick: 'Grand Theft Auto V - 100 Percent. With “All Replay Missions” you play any mission or ending again.', note: 'All three have the most money the game can hold. For Legacy and Enhanced.' },
+    { name: '100% for Enhanced', pic: 'gta-100-for-enhanced', spot: '100%', short: 'The most downloaded one for Enhanced.', progress: 'The most downloaded one for Enhanced. Its page says little more than 100%.', by: 'Anomaly2861', href: nexus(1207), when: 'Feb 2026', downloads: '84,000' },
+    { name: 'One film from 100%', pic: 'gta-one-film-from-100', x: 15, spot: '97.5%', short: 'Watch one film and the achievement is yours.', progress: 'At 97.5% in Enhanced. Watch one film at the cinema with Franklin as another character, and the achievement for 100% is yours.', by: 'Prototype877', href: nexus(1238), when: 'Mar 2025', downloads: '1,200' },
+    { name: '100% and all the extras', pic: 'gta-100-and-all-the-extras', x: 88, spot: '100%', short: 'Gold in the story, and rare cars in every garage.', progress: 'Gold in every story mission and with every stranger, and cars from the prologue in Trevor’s garage. Only the Beast is missing for Director Mode.', by: 'kovac00', href: nexus(886), when: 'Mar 2025', downloads: '49,000', note: 'For Legacy. A trainer was used for a few weapon finishes.' },
+    { name: '100% on Mount Chiliad', pic: 'gta-100-on-mount-chiliad', x: 10, spot: '100%', short: 'You start on the mountain with a UFO.', progress: 'The most downloaded one here. You start as Franklin on top of the mountain, with an armored Kuruma and a UFO.', by: 'Dire Zephyr', href: nexus(4), when: 'May 2015', downloads: '167,000', note: 'It is from 2015, for Legacy.' },
+    { name: 'A clean record', pic: 'gta-clean-record', spot: 'Start and 100%', short: 'No arrest and no death, in two saves.', progress: 'Two saves, one at the start and one at 100%. No arrest and no death is on the record, and the garages of the second are full of rare cars.', by: 'balatone90', href: nexus(1797), when: 'May 2026', downloads: '200' },
+    { name: 'One mission from 100%', pic: 'gta-one-mission-from-100', spot: '99.2%', short: 'Finish the last mission and you are there.', progress: 'At 99.2%, in front of the last mission. Finish it and you are at 100%.', by: 'DonMohini', href: 'https://www.gta5-mods.com/misc/strategic-save-file', when: 'Nov 2015', downloads: '4,100', note: 'It is from 2015, for Legacy.' },
+  ] },
 ];
-export function SaveFilesPage() {
-  return (
-    <GtaPage pic="save-files" at="50% 45%" title="Save files" intro="Start where you want, or share your own game. The downloads are on their way. The folders and steps below already work." sources={SOURCES} noButtons noSpoilers>
-      <Section id="files" title="Get a save" sub="Story mode on PC only.">
-        <SaveFiles files={FILES} warn="A new file with the same name takes the place of your own. Steam and Rockstar can also bring the old one back from the cloud."
-          places={[{ name: 'Legacy', path: 'Documents\\Rockstar Games\\GTA V\\Profiles\\' }, { name: 'Enhanced', path: 'Documents\\Rockstar Games\\GTAV Enhanced\\Profiles\\' }]}
-          steps={[['Close the game', 'And copy your whole Profiles folder to a safe place.'], ['Open the folder with eight characters', 'Its name is your own Rockstar number, so it looks different on every PC.'], ['Put the save file in', <>Files are named <b>SGTA5</b> and four digits: the slot minus one. Slot 2 is SGTA50001, and SGTA50015 is the autosave.</>], ['Start the story offline', 'Load the slot. If your old save comes back, turn off cloud saves in the Rockstar launcher and in Steam, and do it again.']]} />
-      </Section>
-      <Section id="move" title="Legacy to Enhanced" sub="Rockstar’s own way. It moves one story save.">
-        <div className="aa-box g5-pad"><Steps steps={[['Load your save in Legacy', 'Open the pause menu, go to Game and choose Upload Save Game.'], ['Start Enhanced', 'With the same Rockstar account. Go to the story and choose to download the save.'], ['Do it within 90 days', 'After that the upload is gone. It works once for each account, and only from PC to PC.']]} /></div>
-        <div className="g5-more"><Key href="/gta-5/tools/save-check" end="go">What am I missing</Key></div>
-      </Section>
-    </GtaPage>
-  );
-}
+export const SaveFilesPage = () => (
+  <GtaPage checked={SAVES_CHECKED} pic="save-files" at="50% 45%" title="Save files" intro="Start where you want, with a save another player made. PC only." sources={SOURCES} noButtons noSpoilers>
+    <SaveFiles kinds={KINDS} risk="A save from an old version can crash the game. When that happens, put your own copy back."
+      places={[{ name: 'Legacy', path: '%USERPROFILE%\\Documents\\Rockstar Games\\GTA V\\Profiles' }, { name: 'Enhanced', path: '%USERPROFILE%\\Documents\\Rockstar Games\\GTAV Enhanced\\Profiles' }]}
+      steps={[
+        ['Close the game', 'Copy your whole Profiles folder to a safe place first. That copy is the only way back.'],
+        ['Open the folder with eight characters', 'Its name is your own Rockstar number, so it looks different on every PC.'],
+        ['Put the save file in', 'Files are named SGTA5 and four digits: the slot minus one. Slot 2 is SGTA50001. A file with the same name takes the place of yours.'],
+        ['Start the story offline', 'Load the slot. It only works in story mode, not in GTA Online.'],
+      ]}>
+      <Fold title="Your old save comes back" open>Turn off cloud saves in the Rockstar launcher and in Steam, then put the file in again.</Fold>
+      <Fold title="The game crashes" open>The save was made for another version. Put your own copy back. Steam and Rockstar can also bring the old one back from the cloud.</Fold>
+      <Fold title="Move your own save from Legacy to Enhanced" id="move" open>In Legacy, open the pause menu, go to Game and choose Upload Save Game. Start Enhanced with the same Rockstar account and download it there. Do it within 90 days. It works once for each account, and only from PC to PC.</Fold>
+    </SaveFiles>
+  </GtaPage>
+);
